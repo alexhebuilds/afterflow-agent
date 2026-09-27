@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0f427d4e1430f8f57221",
+  "fetched_at_utc": "2026-09-27T12:13:58.639227+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Long-Do-the-Batteries-Last",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Long-Do-the-Batteries-Last",
+    "content_type": "text/html",
+    "source_sha256": "98962a2408bd653e23c7451d36939e8ebef3ee7030ada67c20b62759303994ab",
+    "source_bytes": 260789,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1562",
+    "title": "Smart Lock C34/E30: How Long Do the Batteries Last?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Battery life for the Smart Lock C34/E30 varies based on usage. On average, the batteries can last up to 8 months when the Smart Lock is used approximately 10 times per day (combined locking and unlocking actions).</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Higher or lower usage may result in shorter or longer battery life, respectively.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "Battery life for the Smart Lock C34/E30 varies based on usage. On average, the batteries can last up to 8 months when the Smart Lock is used approximately 10 times per day (combined locking and unlocking actions).\nHigher or lower usage may result in shorter or longer battery life, respectively.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 2077,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 07:27:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-60fb27b6df84e9fc873d",
+  "fetched_at_utc": "2026-09-27T12:20:54.268695+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Where-is-the-QR-code-of-smart-locks",
+    "resolved_url": "https://service.eufy.com/article-description/Where-is-the-QR-code-of-smart-locks",
+    "content_type": "text/html",
+    "source_sha256": "4edf33a822b51cab79d5058d5efa43c4d41e9c1183412bad6c0b0c422c22c88c",
+    "source_bytes": 293215,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2689",
+    "title": "Where is the QR code of smart locks?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In order to help you get through setup quicker, a QR code is provided to let the eufy App know the serial number of your Smart Lock. It’s a core to set up the Bluetooth connection between the device and the app. The Smart Lock’s QR code is located on the battery compartments of the device.</span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 228px;\"><span style=\"height: 540px;\"><img height=\"540\" src=\"https://lh5.googleusercontent.com/8-v4SOmWnbsLGdnwOkhg_zBB8ORuj5UZTewfMbMykitWEKgzO9hfh-o5EXE1F_F9eRR7glG2GQ_g_gjYylXRcCpze7tgy-WR5XEW8jem7oaxd2Uaqc0qkcMyhJn30OfdYTQ3D---Bcman24_yY2c4b8ndEtaBX2RoYyFryucWKwMoL6t2MDw5gLiSRdwXg\" width=\"228\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Usage</span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Each QR code is unique as the identification of each device. It’s often used to quickly set up devices and technical support by the eufy team.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><b><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Safety</span></span></span></span></span></span></span></b></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you lose the QR code on it, there will be no damage to your local data, because only the same eufy account and SN can unlock the local storage data.</span></span></span></span></span></span></span></p>",
+    "content_text": "In order to help you get through setup quicker, a QR code is provided to let the eufy App know the serial number of your Smart Lock. It’s a core to set up the Bluetooth connection between the device and the app. The Smart Lock’s QR code is located on the battery compartments of the device.\nUsage\nEach QR code is unique as the identification of each device. It’s often used to quickly set up devices and technical support by the eufy team.\nSafety\nIf you lose the QR code on it, there will be no damage to your local data, because only the same eufy account and SN can unlock the local storage data.",
+    "view_count": 7996,
+    "like_count": 2,
+    "last_published_at": "2024-12-30 11:55:32",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

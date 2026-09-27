@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a991b89eed28e85e1a72",
+  "fetched_at_utc": "2026-09-27T12:27:51.503945+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-switch-between-several-eufy-scales-1618458383139",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-switch-between-several-eufy-scales-1618458383139",
+    "content_type": "text/html",
+    "source_sha256": "b7f37b0b0a61e2d18f44cd7067436ad5af1d47f3cd27aa5c5963182f2af0fbf8",
+    "source_bytes": 287992,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1912",
+    "title": "How do I switch between several eufy scales?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have previously added a scale in the app, you can add others in the same way. <span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">You can do this by going into the Eufy app and selecting the eufy Care Devices tab &gt; More icon &gt; Settings &gt; Add device.</span> The app will automatically connect to the nearest scale that&#39;s turned on.</span></span></span></span></span></span></span><br> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need any further assistance, please contact </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>",
+    "content_text": "If you have previously added a scale in the app, you can add others in the same way. You can do this by going into the Eufy app and selecting the eufy Care Devices tab > More icon > Settings > Add device. The app will automatically connect to the nearest scale that's turned on.\nIf you need any further assistance, please contact us.",
+    "view_count": 2103,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:27:27",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

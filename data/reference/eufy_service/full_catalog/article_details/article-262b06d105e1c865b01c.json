@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-262b06d105e1c865b01c",
+  "fetched_at_utc": "2026-09-27T12:15:33.716494+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-to-do-if-the-EufyLife-App-shows-an-incorrect-pin-or-passkey",
+    "resolved_url": "https://service.eufy.com/article-description/What-to-do-if-the-EufyLife-App-shows-an-incorrect-pin-or-passkey",
+    "content_type": "text/html",
+    "source_sha256": "445f8aaaef53797b45c490da8671863d59d6c1bf866b84b0486e2dad1db8c2fc",
+    "source_bytes": 290801,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1903",
+    "title": "What to do if the Eufy App shows \"incorrect pin or passkey\"?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Eufy Smart Scale is connected to the phone via the Eufy App. Users do not have to pair the scale from their smartphone&#39;s Bluetooth menu, but only need to turn on Bluetooth on the phone, open the app, and add the device on the settings page on the Eufy App to pair (make sure to stand on the scale when pairing).</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Once the Bluetooth signal on the scale is detected by the users&#39; phone, the scale and the phone will be connected successfully. If you get an error message stating &quot;incorrect pin or passkey&quot; when pairing, please try the following and see whether they help:</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">1. Reboot your phone, if your phone&#39;s Bluetooth keeps on failing to connect to the scale, please try another phone if possible.</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">2. Reinstall batteries, and then turn the scale on.</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">3. Please remove this scale from your account (click &quot;Remove Device&quot; via the settings page in your Eufy App) then re-pair this scale if you have successfully paired it with your device before.</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">4. Enter the Eufy App and Add Device for searching the scale. Make sure that your scale also turns on (You can step on the scale when pairing).</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">5. Normally the Bluetooth icon on the LED blinks, showing that it tries to pair. Then it became solid, showing a successful connection and your App also should show the &quot;Connected&quot; status.</span></p>",
+    "content_text": "Eufy Smart Scale is connected to the phone via the Eufy App. Users do not have to pair the scale from their smartphone's Bluetooth menu, but only need to turn on Bluetooth on the phone, open the app, and add the device on the settings page on the Eufy App to pair (make sure to stand on the scale when pairing).\nOnce the Bluetooth signal on the scale is detected by the users' phone, the scale and the phone will be connected successfully. If you get an error message stating \"incorrect pin or passkey\" when pairing, please try the following and see whether they help:\n1. Reboot your phone, if your phone's Bluetooth keeps on failing to connect to the scale, please try another phone if possible.\n2. Reinstall batteries, and then turn the scale on.\n3. Please remove this scale from your account (click \"Remove Device\" via the settings page in your Eufy App) then re-pair this scale if you have successfully paired it with your device before.\n4. Enter the Eufy App and Add Device for searching the scale. Make sure that your scale also turns on (You can step on the scale when pairing).\n5. Normally the Bluetooth icon on the LED blinks, showing that it tries to pair. Then it became solid, showing a successful connection and your App also should show the \"Connected\" status.",
+    "view_count": 4772,
+    "like_count": 1,
+    "last_published_at": "2024-12-25 03:27:05",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

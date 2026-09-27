@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-54e87e2783378cd883fb",
+  "fetched_at_utc": "2026-09-27T12:19:56.416121+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Smart-Scale-A1-display-shows-0-0kg",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Smart-Scale-A1-display-shows-0-0kg",
+    "content_type": "text/html",
+    "source_sha256": "b6821d582f82cb7dfa34b7f7f745dfcde2f8cb2092b190222b83c8eda7a8a66e",
+    "source_bytes": 262461,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1918",
+    "title": "What should I do if my Smart Scale A1  display shows 0.0kg?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the Smart Scale A1 is powered on but the display shows 0.0kg, please be aware that this issue can be resolved by replacing the </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">alkaline batteries</span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Smart Scale A1, please don&#39;t hesitate to contact</span></span></span></span></span></span><a href=\"https://support.eufy.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span>",
+    "content_text": "If the Smart Scale A1 is powered on but the display shows 0.0kg, please be aware that this issue can be resolved by replacing the alkaline batteries.\nIf you have any further questions regarding the Smart Scale A1, please don't hesitate to contact us for assistance.",
+    "view_count": 1453,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:49",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8b0ae2d638c19a4186bd",
+  "fetched_at_utc": "2026-09-27T12:24:46.467765+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-mount-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-mount-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "a5c7ae6e7bb2f34bb8c685778268501449b4ff1a2f5b8aebcc7c2f97b4a94e07",
+    "source_bytes": 263197,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1733",
+    "title": "How do I mount the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Smart Display E10 can be mounted using the following methods:</span></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Wall Mount: Utilize the wall mounting bracket to install the Smart Display E10.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Tabletop: Utilize the base bracket of the Smart Display E10 or the kickstand located on the rear of the device.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The Smart Display E10 can be mounted using the following methods:\nWall Mount: Utilize the wall mounting bracket to install the Smart Display E10.\nTabletop: Utilize the base bracket of the Smart Display E10 or the kickstand located on the rear of the device.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1155,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 07:36:12",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a3b4f619337e9bf6bd25",
+  "fetched_at_utc": "2026-09-27T12:27:20.247718+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Signal-Strength-of-the-4G-Starlight-Camera-Affect-Battery-Life",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Signal-Strength-of-the-4G-Starlight-Camera-Affect-Battery-Life",
+    "content_type": "text/html",
+    "source_sha256": "b0def1d3316348a22e25fa3c7008ff19e466bcc219e9d9868bc2a2aabcb2af6d",
+    "source_bytes": 275477,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2749",
+    "title": "Does the Signal Strength of the 4G LTE Camera Affect Battery Life?",
+    "content_html": "<div style=\"list-style-type: decimal;\">\n<ol start=\"1\"><li><span style=\"font-size: 16px;\">If the camera signal strength is higher than -95 dBm (4 bars), it will not affect the camera&#39;s battery life.</span></li><li><span style=\"font-size: 16px;\">If the signal strength is between -95 dBm and -105 dBm (3-2 bars), it will decrease the camera&#39;s battery capacity to 84%.</span></li><li><span style=\"font-size: 16px;\">If the signal strength is between -105 dBm and -110 dBm (1 bar), it will decrease the camera&#39;s battery capacity to 74%.</span></li><li><span style=\"font-size: 16px;\">If the signal strength is lower than -110 dBm (1 bar), it will decrease the camera&#39;s battery capacity to 58%.</span></li></ol>\n<span style=\"font-size: 16px;\">Please note camera&#39;s signal strength (dBm) can be checked in the eufy app: Camera Settings&gt; General&gt; About Device&gt; Signal Strength.<br><br>If you have further questions regarding the battery life of your 4G LTE Camera, please contact <a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\">us</a> for assistance.</span></div>",
+    "content_text": "If the camera signal strength is higher than -95 dBm (4 bars), it will not affect the camera's battery life.\nIf the signal strength is between -95 dBm and -105 dBm (3-2 bars), it will decrease the camera's battery capacity to 84%.\nIf the signal strength is between -105 dBm and -110 dBm (1 bar), it will decrease the camera's battery capacity to 74%.\nIf the signal strength is lower than -110 dBm (1 bar), it will decrease the camera's battery capacity to 58%.\nPlease note camera's signal strength (dBm) can be checked in the eufy app: Camera Settings> General> About Device> Signal Strength.\nIf you have further questions regarding the battery life of your 4G LTE Camera, please contact us for assistance.",
+    "view_count": 2633,
+    "like_count": 1,
+    "last_published_at": "2026-08-17 13:02:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

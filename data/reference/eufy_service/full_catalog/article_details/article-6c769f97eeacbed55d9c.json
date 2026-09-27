@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6c769f97eeacbed55d9c",
+  "fetched_at_utc": "2026-09-27T12:22:09.425063+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-support-Alexa-and-Google-Voice-Assistant",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-support-Alexa-and-Google-Voice-Assistant",
+    "content_type": "text/html",
+    "source_sha256": "1e2a579bb3cd53e9eb90c1aca316314f8af1258f4a54af7289e6cef4b118078b",
+    "source_bytes": 276890,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4077",
+    "title": "Does eufy SmartDrop T8790 support Alexa and Google Voice Assistant?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. If you connect the SmartDrop with the Homebase 2, it can work with Alexa and Google Voice Assistant. </span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any questions, please contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Yes. If you connect the SmartDrop with the Homebase 2, it can work with Alexa and Google Voice Assistant.\nIf you have any questions, please contact us for further assistance.",
+    "view_count": 1122,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:39:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

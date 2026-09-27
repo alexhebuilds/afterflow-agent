@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ef0e6c8b0352e0bd5f5b",
+  "fetched_at_utc": "2026-09-27T12:36:01.196073+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-is-dust-coming-out-of-the-HomeVac-H11-while-in-use-1617431328950",
+    "resolved_url": "https://service.eufy.com/article-description/Why-is-dust-coming-out-of-the-HomeVac-H11-while-in-use-1617431328950",
+    "content_type": "text/html",
+    "source_sha256": "621f82e9282a961c76a0d79006da2442e1a0d7f810715bd04588306a793ba086",
+    "source_bytes": 272778,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11379",
+    "title": "Why is dust coming out of the HomeVac H11/H11 Pure while in-use?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. The dust collector might be broken. Inspect the dust collector for any physical damage.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. The filter may not be properly inserted. Double-check that the filter is properly aligned in the dust collector.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">3. The sections of the HomeVac may not be assembled correctly. Ensure that all sections of the HomeVac (main body and dust collector) are aligned and in-place. </span></span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need further help, please contact </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">eufy support</span></span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span></span></p>",
+    "content_text": "1. The dust collector might be broken. Inspect the dust collector for any physical damage.\n2. The filter may not be properly inserted. Double-check that the filter is properly aligned in the dust collector.\n3. The sections of the HomeVac may not be assembled correctly. Ensure that all sections of the HomeVac (main body and dust collector) are aligned and in-place.\nIf you need further help, please contact eufy support.",
+    "view_count": 957,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:33:55",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

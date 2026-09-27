@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-48d3007452360e9b7e6b",
+  "fetched_at_utc": "2026-09-27T12:18:51.071812+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-power-supply-for-the-Indoor-Floor-Lamp-What-is-the-voltage-and-power",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-power-supply-for-the-Indoor-Floor-Lamp-What-is-the-voltage-and-power",
+    "content_type": "text/html",
+    "source_sha256": "26a7e0b46e4276b79bbd9e0249f12f6354488b72d07b235f573bb3787e324cb2",
+    "source_bytes": 262880,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1394",
+    "title": "What is the power supply for the Indoor Floor Lamp? What is the voltage and power?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The device is powered by corded electric, the power adapter input is </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">120V AC ~, 50/60Hz</span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for US standards, and</span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> 100-240V AC ~, 50/60Hz</span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for EU, UK, and Australia, the output is </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">24v, 1A, 24W.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "The device is powered by corded electric, the power adapter input is 120V AC ~, 50/60Hz for US standards, and 100-240V AC ~, 50/60Hz for EU, UK, and Australia, the output is 24v, 1A, 24W.\nIf you have any other questions, please don't hesitate to contact us for further assistance.",
+    "view_count": 784,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:36:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

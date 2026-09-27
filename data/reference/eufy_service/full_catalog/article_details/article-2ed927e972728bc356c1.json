@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2ed927e972728bc356c1",
+  "fetched_at_utc": "2026-09-27T12:16:15.924061+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-create-a-new-passcode-on-my-Smart-Lock-C30",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-create-a-new-passcode-on-my-Smart-Lock-C30",
+    "content_type": "text/html",
+    "source_sha256": "496398b0d58b1563c65a3d1381a49fb5b81b18785c077059bca44412a06b9a23",
+    "source_bytes": 264677,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1688",
+    "title": "How do I create a new passcode on my Smart Lock C30?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">To create a new passcode on your Smart Lock C30, please follow the steps below:</span></span></span></span></span></span></p>\n\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Launch the app on your smartphone.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Go to your Smart Lock C30’s main screen and connect to your lock.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tap &quot;Manage Access&quot; at the bottom right corner of the screen.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tap &quot;Add Access&quot; and follow the instructions to add new passcodes for your family and friends.</span></span></span></span></span></span></li></ol>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Smart Lock C30, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "To create a new passcode on your Smart Lock C30, please follow the steps below:\nLaunch the app on your smartphone.\nGo to your Smart Lock C30’s main screen and connect to your lock.\nTap \"Manage Access\" at the bottom right corner of the screen.\nTap \"Add Access\" and follow the instructions to add new passcodes for your family and friends.\nIf you have any further questions regarding the Smart Lock C30, please don't hesitate to contact us for assistance.",
+    "view_count": 5144,
+    "like_count": 2,
+    "last_published_at": "2025-04-08 08:30:49",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

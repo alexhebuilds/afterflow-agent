@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0f7afb8f94e54a80bfa3",
+  "fetched_at_utc": "2026-09-27T12:14:00.351600+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-HomeBase-2-support-universal-voltage",
+    "resolved_url": "https://service.eufy.com/article-description/Does-HomeBase-2-support-universal-voltage",
+    "content_type": "text/html",
+    "source_sha256": "f90d4133344b872b42899996d215d695c43c0879abe3eb339cfc76fd8cd31dd3",
+    "source_bytes": 291661,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3906",
+    "title": "Does HomeBase 2 support universal voltage?",
+    "content_html": "<span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span></span><br><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The AC adapter for the HomeBase supports <b>100V to 240V</b>. </span></span></span></span></span></span></span><br><br><a href=\"https://anker.force.com/s/article/eufyCam-2-FAQ\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tell me more </span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">about eufyCam 2 FAQ.</span></span></span></span></span></span></span></span>",
+    "content_text": "Yes.\nThe AC adapter for the HomeBase supports 100V to 240V.\nTell me more about eufyCam 2 FAQ.",
+    "view_count": 10704,
+    "like_count": 3,
+    "last_published_at": "2021-11-04 08:57:03",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

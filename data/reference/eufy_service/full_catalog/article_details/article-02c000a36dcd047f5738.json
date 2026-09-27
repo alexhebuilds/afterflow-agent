@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-02c000a36dcd047f5738",
+  "fetched_at_utc": "2026-09-27T12:12:58.009602+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-PoE-NVR-Security-System-work-with-HomeBase-2-and-HomeBase-3",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-PoE-NVR-Security-System-work-with-HomeBase-2-and-HomeBase-3",
+    "content_type": "text/html",
+    "source_sha256": "05eb5ce5af7bf4d0b935e3d5f1b0c43a8cbdfff95f87faa7fe35309c0f1f564f",
+    "source_bytes": 278669,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "636",
+    "title": "Does the PoE NVR Security System work with HomeBase 2 and HomeBase 3?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">No. The PoE NVR Security System does not work with HomeBase 2 and HomeBase 3.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the PoE NVR Security System, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "No. The PoE NVR Security System does not work with HomeBase 2 and HomeBase 3.\nIf you have any other questions about the PoE NVR Security System, please don't hesitate to contact us for further assistance.",
+    "view_count": 3093,
+    "like_count": 1,
+    "last_published_at": "2025-07-02 10:17:09",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

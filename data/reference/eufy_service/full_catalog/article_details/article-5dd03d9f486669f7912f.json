@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5dd03d9f486669f7912f",
+  "fetched_at_utc": "2026-09-27T12:20:41.466598+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/My-family-and-I-want-to-use-this-scale-with-different-phones-and-accounts-Is-it-possible-that-the-measurement-syncs-to-the-correct-phone-and-account-automatically-1618458383141",
+    "resolved_url": "https://service.eufy.com/article-description/My-family-and-I-want-to-use-this-scale-with-different-phones-and-accounts-Is-it-possible-that-the-measurement-syncs-to-the-correct-phone-and-account-automatically-1618458383141",
+    "content_type": "text/html",
+    "source_sha256": "95c31df68f90dfcbfb16b2dcea95f60a6d7fecf5eb7ecda2f0630b0cfd54ef6e",
+    "source_bytes": 277803,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11264",
+    "title": "Is it possible to sync the measurement to the correct phone and account automatically when the smart scale(T9140/T9146/T9147) is binded to multi accounts?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, the measurements will be recorded to the currently connected account and phone.</span></span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> In this case, we recommend that the user open the app first to ensure a &quot;Connected&quot; status.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The scale can only connect to one eufy account at a time. When the other user tries to connect the scale to his phone, you will need to disconnect the Bluetooth on your phone or exit and close your Eufy app if the scale is currently connected to your phone. </span></span></span></span></span></span></span></p>",
+    "content_text": "No, the measurements will be recorded to the currently connected account and phone. In this case, we recommend that the user open the app first to ensure a \"Connected\" status.\nThe scale can only connect to one eufy account at a time. When the other user tries to connect the scale to his phone, you will need to disconnect the Bluetooth on your phone or exit and close your Eufy app if the scale is currently connected to your phone.",
+    "view_count": 5498,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 02:04:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

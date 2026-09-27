@@ -1,0 +1,518 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000007j2L6AAI",
+  "fetched_at_utc": "2026-09-27T12:11:13.889201+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000007j2L6AAI",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000007j2L6AAI",
+    "content_type": "text/html",
+    "source_sha256": "8075f59a62deabca3a38d9e51a08619c9cc96c712ebe3873ef8bec0277e0176d",
+    "source_bytes": 296026,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy HomeBase Professional S1",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000092Wt6&operationContext=CHATTER&contentId=05Te200000DL2CZ",
+    "id": "a08e2000007j2L6AAI"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-e15d221ec3d1061ee82e",
+        "resource_type": "download",
+        "title": "eufy HomeBase Professional S1 User Guide (T9000)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030026/en_US/000030026.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-11 04:20:46",
+        "last_published_at": null,
+        "view_count": 1708
+      },
+      {
+        "resource_id": "download-ccb0b6dbb37783e388d4",
+        "resource_type": "download",
+        "title": "eufy HomeBase Professional S1 Benutzerhandbuch (T9000)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000033111/en_US/000033111.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-30 04:04:59",
+        "last_published_at": null,
+        "view_count": 287
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-09a1b036b82baba3177d",
+        "resource_type": "article",
+        "article_id": "354",
+        "title": "The network requirements for eufy ExpertSecure System E10",
+        "url_name": "Eufy-ExpertSecure-System-and-Wi-Fi-Requirements",
+        "source_url": "https://service.eufy.com/article-description/Eufy-ExpertSecure-System-and-Wi-Fi-Requirements",
+        "view_count": 6622,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 06:51:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-355d8c0ee4e5698eaed3",
+        "resource_type": "article",
+        "article_id": "355",
+        "title": "What is the Difference Between Home Mode and Away Mode of eufy ExpertSecure System E10?",
+        "url_name": "What-is-the-Difference-Between-Home-Mode-and-Away-Mode",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-Difference-Between-Home-Mode-and-Away-Mode",
+        "view_count": 5064,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 06:52:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3963317a2b410e5357f4",
+        "resource_type": "article",
+        "article_id": "362",
+        "title": "eufy ExpertSecure System E10: Video Verification Explained",
+        "url_name": "eufy-ExpertSecure-System-Video-Verification-Explained",
+        "source_url": "https://service.eufy.com/article-description/eufy-ExpertSecure-System-Video-Verification-Explained",
+        "view_count": 1555,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 06:55:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04a8708c3a481ced1384",
+        "resource_type": "article",
+        "article_id": "351",
+        "title": "Eufy HomeBase Professional S1 Setup Guide on eufy App",
+        "url_name": "Eufy-HomeBase-Pro-In-App-Setup-Guide",
+        "source_url": "https://service.eufy.com/article-description/Eufy-HomeBase-Pro-In-App-Setup-Guide",
+        "view_count": 9493,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:03:49",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Manual_and_Download",
+            "category_label": "website > External_Manual_and_Download"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9a72c24f2fd765617291",
+        "resource_type": "article",
+        "article_id": "352",
+        "title": "5 Security Modes of eufy ExpertSecure System E10",
+        "url_name": "Introduction-of-each-Mode",
+        "source_url": "https://service.eufy.com/article-description/Introduction-of-each-Mode",
+        "view_count": 9389,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:08:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-459535faa370a3b5f8b8",
+        "resource_type": "article",
+        "article_id": "353",
+        "title": "How to Migrate Your Eufy Security System E10 to HomeBase Professional S1",
+        "url_name": "How-to-Migrate-Your-Eufy-Security-System-E10-to-HomeBase-Professional-S1",
+        "source_url": "https://service.eufy.com/article-description/How-to-Migrate-Your-Eufy-Security-System-E10-to-HomeBase-Professional-S1",
+        "view_count": 7465,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:11:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9197e4844abed2fea356",
+        "resource_type": "article",
+        "article_id": "359",
+        "title": "How to improve the connection between HomeBase Professional S1 and other devices?",
+        "url_name": "How-to-improve-the-connection-between-HomeBase-Professional-S1-and-other-devices",
+        "source_url": "https://service.eufy.com/article-description/How-to-improve-the-connection-between-HomeBase-Professional-S1-and-other-devices",
+        "view_count": 2560,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:41:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-03a3d955b8799a90f1ff",
+        "resource_type": "article",
+        "article_id": "356",
+        "title": "How to check the device firmware version of HomeBase Professional S1 and upgrade?",
+        "url_name": "How-to-check-the-device-firmware-version-of-HomeBase-Professional-S1-and-upgrade",
+        "source_url": "https://service.eufy.com/article-description/How-to-check-the-device-firmware-version-of-HomeBase-Professional-S1-and-upgrade",
+        "view_count": 4782,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:16:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-62a0eae98b9fc0bd0ad9",
+        "resource_type": "article",
+        "article_id": "358",
+        "title": "HomeBase Professional S1 Installation Guide",
+        "url_name": "HomeBase-Professional-S1-Installation-Guide",
+        "source_url": "https://service.eufy.com/article-description/HomeBase-Professional-S1-Installation-Guide",
+        "view_count": 3092,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:17:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-73daa9289ddd08a53ba8",
+        "resource_type": "article",
+        "article_id": "361",
+        "title": "HomeBase Professional S1 Back Up Battery",
+        "url_name": "HomeBase-Professional-S1-Back-Up-Battery",
+        "source_url": "https://service.eufy.com/article-description/HomeBase-Professional-S1-Back-Up-Battery",
+        "view_count": 1592,
+        "like_count": 1,
+        "last_published_at": "2026-01-27 06:23:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-72ba187b05e705de2dce",
+        "resource_type": "article",
+        "article_id": "349",
+        "title": "What eufy devices are compatible with HomeBase Professional S1?",
+        "url_name": "What-eufy-devices-are-compatible-with-HomeBase-Professional-S1",
+        "source_url": "https://service.eufy.com/article-description/What-eufy-devices-are-compatible-with-HomeBase-Professional-S1",
+        "view_count": 20737,
+        "like_count": 1,
+        "last_published_at": "2026-07-10 02:44:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-deeeb5df3f2cee6bf4e5",
+        "resource_type": "article",
+        "article_id": "350",
+        "title": "HomeBase Professional S1 Hard Drive Storage",
+        "url_name": "HomeBase-Professional-S1-Hard-Drive-Storage",
+        "source_url": "https://service.eufy.com/article-description/HomeBase-Professional-S1-Hard-Drive-Storage",
+        "view_count": 9722,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:16:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-838f461c2fa673cec73e",
+        "resource_type": "article",
+        "article_id": "360",
+        "title": "How to Cancel an Alarm That's Already in Progress",
+        "url_name": "How-to-Cancel-an-Alarm-That-s-Already-in-Progress",
+        "source_url": "https://service.eufy.com/article-description/How-to-Cancel-an-Alarm-That-s-Already-in-Progress",
+        "view_count": 2198,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:16:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2ab0ce7632a611e907a4",
+        "resource_type": "article",
+        "article_id": "357",
+        "title": "How do I add HomeBase Professional S1 in the eufy App?",
+        "url_name": "How-do-I-add-HomeBase-Pro-to-my-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-add-HomeBase-Pro-to-my-eufy-App",
+        "view_count": 4766,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:19:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9c6bea9b23830ec34abe",
+        "resource_type": "article",
+        "article_id": "27659",
+        "title": "How to cancel the basic plan of Homebase Professional S1?",
+        "url_name": "How-to-cancel-the-basic-plan-of-Homebase-Professional-S1",
+        "source_url": "https://service.eufy.com/article-description/How-to-cancel-the-basic-plan-of-Homebase-Professional-S1",
+        "view_count": 14,
+        "like_count": 1,
+        "last_published_at": "2026-09-23 03:43:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-1bcf2609a14bfc2de5f6",
+        "resource_type": "video",
+        "title": "How to Set Up and Install Smoke Alarm E10",
+        "url_name": "How-to-Set-Up-and-Install-Smoke-Alarm-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Up-and-Install-Smoke-Alarm-E10",
+        "video_url": "https://www.youtube.com/embed/NRzSh1CeuYs?si=rfcYbIy7BBtDspqh",
+        "thumbnail_url": "https://img.youtube.com/vi/NRzSh1CeuYs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1609,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "Up to 16 devices; Up to 34 sensors/accessories",
+        "property": "Device Quantity",
+        "id": "a09e2000006qDovAAE"
+      },
+      {
+        "value": "32GB eMMC, up to 16TB external hard drive (3.5-inch).",
+        "property": "Storage",
+        "id": "a09e2000006qDs9AAE"
+      },
+      {
+        "value": "96 Wh （rechargable）",
+        "property": "Battery Capacity",
+        "id": "a09e2000006q5rQAAQ"
+      },
+      {
+        "value": "220 mm ✖️ 121 mm ✖️ 170 mm",
+        "property": "Dimension",
+        "id": "a09e2000006q8EEAAY"
+      },
+      {
+        "value": "4*PoE Ports\r\n1*SATA Port\r\n1*HDMI\r\n4*USB （2*USB 2.0 + 2*USB Type C）\r\n1*WAN Port, RJ-45\r\n1*SIM card slot (supports 2 Nano SIM cards)\r\n1*DC Inport",
+        "property": "Interface",
+        "id": "a09e2000006pbDOAAY"
+      }
+    ]
+  }
+}

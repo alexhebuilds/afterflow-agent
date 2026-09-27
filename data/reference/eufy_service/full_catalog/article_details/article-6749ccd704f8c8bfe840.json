@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6749ccd704f8c8bfe840",
+  "fetched_at_utc": "2026-09-27T12:21:28.345045+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/The-light-on-S100-Wall-Light-Cam-fails-to-turn-on-when-the-camera-detects-events-in-the-daytime",
+    "resolved_url": "https://service.eufy.com/article-description/The-light-on-S100-Wall-Light-Cam-fails-to-turn-on-when-the-camera-detects-events-in-the-daytime",
+    "content_type": "text/html",
+    "source_sha256": "994fe9e2b02bdec7f026c47f84b435110d28998159335232dd8b505cefd8dc2e",
+    "source_bytes": 273256,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3182",
+    "title": "The light on S100 Wall Light Cam fails to turn on when the camera detects events in the daytime",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that the light on your S100 Wall Light Cam is designed to turn on only when the surrounding environment is dark. It is absolutely normal for the light not to turn on when the Wall Light Cam detects motion events in the daytime.</span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span>",
+    "content_text": "Please note that the light on your S100 Wall Light Cam is designed to turn on only when the surrounding environment is dark. It is absolutely normal for the light not to turn on when the Wall Light Cam detects motion events in the daytime.\nIf you have any further questions, please contact us for assistance.",
+    "view_count": 1321,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

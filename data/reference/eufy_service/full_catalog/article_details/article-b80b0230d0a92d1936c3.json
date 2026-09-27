@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b80b0230d0a92d1936c3",
+  "fetched_at_utc": "2026-09-27T12:29:10.446960+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-order-a-rubber-strip-for-my-Robovac",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-order-a-rubber-strip-for-my-Robovac",
+    "content_type": "text/html",
+    "source_sha256": "9b8e35c268379a0d9f6ebe9e85fcfec2faedc5d51ae3cc841f34bce57c989103",
+    "source_bytes": 297673,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3064",
+    "title": "How to order a rubber strip for my RoboVac?",
+    "content_html": "<p style=\"line-height: 2.4;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note rubber strips for rolling brush guards are consumable parts, so they need to be regularly replaced depending on their frequency.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 2.4;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You click the link below to order the rubber strip:</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 2.4;\"><a href=\"https://us.eufylife.com/collections/robovac-accessory/products/t2927011\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">https://us.eufylife.com/collections/robovac-accessory/products/t2927011</span></span></span></span></span></span></span></span></a></p>\n \n\n<p style=\"line-height: 2.4;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need further assistance, please </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">email eufy support</span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>",
+    "content_text": "Please note rubber strips for rolling brush guards are consumable parts, so they need to be regularly replaced depending on their frequency.\nYou click the link below to order the rubber strip:\nhttps://us.eufylife.com/collections/robovac-accessory/products/t2927011\nIf you need further assistance, please email eufy support.",
+    "view_count": 1742,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 02:06:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

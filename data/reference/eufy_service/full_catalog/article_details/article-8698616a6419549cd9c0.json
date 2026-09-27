@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8698616a6419549cd9c0",
+  "fetched_at_utc": "2026-09-27T12:24:25.340549+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-Why-Is-There-a-Delay-After-Scanning-the-QR-Code-on-My-Smart-Lock",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-Why-Is-There-a-Delay-After-Scanning-the-QR-Code-on-My-Smart-Lock",
+    "content_type": "text/html",
+    "source_sha256": "a68b1d0fdeceeb093426eda7770abd04fd3216bc223e49d0c880c3bd238c6cf0",
+    "source_bytes": 264299,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1594",
+    "title": "Smart Lock C34/E30: Why Is There a Delay After Scanning the QR Code on My Smart Lock?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">After scanning the QR code on your Smart Lock C34/E30, you may notice a brief delay before the setup process continues.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Reason for the Delay</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The app must first connect to the eufy server to verify the device’s serial number and MAC address. These details are securely stored on the server to ensure device authenticity and proper registration.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">This verification step is essential for:</span></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Confirming the device is genuine.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Ensuring the correct device is being added to your account.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">Preventing unauthorized setup of unregistered or tampered devices.</span></p>\n</li></ul>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Once the verification is complete, the setup process will automatically continue.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "After scanning the QR code on your Smart Lock C34/E30, you may notice a brief delay before the setup process continues.\nReason for the Delay\nThe app must first connect to the eufy server to verify the device’s serial number and MAC address. These details are securely stored on the server to ensure device authenticity and proper registration.\nThis verification step is essential for:\nConfirming the device is genuine.\nEnsuring the correct device is being added to your account.\nPreventing unauthorized setup of unregistered or tampered devices.\nOnce the verification is complete, the setup process will automatically continue.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 335,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 06:44:03",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

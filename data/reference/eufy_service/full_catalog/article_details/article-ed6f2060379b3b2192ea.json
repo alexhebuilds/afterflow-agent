@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ed6f2060379b3b2192ea",
+  "fetched_at_utc": "2026-09-27T12:35:51.070874+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-schedule-different-Security-modes-for-my-eufyCam-S3-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-schedule-different-Security-modes-for-my-eufyCam-S3-Pro",
+    "content_type": "text/html",
+    "source_sha256": "98d51dcfbb00a439752a19672620f9763d127be235d11b4dfae4edb0dafa26f9",
+    "source_bytes": 279355,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1351",
+    "title": "How do I schedule different Security modes for my eufyCam S3 Pro?",
+    "content_html": "<p style=\"line-height: 1.656;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please follow the steps below to add a schedule with different Security modes:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Launch the eufy app on your smartphone/tablet.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Select the Security tab.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Select the gear wheel icon in the Schedule box.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Click the“+” icon in the upper right corner to add a new schedule.</span></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></p>\n<p style=\"line-height: 1.656;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Schedule feature currently supports up to three custom modes. Please note that the remaining blank periods will be set to Disarmed mode by default. Additionally, if different modes overlap the same period, the new mode will replace the previous mode.</span></p>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><br></span><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the eufyCam S3 Pro, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Please follow the steps below to add a schedule with different Security modes:\nLaunch the eufy app on your smartphone/tablet.\nSelect the Security tab.\nSelect the gear wheel icon in the Schedule box.\nClick the“+” icon in the upper right corner to add a new schedule.\nThe Schedule feature currently supports up to three custom modes. Please note that the remaining blank periods will be set to Disarmed mode by default. Additionally, if different modes overlap the same period, the new mode will replace the previous mode.\nIf you have any other questions regarding the eufyCam S3 Pro, please don't hesitate to contact us for further assistance.",
+    "view_count": 3240,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

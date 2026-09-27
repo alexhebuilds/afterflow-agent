@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fba2cf643df6fa7b7359",
+  "fetched_at_utc": "2026-09-27T12:37:08.733850+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-is-dust-coming-out-of-my-HomeVac-S11-while-in-use",
+    "resolved_url": "https://service.eufy.com/article-description/Why-is-dust-coming-out-of-my-HomeVac-S11-while-in-use",
+    "content_type": "text/html",
+    "source_sha256": "1d423693900143571176363b7a791b216b0398ff322824433c3c47b73a89e257",
+    "source_bytes": 273795,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11337",
+    "title": "Why is dust coming out of my HomeVac S11 while in use?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It might be caused by the following:</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. The dust collector might be broken. Inspect the dust collector for any physical damage.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. The filter may not be properly inserted. Double-check that the filter is properly aligned in the dust collector.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">3. The sections of the HomeVac may not be assembled correctly. Ensure that all sections of the HomeVac (main body, handheld body, and dust collector) are aligned and in place.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">4. Try using the HomeVac on high-power.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "It might be caused by the following:\n1. The dust collector might be broken. Inspect the dust collector for any physical damage.\n2. The filter may not be properly inserted. Double-check that the filter is properly aligned in the dust collector.\n3. The sections of the HomeVac may not be assembled correctly. Ensure that all sections of the HomeVac (main body, handheld body, and dust collector) are aligned and in place.\n4. Try using the HomeVac on high-power.",
+    "view_count": 1012,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 03:23:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

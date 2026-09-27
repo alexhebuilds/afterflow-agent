@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4104378e68f797b704f9",
+  "fetched_at_utc": "2026-09-27T12:18:05.062512+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Where-is-HomeVac-S11-best-used-1617431327443",
+    "resolved_url": "https://service.eufy.com/article-description/Where-is-HomeVac-S11-best-used-1617431327443",
+    "content_type": "text/html",
+    "source_sha256": "77ae650eca07164ef53c69ec12987a3acb867fff2301585d43d3715117bad52b",
+    "source_bytes": 268320,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11341",
+    "title": "Where is HomeVac S11 best used?",
+    "content_html": "HomeVac S11 performs best when used indoors, on dry surfaces, bare floors, and carpets with short and firm textures.<br><br>It is not recommended to use HomeVac on thick or plush carpets. Switch to the handheld mode by attaching the accessories after removing the floor brush and metal hose.<br><br>Attachments can be used for cleaning your sofa, bed, ceiling, and stairs.",
+    "content_text": "HomeVac S11 performs best when used indoors, on dry surfaces, bare floors, and carpets with short and firm textures.\nIt is not recommended to use HomeVac on thick or plush carpets. Switch to the handheld mode by attaching the accessories after removing the floor brush and metal hose.\nAttachments can be used for cleaning your sofa, bed, ceiling, and stairs.",
+    "view_count": 938,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:16:33",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

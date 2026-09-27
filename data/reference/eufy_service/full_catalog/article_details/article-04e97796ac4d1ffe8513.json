@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-04e97796ac4d1ffe8513",
+  "fetched_at_utc": "2026-09-27T12:13:08.340195+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-watch-remote-videos-when-I-am-not-at-home",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-watch-remote-videos-when-I-am-not-at-home",
+    "content_type": "text/html",
+    "source_sha256": "a759719a2bf95b43a131c26530931c4db0884ca8312ee01ed3bd24b4174f0cfe",
+    "source_bytes": 295212,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2315",
+    "title": "Can I watch remote videos when I am not at home?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span></span><br><br><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufy App helps you keep an eye on things and stay connected to your eufy products anywhere you have an internet connection.<br><br>For instance, with the eufy App, you can get instant notifications when someone drops by you. Taping the notification, you will see the Live View or History events on your mobile phone.<br><br>Tell me more about </span></span></span></span></span></span></span><a href=\"https://service.eufy.com/article-description/Setting-Up-Notifications-on-Your-Phone-for-eufy-Devices\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Setting Up Notifications on Your Phone for eufy Devices</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "Yes.\nThe eufy App helps you keep an eye on things and stay connected to your eufy products anywhere you have an internet connection.\nFor instance, with the eufy App, you can get instant notifications when someone drops by you. Taping the notification, you will see the Live View or History events on your mobile phone.\nTell me more about Setting Up Notifications on Your Phone for eufy Devices.",
+    "view_count": 27473,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 10:20:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

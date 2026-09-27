@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-467a72541286416175be",
+  "fetched_at_utc": "2026-09-27T12:18:37.213842+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-hard-wire-the-battery-doorbell",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-hard-wire-the-battery-doorbell",
+    "content_type": "text/html",
+    "source_sha256": "be8b599cf1fd7f37fb02a8c9befe2d954418b2d27f8427dc1ee5605dde338bdd",
+    "source_bytes": 284596,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11136",
+    "title": "Can I hard-wire the 2K battery doorbell?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span></span></span><br><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The 2K battery doorbell can be hardwired to existing doorbell wires for continuous charging. Please make sure the voltage is 8-24V AC, 10VA or above. </span></span></span></span></span></span></span></span><br> </p>\n<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tell me more about </span></span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Hardwire-Your-2K-Battery-Doorbell-for-Continuous-Charging-1617357656298\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Hardwire Your 2K Battery Doorbell for Continuous Charging</span></span></span></span></span></span></a><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span></span>",
+    "content_text": "Yes.\nThe 2K battery doorbell can be hardwired to existing doorbell wires for continuous charging. Please make sure the voltage is 8-24V AC, 10VA or above.\nTell me more about Hardwire Your 2K Battery Doorbell for Continuous Charging.",
+    "view_count": 34376,
+    "like_count": 6,
+    "last_published_at": "2022-10-28 04:07:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

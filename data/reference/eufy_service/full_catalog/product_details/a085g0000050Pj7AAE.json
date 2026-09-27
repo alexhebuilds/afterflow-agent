@@ -1,0 +1,3121 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g0000050Pj7AAE",
+  "fetched_at_utc": "2026-09-27T12:08:47.378040+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g0000050Pj7AAE",
+    "resolved_url": "https://service.eufy.com/product-description/a085g0000050Pj7AAE",
+    "content_type": "text/html",
+    "source_sha256": "52835374b7c0467529e643926bd211753a099688463dc55862ab74df863e064a",
+    "source_bytes": 370439,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Indoor Cam S350",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000FRWrB&operationContext=CHATTER&contentId=05T5g00000pEAAT",
+    "id": "a085g0000050Pj7AAE"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-cbddad0da0a8fd7aab96",
+        "resource_type": "download",
+        "title": "【T8416】【Indoor Cam S350】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000015522/en_US/000015522.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-30 04:03:56",
+        "last_published_at": null,
+        "view_count": 855
+      },
+      {
+        "resource_id": "download-9ce7233c9147055a53ba",
+        "resource_type": "download",
+        "title": "T8416_Indoor Cam S350_INT_QSG",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028552/en_US/000028552.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-30 06:48:40",
+        "last_published_at": null,
+        "view_count": 1248
+      },
+      {
+        "resource_id": "download-78fef2f596e780c2f1f2",
+        "resource_type": "download",
+        "title": "T8416_QSG_DA",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024192/en_US/000024192.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-01-15 09:28:47",
+        "last_published_at": null,
+        "view_count": 632
+      },
+      {
+        "resource_id": "download-fc30e07b1136800eea2b",
+        "resource_type": "download",
+        "title": "T8416_QSG_FI",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024193/en_US/000024193.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-01-15 09:30:08",
+        "last_published_at": null,
+        "view_count": 655
+      },
+      {
+        "resource_id": "download-d250934771462a228703",
+        "resource_type": "download",
+        "title": "T8416_QSG_NO",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024194/en_US/000024194.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-01-15 09:31:32",
+        "last_published_at": null,
+        "view_count": 633
+      },
+      {
+        "resource_id": "download-f7e65528ee842ceb3ab8",
+        "resource_type": "download",
+        "title": "T8416_QSG_SV",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024195/en_US/000024195.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-01-15 09:33:08",
+        "last_published_at": null,
+        "view_count": 685
+      },
+      {
+        "resource_id": "download-7a14a581b202159571d9",
+        "resource_type": "download",
+        "title": "Indoor Cam S350 User Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000014549/en_US/000014549.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:44:46",
+        "last_published_at": null,
+        "view_count": 29586
+      },
+      {
+        "resource_id": "download-23f8b24454ea2211a613",
+        "resource_type": "download",
+        "title": "Indoor_Cam_S350_QSG_EU",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000013774/en_US/000013774.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:39:03",
+        "last_published_at": null,
+        "view_count": 2007
+      },
+      {
+        "resource_id": "download-0b610e2b74b9deeb04fd",
+        "resource_type": "download",
+        "title": "Indoor_Cam_S350_QSG_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000013756/en_US/000013756.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:12:40",
+        "last_published_at": null,
+        "view_count": 2639
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-124640bf2792a0cdce2c",
+        "resource_type": "article",
+        "article_id": "2333",
+        "title": "What will happen if there’s a power outage for wired security cameras?",
+        "url_name": "What-will-happen-if-there-s-a-power-outage-for-wired-security-cameras",
+        "source_url": "https://service.eufy.com/article-description/What-will-happen-if-there-s-a-power-outage-for-wired-security-cameras",
+        "view_count": 8959,
+        "like_count": 3,
+        "last_published_at": "2021-11-04 08:24:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a8a2c6189790c0eb3656",
+        "resource_type": "article",
+        "article_id": "2329",
+        "title": "Will my data be stolen if the device is being stolen?",
+        "url_name": "Will-my-data-be-stolen-if-the-device-is-being-stolen",
+        "source_url": "https://service.eufy.com/article-description/Will-my-data-be-stolen-if-the-device-is-being-stolen",
+        "view_count": 10992,
+        "like_count": 4,
+        "last_published_at": "2021-11-04 08:46:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_privacy_policy",
+            "category_label": "website > Internal_privacy_policy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_privacy_policy",
+            "category_label": "website > External_privacy_policy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Privacy_related",
+            "category_label": "app > Eufy_Security_Privacy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-93a2b2c6229835801c3b",
+        "resource_type": "article",
+        "article_id": "2342",
+        "title": "Why the shared account can’t view the Daily Security Report?",
+        "url_name": "Why-the-shared-account-can-t-view-the-Daily-Security-Report",
+        "source_url": "https://service.eufy.com/article-description/Why-the-shared-account-can-t-view-the-Daily-Security-Report",
+        "view_count": 2496,
+        "like_count": 1,
+        "last_published_at": "2022-03-01 09:00:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2a3d4a80aa7481df2d65",
+        "resource_type": "article",
+        "article_id": "2317",
+        "title": "How to Delete Your eufy Account",
+        "url_name": "How-to-Delete-Your-eufy-Account",
+        "source_url": "https://service.eufy.com/article-description/How-to-Delete-Your-eufy-Account",
+        "view_count": 26048,
+        "like_count": 1,
+        "last_published_at": "2026-06-24 02:51:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d8b5e2791d0d1cee319e",
+        "resource_type": "article",
+        "article_id": "1052",
+        "title": "Can I add second security devices to the same eufy account?",
+        "url_name": "Can-I-add-second-security-devices-to-the-same-eufy-account",
+        "source_url": "https://service.eufy.com/article-description/Can-I-add-second-security-devices-to-the-same-eufy-account",
+        "view_count": 39038,
+        "like_count": 1,
+        "last_published_at": "2026-06-24 02:55:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f72ec490c51635ddbfad",
+        "resource_type": "article",
+        "article_id": "2297",
+        "title": "Sign up for A eufy Account",
+        "url_name": "Sign-up-for-A-eufy-Account",
+        "source_url": "https://service.eufy.com/article-description/Sign-up-for-A-eufy-Account",
+        "view_count": 154709,
+        "like_count": 1,
+        "last_published_at": "2026-06-24 09:29:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-393a1a94b0e3a733d344",
+        "resource_type": "article",
+        "article_id": "2304",
+        "title": "Add and Switch Between Multiple eufy Accounts",
+        "url_name": "Add-and-Switch-Between-Multiple-eufy-Accounts",
+        "source_url": "https://service.eufy.com/article-description/Add-and-Switch-Between-Multiple-eufy-Accounts",
+        "view_count": 84321,
+        "like_count": 1,
+        "last_published_at": "2026-06-24 10:03:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ffa6059b954a4602a9fa",
+        "resource_type": "article",
+        "article_id": "1050",
+        "title": "Failed to Scan the QR Code on the eufy Device",
+        "url_name": "Failed-to-Scan-the-QR-Code-on-the-eufy-Device",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Scan-the-QR-Code-on-the-eufy-Device",
+        "view_count": 39510,
+        "like_count": 1,
+        "last_published_at": "2026-07-08 06:31:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a0bd500821a86e562ff1",
+        "resource_type": "article",
+        "article_id": "2301",
+        "title": "How to Clear Storage on eufy Device",
+        "url_name": "How-to-Clear-Storage-on-eufy-Device",
+        "source_url": "https://service.eufy.com/article-description/How-to-Clear-Storage-on-eufy-Device",
+        "view_count": 104683,
+        "like_count": 1,
+        "last_published_at": "2026-07-09 06:42:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cb46cf928f8527e2c433",
+        "resource_type": "article",
+        "article_id": "2313",
+        "title": "How to View Event History In eufy App",
+        "url_name": "How-to-View-Event-History-In-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-View-Event-History-In-eufy-App",
+        "view_count": 50234,
+        "like_count": 1,
+        "last_published_at": "2026-07-09 06:44:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7d7179c146d0d6af4ebd",
+        "resource_type": "article",
+        "article_id": "1054",
+        "title": "Manual Video Recording in eufy App",
+        "url_name": "Manual-Video-Recording-in-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Manual-Video-Recording-in-eufy-App",
+        "view_count": 32444,
+        "like_count": 1,
+        "last_published_at": "2026-07-09 06:46:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c0aa4a0be7ba28399b09",
+        "resource_type": "article",
+        "article_id": "1043",
+        "title": "Unable to Watch Live View When Away From eufy Video Devices",
+        "url_name": "Unable-to-Watch-Live-View-When-Away-From-eufy-Video-Devices",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-Watch-Live-View-When-Away-From-eufy-Video-Devices",
+        "view_count": 62732,
+        "like_count": 1,
+        "last_published_at": "2026-07-09 06:23:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f272e2b15404e979f63",
+        "resource_type": "article",
+        "article_id": "2319",
+        "title": "Will the motion detection on eufy video devices work behind glass or windows?",
+        "url_name": "Will-the-motion-detection-on-eufy-video-devices-work-behind-glass-or-windows",
+        "source_url": "https://service.eufy.com/article-description/Will-the-motion-detection-on-eufy-video-devices-work-behind-glass-or-windows",
+        "view_count": 20236,
+        "like_count": 1,
+        "last_published_at": "2026-07-10 07:27:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Motion",
+            "category_label": "app > Eufy_Security_Motion"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0a6b81782b5c6d042362",
+        "resource_type": "article",
+        "article_id": "2771",
+        "title": "Utilizing the Quickly View Favorite Areas Feature in the eufy App",
+        "url_name": "Utilizing-the-Quickly-View-Favorite-Areas-Feature-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Utilizing-the-Quickly-View-Favorite-Areas-Feature-in-the-eufy-App",
+        "view_count": 6702,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 04:28:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Recording",
+            "category_label": "app > Eufy_Security_Recording"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3cb81c72e3c44a9c6a2f",
+        "resource_type": "article",
+        "article_id": "2453",
+        "title": "Can I paint my eufy cameras and doorbells?",
+        "url_name": "Can-I-paint-my-eufy-cameras-and-doorbells",
+        "source_url": "https://service.eufy.com/article-description/Can-I-paint-my-eufy-cameras-and-doorbells",
+        "view_count": 3002,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 03:02:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3b5aa0daf8ef42ee7df6",
+        "resource_type": "article",
+        "article_id": "2344",
+        "title": "Does eufy system support AI?",
+        "url_name": "Does-eufy-system-support-AI",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-system-support-AI",
+        "view_count": 2097,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 03:26:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_AI",
+            "category_label": "app > Eufy_Security_AI"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-21945e7f31fb51b4fccc",
+        "resource_type": "article",
+        "article_id": "2310",
+        "title": "Can eufy devices support 5GHz Wi-Fi?",
+        "url_name": "Can-eufy-devices-support-5GHz-Wi-Fi",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-devices-support-5GHz-Wi-Fi",
+        "view_count": 54967,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 03:28:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6db44caad5c968a5ec33",
+        "resource_type": "article",
+        "article_id": "1046",
+        "title": "Can I share my eufy device with my family?",
+        "url_name": "Can-I-share-my-eufy-device-with-my-family",
+        "source_url": "https://service.eufy.com/article-description/Can-I-share-my-eufy-device-with-my-family",
+        "view_count": 50917,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 04:11:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0c62cc42d6479a691f03",
+        "resource_type": "article",
+        "article_id": "1049",
+        "title": "Cross-Camera Tracking Function Compatibility",
+        "url_name": "Cross-Camera-Tracking-Function-Compatibility",
+        "source_url": "https://service.eufy.com/article-description/Cross-Camera-Tracking-Function-Compatibility",
+        "view_count": 41055,
+        "like_count": 1,
+        "last_published_at": "2026-07-15 02:24:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-675fa5692e307231f466",
+        "resource_type": "article",
+        "article_id": "2325",
+        "title": "What is the minimum wifi upload speed for eufy devices?",
+        "url_name": "What-is-the-minimum-wifi-upload-speed-for-eufy-devices",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-minimum-wifi-upload-speed-for-eufy-devices",
+        "view_count": 12416,
+        "like_count": 1,
+        "last_published_at": "2026-07-15 08:12:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-44d39c6e5e7b45bfc218",
+        "resource_type": "article",
+        "article_id": "2334",
+        "title": "Unable to Play Livestream on eufy Indoor Cam",
+        "url_name": "Unable-to-Play-Livestream-on-eufy-Indoor-Cam",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-Play-Livestream-on-eufy-Indoor-Cam",
+        "view_count": 7580,
+        "like_count": 1,
+        "last_published_at": "2026-07-16 03:38:20",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Streaming",
+            "category_label": "app > Eufy_Security_Streaming"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ae4def1ecaae8be24edf",
+        "resource_type": "article",
+        "article_id": "1062",
+        "title": "The Differences Between \"Guest\" and \"Admin\" Access in eufy App",
+        "url_name": "The-Differences-Between-Guest-and-Admin-Access-in-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/The-Differences-Between-Guest-and-Admin-Access-in-eufy-App",
+        "view_count": 14906,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 09:54:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Sharing_related",
+            "category_label": "app > Eufy_Security_Sharing_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8552b874fd59a64333e8",
+        "resource_type": "article",
+        "article_id": "2328",
+        "title": "What is the difference between “Share Home” and “Share Device” in the eufy app v4.0?",
+        "url_name": "What-is-the-difference-between-Share-Home-and-Share-Device-in-the-eufy-app-v4-0",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-difference-between-Share-Home-and-Share-Device-in-the-eufy-app-v4-0",
+        "view_count": 11028,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:12:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-df979f8f4738e382b5e7",
+        "resource_type": "article",
+        "article_id": "2764",
+        "title": "eufy Device’s Sound Detection Working Logic",
+        "url_name": "eufy-Device-s-Sound-Detection-Working-Logic",
+        "source_url": "https://service.eufy.com/article-description/eufy-Device-s-Sound-Detection-Working-Logic",
+        "view_count": 22490,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:21:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-285b71922aaa01d87048",
+        "resource_type": "article",
+        "article_id": "1053",
+        "title": "What if the Local Storage Format Process Failed on eufy Devices",
+        "url_name": "What-if-the-Local-Storage-Format-Process-Failed-on-eufy-Devices",
+        "source_url": "https://service.eufy.com/article-description/What-if-the-Local-Storage-Format-Process-Failed-on-eufy-Devices",
+        "view_count": 35935,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:23:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Storage",
+            "category_label": "app > Eufy_Security_Storage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eab8ff114cc63fd8ab3d",
+        "resource_type": "article",
+        "article_id": "1066",
+        "title": "eufy Device’s Motion Detection Working Logic",
+        "url_name": "eufy-Device-s-Motion-Detection-Working-Logic",
+        "source_url": "https://service.eufy.com/article-description/eufy-Device-s-Motion-Detection-Working-Logic",
+        "view_count": 13418,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:28:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Motion",
+            "category_label": "app > Eufy_Security_Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-084ae23e6996e701adde",
+        "resource_type": "article",
+        "article_id": "1086",
+        "title": "What is the Resolution of eufy Cloud Videos?",
+        "url_name": "What-is-the-Resolution-of-eufy-Cloud-Videos",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-Resolution-of-eufy-Cloud-Videos",
+        "view_count": 1844,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:31:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-38083c7ee9121e174018",
+        "resource_type": "article",
+        "article_id": "2345",
+        "title": "How to Troubleshoot Error Codes for eufy Devices",
+        "url_name": "How-to-Troubleshoot-Error-Codes-for-eufy-Devices",
+        "source_url": "https://service.eufy.com/article-description/How-to-Troubleshoot-Error-Codes-for-eufy-Devices",
+        "view_count": 499,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:34:21",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0aef7080e0ce1621f216",
+        "resource_type": "article",
+        "article_id": "2330",
+        "title": "Can I save 24/7 recording in my cloud backup for eufy devices?",
+        "url_name": "Can-I-save-24-7-recording-in-my-cloud-storage-for-eufy-devices",
+        "source_url": "https://service.eufy.com/article-description/Can-I-save-24-7-recording-in-my-cloud-storage-for-eufy-devices",
+        "view_count": 10446,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:36:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-85d1fb597319e35e98bc",
+        "resource_type": "article",
+        "article_id": "2331",
+        "title": "What if I Failed to Set Up eufy Account",
+        "url_name": "What-if-I-Failed-to-Set-Up-eufy-Account",
+        "source_url": "https://service.eufy.com/article-description/What-if-I-Failed-to-Set-Up-eufy-Account",
+        "view_count": 9105,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 01:36:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a3d951e968e6ca5ee3af",
+        "resource_type": "article",
+        "article_id": "2768",
+        "title": "Understanding Dual-Band Wi-Fi 6 on eufy Devices",
+        "url_name": "Understanding-Dual-Band-Wi-Fi-6-on-eufy-Devices",
+        "source_url": "https://service.eufy.com/article-description/Understanding-Dual-Band-Wi-Fi-6-on-eufy-Devices",
+        "view_count": 10821,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 02:44:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-82f54bb9c58655340638",
+        "resource_type": "article",
+        "article_id": "2769",
+        "title": "Exploring the Auto-Cruise Function in the eufy App",
+        "url_name": "Exploring-the-Auto-Cruise-Function-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Exploring-the-Auto-Cruise-Function-in-the-eufy-App",
+        "view_count": 8879,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 02:45:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a0d9819c456947674a4e",
+        "resource_type": "article",
+        "article_id": "2762",
+        "title": "Understanding and Using the Privacy Mode in the eufy App",
+        "url_name": "Understanding-and-Using-the-Privacy-Mode-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Understanding-and-Using-the-Privacy-Mode-in-the-eufy-App",
+        "view_count": 30127,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 02:50:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Privacy_related",
+            "category_label": "app > Eufy_Security_Privacy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ed3c9dc579bb8a9de33c",
+        "resource_type": "article",
+        "article_id": "2337",
+        "title": "Do I need to install different Apps for different eufy devices?",
+        "url_name": "Do-I-need-to-install-different-Apps-for-different-eufy-devices",
+        "source_url": "https://service.eufy.com/article-description/Do-I-need-to-install-different-Apps-for-different-eufy-devices",
+        "view_count": 6658,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 03:01:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-07aa2015d482734372d4",
+        "resource_type": "article",
+        "article_id": "2307",
+        "title": "What is the difference between 1080p and 2K resolution?",
+        "url_name": "What-is-the-difference-between-1080p-and-2K-resolution",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-difference-between-1080p-and-2K-resolution",
+        "view_count": 71854,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:08:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-63c5cd559eaf56798fe5",
+        "resource_type": "article",
+        "article_id": "2322",
+        "title": "How to Set Static IP for Network Attached Storage (NAS)",
+        "url_name": "How-to-Set-Static-IP-for-Network-Attached-Storage-NAS",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Static-IP-for-Network-Attached-Storage-NAS",
+        "view_count": 16184,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 08:48:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Smart_Intergrations",
+            "category_label": "app > Eufy_Security_Smart_Intergrations"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-11382b8de6b4b042f25b",
+        "resource_type": "article",
+        "article_id": "1051",
+        "title": "There Is a Delay When Receiving eufy Pop up Notifications",
+        "url_name": "There-Is-a-Delay-When-Receiving-eufy-Pop-up-Notifications",
+        "source_url": "https://service.eufy.com/article-description/There-Is-a-Delay-When-Receiving-eufy-Pop-up-Notifications",
+        "view_count": 39327,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 09:03:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e7f63be25caefa4d8cff",
+        "resource_type": "article",
+        "article_id": "2308",
+        "title": "Do I need to subscribe to a cloud backup plan to record video?",
+        "url_name": "Do-I-need-to-subscribe-to-a-cloud-storage-plan-to-record-video",
+        "source_url": "https://service.eufy.com/article-description/Do-I-need-to-subscribe-to-a-cloud-storage-plan-to-record-video",
+        "view_count": 61404,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 10:27:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8dfd13f4376053626e97",
+        "resource_type": "article",
+        "article_id": "1060",
+        "title": "How can I delete videos that aren't needed?",
+        "url_name": "How-can-I-delete-videos-that-aren-t-needed",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-delete-videos-that-aren-t-needed",
+        "view_count": 16305,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 09:19:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04e97796ac4d1ffe8513",
+        "resource_type": "article",
+        "article_id": "2315",
+        "title": "Can I watch remote videos when I am not at home?",
+        "url_name": "Can-I-watch-remote-videos-when-I-am-not-at-home",
+        "source_url": "https://service.eufy.com/article-description/Can-I-watch-remote-videos-when-I-am-not-at-home",
+        "view_count": 27473,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 10:20:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5e8a21ead84851c212c2",
+        "resource_type": "article",
+        "article_id": "2570",
+        "title": "Unlock the Power of eufy: Ensuring Account Security",
+        "url_name": "Unlock-the-Power-of-eufy-Ensuring-Account-Security",
+        "source_url": "https://service.eufy.com/article-description/Unlock-the-Power-of-eufy-Ensuring-Account-Security",
+        "view_count": 6439,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:33:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Privacy_related",
+            "category_label": "app > Eufy_Security_Privacy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-100e667d1f4c2509d4c8",
+        "resource_type": "article",
+        "article_id": "2336",
+        "title": "Understanding the eufy App's Login Password Protection Mechanism",
+        "url_name": "Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "view_count": 7241,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:51:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7b2e7211fb4f4d8352c9",
+        "resource_type": "article",
+        "article_id": "2772",
+        "title": "Harnessing the Power of Smart A.I. Tracking in the eufy App",
+        "url_name": "Harnessing-the-Power-of-Smart-A-I-Tracking-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Harnessing-the-Power-of-Smart-A-I-Tracking-in-the-eufy-App",
+        "view_count": 5058,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:53:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fc5101a7f55d71e23424",
+        "resource_type": "article",
+        "article_id": "2300",
+        "title": "How to Set Up Schedules for eufy Devices",
+        "url_name": "How-to-Set-Up-Schedules-for-eufy-Devices",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Up-Schedules-for-eufy-Devices",
+        "view_count": 106370,
+        "like_count": 1,
+        "last_published_at": "2026-08-27 03:26:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Security",
+            "category_label": "app > Eufy_Security_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-de2d0a787b3351763f3c",
+        "resource_type": "article",
+        "article_id": "1079",
+        "title": "Troubleshooting for Miss Trigger of eufy Cameras",
+        "url_name": "Troubleshooting-for-Miss-Trigger-of-eufy-Cameras",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-for-Miss-Trigger-of-eufy-Cameras",
+        "view_count": 5468,
+        "like_count": 1,
+        "last_published_at": "2026-08-27 03:55:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Motion",
+            "category_label": "app > Eufy_Security_Motion"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ab7e67e9480cb9aecd20",
+        "resource_type": "article",
+        "article_id": "2339",
+        "title": "How Does P2P Work for eufy App",
+        "url_name": "How-Does-P2P-Work-for-eufySecurity-App",
+        "source_url": "https://service.eufy.com/article-description/How-Does-P2P-Work-for-eufySecurity-App",
+        "view_count": 5900,
+        "like_count": 1,
+        "last_published_at": "2024-12-24 07:02:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-687224ed4bc816385815",
+        "resource_type": "article",
+        "article_id": "2641",
+        "title": "What will happen when I set an Activity Zone?",
+        "url_name": "What-will-happen-when-I-set-an-Activity-Zone1",
+        "source_url": "https://service.eufy.com/article-description/What-will-happen-when-I-set-an-Activity-Zone1",
+        "view_count": 5230,
+        "like_count": 1,
+        "last_published_at": "2024-12-25 09:26:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Motion",
+            "category_label": "app > Eufy_Security_Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bc3f8c15936c27ffae4c",
+        "resource_type": "article",
+        "article_id": "2320",
+        "title": "How do I locate the serial number of my device in the eufy app?",
+        "url_name": "How-do-I-locate-the-serial-number-of-my-device-in-the-eufy-Security-app",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-locate-the-serial-number-of-my-device-in-the-eufy-Security-app",
+        "view_count": 19387,
+        "like_count": 1,
+        "last_published_at": "2024-12-25 11:51:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5d9e09b09389f1e4c826",
+        "resource_type": "article",
+        "article_id": "1061",
+        "title": "Night Vision Images Too Dark",
+        "url_name": "Night-Vision-Images-Too-Dark",
+        "source_url": "https://service.eufy.com/article-description/Night-Vision-Images-Too-Dark",
+        "view_count": 15495,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Recording",
+            "category_label": "app > Eufy_Security_Recording"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40771a76e8746afe558b",
+        "resource_type": "article",
+        "article_id": "2766",
+        "title": "Indoor Cam S350 FAQ",
+        "url_name": "Indoor-Cam-S350-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Indoor-Cam-S350-FAQ",
+        "view_count": 21380,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fb5316204aa75301303e",
+        "resource_type": "article",
+        "article_id": "1058",
+        "title": "eufy US Official Website Order FAQ",
+        "url_name": "eufy-US-Official-Website-Order-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-US-Official-Website-Order-FAQ",
+        "view_count": 17286,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0087cf99a4636ebd9a0f",
+        "resource_type": "article",
+        "article_id": "1064",
+        "title": "Night Vision Image Quality is Poor",
+        "url_name": "Night-Vision-Image-Quality-is-Poor",
+        "source_url": "https://service.eufy.com/article-description/Night-Vision-Image-Quality-is-Poor",
+        "view_count": 14035,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Recording",
+            "category_label": "app > Eufy_Security_Recording"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ce121073a5210988d0d4",
+        "resource_type": "article",
+        "article_id": "2773",
+        "title": "Understanding the Indoor Cam S350 Pan and Tilt",
+        "url_name": "Understanding-the-Indoor-Cam-S350-Pan-and-Tilt",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-Indoor-Cam-S350-Pan-and-Tilt",
+        "view_count": 4480,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:55:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a073f12ea698964c4715",
+        "resource_type": "article",
+        "article_id": "2774",
+        "title": "What's in the Box of the Indoor Cam S350",
+        "url_name": "What-s-in-the-Box-of-the-Indoor-Cam-S350",
+        "source_url": "https://service.eufy.com/article-description/What-s-in-the-Box-of-the-Indoor-Cam-S350",
+        "view_count": 2348,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-efc85be4eef3fca270bc",
+        "resource_type": "article",
+        "article_id": "2763",
+        "title": "Understanding SD Card Storage for Continuous Video Recording",
+        "url_name": "Understanding-SD-Card-Storage-for-Continuous-Video-Recording",
+        "source_url": "https://service.eufy.com/article-description/Understanding-SD-Card-Storage-for-Continuous-Video-Recording",
+        "view_count": 22780,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Storage",
+            "category_label": "app > Eufy_Security_Storage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3da16474e33b330b71e5",
+        "resource_type": "article",
+        "article_id": "2775",
+        "title": "Exploring the Dual Camera Lens of the Indoor Cam S350",
+        "url_name": "Exploring-the-Dual-Camera-Lens-of-the-Indoor-Cam-S350",
+        "source_url": "https://service.eufy.com/article-description/Exploring-the-Dual-Camera-Lens-of-the-Indoor-Cam-S350",
+        "view_count": 1954,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9b3cea3bd8789ba47cc9",
+        "resource_type": "article",
+        "article_id": "2776",
+        "title": "Where Is the QR Code Located on the Indoor Cam S350?",
+        "url_name": "Where-Is-the-QR-Code-Located-on-the-Indoor-Cam-S350",
+        "source_url": "https://service.eufy.com/article-description/Where-Is-the-QR-Code-Located-on-the-Indoor-Cam-S350",
+        "view_count": 1429,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2021dc8bd93e4492bf25",
+        "resource_type": "article",
+        "article_id": "2767",
+        "title": "A Step-by-Step Guide to Installing Your Indoor Cam S350",
+        "url_name": "A-Step-by-Step-Guide-to-Installing-Your-Indoor-Cam-S350",
+        "source_url": "https://service.eufy.com/article-description/A-Step-by-Step-Guide-to-Installing-Your-Indoor-Cam-S350",
+        "view_count": 11511,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f11ca4a63fad285451b6",
+        "resource_type": "article",
+        "article_id": "2765",
+        "title": "Introducing the Indoor Cam S350",
+        "url_name": "Introducing-the-Indoor-Cam-S350",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Indoor-Cam-S350",
+        "view_count": 22451,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-edbf8a7109ded44c55e0",
+        "resource_type": "article",
+        "article_id": "2318",
+        "title": "Method to Power eufy Indoor Cam",
+        "url_name": "Method-to-Power-eufy-Indoor-Cam",
+        "source_url": "https://service.eufy.com/article-description/Method-to-Power-eufy-Indoor-Cam",
+        "view_count": 21819,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Changing",
+            "category_label": "app > Eufy_Security_Changing"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4e016e8932eedbdd78d0",
+        "resource_type": "article",
+        "article_id": "2770",
+        "title": "My eufy Indoor Cam Cannot Power On",
+        "url_name": "My-eufy-Indoor-Cam-Cannot-Power-On",
+        "source_url": "https://service.eufy.com/article-description/My-eufy-Indoor-Cam-Cannot-Power-On",
+        "view_count": 7624,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-827b209fa167fa5c0302",
+        "resource_type": "article",
+        "article_id": "2326",
+        "title": "Failed to Add eufy Indoor Cam via Bluetooth",
+        "url_name": "Failed-to-Add-eufy-Indoor-Cam-via-Bluetooth",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Add-eufy-Indoor-Cam-via-Bluetooth",
+        "view_count": 12191,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1090b9e9eba719a3f27d",
+        "resource_type": "article",
+        "article_id": "1083",
+        "title": "Unable to View Video Streaming When Using Mobile Data on iOS Devices",
+        "url_name": "Unable-to-View-Video-Streaming-When-Using-Mobile-Data-on-iOS-Devices",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-View-Video-Streaming-When-Using-Mobile-Data-on-iOS-Devices",
+        "view_count": 2429,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Streaming",
+            "category_label": "app > Eufy_Security_Streaming"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8c6c42f379f08f03b796",
+        "resource_type": "article",
+        "article_id": "1041",
+        "title": "eufy Warranty Policy",
+        "url_name": "eufy-Warranty-Policy",
+        "source_url": "https://service.eufy.com/article-description/eufy-Warranty-Policy",
+        "view_count": 79260,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:27:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40794500a2845c943a0f",
+        "resource_type": "article",
+        "article_id": "1045",
+        "title": "How to contact a Human Customer Service Representative?",
+        "url_name": "How-to-contact-a-Human-Customer-Service-Representative",
+        "source_url": "https://service.eufy.com/article-description/How-to-contact-a-Human-Customer-Service-Representative",
+        "view_count": 54383,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:43:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0d2625cc8c9515a19bd1",
+        "resource_type": "article",
+        "article_id": "2343",
+        "title": "California Privacy Notice",
+        "url_name": "California-Privacy-Notice-1617357656354",
+        "source_url": "https://service.eufy.com/article-description/California-Privacy-Notice-1617357656354",
+        "view_count": 2358,
+        "like_count": 1,
+        "last_published_at": "2024-12-06 07:18:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_privacy_policy",
+            "category_label": "website > Internal_privacy_policy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_privacy_policy",
+            "category_label": "website > External_privacy_policy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Privacy_related",
+            "category_label": "app > Eufy_Security_Privacy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65264,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-a957d54319eb82ac9c7a",
+        "resource_type": "video",
+        "title": "How Do I Connect My eufy Cameras with Amazon Alexa",
+        "url_name": "How-Do-I-Connect-My-eufy-Cameras-with-Amazon-Alexa",
+        "source_url": "https://service.eufy.com/article-description/How-Do-I-Connect-My-eufy-Cameras-with-Amazon-Alexa",
+        "video_url": "https://www.youtube.com/embed/_G4sgn8x9xo",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220628_144717_new1.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 50943,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Smart_Intergrations",
+            "category_label": "app > Eufy_Security_Smart_Intergrations"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-abc422a6ca16f0b2ede7",
+        "resource_type": "video",
+        "title": "How Do I Connect My eufy Cameras to the Google Assistant App",
+        "url_name": "How-Do-I-Connect-My-eufy-Cameras-to-the-Google-Assistant-App",
+        "source_url": "https://service.eufy.com/article-description/How-Do-I-Connect-My-eufy-Cameras-to-the-Google-Assistant-App",
+        "video_url": "https://www.youtube.com/embed/Bv7KcbMTte8",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_104245_n5.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 18748,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-fa7d1f634b0f53430c93",
+        "resource_type": "video",
+        "title": "eufy App Functions",
+        "url_name": "eufy-App-Functions",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Functions",
+        "video_url": "https://www.youtube.com/embed/8u780zR5NBg",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_104247_n2.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 27000,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-6cdcb003d9a36f94cd0c",
+        "resource_type": "video",
+        "title": "How to Schedule Your eufy Devices",
+        "url_name": "How-to-Schedule-Your-eufy-Devices",
+        "source_url": "https://service.eufy.com/article-description/How-to-Schedule-Your-eufy-Devices",
+        "video_url": "https://www.youtube.com/embed/bwdEcIQvt0c",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_120547_n15.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 17007,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-b3b6ffb233414c8ac76e",
+        "resource_type": "video",
+        "title": "How to Use NAS to Control eufy Products",
+        "url_name": "How-to-Use-NAS-to-Control-eufy-Products",
+        "source_url": "https://service.eufy.com/article-description/How-to-Use-NAS-to-Control-eufy-Products",
+        "video_url": "https://www.youtube.com/embed/Lv9xYpanWEM",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_104246_n3.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 16183,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-cc1f8378be49bd5ded56",
+        "resource_type": "video",
+        "title": "How to Share Account Access of eufySecurity Devices",
+        "url_name": "How-to-Share-Account-Access",
+        "source_url": "https://service.eufy.com/article-description/How-to-Share-Account-Access",
+        "video_url": "https://www.youtube.com/embed/9hud3LBu6JM",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_120548_n16.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 27627,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-ee24350a80261fa0d994",
+        "resource_type": "video",
+        "title": "How to Turn On / Off the Snooze Feature",
+        "url_name": "How-to-Turn-On-Off-the-Snooze-Feature",
+        "source_url": "https://service.eufy.com/article-description/How-to-Turn-On-Off-the-Snooze-Feature",
+        "video_url": "https://www.youtube.com/embed/Y62CfMH-j6E",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_120548_n17.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 9484,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

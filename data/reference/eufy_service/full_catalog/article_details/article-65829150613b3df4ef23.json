@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-65829150613b3df4ef23",
+  "fetched_at_utc": "2026-09-27T12:21:14.959484+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-SoloCams-support-Geofencing-on-eufySecurity-App",
+    "resolved_url": "https://service.eufy.com/article-description/Do-SoloCams-support-Geofencing-on-eufySecurity-App",
+    "content_type": "text/html",
+    "source_sha256": "8b342ce611d06739e2255a3d8c8f83fa588413a73771dfe0f967f1de675b5420",
+    "source_bytes": 283791,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2852",
+    "title": "Do SoloCams support Geofencing on eufy App?",
+    "content_html": "<p><span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Not yet. SoloCams do not support geofencing on eufy App.</span></span></span></span></span><span style=\"font-family: Arial;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"display: none;\"> </span></p>",
+    "content_text": "Not yet. SoloCams do not support geofencing on eufy App.",
+    "view_count": 3345,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 06:57:02",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

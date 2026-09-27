@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-344ddf4c03d6a99939c7",
+  "fetched_at_utc": "2026-09-27T12:16:54.168164+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-Device-Firmware-App-Version-Update-Records-Consolidation",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-Device-Firmware-App-Version-Update-Records-Consolidation",
+    "content_type": "text/html",
+    "source_sha256": "52aa7fb7751917e91efe112e5c99291ae41a40eb1735678b47263c1b89f21900",
+    "source_bytes": 296435,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2838",
+    "title": "eufy Device Firmware & App Version Update Records Consolidation",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">On the eufySecurity community forum, we have posted a list of </span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Firmware &amp; App Version Update Records.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Here is the link for your reference: </span></span></span></span></span></span><a href=\"https://communitysecurity.eufylife.com/t/firmware-app-version-update-records-consolidation/463839\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">https://communitysecurity.eufylife.com/t/firmware-app-version-update-records-consolidation/463839</span></span></span></span></span></span></a></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the above link cannot meet your needs, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span>",
+    "content_text": "On the eufySecurity community forum, we have posted a list of Firmware & App Version Update Records.\nHere is the link for your reference: https://communitysecurity.eufylife.com/t/firmware-app-version-update-records-consolidation/463839\nIf the above link cannot meet your needs, please contact us for further assistance.",
+    "view_count": 56960,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 03:34:13",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

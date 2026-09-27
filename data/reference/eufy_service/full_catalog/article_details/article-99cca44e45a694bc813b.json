@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-99cca44e45a694bc813b",
+  "fetched_at_utc": "2026-09-27T12:26:10.683761+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-create-activity-zone-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-create-activity-zone-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "91ac4128432ff6bb1dbccb6b80b022f31fd834f772e63df7d31dde19b560dbf9",
+    "source_bytes": 292054,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10970",
+    "title": "How can I create activity zone on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #333333;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can add activity zones or delete activity zones on Home App. Once you create an activity zone, you will be alerted when motion is detected in the zone. Click</span></span></span></span></span></span></span><a href=\"https://support.apple.com/en-hk/guide/iphone/iph7bc5df9d9/ios\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span></a><a href=\"https://support.apple.com/en-hk/guide/iphone/iph7bc5df9d9/ios\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">here</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #333333;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> to learn how to add activity zones step by step.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #333333;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 274px;\"><span style=\"height: 549px;\"><img height=\"549\" src=\"https://lh3.googleusercontent.com/PO9fWCuuVZGOYWv2-2M6YmpVeXPaeq5HUjGfV5IHZkQBzdMe2vlPzlV1CbgJT7vg-gmfD_Ps_yjc7r9gz22Gs0sciKIowvxMYbP1KVPbs4VWZ9QzMLf9TskKHkvXfoGY6qP2MgmyqqddpVA-iIftRRMLc2te67WVtx_ZPdCXcRcHuwmrPXP2IiyNIoArxQ\" width=\"274\"></img></span></span></span></span></span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "You can add activity zones or delete activity zones on Home App. Once you create an activity zone, you will be alerted when motion is detected in the zone. Click here to learn how to add activity zones step by step.",
+    "view_count": 5600,
+    "like_count": 1,
+    "last_published_at": "2023-01-05 08:08:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

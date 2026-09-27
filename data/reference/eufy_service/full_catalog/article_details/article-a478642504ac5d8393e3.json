@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a478642504ac5d8393e3",
+  "fetched_at_utc": "2026-09-27T12:27:24.815869+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-Outdoor-Pathway-Lights-E10-Where-can-I-install-the-device",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-Outdoor-Pathway-Lights-E10-Where-can-I-install-the-device",
+    "content_type": "text/html",
+    "source_sha256": "9d9e6ffda58d1316c4fdaa6d5233ccd09b0281214e20b60e85e3c4feffb3652f",
+    "source_bytes": 259052,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1424",
+    "title": "eufy Outdoor Pathway Lights E10: Where can I install the device?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Outdoor Pathway Lights E10 is designed to be installed on soft soil grounds.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the Outdoor Pathway Lights E10, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "The Outdoor Pathway Lights E10 is designed to be installed on soft soil grounds.\nIf you have any other questions regarding the Outdoor Pathway Lights E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 786,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:37:55",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

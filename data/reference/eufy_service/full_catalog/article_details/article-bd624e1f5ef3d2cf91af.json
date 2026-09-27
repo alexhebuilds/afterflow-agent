@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-bd624e1f5ef3d2cf91af",
+  "fetched_at_utc": "2026-09-27T12:29:33.195589+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-input-voltage-of-HomeVac-H11",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-input-voltage-of-HomeVac-H11",
+    "content_type": "text/html",
+    "source_sha256": "2d6759a5676eeae367fe6f90b0578d6d7c432c7b5840cc011308f9378711f40c",
+    "source_bytes": 265722,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11374",
+    "title": "What is the input voltage of HomeVac H11/H11 Pure?",
+    "content_html": "5V2A input is better,The smaller the current, the longer the charging time.",
+    "content_text": "5V2A input is better,The smaller the current, the longer the charging time.",
+    "view_count": 1060,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:46:24",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

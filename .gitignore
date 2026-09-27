@@ -1,2 +1,23 @@
 .DS_Store
 .ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+backend/*.egg-info/
+
+# Node
+node_modules/
+dist/
+frontend/test-results/
+frontend/playwright-report/
+
+# Local configuration and runtime data
+.env
+.env.local
+backend/var/
+backend/data/*
+!backend/data/.gitkeep

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e9cfd9f31e4566c22dac",
+  "fetched_at_utc": "2026-09-27T12:35:33.241239+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Video-Doorbell-Dual-Wired-support-NAS-storage",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Video-Doorbell-Dual-Wired-support-NAS-storage",
+    "content_type": "text/html",
+    "source_sha256": "7bead5af308c56a1c41b219d2403c02bc0b8a3f764d5b9a9d0ac29eaf4459be1",
+    "source_bytes": 263739,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3756",
+    "title": "Does the Video Doorbell Dual (Wired) support NAS storage?",
+    "content_html": " \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The Video Doorbell Dual (Wired) doesn&#39;t support NAS storage at present. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions about the Video Doorbell Dual (Wired), please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "No. The Video Doorbell Dual (Wired) doesn't support NAS storage at present.\nIf there are any other questions about the Video Doorbell Dual (Wired), please contact us for further assistance.",
+    "view_count": 4366,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:38:28",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000007nIO1AAM",
+  "fetched_at_utc": "2026-09-27T12:11:18.648740+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000007nIO1AAM",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000007nIO1AAM",
+    "content_type": "text/html",
+    "source_sha256": "325ef3d5fbf74f48aaa301408f1c955512e5b085bd3cf2029a59283cc91aca73",
+    "source_bytes": 270288,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Entry Sensor E20",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088KBV&operationContext=CHATTER&contentId=05Te200000Bym7H",
+    "id": "a08e2000007nIO1AAM"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-f0227c14183e967fa8ac",
+        "resource_type": "download",
+        "title": "eufy Entry Sensor E20 Benutzerhandbuch (T90E0)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000033113/en_US/000033113.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-02-01 07:39:33",
+        "last_published_at": null,
+        "view_count": 275
+      },
+      {
+        "resource_id": "download-fcf92e27ee8cf9305095",
+        "resource_type": "download",
+        "title": "eufy Entry Sensor E20 User Guide (T90E0)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030030/en_US/000030030.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-20 09:14:14",
+        "last_published_at": null,
+        "view_count": 1520
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-5f193b350c8aba4883de",
+        "resource_type": "article",
+        "article_id": "369",
+        "title": "Sensor firmware upgrade (OTA)",
+        "url_name": "Sensor-firmware-upgrade-OTA",
+        "source_url": "https://service.eufy.com/article-description/Sensor-firmware-upgrade-OTA",
+        "view_count": 1631,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 06:40:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8e6aee9efac8086ebac5",
+        "resource_type": "article",
+        "article_id": "368",
+        "title": "How to test your sensors?",
+        "url_name": "How-to-test-your-sensors",
+        "source_url": "https://service.eufy.com/article-description/How-to-test-your-sensors",
+        "view_count": 2603,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 06:54:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0788979fc9366e21cd56",
+        "resource_type": "article",
+        "article_id": "367",
+        "title": "Trouble Shooting When a Sensor is not responding",
+        "url_name": "Trouble-Shooting-When-a-Sensor-is-not-responding",
+        "source_url": "https://service.eufy.com/article-description/Trouble-Shooting-When-a-Sensor-is-not-responding",
+        "view_count": 2665,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:44:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e52d08747b9d7a6d0455",
+        "resource_type": "article",
+        "article_id": "373",
+        "title": "How do I add an Entry Sensor E20 to my eufy App and test it?",
+        "url_name": "How-do-I-add-an-Entry-Sensor-E20-to-my-eufy-App-and-test-it",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-add-an-Entry-Sensor-E20-to-my-eufy-App-and-test-it",
+        "view_count": 3928,
+        "like_count": 1,
+        "last_published_at": "2025-12-31 07:19:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-bb5af34c229289673b65",
+        "resource_type": "video",
+        "title": "How to Set Up and Install Entry Sensor E20",
+        "url_name": "How-to-Set-Up-and-Install-Entry-Sensor-E20",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Up-and-Install-Entry-Sensor-E20",
+        "video_url": "https://www.youtube.com/embed/tlC-8jw0ruM?si=BwRDBv1A8s2bHkvl",
+        "thumbnail_url": "https://img.youtube.com/vi/tlC-8jw0ruM/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1533,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "73*38.62*21.6mm",
+        "property": "Dimension",
+        "id": "a09e2000006u7mXAAQ"
+      },
+      {
+        "value": "1.5 inch (3.81cm)",
+        "property": "Detection length",
+        "id": "a09e2000006u6QjAAI"
+      },
+      {
+        "value": "Right and Left side",
+        "property": "Detecting direction",
+        "id": "a09e2000006u7xpAAA"
+      },
+      {
+        "value": "0°C~50°C",
+        "property": "Working temperature",
+        "id": "a09e2000006u8InAAI"
+      }
+    ]
+  }
+}

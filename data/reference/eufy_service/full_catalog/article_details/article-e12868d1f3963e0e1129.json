@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e12868d1f3963e0e1129",
+  "fetched_at_utc": "2026-09-27T12:34:33.233659+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-a-self-empty-station-with-my-RoboVac-G40-or-G40-Hybrid",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-a-self-empty-station-with-my-RoboVac-G40-or-G40-Hybrid",
+    "content_type": "text/html",
+    "source_sha256": "7dd095231409ff95dcf8fe914e57e9e67d03b71030fe26c47803eba6f91b1b4d",
+    "source_bytes": 289106,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3068",
+    "title": "Can I use a Self-empty station with my RoboVac G40 or G40 Hybrid?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. eufy RoboVac G40 and G40 Hybrid both support using the Self-empty feature; however, please note that neither model comes with a self-empty station included. If you would like to utilize the Self-empty feature on your RoboVac G40 or G40 Hybrid, please simply purchase a self-empty station separately.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the self-empty station, please</span></span></span></span></span></span><a href=\"https://support.eufy.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">contact us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "Yes. eufy RoboVac G40 and G40 Hybrid both support using the Self-empty feature; however, please note that neither model comes with a self-empty station included. If you would like to utilize the Self-empty feature on your RoboVac G40 or G40 Hybrid, please simply purchase a self-empty station separately.\nIf you have any further questions regarding the self-empty station, please contact us for assistance.",
+    "view_count": 1165,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:05",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

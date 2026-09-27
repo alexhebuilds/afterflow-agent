@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6fdd9b073bc00a5da50b",
+  "fetched_at_utc": "2026-09-27T12:22:27.871090+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-eufyCam-S3-Pro-s-24-7-Snapshot-feature",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-eufyCam-S3-Pro-s-24-7-Snapshot-feature",
+    "content_type": "text/html",
+    "source_sha256": "a8e6bb103b68f605d4773bb8bd1e2fd9a57f8a58601bd0fea7358c99637c7637",
+    "source_bytes": 277915,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1333",
+    "title": "What is the eufyCam S3 Pro’s 24/7 Snapshot feature?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufyCam S3 Pro’s 24/7 Snapshot feature is designed to enable the camera to capture a series of continuous images throughout the day and at night.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Users can simply swipe through the timeline in the app to view the time-lapse snapshot images taken by the camera and see what happened between events.<br></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the eufyCam S3 Pro, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "The eufyCam S3 Pro’s 24/7 Snapshot feature is designed to enable the camera to capture a series of continuous images throughout the day and at night.\nUsers can simply swipe through the timeline in the app to view the time-lapse snapshot images taken by the camera and see what happened between events.\nIf you have any other questions regarding the eufyCam S3 Pro, please don't hesitate to contact us for further assistance.",
+    "view_count": 8279,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

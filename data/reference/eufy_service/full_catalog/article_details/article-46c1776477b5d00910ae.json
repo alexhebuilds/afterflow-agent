@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-46c1776477b5d00910ae",
+  "fetched_at_utc": "2026-09-27T12:18:38.504491+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-order-a-swivel-wheel-for-my-Robovac",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-order-a-swivel-wheel-for-my-Robovac",
+    "content_type": "text/html",
+    "source_sha256": "734391c559978d79c5f44acd35cf0115b3822cbb87222cb8fe6299b6c2fa19eb",
+    "source_bytes": 295150,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3048",
+    "title": "How to order a swivel wheel for my RoboVac?",
+    "content_html": "<span style=\"font-size: 16px;\">As for how to choose the correct accessory for your model, please follow the below steps.<br><br><b>1. Please check the model of your RoboVac on the bottom of the machine.<br>2. Choose the correct swivel wheel for your RoboVac model.</b></span><br><br><span style=\"font-size: 16px;\">For RoboVac 11S,11S PLUS,12,15C,15T,25C,30,30C,35C(11S series), </span><a href=\"https://us.eufylife.com/collections/robovac-accessory/products/t2108111-84\" target=\"_blank\"><span style=\"font-size: 16px;\">click here</span></a><span style=\"font-size: 16px;\">. </span><br><br><span style=\"font-size: 16px;\">For RoboVac 11S MAX,15C MAX,30C MAX, G10 Hybrid, G30, G30 Edge, G30 Verge, G30 Hybrid, G32 Pro, G20, and G20 Hybrid (Max and G10, G20, G30 series), </span><a href=\"https://us.eufylife.com/collections/robovac-accessory/products/t2126111-84\" target=\"_blank\"><span style=\"font-size: 16px;\">click here</span></a><span style=\"font-size: 16px;\">. <br><br>For RoboVac X8, X8 Hybrid, G35+, G40, G40 Hybrid, G40+, G40 Hybrid+</span><br><span style=\"font-size: 16px;\">(X8 series and G+, G40 series), </span><a href=\"https://us.eufy.com/products/t2261111-84\" target=\"_blank\"><span style=\"font-size: 16px;\">click here</span></a> <span style=\"font-size: 16px;\">. </span><br><br><br><span style=\"font-size: 16px;\">Here are the videos about replacing the swivel wheel for your reference. </span><br><a href=\"https://support.eufylife.com/s/article/How-to-Clean-Swivel-Wheel-1617359062181\" target=\"_blank\"><span style=\"font-size: 16px;\">For the 11S series</span></a><br><a href=\"https://support.eufylife.com/s/article/To-replace-the-swivel-wheel-for-the-Max-and-G-series\" target=\"_blank\"><span style=\"font-size: 16px;\">For the Max and G series</span></a><br><br><span style=\"font-size: 16px;\">If need further assistance, please <a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">email eufy support</a>.</span>",
+    "content_text": "As for how to choose the correct accessory for your model, please follow the below steps.\n1. Please check the model of your RoboVac on the bottom of the machine.\n2. Choose the correct swivel wheel for your RoboVac model.\nFor RoboVac 11S,11S PLUS,12,15C,15T,25C,30,30C,35C(11S series), click here.\nFor RoboVac 11S MAX,15C MAX,30C MAX, G10 Hybrid, G30, G30 Edge, G30 Verge, G30 Hybrid, G32 Pro, G20, and G20 Hybrid (Max and G10, G20, G30 series), click here.\nFor RoboVac X8, X8 Hybrid, G35+, G40, G40 Hybrid, G40+, G40 Hybrid+\n(X8 series and G+, G40 series), click here .\nHere are the videos about replacing the swivel wheel for your reference.\nFor the 11S series\nFor the Max and G series\nIf need further assistance, please email eufy support.",
+    "view_count": 5348,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 02:13:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-98c94daf4e5bd960b618",
+  "fetched_at_utc": "2026-09-27T12:26:04.828701+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-differentiate-between-human-and-dog",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-differentiate-between-human-and-dog",
+    "content_type": "text/html",
+    "source_sha256": "781be2ea41a526d9a13b4b5422edc1037b8e2f3abb065a2c6abf1934516a75f0",
+    "source_bytes": 260037,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4159",
+    "title": "Can eufy Pet Camera D605 differentiate between human and dog?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. eufy Pet Camera D605 is equipped with smart AI to differentiate between human and dog when it detects motion. The motion detection setting can be configured by going to Settings &gt; Motion Detection.</span></span></span></span></span></span>",
+    "content_text": "Yes. eufy Pet Camera D605 is equipped with smart AI to differentiate between human and dog when it detects motion. The motion detection setting can be configured by going to Settings > Motion Detection.",
+    "view_count": 1396,
+    "like_count": 1,
+    "last_published_at": "2022-05-24 02:24:24",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

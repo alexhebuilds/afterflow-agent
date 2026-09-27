@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c0bfde62b169890693f8",
+  "fetched_at_utc": "2026-09-27T12:29:49.180162+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-Does-Smart-Lock-Support-Amazon-Alexa-and-Google-Assistant",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-Does-Smart-Lock-Support-Amazon-Alexa-and-Google-Assistant",
+    "content_type": "text/html",
+    "source_sha256": "35e73e395237abb95838caaa09b8f284f2ed38de48041b2b2baba14d20a24c92",
+    "source_bytes": 260337,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1586",
+    "title": "Smart Lock C34/E30: Does Smart Lock Support Amazon Alexa and Google Assistant?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Yes, the Smart Lock C34/E30 is compatible with both Amazon Alexa and Google Assistant. This allows you to control the Smart Lock using voice commands and integrate it seamlessly into your smart home ecosystem.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "Yes, the Smart Lock C34/E30 is compatible with both Amazon Alexa and Google Assistant. This allows you to control the Smart Lock using voice commands and integrate it seamlessly into your smart home ecosystem.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 699,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 08:09:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

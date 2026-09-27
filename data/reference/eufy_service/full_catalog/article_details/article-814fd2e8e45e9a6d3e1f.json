@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-814fd2e8e45e9a6d3e1f",
+  "fetched_at_utc": "2026-09-27T12:23:59.279501+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-does-Smart-Connect-do-on-the-monitor",
+    "resolved_url": "https://service.eufy.com/article-description/What-does-Smart-Connect-do-on-the-monitor",
+    "content_type": "text/html",
+    "source_sha256": "2beae638e067ff349116e8f556e57ddc2f91e88e34028c891dbc75335af46ad3",
+    "source_bytes": 264991,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "424",
+    "title": "What does Smart Connect do on the monitor?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Under normal conditions, the monitor connects directly to the camera without using Wi-Fi, which allows for quick setup but may limit the connection range.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">When the monitor and camera are too far apart or the signal becomes weak, Smart Connect enables them to communicate through your home Wi-Fi router, providing a more stable and extended connection.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">This feature helps ensure smoother video transmission and more reliable monitoring even in larger homes.</span></p>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Under normal conditions, the monitor connects directly to the camera without using Wi-Fi, which allows for quick setup but may limit the connection range.\nWhen the monitor and camera are too far apart or the signal becomes weak, Smart Connect enables them to communicate through your home Wi-Fi router, providing a more stable and extended connection.\nThis feature helps ensure smoother video transmission and more reliable monitoring even in larger homes.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 573,
+    "like_count": 1,
+    "last_published_at": "2025-12-16 02:43:28",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

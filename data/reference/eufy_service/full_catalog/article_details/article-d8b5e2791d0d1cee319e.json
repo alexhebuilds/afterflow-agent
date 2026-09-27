@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d8b5e2791d0d1cee319e",
+  "fetched_at_utc": "2026-09-27T12:32:04.232984+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-add-second-security-devices-to-the-same-eufy-account",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-add-second-security-devices-to-the-same-eufy-account",
+    "content_type": "text/html",
+    "source_sha256": "44553138adf9dfb7900ef28c8743746da787cc818d98862581ee43b99fabfa70",
+    "source_bytes": 294230,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1052",
+    "title": "Can I add second security devices to the same eufy account?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span><span style=\"color: #000000;font-family: &#39;Open Sans&#39;, sans-serif;white-space: pre-wrap;\">You can add a second security device to the </span><b style=\"color: #000000;font-family: &#39;Open Sans&#39;, sans-serif;white-space: pre-wrap;font-size: 14px;\">same eufy account </b><span style=\"color: #000000;font-family: &#39;Open Sans&#39;, sans-serif;white-space: pre-wrap;\">no matter where the device is. </span></span></p>\n<p><span style=\"font-size: 16px;\"> </span></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For example, if you already have eufyCam installed in house A and purchased another eufyCam system for house B, you can add the second eufyCam system in house B to the same eufy account. You can control them all in one place and distinguish them by name or app alerts.</span></span></span></span></span></span></span></p>",
+    "content_text": "Yes. You can add a second security device to the same eufy account no matter where the device is.\nFor example, if you already have eufyCam installed in house A and purchased another eufyCam system for house B, you can add the second eufyCam system in house B to the same eufy account. You can control them all in one place and distinguish them by name or app alerts.",
+    "view_count": 39038,
+    "like_count": 1,
+    "last_published_at": "2026-06-24 02:55:07",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

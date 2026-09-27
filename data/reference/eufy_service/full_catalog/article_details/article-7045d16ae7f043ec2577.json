@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7045d16ae7f043ec2577",
+  "fetched_at_utc": "2026-09-27T12:22:29.851046+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/My-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-speaker-cover-insert-silicone-soft-plug-has-come-loose-from-the-speaker-cover",
+    "resolved_url": "https://service.eufy.com/article-description/My-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-speaker-cover-insert-silicone-soft-plug-has-come-loose-from-the-speaker-cover",
+    "content_type": "text/html",
+    "source_sha256": "1ce388c1b5f9074142360d668beed9751d99cb5172dd11488c8918e67a2141f7",
+    "source_bytes": 276364,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "189",
+    "title": "My Wearable Breast Pump S2 (T600P)/S2 Pro (T600P+T60A0) speaker cover insert (silicone soft plug) has come loose from the speaker cover?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Use the Nipple Measurement Card to select an appropriate sizing insert, and place it in the flange tunnel. Press it in firmly and evenly until fully seated.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If it continues to fall out, contact support for a replacement.</span><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Use the Nipple Measurement Card to select an appropriate sizing insert, and place it in the flange tunnel. Press it in firmly and evenly until fully seated.\nIf it continues to fall out, contact support for a replacement.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 105,
+    "like_count": 1,
+    "last_published_at": "2026-05-11 02:40:06",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

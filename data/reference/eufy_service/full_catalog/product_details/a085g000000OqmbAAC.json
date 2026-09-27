@@ -1,0 +1,2695 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000000OqmbAAC",
+  "fetched_at_utc": "2026-09-27T12:07:39.271965+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000000OqmbAAC",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000000OqmbAAC",
+    "content_type": "text/html",
+    "source_sha256": "8cc2e2a30a24634c01f299b68e61d1feccb7218bbd1ae06dfc0ae5287abf14ba",
+    "source_bytes": 361214,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "SmartDrop",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000004GBh1&operationContext=CHATTER&contentId=05T5g00000ELzfN",
+    "id": "a085g000000OqmbAAC"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-6a8761da478b79cfaf3b",
+        "resource_type": "download",
+        "title": "T8790_EU_Declaration_of_Conformity",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000006259/en_US/000006259.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-25 03:09:26",
+        "last_published_at": null,
+        "view_count": 1026
+      },
+      {
+        "resource_id": "download-011ce2e0eb1e189601c7",
+        "resource_type": "download",
+        "title": "eufy_Smart_Drop_T8790_Assembly_ Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000005978/en_US/000005978.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:58:05",
+        "last_published_at": null,
+        "view_count": 1802
+      },
+      {
+        "resource_id": "download-ce31579c909107b247dd",
+        "resource_type": "download",
+        "title": "eufy_Smart_Drop_Delivery_Sticker",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000005979/en_US/000005979.png",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:58:06",
+        "last_published_at": null,
+        "view_count": 2780
+      },
+      {
+        "resource_id": "download-f5297d2d8cf9ae1db9f4",
+        "resource_type": "download",
+        "title": "eufy_Smart_Drop_T8790_manual_us",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000005977/en_US/000005977.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:46:41",
+        "last_published_at": null,
+        "view_count": 4433
+      },
+      {
+        "resource_id": "download-9a815cd5aface65b0e47",
+        "resource_type": "download",
+        "title": "Monitoring_sticker",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000001790/en_US/000001790.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:51:06",
+        "last_published_at": null,
+        "view_count": 10024
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-93a2b2c6229835801c3b",
+        "resource_type": "article",
+        "article_id": "2342",
+        "title": "Why the shared account can’t view the Daily Security Report?",
+        "url_name": "Why-the-shared-account-can-t-view-the-Daily-Security-Report",
+        "source_url": "https://service.eufy.com/article-description/Why-the-shared-account-can-t-view-the-Daily-Security-Report",
+        "view_count": 2496,
+        "like_count": 1,
+        "last_published_at": "2022-03-01 09:00:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b9f981eeaf8b2eedda38",
+        "resource_type": "article",
+        "article_id": "4057",
+        "title": "There Are No Videos After Clicking the Notification from eufy SmartDrop",
+        "url_name": "There-Are-No-Videos-After-Clicking-the-Notification-from-eufy-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/There-Are-No-Videos-After-Clicking-the-Notification-from-eufy-SmartDrop",
+        "view_count": 2415,
+        "like_count": 1,
+        "last_published_at": "2024-04-28 09:41:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f7d804610280c772ae1d",
+        "resource_type": "article",
+        "article_id": "2422",
+        "title": "How to figure out a device's battery percentage in the eufy app v4.0?",
+        "url_name": "How-to-figure-out-a-device-s-battery-percentage-in-the-eufy-app-v4-0",
+        "source_url": "https://service.eufy.com/article-description/How-to-figure-out-a-device-s-battery-percentage-in-the-eufy-app-v4-0",
+        "view_count": 29462,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 04:21:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7cd788de2f5fa0134bd7",
+        "resource_type": "article",
+        "article_id": "4050",
+        "title": "Failed to Add eufy SmartDrop in the eufy App",
+        "url_name": "Failed-to-Add-eufy-SmartDrop-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Add-eufy-SmartDrop-in-the-eufy-App",
+        "view_count": 3423,
+        "like_count": 1,
+        "last_published_at": "2026-07-16 09:45:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-045784691835debe9fb8",
+        "resource_type": "article",
+        "article_id": "4064",
+        "title": "Unable to Play Livestream on eufy SmartDrop",
+        "url_name": "Unable-to-Play-Livestream-on-eufy-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-Play-Livestream-on-eufy-SmartDrop",
+        "view_count": 1429,
+        "like_count": 1,
+        "last_published_at": "2026-07-16 09:19:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Streaming",
+            "category_label": "app > Eufy_Security_Streaming"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8552b874fd59a64333e8",
+        "resource_type": "article",
+        "article_id": "2328",
+        "title": "What is the difference between “Share Home” and “Share Device” in the eufy app v4.0?",
+        "url_name": "What-is-the-difference-between-Share-Home-and-Share-Device-in-the-eufy-app-v4-0",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-difference-between-Share-Home-and-Share-Device-in-the-eufy-app-v4-0",
+        "view_count": 11028,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:12:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7f80e6caa06901e1173b",
+        "resource_type": "article",
+        "article_id": "3898",
+        "title": "How to move some of the existing devices to a new Home in the eufy app v4.0?",
+        "url_name": "How-to-move-some-of-the-existing-devices-to-a-new-Home-in-the-eufy-app-v4-0",
+        "source_url": "https://service.eufy.com/article-description/How-to-move-some-of-the-existing-devices-to-a-new-Home-in-the-eufy-app-v4-0",
+        "view_count": 37048,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:10:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-42b4fb473bacce2dc496",
+        "resource_type": "article",
+        "article_id": "2455",
+        "title": "Where is the Snooze function in the eufy app v4.0?",
+        "url_name": "Where-is-the-Snooze-function-in-the-eufy-app-v4-0",
+        "source_url": "https://service.eufy.com/article-description/Where-is-the-Snooze-function-in-the-eufy-app-v4-0",
+        "view_count": 2484,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:11:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-672947e34836142f3baf",
+        "resource_type": "article",
+        "article_id": "4043",
+        "title": "The Meaning of the eufy SmartDrop's Icons in the eufy App",
+        "url_name": "The-Meaning-of-the-eufy-SmartDrop-s-Icons-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/The-Meaning-of-the-eufy-SmartDrop-s-Icons-in-the-eufy-App",
+        "view_count": 6347,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 02:47:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1483c82372b98e6864d5",
+        "resource_type": "article",
+        "article_id": "2620",
+        "title": "How do I enable mobile data permission for the eufy app on my smartphone?",
+        "url_name": "How-do-I-enable-mobile-data-permission-for-the-eufy-app-on-my-smartphone",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-enable-mobile-data-permission-for-the-eufy-app-on-my-smartphone",
+        "view_count": 15075,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 03:38:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d0a1a4303127ab458c52",
+        "resource_type": "article",
+        "article_id": "4074",
+        "title": "Does eufy SmartDrop T8790 record videos for proof purposes?",
+        "url_name": "Does-eufy-SmartDrop-T8790-record-videos-for-proof-purposes",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-record-videos-for-proof-purposes",
+        "view_count": 1155,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:10:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f14e5d1984c9b8d75fa5",
+        "resource_type": "article",
+        "article_id": "4044",
+        "title": "What prevents eufy SmartDrop from being stolen?",
+        "url_name": "What-prevents-eufy-SmartDrop-from-being-stolen",
+        "source_url": "https://service.eufy.com/article-description/What-prevents-eufy-SmartDrop-from-being-stolen",
+        "view_count": 5098,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:11:20",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9fc7ef2c7100149c53ca",
+        "resource_type": "article",
+        "article_id": "4049",
+        "title": "The Four Different Methods to Open the eufy SmartDrop T8790",
+        "url_name": "The-Four-Different-Methods-to-Open-the-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/The-Four-Different-Methods-to-Open-the-eufy-SmartDrop-T8790",
+        "view_count": 3605,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:57:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cbfb88946b86a506b3fe",
+        "resource_type": "article",
+        "article_id": "4048",
+        "title": "How Do Couriers Use the Delivery PIN Code to Open My eufy SmartDrop T8790",
+        "url_name": "How-Do-Couriers-Use-the-Delivery-PIN-Code-to-Open-my-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/How-Do-Couriers-Use-the-Delivery-PIN-Code-to-Open-my-eufy-SmartDrop-T8790",
+        "view_count": 3800,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 07:00:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2478b5cdde898af6ad0d",
+        "resource_type": "article",
+        "article_id": "4073",
+        "title": "Which delivery provider can deliver to eufy SmartDrop T8790?",
+        "url_name": "Which-delivery-provider-can-deliver-to-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/Which-delivery-provider-can-deliver-to-eufy-SmartDrop-T8790",
+        "view_count": 1192,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:28:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a5a2b61e6d380d20d611",
+        "resource_type": "article",
+        "article_id": "2429",
+        "title": "Failed to Set Up eufy Security / eufy Pet / eufy Care Devices",
+        "url_name": "Failed-to-Set-Up-eufy-Security-eufy-Pet-eufy-Care-Devices",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Set-Up-eufy-Security-eufy-Pet-eufy-Care-Devices",
+        "view_count": 15140,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 08:16:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Setup",
+            "category_label": "app > Eufy_Care_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 16:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b55184dec351ac66077c",
+        "resource_type": "article",
+        "article_id": "4071",
+        "title": "Can eufy SmartDrop T8790 work over WiFi while the Internet is down?",
+        "url_name": "Can-eufy-SmartDrop-T8790-work-over-WiFi-while-the-Internet-is-down",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-SmartDrop-T8790-work-over-WiFi-while-the-Internet-is-down",
+        "view_count": 1227,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 08:51:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-775988758f13f17d20e0",
+        "resource_type": "article",
+        "article_id": "4041",
+        "title": "Are there any subscription fees when using eufy SmartDrop T8790?",
+        "url_name": "Are-there-any-subscription-fees-when-using-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/Are-there-any-subscription-fees-when-using-eufy-SmartDrop-T8790",
+        "view_count": 15450,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 10:28:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-100e667d1f4c2509d4c8",
+        "resource_type": "article",
+        "article_id": "2336",
+        "title": "Understanding the eufy App's Login Password Protection Mechanism",
+        "url_name": "Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "view_count": 7241,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:51:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d88c39de46401a311ffd",
+        "resource_type": "article",
+        "article_id": "1078",
+        "title": "Introducing eufy's Official Warranty Services Feature in the eufy App",
+        "url_name": "Introducing-eufy-s-Official-Warranty-Services-Feature-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introducing-eufy-s-Official-Warranty-Services-Feature-in-the-eufy-App",
+        "view_count": 6842,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:53:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Security",
+            "category_label": "website > Internal_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-580ade0f132b4228ea4f",
+        "resource_type": "article",
+        "article_id": "2444",
+        "title": "Can I downgrade the firmware on my eufy devices?",
+        "url_name": "Can-I-downgrade-the-firmware-on-my-eufy-devices",
+        "source_url": "https://service.eufy.com/article-description/Can-I-downgrade-the-firmware-on-my-eufy-devices",
+        "view_count": 5658,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:54:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7c87b3a3ff2703959a1a",
+        "resource_type": "article",
+        "article_id": "4058",
+        "title": "What should I do if I have forgotten my SmartDrop Master PIN code?",
+        "url_name": "What-should-I-do-if-I-have-forgotten-my-SmartDrop-Master-PIN-code",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-have-forgotten-my-SmartDrop-Master-PIN-code",
+        "view_count": 2238,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:57:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-55184832e55ea6b71676",
+        "resource_type": "article",
+        "article_id": "4079",
+        "title": "There Is a Delay When I Play Livestream on eufy SmartDrop",
+        "url_name": "There-Is-a-Delay-When-I-Play-Livestream-on-eufy-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/There-Is-a-Delay-When-I-Play-Livestream-on-eufy-SmartDrop",
+        "view_count": 1039,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:58:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Streaming",
+            "category_label": "app > Eufy_Security_Streaming"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ae9123de2fc403666c9f",
+        "resource_type": "article",
+        "article_id": "2332",
+        "title": "Why are all my shared devices not visible after logging in to the eufy app v4.0?",
+        "url_name": "Why-are-all-my-shared-devices-not-visible-after-logging-in-to-the-eufy-app-v4-0",
+        "source_url": "https://service.eufy.com/article-description/Why-are-all-my-shared-devices-not-visible-after-logging-in-to-the-eufy-app-v4-0",
+        "view_count": 8987,
+        "like_count": 1,
+        "last_published_at": "2026-08-05 04:22:12",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security",
+            "category_label": "app > Eufy_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bc3f8c15936c27ffae4c",
+        "resource_type": "article",
+        "article_id": "2320",
+        "title": "How do I locate the serial number of my device in the eufy app?",
+        "url_name": "How-do-I-locate-the-serial-number-of-my-device-in-the-eufy-Security-app",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-locate-the-serial-number-of-my-device-in-the-eufy-Security-app",
+        "view_count": 19387,
+        "like_count": 1,
+        "last_published_at": "2024-12-25 11:51:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5a3d4457e7db434d8328",
+        "resource_type": "article",
+        "article_id": "4072",
+        "title": "At what temperature will the electronics in eufy SmartDrop T8790 stop working?",
+        "url_name": "At-what-temperature-will-the-electronics-in-eufy-SmartDrop-T8790-stop-working",
+        "source_url": "https://service.eufy.com/article-description/At-what-temperature-will-the-electronics-in-eufy-SmartDrop-T8790-stop-working",
+        "view_count": 1219,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-26c6954bc8571ca570c8",
+        "resource_type": "article",
+        "article_id": "4067",
+        "title": "Does eufy SmartDrop T8790 support HomeKit?",
+        "url_name": "Does-eufy-SmartDrop-T8790-support-HomeKit",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-support-HomeKit",
+        "view_count": 1319,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c30d2c58c630f9e4e5a3",
+        "resource_type": "article",
+        "article_id": "4054",
+        "title": "How can I open my SmartDrop T8790 to charge the battery if the eufy SmartDrop T8790 ran out of battery?",
+        "url_name": "How-can-I-open-my-SmartDrop-T8790-to-charge-the-battery-if-the-eufy-SmartDrop-T8790-ran-out-of-battery",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-open-my-SmartDrop-T8790-to-charge-the-battery-if-the-eufy-SmartDrop-T8790-ran-out-of-battery",
+        "view_count": 2790,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bfc57feb2cbcfaf1c2f5",
+        "resource_type": "article",
+        "article_id": "4052",
+        "title": "Does eufy SmartDrop T8790 need to be connected to an electrical outlet?",
+        "url_name": "Does-eufy-SmartDrop-T8790-need-to-be-connected-to-an-electrical-outlet",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-need-to-be-connected-to-an-electrical-outlet",
+        "view_count": 2888,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-98968c513b70a24d01d5",
+        "resource_type": "article",
+        "article_id": "4065",
+        "title": "How long does the battery on eufy SmartDrop T8790 last?",
+        "url_name": "How-long-does-the-battery-on-eufy-SmartDrop-T8790-last",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-the-battery-on-eufy-SmartDrop-T8790-last",
+        "view_count": 1378,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7d625ebadbd0059ad420",
+        "resource_type": "article",
+        "article_id": "4080",
+        "title": "Does the battery on eufy SmartDrop T8790 arrive fully charged?",
+        "url_name": "Does-the-battery-on-eufy-SmartDrop-T8790-arrive-fully-charged",
+        "source_url": "https://service.eufy.com/article-description/Does-the-battery-on-eufy-SmartDrop-T8790-arrive-fully-charged",
+        "view_count": 975,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-826aaa9db20b9fae1e6f",
+        "resource_type": "article",
+        "article_id": "4046",
+        "title": "How long does it take to charge the battery on eufy SmartDrop T8790?",
+        "url_name": "How-long-does-it-take-to-charge-the-battery-on-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-it-take-to-charge-the-battery-on-eufy-SmartDrop-T8790",
+        "view_count": 4341,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-02eb0fab1eaae6e083cf",
+        "resource_type": "article",
+        "article_id": "4061",
+        "title": "How long can the eufy SmartDrop T8790 be used per charge？",
+        "url_name": "How-long-can-the-eufy-SmartDrop-T8790-be-used-per-charge",
+        "source_url": "https://service.eufy.com/article-description/How-long-can-the-eufy-SmartDrop-T8790-be-used-per-charge",
+        "view_count": 1486,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d0ab3354a660b3abcb78",
+        "resource_type": "article",
+        "article_id": "4083",
+        "title": "Can I have food delivered to my eufy SmartDrop T8790?",
+        "url_name": "Can-I-have-food-delivered-to-my-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/Can-I-have-food-delivered-to-my-eufy-SmartDrop-T8790",
+        "view_count": 927,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6c769f97eeacbed55d9c",
+        "resource_type": "article",
+        "article_id": "4077",
+        "title": "Does eufy SmartDrop T8790 support Alexa and Google Voice Assistant?",
+        "url_name": "Does-eufy-SmartDrop-T8790-support-Alexa-and-Google-Voice-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-support-Alexa-and-Google-Voice-Assistant",
+        "view_count": 1122,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fb5316204aa75301303e",
+        "resource_type": "article",
+        "article_id": "1058",
+        "title": "eufy US Official Website Order FAQ",
+        "url_name": "eufy-US-Official-Website-Order-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-US-Official-Website-Order-FAQ",
+        "view_count": 17286,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2a99104da82a5f1b5d62",
+        "resource_type": "article",
+        "article_id": "4053",
+        "title": "eufy SmartDrop FAQ",
+        "url_name": "eufy-SmartDrop-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-SmartDrop-FAQ",
+        "view_count": 2870,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eaf2067e34d6876930d2",
+        "resource_type": "article",
+        "article_id": "1207",
+        "title": "eufy UK Official Website Order FAQ (For UK only)",
+        "url_name": "eufy-UK-Official-Website-Order-FAQ-For-UK-only",
+        "source_url": "https://service.eufy.com/article-description/eufy-UK-Official-Website-Order-FAQ-For-UK-only",
+        "view_count": 16237,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:25:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-880c2fc00805b3104264",
+        "resource_type": "article",
+        "article_id": "4051",
+        "title": "Where are videos stored on eufy SmartDrop T8790?",
+        "url_name": "Where-are-videos-stored-on-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/Where-are-videos-stored-on-eufy-SmartDrop-T8790",
+        "view_count": 3140,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:24:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-77b108f25becb7b98010",
+        "resource_type": "article",
+        "article_id": "4047",
+        "title": "Can I backup videos captured by eufy SmartDrop T8790 to my Google Drive, Dropbox, or other cloud backup services?",
+        "url_name": "Can-I-backup-videos-captured-by-eufy-SmartDrop-T8790-to-my-Google-Drive-Dropbox-or-other-cloud-storage-services",
+        "source_url": "https://service.eufy.com/article-description/Can-I-backup-videos-captured-by-eufy-SmartDrop-T8790-to-my-Google-Drive-Dropbox-or-other-cloud-storage-services",
+        "view_count": 4065,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:24:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7e7ef09ddc7fee2f2e6f",
+        "resource_type": "article",
+        "article_id": "4062",
+        "title": "Can I backup videos captured by eufy SmartDrop T8790 to NFS or CIFS storage?",
+        "url_name": "Can-I-backup-videos-captured-by-eufy-SmartDrop-T8790-to-NFS-or-CIFS-storage",
+        "source_url": "https://service.eufy.com/article-description/Can-I-backup-videos-captured-by-eufy-SmartDrop-T8790-to-NFS-or-CIFS-storage",
+        "view_count": 1459,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:24:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3df9083769048a26f9dc",
+        "resource_type": "article",
+        "article_id": "4042",
+        "title": "How to Charge the eufy SmartDrop T8790",
+        "url_name": "How-to-Charge-the-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/How-to-Charge-the-eufy-SmartDrop-T8790",
+        "view_count": 7643,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-959d6171b513d01400dc",
+        "resource_type": "article",
+        "article_id": "4055",
+        "title": "How can I make sure the courier will drop the packages into my eufy SmartDrop T8790?",
+        "url_name": "How-can-I-make-sure-the-courier-will-drop-the-packages-into-my-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-make-sure-the-courier-will-drop-the-packages-into-my-eufy-SmartDrop-T8790",
+        "view_count": 2724,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-68d6d6acae8db4b9ab8f",
+        "resource_type": "article",
+        "article_id": "4081",
+        "title": "What material is eufy SmartDrop T8790 made of?",
+        "url_name": "What-material-is-eufy-SmartDrop-T8790-made-of",
+        "source_url": "https://service.eufy.com/article-description/What-material-is-eufy-SmartDrop-T8790-made-of",
+        "view_count": 971,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-96c56127d5ff13270962",
+        "resource_type": "article",
+        "article_id": "4056",
+        "title": "What size of package can be put into eufy SmartDrop T8790?",
+        "url_name": "What-size-of-package-can-be-put-into-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/What-size-of-package-can-be-put-into-eufy-SmartDrop-T8790",
+        "view_count": 2414,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-007d45c89dfb5b1a7436",
+        "resource_type": "article",
+        "article_id": "4076",
+        "title": "Can eufy SmartDrop T8790 be used for multiple deliveries a day?",
+        "url_name": "Can-eufy-SmartDrop-T8790-be-used-for-multiple-deliveries-a-day",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-SmartDrop-T8790-be-used-for-multiple-deliveries-a-day",
+        "view_count": 1129,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b35b03ac338d2ad7aefa",
+        "resource_type": "article",
+        "article_id": "4045",
+        "title": "Can I unlock and lock the eufy SmartDrop with a key?",
+        "url_name": "Can-I-unlock-and-lock-the-eufy-SmartDrop-with-a-key",
+        "source_url": "https://service.eufy.com/article-description/Can-I-unlock-and-lock-the-eufy-SmartDrop-with-a-key",
+        "view_count": 4762,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3283dafb666d9fddf152",
+        "resource_type": "article",
+        "article_id": "4068",
+        "title": "Learn About the LED Indicator Light Status on eufy SmartDrop T8790",
+        "url_name": "Learn-About-the-LED-Indicator-Light-Status-on-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/Learn-About-the-LED-Indicator-Light-Status-on-eufy-SmartDrop-T8790",
+        "view_count": 1296,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-99d344d4dba211c90671",
+        "resource_type": "article",
+        "article_id": "4066",
+        "title": "Can I bolt down the eufy SmartDrop T8790 on the floor or against a wall?",
+        "url_name": "Can-I-bolt-down-the-eufy-SmartDrop-T8790-on-the-floor-or-against-a-wall",
+        "source_url": "https://service.eufy.com/article-description/Can-I-bolt-down-the-eufy-SmartDrop-T8790-on-the-floor-or-against-a-wall",
+        "view_count": 1377,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-34a1f239090ea33fc9f6",
+        "resource_type": "article",
+        "article_id": "4059",
+        "title": "How to Use the Master PIN Code to Collect Packages from eufy SmartDrop T8790",
+        "url_name": "How-to-Use-the-Master-PIN-Code-to-Collect-Packages-from-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/How-to-Use-the-Master-PIN-Code-to-Collect-Packages-from-eufy-SmartDrop-T8790",
+        "view_count": 2105,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9705cc6128a60cc22581",
+        "resource_type": "article",
+        "article_id": "4075",
+        "title": "What accessories are included with the eufy SmartDrop T8790?",
+        "url_name": "What-accessories-are-included-with-the-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/What-accessories-are-included-with-the-eufy-SmartDrop-T8790",
+        "view_count": 1133,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3533044dca88ad659c71",
+        "resource_type": "article",
+        "article_id": "4082",
+        "title": "Does eufy SmartDrop T8790 need to be assembled or come ready to use?",
+        "url_name": "Does-eufy-SmartDrop-T8790-need-to-be-assembled-or-come-ready-to-use",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-SmartDrop-T8790-need-to-be-assembled-or-come-ready-to-use",
+        "view_count": 961,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-634bce1b71598aee2130",
+        "resource_type": "article",
+        "article_id": "4070",
+        "title": "Where should I install my eufy SmartDrop T8790？",
+        "url_name": "Where-should-I-install-my-eufy-SmartDrop-T8790",
+        "source_url": "https://service.eufy.com/article-description/Where-should-I-install-my-eufy-SmartDrop-T8790",
+        "view_count": 1239,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f9a75ecb0e5e127ed691",
+        "resource_type": "article",
+        "article_id": "4060",
+        "title": "Is the eufy SmartDrop T8790 waterproof?",
+        "url_name": "Is-the-eufy-SmartDrop-T8790-waterproof",
+        "source_url": "https://service.eufy.com/article-description/Is-the-eufy-SmartDrop-T8790-waterproof",
+        "view_count": 1904,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-76457445f89ab8f65a00",
+        "resource_type": "article",
+        "article_id": "4069",
+        "title": "eufy SmartDrop Is Difficult to Assemble",
+        "url_name": "eufy-SmartDrop-Is-Difficult-to-Assemble",
+        "source_url": "https://service.eufy.com/article-description/eufy-SmartDrop-Is-Difficult-to-Assemble",
+        "view_count": 1281,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:44:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c7f1134cc95fd6534aed",
+        "resource_type": "article",
+        "article_id": "4063",
+        "title": "It Is Difficult to Close the Top Panel on eufy SmartDrop",
+        "url_name": "It-Is-Difficult-to-Close-the-Top-Panel-on-eufy-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/It-Is-Difficult-to-Close-the-Top-Panel-on-eufy-SmartDrop",
+        "view_count": 1443,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:44:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-705249ef258f93186ff5",
+        "resource_type": "article",
+        "article_id": "4078",
+        "title": "The Courier Did Not Drop Off the Package in the eufy SmartDrop",
+        "url_name": "The-Courier-Did-Not-Drop-Off-the-Package-in-the-eufy-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/The-Courier-Did-Not-Drop-Off-the-Package-in-the-eufy-SmartDrop",
+        "view_count": 1090,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:44:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-07b3df332c9fa5beeac4",
+        "resource_type": "video",
+        "title": "eufy SmartDrop - Love Always Finds a Way",
+        "url_name": "eufy-SmartDrop-Love-Always-Finds-a-Way",
+        "source_url": "https://service.eufy.com/article-description/eufy-SmartDrop-Love-Always-Finds-a-Way",
+        "video_url": "https://www.youtube.com/embed/K6PONlSZFio",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113816_n41.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 906,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-41752837c8cbc89d2997",
+        "resource_type": "video",
+        "title": "Protect Deliveries Big and Small with SmartDrop",
+        "url_name": "Protect-Deliveries-Big-and-Small-with-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/Protect-Deliveries-Big-and-Small-with-SmartDrop",
+        "video_url": "https://www.youtube.com/embed/xEIkkvNrFHo",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113818_n43.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 994,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-bd2c496f958923be7820",
+        "resource_type": "video",
+        "title": "Easy and Safe Deliveries with SmartDrop",
+        "url_name": "Easy-and-Safe-Deliveries-with-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/Easy-and-Safe-Deliveries-with-SmartDrop",
+        "video_url": "https://www.youtube.com/embed/qKJ3TbvH4N8",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113818_n44.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 969,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-8dd6dae7db3f19569e60",
+        "resource_type": "video",
+        "title": "Get Delivery Notifications from SmartDrop Wherever You Are",
+        "url_name": "Get-Delivery-Notifications-from-SmartDrop-Wherever-You-Are",
+        "source_url": "https://service.eufy.com/article-description/Get-Delivery-Notifications-from-SmartDrop-Wherever-You-Are",
+        "video_url": "https://www.youtube.com/embed/pd_L8vjsT8I",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113819_n45.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1012,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-d9e5f605778a20baa22c",
+        "resource_type": "video",
+        "title": "Protect Your Packages with SmartDrop",
+        "url_name": "Protect-Your-Packages-with-SmartDrop",
+        "source_url": "https://service.eufy.com/article-description/Protect-Your-Packages-with-SmartDrop",
+        "video_url": "https://www.youtube.com/embed/wIYkm9ALYqs",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113817_n42.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1044,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-fa7d1f634b0f53430c93",
+        "resource_type": "video",
+        "title": "eufy App Functions",
+        "url_name": "eufy-App-Functions",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Functions",
+        "video_url": "https://www.youtube.com/embed/8u780zR5NBg",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_104247_n2.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 26996,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-cc1f8378be49bd5ded56",
+        "resource_type": "video",
+        "title": "How to Share Account Access of eufySecurity Devices",
+        "url_name": "How-to-Share-Account-Access",
+        "source_url": "https://service.eufy.com/article-description/How-to-Share-Account-Access",
+        "video_url": "https://www.youtube.com/embed/9hud3LBu6JM",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_120548_n16.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 27627,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-93a2b2c6229835801c3b",
+  "fetched_at_utc": "2026-09-27T12:25:39.251679+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-the-shared-account-can-t-view-the-Daily-Security-Report",
+    "resolved_url": "https://service.eufy.com/article-description/Why-the-shared-account-can-t-view-the-Daily-Security-Report",
+    "content_type": "text/html",
+    "source_sha256": "03b6fee1b489882a93834f92f170cfdf85568ee363e39c8a9168e46e23ad2c0d",
+    "source_bytes": 292001,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2342",
+    "title": "Why the shared account can’t view the Daily Security Report?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Only the admin account has access to the Daily Security Report at present. If your account is a shared account, the Daily Security Report can’t be viewed.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "Only the admin account has access to the Daily Security Report at present. If your account is a shared account, the Daily Security Report can’t be viewed.",
+    "view_count": 2496,
+    "like_count": 1,
+    "last_published_at": "2022-03-01 09:00:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

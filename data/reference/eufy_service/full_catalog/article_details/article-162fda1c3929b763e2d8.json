@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-162fda1c3929b763e2d8",
+  "fetched_at_utc": "2026-09-27T12:14:30.074802+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-main-difference-between-the-Video-Doorbell-Dual-and-original-doorbells",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-main-difference-between-the-Video-Doorbell-Dual-and-original-doorbells",
+    "content_type": "text/html",
+    "source_sha256": "b2fa85dbce00633d3973d76b0dfe606f598a6f34a11208c7c32d6882eb5e0218",
+    "source_bytes": 284041,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3920",
+    "title": "What is the main difference between the Video Doorbell Dual and original doorbells?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Other doorbells on the market </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">are equipped with only one sensor, either a PIR sensor or radar</span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for object detection.<br><br>Through technological innovation, </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy&#39;s Video Doorbell Dual implements both PIR and radar sensors to combine</span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> the advantages of PIR infrared sensing and radar sound wave </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">sensing to provide accurate and reliable motion detection.</span></span></span></span></span></span></span></span>",
+    "content_text": "Other doorbells on the market are equipped with only one sensor, either a PIR sensor or radar for object detection.\nThrough technological innovation, eufy's Video Doorbell Dual implements both PIR and radar sensors to combine the advantages of PIR infrared sensing and radar sound wave sensing to provide accurate and reliable motion detection.",
+    "view_count": 4087,
+    "like_count": 1,
+    "last_published_at": "2022-02-17 08:05:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

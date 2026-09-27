@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5e9c1dc390130fae4c55",
+  "fetched_at_utc": "2026-09-27T12:20:43.757773+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-have-a-default-passcode",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-have-a-default-passcode",
+    "content_type": "text/html",
+    "source_sha256": "bc3dd5b0063fda1e4e3fe86788548b4a228c4d887846fa467806618f9971c311",
+    "source_bytes": 261348,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3393",
+    "title": "Does eufy C210 Smart Lock have a default passcode?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, eufy C210 Smart Lock does not have a default passcode. Please rest assured that the Smart Lock will not automatically lock the door before it is set up on the eufy app.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Additionally, you can always use the provided keys to unlock and lock your C210 Smart Lock at any time.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy C210 Smart Lock, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No, eufy C210 Smart Lock does not have a default passcode. Please rest assured that the Smart Lock will not automatically lock the door before it is set up on the eufy app.\nAdditionally, you can always use the provided keys to unlock and lock your C210 Smart Lock at any time.\nIf you have any further questions regarding eufy C210 Smart Lock, please contact us for assistance.",
+    "view_count": 1344,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 01:44:58",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

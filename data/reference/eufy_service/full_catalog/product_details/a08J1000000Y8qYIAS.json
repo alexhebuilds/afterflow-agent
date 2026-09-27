@@ -1,0 +1,1040 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000Y8qYIAS",
+  "fetched_at_utc": "2026-09-27T12:09:24.579758+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000Y8qYIAS",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000Y8qYIAS",
+    "content_type": "text/html",
+    "source_sha256": "86d89dc946fb713e67edf598f60eb872e396d89183cf817d95724fcf5fa61060",
+    "source_bytes": 316978,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Outdoor Spotlights E10",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003qO8Y&operationContext=CHATTER&contentId=05TJ100000ERq4K",
+    "id": "a08J1000000Y8qYIAS"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-b9dd55aa48c8007e38c6",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 User Guide (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000020972/en_US/000020972.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-29 11:15:39",
+        "last_published_at": null,
+        "view_count": 2623
+      },
+      {
+        "resource_id": "download-526eab03746239fd0e3b",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 Guía del Usuario (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022614/en_US/000022614.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-04 06:32:50",
+        "last_published_at": null,
+        "view_count": 561
+      },
+      {
+        "resource_id": "download-f150c92e80dade18ef98",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 Benutzerhandbuch (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022613/en_US/000022613.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-04 06:32:52",
+        "last_published_at": null,
+        "view_count": 846
+      },
+      {
+        "resource_id": "download-ec0fd4d5eebd1838bb4c",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 Guide de l'utilisateur (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022615/en_US/000022615.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-04 06:32:53",
+        "last_published_at": null,
+        "view_count": 693
+      },
+      {
+        "resource_id": "download-f0bd5ac13b0956f22dd9",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 Guida per L'utente (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022616/en_US/000022616.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-04 06:32:53",
+        "last_published_at": null,
+        "view_count": 581
+      },
+      {
+        "resource_id": "download-20efa120ad29072447c1",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 Gebruikersgids (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022617/en_US/000022617.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-04 06:32:53",
+        "last_published_at": null,
+        "view_count": 772
+      },
+      {
+        "resource_id": "download-2abce06bd4a54e2744e2",
+        "resource_type": "download",
+        "title": "Outdoor Spotlights E10 Guia do usuário (T8L20)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022618/en_US/000022618.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-04 06:32:54",
+        "last_published_at": null,
+        "view_count": 628
+      },
+      {
+        "resource_id": "download-875b966241dbc1da94eb",
+        "resource_type": "download",
+        "title": "【T8L20】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028149/en_US/000028149.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-10 03:05:51",
+        "last_published_at": null,
+        "view_count": 566
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-146c09db1bc3d53de430",
+        "resource_type": "article",
+        "article_id": "1445",
+        "title": "eufy Outdoor Spotlights E10: Compatible WonderLink™️ Devices",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Compatible-WonderLink-️-Devices",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Compatible-WonderLink-%EF%B8%8F-Devices",
+        "view_count": 3586,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:31:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Others",
+            "category_label": "app > EufyLife_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6495da527bb644b403ca",
+        "resource_type": "article",
+        "article_id": "1383",
+        "title": "Using your Lights Series with Google Assistant",
+        "url_name": "Using-your-Lights-Series-with-Google-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Using-your-Lights-Series-with-Google-Assistant",
+        "view_count": 3146,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:36:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-53d2dd2504402eec1bc4",
+        "resource_type": "article",
+        "article_id": "1453",
+        "title": "eufy Outdoor Spotlights E10: Can I delete the preset schedule lighting effects?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-I-delete-the-preset-schedule-lighting-effects",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-I-delete-the-preset-schedule-lighting-effects",
+        "view_count": 954,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b0193ceb57d22ae3f357",
+        "resource_type": "article",
+        "article_id": "1450",
+        "title": "eufy Outdoor Spotlights E10: What is the overall length of the device?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-is-the-overall-length-of-the-device",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-is-the-overall-length-of-the-device",
+        "view_count": 1396,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fddc599a3afe6c68b809",
+        "resource_type": "article",
+        "article_id": "1456",
+        "title": "eufy Outdoor Spotlights E10: Where can I install the device?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Where-can-I-install-the-device",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Where-can-I-install-the-device",
+        "view_count": 816,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-57c03210be824f7a2615",
+        "resource_type": "article",
+        "article_id": "1448",
+        "title": "eufy Outdoor Spotlights E10: Do I have to use the extension stick to install the device?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Do-I-have-to-use-the-extension-stick-to-install-the-device",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Do-I-have-to-use-the-extension-stick-to-install-the-device",
+        "view_count": 1515,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4753e699ede615170936",
+        "resource_type": "article",
+        "article_id": "1464",
+        "title": "eufy Outdoor Spotlights E10: Can the device be spliced in sections?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-the-device-be-spliced-in-sections",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-the-device-be-spliced-in-sections",
+        "view_count": 735,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Device_Issues",
+            "category_label": "app > EufyLife_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ad608cd856711cb405d7",
+        "resource_type": "article",
+        "article_id": "1446",
+        "title": "eufy Outdoor Spotlights E10: What is the maximum number of lights that can be connected?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-is-the-maximum-number-of-lights-that-can-be-connected",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-is-the-maximum-number-of-lights-that-can-be-connected",
+        "view_count": 2370,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-63d942da157a1ee4e0cf",
+        "resource_type": "article",
+        "article_id": "1460",
+        "title": "eufy Outdoor Spotlights E10: Can the cables withstand insects?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-the-cables-withstand-insects",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-the-cables-withstand-insects",
+        "view_count": 754,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8b8b2039da03dec40c35",
+        "resource_type": "article",
+        "article_id": "1459",
+        "title": "eufy Outdoor Spotlights E10: What is the ambient temperature operating range of the device?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-is-the-ambient-temperature-operating-range-of-the-device",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-is-the-ambient-temperature-operating-range-of-the-device",
+        "view_count": 778,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-257ad493dc36225fcc2b",
+        "resource_type": "article",
+        "article_id": "1455",
+        "title": "eufy Outdoor Spotlights E10: Is the device waterproof?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Is-the-device-waterproof",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Is-the-device-waterproof",
+        "view_count": 865,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2a3d253e5273a3e67096",
+        "resource_type": "article",
+        "article_id": "1451",
+        "title": "eufy Outdoor Spotlights E10: How bright are the lights?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-How-bright-are-the-lights",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-How-bright-are-the-lights",
+        "view_count": 1366,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2ace3763af339e1b735f",
+        "resource_type": "article",
+        "article_id": "1447",
+        "title": "eufy Outdoor Spotlights E10: What is the power supply’s voltage and wattage?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-is-the-power-supply-s-voltage-and-wattage",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-is-the-power-supply-s-voltage-and-wattage",
+        "view_count": 1862,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Charging_Battery_Info",
+            "category_label": "app > EufyLife_Charging_Battery_Info"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-757b6b66ed184438f537",
+        "resource_type": "article",
+        "article_id": "1463",
+        "title": "eufy Outdoor Spotlights E10: What does RGB+WW mean and is there anything special about the dual-LED/dual-mode beads?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-does-RGB-WW-mean-and-is-there-anything-special-about-the-dual-LED-dual-mode-beads",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-does-RGB-WW-mean-and-is-there-anything-special-about-the-dual-LED-dual-mode-beads",
+        "view_count": 742,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-33bf4329c846019957cd",
+        "resource_type": "article",
+        "article_id": "1473",
+        "title": "eufy Outdoor Spotlights E10: Are the light bulbs CFL or LED?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Are-the-light-bulbs-CFL-or-LED",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Are-the-light-bulbs-CFL-or-LED",
+        "view_count": 655,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-57fb0303e4a6845cd7a1",
+        "resource_type": "article",
+        "article_id": "1470",
+        "title": "eufy Outdoor Spotlights E10: How long do the LED bulbs last?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-How-long-do-the-LED-bulbs-last",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-How-long-do-the-LED-bulbs-last",
+        "view_count": 664,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3e6ce2279a7dc8bb8983",
+        "resource_type": "article",
+        "article_id": "1462",
+        "title": "eufy Outdoor Spotlights E10: How many lights are included in a set?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-How-many-lights-are-included-in-a-set",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-How-many-lights-are-included-in-a-set",
+        "view_count": 750,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-afd7745eb596901684c7",
+        "resource_type": "article",
+        "article_id": "1449",
+        "title": "eufy Outdoor Spotlights E10: Does the device support Apple HomeKit/Amazon Alexa/Google Assistant?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Does-the-device-support-Apple-HomeKit-Amazon-Alexa-Google-Assistant",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Does-the-device-support-Apple-HomeKit-Amazon-Alexa-Google-Assistant",
+        "view_count": 1435,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6b6803d3f23f64d048b7",
+        "resource_type": "article",
+        "article_id": "1468",
+        "title": "eufy Outdoor Spotlights E10: What should I do if the app cannot search for the device via Bluetooth?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-app-cannot-search-for-the-device-via-Bluetooth",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-app-cannot-search-for-the-device-via-Bluetooth",
+        "view_count": 686,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a61c5cdf78281955d9ab",
+        "resource_type": "article",
+        "article_id": "1469",
+        "title": "eufy Outdoor Spotlights E10: What should I do if the device fails to connect to Bluetooth?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-fails-to-connect-to-Bluetooth",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-fails-to-connect-to-Bluetooth",
+        "view_count": 683,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Connection",
+            "category_label": "app > EufyLife_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0038263cc90dfa55d621",
+        "resource_type": "article",
+        "article_id": "1467",
+        "title": "eufy Outdoor Spotlights E10: What should I do if the device cannot search for available Wi-Fi networks?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-cannot-search-for-available-Wi-Fi-networks",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-cannot-search-for-available-Wi-Fi-networks",
+        "view_count": 704,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Connection",
+            "category_label": "app > EufyLife_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c4da2d0f7e453e96af0d",
+        "resource_type": "article",
+        "article_id": "1458",
+        "title": "eufy Outdoor Spotlights E10: What should I do if the device fails to connect to my Wi-Fi network?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-fails-to-connect-to-my-Wi-Fi-network",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-fails-to-connect-to-my-Wi-Fi-network",
+        "view_count": 786,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Connection",
+            "category_label": "app > EufyLife_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-96b026df37a1f9966a1e",
+        "resource_type": "article",
+        "article_id": "1454",
+        "title": "eufy Outdoor Spotlights E10: What should I do if the device is offline?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-is-offline",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-is-offline",
+        "view_count": 919,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Connection",
+            "category_label": "app > EufyLife_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4cd468501fc1a553f49a",
+        "resource_type": "article",
+        "article_id": "1461",
+        "title": "eufy Outdoor Spotlights E10: What should I do if the device fails to update its firmware?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-fails-to-update-its-firmware",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-should-I-do-if-the-device-fails-to-update-its-firmware",
+        "view_count": 754,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Device_Issues",
+            "category_label": "app > EufyLife_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-abe6c5838bf22b825feb",
+        "resource_type": "article",
+        "article_id": "1452",
+        "title": "eufy Outdoor Spotlights E10: What is Light Show mode?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-is-Light-Show-mode",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-is-Light-Show-mode",
+        "view_count": 1336,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Tips_Features",
+            "category_label": "app > EufyLife_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f64ee82a9f4a04515280",
+        "resource_type": "article",
+        "article_id": "1471",
+        "title": "eufy Outdoor Spotlights E10: Can the spotlights support keywords input by other authorized users?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-the-spotlights-support-keywords-input-by-other-authorized-users",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-the-spotlights-support-keywords-input-by-other-authorized-users",
+        "view_count": 660,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e56ae9ee21661d3febab",
+        "resource_type": "article",
+        "article_id": "1472",
+        "title": "eufy Outdoor Spotlights E10: Can the spotlights display preset holiday lighting effects of the country according to my geographical location?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-the-spotlights-display-preset-holiday-lighting-effects-of-the-country-according-to-my-geographical-location",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-the-spotlights-display-preset-holiday-lighting-effects-of-the-country-according-to-my-geographical-location",
+        "view_count": 662,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4a12e183a11f0e64779e",
+        "resource_type": "article",
+        "article_id": "1465",
+        "title": "eufy Outdoor Spotlights E10: Can I preview customized lighting effects on the app?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-I-preview-customized-lighting-effects-on-the-app",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-I-preview-customized-lighting-effects-on-the-app",
+        "view_count": 731,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-63fd44eec460feb25809",
+        "resource_type": "article",
+        "article_id": "1457",
+        "title": "eufy Outdoor Spotlights E10: What is the color temperature of the white light?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-What-is-the-color-temperature-of-the-white-light",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-What-is-the-color-temperature-of-the-white-light",
+        "view_count": 790,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e30919d4d5f54bac51d4",
+        "resource_type": "article",
+        "article_id": "1466",
+        "title": "eufy Outdoor Spotlights E10: Can I set the brightness of each light bead separately?",
+        "url_name": "eufy-Outdoor-Spotlights-E10-Can-I-set-the-brightness-of-each-light-bead-separately",
+        "source_url": "https://service.eufy.com/article-description/eufy-Outdoor-Spotlights-E10-Can-I-set-the-brightness-of-each-light-bead-separately",
+        "view_count": 701,
+        "like_count": 1,
+        "last_published_at": "2025-06-04 06:38:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Get_Started",
+            "category_label": "app > EufyLife_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65264,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "55mm x 81mm x 290mm,",
+        "property": "Product Size",
+        "id": "a09J1000002TQraIAG"
+      },
+      {
+        "value": "1500K~9000K,",
+        "property": "White light in-app adjustable kelvin",
+        "id": "a09J1000002TQs7IAG"
+      },
+      {
+        "value": "String Light: IP65\r\nControl Unit: IP65\r\nPower Adapter: IP44 (Use with Covered Outdoor Socket),",
+        "property": "Outdoor/Indoor Use",
+        "id": "a09J1000002TQs8IAG"
+      },
+      {
+        "value": "55000 hours,",
+        "property": "LED Average Life",
+        "id": "a09J1000002TQsCIAW"
+      },
+      {
+        "value": "Product Set: -20℃ to 40℃ (-4℉ to 113℉)\r\nString Lights: -20℃ to 60℃ (-4℉ to 140℉)",
+        "property": "Operating Temperature",
+        "id": "a09J1000002TQsHIAW"
+      }
+    ]
+  }
+}

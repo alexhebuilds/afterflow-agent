@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f2522439c875130836e1",
+  "fetched_at_utc": "2026-09-27T12:36:20.500232+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Floodlight-Cam-2-Pro-support-NAS-RTSP",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Floodlight-Cam-2-Pro-support-NAS-RTSP",
+    "content_type": "text/html",
+    "source_sha256": "27503c1f1f85a2edf6453f68c931f6bf697b04221c053395b04de48b8f351c79",
+    "source_bytes": 277813,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4341",
+    "title": "Does the Floodlight Cam 2 Pro support NAS/RTSP?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. You can learn more from</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Using-NAS-Storage-Step-by-Step\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></a></span><a href=\"https://support.eufylife.com/s/article/Using-NAS-Storage-Step-by-Step\" target=\"_blank\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Using NAS Storage Step by Step</span></span></span></span></span></span></a><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>",
+    "content_text": "Yes. You can learn more from Using NAS Storage Step by Step.",
+    "view_count": 12727,
+    "like_count": 5,
+    "last_published_at": "2021-11-01 13:59:21",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

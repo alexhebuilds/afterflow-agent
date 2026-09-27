@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-700e459d870c9802b496",
+  "fetched_at_utc": "2026-09-27T12:22:28.793120+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-EufyLife-app-work-with-the-Samsung-health-app",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-EufyLife-app-work-with-the-Samsung-health-app",
+    "content_type": "text/html",
+    "source_sha256": "0ccbc295451e2a4b1f2e42dd9259308da4e778ab156bde81fc20717c92e646e5",
+    "source_bytes": 274564,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1882",
+    "title": "Can the Eufy app work with the Samsung health app?",
+    "content_html": "<p><span style=\"font-size: 16px;\">No.<br><br>Currently, our scale cannot work with the Samsung health app due to the app design. It can only work with 3 third-party apps: Fitbit, Google Fit, and Apple Health.<br><br>However, our product and software engineers will make further improvements to the design of our app.</span></p>\n\n<h2> </h2>",
+    "content_text": "No.\nCurrently, our scale cannot work with the Samsung health app due to the app design. It can only work with 3 third-party apps: Fitbit, Google Fit, and Apple Health.\nHowever, our product and software engineers will make further improvements to the design of our app.",
+    "view_count": 12038,
+    "like_count": 8,
+    "last_published_at": "2024-12-24 01:54:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

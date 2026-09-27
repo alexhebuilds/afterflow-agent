@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-cb54dc2b78efb611e997",
+  "fetched_at_utc": "2026-09-27T12:30:44.274231+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-C210-Smart-Lock-connect-to-eufy-HomeBase",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-C210-Smart-Lock-connect-to-eufy-HomeBase",
+    "content_type": "text/html",
+    "source_sha256": "8f5185c0d5489595cba683d4ccc2c21fd6c1b3f3611b7d24c496f4b35232661c",
+    "source_bytes": 260263,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3375",
+    "title": "Can eufy C210 Smart Lock connect to eufy HomeBase?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Currently, eufy C210 Smart Lock cannot connect to eufy HomeBase and it has to be connected directly to your router via a 2.4GHz WiFi network. Please ensure you have a strong and stable WiFi signal at the location where you are installing your eufy C210 Smart Lock.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy C210 Smart Lock, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. Currently, eufy C210 Smart Lock cannot connect to eufy HomeBase and it has to be connected directly to your router via a 2.4GHz WiFi network. Please ensure you have a strong and stable WiFi signal at the location where you are installing your eufy C210 Smart Lock.\nIf you have any further questions regarding eufy C210 Smart Lock, please contact us for assistance.",
+    "view_count": 4025,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:05",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

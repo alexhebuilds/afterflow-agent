@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0a2d643bfd24a028cd23",
+  "fetched_at_utc": "2026-09-27T12:13:32.214927+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-set-up-and-bind-my-eufyCam-C37-T814X-for-the-first-time",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-set-up-and-bind-my-eufyCam-C37-T814X-for-the-first-time",
+    "content_type": "text/html",
+    "source_sha256": "5dd98002d0db7109834f2abeef38ed8c9a3d440a32cc7825bdc58fe11842096a",
+    "source_bytes": 279952,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "235",
+    "title": "How do I set up and bind my eufyCam C37 (T814X) for the first time?",
+    "content_html": "<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Try these steps:</span></p>\n<ul style=\"margin-top: 0;margin-bottom: 0;padding-inline-start: 48px;\"><li dir=\"ltr\" style=\"list-style-type: disc;font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Check the quick start guide in the box or watch the binding tutorial video for step-by-step instructions</span></p>\n</li></ul>\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If the issue persists:</span></p>\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Please contact support with a screenshot or video of where you&#39;re stuck.</span></p>\n<p><strong style=\"font-weight: normal;\"><br><br></strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you have any other questions, please don&#39;t hesitate to contact </span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></p>",
+    "content_text": "Try these steps:\nCheck the quick start guide in the box or watch the binding tutorial video for step-by-step instructions\nIf the issue persists:\nPlease contact support with a screenshot or video of where you're stuck.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 103,
+    "like_count": 1,
+    "last_published_at": "2026-06-25 02:52:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

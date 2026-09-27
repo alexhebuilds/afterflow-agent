@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-580ade0f132b4228ea4f",
+  "fetched_at_utc": "2026-09-27T12:20:11.119936+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-downgrade-the-firmware-on-my-eufy-devices",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-downgrade-the-firmware-on-my-eufy-devices",
+    "content_type": "text/html",
+    "source_sha256": "ce826c82589ae1c7966e722be11c154e9051f8c26469a4277a6461f4e80ca8fe",
+    "source_bytes": 297684,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2444",
+    "title": "Can I downgrade the firmware on my eufy devices?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note once a device&#39;s firmware is updated, it cannot be rolled back to its previous firmware version. Additionally, a device&#39;s firmware will be updated automatically when an update becomes available; however, please make sure your device is connected to the Internet and is not experiencing any network issues for the firmware to be successfully updated.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Note:</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> It is highly recommended to always keep your eufy device&#39;s firmware updated to the latest version in order to ensure its security and performance.</span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding your eufy device&#39;s firmware, please contact </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Please note once a device's firmware is updated, it cannot be rolled back to its previous firmware version. Additionally, a device's firmware will be updated automatically when an update becomes available; however, please make sure your device is connected to the Internet and is not experiencing any network issues for the firmware to be successfully updated.\nNote: It is highly recommended to always keep your eufy device's firmware updated to the latest version in order to ensure its security and performance.\nIf you have further questions regarding your eufy device's firmware, please contact us for assistance.",
+    "view_count": 5658,
+    "like_count": 1,
+    "last_published_at": "2026-08-17 06:54:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

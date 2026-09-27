@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-675fa5692e307231f466",
+  "fetched_at_utc": "2026-09-27T12:21:29.793572+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-minimum-wifi-upload-speed-for-eufy-devices",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-minimum-wifi-upload-speed-for-eufy-devices",
+    "content_type": "text/html",
+    "source_sha256": "93793cafb56550ae488259b1dcb7ec2cf52a22c48c97221e2e6cbe5c346d80ba",
+    "source_bytes": 292615,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2325",
+    "title": "What is the minimum wifi upload speed for eufy devices?",
+    "content_html": "<p><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">At least <strong>2Mbps</strong> uploading speed.<br><br>Tell me more about </span></span></span></span></span></span></span><a href=\"https://service.eufy.com/article-description/Requirements-for-Using-eufy-Devices\" target=\"_blank\" rel=\"noopener\">Requirements for Using eufy Devices</a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "At least 2Mbps uploading speed.\nTell me more about Requirements for Using eufy Devices.",
+    "view_count": 12416,
+    "like_count": 1,
+    "last_published_at": "2026-07-15 08:12:36",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

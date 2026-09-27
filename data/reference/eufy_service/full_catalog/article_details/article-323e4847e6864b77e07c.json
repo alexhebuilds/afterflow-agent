@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-323e4847e6864b77e07c",
+  "fetched_at_utc": "2026-09-27T12:16:35.031946+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-difference-between-eufy-Outdoor-Cam-and-eufy-Outdoor-Cam-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-difference-between-eufy-Outdoor-Cam-and-eufy-Outdoor-Cam-Pro",
+    "content_type": "text/html",
+    "source_sha256": "2b7ccc58252ef7685920928a6d218f79be60c2ec204b5eecb6f50b086acb51e2",
+    "source_bytes": 284445,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4533",
+    "title": "What is the difference between eufy Outdoor Cam and eufy Outdoor Cam Pro?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Outdoor Cam model (1080p) has a lower resolution compared to the Outdoor Cam Pro model (2K).</span></span></span></span></span></span></span>",
+    "content_text": "The Outdoor Cam model (1080p) has a lower resolution compared to the Outdoor Cam Pro model (2K).",
+    "view_count": 2283,
+    "like_count": 1,
+    "last_published_at": "2021-12-27 09:50:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

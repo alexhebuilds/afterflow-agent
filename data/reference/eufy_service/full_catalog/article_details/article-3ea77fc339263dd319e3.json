@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3ea77fc339263dd319e3",
+  "fetched_at_utc": "2026-09-27T12:17:55.287933+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-feet-does-this-light-cover",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-feet-does-this-light-cover",
+    "content_type": "text/html",
+    "source_sha256": "ff932c9f4d90a334b5265a2f06b3e6094f54f9bed323dace6315626e7b28507f",
+    "source_bytes": 272078,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1624",
+    "title": "How many feet does this light cover?",
+    "content_html": "<p style=\"line-height: 1.8;margin-left: 48px;margin-bottom: 13px;\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">When you install the E22 under the eaves, you can cover the entire wall at night, about 6m-8m away at maximum brightness.</span></span></span><br><br><br><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Permanent Outdoor Light E22, please don&#39;t hesitate to reach out to</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>\n<br style=\"font-style: normal;font-weight: 400;text-align: start;white-space: normal;text-decoration: none;color: #000000;\">\n<br style=\"color: #000000;font-style: normal;font-weight: 400;text-align: start;white-space: normal;text-decoration: none;\">\n ",
+    "content_text": "When you install the E22 under the eaves, you can cover the entire wall at night, about 6m-8m away at maximum brightness.\nIf you have any further questions regarding the Permanent Outdoor Light E22, please don't hesitate to reach out to us for assistance.",
+    "view_count": 814,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:38:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

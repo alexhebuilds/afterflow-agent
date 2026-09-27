@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4197947a45e5e649e8ae",
+  "fetched_at_utc": "2026-09-27T12:18:06.509325+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-the-HomeVac-H11-dust-cup-removable-and-washable",
+    "resolved_url": "https://service.eufy.com/article-description/Is-the-HomeVac-H11-dust-cup-removable-and-washable",
+    "content_type": "text/html",
+    "source_sha256": "17ca7a5c0216cc3b268125380f92a7b7540fbcd9a33fb279f018d1101472ccd8",
+    "source_bytes": 265864,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11373",
+    "title": "Is the HomeVac H11/H11 Pure dust cup removable and washable?",
+    "content_html": "Yes. You can unscrew the dust cup to clean/wash the dust cup. <br><br>Please note it has to be completely dry before the next use.",
+    "content_text": "Yes. You can unscrew the dust cup to clean/wash the dust cup.\nPlease note it has to be completely dry before the next use.",
+    "view_count": 1066,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:40:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

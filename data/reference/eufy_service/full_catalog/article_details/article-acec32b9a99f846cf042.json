@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-acec32b9a99f846cf042",
+  "fetched_at_utc": "2026-09-27T12:28:07.641694+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-type-of-battery-does-eufy-S220-SoloCam-use",
+    "resolved_url": "https://service.eufy.com/article-description/What-type-of-battery-does-eufy-S220-SoloCam-use",
+    "content_type": "text/html",
+    "source_sha256": "3ff71efa1d91125d38bad4b5acc72051aa5f05701d6a21ba61065a76d832329a",
+    "source_bytes": 274522,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2917",
+    "title": "What type of battery does eufy S220 SoloCam use?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy S220 SoloCam is designed using a built-in 6,500mAh rechargeable lithium-ion battery. Please note that the camera’s built-in battery cannot be removed or replaced, and the typical estimated lifespan of a lithium-ion battery is </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">approximately</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> 300 to 500 charge cycles.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy S220 SoloCam, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "eufy S220 SoloCam is designed using a built-in 6,500mAh rechargeable lithium-ion battery. Please note that the camera’s built-in battery cannot be removed or replaced, and the typical estimated lifespan of a lithium-ion battery is approximately 300 to 500 charge cycles.\nIf you have any further questions regarding eufy S220 SoloCam, please contact us for assistance.",
+    "view_count": 16526,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:57",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

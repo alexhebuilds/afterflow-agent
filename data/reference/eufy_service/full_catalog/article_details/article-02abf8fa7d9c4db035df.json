@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-02abf8fa7d9c4db035df",
+  "fetched_at_utc": "2026-09-27T12:12:57.255017+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Are-eufy-SoloCams-HomeKit-compatible",
+    "resolved_url": "https://service.eufy.com/article-description/Are-eufy-SoloCams-HomeKit-compatible",
+    "content_type": "text/html",
+    "source_sha256": "15a3f5a798c053220e6258bf8267235a11b6ae66bf9dc75e3e7f2f7da5531dbb",
+    "source_bytes": 283372,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1055",
+    "title": "Are eufy SoloCams HomeKit compatible?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. We are sorry that eufy SoloCams do not work with Homekit.</span></span></span></span></span></span></span>",
+    "content_text": "No. We are sorry that eufy SoloCams do not work with Homekit.",
+    "view_count": 26705,
+    "like_count": 1,
+    "last_published_at": "2024-11-27 02:12:12",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

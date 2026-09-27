@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8b1fbeee2ea27bf5b180",
+  "fetched_at_utc": "2026-09-27T12:24:47.942280+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Introducing-the-Real-Time-Self-Cleaning-Capability-of-S1-Series-S1-and-S1-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/Introducing-the-Real-Time-Self-Cleaning-Capability-of-S1-Series-S1-and-S1-Pro",
+    "content_type": "text/html",
+    "source_sha256": "1eff14d11703904e624a260b5a8f7f0f62724f74455e5657b2f51d6481212698",
+    "source_bytes": 292229,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1545",
+    "title": "Introducing the Real-Time Self-Cleaning Capability of S1 Series (S1 and S1 Pro)",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">S1 and S1 Pro robot&#39;s real-time self-cleaning capability refers to the robot&#39;s ability to continuously clean its mopping pads during its mopping session. This is achieved through an active water system that intermittently sprays water onto the mopping pads from the clean water tank. As the robot mops the floor and the mopping pads rotate, a built-in squeegee consistently scrapes off the dirt, which is then funneled into a separate dirty water tank.</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">This process ensures that the mopping pads are always clean as the mopping pads rotate, allowing S1 and S1 Pro robot to effectively mop the entire house without spreading dirt and debris. As a result, the robot can achieve a more efficient mopping session, as the robot does not need to pause during its mopping session to have its mopping pads manually rinsed or replaced.</span></p>\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">With S1 and S1 Pro robot, users can enjoy a hands-free cleaning experience, while confidently knowing that their floors are being consistently mopped with clean mopping pads, leading to a more hygienic home environment.</span></p>\n<p style=\"line-height: 1.7999999999999998;\"><br><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any further questions regarding the S1 and S1 Pro, please don&#39;t hesitate to contact</span><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for assistance.</span> </p>",
+    "content_text": "S1 and S1 Pro robot's real-time self-cleaning capability refers to the robot's ability to continuously clean its mopping pads during its mopping session. This is achieved through an active water system that intermittently sprays water onto the mopping pads from the clean water tank. As the robot mops the floor and the mopping pads rotate, a built-in squeegee consistently scrapes off the dirt, which is then funneled into a separate dirty water tank.\nThis process ensures that the mopping pads are always clean as the mopping pads rotate, allowing S1 and S1 Pro robot to effectively mop the entire house without spreading dirt and debris. As a result, the robot can achieve a more efficient mopping session, as the robot does not need to pause during its mopping session to have its mopping pads manually rinsed or replaced.\nWith S1 and S1 Pro robot, users can enjoy a hands-free cleaning experience, while confidently knowing that their floors are being consistently mopped with clean mopping pads, leading to a more hygienic home environment.\nIf you have any further questions regarding the S1 and S1 Pro, please don't hesitate to contact us for assistance.",
+    "view_count": 1804,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

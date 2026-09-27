@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-efb092e03612f568901d",
+  "fetched_at_utc": "2026-09-27T12:36:03.675621+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-create-a-new-passcode-for-my-eufy-C210-Smart-Lock",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-create-a-new-passcode-for-my-eufy-C210-Smart-Lock",
+    "content_type": "text/html",
+    "source_sha256": "92453ca71f93f78d02a783917e45e3236aebf1647b9dc716bb4e1acfd600edf9",
+    "source_bytes": 261593,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3383",
+    "title": "How do I create a new passcode for my eufy C210 Smart Lock?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In order to create a new passcode for your eufy C210 Smart Lock after it is already set up on the eufy app, simply follow the steps below.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Make sure you are next to the Smart Lock &gt; launch the eufy app &gt; select the C210 Smart Lock &gt; select Manage Access at the bottom right corner of the screen &gt; select Add Access and follow the instructions to add a new passcode.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy C210 Smart Lock, please contact </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "In order to create a new passcode for your eufy C210 Smart Lock after it is already set up on the eufy app, simply follow the steps below.\nMake sure you are next to the Smart Lock > launch the eufy app > select the C210 Smart Lock > select Manage Access at the bottom right corner of the screen > select Add Access and follow the instructions to add a new passcode.\nIf you have any further questions regarding eufy C210 Smart Lock, please contact us for assistance.",
+    "view_count": 2573,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 02:02:03",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

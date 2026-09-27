@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0651ee70db05737d7195",
+  "fetched_at_utc": "2026-09-27T12:13:15.585890+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-to-Update-the-Firmware",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-to-Update-the-Firmware",
+    "content_type": "text/html",
+    "source_sha256": "a01e7f984934c6709f6887c949240c0e33748c99427fc0c1f19b0572d0b80d7f",
+    "source_bytes": 266158,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1567",
+    "title": "Smart Lock C34/E30: How to Update the Firmware?",
+    "content_html": "<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Smart Lock C34/E30 is designed to automatically check for and install firmware updates to ensure optimal performance and security. However, you can also manually check for updates through the eufy app.</span></p>\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">To Manually Check for a Firmware Update</span></strong></p>\n<ol style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;\">Open the eufy app on your smartphone.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;\">Select your Smart Lock C34/E30 from the device list.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;\">Tap Lock Settings.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;\">Navigate to General &gt; About Device.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;\">Tap Check for Firmware Update.</span></p>\n</li></ol>\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If an update is available, follow the on-screen instructions to install it. Ensure your smartphone has a stable internet connection and remains close to the Smart Lock during the update process.</span></p>\n<p style=\"line-height: 2.16;background-color: #ffffff;margin-top: 0pt;padding-top: 3.75pt;padding-bottom: 3.75pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> Do not operate the Smart Lock or close the eufy app while the update is in progress.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "The Smart Lock C34/E30 is designed to automatically check for and install firmware updates to ensure optimal performance and security. However, you can also manually check for updates through the eufy app.\nTo Manually Check for a Firmware Update\nOpen the eufy app on your smartphone.\nSelect your Smart Lock C34/E30 from the device list.\nTap Lock Settings.\nNavigate to General > About Device.\nTap Check for Firmware Update.\nIf an update is available, follow the on-screen instructions to install it. Ensure your smartphone has a stable internet connection and remains close to the Smart Lock during the update process.\nNote: Do not operate the Smart Lock or close the eufy app while the update is in progress.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 1729,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 07:15:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

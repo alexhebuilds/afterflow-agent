@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a4fd40788cd53f2f10dc",
+  "fetched_at_utc": "2026-09-27T12:27:25.223393+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-long-does-it-take-to-fully-charge-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/How-long-does-it-take-to-fully-charge-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "95993c7ce3338fd180af9f9ba27b7ed802741ee1fbb19398fc65a6cca197ae9e",
+    "source_bytes": 261936,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1762",
+    "title": "How long does it take to fully charge the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">It takes approximately 3 hours to fully charge the Smart Display E10 using the official charging cable and power adapter.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "It takes approximately 3 hours to fully charge the Smart Display E10 using the official charging cable and power adapter.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 757,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 03:24:24",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

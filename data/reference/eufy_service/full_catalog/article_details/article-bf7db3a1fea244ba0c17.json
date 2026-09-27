@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-bf7db3a1fea244ba0c17",
+  "fetched_at_utc": "2026-09-27T12:29:41.053300+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Keep-Your-eufy-Account-Safe",
+    "resolved_url": "https://service.eufy.com/article-description/Keep-Your-eufy-Account-Safe",
+    "content_type": "text/html",
+    "source_sha256": "94d0dd97ed01b41ef7adab50e93e1785d9046b08aca528b10e0255cd3cc38b42",
+    "source_bytes": 271745,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "598",
+    "title": "Keep Your eufy Account Safe",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 14pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Two-Factor Authentication</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Two-factor authentication (2FA) is available in multiple regions worldwide. When you enable this feature, logging in requires your password, as well as an additional verification code sent to your trusted email or phone number.</span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><br></span><a style=\"text-decoration: none;\" href=\"https://service.eufy.com/article-description/Two-Step-Verification-for-eufySecurity-App?ref=Home_Page\" target=\"_blank\"><em><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">Additional Information</span></em></a></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 14pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Shared Users</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">You control who has access to your eufy devices. You can remove any shared user at any time. Only the primary account owner can grant permissions to other users.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><a style=\"text-decoration: none;\" href=\"https://service.eufy.com/article-description/Share-Your-eufySecurity-Devices-With-Your-Family?ref=Home_Page\" target=\"_blank\"><em><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">Additional Information</span></em></a></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 14pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Notifications of New Device Logins</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Whenever a new device logs into your eufy account, you will receive an email notification.</span></p>",
+    "content_text": "Two-Factor Authentication\nTwo-factor authentication (2FA) is available in multiple regions worldwide. When you enable this feature, logging in requires your password, as well as an additional verification code sent to your trusted email or phone number.\nAdditional Information\nShared Users\nYou control who has access to your eufy devices. You can remove any shared user at any time. Only the primary account owner can grant permissions to other users.\nAdditional Information\nNotifications of New Device Logins\nWhenever a new device logs into your eufy account, you will receive an email notification.",
+    "view_count": 3419,
+    "like_count": 1,
+    "last_published_at": "2025-09-19 06:54:37",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

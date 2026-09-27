@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-814bb6b8dc12188a44b7",
+  "fetched_at_utc": "2026-09-27T12:23:58.889691+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-it-support-the-zoom-function",
+    "resolved_url": "https://service.eufy.com/article-description/Does-it-support-the-zoom-function",
+    "content_type": "text/html",
+    "source_sha256": "2bcd08024d22284d83ef39b7ee43dd4ec0b9a9cbe30074f7fb6dc144bd4c5e54",
+    "source_bytes": 264970,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "423",
+    "title": "Does it support the zoom function?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Yes, </span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">the monitor </span><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">supports digital zoom.</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">You can adjust the zoom level and view different details by </span><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">pressing the “OK” button</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> on the monitor.</span></p>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Yes, the monitor supports digital zoom.\nYou can adjust the zoom level and view different details by pressing the “OK” button on the monitor.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 597,
+    "like_count": 1,
+    "last_published_at": "2025-12-16 02:49:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

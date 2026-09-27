@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-69ceb78f3b78535dd8d5",
+  "fetched_at_utc": "2026-09-27T12:21:50.385996+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-if-RoboVac-can-t-be-charged-at-all-no-beep-when-placing-it-onto-the-base",
+    "resolved_url": "https://service.eufy.com/article-description/What-if-RoboVac-can-t-be-charged-at-all-no-beep-when-placing-it-onto-the-base",
+    "content_type": "text/html",
+    "source_sha256": "4c59901072f8e5ff2f4faac3d47516dcbcb7c414c73a109b33e54fdd122d9c93",
+    "source_bytes": 295455,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3025",
+    "title": "What if RoboVac can't be charged at all (no beep/voice alert when placing it onto the charging base/auto-empty station)?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">When your RoboVac is on the charging base/auto-empty station, the light on the vacuum does not light up. You can try the following steps:</span><br> </p>\n\n<ol start=\"1\"><li><span style=\"font-size: 16px;\">Check if the white indicator on the charging base/auto-empty station lights up. If not, try reconnecting the AC adapter to the charging base/auto-empty station and the other side to another wall outlet. If it still doesn&#39;t light up, please contact <u><a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">us</a></u> to replace the charging base/auto-empty station.</span></li></ol>\n\n<ol start=\"2\"><li><span style=\"font-size: 16px;\">Dust off the charging contact pins on the base/station and on the bottom of the RoboVac with a dry cloth. Make sure the pins are not deformed or rusty.</span></li></ol>\n\n<ol start=\"3\"><li><span style=\"font-size: 16px;\">Check if you can hear a beep/voice alert when RoboVac is docked onto the charging base/auto-empty station.</span></li></ol>\n\n<ol start=\"4\"><li><span style=\"font-size: 16px;\">If the RoboVac still has power, let the RoboVac dock on its own to recharge. If the RoboVac doesn&#39;t have power and cannot be turned on, manually place the RoboVac on the charging stand/auto-empty station, then try to press down the part with the charging pins to make sure the charging pins under the RoboVac and charging base/auto-empty station is connected. If it still cannot be charged, then turn the RoboVac over and align the charging pins under the charging base/auto-empty station with the charging pins under the RoboVac.</span></li></ol>\n\n<ol start=\"5\"><li><span style=\"font-size: 16px;\">If none of these help, contact <u><a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">us</a></u> to replace the charging base/auto-empty station.</span></li></ol>",
+    "content_text": "When your RoboVac is on the charging base/auto-empty station, the light on the vacuum does not light up. You can try the following steps:\nCheck if the white indicator on the charging base/auto-empty station lights up. If not, try reconnecting the AC adapter to the charging base/auto-empty station and the other side to another wall outlet. If it still doesn't light up, please contact us to replace the charging base/auto-empty station.\nDust off the charging contact pins on the base/station and on the bottom of the RoboVac with a dry cloth. Make sure the pins are not deformed or rusty.\nCheck if you can hear a beep/voice alert when RoboVac is docked onto the charging base/auto-empty station.\nIf the RoboVac still has power, let the RoboVac dock on its own to recharge. If the RoboVac doesn't have power and cannot be turned on, manually place the RoboVac on the charging stand/auto-empty station, then try to press down the part with the charging pins to make sure the charging pins under the RoboVac and charging base/auto-empty station is connected. If it still cannot be charged, then turn the RoboVac over and align the charging pins under the charging base/auto-empty station with the charging pins under the RoboVac.\nIf none of these help, contact us to replace the charging base/auto-empty station.",
+    "view_count": 41858,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:40:36",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

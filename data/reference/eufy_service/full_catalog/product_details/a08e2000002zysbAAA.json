@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000002zysbAAA",
+  "fetched_at_utc": "2026-09-27T12:11:11.498576+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000002zysbAAA",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000002zysbAAA",
+    "content_type": "text/html",
+    "source_sha256": "1dfee68f3dbe1a1cb9ff7d881c2de934971290888e6544312f042986a97234b3",
+    "source_bytes": 255610,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "SmartTrack Card (Android)",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000003vwaH&operationContext=CHATTER&contentId=05Te2000005Giof",
+    "id": "a08e2000002zysbAAA"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-f6e3ac31254cf98adf57",
+        "resource_type": "download",
+        "title": "SmartTrack Card (Android) 取扱説明書 (T87B5)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000026653/en_US/000026653.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-05-22 02:50:56",
+        "last_published_at": null,
+        "view_count": 1581
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-63a4b69673ba773821ec",
+        "resource_type": "article",
+        "article_id": "1799",
+        "title": "How to disable a eufy SmartTrack E40",
+        "url_name": "How-to-disable-an-Eufy-SmartTrack",
+        "source_url": "https://service.eufy.com/article-description/How-to-disable-an-Eufy-SmartTrack",
+        "view_count": 1882,
+        "like_count": 1,
+        "last_published_at": "2026-02-25 01:37:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "Works with Android Find My Device (Global)",
+        "property": "Find My Device",
+        "id": "a09e2000002axd9AAA"
+      },
+      {
+        "value": "Non-replaceable, up to 3-year life",
+        "property": "Battery",
+        "id": "a09e2000002ax8WAAQ"
+      },
+      {
+        "value": "Up to 80dB",
+        "property": "Sound",
+        "id": "a09e2000002b2T7AAI"
+      }
+    ]
+  }
+}

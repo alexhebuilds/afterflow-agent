@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c47e82e01e20ad22f816",
+  "fetched_at_utc": "2026-09-27T12:30:10.607790+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Video-Smart-Lock-E330-support-eufy-cloud-storage",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Video-Smart-Lock-E330-support-eufy-cloud-storage",
+    "content_type": "text/html",
+    "source_sha256": "7afd82aa836be6d7ff03883c1c85851d0896d2791d7c2caefd932875beb8ea2d",
+    "source_bytes": 272338,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2718",
+    "title": "Does the Video Smart Lock E330 support eufy cloud backup?",
+    "content_html": " \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes, the Video Smart Lock E330 works with eufy cloud backup. However, you will need to first connect the Video Smart Lock E330 to either a Video Smart Lock Bridge or HomeBase 3. Please note that a standalone Video Smart Lock E330 does not work with eufy cloud backup.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to reach out to </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></p>",
+    "content_text": "Yes, the Video Smart Lock E330 works with eufy cloud backup. However, you will need to first connect the Video Smart Lock E330 to either a Video Smart Lock Bridge or HomeBase 3. Please note that a standalone Video Smart Lock E330 does not work with eufy cloud backup.\nIf you have any other questions, please don't hesitate to reach out to us for further assistance.",
+    "view_count": 1918,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:24:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

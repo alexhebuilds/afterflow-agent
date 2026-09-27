@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fb335e8fd0f8aed3eb6f",
+  "fetched_at_utc": "2026-09-27T12:37:06.821982+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-s-the-difference-between-the-Breast-Pump-E20-S1",
+    "resolved_url": "https://service.eufy.com/article-description/What-s-the-difference-between-the-Breast-Pump-E20-S1",
+    "content_type": "text/html",
+    "source_sha256": "e45173ee9f9d13cf240c0e34d73a88d1c9a995a126128d00f2b36f2bcbb3d2f5",
+    "source_bytes": 290115,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "946",
+    "title": "What's the difference between the Breast Pump E20 & S1?",
+    "content_html": "<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">Differences in Heating Function: The S1 offers 7 levels of customizable heating, while the E20 provides 3 levels of quick heating.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">Charging Methods: The S1 uses magnetic charging, whereas the E20 utilizes USB-C charging.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Accessories: The S1 comes with a variety of accessories. It contains two pumps with 24mm flanges, inserts of 17/19/21mm, two charging cables, a chic storage bag for portability, two dust covers, and a cleaning brush. While the E20 only includes some basic ones. It contains two pumps with 24mm flanges, two charging cables, two extra duckbill valves. Sizing inserts and other accessories are available on eufy.com or Amazon.</span></p>\n</li></ul>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the eufy Breast Pump E20, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Differences in Heating Function: The S1 offers 7 levels of customizable heating, while the E20 provides 3 levels of quick heating.\nCharging Methods: The S1 uses magnetic charging, whereas the E20 utilizes USB-C charging.\nAccessories: The S1 comes with a variety of accessories. It contains two pumps with 24mm flanges, inserts of 17/19/21mm, two charging cables, a chic storage bag for portability, two dust covers, and a cleaning brush. While the E20 only includes some basic ones. It contains two pumps with 24mm flanges, two charging cables, two extra duckbill valves. Sizing inserts and other accessories are available on eufy.com or Amazon.\nIf you have any other questions about the eufy Breast Pump E20, please don't hesitate to contact us for further assistance.",
+    "view_count": 13348,
+    "like_count": 1,
+    "last_published_at": "2025-05-20 07:16:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

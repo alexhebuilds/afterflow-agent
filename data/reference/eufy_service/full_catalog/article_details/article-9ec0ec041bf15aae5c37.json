@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9ec0ec041bf15aae5c37",
+  "fetched_at_utc": "2026-09-27T12:26:44.689848+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-remove-the-dustbin-of-HomeVac-S11",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-remove-the-dustbin-of-HomeVac-S11",
+    "content_type": "text/html",
+    "source_sha256": "475647b5d5d826dfa9d978d8ecf79c39da7c41f275a6ca9693365c138d592899",
+    "source_bytes": 270971,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11323",
+    "title": "How to remove the dustbin of HomeVac S11?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please press the release button to open for simple maintenance. You can also unscrew the cyclone to clean the dust bin. Here is a video for reference: </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Reassemble-the-Dust-Collector-of-HomeVac-S11-Series\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">How to Reassemble the Dust Collector of HomeVac S11 Series</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></p>",
+    "content_text": "Please press the release button to open for simple maintenance. You can also unscrew the cyclone to clean the dust bin. Here is a video for reference: How to Reassemble the Dust Collector of HomeVac S11 Series.",
+    "view_count": 2043,
+    "like_count": 1,
+    "last_published_at": "2022-04-27 04:00:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

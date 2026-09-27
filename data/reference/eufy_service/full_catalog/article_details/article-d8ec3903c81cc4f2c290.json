@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d8ec3903c81cc4f2c290",
+  "fetched_at_utc": "2026-09-27T12:33:40.054584+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Which-RoboVacs-work-with-boundary-strips",
+    "resolved_url": "https://service.eufy.com/article-description/Which-RoboVacs-work-with-boundary-strips",
+    "content_type": "text/html",
+    "source_sha256": "d75b2678d648b85c46bd3d41a349437616c2cc0bd8542c055e476ec86b3e8f7f",
+    "source_bytes": 292674,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2042",
+    "title": "Which RoboVacs work with boundary strips",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 16px;\">eufy has some RoboVacs that work with boundary strips, including:<br><br>RoboVac 11C Pet Edition, 30, 30C, 30C MAX, 35C, G20, G20 Hybrid, G30 Edge, G30 Verge, G30 Hybrid, G40 Hybrid+, L70 Hybrid.<br><br>Note: For RoboVac G20, G20 Hybrid, G40 Hybrid+, and L70 Hybrid, the boundary strip doesn&#39;t come with the package, you need to buy extra.<br><a href=\"https://us.eufylife.com/collections/accessory/products/t29110a1\" target=\"_blank\">Extra Boundary Strip Pack</a><br><br>Some other models, such as RoboVac 11S, 15C Max, G30, G35+, and G40+ do not have the sensors to recognize the boundary strips, so they do not work with any boundary strips.</span></p>",
+    "content_text": "eufy has some RoboVacs that work with boundary strips, including:\nRoboVac 11C Pet Edition, 30, 30C, 30C MAX, 35C, G20, G20 Hybrid, G30 Edge, G30 Verge, G30 Hybrid, G40 Hybrid+, L70 Hybrid.\nNote: For RoboVac G20, G20 Hybrid, G40 Hybrid+, and L70 Hybrid, the boundary strip doesn't come with the package, you need to buy extra.\nExtra Boundary Strip Pack\nSome other models, such as RoboVac 11S, 15C Max, G30, G35+, and G40+ do not have the sensors to recognize the boundary strips, so they do not work with any boundary strips.",
+    "view_count": 22148,
+    "like_count": 1,
+    "last_published_at": "2024-09-03 08:13:31",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

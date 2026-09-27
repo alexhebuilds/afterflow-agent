@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4ec9599fc203d176a301",
+  "fetched_at_utc": "2026-09-27T12:19:18.639676+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-items-are-not-cleaned-thoroughly-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-items-are-not-cleaned-thoroughly-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+    "content_type": "text/html",
+    "source_sha256": "089f4e9498d1d25b05e1a1246cd7aea9feccba8e57ee64f9ea161aaceb2239b8",
+    "source_bytes": 262555,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "18",
+    "title": "What should I do if items are not cleaned thoroughly in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Check whether enough cleaning tablets were used, whether the spray arm is blocked, and whether the items were arranged correctly. It is recommended to run another cleaning cycle.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "Check whether enough cleaning tablets were used, whether the spray arm is blocked, and whether the items were arranged correctly. It is recommended to run another cleaning cycle.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 809,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 07:10:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

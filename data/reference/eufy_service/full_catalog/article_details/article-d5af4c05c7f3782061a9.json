@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d5af4c05c7f3782061a9",
+  "fetched_at_utc": "2026-09-27T12:31:50.009372+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-use-Human-Body-Detection-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-use-Human-Body-Detection-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "3f1f3b83daf6d1a70a2979f4a832239be279033b3a57a096c028a4e480f8eef0",
+    "source_bytes": 289499,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10971",
+    "title": "How can I use Human Body Detection on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">HomeKit Secure Video supports Human Body Detection. You may need a home hub to set up HomeKit Secure Video. Click </span></span></span></span></span></span><a href=\"https://support.apple.com/en-hk/HT210538\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">here</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for more details.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you use eufy App, it supports Human Body Detection when the HomeKit is not enabled.</span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "HomeKit Secure Video supports Human Body Detection. You may need a home hub to set up HomeKit Secure Video. Click here for more details.\nIf you use eufy App, it supports Human Body Detection when the HomeKit is not enabled.",
+    "view_count": 5076,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 06:53:55",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

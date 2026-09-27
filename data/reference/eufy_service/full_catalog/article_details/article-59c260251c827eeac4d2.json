@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-59c260251c827eeac4d2",
+  "fetched_at_utc": "2026-09-27T12:20:22.110161+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-be-used-in-humid-environments",
+    "resolved_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-be-used-in-humid-environments",
+    "content_type": "text/html",
+    "source_sha256": "bd3bebba83551e42eb24cf9c639c5463049aac700057d0dd68bbeb6d32e1c702",
+    "source_bytes": 287975,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3239",
+    "title": "Can HomeVac be used in humid environments?",
+    "content_html": "No",
+    "content_text": "No",
+    "view_count": 876,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:50:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

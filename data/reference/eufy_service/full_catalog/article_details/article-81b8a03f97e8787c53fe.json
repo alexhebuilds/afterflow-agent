@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-81b8a03f97e8787c53fe",
+  "fetched_at_utc": "2026-09-27T12:24:02.628413+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-connected-to-the-app-to-function",
+    "resolved_url": "https://service.eufy.com/article-description/Does-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-connected-to-the-app-to-function",
+    "content_type": "text/html",
+    "source_sha256": "40354ea5aa2f38be7ec1f8dba2a61fe278c63eb39d774e8d5196d5f9d74630a4",
+    "source_bytes": 262329,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "62",
+    "title": "Does Bottle Washer S1（T6600）/S1 Pro（T6010） need to be connected to the app to function?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">No. Basic functions can be operated without the app. The app provides access to additional smart features.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "No. Basic functions can be operated without the app. The app provides access to additional smart features.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 113,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 15:38:03",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

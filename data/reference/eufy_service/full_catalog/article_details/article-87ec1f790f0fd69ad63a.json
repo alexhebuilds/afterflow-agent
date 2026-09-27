@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-87ec1f790f0fd69ad63a",
+  "fetched_at_utc": "2026-09-27T12:24:30.434777+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-months-of-video-can-the-micro-SD-card-of-eufyCam-E-save",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-months-of-video-can-the-micro-SD-card-of-eufyCam-E-save",
+    "content_type": "text/html",
+    "source_sha256": "c0fc2c05101c9c2fee0e568169d807a53c90424917cada6db543ea39706f2c9a",
+    "source_bytes": 282161,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11176",
+    "title": "How many months of video can the micro SD card of eufyCam/E save?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The original HomeBase and HomeBase E come with <b>16GB local storage</b> on the included microSD card. </span></span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It can store <b>2 months&#39; worth of videos for a system with 1 camera</b>, or <b>1 month for a system with 2 cameras</b> (30 motion detections a day and 60 seconds recording each time). </span></span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you inserted your own microSD card, please convert it yourself.</span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "The original HomeBase and HomeBase E come with 16GB local storage on the included microSD card.\nIt can store 2 months' worth of videos for a system with 1 camera, or 1 month for a system with 2 cameras (30 motion detections a day and 60 seconds recording each time).\nIf you inserted your own microSD card, please convert it yourself.",
+    "view_count": 27930,
+    "like_count": 4,
+    "last_published_at": "2021-11-04 09:08:08",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

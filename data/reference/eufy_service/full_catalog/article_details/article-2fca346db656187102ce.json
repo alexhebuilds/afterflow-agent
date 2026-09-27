@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2fca346db656187102ce",
+  "fetched_at_utc": "2026-09-27T12:16:22.754154+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-are-the-main-app-functions-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+    "resolved_url": "https://service.eufy.com/article-description/What-are-the-main-app-functions-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+    "content_type": "text/html",
+    "source_sha256": "709a55898be548af3b75c15a47cdc9305493e94414cfceefd80d7c195a41f3ab",
+    "source_bytes": 262381,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "54",
+    "title": "What are the main app functions for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The app supports remote control, managed storage duration settings, status monitoring, consumable reminders, and troubleshooting diagnostics.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "The app supports remote control, managed storage duration settings, status monitoring, consumable reminders, and troubleshooting diagnostics.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 135,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 07:50:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

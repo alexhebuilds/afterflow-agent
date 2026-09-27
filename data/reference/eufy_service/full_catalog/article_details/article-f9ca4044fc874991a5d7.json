@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f9ca4044fc874991a5d7",
+  "fetched_at_utc": "2026-09-27T12:37:06.218353+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-does-the-Floodlight-Cam-2-Pro-s-pan-and-tilt-work",
+    "resolved_url": "https://service.eufy.com/article-description/How-does-the-Floodlight-Cam-2-Pro-s-pan-and-tilt-work",
+    "content_type": "text/html",
+    "source_sha256": "92558218dc6cb55704ce24a6fb4e87cd8fdfe7d6d137e8212ea10b02ff713c59",
+    "source_bytes": 277557,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4373",
+    "title": "How does the Floodlight Cam 2 Pro’s pan and tilt work?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. You can control the camera<b> up, down, left, right</b>, and center with the arrow keys in the live view page.</span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. You can <b>add preset locations</b> to jump to view them quickly in the live view page.</span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">3. You can use the<b> panorama mode </b>to quickly jump to the location you want to see in the live view.</span></span></span></span></span></span></span></p>",
+    "content_text": "1. You can control the camera up, down, left, right, and center with the arrow keys in the live view page.\n2. You can add preset locations to jump to view them quickly in the live view page.\n3. You can use the panorama mode to quickly jump to the location you want to see in the live view.",
+    "view_count": 1112,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 07:36:51",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

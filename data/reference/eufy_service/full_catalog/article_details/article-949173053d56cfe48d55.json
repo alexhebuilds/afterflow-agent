@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-949173053d56cfe48d55",
+  "fetched_at_utc": "2026-09-27T12:25:42.343882+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-required-voltage-for-eufy-wired-doorbells",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-required-voltage-for-eufy-wired-doorbells",
+    "content_type": "text/html",
+    "source_sha256": "3167189624f34c4488df7d7d546a3872b5b7462919de6dddd4c944fac61fc2ab",
+    "source_bytes": 283405,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11087",
+    "title": "What is the required voltage for eufy wired doorbells?",
+    "content_html": "<span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufy wired doorbell requires </span></span></span><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">16-24VAC, 30VA </span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">or above voltage.<br><br>Learn more about </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Connect-Your-eufy-Wired-Doorbell-With-Transformer-and-Chime-US\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Connect Your eufy Wired Doorbell With Transformer and Chime</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> and </span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Hardwire-Your-eufy-Wired-Doorbell-without-an-Existing-Wires\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Hardwire Your eufy Wired Doorbell without Existing Wires</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span><span style=\"display: none;\"> </span>",
+    "content_text": "The eufy wired doorbell requires 16-24VAC, 30VA or above voltage.\nLearn more about How to Connect Your eufy Wired Doorbell With Transformer and Chime and How to Hardwire Your eufy Wired Doorbell without Existing Wires.",
+    "view_count": 64883,
+    "like_count": 11,
+    "last_published_at": "2021-11-04 10:09:14",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

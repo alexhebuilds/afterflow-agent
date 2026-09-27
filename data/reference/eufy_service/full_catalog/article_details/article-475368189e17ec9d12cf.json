@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-475368189e17ec9d12cf",
+  "fetched_at_utc": "2026-09-27T12:18:41.670752+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-do-certain-events-load-faster-than-others-on-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/Why-do-certain-events-load-faster-than-others-on-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "7b02b01c2e21b9d1df092f2300397927b0064334f771fd7ab28897963407ea8c",
+    "source_bytes": 262057,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1776",
+    "title": "Why do certain events load faster than others on the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The primary reason is based on whether an event is cached or not. After an event is cached, the Smart Display E10 will access the video faster than events that are not cached.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The primary reason is based on whether an event is cached or not. After an event is cached, the Smart Display E10 will access the video faster than events that are not cached.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 665,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 06:11:03",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

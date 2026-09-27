@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-63727ee4cff30e597899",
+  "fetched_at_utc": "2026-09-27T12:21:07.295697+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-Floodlight-Cam-support-RTSP-NAS",
+    "resolved_url": "https://service.eufy.com/article-description/Does-Floodlight-Cam-support-RTSP-NAS",
+    "content_type": "text/html",
+    "source_sha256": "1885cbedc279baecde4d2af6eaf0ac931b8d620246f176a9ba3df86170c9c431",
+    "source_bytes": 285166,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2625",
+    "title": "Does Floodlight Cam support RTSP/NAS?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Sorry, Floodlight Cam <b>does not support NAS/RTSP</b> because of the hardware </span></span></span></span></span></span><br><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">restriction</span></span></span></span></span></span><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span>",
+    "content_text": "Sorry, Floodlight Cam does not support NAS/RTSP because of the hardware\nrestriction.",
+    "view_count": 10018,
+    "like_count": 3,
+    "last_published_at": "2021-11-01 14:02:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

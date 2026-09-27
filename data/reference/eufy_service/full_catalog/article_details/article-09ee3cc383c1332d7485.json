@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-09ee3cc383c1332d7485",
+  "fetched_at_utc": "2026-09-27T12:13:31.846537+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-far-can-the-HomeBase-be-placed-from-the-router",
+    "resolved_url": "https://service.eufy.com/article-description/How-far-can-the-HomeBase-be-placed-from-the-router",
+    "content_type": "text/html",
+    "source_sha256": "753efd08bf05b24a5271a2764863ea67be12531710f0f0bcb1245cd0c4be67b4",
+    "source_bytes": 291924,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3899",
+    "title": "How far can the HomeBase be placed from the router?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In theory, the HomeBase can be <b>50ft</b> from the WI-Fi router. The Homebase refers to the original HomeBase, HomeBase E, and HomeBase 2.<br><br>The actual range will vary depending on a number of factors such as the thickness of walls, obstacles inside the house, and the location of the router.<br><br>If you want to switch the HomeBase connection from router connection to Wi-Fi connection, please refer to </span></span></span></span></span></span><a href=\"https://anker.force.com/s/article/Connect-the-HomeBase-2-to-Wi-Fi-1617357656301\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Connect the HomeBase 2 to Wi-Fi</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. This article also applies to the original HomeBase and HomeBase E.</span></span></span></span></span></span></span></p>",
+    "content_text": "In theory, the HomeBase can be 50ft from the WI-Fi router. The Homebase refers to the original HomeBase, HomeBase E, and HomeBase 2.\nThe actual range will vary depending on a number of factors such as the thickness of walls, obstacles inside the house, and the location of the router.\nIf you want to switch the HomeBase connection from router connection to Wi-Fi connection, please refer to Connect the HomeBase 2 to Wi-Fi. This article also applies to the original HomeBase and HomeBase E.",
+    "view_count": 27054,
+    "like_count": 9,
+    "last_published_at": "2021-11-04 08:48:03",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

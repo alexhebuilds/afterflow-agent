@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b47f1606518fa8276ca5",
+  "fetched_at_utc": "2026-09-27T12:28:51.633919+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-to-do-if-my-RoboVac-does-not-Run-with-Schedule-on-Remote-Control",
+    "resolved_url": "https://service.eufy.com/article-description/What-to-do-if-my-RoboVac-does-not-Run-with-Schedule-on-Remote-Control",
+    "content_type": "text/html",
+    "source_sha256": "0b3fe4f30e706b0dca77c16153d3e78ed79e9b817bc45c6d4415871e0a00ff2b",
+    "source_bytes": 293963,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "6377",
+    "title": "What to do if my RoboVac does not Run with Schedule on Remote Control",
+    "content_html": "<div><span style=\"font-size: 16px;\">Normally, the RoboVac will start to clean if it is scheduled, if it does not run with schedule, please confirm whether the schedule cleaning has been set and there is a schedule icon on display.<br><br>If the issue persists, please press the schedule button on the remote for 3 seconds to cancel the previous schedule cleaning for a retry. The RoboVac will beep twice and the schedule icon disappears on the remote, which cancels the scheduled cleaning. Please confirm whether you have heard the 2 beeps.<br><br>After confirming that the previous schedule has been cleared successfully, you can try troubleshooting below to reset the schedule again.<br>1. Make sure the RoboVac is fully charged, and the Main Switch under the bottom (instead of the button on the top) is turned on (&quot;I&quot; position).<br>2. Please set the actual time, ensuring that you choose the correct AM/PM.<br>3. Make sure the remote to the RoboVac is within 3 meters and point it directly at the RoboVac with no obstructions when setting the schedule and time.<br><br>Video for <a href=\"https://support.eufylife.com/s/article/How-to-Set-and-Cancel-Schedule-1617359062188\" target=\"_blank\">How to Set and Cancel Schedule</a></span><br><br><img alt=\"remote control.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka05g000001E6k8&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RZEG\" style=\"width: 401px;height: 295px;\"></img></div>\n\n<div id=\"\" style=\"left: 20px;top: 495px;\"> </div>",
+    "content_text": "Normally, the RoboVac will start to clean if it is scheduled, if it does not run with schedule, please confirm whether the schedule cleaning has been set and there is a schedule icon on display.\nIf the issue persists, please press the schedule button on the remote for 3 seconds to cancel the previous schedule cleaning for a retry. The RoboVac will beep twice and the schedule icon disappears on the remote, which cancels the scheduled cleaning. Please confirm whether you have heard the 2 beeps.\nAfter confirming that the previous schedule has been cleared successfully, you can try troubleshooting below to reset the schedule again.\n1. Make sure the RoboVac is fully charged, and the Main Switch under the bottom (instead of the button on the top) is turned on (\"I\" position).\n2. Please set the actual time, ensuring that you choose the correct AM/PM.\n3. Make sure the remote to the RoboVac is within 3 meters and point it directly at the RoboVac with no obstructions when setting the schedule and time.\nVideo for How to Set and Cancel Schedule",
+    "view_count": 10064,
+    "like_count": 9,
+    "last_published_at": "2021-10-26 03:05:30",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

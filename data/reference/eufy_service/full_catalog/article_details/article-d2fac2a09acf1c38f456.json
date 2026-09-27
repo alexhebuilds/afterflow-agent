@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d2fac2a09acf1c38f456",
+  "fetched_at_utc": "2026-09-27T12:31:26.102274+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-Solar-Panel-be-installed-on-the-concrete-wall",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-Solar-Panel-be-installed-on-the-concrete-wall",
+    "content_type": "text/html",
+    "source_sha256": "e693a1c0dca52e9b9e2f3fff7b0a1a567a215eaf4b86642e57f0e0f34527b5e5",
+    "source_bytes": 258407,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10812",
+    "title": "Can the Solar Panel be installed on the concrete wall？",
+    "content_html": "<span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.</span></span></span></span></span></span></span><span style=\"font-size: 14px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For walls or roofs that are made out of hard materials such as concrete, brick, or stucco, insert anchors first. Screw the Solar Panel to the mounting bracket and make sure it is well secured.</span></span></span></span></span></span><br><br><br><a href=\"https://anker.force.com/s/article/eufy-Solar-Panel-Charger-FAQ\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tell me more</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">about eufy Solar Panel Charger.</span></span></span></span></span></span></span></span>",
+    "content_text": "Yes. For walls or roofs that are made out of hard materials such as concrete, brick, or stucco, insert anchors first. Screw the Solar Panel to the mounting bracket and make sure it is well secured.\nTell me more about eufy Solar Panel Charger.",
+    "view_count": 1720,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 09:02:41",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

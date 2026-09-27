@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-961290276708eea73a92",
+  "fetched_at_utc": "2026-09-27T12:25:51.888084+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-Solo-OutdoorCams-work-with-eufy-HomeBase",
+    "resolved_url": "https://service.eufy.com/article-description/Do-Solo-OutdoorCams-work-with-eufy-HomeBase",
+    "content_type": "text/html",
+    "source_sha256": "145ef2c26343c13ea05cd4d215becf9c1783ee356f61b9bddfcc4ea62b539963",
+    "source_bytes": 284340,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4516",
+    "title": "Do Solo OutdoorCams work with eufy HomeBase?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, Solo OutdoorCams are not compatible with eufy HomeBase.</span></span></span></span></span></span></span>",
+    "content_text": "No, Solo OutdoorCams are not compatible with eufy HomeBase.",
+    "view_count": 10207,
+    "like_count": 6,
+    "last_published_at": "2021-11-08 02:35:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

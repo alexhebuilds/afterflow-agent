@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-85e36899399df701301f",
+  "fetched_at_utc": "2026-09-27T12:24:22.010402+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-dust-inlet-of-the-Auto-Empty-C10-tends-to-accumulate-dust",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-dust-inlet-of-the-Auto-Empty-C10-tends-to-accumulate-dust",
+    "content_type": "text/html",
+    "source_sha256": "6143f17b2bbaa4be86d07b93ade1c4490f9d2b58dce622556458de1496ca3399",
+    "source_bytes": 288720,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "926",
+    "title": "What should I do if the dust inlet of the Auto-Empty C10 tends to accumulate dust?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note you&#39;re using the robot vacuum for the first time, there may be lots of hidden hair and debris under beds or sofas that are being vacuumed into the dustbin. Additionally, a full dustbin will also affect the robot&#39;s cleaning performance.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If it&#39;s the first time using your robot vacuum, or if you have a large home with multiple pets or much debris on the floor, it is recommended to set the self-empty frequency to every 20 minutes to prevent blockages caused by too much garbage in the dustbin due to extended cleaning times.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"> </p>\n<p style=\"line-height: 1.8;text-align: center;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"1289\" width=\"602\" src=\"https://lh7-rt.googleusercontent.com/docsz/AD_4nXf-c2C59GIhlW6XtOy6Dio9gzvTL4ncwg6OHdRcRcNq4kd4n5xyEP8fmiYt6suAwIm_zg9_DtlpqZLW___6eefD7Rz4LUwA7hqL73-sqr285c67o9RkiqUWBE-WOSnQXR5ncHm1jw?key=QGV5ObkEIbl58kZLbQHa1kgI\"></img></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any further questions or concerns, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for assistance.</span></strong></p>",
+    "content_text": "Please note you're using the robot vacuum for the first time, there may be lots of hidden hair and debris under beds or sofas that are being vacuumed into the dustbin. Additionally, a full dustbin will also affect the robot's cleaning performance.\nIf it's the first time using your robot vacuum, or if you have a large home with multiple pets or much debris on the floor, it is recommended to set the self-empty frequency to every 20 minutes to prevent blockages caused by too much garbage in the dustbin due to extended cleaning times.\nIf you have any further questions or concerns, please don't hesitate to contact us for assistance.",
+    "view_count": 866,
+    "like_count": 1,
+    "last_published_at": "2025-06-09 04:27:38",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

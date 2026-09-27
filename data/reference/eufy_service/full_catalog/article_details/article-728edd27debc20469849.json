@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-728edd27debc20469849",
+  "fetched_at_utc": "2026-09-27T12:22:42.883481+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-won-t-my-Baby-Monitor-E20-E21-camera-connect-to-the-app",
+    "resolved_url": "https://service.eufy.com/article-description/Why-won-t-my-Baby-Monitor-E20-E21-camera-connect-to-the-app",
+    "content_type": "text/html",
+    "source_sha256": "f74718eed0cdf27d7293fd8b1833e2212ce48489e3704e94007226f23a605be8",
+    "source_bytes": 274991,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1817",
+    "title": "Why won't my Baby Monitor E20/E21 camera connect to the app?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">To pair your camera with the app:</span></strong></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Enable Bluetooth:</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\"> Follow the app&#39;s instructions to turn on Bluetooth on your phone.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Activate Pairing Mode:</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\"> Press and hold the SYNC button on the camera until you hear a sound.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Confirm Wi-Fi:</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\"> Make sure the Wi-Fi password you entered is correct.</span></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you encounter issues scanning the Wi-Fi list:</span></strong></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Cancel Pairing:</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\"> Exit the current pairing process.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Start Over:</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\"> Repeat the pairing process and follow the app&#39;s step-by-step instructions.</span></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Baby Monitor E20/E21, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong> </p>",
+    "content_text": "To pair your camera with the app:\nEnable Bluetooth: Follow the app's instructions to turn on Bluetooth on your phone.\nActivate Pairing Mode: Press and hold the SYNC button on the camera until you hear a sound.\nConfirm Wi-Fi: Make sure the Wi-Fi password you entered is correct.\nIf you encounter issues scanning the Wi-Fi list:\nCancel Pairing: Exit the current pairing process.\nStart Over: Repeat the pairing process and follow the app's step-by-step instructions.\nIf you have any other questions regarding the Baby Monitor E20/E21, please don't hesitate to contact us for further assistance.",
+    "view_count": 2765,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

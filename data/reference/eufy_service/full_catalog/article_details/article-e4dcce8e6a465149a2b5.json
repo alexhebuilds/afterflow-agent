@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e4dcce8e6a465149a2b5",
+  "fetched_at_utc": "2026-09-27T12:35:00.024086+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Are-the-LED-bulbs-replaceable-on-the-Floodlight-Cam-2-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/Are-the-LED-bulbs-replaceable-on-the-Floodlight-Cam-2-Pro",
+    "content_type": "text/html",
+    "source_sha256": "7ed07916468d5167dc27f9beb412781f587b0af5bc08dea94d81968a3f1593d2",
+    "source_bytes": 275111,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4358",
+    "title": "Are the LED bulbs replaceable on the Floodlight Cam 2 Pro?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, Floodlight Cam 2 Pro’s bulbs <b>aren’t replaceable</b>. The LED bulbs can be used for over <b>100,000 hours</b>.</span></span></span></span></span></span></span>",
+    "content_text": "No, Floodlight Cam 2 Pro’s bulbs aren’t replaceable. The LED bulbs can be used for over 100,000 hours.",
+    "view_count": 4269,
+    "like_count": 3,
+    "last_published_at": "2021-11-04 07:48:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

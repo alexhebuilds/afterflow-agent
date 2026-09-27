@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-889f501f4c27ea7494bf",
+  "fetched_at_utc": "2026-09-27T12:24:35.134664+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-dustbin-capacity-of-HomeVac-S11",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-dustbin-capacity-of-HomeVac-S11",
+    "content_type": "text/html",
+    "source_sha256": "194cddddc17779368374528da9c015dee6d080cb6c70ab7586838f35705667f3",
+    "source_bytes": 267581,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11338",
+    "title": "What is the dustbin capacity of HomeVac S11?",
+    "content_html": "Max 650ML.",
+    "content_text": "Max 650ML.",
+    "view_count": 992,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:18:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

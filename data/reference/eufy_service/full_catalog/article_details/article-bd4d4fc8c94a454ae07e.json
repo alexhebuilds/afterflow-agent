@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-bd4d4fc8c94a454ae07e",
+  "fetched_at_utc": "2026-09-27T12:29:33.325076+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-s-the-meaning-of-WiFi-indicator-on-the-WiFi-RoboVacs",
+    "resolved_url": "https://service.eufy.com/article-description/What-s-the-meaning-of-WiFi-indicator-on-the-WiFi-RoboVacs",
+    "content_type": "text/html",
+    "source_sha256": "7805d203e974b3eb242cfb986e4e40ec8de02a04f97fa81a43fb7d62b300e8b6",
+    "source_bytes": 291486,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3037",
+    "title": "What's the meaning of WiFi indicator on the WiFi RoboVacs?",
+    "content_html": "The WiFi indicator shows the WiFi Status.<br><br><b>Slowly flashing blue</b>: Waiting for connection<br><br><b>Rapidly flashing blue</b>: Connecting with your wireless router<br><br><b>Solid blue</b>: Connected to your wireless router",
+    "content_text": "The WiFi indicator shows the WiFi Status.\nSlowly flashing blue: Waiting for connection\nRapidly flashing blue: Connecting with your wireless router\nSolid blue: Connected to your wireless router",
+    "view_count": 11677,
+    "like_count": 6,
+    "last_published_at": "2022-12-29 06:38:05",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

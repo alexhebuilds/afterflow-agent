@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7bd3edcdad6b99d33193",
+  "fetched_at_utc": "2026-09-27T12:23:33.408692+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-floodlight-camera-support-Amazon-Alexa-and-Google-Assistant",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-floodlight-camera-support-Amazon-Alexa-and-Google-Assistant",
+    "content_type": "text/html",
+    "source_sha256": "25d1e8e2b904922ac861775af863969655be5c079a285cefe80760f0388c7c92",
+    "source_bytes": 290175,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4351",
+    "title": "Does the floodlight camera support Amazon Alexa and Google Assistant?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.</span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The floodlight camera supports Amazon Alexa and Google Assistant. You can stream live video onto the compatible Alexa or Google display devices with voice commands, like &quot;Alexa, show me the garage door&quot; or &quot;OK Google, show me the garage door on living room TV.&quot;</span></span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For how to set up the Alexa and Google Assistant for floodlight cameras, please refer to </span></span></span></span></span></span></span><a href=\"https://service.eufy.com/article-description/Using-Amazon-Alexa-for-eufy-Devices\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Using Amazon Alexa for eufy Devices</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> and </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Using-Google-Assistant-for-eufySecurity-Devices\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Using Google Assistant for eufy app</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span></p>",
+    "content_text": "Yes.\nThe floodlight camera supports Amazon Alexa and Google Assistant. You can stream live video onto the compatible Alexa or Google display devices with voice commands, like \"Alexa, show me the garage door\" or \"OK Google, show me the garage door on living room TV.\"\nFor how to set up the Alexa and Google Assistant for floodlight cameras, please refer to Using Amazon Alexa for eufy Devices and Using Google Assistant for eufy app.",
+    "view_count": 5180,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 09:20:02",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

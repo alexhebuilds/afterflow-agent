@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c812fa553afe69903355",
+  "fetched_at_utc": "2026-09-27T12:30:30.819054+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-are-Boundary-Strips",
+    "resolved_url": "https://service.eufy.com/article-description/What-are-Boundary-Strips",
+    "content_type": "text/html",
+    "source_sha256": "6cbd69b06eab18df1179f32682cd309843ca64c7d76902dd5d1fe92a8b15198f",
+    "source_bytes": 291545,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2093",
+    "title": "What are Boundary Strips?",
+    "content_html": "You can keep RoboVac away from any area or item you do not want RoboVac to clean by putting the boundary strip on the floor, and RoboVac will recognize the boundary strip and will not cross into the blocked-off area. You can apply adhesive tape to lay the boundary strip flat on the floor. Make sure the strip is placed FLAT on the floor.",
+    "content_text": "You can keep RoboVac away from any area or item you do not want RoboVac to clean by putting the boundary strip on the floor, and RoboVac will recognize the boundary strip and will not cross into the blocked-off area. You can apply adhesive tape to lay the boundary strip flat on the floor. Make sure the strip is placed FLAT on the floor.",
+    "view_count": 4789,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 07:16:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,456 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000003BUkHAAW",
+  "fetched_at_utc": "2026-09-27T12:11:07.761339+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000003BUkHAAW",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000003BUkHAAW",
+    "content_type": "text/html",
+    "source_sha256": "baa30ee29861e625ccfd31d45d286d5bcfddeb254eea5da3145223e8b3b78f73",
+    "source_bytes": 289703,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufyCam C35",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000CYpdw&operationContext=CHATTER&contentId=05Te200000IRL1M",
+    "id": "a08e2000003BUkHAAW"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-793f7b093ea669712cc8",
+        "resource_type": "download",
+        "title": "eufyCam C35 Uživatelská Příručka (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031517/en_US/000031517.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-25 08:59:53",
+        "last_published_at": null,
+        "view_count": 203
+      },
+      {
+        "resource_id": "download-c679840023121ce1772b",
+        "resource_type": "download",
+        "title": "eufyCam C35 Ghidul utilizatorului (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031520/en_US/000031520.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-25 09:16:26",
+        "last_published_at": null,
+        "view_count": 238
+      },
+      {
+        "resource_id": "download-b0811f2a190d39126d38",
+        "resource_type": "download",
+        "title": "eufyCam C35 Használati útmutató (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031519/en_US/000031519.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-25 09:18:14",
+        "last_published_at": null,
+        "view_count": 249
+      },
+      {
+        "resource_id": "download-1efc8a442fed02d0b3a6",
+        "resource_type": "download",
+        "title": "eufyCam C35 Používateľská príručka (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031521/en_US/000031521.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-25 09:21:41",
+        "last_published_at": null,
+        "view_count": 219
+      },
+      {
+        "resource_id": "download-cbe955f0f13f0fb99bb6",
+        "resource_type": "download",
+        "title": "eufyCam C35 Navodila uporabnika (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031522/en_US/000031522.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-25 09:25:09",
+        "last_published_at": null,
+        "view_count": 227
+      },
+      {
+        "resource_id": "download-ae748f648df52612371d",
+        "resource_type": "download",
+        "title": "T8110 eufyCam C35 EU QSG",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031523/en_US/000031523.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-25 10:13:52",
+        "last_published_at": null,
+        "view_count": 381
+      },
+      {
+        "resource_id": "download-73168e4d44446fea3835",
+        "resource_type": "download",
+        "title": "eufyCam C35 Brugervejledning (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031527/en_US/000031527.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-26 01:42:57",
+        "last_published_at": null,
+        "view_count": 339
+      },
+      {
+        "resource_id": "download-ed7e77d73d2f624181de",
+        "resource_type": "download",
+        "title": "eufyCam C35 Käyttöopas (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031528/en_US/000031528.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-26 01:46:30",
+        "last_published_at": null,
+        "view_count": 246
+      },
+      {
+        "resource_id": "download-b37d0e451c5a934eec7f",
+        "resource_type": "download",
+        "title": "eufyCam C35 Brukerhåndbok (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031529/en_US/000031529.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-26 01:49:42",
+        "last_published_at": null,
+        "view_count": 258
+      },
+      {
+        "resource_id": "download-a44be95010f280a93b3f",
+        "resource_type": "download",
+        "title": "eufyCam C35 Przewodnik Użytkownika (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031530/en_US/000031530.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-26 01:51:29",
+        "last_published_at": null,
+        "view_count": 286
+      },
+      {
+        "resource_id": "download-cc3639b0e4e0a8e67a9e",
+        "resource_type": "download",
+        "title": "eufyCam C35 Användarhandledning (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031531/en_US/000031531.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-26 01:57:09",
+        "last_published_at": null,
+        "view_count": 281
+      },
+      {
+        "resource_id": "download-e65dc93913d4604f9238",
+        "resource_type": "download",
+        "title": "eufyCam C35 사용자 가이드 (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030448/en_US/000030448.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-07 10:18:49",
+        "last_published_at": null,
+        "view_count": 400
+      },
+      {
+        "resource_id": "download-d46224abf72b27699149",
+        "resource_type": "download",
+        "title": "eufyCam C35 دليل المستخدم (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030442/en_US/000030442.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:52:28",
+        "last_published_at": null,
+        "view_count": 310
+      },
+      {
+        "resource_id": "download-82c5721483b0edc393ec",
+        "resource_type": "download",
+        "title": "eufyCam C35 Benutzerhandbuch (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030443/en_US/000030443.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-22 02:12:34",
+        "last_published_at": null,
+        "view_count": 1660
+      },
+      {
+        "resource_id": "download-f01904fb54cf8a322f0e",
+        "resource_type": "download",
+        "title": "eufyCam C35 Guía del Usuario (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030444/en_US/000030444.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:07:54",
+        "last_published_at": null,
+        "view_count": 426
+      },
+      {
+        "resource_id": "download-3ea26dc7a9283e262b70",
+        "resource_type": "download",
+        "title": "eufyCam C35/C34 Guide de l'utilisateur (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030445/en_US/000030445.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:14:19",
+        "last_published_at": null,
+        "view_count": 792
+      },
+      {
+        "resource_id": "download-decc506bf9e2ad148304",
+        "resource_type": "download",
+        "title": "eufyCam C35 Guida per L'utente (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030446/en_US/000030446.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:17:22",
+        "last_published_at": null,
+        "view_count": 334
+      },
+      {
+        "resource_id": "download-ae005372bca8c9b62bb3",
+        "resource_type": "download",
+        "title": "eufyCam C35 Gebruikersgids (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030449/en_US/000030449.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:19:22",
+        "last_published_at": null,
+        "view_count": 533
+      },
+      {
+        "resource_id": "download-f011e30129b368f77004",
+        "resource_type": "download",
+        "title": "eufyCam C35 Guia do usuário (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030450/en_US/000030450.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:22:41",
+        "last_published_at": null,
+        "view_count": 314
+      },
+      {
+        "resource_id": "download-9e68c7e878655d1f60b5",
+        "resource_type": "download",
+        "title": "eufyCam C35 取扱説明書 (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030447/en_US/000030447.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-10 11:32:41",
+        "last_published_at": null,
+        "view_count": 2013
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      },
+      {
+        "resource_id": "download-d9d57e640e7c0e10d445",
+        "resource_type": "download",
+        "title": "eufyCam C35 User Guide (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029062/en_US/000029062.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-21 09:24:58",
+        "last_published_at": null,
+        "view_count": 9186
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-caa1aedb2a6ce96b39b9",
+        "resource_type": "article",
+        "article_id": "451",
+        "title": "Can the eufyCam C35 work with Homebase 2?",
+        "url_name": "Can-the-eufyCam-C35-work-with-Homebase-2",
+        "source_url": "https://service.eufy.com/article-description/Can-the-eufyCam-C35-work-with-Homebase-2",
+        "view_count": 2763,
+        "like_count": 1,
+        "last_published_at": "2025-12-08 03:03:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d83c7ee736be931d85b7",
+        "resource_type": "article",
+        "article_id": "453",
+        "title": "Why doesn't my eufycam C35 record videos?",
+        "url_name": "Why-doesn-t-my-eufycam-C35-record-videos",
+        "source_url": "https://service.eufy.com/article-description/Why-doesn-t-my-eufycam-C35-record-videos",
+        "view_count": 1273,
+        "like_count": 1,
+        "last_published_at": "2025-12-08 03:04:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-549a2fac47d713cc00f2",
+        "resource_type": "article",
+        "article_id": "452",
+        "title": "Make Your eufyCam Last Longer",
+        "url_name": "Make-Your-eufyCam-Last-Longer",
+        "source_url": "https://service.eufy.com/article-description/Make-Your-eufyCam-Last-Longer",
+        "view_count": 2183,
+        "like_count": 1,
+        "last_published_at": "2025-12-08 03:06:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2761,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 04:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a3af7b3808c4cf72478d",
+        "resource_type": "article",
+        "article_id": "395",
+        "title": "eufy Camera Signal Issues FAQ (User Guide)",
+        "url_name": "eufy-Camera-Signal-Issues-FAQ-User-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Camera-Signal-Issues-FAQ-User-Guide",
+        "view_count": 6765,
+        "like_count": 1,
+        "last_published_at": "2026-04-03 02:07:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 18021,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 10:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-d58001c10458502a64f7",
+        "resource_type": "video",
+        "title": "How to Install the Mutli-Functional Mount Bracket for eufyCam C35",
+        "url_name": "How-to-Install-the-Mutli-Functional-Mount-Bracket-for-eufyCam-C35",
+        "source_url": "https://service.eufy.com/article-description/How-to-Install-the-Mutli-Functional-Mount-Bracket-for-eufyCam-C35",
+        "video_url": "https://www.youtube.com/embed/ViGuggmpZw4?si=LTRujmLXZ_geFPIU",
+        "thumbnail_url": "https://img.youtube.com/vi/ViGuggmpZw4/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 949,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "15MAX",
+        "property": "FPS",
+        "id": "a09e2000002mOLVAA2"
+      },
+      {
+        "value": "Rechargeable Battery,6500mAh",
+        "property": "Battery",
+        "id": "a09e2000002mkfJAAQ"
+      },
+      {
+        "value": "Human/Vehicle/Pet",
+        "property": "AI",
+        "id": "a09e2000002mknNAAQ"
+      },
+      {
+        "value": "256B Micro SD card",
+        "property": "Expandable storage",
+        "id": "a09e2000002mPRHAA2"
+      }
+    ]
+  }
+}

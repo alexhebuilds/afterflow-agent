@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8a9a02d73aeefd97306a",
+  "fetched_at_utc": "2026-09-27T12:24:44.859998+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-the-E15-and-E18-Robot-Lawn-Mowers-work-with-Amazon-Alexa-Google-Home-and-Apple-Siri",
+    "resolved_url": "https://service.eufy.com/article-description/Do-the-E15-and-E18-Robot-Lawn-Mowers-work-with-Amazon-Alexa-Google-Home-and-Apple-Siri",
+    "content_type": "text/html",
+    "source_sha256": "cf0fcaae5fe026e195d5d53949d5741385ba5d7d081f109eb474452fe620e0e6",
+    "source_bytes": 271483,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "870",
+    "title": "Do the E15 and E18 Robot Lawn Mowers work with Amazon Alexa, Google Home, and Apple Siri?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">No</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">. Currently, the E15 and E18 Robot Lawn Mowers do not work with Amazon Alexa, Google Home, and Apple Siri.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E15 or E18 Robot Lawn Mower, please contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "No. Currently, the E15 and E18 Robot Lawn Mowers do not work with Amazon Alexa, Google Home, and Apple Siri.\nIf you have any other questions about the E15 or E18 Robot Lawn Mower, please contact us for further assistance.",
+    "view_count": 1333,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

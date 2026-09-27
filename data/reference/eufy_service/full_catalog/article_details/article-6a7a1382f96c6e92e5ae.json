@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6a7a1382f96c6e92e5ae",
+  "fetched_at_utc": "2026-09-27T12:21:56.482069+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-long-does-the-Baby-Monitor-E20-E21-monitor-battery-last",
+    "resolved_url": "https://service.eufy.com/article-description/How-long-does-the-Baby-Monitor-E20-E21-monitor-battery-last",
+    "content_type": "text/html",
+    "source_sha256": "6c9536ac4d1ba291c36962de770a016de06116251f09ff2ea1a9b6a764ab3001",
+    "source_bytes": 269576,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1820",
+    "title": "How long does the Baby Monitor E20/E21 monitor battery last?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The monitor can operate for up to 12 hours, with the monitor continuously displaying the live stream.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Baby Monitor E20/E21, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong> </p>",
+    "content_text": "The monitor can operate for up to 12 hours, with the monitor continuously displaying the live stream.\nIf you have any other questions regarding the Baby Monitor E20/E21, please don't hesitate to contact us for further assistance.",
+    "view_count": 2391,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:23",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

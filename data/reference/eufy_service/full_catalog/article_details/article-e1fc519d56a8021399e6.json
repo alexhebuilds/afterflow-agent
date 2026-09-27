@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e1fc519d56a8021399e6",
+  "fetched_at_utc": "2026-09-27T12:34:42.612398+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-Smart-Lock-Touch-Device-Introduction",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-Smart-Lock-Touch-Device-Introduction",
+    "content_type": "text/html",
+    "source_sha256": "a6fd9c832e7ef853784fab7b313bb9d67eb1eb6227915477fb2658cbb6e3be10",
+    "source_bytes": 265549,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10914",
+    "title": "eufy Smart Lock Touch Device Introduction",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Product Overview</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Front View</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 602px;\"><span style=\"height: 385px;\"><img height=\"385\" src=\"https://lh4.googleusercontent.com/NQOSRlTige6yNlRgIxQOgnnsaRlhLtnBGjhkIYAyr_nkq9BZ97_yWSTsUYEP4CCaTZ33VcmSg4WyIE8l2p95UXsAe2QVYDu7w3AU1RFHi5mS4WNW9-Bn06RYa16y1OBpK9P85rx7IOCN6MiT8Nmut_zW_CVeJRM_o0e-DB6F_lk8u08zKwd0Lfb2MG9o7w\" width=\"602\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Rear View</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 602px;\"><span style=\"height: 305px;\"><img height=\"305\" src=\"https://lh4.googleusercontent.com/402WwjCPJLXq1Z_OYPOYe4MVLE4RZjQkf-V5kjacVPUH72jmfPI56f3OM1g3TddVwltwzdsvY8vjgUk0u6a9C0WFfdCs5qqQjL89DlxATQB8BMG-605BhicQ11Fi0pwcTFFMhELo3TEYy8dnP05Y_dWkqCFKkndW5Q_gHdAJOybe3yGM-vrxQYQdvq7IoA\" width=\"602\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Any questions, please contact </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a> <span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for further assistance.</span></span></span></span></span></span></span>",
+    "content_text": "Product Overview\nFront View\nRear View\nAny questions, please contact us for further assistance.",
+    "view_count": 1014,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:04:33",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

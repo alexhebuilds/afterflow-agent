@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-dccb3c52e7c79f7033e1",
+  "fetched_at_utc": "2026-09-27T12:34:03.687746+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-primary-difference-between-the-E25-and-E28-robot-models",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-primary-difference-between-the-E25-and-E28-robot-models",
+    "content_type": "text/html",
+    "source_sha256": "d2ef656eaed16518ec14c009262b81dbe0e57606dc7addbbf34629ace1930a4a",
+    "source_bytes": 292869,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "804",
+    "title": "What is the primary difference between the E25 and E28 robot models?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The E28 robot includes a detachable Portable Deep Cleaner (PDC), which is not featured in the E25 robot.</span></p>\n<p style=\"line-height: 1.8;text-align: center;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"230\" width=\"230\" src=\"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcMqd5gvSSsJ2AltXKETwvtR0VJJHgPncXOrPoJgAoT6wDhuSsNKEPneCzGX3sCaUuTRlbGgSf5qeDI5pDkb89p32_NYQxFtGfoEFPGo-d7XNvLVTN4DgjzQHEpUhzkD5mi2Pfa-Q?key=HQPq6Zg7teVR-74L0_vUTawY\"></img></span></span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"227\" width=\"353\" src=\"https://lh7-rt.googleusercontent.com/docsz/AD_4nXffWcGbGNwW8d-oOHIvOhtYYU5p19nZWvg-V9q3I0FuhTeFVhelq4bIs95G0XlW8PhuhkoopoQ8Tv2sodA9oQUuNn9khXcG6avxv4l-_B1fPbamfph9U2C6FugB2HOGpqQTjeDzNw?key=HQPq6Zg7teVR-74L0_vUTawY\"></img></span></span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Portable Deep Cleaner (PDC) is specifically designed to remove liquid stains in household environments. Here are some scenarios and items where the Portable Deep Cleaner (PDC) can be utilized:</span></p>\n<p style=\"line-height: 1.8;text-align: center;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"568\" width=\"565\" src=\"https://lh7-rt.googleusercontent.com/docsz/AD_4nXfoK-3ih6WjuAfInWY5Rp4KHXI7dpQFnsFtttrEfEXrRpKJXd9O5NqxaSao8MP9Zx_ro-O-Iqbj3msWVb4_bIBxd87XQyGll2t6SKP4g_3HXsXKb_dopdm9j6ExSx31V9U3bmzoRw?key=HQPq6Zg7teVR-74L0_vUTawY\"></img></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E25/E28 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "The E28 robot includes a detachable Portable Deep Cleaner (PDC), which is not featured in the E25 robot.\nThe Portable Deep Cleaner (PDC) is specifically designed to remove liquid stains in household environments. Here are some scenarios and items where the Portable Deep Cleaner (PDC) can be utilized:\nIf you have any other questions about the E25/E28 robot, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 4782,
+    "like_count": 1,
+    "last_published_at": "2025-04-21 09:55:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

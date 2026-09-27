@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b1d7183ef649ed5aac15",
+  "fetched_at_utc": "2026-09-27T12:28:38.612216+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Smart-Display-E10-fails-to-switch-from-Arming-to-Disarming-mode",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Smart-Display-E10-fails-to-switch-from-Arming-to-Disarming-mode",
+    "content_type": "text/html",
+    "source_sha256": "18e68b30874759c0ed8e04d428bd6aa1ffbc06a0b6cbce1934be00e50822f445",
+    "source_bytes": 262300,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1739",
+    "title": "What should I do if the Smart Display E10 fails to switch from Arming to Disarming mode?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The primary reason for failing to switch from Arming to Disarming mode on the Smart Display E10 or the eufy app is due to network connectivity issues. Please check the device&#39;s network status or restart it to verify it has a strong network signal.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The primary reason for failing to switch from Arming to Disarming mode on the Smart Display E10 or the eufy app is due to network connectivity issues. Please check the device's network status or restart it to verify it has a strong network signal.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1082,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 05:57:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

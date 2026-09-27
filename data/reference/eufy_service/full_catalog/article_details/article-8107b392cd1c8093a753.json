@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8107b392cd1c8093a753",
+  "fetched_at_utc": "2026-09-27T12:24:00.501856+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-upgrade-the-storage-of-Floodlight-Cam-2-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-upgrade-the-storage-of-Floodlight-Cam-2-Pro",
+    "content_type": "text/html",
+    "source_sha256": "dd0702ca6014d0f1141b82d1db64a93ec4f80e978830d3299bef0275b3d82a9e",
+    "source_bytes": 276419,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4356",
+    "title": "Can I upgrade the storage of Floodlight Cam 2 Pro?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Built-in 8GB eMMC</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> on local storage can not be upgraded at present.</span></span></span></span></span></span></span>",
+    "content_text": "No. Built-in 8GB eMMC on local storage can not be upgraded at present.",
+    "view_count": 4609,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 07:37:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-1a42d5267aba37d7057c",
+  "fetched_at_utc": "2026-09-27T12:14:42.192245+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-RoboVacs-clean-stairs",
+    "resolved_url": "https://service.eufy.com/article-description/Can-RoboVacs-clean-stairs",
+    "content_type": "text/html",
+    "source_sha256": "f86e427018131448a24485ddaf168000b4c6e41215caa86c5879037694e1c91b",
+    "source_bytes": 291216,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "735",
+    "title": "Can RoboVacs clean stairs?",
+    "content_html": "<span style=\"font-size: 16px;\">No, RoboVac cannot clean stairs.<br><br>RoboVac has drop sensors that prevent it from falling off stairs. Once RoboVac detects potential drops, it would turn around.</span>",
+    "content_text": "No, RoboVac cannot clean stairs.\nRoboVac has drop sensors that prevent it from falling off stairs. Once RoboVac detects potential drops, it would turn around.",
+    "view_count": 3138,
+    "like_count": 1,
+    "last_published_at": "2025-05-16 03:20:56",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

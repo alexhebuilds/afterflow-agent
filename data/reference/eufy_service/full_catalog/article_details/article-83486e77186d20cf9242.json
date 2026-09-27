@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-83486e77186d20cf9242",
+  "fetched_at_utc": "2026-09-27T12:24:11.443066+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-watch-livestream-for-eufy-devices-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-watch-livestream-for-eufy-devices-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "631a37ef5d928c1ee07b3b40b4a0440aff245d618979e595b82c382ceadf74fb",
+    "source_bytes": 290555,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10948",
+    "title": "How can I watch livestream for eufy devices on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">There are two ways to see live streams on HomeKit.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can<strong> watch the live feed on iOS Home App</strong> by tapping the live feed of the camera or by saying “<strong>Hey Siri, show the xxxx(camera name)</strong>.”</span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For how to control your home with Siri, please click </span></span></span></span></span></span><a href=\"https://support.apple.com/en-us/HT208280\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">here</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>",
+    "content_text": "There are two ways to see live streams on HomeKit.\nYou can watch the live feed on iOS Home App by tapping the live feed of the camera or by saying “Hey Siri, show the xxxx(camera name).”\nFor how to control your home with Siri, please click here.",
+    "view_count": 49436,
+    "like_count": 1,
+    "last_published_at": "2026-07-15 08:53:07",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

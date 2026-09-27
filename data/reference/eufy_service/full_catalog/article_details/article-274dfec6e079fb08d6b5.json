@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-274dfec6e079fb08d6b5",
+  "fetched_at_utc": "2026-09-27T12:15:38.205771+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Where-should-I-place-the-Smart-Scale",
+    "resolved_url": "https://service.eufy.com/article-description/Where-should-I-place-the-Smart-Scale",
+    "content_type": "text/html",
+    "source_sha256": "540647119b512734b399b1a1ab8f080f5a1f8fff48bdd8227b4b6c27bcfa46df",
+    "source_bytes": 285704,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1919",
+    "title": "Where should I place the Smart Scale?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please make sure the Smart Scale is placed on a hard and flat surface. For example, place it on tiled or wood floors.</span></span></span></span></span></span></span></p>",
+    "content_text": "Please make sure the Smart Scale is placed on a hard and flat surface. For example, place it on tiled or wood floors.",
+    "view_count": 1415,
+    "like_count": 1,
+    "last_published_at": "2024-06-05 03:23:57",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

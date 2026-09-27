@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4c126bb257a91ca00f19",
+  "fetched_at_utc": "2026-09-27T12:19:05.216781+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-Apple-s-Find-My-app-Can-I-use-it-with-my-SmartTrack-Card-Link",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-Apple-s-Find-My-app-Can-I-use-it-with-my-SmartTrack-Card-Link",
+    "content_type": "text/html",
+    "source_sha256": "b1baed3c5d0c38c92d6632585a515833fbfaa00c7331bb887f4e64da55158e8f",
+    "source_bytes": 268227,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3101",
+    "title": "What is Apple’s Find My app? Can I use it with my SmartTrack Card/Link?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Apple’s Find My app is a preinstalled app on Apple devices. The SmartTrack Card/Link works with the Find My app and utilizes Apple’s Find My network to locate your SmartTrack Card/Link.</span></p>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the SmartTrack Card/Link, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Apple’s Find My app is a preinstalled app on Apple devices. The SmartTrack Card/Link works with the Find My app and utilizes Apple’s Find My network to locate your SmartTrack Card/Link.\nIf you have any other questions regarding the SmartTrack Card/Link, please don't hesitate to contact us for further assistance.",
+    "view_count": 1936,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:13",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

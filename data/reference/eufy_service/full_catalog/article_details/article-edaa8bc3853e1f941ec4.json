@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-edaa8bc3853e1f941ec4",
+  "fetched_at_utc": "2026-09-27T12:35:52.736446+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-loud-is-the-volume-of-the-eufy-Siren",
+    "resolved_url": "https://service.eufy.com/article-description/How-loud-is-the-volume-of-the-eufy-Siren",
+    "content_type": "text/html",
+    "source_sha256": "3a669fabe06515340aae5361503e2fb9903e24979b9e2af22dfc660881a7e662",
+    "source_bytes": 261691,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3080",
+    "title": "How loud is the volume of the eufy Siren?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The volume of the eufy Siren can reach up to </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">105 dB</span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">, and the volume is also adjustable in the eufy app according to users’ preferences.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to reach out to </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></p>",
+    "content_text": "The volume of the eufy Siren can reach up to 105 dB, and the volume is also adjustable in the eufy app according to users’ preferences.\nIf you have any other questions, please don't hesitate to reach out to us for further assistance.",
+    "view_count": 3748,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:24",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

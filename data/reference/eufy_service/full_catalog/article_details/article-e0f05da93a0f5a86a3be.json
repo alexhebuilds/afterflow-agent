@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e0f05da93a0f5a86a3be",
+  "fetched_at_utc": "2026-09-27T12:34:31.021374+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-long-can-my-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-keep-heating-Can-the-duration-be-changed",
+    "resolved_url": "https://service.eufy.com/article-description/How-long-can-my-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-keep-heating-Can-the-duration-be-changed",
+    "content_type": "text/html",
+    "source_sha256": "524c9de19652ee20fb3b2e406aa7ea3c35842205b5f2c042f13d3ac7851ed34b",
+    "source_bytes": 276363,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "166",
+    "title": "How long can my Wearable Breast Pump S2(T600P)/S2 Pro(T600P+T60A0) keep heating? Can the duration be changed?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Heating Button turns heating on/off. Heating automatically stops after 15 minutes.If you notice redness or discomfort on your skin, stop using the heating function immediately to prevent skin damage.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">In the eufy app, you can adjust the heating duration. Options: 5 min, 10 min, or 15 min (up to 30 min max).</span></p>\n<p><br><br><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "The Heating Button turns heating on/off. Heating automatically stops after 15 minutes.If you notice redness or discomfort on your skin, stop using the heating function immediately to prevent skin damage.\nIn the eufy app, you can adjust the heating duration. Options: 5 min, 10 min, or 15 min (up to 30 min max).\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 161,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 06:09:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

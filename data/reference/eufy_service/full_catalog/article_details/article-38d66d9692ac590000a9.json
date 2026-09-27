@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-38d66d9692ac590000a9",
+  "fetched_at_utc": "2026-09-27T12:17:19.011814+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-customize-the-breast-pumping-process-using-the-DIY-mode-of-the-Weaverable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-customize-the-breast-pumping-process-using-the-DIY-mode-of-the-Weaverable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0",
+    "content_type": "text/html",
+    "source_sha256": "7775c76dccb12d7b0f74d61255e89e8b9ac4f1b2c37a6927c5e112f05ae4c0af",
+    "source_bytes": 280595,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "130",
+    "title": "How to customize the breast pumping process using the DIY mode of the Weaverable Breast Pump S2(T600P)/S2 Pro(T600P+T60A0)?",
+    "content_html": "<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">In the eufy app:</span></p>\n<p><strong style=\"font-weight: normal;\"> </strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">1. Go to DIY mode.</span></p>\n<p><strong style=\"font-weight: normal;\"> </strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">2. Add stimulation, expression, or rest phases — each configurable by duration and level.</span></p>\n<p><strong style=\"font-weight: normal;\"> </strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">3. Adding a brief rest period mid-session (1-2 minutes) can increase output for some users.</span></p>\n<p><strong style=\"font-weight: normal;\"> </strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">4. Save the session to reuse it.</span></p>\n<p><strong style=\"font-weight: normal;\"><br><br><br><br></strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you have any other questions, please don&#39;t hesitate to contact </span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></p>",
+    "content_text": "In the eufy app:\n1. Go to DIY mode.\n2. Add stimulation, expression, or rest phases — each configurable by duration and level.\n3. Adding a brief rest period mid-session (1-2 minutes) can increase output for some users.\n4. Save the session to reuse it.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 241,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 04:20:17",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

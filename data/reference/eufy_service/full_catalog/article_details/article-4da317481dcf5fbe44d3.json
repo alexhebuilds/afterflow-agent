@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4da317481dcf5fbe44d3",
+  "fetched_at_utc": "2026-09-27T12:19:14.477247+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-G30-series-outperform-G10-in-Smart-Navigation",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-G30-series-outperform-G10-in-Smart-Navigation",
+    "content_type": "text/html",
+    "source_sha256": "3832b841e67803ff2399d49046bb6efea752ed7498e4217430328e83560c5487",
+    "source_bytes": 292460,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3062",
+    "title": "How do the G30/G32 Pro/G40/G+ series outperform G10 in Dynamic Navigation?",
+    "content_html": "<span style=\"font-size: 16px;\">Compared to the Dynamic Navigation 1.0 of the G10 Hybrid, the Dynamic Navigation 2.0 of the G30/G32 Pro/G40/G+ series works better in these aspects:</span>\n<ol start=\"1\"><li><span style=\"font-size: 16px;\"><strong>Cleaning </strong><strong>report</strong><strong>:</strong> G30/G32 Pro/G40/G+ series can generate a cleaning report on eufy Clean app that includes the cleaned areas and cleaning time (after connecting your RoboVac to the app/WiFi).</span></li></ol>\n\n<ol start=\"1\"><li><span style=\"font-size: 16px;\"><strong>Precision:</strong> A high-precision dual-gyroscope navigates the G30/G32 Pro/G40/G+ series RoboVacs to clean in straight lines, with less deviation than G10 Hybrid.</span></li></ol>\n<span style=\"font-size: 16px;\">With Path Tracking Sensor, the G30/G32 Pro/G40/G+ series identifies cleaned areas, to reduce repetition or missed spots, and it also navigates better on low-pile carpets (G10 is not suitable on carpets).</span>",
+    "content_text": "Compared to the Dynamic Navigation 1.0 of the G10 Hybrid, the Dynamic Navigation 2.0 of the G30/G32 Pro/G40/G+ series works better in these aspects:\nCleaning report: G30/G32 Pro/G40/G+ series can generate a cleaning report on eufy Clean app that includes the cleaned areas and cleaning time (after connecting your RoboVac to the app/WiFi).\nPrecision: A high-precision dual-gyroscope navigates the G30/G32 Pro/G40/G+ series RoboVacs to clean in straight lines, with less deviation than G10 Hybrid.\nWith Path Tracking Sensor, the G30/G32 Pro/G40/G+ series identifies cleaned areas, to reduce repetition or missed spots, and it also navigates better on low-pile carpets (G10 is not suitable on carpets).",
+    "view_count": 2343,
+    "like_count": 1,
+    "last_published_at": "2022-12-28 08:58:13",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

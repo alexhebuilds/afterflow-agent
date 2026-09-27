@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0f70422e0f7cb2e5887b",
+  "fetched_at_utc": "2026-09-27T12:13:59.704203+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-Can-t-My-RoboVac-Go-Backward-Continuously-When-the-Back-Directional-Button-Is-Pressed",
+    "resolved_url": "https://service.eufy.com/article-description/Why-Can-t-My-RoboVac-Go-Backward-Continuously-When-the-Back-Directional-Button-Is-Pressed",
+    "content_type": "text/html",
+    "source_sha256": "86507a121257551c591daeaba20359c8ea6d84f658d80b5e35a6afe4027d2e3e",
+    "source_bytes": 294965,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2108",
+    "title": "Why Can't My RoboVac Go Backward Continuously When the \"Back\" Directional Button Is Pressed?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">When holding down the &quot;back&quot; button on the remote or on the app, the RoboVac can only go backward continuously while it&#39;s working/cleaning. </span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the RoboVac is not activated/working, it will back up some distance and stop (repeats). If you want it to go backward continuously, please start cleaning first, then hold down the back button. </span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The RoboVac only has drop sensors on the front located below the front bumper, so it cannot detect any drop spots when it is going backward. There is a possibility that children or pets are pressing the back button by accident. This design is to avoid dropping off ledges when RoboVac is going backward.</span></span></span></span></span></span></p>",
+    "content_text": "When holding down the \"back\" button on the remote or on the app, the RoboVac can only go backward continuously while it's working/cleaning.\nIf the RoboVac is not activated/working, it will back up some distance and stop (repeats). If you want it to go backward continuously, please start cleaning first, then hold down the back button.\nThe RoboVac only has drop sensors on the front located below the front bumper, so it cannot detect any drop spots when it is going backward. There is a possibility that children or pets are pressing the back button by accident. This design is to avoid dropping off ledges when RoboVac is going backward.",
+    "view_count": 2342,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 06:52:45",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

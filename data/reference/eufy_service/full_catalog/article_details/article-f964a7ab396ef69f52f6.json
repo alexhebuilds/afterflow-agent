@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f964a7ab396ef69f52f6",
+  "fetched_at_utc": "2026-09-27T12:37:02.667431+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-order-a-water-tank-for-G10-G30",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-order-a-water-tank-for-G10-G30",
+    "content_type": "text/html",
+    "source_sha256": "f4352caf4a5ef36102e4f7adb7b8f457eafde073a09548651b72426c44ba50ac",
+    "source_bytes": 291304,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11453",
+    "title": "How to order a water tank for G10/G30 Hybrid?",
+    "content_html": "<span style=\"font-size: 16px;\">You can order the water tank for RoboVac G10 Hybrid, G30 Hybrid </span><a href=\"https://us.eufylife.com/collections/robovac-accessory/products/t2150111-80\" target=\"_blank\"><span style=\"font-size: 16px;\">here</span></a><span style=\"font-size: 16px;\">.  </span><br><br><span style=\"font-size: 16px;\">If need further assistance, please <a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">email eufy support</a>.</span>",
+    "content_text": "You can order the water tank for RoboVac G10 Hybrid, G30 Hybrid here.\nIf need further assistance, please email eufy support.",
+    "view_count": 2789,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 02:36:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

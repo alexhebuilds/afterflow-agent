@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2e2f4263cfaaee7aaa1d",
+  "fetched_at_utc": "2026-09-27T12:16:13.631777+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-Outdoor-Pathway-Lights-E10-What-should-I-do-if-the-device-fails-to-connect-to-my-Wi-Fi-network",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-Outdoor-Pathway-Lights-E10-What-should-I-do-if-the-device-fails-to-connect-to-my-Wi-Fi-network",
+    "content_type": "text/html",
+    "source_sha256": "75e23ab525a71110438bc1c73047d4f0705d87907b4cae13874e4dbda850a21e",
+    "source_bytes": 262282,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1417",
+    "title": "eufy Outdoor Pathway Lights E10: What should I do if the device fails to connect to my Wi-Fi network?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If your Outdoor Pathway Lights E10 fails to connect to your Wi-Fi network, please try the following troubleshooting steps:</span></span></span></span></span></span></p>\n\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Confirm you have entered the correct Wi-Fi password.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Verify your router works properly.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Ensure your Outdoor Pathway Lights E10’s controller is within the Wi-Fi range.</span></span></span></span></span></span></li></ol>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the Outdoor Pathway Lights E10, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "If your Outdoor Pathway Lights E10 fails to connect to your Wi-Fi network, please try the following troubleshooting steps:\nConfirm you have entered the correct Wi-Fi password.\nVerify your router works properly.\nEnsure your Outdoor Pathway Lights E10’s controller is within the Wi-Fi range.\nIf you have any other questions regarding the Outdoor Pathway Lights E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1071,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:38:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

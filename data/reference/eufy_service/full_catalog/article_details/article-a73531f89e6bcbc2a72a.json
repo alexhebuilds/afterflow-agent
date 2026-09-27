@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a73531f89e6bcbc2a72a",
+  "fetched_at_utc": "2026-09-27T12:27:33.855599+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-does-light-show-mode-mean",
+    "resolved_url": "https://service.eufy.com/article-description/What-does-light-show-mode-mean",
+    "content_type": "text/html",
+    "source_sha256": "3a34677ffad86b8b85205f126d4dd98866b1dd137ad0fdfb2fae3bf8b3ababe8",
+    "source_bytes": 263031,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1384",
+    "title": "What does light show mode mean?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Light Show Mode</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">AIGC Support: Normal mode and light show mode, default is normal mode.</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;margin-bottom: 13px;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">When switched to &#39;Light Show&#39; mode, the device&#39;s light effects will automatically cycle through the effects from the AIGC effects library, with the color, speed, and brightness remaining unchanged:</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The change frequency</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> After each effect&#39;s complete cycle is played, it automatically switches to the next effect, so users can feel that it is constantly changing.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Light Show Mode\nAIGC Support: Normal mode and light show mode, default is normal mode.\nWhen switched to 'Light Show' mode, the device's light effects will automatically cycle through the effects from the AIGC effects library, with the color, speed, and brightness remaining unchanged:\nThe change frequency\nAfter each effect's complete cycle is played, it automatically switches to the next effect, so users can feel that it is constantly changing.\nIf you have any other questions, please don't hesitate to contact us for further assistance.",
+    "view_count": 1781,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:36:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

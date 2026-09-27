@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3a49576fd0e1eb40e7a9",
+  "fetched_at_utc": "2026-09-27T12:17:27.943884+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-remote-control-of-my-RoboVac-doesn-t-work",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-remote-control-of-my-RoboVac-doesn-t-work",
+    "content_type": "text/html",
+    "source_sha256": "466c6fd3c704b807f05535041ba3bb3ea023aa9894f25a24f5bb9269549a9a19",
+    "source_bytes": 299467,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "6479",
+    "title": "What should I do if the remote control of my RoboVac doesn't work?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">- Replace the batteries in the remote control.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">- Make sure RoboVac is fully charged. </span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">- Make sure the main power switch on the bottom of RoboVac is in the &quot;I&quot; position. </span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 444px;\"><span style=\"height: 337px;\"><img alt=\"image.png\" height=\"337\" src=\"https://lh6.googleusercontent.com/JAWnZvMC1esl56MwA5nE2AYE4pdV6X63ekUV5CS6D4wqGg06QsDRV0cvtUgX6QsCdYbl0jYy0AaJEBgqKpSP4BCuIHlws4rJVsjnCkYLAYiyWzcFcEkEYFh1tK-0iicEz-UyVczR67UMSoKPuZY6DjdjTU1aXMmRaRK_eb-qvIHognyBbsl-3my47uUGEg\" width=\"444\"></img></span></span></span></span></span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the above steps don’t help, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance. </span></span></span></span></span></span></p>",
+    "content_text": "- Replace the batteries in the remote control.\n- Make sure RoboVac is fully charged.\n- Make sure the main power switch on the bottom of RoboVac is in the \"I\" position.\nIf the above steps don’t help, please contact us for further assistance.",
+    "view_count": 7190,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:04:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

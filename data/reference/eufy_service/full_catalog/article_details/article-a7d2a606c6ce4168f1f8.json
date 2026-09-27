@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a7d2a606c6ce4168f1f8",
+  "fetched_at_utc": "2026-09-27T12:27:39.341190+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-there-a-sound-detection-function-for-Baby-Monitor-2",
+    "resolved_url": "https://service.eufy.com/article-description/Is-there-a-sound-detection-function-for-Baby-Monitor-2",
+    "content_type": "text/html",
+    "source_sha256": "4a7fcbbdd86184d04bd9835b20dd26d170a07204de20559127e93c65a2429b1e",
+    "source_bytes": 259191,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3855",
+    "title": "Is there a sound detection function for Baby Monitor 2?",
+    "content_html": " \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes, the Baby Monitor 2 has a sound detection function.</span></span></span></span></span></span></p>",
+    "content_text": "Yes, the Baby Monitor 2 has a sound detection function.",
+    "view_count": 1049,
+    "like_count": 1,
+    "last_published_at": "2022-03-04 07:03:04",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

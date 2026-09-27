@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d9d628292c7f805ecd12",
+  "fetched_at_utc": "2026-09-27T12:33:42.690701+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Outdoor-Cam-continue-to-record-during-WiFi-outage",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Outdoor-Cam-continue-to-record-during-WiFi-outage",
+    "content_type": "text/html",
+    "source_sha256": "c0705c3a38893ad504432057c76c237bc34bab880bac46154d0a9c0a92f3ca04",
+    "source_bytes": 284699,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4510",
+    "title": "Can eufy Outdoor Cam continue to record during WiFi outage?",
+    "content_html": "<p><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.  eufy Outdoor Cam will continue to record provided there is no power outage since it is hardwired, and video recordings are saved to the microSD card.  A 2.4GHz WiFi network is needed to view the live view and recorded videos on the eufy app.</span></span></span></span></span></span></p>",
+    "content_text": "Yes. eufy Outdoor Cam will continue to record provided there is no power outage since it is hardwired, and video recordings are saved to the microSD card. A 2.4GHz WiFi network is needed to view the live view and recorded videos on the eufy app.",
+    "view_count": 16066,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 08:33:38",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

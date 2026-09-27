@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-de74413100cf58e0bba8",
+  "fetched_at_utc": "2026-09-27T12:34:17.730104+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-Resolution-of-the-Continuous-Recording-Videos",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-Resolution-of-the-Continuous-Recording-Videos",
+    "content_type": "text/html",
+    "source_sha256": "9c23f2bfb65b748d0539d919ef6048b0443f564f3e62c1da62d6bf9de244b97a",
+    "source_bytes": 292448,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2335",
+    "title": "What is the Resolution of the Continuous Recording Videos?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For some eufy Cameras that have Continuous Recording, the videos can only be continuously recorded in 1080P. This is designed to help your microSD card store more videos.</span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 400px;\"><span style=\"height: 574px;\"><img src=\"https://lh4.googleusercontent.com/UHPlkZ9lUz6jmuF9D3Zckqbu3ONeK5k_0t-GEXaxJz-voEv1vSt_cfix5kWlLokpNEWE1EeKWdg6QoercfFrZ-aSiHUWI2d9GYhTSbhbtr9bwb5IYAcEo8pn3vyHNYXndlhenSV0jk16gkrA02VjQDwZzMSz3DBVwuOinOI_2PIa0KgctV5ny3gj5sNfDw\" width=\"400\" height=\"574\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;padding: 3.75pt 0pt 3.75pt 0pt;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there is any confusion, please contact</span></span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "For some eufy Cameras that have Continuous Recording, the videos can only be continuously recorded in 1080P. This is designed to help your microSD card store more videos.\nIf there is any confusion, please contact us for assistance.",
+    "view_count": 7570,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 07:01:26",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

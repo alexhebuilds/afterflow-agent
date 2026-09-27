@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b782385fafdd20c39cba",
+  "fetched_at_utc": "2026-09-27T12:29:08.219697+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work",
+    "resolved_url": "https://service.eufy.com/article-description/How-does-dual-motion-detection-of-the-Video-Doorbell-Dual-battery-work",
+    "content_type": "text/html",
+    "source_sha256": "c2dc9b869aa75b6d084d1035aec5e92ea7fb7caccad07585d7e4f7183a9d9133",
+    "source_bytes": 285300,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3929",
+    "title": "How does dual motion detection of the Video Doorbell Dual (battery) work?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">PIR (Passive Infrared) sensor</span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> can sense objects with heat and infrared rays, and radar can detect the movement of objects through sound waves.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In user scenarios, if a car passes by a distance of 15 meters from the front door, due to the high heat,  PIR will also be triggered to issue false alarms；</span></span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Through dual motion detection technology, users </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">can be flexible when setting</span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> the detection range in front of the door, including angle and distance. When the PIR sensor is triggered, the radar will scan the detection range. If no moving object is found, the doorbell will not notify the user.</span></span></span></span></span></span></span></span>",
+    "content_text": "PIR (Passive Infrared) sensor can sense objects with heat and infrared rays, and radar can detect the movement of objects through sound waves.\nIn user scenarios, if a car passes by a distance of 15 meters from the front door, due to the high heat, PIR will also be triggered to issue false alarms；\nThrough dual motion detection technology, users can be flexible when setting the detection range in front of the door, including angle and distance. When the PIR sensor is triggered, the radar will scan the detection range. If no moving object is found, the doorbell will not notify the user.",
+    "view_count": 2352,
+    "like_count": 1,
+    "last_published_at": "2022-02-17 08:07:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

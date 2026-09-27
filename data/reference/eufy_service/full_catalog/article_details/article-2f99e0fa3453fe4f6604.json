@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2f99e0fa3453fe4f6604",
+  "fetched_at_utc": "2026-09-27T12:16:22.252073+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-a-magnetic-mount-for-my-eufy-S220-SoloCam",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-a-magnetic-mount-for-my-eufy-S220-SoloCam",
+    "content_type": "text/html",
+    "source_sha256": "71378fdfff244751bd54bef8cefccce42f08b5b0c9e54b60ab5dd3c7b1a5dcc7",
+    "source_bytes": 272995,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2944",
+    "title": "Can I use a magnetic mount for my eufy S220 SoloCam?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Please note that eufy S220 SoloCam does not work with any magnetic mount, and the only mounting hardware that can be used with eufy S220 SoloCam is the screw mount that is also compatible with other eufy SoloCam models. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy S220 SoloCam, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. Please note that eufy S220 SoloCam does not work with any magnetic mount, and the only mounting hardware that can be used with eufy S220 SoloCam is the screw mount that is also compatible with other eufy SoloCam models.\nIf you have any further questions regarding eufy S220 SoloCam, please contact us for assistance.",
+    "view_count": 2496,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:58",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

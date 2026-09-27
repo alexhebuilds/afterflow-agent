@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-21900f41ecb7b8e6cfd9",
+  "fetched_at_utc": "2026-09-27T12:15:14.037206+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-PoE-NVR-Security-System-connect-to-cameras-wirelessly",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-PoE-NVR-Security-System-connect-to-cameras-wirelessly",
+    "content_type": "text/html",
+    "source_sha256": "95ecfd75e7b22aa2809affdf4135059c51299bca58d179b71fb0e3a98e08cd6c",
+    "source_bytes": 280068,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "630",
+    "title": "Can the PoE NVR Security System connect to cameras wirelessly?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Yes. While PoE cameras primarily connect through wired cables, users have the option to utilize the official eufy Wi-Fi Module (PN: T8709) for a wireless connection to the NVR central hub, which can include the other series cam into the NVR system.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note: </span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The official eufy Wi-Fi Module (PN: T8709) will be launched in the near future. Stay tuned for updates!</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the PoE NVR Security System, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Yes. While PoE cameras primarily connect through wired cables, users have the option to utilize the official eufy Wi-Fi Module (PN: T8709) for a wireless connection to the NVR central hub, which can include the other series cam into the NVR system.\nNote: The official eufy Wi-Fi Module (PN: T8709) will be launched in the near future. Stay tuned for updates!\nIf you have any other questions about the PoE NVR Security System, please don't hesitate to contact us for further assistance.",
+    "view_count": 6152,
+    "like_count": 1,
+    "last_published_at": "2025-08-05 02:34:17",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

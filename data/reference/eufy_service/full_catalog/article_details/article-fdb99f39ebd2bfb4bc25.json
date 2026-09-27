@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fdb99f39ebd2bfb4bc25",
+  "fetched_at_utc": "2026-09-27T12:37:30.097313+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-Is-the-Ratio-When-Adding-Cleaning-Solution",
+    "resolved_url": "https://service.eufy.com/article-description/What-Is-the-Ratio-When-Adding-Cleaning-Solution",
+    "content_type": "text/html",
+    "source_sha256": "5ab5fea16bf06dab597edd6696d8da4158689f3424b9ff7a6b4ab4e1042ee7ea",
+    "source_bytes": 250793,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2994",
+    "title": "What Is the Ratio When Adding Cleaning Solution?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you&#39;re looking to add a cleaning solution to your carpet &amp; upholstery cleaner, please note that it is extremely important to use the correct cleaning solution ratio. For the machine&#39;s 150ml water tank, the recommended ratio of cleaning solution to water is 1:20. </span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">To get started, simply add approximately 7ml of cleaning solution to the water tank. This is approximately equivalent to one bottle cap. Then, add water until the water level reaches the Max line indicator. Using the correct cleaning solution to water ratio will ensure that the cleaning solution is properly diluted and the carpet &amp; upholstery cleaner is able to achieve its optimal cleaning performance during the cleaning process.</span></span></span></span></span></span></p>",
+    "content_text": "If you're looking to add a cleaning solution to your carpet & upholstery cleaner, please note that it is extremely important to use the correct cleaning solution ratio. For the machine's 150ml water tank, the recommended ratio of cleaning solution to water is 1:20.\nTo get started, simply add approximately 7ml of cleaning solution to the water tank. This is approximately equivalent to one bottle cap. Then, add water until the water level reaches the Max line indicator. Using the correct cleaning solution to water ratio will ensure that the cleaning solution is properly diluted and the carpet & upholstery cleaner is able to achieve its optimal cleaning performance during the cleaning process.",
+    "view_count": 2733,
+    "like_count": 1,
+    "last_published_at": "2023-11-10 03:13:45",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

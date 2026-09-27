@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-54a9075c64e82a300d2a",
+  "fetched_at_utc": "2026-09-27T12:19:55.787965+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/At-what-age-can-I-train-my-dog-using-the-eufy-Pet-Dog-Training-Collar",
+    "resolved_url": "https://service.eufy.com/article-description/At-what-age-can-I-train-my-dog-using-the-eufy-Pet-Dog-Training-Collar",
+    "content_type": "text/html",
+    "source_sha256": "530e7717bff623c5b97f9810c085e2d406c842e611adf3b2a2ef29a51dbc23bf",
+    "source_bytes": 255901,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4030",
+    "title": "At what age can I train my dog using the eufy Pet Dog Training Collar?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">To train your dog using the eufy Pet Dog Training Collar, please make sure your dog is at least 6 months old.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any questions, please contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "To train your dog using the eufy Pet Dog Training Collar, please make sure your dog is at least 6 months old.\nIf you have any questions, please contact us for further assistance.",
+    "view_count": 895,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:02:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

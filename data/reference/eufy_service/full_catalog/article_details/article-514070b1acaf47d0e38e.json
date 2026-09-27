@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-514070b1acaf47d0e38e",
+  "fetched_at_utc": "2026-09-27T12:19:36.851361+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-4G-Starlight-Camera-Does-Not-Emit-a-Beeping-Sound-When-the-SYNC-Button-Is-Pressed",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-4G-Starlight-Camera-Does-Not-Emit-a-Beeping-Sound-When-the-SYNC-Button-Is-Pressed",
+    "content_type": "text/html",
+    "source_sha256": "6f1c59542f491754e244bcdf85d6ac0512bab513f6bd88a529ec6f29310155ff",
+    "source_bytes": 280517,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2748",
+    "title": "eufy 4G Starlight Camera Does Not Emit a Beeping Sound When the SYNC Button Is Pressed",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If your eufy 4G Starlight Camera does not emit a beeping sound after the SYNC button is pressed during the setup process, please try the following troubleshooting steps to verify if the issue can be resolved.</span></span></span></span></span></span></p>\n \n\n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please press and hold the SYNC button for at least 2 seconds.</span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please try to charge the camera for at least 10 minutes with a 5V/2A charge, and then check if the LED is solid blue.</span></span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Reset the camera by pressing the sync button for more than 8 seconds.</span></span></span></span></span></span></li></ul>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If your eufy 4G Starlight Camera still does not emit a beeping sound, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"> </p>",
+    "content_text": "If your eufy 4G Starlight Camera does not emit a beeping sound after the SYNC button is pressed during the setup process, please try the following troubleshooting steps to verify if the issue can be resolved.\nPlease press and hold the SYNC button for at least 2 seconds.\nPlease try to charge the camera for at least 10 minutes with a 5V/2A charge, and then check if the LED is solid blue.\nReset the camera by pressing the sync button for more than 8 seconds.\nIf your eufy 4G Starlight Camera still does not emit a beeping sound, please contact us for assistance.",
+    "view_count": 3304,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:23:45",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

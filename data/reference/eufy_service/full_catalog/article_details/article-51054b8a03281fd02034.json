@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-51054b8a03281fd02034",
+  "fetched_at_utc": "2026-09-27T12:19:36.303173+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-prevent-the-Auto-Empty-C10-from-getting-stuck-on-small-objects-or-cables",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-prevent-the-Auto-Empty-C10-from-getting-stuck-on-small-objects-or-cables",
+    "content_type": "text/html",
+    "source_sha256": "c912000adda937696e0a2106b09a64f41f76f18d5dd32669e53baa92e34f6d9e",
+    "source_bytes": 286687,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "925",
+    "title": "How can I prevent the Auto-Empty C10 from getting stuck on small objects or cables?",
+    "content_html": "<div>\n<div class=\"ace-line ace-line old-record-id-GrNNdPldpoKlIcxulKoc6vT8nfd\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note that while the AE C10 can accurately create a cleaning map, it cannot always recognize small objects or cables; therefore, please remove small items or cables from the floor before activating the robot, and it will be able to prevent the robot from potentially getting entangled or stuck on small objects.</span></p>\n<br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any further questions regarding the C10, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for assistance.</span></strong></div>\n</div>\n<p> </p>",
+    "content_text": "Please note that while the AE C10 can accurately create a cleaning map, it cannot always recognize small objects or cables; therefore, please remove small items or cables from the floor before activating the robot, and it will be able to prevent the robot from potentially getting entangled or stuck on small objects.\nIf you have any further questions regarding the C10, please don't hesitate to contact us for assistance.",
+    "view_count": 959,
+    "like_count": 1,
+    "last_published_at": "2025-06-09 04:15:45",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

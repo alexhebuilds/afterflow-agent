@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f00f2e7bca65e9f8409f",
+  "fetched_at_utc": "2026-09-27T12:36:05.765552+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Indoor-Cam-E30-How-Does-the-Camera-s-Motion-Tracking-Technology-Work",
+    "resolved_url": "https://service.eufy.com/article-description/Indoor-Cam-E30-How-Does-the-Camera-s-Motion-Tracking-Technology-Work",
+    "content_type": "text/html",
+    "source_sha256": "82fdc793bb6d0a2e2ae058a83fee841fa6428ccc24c25615f8417abbe8d72e87",
+    "source_bytes": 276107,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1022",
+    "title": "Indoor Cam E30: How Does the Camera’s Motion Tracking Technology Work?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Indoor Cam E30’s motion tracking works in two distinct ways, which allows the camera to consistently monitor motion movement while reverting to a default view when no motion is detected.</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Motion Detection and Tracking</span></strong></p>\n<ul style=\"padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">When the camera detects motion, it automatically activates the </span><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Pan &amp; Tilt</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\"> function and rotates to follow the motion movement.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">If you have created an </span><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">activity zone</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">, motion tracking is triggered only by activity occurring within the pre-defined zone.</span></p>\n</li></ul>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Revert to Default Position</span></strong></p>\n<ul style=\"padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">Once the motion stops and no additional motion is detected for </span><strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">30 seconds</span></strong><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">, the camera will automatically rotate back to its default position.</span></p>\n</li></ul>\n</li></ol>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Indoor Cam E30, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "The Indoor Cam E30’s motion tracking works in two distinct ways, which allows the camera to consistently monitor motion movement while reverting to a default view when no motion is detected.\nMotion Detection and Tracking\nWhen the camera detects motion, it automatically activates the Pan & Tilt function and rotates to follow the motion movement.\nIf you have created an activity zone, motion tracking is triggered only by activity occurring within the pre-defined zone.\nRevert to Default Position\nOnce the motion stops and no additional motion is detected for 30 seconds, the camera will automatically rotate back to its default position.\nIf you have any other questions regarding the Indoor Cam E30, please don't hesitate to contact us for further assistance.",
+    "view_count": 2460,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

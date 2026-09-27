@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/pyproject.toml
+!backend/app/
+!backend/app/**
+!backend/alembic.ini
+!backend/migrations/
+!backend/migrations/**
+!data/
+!data/reference/
+!data/reference/eufy_service/
+!data/reference/eufy_service/s1_pro.json
+**/__pycache__/

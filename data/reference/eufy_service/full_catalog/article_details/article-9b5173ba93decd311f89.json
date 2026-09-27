@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9b5173ba93decd311f89",
+  "fetched_at_utc": "2026-09-27T12:26:20.598600+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/My-door-frame-uses-a-deadbolt-spacer-instead-of-a-strike-plate-What-should-I-do",
+    "resolved_url": "https://service.eufy.com/article-description/My-door-frame-uses-a-deadbolt-spacer-instead-of-a-strike-plate-What-should-I-do",
+    "content_type": "text/html",
+    "source_sha256": "917c965ae76da7eaf1f0c04163cc3bfe92569ae852bcb8ca328b65e3eff6302a",
+    "source_bytes": 263272,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1863",
+    "title": "My door frame uses a deadbolt spacer instead of a strike plate. What should I do?",
+    "content_html": "<ul><li><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please provide us with your purchase information (order number, receipt, etc.) and a valid shipping address. A compatible deadbolt spacer will be sent to you after we verify the proof of purchase for your Smart Lock C33.</span></span></span></span></span></span><br>\t<br>\t<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the eufy Smart Lock C33, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></li></ul>",
+    "content_text": "Please provide us with your purchase information (order number, receipt, etc.) and a valid shipping address. A compatible deadbolt spacer will be sent to you after we verify the proof of purchase for your Smart Lock C33.\nIf you have any further questions regarding the eufy Smart Lock C33, please don't hesitate to contact us for assistance.",
+    "view_count": 964,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

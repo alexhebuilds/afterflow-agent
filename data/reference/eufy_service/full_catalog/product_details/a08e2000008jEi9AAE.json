@@ -1,0 +1,1524 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000008jEi9AAE",
+  "fetched_at_utc": "2026-09-27T12:11:24.168493+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000008jEi9AAE",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000008jEi9AAE",
+    "content_type": "text/html",
+    "source_sha256": "9a81ae2a055f353746970896438da8f97a14bce502304676c301e0c1a78b0519",
+    "source_bytes": 324485,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Bottle Washer S1 Pro",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000Rrmjy&operationContext=CHATTER&contentId=05Te200000ftrS7",
+    "id": "a08e2000008jEi9AAE"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-175f593e82359e2195a1",
+        "resource_type": "download",
+        "title": "eufy Bottle Washer TÜV SÜD Certification",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036475/en_US/000036475.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-06-15 09:06:41",
+        "last_published_at": null,
+        "view_count": 73
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-6f4b6612125fb3a0daec",
+        "resource_type": "article",
+        "article_id": "21",
+        "title": "Where should Bottle Washer S1（T6600）/S1 Pro（T6010） be placed? Are there any specific requirements?",
+        "url_name": "Where-should-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-placed-Are-there-any-specific-requirements",
+        "source_url": "https://service.eufy.com/article-description/Where-should-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-placed-Are-there-any-specific-requirements",
+        "view_count": 785,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 03:24:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7f2253d7e228b22a08bd",
+        "resource_type": "article",
+        "article_id": "71",
+        "title": "How much space should be left around Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-much-space-should-be-left-around-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-much-space-should-be-left-around-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 81,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 03:30:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0e17daca5f3e175f448b",
+        "resource_type": "article",
+        "article_id": "49",
+        "title": "How much vertical space is required to place Bottle Washer S1（T6600）/S1 Pro（T6010） on a kitchen countertop?",
+        "url_name": "How-much-vertical-space-is-required-to-place-Bottle-Washer-S1-T6600-S1-Pro-T6010-on-a-kitchen-countertop",
+        "source_url": "https://service.eufy.com/article-description/How-much-vertical-space-is-required-to-place-Bottle-Washer-S1-T6600-S1-Pro-T6010-on-a-kitchen-countertop",
+        "view_count": 142,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 03:32:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3fdba35f04dc8c462986",
+        "resource_type": "article",
+        "article_id": "13",
+        "title": "What preparations are required before first using Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-preparations-are-required-before-first-using-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-preparations-are-required-before-first-using-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 1083,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 03:34:17",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-25fc0e7096fc65371820",
+        "resource_type": "article",
+        "article_id": "46",
+        "title": "How should bottles and accessories be arranged in Bottle Washer S1（T6600）/S1 Pro（T6010） for the best cleaning results?",
+        "url_name": "How-should-bottles-and-accessories-be-arranged-in-Bottle-Washer-S1-T6600-S1-Pro-T6010-for-the-best-cleaning-results",
+        "source_url": "https://service.eufy.com/article-description/How-should-bottles-and-accessories-be-arranged-in-Bottle-Washer-S1-T6600-S1-Pro-T6010-for-the-best-cleaning-results",
+        "view_count": 167,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:10:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8527a891e224136950ff",
+        "resource_type": "article",
+        "article_id": "14",
+        "title": "What items can be cleaned with Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-items-can-be-cleaned-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-items-can-be-cleaned-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 1078,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:22:44",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c2356069e9d1e79ca924",
+        "resource_type": "article",
+        "article_id": "24",
+        "title": "Can cleaning tablets from other brands be used with Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Can-cleaning-tablets-from-other-brands-be-used-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Can-cleaning-tablets-from-other-brands-be-used-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 292,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:24:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f5ca38f748a1d6eaf726",
+        "resource_type": "article",
+        "article_id": "20",
+        "title": "Can I add less water to Bottle Washer S1（T6600）/S1 Pro（T6010） if I am cleaning fewer items?",
+        "url_name": "Can-I-add-less-water-to-Bottle-Washer-S1-T6600-S1-Pro-T6010-if-I-am-cleaning-fewer-items",
+        "source_url": "https://service.eufy.com/article-description/Can-I-add-less-water-to-Bottle-Washer-S1-T6600-S1-Pro-T6010-if-I-am-cleaning-fewer-items",
+        "view_count": 783,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:25:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e629fa6598d732768f7c",
+        "resource_type": "article",
+        "article_id": "15",
+        "title": "Can I use more than one detergent tablet at a time in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Can-I-use-more-than-one-detergent-tablet-at-a-time-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-more-than-one-detergent-tablet-at-a-time-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 941,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:27:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-86e50149658661312a9e",
+        "resource_type": "article",
+        "article_id": "34",
+        "title": "Can tap water be used with Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Can-tap-water-be-used-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Can-tap-water-be-used-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 239,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:29:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b17ef6d19c7a5b1ee83b",
+        "resource_type": "article",
+        "article_id": "16",
+        "title": "What is the cleaning mechanism of Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-is-the-cleaning-mechanism-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-cleaning-mechanism-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 902,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 04:30:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7688b6ef52555962d008",
+        "resource_type": "article",
+        "article_id": "56",
+        "title": "Can the cleaning cycle be canceled or stopped midway on Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Can-the-cleaning-cycle-be-canceled-or-stopped-midway-on-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Can-the-cleaning-cycle-be-canceled-or-stopped-midway-on-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 132,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:26:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-49d180ecf56132819571",
+        "resource_type": "article",
+        "article_id": "67",
+        "title": "Can the cleaning, sterilizing, drying, and storage functions of Bottle Washer S1（T6600）/S1 Pro（T6010） be used separately or in combination?",
+        "url_name": "Can-the-cleaning-sterilizing-drying-and-storage-functions-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-used-separately-or-in-combination",
+        "source_url": "https://service.eufy.com/article-description/Can-the-cleaning-sterilizing-drying-and-storage-functions-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-used-separately-or-in-combination",
+        "view_count": 93,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:28:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9400f1b21cb527d7fa3d",
+        "resource_type": "article",
+        "article_id": "19",
+        "title": "What is the sterilization temperature and sterilization rate of Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-is-the-sterilization-temperature-and-sterilization-rate-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-sterilization-temperature-and-sterilization-rate-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 809,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 06:41:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ff5a1ae012afa5d4c889",
+        "resource_type": "article",
+        "article_id": "70",
+        "title": "Can Bottle Washer S1（T6600）/S1 Pro（T6010） be moved during operation?",
+        "url_name": "Can-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-moved-during-operation",
+        "source_url": "https://service.eufy.com/article-description/Can-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-moved-during-operation",
+        "view_count": 81,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:30:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-44cb730c420480a0477b",
+        "resource_type": "article",
+        "article_id": "43",
+        "title": "Can Bottle Washer S1（T6600）/S1 Pro（T6010） thoroughly clean bottles that have not been washed for a long time?",
+        "url_name": "Can-Bottle-Washer-S1-T6600-S1-Pro-T6010-thoroughly-clean-bottles-that-have-not-been-washed-for-a-long-time",
+        "source_url": "https://service.eufy.com/article-description/Can-Bottle-Washer-S1-T6600-S1-Pro-T6010-thoroughly-clean-bottles-that-have-not-been-washed-for-a-long-time",
+        "view_count": 171,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 06:44:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b7a56873cd771f2c446d",
+        "resource_type": "article",
+        "article_id": "25",
+        "title": "How do I install and remove the filter in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-do-I-install-and-remove-the-filter-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-install-and-remove-the-filter-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 277,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:34:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a21855da08cb102d1d21",
+        "resource_type": "article",
+        "article_id": "68",
+        "title": "Why does the screen of Bottle Washer S1（T6600）/S1 Pro（T6010） display \"UP\"?",
+        "url_name": "Why-does-the-screen-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-display-UP",
+        "source_url": "https://service.eufy.com/article-description/Why-does-the-screen-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-display-UP",
+        "view_count": 91,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:35:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3ada92f28b4ceda38562",
+        "resource_type": "article",
+        "article_id": "66",
+        "title": "Can items be removed immediately after drying in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Can-items-be-removed-immediately-after-drying-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Can-items-be-removed-immediately-after-drying-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 107,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 06:46:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-81b8a03f97e8787c53fe",
+        "resource_type": "article",
+        "article_id": "62",
+        "title": "Does Bottle Washer S1（T6600）/S1 Pro（T6010） need to be connected to the app to function?",
+        "url_name": "Does-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-connected-to-the-app-to-function",
+        "source_url": "https://service.eufy.com/article-description/Does-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-connected-to-the-app-to-function",
+        "view_count": 114,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:38:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6208ef0f7750c111548c",
+        "resource_type": "article",
+        "article_id": "58",
+        "title": "How do I download the app for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-do-I-download-the-app-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-download-the-app-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 128,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:43:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-98010bd9270f9b100b62",
+        "resource_type": "article",
+        "article_id": "48",
+        "title": "How do I pair Bottle Washer S1（T6600）/S1 Pro（T6010） with the app?",
+        "url_name": "How-do-I-pair-Bottle-Washer-S1-T6600-S1-Pro-T6010-with-the-app",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-pair-Bottle-Washer-S1-T6600-S1-Pro-T6010-with-the-app",
+        "view_count": 161,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:45:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3e1e967e9b793e908f8e",
+        "resource_type": "article",
+        "article_id": "59",
+        "title": "Where is the pairing QR code located on Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Where-is-the-pairing-QR-code-located-on-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Where-is-the-pairing-QR-code-located-on-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 123,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:47:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-108c995b953c8a355611",
+        "resource_type": "article",
+        "article_id": "65",
+        "title": "What should I do if scanning the QR code on Bottle Washer S1（T6600）/S1 Pro（T6010） shows it is invalid?",
+        "url_name": "What-should-I-do-if-scanning-the-QR-code-on-Bottle-Washer-S1-T6600-S1-Pro-T6010-shows-it-is-invalid",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-scanning-the-QR-code-on-Bottle-Washer-S1-T6600-S1-Pro-T6010-shows-it-is-invalid",
+        "view_count": 103,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:48:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-785f3ec7eb32f30b90cd",
+        "resource_type": "article",
+        "article_id": "22",
+        "title": "What should I do if items are not dried completely in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-should-I-do-if-items-are-not-dried-completely-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-items-are-not-dried-completely-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 776,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:01:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2fca346db656187102ce",
+        "resource_type": "article",
+        "article_id": "54",
+        "title": "What are the main app functions for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-are-the-main-app-functions-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-main-app-functions-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 135,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:50:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c837649cce43f2729138",
+        "resource_type": "article",
+        "article_id": "57",
+        "title": "Does Bottle Washer S1（T6600）/S1 Pro（T6010） need to be cleaned regularly?",
+        "url_name": "Does-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-cleaned-regularly",
+        "source_url": "https://service.eufy.com/article-description/Does-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-cleaned-regularly",
+        "view_count": 127,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:55:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-811786ad1ae74adfdd20",
+        "resource_type": "article",
+        "article_id": "45",
+        "title": "Which parts of Bottle Washer S1（T6600）/S1 Pro（T6010） can be removed for cleaning?",
+        "url_name": "Which-parts-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-can-be-removed-for-cleaning",
+        "source_url": "https://service.eufy.com/article-description/Which-parts-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-can-be-removed-for-cleaning",
+        "view_count": 168,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:57:29",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4ec9599fc203d176a301",
+        "resource_type": "article",
+        "article_id": "18",
+        "title": "What should I do if items are not cleaned thoroughly in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-should-I-do-if-items-are-not-cleaned-thoroughly-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-items-are-not-cleaned-thoroughly-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 809,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:10:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4523540f1504cd17100c",
+        "resource_type": "article",
+        "article_id": "17",
+        "title": "Why does Bottle Washer S1（T6600）/S1 Pro（T6010） keep blowing air in storage mode?",
+        "url_name": "Why-does-Bottle-Washer-S1-T6600-S1-Pro-T6010-keep-blowing-air-in-storage-mode",
+        "source_url": "https://service.eufy.com/article-description/Why-does-Bottle-Washer-S1-T6600-S1-Pro-T6010-keep-blowing-air-in-storage-mode",
+        "view_count": 827,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:13:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-59e19706d51d39f66711",
+        "resource_type": "article",
+        "article_id": "28",
+        "title": "How do I clean the interior of Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-do-I-clean-the-interior-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-clean-the-interior-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 262,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:02:21",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e29c9c180c6279b0b02a",
+        "resource_type": "article",
+        "article_id": "32",
+        "title": "What should I do if the power cord or drain hose of Bottle Washer S1（T6600）/S1 Pro（T6010） is not long enough?",
+        "url_name": "What-should-I-do-if-the-power-cord-or-drain-hose-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-not-long-enough",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-power-cord-or-drain-hose-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-not-long-enough",
+        "view_count": 239,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:16:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-624b60c58c9d8bfb6ff1",
+        "resource_type": "article",
+        "article_id": "30",
+        "title": "How do I clean the water tank of Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-do-I-clean-the-water-tank-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-clean-the-water-tank-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 247,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:05:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c75cb66ae28d8ebc6ede",
+        "resource_type": "article",
+        "article_id": "69",
+        "title": "Can I open the lid and add items during operation in Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Can-I-open-the-lid-and-add-items-during-operation-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Can-I-open-the-lid-and-add-items-during-operation-in-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 86,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 07:25:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-76a50887d8f1c2e93017",
+        "resource_type": "article",
+        "article_id": "36",
+        "title": "How do I clean the drain hose of Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-do-I-clean-the-drain-hose-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-clean-the-drain-hose-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 229,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:07:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eb1e33e8a81b697b7585",
+        "resource_type": "article",
+        "article_id": "31",
+        "title": "What should I do if there is scale inside Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-should-I-do-if-there-is-scale-inside-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-is-scale-inside-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 244,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:10:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3d914f9348c9cc0ff8a7",
+        "resource_type": "article",
+        "article_id": "41",
+        "title": "What should I do if mold spots appear in the water tank of Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-should-I-do-if-mold-spots-appear-in-the-water-tank-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-mold-spots-appear-in-the-water-tank-of-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 199,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:14:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a68b412c4282555f1554",
+        "resource_type": "article",
+        "article_id": "64",
+        "title": "How should Bottle Washer S1（T6600）/S1 Pro（T6010） be stored if it will not be used for an extended period?",
+        "url_name": "How-should-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-stored-if-it-will-not-be-used-for-an-extended-period",
+        "source_url": "https://service.eufy.com/article-description/How-should-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-stored-if-it-will-not-be-used-for-an-extended-period",
+        "view_count": 106,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:16:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d029fa3a95e174a19934",
+        "resource_type": "article",
+        "article_id": "61",
+        "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） fails to power on?",
+        "url_name": "What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-fails-to-power-on",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-fails-to-power-on",
+        "view_count": 124,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:18:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-da4ea2a5506f2693eae1",
+        "resource_type": "article",
+        "article_id": "63",
+        "title": "What should I do if the buttons on Bottle Washer S1（T6600）/S1 Pro（T6010） are unresponsive?",
+        "url_name": "What-should-I-do-if-the-buttons-on-Bottle-Washer-S1-T6600-S1-Pro-T6010-are-unresponsive",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-buttons-on-Bottle-Washer-S1-T6600-S1-Pro-T6010-are-unresponsive",
+        "view_count": 110,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:20:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-031b4af5197ec30a926f",
+        "resource_type": "article",
+        "article_id": "51",
+        "title": "What should I do if the display of Bottle Washer S1（T6600）/S1 Pro（T6010） does not show or shows abnormally?",
+        "url_name": "What-should-I-do-if-the-display-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-does-not-show-or-shows-abnormally",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-display-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-does-not-show-or-shows-abnormally",
+        "view_count": 137,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:22:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aea92132c4cbeb263e6a",
+        "resource_type": "article",
+        "article_id": "38",
+        "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） does not operate after starting?",
+        "url_name": "What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-does-not-operate-after-starting",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-does-not-operate-after-starting",
+        "view_count": 219,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:24:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5f9c4ab08cac7457e911",
+        "resource_type": "article",
+        "article_id": "26",
+        "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） is leaking water?",
+        "url_name": "What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-leaking-water",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-leaking-water",
+        "view_count": 276,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:25:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-35135aaa6cc23891b40c",
+        "resource_type": "article",
+        "article_id": "29",
+        "title": "What should I do if the drainage of Bottle Washer S1（T6600）/S1 Pro（T6010） is poor?",
+        "url_name": "What-should-I-do-if-the-drainage-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-poor",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-drainage-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-poor",
+        "view_count": 252,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:28:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-31489056e0916d59fe3a",
+        "resource_type": "article",
+        "article_id": "47",
+        "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） displays the F1 error code?",
+        "url_name": "What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-F1-error-code",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-F1-error-code",
+        "view_count": 163,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:31:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-39fa9ec190eee7b6f4df",
+        "resource_type": "article",
+        "article_id": "60",
+        "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） displays the F2 error code?",
+        "url_name": "What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-F2-error-code",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-F2-error-code",
+        "view_count": 119,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:35:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0b918943df0962bc7a18",
+        "resource_type": "article",
+        "article_id": "39",
+        "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） displays the E error code?",
+        "url_name": "What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-E-error-code",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-E-error-code",
+        "view_count": 216,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:37:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d59eced1ded07f84c145",
+        "resource_type": "article",
+        "article_id": "40",
+        "title": "Does the filter of Bottle Washer S1（T6600）/S1 Pro（T6010） need to be replaced regularly? How often should it be replaced?",
+        "url_name": "Does-the-filter-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-replaced-regularly-How-often-should-it-be-replaced",
+        "source_url": "https://service.eufy.com/article-description/Does-the-filter-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-need-to-be-replaced-regularly-How-often-should-it-be-replaced",
+        "view_count": 218,
+        "like_count": 1,
+        "last_published_at": "2026-04-28 08:39:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-670671cd97404156226e",
+        "resource_type": "article",
+        "article_id": "27",
+        "title": "How can I purchase cleaning tablets and filters for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-can-I-purchase-cleaning-tablets-and-filters-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-purchase-cleaning-tablets-and-filters-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 266,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 01:55:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-535fa30d7e25dd8a49f1",
+        "resource_type": "article",
+        "article_id": "23",
+        "title": "Are the cleaning tablets for Bottle Washer S1（T6600）/S1 Pro（T6010） safe for babies?",
+        "url_name": "Are-the-cleaning-tablets-for-Bottle-Washer-S1-T6600-S1-Pro-T6010-safe-for-babies",
+        "source_url": "https://service.eufy.com/article-description/Are-the-cleaning-tablets-for-Bottle-Washer-S1-T6600-S1-Pro-T6010-safe-for-babies",
+        "view_count": 307,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 01:57:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7a61b53701befdae0eee",
+        "resource_type": "article",
+        "article_id": "37",
+        "title": "How can I tell whether the filter screen of Bottle Washer S1（T6600）/S1 Pro（T6010） needs to be replaced?",
+        "url_name": "How-can-I-tell-whether-the-filter-screen-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-needs-to-be-replaced",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-tell-whether-the-filter-screen-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-needs-to-be-replaced",
+        "view_count": 221,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 01:58:17",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9f14025af0065b30e47e",
+        "resource_type": "article",
+        "article_id": "35",
+        "title": "Can the drain hose of Bottle Washer S1（T6600）/S1 Pro（T6010） be purchased separately?",
+        "url_name": "Can-the-drain-hose-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-purchased-separately",
+        "source_url": "https://service.eufy.com/article-description/Can-the-drain-hose-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-purchased-separately",
+        "view_count": 238,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:00:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-02d20bbd7e394ad5999a",
+        "resource_type": "article",
+        "article_id": "55",
+        "title": "Can damaged accessories such as the lid or rack of Bottle Washer S1（T6600）/S1 Pro（T6010） be purchased separately?",
+        "url_name": "Can-damaged-accessories-such-as-the-lid-or-rack-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-purchased-separately",
+        "source_url": "https://service.eufy.com/article-description/Can-damaged-accessories-such-as-the-lid-or-rack-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-be-purchased-separately",
+        "view_count": 128,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:01:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-73475cb40a568e8da8a0",
+        "resource_type": "article",
+        "article_id": "42",
+        "title": "What should I do if there is a quality issue with Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "What-should-I-do-if-there-is-a-quality-issue-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-is-a-quality-issue-with-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 178,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:03:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1a6562590ef19d1045d0",
+        "resource_type": "article",
+        "article_id": "50",
+        "title": "How can I contact customer service for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-can-I-contact-customer-service-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-contact-customer-service-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 140,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:04:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c6f3ac57944a531490cd",
+        "resource_type": "article",
+        "article_id": "33",
+        "title": "How long is the warranty period for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-long-is-the-warranty-period-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-long-is-the-warranty-period-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 238,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:12:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-41cfc0d1f2d127b04555",
+        "resource_type": "article",
+        "article_id": "52",
+        "title": "Which situations are not covered by the warranty for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Which-situations-are-not-covered-by-the-warranty-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Which-situations-are-not-covered-by-the-warranty-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 138,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:14:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-71ee45a3c0db9a9865f7",
+        "resource_type": "article",
+        "article_id": "44",
+        "title": "How can I apply for a return or exchange for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "How-can-I-apply-for-a-return-or-exchange-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-apply-for-a-return-or-exchange-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 171,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:15:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2858dcd1057d3eae7f7d",
+        "resource_type": "article",
+        "article_id": "53",
+        "title": "Is on-site repair service available for Bottle Washer S1（T6600）/S1 Pro（T6010）?",
+        "url_name": "Is-on-site-repair-service-available-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "source_url": "https://service.eufy.com/article-description/Is-on-site-repair-service-available-for-Bottle-Washer-S1-T6600-S1-Pro-T6010",
+        "view_count": 132,
+        "like_count": 1,
+        "last_published_at": "2026-04-29 02:16:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-da70dfa4d9f95ac979f9",
+        "resource_type": "article",
+        "article_id": "345",
+        "title": "Was soll ich tun, wenn die Entwässerung des Bottle Washer S1 (T6600) / S1 Pro (T6010) schlecht funktioniert?",
+        "url_name": "Was-soll-ich-tun-wenn-die-Entwässerung-des-Bottle-Washer-S1-T6600-S1-Pro-T6010-schlecht-funktioniert",
+        "source_url": "https://service.eufy.com/article-description/Was-soll-ich-tun-wenn-die-Entw%C3%A4sserung-des-Bottle-Washer-S1-T6600-S1-Pro-T6010-schlecht-funktioniert",
+        "view_count": 115,
+        "like_count": 1,
+        "last_published_at": "2026-05-13 08:10:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-75b2a08c92e7810e0814",
+        "resource_type": "video",
+        "title": "How to Set Up eufy Bottle Washer S1 Pro",
+        "url_name": "How-to-Set-Up-eufy-Bottle-Washer-S1-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Up-eufy-Bottle-Washer-S1-Pro",
+        "video_url": "https://www.youtube.com/embed/wf-u-ay6Acw?si=B5IL9dqRMGh79YyX",
+        "thumbnail_url": "https://img.youtube.com/vi/wf-u-ay6Acw/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 195,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-de1e08e2373379fa3fd7",
+        "resource_type": "video",
+        "title": "How to Clean & Care for eufy Bottle Washer S1 / S1 Pro",
+        "url_name": "How-to-Clean-Care-for-eufy-Bottle-Washer-S1-S1-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-to-Clean-Care-for-eufy-Bottle-Washer-S1-S1-Pro",
+        "video_url": "https://www.youtube.com/embed/OnJdiLIQtBs?si=MU5hCGJGR6SnscoV",
+        "thumbnail_url": "https://img.youtube.com/vi/OnJdiLIQtBs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 226,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-07611584e3d5bf867177",
+        "resource_type": "video",
+        "title": "How to Use eufy Bottle Washer S1 / S1 Pro",
+        "url_name": "How-to-Use-eufy-Bottle-Washer-S1-S1-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-to-Use-eufy-Bottle-Washer-S1-S1-Pro",
+        "video_url": "https://www.youtube.com/embed/hwBTvSr53d0?si=yfzcXwHjhWJVexX7",
+        "thumbnail_url": "https://img.youtube.com/vi/hwBTvSr53d0/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 313,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "Built-In WaterSoftener, 3D HydroBlast™ Cleaning, 5-Layer Spray, 59 Precision Nozzles",
+        "property": "Cleaning System",
+        "id": "a09e200000LP8UXAA1"
+      },
+      {
+        "value": "Up to 10 Bottles or 4 Bottle Sets +1 Pump Set",
+        "property": "Capacity",
+        "id": "a09e200000LP8W9AAL"
+      },
+      {
+        "value": "18 Built-in Modes + Customizable App Mode",
+        "property": "Wash Modes",
+        "id": "a09e200000LP8ZNAA1"
+      },
+      {
+        "value": "212℉ True Steam + Dual-Fan HygieniDry™",
+        "property": "Sterilization and Drying System",
+        "id": "a09e200000LOzMSAA1"
+      },
+      {
+        "value": "4/12/24/72-Hour Storage",
+        "property": "Storage Mode",
+        "id": "a09e200000LP8cbAAD"
+      }
+    ]
+  }
+}

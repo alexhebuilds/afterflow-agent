@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-76457445f89ab8f65a00",
+  "fetched_at_utc": "2026-09-27T12:23:04.617480+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-SmartDrop-Is-Difficult-to-Assemble",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-SmartDrop-Is-Difficult-to-Assemble",
+    "content_type": "text/html",
+    "source_sha256": "59b1ce7f416bc8822bcaa23cd40184a0e7ed16a0076a7c34e52e04044a60ffb8",
+    "source_bytes": 279807,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4069",
+    "title": "eufy SmartDrop Is Difficult to Assemble",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the screws of the eufy SmartDrop cannot be screwed in, please try the following troubleshooting steps to verify if the issue can be resolved:</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. When assembling the SmartDrop, please avoid tightening all the screws first. First make sure all the screws are inserted into the screw holes, then tighten the screws one by one.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. If the screw </span></span></span></span><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">is not properly aligned</span></span></span></span></span><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">, please try to correct the screw position with a wrench and then try again.</span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the issue persists, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"font-size: 16px;\"> for analysis.       </span><span style=\"display: none;\"> </span>  </span></span></span></span></span></span>",
+    "content_text": "If the screws of the eufy SmartDrop cannot be screwed in, please try the following troubleshooting steps to verify if the issue can be resolved:\n1. When assembling the SmartDrop, please avoid tightening all the screws first. First make sure all the screws are inserted into the screw holes, then tighten the screws one by one.\n2. If the screw is not properly aligned, please try to correct the screw position with a wrench and then try again.\nIf the issue persists, please contact us for analysis.",
+    "view_count": 1281,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:44:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

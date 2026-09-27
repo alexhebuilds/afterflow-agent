@@ -1,0 +1,1316 @@
+{
+  "schema_version": 2,
+  "catalog_product_ids": [
+    "a085g000000MKDGAA4",
+    "a085g000000Nm43AAC",
+    "a085g000000Nm44AAC",
+    "a085g000000Nm45AAC",
+    "a085g000000Nm46AAC",
+    "a085g000000Nm47AAC",
+    "a085g000000Nm48AAC",
+    "a085g000000Nm49AAC",
+    "a085g000000Nm4AAAS",
+    "a085g000000Nm4BAAS",
+    "a085g000000Nm4CAAS",
+    "a085g000000Nm4DAAS",
+    "a085g000000Nm4EAAS",
+    "a085g000000Nm4FAAS",
+    "a085g000000Nm4GAAS",
+    "a085g000000Nm4HAAS",
+    "a085g000000Nm4IAAS",
+    "a085g000000Nm4JAAS",
+    "a085g000000Nm4KAAS",
+    "a085g000000Nm4LAAS",
+    "a085g000000Nm4MAAS",
+    "a085g000000Nm4NAAS",
+    "a085g000000Nm4OAAS",
+    "a085g000000Nm4PAAS",
+    "a085g000000Nm4QAAS",
+    "a085g000000Nm4RAAS",
+    "a085g000000Nm4SAAS",
+    "a085g000000Nm4TAAS",
+    "a085g000000Nm4UAAS",
+    "a085g000000Nm4VAAS",
+    "a085g000000Nm4XAAS",
+    "a085g000000Nm4YAAS",
+    "a085g000000Nm4ZAAS",
+    "a085g000000Nm4aAAC",
+    "a085g000000Nm4bAAC",
+    "a085g000000Nm4cAAC",
+    "a085g000000Nm4dAAC",
+    "a085g000000Nm4eAAC",
+    "a085g000000Nm4fAAC",
+    "a085g000000Nm4nAAC",
+    "a085g000000Nm4oAAC",
+    "a085g000000Nm4pAAC",
+    "a085g000000Nm4qAAC",
+    "a085g000000Nm4rAAC",
+    "a085g000000Nm4sAAC",
+    "a085g000000Nm4tAAC",
+    "a085g000000Nm4vAAC",
+    "a085g000000Nm4wAAC",
+    "a085g000000Nm4yAAC",
+    "a085g000000Nm51AAC",
+    "a085g000000Nm52AAC",
+    "a085g000000Nm53AAC",
+    "a085g000000Nm54AAC",
+    "a085g000000Nm5DAAS",
+    "a085g000000Nm5EAAS",
+    "a085g000000Nm5FAAS",
+    "a085g000000Nm5GAAS",
+    "a085g000000Nm5HAAS",
+    "a085g000000Nm5IAAS",
+    "a085g000000Nm5JAAS",
+    "a085g000000Nm5KAAS",
+    "a085g000000Nm5LAAS",
+    "a085g000000Nm5MAAS",
+    "a085g000000Nm5NAAS",
+    "a085g000000Nm5OAAS",
+    "a085g000000Nm5PAAS",
+    "a085g000000Nm5QAAS",
+    "a085g000000Nm5RAAS",
+    "a085g000000Nm5SAAS",
+    "a085g000000Nm5TAAS",
+    "a085g000000Nm5UAAS",
+    "a085g000000Nm5WAAS",
+    "a085g000000Nm5XAAS",
+    "a085g000000Nm5YAAS",
+    "a085g000000Nm5ZAAS",
+    "a085g000000Nm5aAAC",
+    "a085g000000NoqyAAC",
+    "a085g000000Npi7AAC",
+    "a085g000000ObC1AAK",
+    "a085g000000ObCBAA0",
+    "a085g000000ObCGAA0",
+    "a085g000000OjYRAA0",
+    "a085g000000OqmbAAC",
+    "a085g000000Oqn0AAC",
+    "a085g000000PDGdAAO",
+    "a085g000000PFJsAAO",
+    "a085g000000PFJxAAO",
+    "a085g000004wZdhAAE",
+    "a085g000004wcU9AAI",
+    "a085g000004wkU8AAI",
+    "a085g000004wmIBAAY",
+    "a085g000004wnypAAA",
+    "a085g000004wnz4AAA",
+    "a085g000004wogRAAQ",
+    "a085g000004wyaUAAQ",
+    "a085g000004x1gbAAA",
+    "a085g000004x2lKAAQ",
+    "a085g000004x2rAAAQ",
+    "a085g000004x2rjAAA",
+    "a085g000004x2t1AAA",
+    "a085g000004x4NtAAI",
+    "a085g000004xCCHAA2",
+    "a085g000004xD5bAAE",
+    "a085g000004xEAhAAM",
+    "a085g000004xFLrAAM",
+    "a085g000004xFg6AAE",
+    "a085g000004xFkwAAE",
+    "a085g000004xGGnAAM",
+    "a085g000004xKsdAAE",
+    "a085g000004xgF8AAI",
+    "a085g000004xt7kAAA",
+    "a085g000004xt84AAA",
+    "a085g000004xt89AAA",
+    "a085g000004xt8EAAQ",
+    "a085g000004xt8JAAQ",
+    "a085g000004yDlGAAU",
+    "a085g000004yGWzAAM",
+    "a085g000004yrSRAAY",
+    "a085g000004zMokAAE",
+    "a085g000004zRiqAAE",
+    "a085g000004zXZGAA2",
+    "a085g000004zY3mAAE",
+    "a085g000004zZD4AAM",
+    "a085g000004zZD9AAM",
+    "a085g000004zZDJAA2",
+    "a085g000004zdw6AAA",
+    "a085g000004zdwLAAQ",
+    "a085g000004zjxAAAQ",
+    "a085g000004znluAAA",
+    "a085g000004znlzAAA",
+    "a085g000004zqKtAAI",
+    "a085g000004zutUAAQ",
+    "a085g000004zzTWAAY",
+    "a085g0000050ICxAAM",
+    "a085g0000050ID2AAM",
+    "a085g0000050PNUAA2",
+    "a085g0000050Pj7AAE",
+    "a085g0000050Q4kAAE",
+    "a085g0000050UFEAA2",
+    "a085g0000050X7GAAU",
+    "a085g0000050aAkAAI",
+    "a085g0000050aApAAI",
+    "a085g0000050au5AAA",
+    "a085g0000050caAAAQ",
+    "a085g0000050caFAAQ",
+    "a085g00000BdG5pAAF",
+    "a085g00000BdaluAAB",
+    "a085g00000EHUGPAA5",
+    "a085g00000EHUIVAA5",
+    "a085g00000EHUMDAA5",
+    "a085g00000EghPyAAJ",
+    "a085g00000Egn28AAB",
+    "a085g00000GiufvAAB",
+    "a085g00000Gj2soAAB",
+    "a085g00000Gj2stAAB",
+    "a085g00000GjBSMAA3",
+    "a085g00000GjBSRAA3",
+    "a085g00000GjKGLAA3",
+    "a08J1000000XnIuIAK",
+    "a08J1000000XqjzIAC",
+    "a08J1000000XrAdIAK",
+    "a08J1000000XzwTIAS",
+    "a08J1000000Y0B7IAK",
+    "a08J1000000Y0BHIA0",
+    "a08J1000000Y1D5IAK",
+    "a08J1000000Y1DPIA0",
+    "a08J1000000Y53SIAS",
+    "a08J1000000Y5gJIAS",
+    "a08J1000000Y7PaIAK",
+    "a08J1000000Y8qOIAS",
+    "a08J1000000Y8qYIAS",
+    "a08J1000000Y8qdIAC",
+    "a08J1000000Y8qiIAC",
+    "a08J1000000Y916IAC",
+    "a08J1000000Y9S0IAK",
+    "a08J1000000Y9SFIA0",
+    "a08J1000000Y9SUIA0",
+    "a08J1000000YA4KIAW",
+    "a08J1000000YA4QIAW",
+    "a08J1000000YA74IAG",
+    "a08J1000000YMVyIAO",
+    "a08J1000000YMWDIA4",
+    "a08J1000000YPFQIA4",
+    "a08J1000000YQd9IAG",
+    "a08J1000000YQfyIAG",
+    "a08J1000000YST0IAO",
+    "a08J1000000YShNIAW",
+    "a08J1000000YShcIAG",
+    "a08J1000000YbW4IAK",
+    "a08J1000000YbW9IAK",
+    "a08J1000000YeGuIAK",
+    "a08J1000000YglkIAC",
+    "a08J1000000YhxDIAS",
+    "a08J1000000YhxNIAS",
+    "a08J1000000YlIQIA0",
+    "a08J1000000YoWEIA0",
+    "a08J1000000YoWJIA0",
+    "a08J10000018ISGIA2",
+    "a08J10000018IsvIAE",
+    "a08J10000018It5IAE",
+    "a08J10000018ItFIAU",
+    "a08J10000018M4TIAU",
+    "a08J10000018Mc4IAE",
+    "a08J10000018MkPIAU",
+    "a08J10000018MkjIAE",
+    "a08J10000018N2EIAU",
+    "a08e2000000y5ZfAAI",
+    "a08e2000001TnMgAAK",
+    "a08e2000002zx3kAAA",
+    "a08e2000002zysbAAA",
+    "a08e2000003BUkHAAW",
+    "a08e2000003BxFxAAK",
+    "a08e2000004nLIyAAM",
+    "a08e2000007j2L6AAI",
+    "a08e2000007lCMpAAM",
+    "a08e2000007mXnKAAU",
+    "a08e2000007mpaqAAA",
+    "a08e2000007mvlCAAQ",
+    "a08e2000007nGAvAAM",
+    "a08e2000007nIO1AAM",
+    "a08e2000007nUAcAAM",
+    "a08e2000008jEi9AAE",
+    "a08e200000AO5onAAD",
+    "a08e200000GWYFAAA5",
+    "a08e200000H9f9PAAR",
+    "a08e200000KplMVAAZ",
+    "a08e200000LL5FDAA1",
+    "a08e200000LSuKvAAL",
+    "a08e200000NtHEHAA3",
+    "a08e200000OtSt8AAF",
+    "a08e200000PZxrfAAD",
+    "a08e200000S488XAAR",
+    "a08e200000SPgQaAAL",
+    "a08e200000TRmizAAD",
+    "a08e200000UFVgeAAH",
+    "a08e200000UFdPqAAL",
+    "a08e200000YKSUPAA5",
+    "a08e200000YKUhVAAX",
+    "a08e200000ZOJjjAAH",
+    "a08e200000bDwtiAAC",
+    "a08e200000d9HfuAAE"
+  ],
+  "sitemap_product_urls": [
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000MKDGAA4",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm43AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm44AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm45AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm46AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm47AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm48AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm49AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4AAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4BAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4CAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4DAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4EAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4FAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4GAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4HAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4IAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4JAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4KAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4LAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4MAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4NAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4OAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4PAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4QAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4RAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4SAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4TAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4UAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4VAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4WAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4XAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4YAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4ZAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4aAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4bAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4cAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4dAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4eAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4fAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4gAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4hAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4iAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4jAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4kAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4lAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4mAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4nAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4oAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4pAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4qAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4rAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4sAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4tAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4vAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4wAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4yAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm4zAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm50AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm51AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm52AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm53AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm54AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm55AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm56AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm57AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm58AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm59AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5AAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5BAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5CAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5DAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5EAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5FAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5GAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5HAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5IAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5JAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5KAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5LAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5MAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5NAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5OAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5PAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5QAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5RAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5SAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5TAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5UAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5WAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5XAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5YAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5ZAAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Nm5aAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000NoqyAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Npi7AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000ObC1AAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000ObCBAA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000ObCGAA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000OjYRAA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000OqmbAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000Oqn0AAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000PDGdAAO",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000PFJsAAO",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000000PFJxAAO",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wZdhAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wcU9AAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wkU8AAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wmIBAAY",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wnypAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wnz4AAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wogRAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004wyaUAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004x1gbAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004x2lKAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004x2rAAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004x2rjAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004x2t1AAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004x4NtAAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xCCHAA2",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xD5bAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xEAhAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xFLrAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xFg6AAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xFkwAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xGGnAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xKsdAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xgF8AAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xt7kAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xt84AAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xt89AAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xt8EAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xt8JAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004yDlGAAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004yGWzAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004yrSRAAY",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zMokAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zRiqAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zXZGAA2",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zY3mAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zZD4AAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zZD9AAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zZDJAA2",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zdw6AAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zdwLAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zjxAAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004znluAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004znlzAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zqKtAAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zutUAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004zzTWAAY",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050ICxAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050ID2AAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050PNUAA2",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050Pj7AAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050Q4kAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050UFEAA2",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050X7GAAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050aAkAAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050aApAAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050au5AAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050caAAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g0000050caFAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000BdG5pAAF",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000BdaluAAB",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000EHUGPAA5",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000EHUIVAA5",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000EHUMDAA5",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000EghPyAAJ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000Egn28AAB",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000GiufvAAB",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000Gj2soAAB",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000Gj2stAAB",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000GjBSMAA3",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000GjBSRAA3",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000XnIuIAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000XqjzIAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000XrAdIAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000XzwTIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y0B7IAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y0BHIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y1D5IAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y1DPIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y53SIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y5gJIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y7PaIAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y8qOIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y8qYIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y8qdIAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y8qiIAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y916IAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y9S0IAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y9SFIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000Y9SUIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YA4KIAW",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YA4QIAW",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YA74IAG",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YMVyIAO",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YMWDIA4",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YPFQIA4",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YQd9IAG",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YQfyIAG",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YST0IAO",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YShNIAW",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YShcIAG",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YbW4IAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YbW9IAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YeGuIAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YglkIAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YhxDIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YhxNIAS",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YlIQIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YoWEIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J1000000YoWJIA0",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018ISGIA2",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018IsvIAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018It5IAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018ItFIAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018M4TIAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018Mc4IAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018MkPIAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018MkjIAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08J10000018N2EIAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000000y5ZfAAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000001TnMgAAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000002zx3kAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000002zysbAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000003BUkHAAW",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000003BxFxAAK",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000004nLIyAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007j2L6AAI",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007lCMpAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007mXnKAAU",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007mpaqAAA",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007mvlCAAQ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007nGAvAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007nIO1AAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000007nUAcAAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e2000008jEi9AAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000AO5onAAD",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000GWYFAAA5",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000H9f9PAAR",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000KplMVAAZ",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000LL5FDAA1",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000LSuKvAAL",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000NtHEHAA3",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000OtSt8AAF",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000PZxrfAAD",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000S488XAAR",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000SPgQaAAL",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000TRmizAAD",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000UFVgeAAH",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000UFdPqAAL",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000YKSUPAA5",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000YKUhVAAX",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000ZOJjjAAH",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000bDwtiAAC",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a08e200000d9HfuAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xDY4AAM",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    },
+    {
+      "url": "https://service.eufy.com/product-description/a085g000004xO3lAAE",
+      "last_modified": "2026-09-27T12:33:34.834Z"
+    }
+  ],
+  "stale_sitemap_product_ids": [
+    "a085g000000Nm4WAAS",
+    "a085g000000Nm4gAAC",
+    "a085g000000Nm4hAAC",
+    "a085g000000Nm4iAAC",
+    "a085g000000Nm4jAAC",
+    "a085g000000Nm4kAAC",
+    "a085g000000Nm4lAAC",
+    "a085g000000Nm4mAAC",
+    "a085g000000Nm4zAAC",
+    "a085g000000Nm50AAC",
+    "a085g000000Nm55AAC",
+    "a085g000000Nm56AAC",
+    "a085g000000Nm57AAC",
+    "a085g000000Nm58AAC",
+    "a085g000000Nm59AAC",
+    "a085g000000Nm5AAAS",
+    "a085g000000Nm5BAAS",
+    "a085g000000Nm5CAAS",
+    "a085g000004xDY4AAM",
+    "a085g000004xO3lAAE"
+  ],
+  "catalog_ids_missing_from_sitemap": [],
+  "interpretation": "Catalog entries are treated as active. Sitemap-only product URLs are retained for audit because sampled pages return an empty product object."
+}

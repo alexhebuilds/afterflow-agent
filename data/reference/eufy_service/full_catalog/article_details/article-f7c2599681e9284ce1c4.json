@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f7c2599681e9284ce1c4",
+  "fetched_at_utc": "2026-09-27T12:36:49.106539+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/About-eufy-Wi-Fi-Repeater",
+    "resolved_url": "https://service.eufy.com/article-description/About-eufy-Wi-Fi-Repeater",
+    "content_type": "text/html",
+    "source_sha256": "971ef9c9c7a342d0821ae4608f49dfb194037afac19b85d8c094de4648cdc8de",
+    "source_bytes": 238398,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "526",
+    "title": "About eufy Wi-Fi Repeater",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Why does the camera sometimes connect to the router/Homebase 3 even when connected to the repeater?</span></strong></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">The camera/doorbell connected to the repeater will switch the connected signal source according to the received signal strength.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Why is the camera signal quality still poor after connecting to the repeater?</span></strong></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">1. Please check whether your repeater is too far away from the router/Homebase or camera/doorbell. </span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">2. Please check whether there are too many obstacles (walls, etc.) between the three. </span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">3. Please check whether there are metal signal shields near the repeater.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">What is the maximum distance the repeater can extend the signal?</span></strong></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">Up to 2500 square feet</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any further questions regarding the eufy Wi-Fi Repeater, please don&#39;t hesitate to contact us.</span></strong></p>",
+    "content_text": "Why does the camera sometimes connect to the router/Homebase 3 even when connected to the repeater?\nThe camera/doorbell connected to the repeater will switch the connected signal source according to the received signal strength.\nWhy is the camera signal quality still poor after connecting to the repeater?\n1. Please check whether your repeater is too far away from the router/Homebase or camera/doorbell.\n2. Please check whether there are too many obstacles (walls, etc.) between the three.\n3. Please check whether there are metal signal shields near the repeater.\nWhat is the maximum distance the repeater can extend the signal?\nUp to 2500 square feet\nIf you have any further questions regarding the eufy Wi-Fi Repeater, please don't hesitate to contact us.",
+    "view_count": 5262,
+    "like_count": 1,
+    "last_published_at": "2025-08-29 09:46:14",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

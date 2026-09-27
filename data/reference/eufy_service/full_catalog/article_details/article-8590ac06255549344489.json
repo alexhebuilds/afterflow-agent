@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8590ac06255549344489",
+  "fetched_at_utc": "2026-09-27T12:24:17.214143+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-the-upper-half-of-the-eufy-Breast-Pump-s-flange-feel-warmer-than-the-lower-half",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-the-upper-half-of-the-eufy-Breast-Pump-s-flange-feel-warmer-than-the-lower-half",
+    "content_type": "text/html",
+    "source_sha256": "d149b884cd072131a269f8f90872cc355d060279b5e7fa54b9b36692ef875d78",
+    "source_bytes": 293500,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "979",
+    "title": "Why does the upper half of the eufy Breast Pump’s flange feel warmer than the lower half?",
+    "content_html": "<p style=\"line-height: 1.8;\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The design of the eufy Breast Pump strategically positioned the heating components on the upper portion of the flange to provide a fast heating and comfortable user experience. Additionally, the design of the eufy Breast Pump also prevents inadvertent heating of the breast milk in the container, thereby mitigating the risk of bacterial growth.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.8;\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the eufy Breast Pump, please don&#39;t hesitate to reach out to</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>\n<br style=\"color: #000000;font-style: normal;font-weight: 400;text-align: start;white-space: normal;text-decoration: none;\">\n<br> ",
+    "content_text": "The design of the eufy Breast Pump strategically positioned the heating components on the upper portion of the flange to provide a fast heating and comfortable user experience. Additionally, the design of the eufy Breast Pump also prevents inadvertent heating of the breast milk in the container, thereby mitigating the risk of bacterial growth.\nIf you have any further questions regarding the eufy Breast Pump, please don't hesitate to reach out to us for assistance.",
+    "view_count": 891,
+    "like_count": 1,
+    "last_published_at": "2025-05-20 08:38:19",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

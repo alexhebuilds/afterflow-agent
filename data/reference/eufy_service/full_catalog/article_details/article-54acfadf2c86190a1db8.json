@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-54acfadf2c86190a1db8",
+  "fetched_at_utc": "2026-09-27T12:19:55.272303+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-Change-the-Avatar-for-My-eufy-Pet-Account",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-Change-the-Avatar-for-My-eufy-Pet-Account",
+    "content_type": "text/html",
+    "source_sha256": "1b2809e3828f0c65f80dbd6362b0168bdcf696bc67cea3945c47ab902df91515",
+    "source_bytes": 266319,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4125",
+    "title": "How to Change the Avatar for My eufy Account",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Your eufy Pet profile can be customized with your preferred picture. Please follow the instructions below in order to add a custom avatar to your eufy account.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">First, to get to the menu to change your avatar, navigate to the eufy APP and select the “Profile” option in the lower left hand corner; then, tap the avatar area in the top left corner.</span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Then, select if you are going to take a picture or upload an existing picture from your album.</span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">  Finally, crop your image and save it to make it your new avatar. </span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding How to Change the Avatar for My eufy Account, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></a> <span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "Your eufy Pet profile can be customized with your preferred picture. Please follow the instructions below in order to add a custom avatar to your eufy account.\nFirst, to get to the menu to change your avatar, navigate to the eufy APP and select the “Profile” option in the lower left hand corner; then, tap the avatar area in the top left corner.\nThen, select if you are going to take a picture or upload an existing picture from your album.\nFinally, crop your image and save it to make it your new avatar.\nIf you have further questions regarding How to Change the Avatar for My eufy Account, please contact us for assistance.",
+    "view_count": 2308,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:26:58",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

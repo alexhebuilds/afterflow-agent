@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3dc87ab71825dc94bda1",
+  "fetched_at_utc": "2026-09-27T12:17:50.369359+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-often-does-the-HomeVac-H11-s-dust-collector-need-to-be-emptied-1617431328694",
+    "resolved_url": "https://service.eufy.com/article-description/How-often-does-the-HomeVac-H11-s-dust-collector-need-to-be-emptied-1617431328694",
+    "content_type": "text/html",
+    "source_sha256": "110a059806c3749e5bfe3a8e8f3d4e2f0f03c7b671845ecdeae2db49ea53701f",
+    "source_bytes": 265892,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11384",
+    "title": "How often does the HomeVac H11/H11 Pure's dust collector need to be emptied?",
+    "content_html": "It depends on the environment being vacuumed. For best performance, empty HomeVac when the dust collector is about 80% full.",
+    "content_text": "It depends on the environment being vacuumed. For best performance, empty HomeVac when the dust collector is about 80% full.",
+    "view_count": 881,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:41:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

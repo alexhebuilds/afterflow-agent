@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c66bbe9d118f554bfdba",
+  "fetched_at_utc": "2026-09-27T12:30:19.090220+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-leave-the-RoboVac-on-the-charging-base-after-it-s-fully-charged",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-leave-the-RoboVac-on-the-charging-base-after-it-s-fully-charged",
+    "content_type": "text/html",
+    "source_sha256": "58c384a010ad22a0b2fbebdd4d4a5d55824d84717984d726603ab8599ce78ef8",
+    "source_bytes": 292646,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "714",
+    "title": "Can I leave the RoboVac on the charging base/auto-empty station after it's fully charged?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">You can put the RoboVac on the charging base/auto-empty station though it&#39;s fully charged. The battery protection circuit prevents the battery from being overcharged. Once the RoboVac is fully charged, it will stop drawing power. In this way, the vacuum can always be ready and cleaned on schedule daily.<br><br>If you are leaving for a long time, like one week, it&#39;s recommended to unplug the adapter and the charging base/auto-empty station and turn off the main power switch of your RoboVac for safety.<br><br>If you need further assistance, please <a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">email eufy support</a>.</span></p>",
+    "content_text": "You can put the RoboVac on the charging base/auto-empty station though it's fully charged. The battery protection circuit prevents the battery from being overcharged. Once the RoboVac is fully charged, it will stop drawing power. In this way, the vacuum can always be ready and cleaned on schedule daily.\nIf you are leaving for a long time, like one week, it's recommended to unplug the adapter and the charging base/auto-empty station and turn off the main power switch of your RoboVac for safety.\nIf you need further assistance, please email eufy support.",
+    "view_count": 25582,
+    "like_count": 1,
+    "last_published_at": "2025-05-16 03:20:18",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

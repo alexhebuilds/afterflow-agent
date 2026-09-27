@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-900b8dd9fdc9bcb06e4f",
+  "fetched_at_utc": "2026-09-27T12:25:19.413525+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-s-the-suction-power-of-HomeVac-H11",
+    "resolved_url": "https://service.eufy.com/article-description/What-s-the-suction-power-of-HomeVac-H11",
+    "content_type": "text/html",
+    "source_sha256": "ec2401ca869de54967db5d5ba594076b28cb0aa46419fdf66edb6e1383d6a859",
+    "source_bytes": 265629,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11380",
+    "title": "What's the suction power of HomeVac H11/H11 Pure?",
+    "content_html": "The suction power is 5500pa.",
+    "content_text": "The suction power is 5500pa.",
+    "view_count": 951,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:40:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

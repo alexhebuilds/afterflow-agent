@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-822a965f61c45f7a2114",
+  "fetched_at_utc": "2026-09-27T12:24:09.570693+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Outdoor-Cam-have-built-in-AI-features-to-differentiate-between-humans-and-non-human-objects",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Outdoor-Cam-have-built-in-AI-features-to-differentiate-between-humans-and-non-human-objects",
+    "content_type": "text/html",
+    "source_sha256": "8af07e076329e58a3f95cd48e5745844268f284060599a550d3d372324a50feb",
+    "source_bytes": 284630,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4536",
+    "title": "Does eufy Outdoor Cam have built-in AI features to differentiate between humans and non-human objects?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.  eufy Outdoor Cam has built-in AI features and users are able to set the camera to detect all motions or humans only.</span></span></span></span></span></span></p>",
+    "content_text": "Yes. eufy Outdoor Cam has built-in AI features and users are able to set the camera to detect all motions or humans only.",
+    "view_count": 1775,
+    "like_count": 1,
+    "last_published_at": "2021-12-30 15:30:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

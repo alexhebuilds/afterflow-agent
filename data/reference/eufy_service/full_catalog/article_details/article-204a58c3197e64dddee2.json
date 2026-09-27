@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-204a58c3197e64dddee2",
+  "fetched_at_utc": "2026-09-27T12:15:09.311756+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-long-do-the-batteries-last",
+    "resolved_url": "https://service.eufy.com/article-description/How-long-do-the-batteries-last",
+    "content_type": "text/html",
+    "source_sha256": "49e6e49f53461509f67ae6ee3b336e038956c3979f3f33b71409425fab102861",
+    "source_bytes": 263261,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1853",
+    "title": "How long do the batteries last?",
+    "content_html": "<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The exact time frame depends on how many times the Smart Lock C33 locks and unlocks per day. For example, the batteries on your Smart Lock C33 can last approximately 12 months when the Smart Lock C33 locks/unlocks an average of 20 times per day.</span></span></span></span></span></span></li></ul>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the eufy Smart Lock C33, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span>",
+    "content_text": "The exact time frame depends on how many times the Smart Lock C33 locks and unlocks per day. For example, the batteries on your Smart Lock C33 can last approximately 12 months when the Smart Lock C33 locks/unlocks an average of 20 times per day.\nIf you have any further questions regarding the eufy Smart Lock C33, please don't hesitate to contact us for assistance.",
+    "view_count": 1932,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:41",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-be6b8147554088a9d126",
+  "fetched_at_utc": "2026-09-27T12:29:38.368967+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-switch-night-vision-on-off-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-switch-night-vision-on-off-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "5e49b632799ffdcbbe88b35bb6a99780a4b557e989e6a73605c32ec46fdadc64",
+    "source_bytes": 288404,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10976",
+    "title": "How can I switch night vision on/off on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">According to the HomeKit guideline, the manufacturer&#39;s App can’t affect the settings of HomeKit. </span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you just turn on/off the night version, it will take effect on Home App. But after restarting the camera, the camera will show the status as that set in Home App whatever you set in eufy App. So, if you want to switch the night vision completely, you should turn on/off the night vision both in eufy App and the Home App.</span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "According to the HomeKit guideline, the manufacturer's App can’t affect the settings of HomeKit.\nIf you just turn on/off the night version, it will take effect on Home App. But after restarting the camera, the camera will show the status as that set in Home App whatever you set in eufy App. So, if you want to switch the night vision completely, you should turn on/off the night vision both in eufy App and the Home App.",
+    "view_count": 3541,
+    "like_count": 1,
+    "last_published_at": "2024-12-25 12:45:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

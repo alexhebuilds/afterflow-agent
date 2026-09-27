@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b6351211106fc1fc6b1b",
+  "fetched_at_utc": "2026-09-27T12:29:00.571333+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-support-5GHz-WiFi-network",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-support-5GHz-WiFi-network",
+    "content_type": "text/html",
+    "source_sha256": "a37f3d3ad1d8dbd47bb6dd5c03787e80cab4fa7b2c78df858f9e64fbf796a82a",
+    "source_bytes": 259805,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4126",
+    "title": "Does eufy Pet Camera D605 support 5GHz WiFi network?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. eufy Pet Camera D605 only supports 2.4GHz WiFi network.</span></span></span></span></span></span></p>",
+    "content_text": "No. eufy Pet Camera D605 only supports 2.4GHz WiFi network.",
+    "view_count": 2302,
+    "like_count": 1,
+    "last_published_at": "2022-05-24 02:20:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

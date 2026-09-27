@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9992c69a82eaba0fc969",
+  "fetched_at_utc": "2026-09-27T12:26:10.853645+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-share-my-eufy-S220-SoloCam-with-my-family-members",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-share-my-eufy-S220-SoloCam-with-my-family-members",
+    "content_type": "text/html",
+    "source_sha256": "df99d3b7d25393e1d93ca8a6291cf263f7e7871911e3c1c867ea524f8dfaa428",
+    "source_bytes": 274112,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2940",
+    "title": "Can I share my eufy S220 SoloCam with my family members?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes, you can! If you would like to share your S220 SoloCam with your family members, please visit </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://service.eufy.com/article-description/Share-Your-eufy-Devices-With-Your-Family\" target=\"_blank\" rel=\"noopener\">Sharing Your eufy Devices With Your Family </a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for a detailed step-by-step guide on how to share your camera.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy S220 SoloCam, please contact </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Yes, you can! If you would like to share your S220 SoloCam with your family members, please visit Sharing Your eufy Devices With Your Family for a detailed step-by-step guide on how to share your camera.\nIf you have any further questions regarding eufy S220 SoloCam, please contact us for assistance.",
+    "view_count": 2734,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 04:16:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

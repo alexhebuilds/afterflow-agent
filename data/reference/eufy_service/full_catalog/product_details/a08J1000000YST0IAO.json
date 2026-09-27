@@ -1,0 +1,318 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000YST0IAO",
+  "fetched_at_utc": "2026-09-27T12:09:37.435455+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000YST0IAO",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000YST0IAO",
+    "content_type": "text/html",
+    "source_sha256": "3fa85e8de5d9f00338ce3d91d85e08649797bbb035c29707e8bc795cbd47a308",
+    "source_bytes": 277931,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy SmartTrack Card E30",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005bs98&operationContext=CHATTER&contentId=05TJ100000KVBbC",
+    "id": "a08J1000000YST0IAO"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      },
+      {
+        "resource_id": "download-5a1971eb2d038a1acbda",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 Guia do usuário (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018981/en_US/000018981.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:16:30",
+        "last_published_at": null,
+        "view_count": 864
+      },
+      {
+        "resource_id": "download-0ddd7c9f948a97940a27",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 دليل المستخدم (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018974/en_US/000018974.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:16:41",
+        "last_published_at": null,
+        "view_count": 890
+      },
+      {
+        "resource_id": "download-9836c90f102efad01f58",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 Guida per L'utente (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018978/en_US/000018978.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:16:37",
+        "last_published_at": null,
+        "view_count": 1204
+      },
+      {
+        "resource_id": "download-2f329619829d0773eb03",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 Guide de l'utilisateur (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018977/en_US/000018977.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:16:38",
+        "last_published_at": null,
+        "view_count": 1099
+      },
+      {
+        "resource_id": "download-b1e649e9a0338b93f226",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 Guía del Usuario (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018976/en_US/000018976.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:16:39",
+        "last_published_at": null,
+        "view_count": 1213
+      },
+      {
+        "resource_id": "download-54f2935fe201a224affb",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 User Guide (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018973/en_US/000018973.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-11-05 07:16:55",
+        "last_published_at": null,
+        "view_count": 7424
+      },
+      {
+        "resource_id": "download-380564b69e8ba1943fa2",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 Benutzerhandbuch (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018975/en_US/000018975.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-11-01 08:58:02",
+        "last_published_at": null,
+        "view_count": 4153
+      },
+      {
+        "resource_id": "download-c194cb830ad9844fec33",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 Gebruikersgids (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018980/en_US/000018980.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-11-01 09:00:05",
+        "last_published_at": null,
+        "view_count": 1129
+      },
+      {
+        "resource_id": "download-e697395d599a8808275e",
+        "resource_type": "download",
+        "title": "eufy SmartTrack Card E30 取扱説明書 (T87B1)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018979/en_US/000018979.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-11-04 10:09:33",
+        "last_published_at": null,
+        "view_count": 4129
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-2cec8cf0e321c284fa0c",
+        "resource_type": "article",
+        "article_id": "1205",
+        "title": "Can't find devices?",
+        "url_name": "Can-t-find-devices",
+        "source_url": "https://service.eufy.com/article-description/Can-t-find-devices",
+        "view_count": 27959,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 08:14:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-12b637dd6a40e81118a1",
+        "resource_type": "article",
+        "article_id": "1208",
+        "title": "eufy App Beta Test Install & Rollback & Feedback FAQ",
+        "url_name": "eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "view_count": 14937,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:33:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65264,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "85mm x 54mm x 2.6mm",
+        "property": "Dimentions",
+        "id": "a09J1000002VhnrIAC"
+      },
+      {
+        "value": "Unreplaceable but chargable Built-in Battery",
+        "property": "Battery Powered",
+        "id": "a09J1000002VhnwIAC"
+      },
+      {
+        "value": "Up to 1-Years/one charge",
+        "property": "Battery Life",
+        "id": "a09J1000002VhnxIAC"
+      },
+      {
+        "value": "Yes(UWB not supported)",
+        "property": "Work with Apple Find My",
+        "id": "a09J1000002VhnsIAC"
+      },
+      {
+        "value": "Work with eufy Security App:",
+        "property": "Yes",
+        "id": "a09J1000002Vho6IAC"
+      }
+    ]
+  }
+}

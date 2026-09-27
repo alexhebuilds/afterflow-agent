@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-43e90a5a0183d2f1121d",
+  "fetched_at_utc": "2026-09-27T12:18:20.619234+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-adjust-the-map-angle-of-L70-Hybrid",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-adjust-the-map-angle-of-L70-Hybrid",
+    "content_type": "text/html",
+    "source_sha256": "e777920ad57b45e46b3d5ce1062cbe92e5161b708c17de81dafe880140d830d2",
+    "source_bytes": 283277,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11435",
+    "title": "How to adjust the map angle of L70 Hybrid?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For L70 Hybrid, there isn’t a quick “rotate” button to rotate the map in the eufy Clean app. You can adjust the size of the No-go and No-mop zones, but they cannot be rotated either. </span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">L70 Hybrid’s map direction is dependent on the direction its charging base faces. If you want to adjust the angle, you can move the charging base to the other side / 45° / 90° of your floorplan, and start the RoboVac from the new charging base location to refresh the map. Let it run a complete Auto Clean cycle and return to the new base location automatically so the new map can be saved. You can also try installing the charging base at different locations in order to get the best map angle.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">After the map is successfully rotated in the eufy Clean app, you can then set your No-go and No-mop zones on the new map. </span></span></span></span></span></span></p>",
+    "content_text": "For L70 Hybrid, there isn’t a quick “rotate” button to rotate the map in the eufy Clean app. You can adjust the size of the No-go and No-mop zones, but they cannot be rotated either.\nL70 Hybrid’s map direction is dependent on the direction its charging base faces. If you want to adjust the angle, you can move the charging base to the other side / 45° / 90° of your floorplan, and start the RoboVac from the new charging base location to refresh the map. Let it run a complete Auto Clean cycle and return to the new base location automatically so the new map can be saved. You can also try installing the charging base at different locations in order to get the best map angle.\nAfter the map is successfully rotated in the eufy Clean app, you can then set your No-go and No-mop zones on the new map.",
+    "view_count": 2345,
+    "like_count": 1,
+    "last_published_at": "2022-09-30 03:41:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

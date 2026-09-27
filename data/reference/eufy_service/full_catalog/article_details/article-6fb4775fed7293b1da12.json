@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6fb4775fed7293b1da12",
+  "fetched_at_utc": "2026-09-27T12:22:27.169922+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-types-of-flooring-are-suitable-for-the-S1-robot",
+    "resolved_url": "https://service.eufy.com/article-description/What-types-of-flooring-are-suitable-for-the-S1-robot",
+    "content_type": "text/html",
+    "source_sha256": "8d1cccf28c6e733b1f47f4bcb7651addcf41a62ef2fe4ab570254e19f9697988",
+    "source_bytes": 272405,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1554",
+    "title": "What types of flooring are suitable for the S1 robot?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note that the S1 robot can efficiently clean tiles, wooden floors, and carpets.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">However, to prevent the robot from getting trapped on certain types of carpets, it is recommended to create &quot;No-go&quot; zones if you have long-pile carpets with heights exceeding 0.78 in or carpets with fringe longer than 0.47 in.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">: The S1 robot cannot clean areas with a large amount of water, such as bathrooms.</span></p>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the S1 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Please note that the S1 robot can efficiently clean tiles, wooden floors, and carpets.\nHowever, to prevent the robot from getting trapped on certain types of carpets, it is recommended to create \"No-go\" zones if you have long-pile carpets with heights exceeding 0.78 in or carpets with fringe longer than 0.47 in.\nNote: The S1 robot cannot clean areas with a large amount of water, such as bathrooms.\nIf you have any other questions regarding the S1 robot, please don't hesitate to contact us for further assistance.",
+    "view_count": 1331,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:56",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-28de56db50a1c9310f4e",
+  "fetched_at_utc": "2026-09-27T12:15:45.632802+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Will-setting-modifications-on-eufy-affect-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/Will-setting-modifications-on-eufy-affect-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "a116baec2ef5bed56486215ef6d0a6e99a305a54d10fa0d346e1d142668d386e",
+    "source_bytes": 288272,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4201",
+    "title": "Will setting modifications on eufy app affect HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The system can be managed by both eufy App and iOS Home App. For example, turning on/off the LED, setting motion detection sensitivity, or turning on/off watermark and timestamp will affect the system. Users can see the changes take effect when using HomeKit. However, due to restrictions of protocols, some setting modifications on eufy App cannot affect Homekit.</span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "Yes.\nThe system can be managed by both eufy App and iOS Home App. For example, turning on/off the LED, setting motion detection sensitivity, or turning on/off watermark and timestamp will affect the system. Users can see the changes take effect when using HomeKit. However, due to restrictions of protocols, some setting modifications on eufy App cannot affect Homekit.",
+    "view_count": 4314,
+    "like_count": 1,
+    "last_published_at": "2026-07-16 06:41:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

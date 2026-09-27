@@ -1,0 +1,375 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000000y5ZfAAI",
+  "fetched_at_utc": "2026-09-27T12:11:00.195027+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000000y5ZfAAI",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000000y5ZfAAI",
+    "content_type": "text/html",
+    "source_sha256": "dde72b74154276d95e9adbc2b0c59b382c531437bd3f62bc731f6a5fcf65476e",
+    "source_bytes": 288819,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Permanent Outdoor Lights S4",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000005x8Zr&operationContext=CHATTER&contentId=05Te2000008I5L2",
+    "id": "a08e2000000y5ZfAAI"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-8810ffa0b355c5a6afdb",
+        "resource_type": "download",
+        "title": "Permanent Outdoor Lights S4 User Guide (T8L04)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029968/en_US/000029968.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-07 14:29:42",
+        "last_published_at": null,
+        "view_count": 1
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-b027feeb60b70f0d34ec",
+        "resource_type": "article",
+        "article_id": "514",
+        "title": "Permanent Outdoor Lights S4: Troubleshooting Light Control Function Issues",
+        "url_name": "Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Control-Function-Issues",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Control-Function-Issues",
+        "view_count": 2589,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:50:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8952115444bab6de66aa",
+        "resource_type": "article",
+        "article_id": "518",
+        "title": "Permanent Outdoor Lights S4: Troubleshooting Light Effect Not Triggering via Automation",
+        "url_name": "Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Effect-Not-Triggering-via-Automation",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Effect-Not-Triggering-via-Automation",
+        "view_count": 2092,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:54:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2c69bc9b34fb0800a44a",
+        "resource_type": "article",
+        "article_id": "511",
+        "title": "Permanent Outdoor Lights S4: Compatible Devices and Automation Capabilities",
+        "url_name": "Permanent-Outdoor-Lights-S4-Compatible-Devices-and-Automation-Capabilities",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Compatible-Devices-and-Automation-Capabilities",
+        "view_count": 3592,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:56:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a9346b0068335c634304",
+        "resource_type": "article",
+        "article_id": "522",
+        "title": "Permanent Outdoor Lights S4: Can the Radar Trigger Third-Party Matter Devices?",
+        "url_name": "Permanent-Outdoor-Lights-S4-Can-the-Radar-Trigger-Third-Party-Matter-Devices",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Can-the-Radar-Trigger-Third-Party-Matter-Devices",
+        "view_count": 661,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:57:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-39700d452c77592c9710",
+        "resource_type": "article",
+        "article_id": "513",
+        "title": "Permanent Outdoor Lights S4: Features and Differences Between Matter and eufy Connections",
+        "url_name": "Permanent-Outdoor-Lights-S4-Features-and-Differences-Between-Matter-and-eufy-Connections",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Features-and-Differences-Between-Matter-and-eufy-Connections",
+        "view_count": 2860,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:59:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0cce0bd361c46fcde41d",
+        "resource_type": "article",
+        "article_id": "519",
+        "title": "Permanent Outdoor Lights S4: How to Install the Radar",
+        "url_name": "Permanent-Outdoor-Lights-S4-How-to-Install-the-Radar",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-How-to-Install-the-Radar",
+        "view_count": 1942,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:22:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-72933e3b31f0070af647",
+        "resource_type": "article",
+        "article_id": "521",
+        "title": "Permanent Outdoor Lights S4: Troubleshooting Radar Triggering Issues",
+        "url_name": "Permanent-Outdoor-Lights-S4-Troubleshooting-Radar-Triggering-Issues",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Troubleshooting-Radar-Triggering-Issues",
+        "view_count": 1213,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:23:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0b35b06a22779418f775",
+        "resource_type": "article",
+        "article_id": "520",
+        "title": "Permanent Outdoor Lights S4: Troubleshooting Radar Binding Issues",
+        "url_name": "Permanent-Outdoor-Lights-S4-Troubleshooting-Radar-Binding-Issues",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Troubleshooting-Radar-Binding-Issues",
+        "view_count": 1381,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:25:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d4b9aead1dd10a596542",
+        "resource_type": "article",
+        "article_id": "515",
+        "title": "Permanent Outdoor Lights S4: Connecting Longer Light Strips",
+        "url_name": "Permanent-Outdoor-Lights-S4-Connecting-Longer-Light-Strips",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Connecting-Longer-Light-Strips",
+        "view_count": 2336,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:30:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5088c1bc42f5cc6a32cd",
+        "resource_type": "article",
+        "article_id": "517",
+        "title": "Permanent Outdoor Lights S4: Compatibility with Previous Generation Adapter or Controller",
+        "url_name": "Permanent-Outdoor-Lights-S4-Compatibility-with-Previous-Generation-Adapter-or-Controller",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Compatibility-with-Previous-Generation-Adapter-or-Controller",
+        "view_count": 2099,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:31:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-94f8607915dff25f013e",
+        "resource_type": "article",
+        "article_id": "512",
+        "title": "Permanent Outdoor Lights S4: Troubleshooting Light Strip Not Lighting Up",
+        "url_name": "Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Strip-Not-Lighting-Up",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Strip-Not-Lighting-Up",
+        "view_count": 2928,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:35:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4771bef2c04a34b548b7",
+        "resource_type": "article",
+        "article_id": "516",
+        "title": "Permanent Outdoor Lights S4: Troubleshooting Light Strip Dimming or Flickering",
+        "url_name": "Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Strip-Dimming-or-Flickering",
+        "source_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Troubleshooting-Light-Strip-Dimming-or-Flickering",
+        "view_count": 2158,
+        "like_count": 1,
+        "last_published_at": "2025-10-13 15:36:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5e5c743a015ff8d81e23",
+        "resource_type": "article",
+        "article_id": "510",
+        "title": "AUSTRALIA & NEW ZEALAND WARRANTY",
+        "url_name": "AUSTRALIA-NEW-ZEALAND-WARRANTY",
+        "source_url": "https://service.eufy.com/article-description/AUSTRALIA-NEW-ZEALAND-WARRANTY",
+        "view_count": 1899,
+        "like_count": 1,
+        "last_published_at": "2026-03-10 20:01:21",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_privacy_policy",
+            "category_label": "website > External_privacy_policy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-468089081c439ee1ec2e",
+        "resource_type": "video",
+        "title": "how to install eufy permanent outdoor lights S4",
+        "url_name": "how-to-install-eufy-permanent-outdoor-lights-S4",
+        "source_url": "https://service.eufy.com/article-description/how-to-install-eufy-permanent-outdoor-lights-S4",
+        "video_url": "https://www.youtube.com/embed/EmGcVmqsLlI?si=GNLGdF-2qOIv4gdZ",
+        "thumbnail_url": "https://img.youtube.com/vi/EmGcVmqsLlI/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_Others",
+            "category_label": "app > EufyLife_Others"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

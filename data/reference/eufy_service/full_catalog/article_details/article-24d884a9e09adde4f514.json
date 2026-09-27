@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-24d884a9e09adde4f514",
+  "fetched_at_utc": "2026-09-27T12:15:24.466438+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-eufy-Pet-Dog-Camera-automatically-dispense-treats-at-random-or-based-on-a-schedule",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-eufy-Pet-Dog-Camera-automatically-dispense-treats-at-random-or-based-on-a-schedule",
+    "content_type": "text/html",
+    "source_sha256": "1fd4ab70d43d3d153fa6c3de2fc256b8708f47b837d19a11c70df65854a7725d",
+    "source_bytes": 266969,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4167",
+    "title": "Can the eufy Pet Camera automatically dispense treats at random or based on a schedule?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The eufy Pet Camera cannot automatically dispense dog treats at random, and it is also unable to dispense dog treats based on a preset schedule. The purpose of having to manually dispense dog treats by using the eufy Pet app is for the user to interact with his/her pet. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For detailed instructions on how to control the Pet Camera to dispense treats, please visit </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Toss-Dog-Treats-by-Using-the-eufy-Pet-App\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Toss Dog Treats by Using the eufy Pet App</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding how the Pet Camera dispenses treats, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span>",
+    "content_text": "No. The eufy Pet Camera cannot automatically dispense dog treats at random, and it is also unable to dispense dog treats based on a preset schedule. The purpose of having to manually dispense dog treats by using the eufy Pet app is for the user to interact with his/her pet.\nFor detailed instructions on how to control the Pet Camera to dispense treats, please visit How to Toss Dog Treats by Using the eufy Pet App.\nIf you have further questions regarding how the Pet Camera dispenses treats, please contact us for assistance.",
+    "view_count": 1085,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:39:08",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

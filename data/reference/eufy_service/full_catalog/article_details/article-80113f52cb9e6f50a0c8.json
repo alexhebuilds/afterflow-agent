@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-80113f52cb9e6f50a0c8",
+  "fetched_at_utc": "2026-09-27T12:23:53.565235+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-use-the-emergency-code-on-eufy-keypad",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-use-the-emergency-code-on-eufy-keypad",
+    "content_type": "text/html",
+    "source_sha256": "2862a9c262254aca36816c4f68f37bb90856ecc555809319c744547098937738",
+    "source_bytes": 281275,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10834",
+    "title": "How to use the emergency code on eufy keypad?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 14px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The emergency code can be used to</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> disarm the system</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> when a user meets a duress situation. A specified message will be sent to emergency contacts via the eufy App. </span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 14px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For example, if a user is required to disarm the eufy system by a captive, he can enter this emergency code to disarm the system, and the system will secretly </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">send a notification</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> to the device owner and administrators via the eufy App and email. The emergency code is created and managed by the owner, and the owner can tell the </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">emergency code</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> to family members who need it.</span></span></span></span></span></span></span></p>",
+    "content_text": "The emergency code can be used to disarm the system when a user meets a duress situation. A specified message will be sent to emergency contacts via the eufy App.\nFor example, if a user is required to disarm the eufy system by a captive, he can enter this emergency code to disarm the system, and the system will secretly send a notification to the device owner and administrators via the eufy App and email. The emergency code is created and managed by the owner, and the owner can tell the emergency code to family members who need it.",
+    "view_count": 2747,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 06:56:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

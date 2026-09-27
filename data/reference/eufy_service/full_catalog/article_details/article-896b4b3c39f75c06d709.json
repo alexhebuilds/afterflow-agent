@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-896b4b3c39f75c06d709",
+  "fetched_at_utc": "2026-09-27T12:24:38.004212+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-eufy-Backup-Battery-for-HomeBase-2-compatible-with-HomeBase-E-or-HomeBase-Original",
+    "resolved_url": "https://service.eufy.com/article-description/Is-eufy-Backup-Battery-for-HomeBase-2-compatible-with-HomeBase-E-or-HomeBase-Original",
+    "content_type": "text/html",
+    "source_sha256": "f8b35f709da4a8b7cbf4a6d5112ab02efa83bb7e53e23c3de015ca480417e131",
+    "source_bytes": 280905,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3935",
+    "title": "Is eufy Backup Battery for HomeBase 2 compatible with HomeBase E or HomeBase Original?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The backup battery is only compatible with HomeBase 2.</span></span></span></span></span></span>",
+    "content_text": "No. The backup battery is only compatible with HomeBase 2.",
+    "view_count": 1537,
+    "like_count": 1,
+    "last_published_at": "2021-11-11 03:20:07",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

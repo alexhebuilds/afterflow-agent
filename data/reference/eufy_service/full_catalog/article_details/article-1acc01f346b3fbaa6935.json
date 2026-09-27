@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-1acc01f346b3fbaa6935",
+  "fetched_at_utc": "2026-09-27T12:14:46.083258+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-the-Voltage-of-my-RoboVac-Universal",
+    "resolved_url": "https://service.eufy.com/article-description/Is-the-Voltage-of-my-RoboVac-Universal",
+    "content_type": "text/html",
+    "source_sha256": "0a12785a5baab1c2df989ba07f5681c47c326705b0c6582b38e4ddf0528a4837",
+    "source_bytes": 298006,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2074",
+    "title": "Is the Voltage of my RoboVac Universal?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Q: Is the voltage of all eufy RoboVac models universal? Does it come with a charger for my country/region?<br>A: Except for L50 SES/L35/LR30/LR20 series, other eufy RoboVac models all work with voltages from 100 to 240V. A charger for the country/region where the RoboVac is sold in is included in the packaging. If you want to use your RoboVac in other countries, you will need to use a plug adapter.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For L35 Hybrid+/LR30 Hybrid +/G+</span></span></span></span></span></span></span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">X10+/L60 SES&amp;L60 Hybrid SES+/X8 Pro SES+/Omni C20</span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">+/L50 SES&#39;s auto-empty station, it has 2 versions (220V-240V; 100V-120V) that are compatible with the voltage requirements of different countries/regions. Please choose the suitable version when you purchase your RoboVac. Feel free to check with us before purchasing if you are not sure by contacting</span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">.</span></span></span></span></span></span></span></span></span></p>",
+    "content_text": "Q: Is the voltage of all eufy RoboVac models universal? Does it come with a charger for my country/region?\nA: Except for L50 SES/L35/LR30/LR20 series, other eufy RoboVac models all work with voltages from 100 to 240V. A charger for the country/region where the RoboVac is sold in is included in the packaging. If you want to use your RoboVac in other countries, you will need to use a plug adapter.\nFor L35 Hybrid+/LR30 Hybrid +/G+X10+/L60 SES&L60 Hybrid SES+/X8 Pro SES+/Omni C20+/L50 SES's auto-empty station, it has 2 versions (220V-240V; 100V-120V) that are compatible with the voltage requirements of different countries/regions. Please choose the suitable version when you purchase your RoboVac. Feel free to check with us before purchasing if you are not sure by contacting us.",
+    "view_count": 9053,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:26:12",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

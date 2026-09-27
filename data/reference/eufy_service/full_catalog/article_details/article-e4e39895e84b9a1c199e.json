@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e4e39895e84b9a1c199e",
+  "fetched_at_utc": "2026-09-27T12:34:58.890531+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-use-Geofencing-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-use-Geofencing-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "f090520cd28a74ef37602a6d8eb93274e464762ec2784484f27b5ef281dac3a3",
+    "source_bytes": 290800,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10969",
+    "title": "How can I use Geofencing on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">On Home App, you can determine whether or not to receive notification per your location.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Besides, when you are streaming cameras and recording videos, you can create separate settings for when you are home or when you are away. For example, when you’re home, you can choose to stop streaming and recording for indoor cams inside your house, but continue to stream and record for eufyCam 2 outside your house.</span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For more information, please refer to Apple support article </span></span></span></span></span><br><a href=\"https://support.apple.com/en-hk/guide/iphone/iph7bc5df9d9/ios\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">https://support.apple.com/en-hk/guide/iphone/iph7bc5df9d9/ios</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span>",
+    "content_text": "On Home App, you can determine whether or not to receive notification per your location.\nBesides, when you are streaming cameras and recording videos, you can create separate settings for when you are home or when you are away. For example, when you’re home, you can choose to stop streaming and recording for indoor cams inside your house, but continue to stream and record for eufyCam 2 outside your house.\nFor more information, please refer to Apple support article\nhttps://support.apple.com/en-hk/guide/iphone/iph7bc5df9d9/ios.",
+    "view_count": 5921,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 10:43:27",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

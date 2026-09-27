@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0f43f741dd234817951d",
+  "fetched_at_utc": "2026-09-27T12:14:02.190869+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-sensor-on-the-eufy-Security-Keypad-detect-motion",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-sensor-on-the-eufy-Security-Keypad-detect-motion",
+    "content_type": "text/html",
+    "source_sha256": "451a795016d77561ca1d574039a04b4d0522ebd3954c24c86be3e408ad810eae",
+    "source_bytes": 281371,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10835",
+    "title": "Can the sensor on the eufy Security Keypad detect motion?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Please note the sensor on the keypad is an ambient light sensor and it does not detect motion. The purpose of this sensor is to detect the lighting condition in the surrounding environment, and the buttons on the keypad will automatically light up if the environment is dark in order for the user to easily locate the keypad. </span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 204px;\"><span style=\"height: 238px;\"><img height=\"238\" src=\"https://lh6.googleusercontent.com/Af_6JxexT8-2hy8kfk9bPhWhueYtdvMRc-ze44eO0CgkTuc52GMV-VX99_9C2egDgrkoiUfJnqty-FTDJn7mXzISYZqD6WmbQVOHM11SxosvbzKf9kA8VZY3eUMZJyOKIQ7LVnpwwzs-J3KyA-FAWvTbM8F548_U_-K2obg1WUB1ciMjVzuYuzJ5sXTJ4w\" width=\"204\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you are experiencing issues with the buttons on your eufy Keypad not lighting up in a dark environment, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "No. Please note the sensor on the keypad is an ambient light sensor and it does not detect motion. The purpose of this sensor is to detect the lighting condition in the surrounding environment, and the buttons on the keypad will automatically light up if the environment is dark in order for the user to easily locate the keypad.\nIf you are experiencing issues with the buttons on your eufy Keypad not lighting up in a dark environment, please contact us for assistance.",
+    "view_count": 2523,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:03:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8e6aee9efac8086ebac5",
+  "fetched_at_utc": "2026-09-27T12:25:11.632816+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-test-your-sensors",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-test-your-sensors",
+    "content_type": "text/html",
+    "source_sha256": "92a165627d879ad89e1559c9b93eda40f3b3a3eaec9a1e0946c8360dfa48bfae",
+    "source_bytes": 287500,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "368",
+    "title": "How to test your sensors?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Ensure to test your sensors before mounting them. It is also recommended to do a routine test once per quarter. </span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">How to test?​​</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Let’s use Entry Sensor E20 as an example:</span></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Click on the sensor in the home tab→</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Click on the ‘gear’ icon in the top right corner→</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Click on ‘Test Device’ →</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Manually trigger the sensor to see if the signal is visible on your app</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Confirm the test result OR contact us for help</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"316\" width=\"147\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0e20000004W2v&amp;feoid=00N5g000006VvPN&amp;refid=0EMe2000003wtTq\"></img></span></span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"315\" width=\"146\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0e20000004W2v&amp;feoid=00N5g000006VvPN&amp;refid=0EMe2000003wqSl\"></img></span></span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"314\" width=\"145\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0e20000004W2v&amp;feoid=00N5g000006VvPN&amp;refid=0EMe2000003wtnB\"></img></span></span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"312\" width=\"143\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0e20000004W2v&amp;feoid=00N5g000006VvPN&amp;refid=0EMe2000003wton\"></img></span></span></p>",
+    "content_text": "Ensure to test your sensors before mounting them. It is also recommended to do a routine test once per quarter.\nHow to test?​​\nLet’s use Entry Sensor E20 as an example:\nClick on the sensor in the home tab→\nClick on the ‘gear’ icon in the top right corner→\nClick on ‘Test Device’ →\nManually trigger the sensor to see if the signal is visible on your app\nConfirm the test result OR contact us for help",
+    "view_count": 2603,
+    "like_count": 1,
+    "last_published_at": "2025-12-31 06:54:42",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

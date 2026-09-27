@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-96da2f8885ba92c9ca4d",
+  "fetched_at_utc": "2026-09-27T12:26:01.975458+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-fabric-cleaning-brush-of-my-E28-robot-s-Portable-Deep-Cleaner-PDC-has-hair-stuck-in-it",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-fabric-cleaning-brush-of-my-E28-robot-s-Portable-Deep-Cleaner-PDC-has-hair-stuck-in-it",
+    "content_type": "text/html",
+    "source_sha256": "8ee12ab7b1ba2ab4d14c9190b4ff43095a58750bd35e6e56677d179b23696b17",
+    "source_bytes": 290964,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "815",
+    "title": "What should I do if the fabric cleaning brush of my E28 robot's Portable Deep Cleaner(PDC)has hair stuck in it?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Regarding the cleaning efficacy of the Portable Deep Cleaner, the bristles on the fabric cleaning brush are designed to be dense and firm. Please be aware that intense cleaning could remove fibers from delicate fabrics. </span><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please avoid using this brush on fragile or valuable items</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Additionally, it is recommended to clean the brush head after each use. This method will help prevent the buildup of debris and reduce the likelihood of future maintenance issues.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E28 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Regarding the cleaning efficacy of the Portable Deep Cleaner, the bristles on the fabric cleaning brush are designed to be dense and firm. Please be aware that intense cleaning could remove fibers from delicate fabrics. Please avoid using this brush on fragile or valuable items.\nAdditionally, it is recommended to clean the brush head after each use. This method will help prevent the buildup of debris and reduce the likelihood of future maintenance issues.\nIf you have any other questions about the E28 robot, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 769,
+    "like_count": 1,
+    "last_published_at": "2025-04-21 08:29:17",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

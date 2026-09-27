@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6bb731a8009cb35b9e9e",
+  "fetched_at_utc": "2026-09-27T12:22:02.573749+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-spotlight-on-eufy-Outdoor-Cam-be-turned-off",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-spotlight-on-eufy-Outdoor-Cam-be-turned-off",
+    "content_type": "text/html",
+    "source_sha256": "0d631bd1c23584e495fafeb80ec4cef99f9f3ae83fcab699026b3bd52de38200",
+    "source_bytes": 285174,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4514",
+    "title": "Can the spotlight on eufy Outdoor Cam be turned off?",
+    "content_html": "<p><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. The spotlight on eufy Outdoor Cam can be manually turned off and on by using the eufy app (Livestream page).</span></span></span></span></span></span></span><br> </p>\n<div style=\"text-align: center;\"><img class=\"\" style=\"width: 264px;height: 538px;\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0e2000000D389&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000002JLwv\" alt=\"image.png\"></img></div>\n<div id=\"\" style=\"left: 222.667px;top: 96.7917px;\"> </div>",
+    "content_text": "Yes. The spotlight on eufy Outdoor Cam can be manually turned off and on by using the eufy app (Livestream page).",
+    "view_count": 11696,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 08:24:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

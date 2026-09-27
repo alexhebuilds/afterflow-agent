@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c75de23d89df36ba9212",
+  "fetched_at_utc": "2026-09-27T12:30:26.327561+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/My-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-automatically-activates-the-massage-function-when-I-turn-on-the-breast-pump-how-do-I-turn-it-off",
+    "resolved_url": "https://service.eufy.com/article-description/My-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-automatically-activates-the-massage-function-when-I-turn-on-the-breast-pump-how-do-I-turn-it-off",
+    "content_type": "text/html",
+    "source_sha256": "c1eeee31bbc02403673abfdbd563d3d75c9231dd9f13ff59b3edba57e6b6a38a",
+    "source_bytes": 276897,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "157",
+    "title": "My Wearable Breast Pump S2 (T600P)/S2 Pro (T600P+T60A0) automatically activates the massage function when I turn on the breast pump—how do I turn it off?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Press the Massage Button on the pump hub to turn massage mode off.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Massage Button turns massage mode on/off. There are 3 levels.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">To disable auto-start permanently: App &gt; Device Settings &gt; Massage Auto-Start (toggle off).</span><br><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Press the Massage Button on the pump hub to turn massage mode off.\nThe Massage Button turns massage mode on/off. There are 3 levels.\nTo disable auto-start permanently: App > Device Settings > Massage Auto-Start (toggle off).\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 174,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 06:11:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

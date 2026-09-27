@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7f5642cd0c851c48e5df",
+  "fetched_at_utc": "2026-09-27T12:23:49.483294+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Breast-Pump-s-suction-strength-unexpectedly-decreases-or-functions-irregularly",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Breast-Pump-s-suction-strength-unexpectedly-decreases-or-functions-irregularly",
+    "content_type": "text/html",
+    "source_sha256": "480302fd4d954a1d9de0541e54e143b540ce7cc0f5ff4dcf0c92fed37771caed",
+    "source_bytes": 279917,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "960",
+    "title": "What should I do if the Breast Pump's suction strength unexpectedly decreases or functions irregularly?",
+    "content_html": "<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If the Breast Pump’s suction strength unexpectedly decreases or functions irregularly, please try the following troubleshooting steps:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 12pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Restore the Breast Pump to its default factory settings.</span></strong></p>\n<ol style=\"padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Press and hold both the Power button and the + button simultaneously for approximately 5 seconds. The device will restore to its default factory settings.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">After the Breast Pump is restored to its default factory settings, try using the device again. If the issue persists, proceed to the following step.</span></p>\n</li></ol>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Check if the main unit is working properly.</span></strong></p>\n<ol style=\"padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Remove the main head, place the suction port on your hand, and check the suction strength after powering on the device.</span></p>\n<ol style=\"padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">A strong suction on your hand indicates that the main unit is working properly, and the issue may be due to other components, such as the hose or the breast pump cover.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;\">If there is no suction, contact eufy Support Engineers for further assistance.</span></p>\n</li></ol>\n</li></ol>\n</li></ol>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Breast Pump, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "If the Breast Pump’s suction strength unexpectedly decreases or functions irregularly, please try the following troubleshooting steps:\nRestore the Breast Pump to its default factory settings.\nPress and hold both the Power button and the + button simultaneously for approximately 5 seconds. The device will restore to its default factory settings.\nAfter the Breast Pump is restored to its default factory settings, try using the device again. If the issue persists, proceed to the following step.\nCheck if the main unit is working properly.\nRemove the main head, place the suction port on your hand, and check the suction strength after powering on the device.\nA strong suction on your hand indicates that the main unit is working properly, and the issue may be due to other components, such as the hose or the breast pump cover.\nIf there is no suction, contact eufy Support Engineers for further assistance.\nIf you have any other questions about the Breast Pump, please don't hesitate to contact us for further assistance.",
+    "view_count": 3660,
+    "like_count": 2,
+    "last_published_at": "2025-06-18 02:41:57",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

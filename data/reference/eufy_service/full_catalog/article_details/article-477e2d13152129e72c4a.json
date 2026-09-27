@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-477e2d13152129e72c4a",
+  "fetched_at_utc": "2026-09-27T12:18:43.354673+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/A-comprehensive-guide-to-the-noise-levels-of-the-S1-robot",
+    "resolved_url": "https://service.eufy.com/article-description/A-comprehensive-guide-to-the-noise-levels-of-the-S1-robot",
+    "content_type": "text/html",
+    "source_sha256": "c09e988b29fc88eb6a36a0e38c64ad582b6dd644922168115e35bdb515ba8286",
+    "source_bytes": 275981,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1541",
+    "title": "A comprehensive guide to the noise levels of the S1 robot",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">According to tests conducted by eufy engineers, the S1 robot emits different noise levels based on different cleaning modes during its cleaning session. Please refer to the following noise levels:</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Quiet mode:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> 52 dB</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Standard mode:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> 56 dB</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Turbo mode:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> 59 dB</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Max mode:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> 63 dB</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">When running the S1 robot at night, we recommend using </span><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Quiet mode </span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">to ensure minimal noise disturbance due to its low 52 dB noise level. Additionally, this mode is ideal for quiet environments such as offices, libraries, etc.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The flexibility of the S1 robot&#39;s various cleaning modes allows users to select an appropriate mode based on their specific needs and the desired level of quietness.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the S1 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "According to tests conducted by eufy engineers, the S1 robot emits different noise levels based on different cleaning modes during its cleaning session. Please refer to the following noise levels:\nQuiet mode: 52 dB\nStandard mode: 56 dB\nTurbo mode: 59 dB\nMax mode: 63 dB\nWhen running the S1 robot at night, we recommend using Quiet mode to ensure minimal noise disturbance due to its low 52 dB noise level. Additionally, this mode is ideal for quiet environments such as offices, libraries, etc.\nThe flexibility of the S1 robot's various cleaning modes allows users to select an appropriate mode based on their specific needs and the desired level of quietness.\nIf you have any other questions regarding the S1 robot, please don't hesitate to contact us for further assistance.",
+    "view_count": 2605,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:56",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

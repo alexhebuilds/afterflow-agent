@@ -1,0 +1,2000 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000004x2t1AAA",
+  "fetched_at_utc": "2026-09-27T12:07:57.311680+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000004x2t1AAA",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000004x2t1AAA",
+    "content_type": "text/html",
+    "source_sha256": "f0344a766594665f85ccb5facbcbfb9dcbd2b05943a73173f4b6322651bae358",
+    "source_bytes": 346953,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "WetVac W31",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000007g5X5&operationContext=CHATTER&contentId=05T5g00000MQqb9",
+    "id": "a085g000004x2t1AAA"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-75ce9c577edd1c6bc512",
+        "resource_type": "download",
+        "title": "T2730 EU DOC",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000016672/en_US/000016672.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:06:13",
+        "last_published_at": null,
+        "view_count": 689
+      },
+      {
+        "resource_id": "download-44e67dad550f62081829",
+        "resource_type": "download",
+        "title": "WetVac W31_EN/DE/ES/FR/IT/TR/RU/NL_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000007829/en_US/000007829.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 07:58:10",
+        "last_published_at": null,
+        "view_count": 862
+      },
+      {
+        "resource_id": "download-f5635740eb258c556861",
+        "resource_type": "download",
+        "title": "WetVac W31_EN/ES/KR/CN/AR_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000007830/en_US/000007830.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 07:58:11",
+        "last_published_at": null,
+        "view_count": 1265
+      },
+      {
+        "resource_id": "download-0521b2f160d5209dcd96",
+        "resource_type": "download",
+        "title": "T2730_UKCA&EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000008144/en_US/000008144.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:07:32",
+        "last_published_at": null,
+        "view_count": 775
+      },
+      {
+        "resource_id": "download-f36b66935b3b800ce505",
+        "resource_type": "download",
+        "title": "WetVac W31_KO_Quick Start Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000007828/en_US/000007828.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:08:14",
+        "last_published_at": null,
+        "view_count": 829
+      },
+      {
+        "resource_id": "download-6157bc3b0e2735e142d2",
+        "resource_type": "download",
+        "title": "WetVac W31_TC_Quick Start Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000007827/en_US/000007827.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:08:15",
+        "last_published_at": null,
+        "view_count": 904
+      },
+      {
+        "resource_id": "download-e98b9f9460bf7b2f96c2",
+        "resource_type": "download",
+        "title": "WetVac W31_EN+AR_Quick Start Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000007832/en_US/000007832.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:08:37",
+        "last_published_at": null,
+        "view_count": 1010
+      },
+      {
+        "resource_id": "download-ecd9aab8c48ea3d1bc70",
+        "resource_type": "download",
+        "title": "WetVac W31_EN/ES_Quick Start Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000007831/en_US/000007831.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:08:38",
+        "last_published_at": null,
+        "view_count": 960
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-933b7d8e3c4f07686e72",
+        "resource_type": "article",
+        "article_id": "3642",
+        "title": "What should I do if my WetVac W31 cannot power on or off?",
+        "url_name": "What-should-I-do-if-my-WetVac-W31-cannot-power-on-or-off",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-W31-cannot-power-on-or-off",
+        "view_count": 3260,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:10:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-989e93d58ab9eaa370ff",
+        "resource_type": "article",
+        "article_id": "3662",
+        "title": "How to Charge the WetVac W31",
+        "url_name": "How-to-Charge-the-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/How-to-Charge-the-WetVac-W31",
+        "view_count": 1375,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 04:28:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9385aabddf6b3fe60d29",
+        "resource_type": "article",
+        "article_id": "3670",
+        "title": "How to Properly Lift or Move the WetVac",
+        "url_name": "How-to-Properly-Lift-or-Move-the-WetVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-Properly-Lift-or-Move-the-WetVac",
+        "view_count": 1091,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 04:27:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7bf0aff635f4212516ce",
+        "resource_type": "article",
+        "article_id": "3675",
+        "title": "Does the WetVac have a voice prompt feature?",
+        "url_name": "Does-the-WetVac-have-a-voice-prompt-feature",
+        "source_url": "https://service.eufy.com/article-description/Does-the-WetVac-have-a-voice-prompt-feature",
+        "view_count": 995,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 05:51:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9e40f86360ba8c10c865",
+        "resource_type": "article",
+        "article_id": "3672",
+        "title": "How to Install my WetVac",
+        "url_name": "How-to-Install-my-WetVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-Install-my-WetVac",
+        "view_count": 1062,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 04:26:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-81aacf180df34c201f6a",
+        "resource_type": "article",
+        "article_id": "3640",
+        "title": "How to Use the Clean Water Tank on the WetVac",
+        "url_name": "How-to-Use-the-Clean-Water-Tank-on-the-WetVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-Use-the-Clean-Water-Tank-on-the-WetVac",
+        "view_count": 6038,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 05:51:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-487e4a2ed2f8e9b2ef24",
+        "resource_type": "article",
+        "article_id": "3644",
+        "title": "Quick Start Guide for the eufy WetVac W31",
+        "url_name": "Quick-Start-Guide-for-the-eufy-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/Quick-Start-Guide-for-the-eufy-WetVac-W31",
+        "view_count": 3077,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 04:25:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-261dc1c0fb9cb6c53150",
+        "resource_type": "article",
+        "article_id": "3679",
+        "title": "What information can I see from the LED screen on the WetVac?",
+        "url_name": "What-information-can-I-see-from-the-LED-screen-on-the-WetVac",
+        "source_url": "https://service.eufy.com/article-description/What-information-can-I-see-from-the-LED-screen-on-the-WetVac",
+        "view_count": 942,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 05:52:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-44a91994cce74ed24439",
+        "resource_type": "article",
+        "article_id": "3639",
+        "title": "How to Add Cleaning Solution to the WetVac",
+        "url_name": "How-to-Add-Cleaning-Solution-to-the-WetVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-Add-Cleaning-Solution-to-the-WetVac",
+        "view_count": 8776,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 05:52:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6678394ac11e55af26ac",
+        "resource_type": "article",
+        "article_id": "3643",
+        "title": "How to Select Voice Prompt Language and Adjust Volume on the WetVac",
+        "url_name": "How-to-Select-Voice-Prompt-Language-and-Adjust-Volume-on-the-WetVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-Select-Voice-Prompt-Language-and-Adjust-Volume-on-the-WetVac",
+        "view_count": 3203,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 04:27:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-02141810795aab0ec079",
+        "resource_type": "article",
+        "article_id": "3683",
+        "title": "What material is the charging base of the WetVac W31 made of?",
+        "url_name": "What-material-is-the-charging-base-of-the-WetVac-W31-made-of",
+        "source_url": "https://service.eufy.com/article-description/What-material-is-the-charging-base-of-the-WetVac-W31-made-of",
+        "view_count": 875,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:03:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0ab77c56eece2d243991",
+        "resource_type": "article",
+        "article_id": "3651",
+        "title": "What should I do if my WetVac W31 emits an audible voice prompt that says \"Please clean the dirty water tank or the sponge filter\"?",
+        "url_name": "What-should-I-do-if-my-WetVac-W31-emits-an-audible-voice-prompt-that-says-Please-clean-the-dirty-water-tank-or-the-sponge-filter",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-W31-emits-an-audible-voice-prompt-that-says-Please-clean-the-dirty-water-tank-or-the-sponge-filter",
+        "view_count": 1628,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:09:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-70fd140a7871d7e07936",
+        "resource_type": "article",
+        "article_id": "3659",
+        "title": "What should I do if my WetVac discharges quickly?",
+        "url_name": "What-should-I-do-if-my-WetVac-discharges-quickly",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-discharges-quickly",
+        "view_count": 1399,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:15:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a2c2bc574f1171703f07",
+        "resource_type": "article",
+        "article_id": "3655",
+        "title": "What should I do if my WetVac W31 cannot be fully charged?",
+        "url_name": "What-should-I-do-if-my-WetVac-W31-cannot-be-fully-charged",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-W31-cannot-be-fully-charged",
+        "view_count": 1546,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:10:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d41fcbf17a8ad37c9490",
+        "resource_type": "article",
+        "article_id": "3641",
+        "title": "What should I do if my WetVac does not charge or power on?",
+        "url_name": "What-should-I-do-if-my-WetVac-does-not-charge-or-power-on",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-does-not-charge-or-power-on",
+        "view_count": 4649,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:12:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-62f4d89dd319a4e7788a",
+        "resource_type": "article",
+        "article_id": "3678",
+        "title": "What should I do if my WetVac handle bar is loose and the main body slides out easily?",
+        "url_name": "What-should-I-do-if-my-WetVac-handle-bar-is-loose-and-the-main-body-slides-out-easily",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-handle-bar-is-loose-and-the-main-body-slides-out-easily",
+        "view_count": 945,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:12:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3fd388b5f0aea188259f",
+        "resource_type": "article",
+        "article_id": "3652",
+        "title": "What should I do if my WetVac emits an audible voice prompt that says \"Please clean the rolling brush\"?",
+        "url_name": "What-should-I-do-if-my-WetVac-emits-an-audible-voice-prompt-that-says-Please-clean-the-rolling-brush",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-emits-an-audible-voice-prompt-that-says-Please-clean-the-rolling-brush",
+        "view_count": 1618,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:14:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8259110dd5b2c9064c67",
+        "resource_type": "article",
+        "article_id": "3665",
+        "title": "What should I do if my WetVac does not have any suction power?",
+        "url_name": "What-should-I-do-if-my-WetVac-does-not-have-any-suction-power",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-does-not-have-any-suction-power",
+        "view_count": 1232,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ae705b6c2f40c6668a32",
+        "resource_type": "article",
+        "article_id": "3650",
+        "title": "What should I do if my WetVac emits an audible voice prompt that says \" Clean water tank is short of water, please fill it with water\"?",
+        "url_name": "What-should-I-do-if-my-WetVac-emits-an-audible-voice-prompt-that-says-Clean-water-tank-is-short-of-water-please-fill-it-with-water",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-emits-an-audible-voice-prompt-that-says-Clean-water-tank-is-short-of-water-please-fill-it-with-water",
+        "view_count": 1728,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:13:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-62fe739825059f3098bc",
+        "resource_type": "article",
+        "article_id": "3645",
+        "title": "What should I do if my WetVac does not start self-cleaning?",
+        "url_name": "What-should-I-do-if-my-WetVac-does-not-start-self-cleaning",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-does-not-start-self-cleaning",
+        "view_count": 2523,
+        "like_count": 1,
+        "last_published_at": "2022-05-20 06:14:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6ab2c7d137d32c3a3a13",
+        "resource_type": "article",
+        "article_id": "3674",
+        "title": "Why does the WetVac W31 make loud noises when it is in the self-cleaning process?",
+        "url_name": "Why-does-the-WetVac-W31-make-loud-noises-when-it-is-in-the-self-cleaning-process",
+        "source_url": "https://service.eufy.com/article-description/Why-does-the-WetVac-W31-make-loud-noises-when-it-is-in-the-self-cleaning-process",
+        "view_count": 1026,
+        "like_count": 1,
+        "last_published_at": "2022-07-22 02:31:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8d3e3fa0a4294fb5cad5",
+        "resource_type": "article",
+        "article_id": "3648",
+        "title": "Voice Prompts & Quick Solutions for WetVac",
+        "url_name": "Voice-Prompts-Quick-Solutions-for-WetVac",
+        "source_url": "https://service.eufy.com/article-description/Voice-Prompts-Quick-Solutions-for-WetVac",
+        "view_count": 1786,
+        "like_count": 1,
+        "last_published_at": "2022-08-16 10:25:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 14193,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 08:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fc0acc74b0ae025e2e0e",
+        "resource_type": "article",
+        "article_id": "3667",
+        "title": "Start Guide for Your New WetVac",
+        "url_name": "Start-Guide-for-Your-New-WetVac",
+        "source_url": "https://service.eufy.com/article-description/Start-Guide-for-Your-New-WetVac",
+        "view_count": 1145,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-25e16cbd45433fc6878c",
+        "resource_type": "article",
+        "article_id": "3666",
+        "title": "Does the WetVac have fragrance and antibacterial functions?",
+        "url_name": "Does-the-WetVac-have-fragrance-and-antibacterial-functions",
+        "source_url": "https://service.eufy.com/article-description/Does-the-WetVac-have-fragrance-and-antibacterial-functions",
+        "view_count": 1148,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0663ba1a18227e9b2b32",
+        "resource_type": "article",
+        "article_id": "3660",
+        "title": "How does the WetVac's rolling brush self-cleaning with auto-drying work?",
+        "url_name": "How-does-the-WetVac-s-rolling-brush-self-cleaning-with-auto-drying-work",
+        "source_url": "https://service.eufy.com/article-description/How-does-the-WetVac-s-rolling-brush-self-cleaning-with-auto-drying-work",
+        "view_count": 1394,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ac2151d8aa26b5784551",
+        "resource_type": "article",
+        "article_id": "3671",
+        "title": "How much area can the WetVac clean per charge?",
+        "url_name": "How-much-area-can-the-WetVac-clean-per-charge",
+        "source_url": "https://service.eufy.com/article-description/How-much-area-can-the-WetVac-clean-per-charge",
+        "view_count": 1068,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1a07445d8dc4a4af0588",
+        "resource_type": "article",
+        "article_id": "3656",
+        "title": "What should I do if my WetVac W31 has a musty smell?",
+        "url_name": "What-should-I-do-if-my-WetVac-W31-has-a-musty-smell",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-W31-has-a-musty-smell",
+        "view_count": 1480,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d44ce374513f092daa6c",
+        "resource_type": "article",
+        "article_id": "3657",
+        "title": "What should I do if the dirty water tank on my WetVac W31 leaks?",
+        "url_name": "What-should-I-do-if-the-dirty-water-tank-on-my-WetVac-W31-leaks",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-dirty-water-tank-on-my-WetVac-W31-leaks",
+        "view_count": 1477,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dc4aa707636ec734bb22",
+        "resource_type": "article",
+        "article_id": "3649",
+        "title": "What is the standby mode used on the WetVac W31?",
+        "url_name": "What-is-the-standby-mode-used-on-the-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-standby-mode-used-on-the-WetVac-W31",
+        "view_count": 1774,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9fed0cec52a189e77e41",
+        "resource_type": "article",
+        "article_id": "3668",
+        "title": "What should I do if there is water on the rolling brush cover of WetVac W31?",
+        "url_name": "What-should-I-do-if-there-is-water-on-the-rolling-brush-cover-of-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-is-water-on-the-rolling-brush-cover-of-WetVac-W31",
+        "view_count": 1114,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-34835db382b8c78f1a7c",
+        "resource_type": "article",
+        "article_id": "3658",
+        "title": "What should I do if the rolling brush on my WetVac has a musty smell?",
+        "url_name": "What-should-I-do-if-the-rolling-brush-on-my-WetVac-has-a-musty-smell",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-rolling-brush-on-my-WetVac-has-a-musty-smell",
+        "view_count": 1437,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-09a0dcb0bb26cd0c32ac",
+        "resource_type": "article",
+        "article_id": "3664",
+        "title": "What should I do if there is water stain left by my WetVac W31 after cleaning?",
+        "url_name": "What-should-I-do-if-there-is-water-stain-left-by-my-WetVac-W31-after-cleaning",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-is-water-stain-left-by-my-WetVac-W31-after-cleaning",
+        "view_count": 1333,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7c67342e1dc9889faf6c",
+        "resource_type": "article",
+        "article_id": "3669",
+        "title": "What should I do if my WetVac W31 is unable to clean the floors thoroughly?",
+        "url_name": "What-should-I-do-if-my-WetVac-W31-is-unable-to-clean-the-floors-thoroughly",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-W31-is-unable-to-clean-the-floors-thoroughly",
+        "view_count": 1088,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-90b8243fdbf5e03d85ff",
+        "resource_type": "article",
+        "article_id": "3663",
+        "title": "Can I use the WetVac W31 for carpets?",
+        "url_name": "Can-I-use-the-WetVac-W31-for-carpets",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-the-WetVac-W31-for-carpets",
+        "view_count": 1356,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-76a23395000b22f2e62a",
+        "resource_type": "article",
+        "article_id": "3661",
+        "title": "How often should I replace the accessories on my WetVac W31?",
+        "url_name": "How-often-should-I-replace-the-accessories-on-my-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/How-often-should-I-replace-the-accessories-on-my-WetVac-W31",
+        "view_count": 1387,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e9627bf1367d542b0df6",
+        "resource_type": "article",
+        "article_id": "3676",
+        "title": "What should I do if the WetVac W31 makes noises when in use?",
+        "url_name": "What-should-I-do-if-the-WetVac-W31-makes-noises-when-in-use",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-WetVac-W31-makes-noises-when-in-use",
+        "view_count": 985,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-85206f3cbda6e943771f",
+        "resource_type": "article",
+        "article_id": "3680",
+        "title": "How to operate the WetVac easily?",
+        "url_name": "How-to-operate-the-WetVac-easily",
+        "source_url": "https://service.eufy.com/article-description/How-to-operate-the-WetVac-easily",
+        "view_count": 923,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-360acfeb7e54baf53a9c",
+        "resource_type": "article",
+        "article_id": "3684",
+        "title": "How is the cleaning performance of the WetVac W31?",
+        "url_name": "How-is-the-cleaning-performance-of-the-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/How-is-the-cleaning-performance-of-the-WetVac-W31",
+        "view_count": 824,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-283f3aceea5cb2cbd51a",
+        "resource_type": "article",
+        "article_id": "3646",
+        "title": "Introducing the Self-Cleaning Function on the WetVac W31",
+        "url_name": "Introducing-the-Self-Cleaning-Function-on-the-WetVac-W31",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Self-Cleaning-Function-on-the-WetVac-W31",
+        "view_count": 2197,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8c4071232533475e3d9e",
+        "resource_type": "article",
+        "article_id": "3682",
+        "title": "How to Use the WetVac to Clean Stubborn Stains",
+        "url_name": "How-to-Use-the-WetVac-to-Clean-Stubborn-Stains",
+        "source_url": "https://service.eufy.com/article-description/How-to-Use-the-WetVac-to-Clean-Stubborn-Stains",
+        "view_count": 900,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c0db1a8f10c8b6a2c1f6",
+        "resource_type": "article",
+        "article_id": "3673",
+        "title": "Is it safe to place the WetVac on the charging base all the time?",
+        "url_name": "Is-it-safe-to-place-the-WetVac-on-the-charging-base-all-the-time",
+        "source_url": "https://service.eufy.com/article-description/Is-it-safe-to-place-the-WetVac-on-the-charging-base-all-the-time",
+        "view_count": 1045,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f77a10661490143caf84",
+        "resource_type": "article",
+        "article_id": "3653",
+        "title": "Can I use the WetVac W31 only for vacuuming?",
+        "url_name": "Can-I-use-the-WetVac-W31-only-for-vacuuming",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-the-WetVac-W31-only-for-vacuuming",
+        "view_count": 1572,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bda2e18e9c4f23dfbcba",
+        "resource_type": "article",
+        "article_id": "3654",
+        "title": "What and where can the WetVac clean？",
+        "url_name": "What-and-where-can-the-WetVac-clean",
+        "source_url": "https://service.eufy.com/article-description/What-and-where-can-the-WetVac-clean",
+        "view_count": 1547,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aaa33494ff99c63dc886",
+        "resource_type": "article",
+        "article_id": "3647",
+        "title": "How to Change the Suction Power on the WetVac",
+        "url_name": "How-to-Change-the-Suction-Power-on-the-WetVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-Change-the-Suction-Power-on-the-WetVac",
+        "view_count": 1854,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7b215942732210e4b0f6",
+        "resource_type": "article",
+        "article_id": "3681",
+        "title": "How is the cleaning performance of the WetVac's rolling brush?",
+        "url_name": "How-is-the-cleaning-performance-of-the-WetVac-s-rolling-brush",
+        "source_url": "https://service.eufy.com/article-description/How-is-the-cleaning-performance-of-the-WetVac-s-rolling-brush",
+        "view_count": 921,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2ca9f63bb06128cdda3a",
+        "resource_type": "article",
+        "article_id": "3677",
+        "title": "Can the WetVac's water spray volume be adjusted?",
+        "url_name": "Can-the-WetVac-s-water-spray-volume-be-adjusted",
+        "source_url": "https://service.eufy.com/article-description/Can-the-WetVac-s-water-spray-volume-be-adjusted",
+        "view_count": 951,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-f43d5b34a8a5f2ebecfa",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: Unboxing Video",
+        "url_name": "eufy-Clean-WetVac-W31-Unboxing-Video",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-Unboxing-Video",
+        "video_url": "https://www.youtube.com/embed/skjIPitvo_k",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220622_121746_wetvac-unbox.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1677,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-4f1c4fb9ae4d1ab532b1",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: What to Do If The Rolling Brush Gets Stuck",
+        "url_name": "eufy-Clean-WetVac-W31-What-to-Do-If-The-Rolling-Brush-Gets-Stuck",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-What-to-Do-If-The-Rolling-Brush-Gets-Stuck",
+        "video_url": "https://www.youtube.com/embed/5DYfcxegQyA",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_093901_rolling-brush.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1379,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-a8874964931131be48b2",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: How to Install and Remove the Handle Bar",
+        "url_name": "eufy-Clean-WetVac-W31-How-to-Install-and-Remove-the-Handle-Bar",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-How-to-Install-and-Remove-the-Handle-Bar",
+        "video_url": "https://www.youtube.com/embed/cbkmGYUVmnQ",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_100027_wetvac-install-bar.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1981,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f83fe5d40e603f89cdfd",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: Maintenance",
+        "url_name": "eufy-Clean-WetVac-W31-Maintenance",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-Maintenance",
+        "video_url": "https://www.youtube.com/embed/IFPwAoM94-k",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_100028_wetvac-maintenance.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1303,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-0aa1163b754a132197fb",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: How to Install and Use the Carpet Brush",
+        "url_name": "eufy-Clean-WetVac-W31-How-to-Install-and-Use-the-Carpet-Brush",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-How-to-Install-and-Use-the-Carpet-Brush",
+        "video_url": "https://www.youtube.com/embed/xCpMcE8d7EI",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_100026_wetvac-install-and-use-brush.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1269,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-538f23d9ca57f768a546",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: Troubleshooting for Decreased Suction Power and Dirty Water Tank Alerts",
+        "url_name": "eufy-Clean-WetVac-W31-Troubleshooting-for-Decreased-Suction-Power-and-Dirty-Water-Tank-Alerts",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-Troubleshooting-for-Decreased-Suction-Power-and-Dirty-Water-Tank-Alerts",
+        "video_url": "https://www.youtube.com/embed/c4Uh0TYLNss",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_100025_wetvac-alerts.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1292,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-46cbf68ec03d89378f9b",
+        "resource_type": "video",
+        "title": "eufy Clean WetVac W31: How to Select a Voice Prompt Language and Adjust Volume",
+        "url_name": "eufy-Clean-WetVac-W31-How-to-Select-a-Voice-Prompt-Language-and-Adjust-Volume",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-WetVac-W31-How-to-Select-a-Voice-Prompt-Language-and-Adjust-Volume",
+        "video_url": "https://www.youtube.com/embed/R-HPTni0HaQ",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_100025_wetvac-adjust-voice.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1912,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Skunk_PDT",
+            "category_label": "website > Eufy_Internal_Skunk_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Skunk_PDT",
+            "category_label": "website > Eufy_External_Skunk_PDT"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

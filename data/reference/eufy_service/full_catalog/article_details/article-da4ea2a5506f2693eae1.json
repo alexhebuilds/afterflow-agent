@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-da4ea2a5506f2693eae1",
+  "fetched_at_utc": "2026-09-27T12:33:47.178804+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-buttons-on-Bottle-Washer-S1-T6600-S1-Pro-T6010-are-unresponsive",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-buttons-on-Bottle-Washer-S1-T6600-S1-Pro-T6010-are-unresponsive",
+    "content_type": "text/html",
+    "source_sha256": "080e5cf6d35231edd925beb0a9155b8c63849736e55dbe658f7c9235193d4156",
+    "source_bytes": 262405,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "63",
+    "title": "What should I do if the buttons on Bottle Washer S1（T6600）/S1 Pro（T6010） are unresponsive?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Make sure the device is powered on. If the issue persists, try restarting the device or contact customer service.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "Make sure the device is powered on. If the issue persists, try restarting the device or contact customer service.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 110,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 08:20:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

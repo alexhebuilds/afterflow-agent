@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e41fbda961c9b0a19e12",
+  "fetched_at_utc": "2026-09-27T12:35:00.779101+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-do-I-need-to-wait-for-a-while-after-scanning-the-QR-code-on-the-Smart-Lock-C30",
+    "resolved_url": "https://service.eufy.com/article-description/Why-do-I-need-to-wait-for-a-while-after-scanning-the-QR-code-on-the-Smart-Lock-C30",
+    "content_type": "text/html",
+    "source_sha256": "2d0b111f6e56f45b40e50ad64a131ea6042b2288927af13bd096791b27d3687e",
+    "source_bytes": 260996,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1709",
+    "title": "Why do I need to wait for a while after scanning the QR code on the Smart Lock C30?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;margin-bottom: 13px;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Since the serial numbers and MAC addresses of eufy devices are securely stored on the eufy server, the app will first connect to the server to verify a device’s serial number and MAC address when setting it up.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Smart Lock C30, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "Since the serial numbers and MAC addresses of eufy devices are securely stored on the eufy server, the app will first connect to the server to verify a device’s serial number and MAC address when setting it up.\nIf you have any further questions regarding the Smart Lock C30, please don't hesitate to contact us for assistance.",
+    "view_count": 807,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

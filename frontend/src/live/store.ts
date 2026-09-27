@@ -1,0 +1,90 @@
+import { ref } from 'vue'
+import { defineStore } from 'pinia'
+import type { Capabilities, Identity, ServiceSummary } from './types'
+
+export class ApiError extends Error {
+  status: number
+  constructor(status: number, text: string) { super(text); this.status = status }
+}
+const pending = new Map<string, string>()
+let csrf = ''
+export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const form = body instanceof FormData
+  const serialized = form ? body : body === undefined ? undefined : JSON.stringify(body)
+  const signature = `${path}:${form ? [...body.entries()].map(([k, v]) => `${k}:${v instanceof File ? v.name + v.size + v.lastModified : v}`).join() : serialized}`
+  let id = pending.get(signature)
+  if (method !== 'GET' && !id) { id = crypto.randomUUID(); pending.set(signature, id) }
+  let response: Response
+  try {
+    response = await fetch(`/api${path}`, {
+      method, credentials: 'same-origin',
+      headers: {
+        ...(form ? {} : { 'Content-Type': 'application/json' }),
+        ...(method === 'GET' ? {} : { 'X-CSRF-Token': csrf, 'Idempotency-Key': id! }),
+      }, body: serialized,
+    })
+  } catch { throw new ApiError(0, '暂时无法连接服务，请检查网络后重试。输入内容已保留。') }
+  const payload = await response.json().catch(() => null)
+  if (response.status < 500) pending.delete(signature)
+  if (!response.ok) {
+    const detail = payload?.detail
+    throw new ApiError(response.status, typeof detail === 'string' ? detail : detail?.message ?? '请求未完成，请稍后重试')
+  }
+  pending.delete(signature)
+  return payload as T
+}
+
+export const usePortal = defineStore('portal', () => {
+  const identity = ref<Identity>()
+  const capabilities = ref<Capabilities>()
+  const services = ref<ServiceSummary[]>([])
+  const notice = ref('')
+  const error = ref('')
+  const ready = ref(false)
+  let loading: Promise<void> | undefined
+  let timer: ReturnType<typeof setTimeout>
+
+  function notify(text: string) {
+    notice.value = text
+    clearTimeout(timer)
+    timer = setTimeout(() => { notice.value = '' }, 7000)
+  }
+  async function refreshIdentity() {
+    identity.value = await api<Identity>('/auth/me')
+    csrf = identity.value.csrf
+  }
+  async function boot() {
+    if (ready.value) return
+    if (!loading) {
+      loading = (async () => {
+        error.value = ''
+        try {
+          await refreshIdentity()
+          capabilities.value = (await api<{ capabilities: Capabilities }>('/health')).capabilities
+          ready.value = true
+        } catch (e) { error.value = (e as Error).message }
+        finally { loading = undefined }
+      })()
+    }
+    await loading
+  }
+  async function loadServices() { services.value = await api<ServiceSummary[]>('/services') }
+  async function authenticate(mode: 'register' | 'login', body: { email: string; password: string; name: string }) {
+    identity.value = await api<Identity>(`/auth/${mode}`, 'POST', body)
+    csrf = identity.value.csrf
+    services.value = []
+  }
+  async function logout() {
+    await api('/account/logout', 'POST')
+    services.value = []
+    await refreshIdentity()
+  }
+  async function claim() {
+    await api('/account/claim', 'POST')
+    await refreshIdentity()
+    await loadServices()
+    notify('访客期间的服务已绑定到当前账号')
+  }
+  return { identity, capabilities, services, notice, error, ready, boot, loadServices,
+    refreshIdentity, authenticate, logout, claim, notify }
+})

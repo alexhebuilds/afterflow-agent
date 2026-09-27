@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ecdf40652aebdf50b736",
+  "fetched_at_utc": "2026-09-27T12:35:50.395008+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-work-at-night",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-work-at-night",
+    "content_type": "text/html",
+    "source_sha256": "998ea16134722590cf855249981ac407e0a73d439dae7d1541bf47cbb12a15db",
+    "source_bytes": 259783,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4182",
+    "title": "Does eufy Pet Camera D605 work at night?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. eufy Pet Camera D605 has four built-in infrared (IR) sensors to provide crystal clear images even at night.</span></span></span></span></span></span>",
+    "content_text": "Yes. eufy Pet Camera D605 has four built-in infrared (IR) sensors to provide crystal clear images even at night.",
+    "view_count": 864,
+    "like_count": 1,
+    "last_published_at": "2022-05-24 02:21:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

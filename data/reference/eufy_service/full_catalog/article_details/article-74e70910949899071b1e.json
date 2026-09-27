@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-74e70910949899071b1e",
+  "fetched_at_utc": "2026-09-27T12:22:59.525956+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Suitable-Scenarios-for-Smart-Dynamic-Navigation-G-series-RoboVac-Models",
+    "resolved_url": "https://service.eufy.com/article-description/Suitable-Scenarios-for-Smart-Dynamic-Navigation-G-series-RoboVac-Models",
+    "content_type": "text/html",
+    "source_sha256": "cd0e6ab324cdbf1a24d8e7c25ffa20562a4864848294d452b7d3c988ee1f144f",
+    "source_bytes": 295306,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2107",
+    "title": "Suitable Scenarios for Dynamic Navigation (G series) RoboVac Models",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">If you are looking for a RoboVac that cleans in patterns while not having to pay for advanced mapping features of Laser Navigation (X8 series) RoboVac models, then you can consider the G series.<br>G series models are suitable for the following scenarios:</span></p>\n\n<ul start=\"1\"><li><span style=\"font-size: 16px;\">Homes with all hard floors or minimal low to medium pile area rugs.</span></li></ul>\n\n<ul start=\"1\"><li><span style=\"font-size: 16px;\"><strong>G30 series:</strong> Homes with open concept floor plans ranging from 50 to 180 sqm (500-2000sqft).</span></li></ul>\n\n<ul start=\"1\"><li><span style=\"font-size: 16px;\"><strong>G40 series and G+ series:</strong> Homes with open concept floor plans ranging from 104 to 220 sqm (1100-2400sqft).</span></li><li><span style=\"font-size: 16px;\"><strong>G50 series: </strong>Homes with open-concept floor plans ranging from 126 to 168 sqm (1300-1800 sqft).</span></li></ul>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><strong>G10 Hybrid</strong> works on hard floors only.<br><strong>G20 series</strong> can work on hard floors and low-pile carpets (<strong>10mm</strong> for reference). However, there are special circumstances, such as carpets that are made of very thick wool or carpets with fringes, that may cause the RoboVac to get stuck while cleaning.<br><strong>G30, G40, G50, </strong><strong>and G+ </strong><strong>series</strong> can work on hard floors and medium-pile carpets (<strong>26mm </strong>for reference). However, there are special circumstances, such as carpets that are made of very thick wool or carpets with fringes, that may cause the RoboVac to get stuck while cleaning.<br><br>If you have other concerns, please feel free to <strong>contact</strong><strong><a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"> us</a></strong>.</span></p>",
+    "content_text": "If you are looking for a RoboVac that cleans in patterns while not having to pay for advanced mapping features of Laser Navigation (X8 series) RoboVac models, then you can consider the G series.\nG series models are suitable for the following scenarios:\nHomes with all hard floors or minimal low to medium pile area rugs.\nG30 series: Homes with open concept floor plans ranging from 50 to 180 sqm (500-2000sqft).\nG40 series and G+ series: Homes with open concept floor plans ranging from 104 to 220 sqm (1100-2400sqft).\nG50 series: Homes with open-concept floor plans ranging from 126 to 168 sqm (1300-1800 sqft).\nG10 Hybrid works on hard floors only.\nG20 series can work on hard floors and low-pile carpets (10mm for reference). However, there are special circumstances, such as carpets that are made of very thick wool or carpets with fringes, that may cause the RoboVac to get stuck while cleaning.\nG30, G40, G50, and G+ series can work on hard floors and medium-pile carpets (26mm for reference). However, there are special circumstances, such as carpets that are made of very thick wool or carpets with fringes, that may cause the RoboVac to get stuck while cleaning.\nIf you have other concerns, please feel free to contact us.",
+    "view_count": 2488,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:23:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

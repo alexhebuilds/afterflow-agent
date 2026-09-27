@@ -1,0 +1,780 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000OtSt8AAF",
+  "fetched_at_utc": "2026-09-27T12:11:31.082304+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000OtSt8AAF",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000OtSt8AAF",
+    "content_type": "text/html",
+    "source_sha256": "17431c9451303d434d5b0773adc3fccade9aa70b032a863dfb9573fd7970badc",
+    "source_bytes": 305146,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Omni X12 Pro",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000RBVxf&operationContext=CHATTER&contentId=05Te200000esBsX",
+    "id": "a08e200000OtSt8AAF"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-305b1ac73f618617055b",
+        "resource_type": "download",
+        "title": "eufy Omni X12 Pro User Guide (T211AV11)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000034557/en_US/000034557.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-04-20 12:59:42",
+        "last_published_at": null,
+        "view_count": 245
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-1da51b8d8ff98f6a48f8",
+        "resource_type": "article",
+        "article_id": "91",
+        "title": "What should I do if my Omni X12 Pro crashes into a wall or furniture while navigating?",
+        "url_name": "What-should-I-do-if-my-Omni-X12-Pro-crashes-into-a-wall-or-furniture-while-navigating",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-X12-Pro-crashes-into-a-wall-or-furniture-while-navigating",
+        "view_count": 758,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:19:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b4944c6ff08dc6f43da2",
+        "resource_type": "article",
+        "article_id": "85",
+        "title": "What should I do if my Omni X12 Pro doesn't cross the threshold?",
+        "url_name": "What-should-I-do-if-my-Omni-X12-Pro-doesn-t-cross-the-threshold",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-X12-Pro-doesn-t-cross-the-threshold",
+        "view_count": 920,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:22:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e3d6c4d4599e00882384",
+        "resource_type": "article",
+        "article_id": "94",
+        "title": "What should I do if my Omni X12 Pro upper and lower carpets keep getting stuck?",
+        "url_name": "What-should-I-do-if-my-Omni-X12-Pro-upper-and-lower-carpets-keep-getting-stuck",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-X12-Pro-upper-and-lower-carpets-keep-getting-stuck",
+        "view_count": 202,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:24:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8b940be7fb78aaa6b656",
+        "resource_type": "article",
+        "article_id": "88",
+        "title": "What should I do if Omni X12 Pro cannot effectively clean areas such as wall edges, corners, and recessed furniture edges?",
+        "url_name": "What-should-I-do-if-Omni-X12-Pro-cannot-effectively-clean-areas-such-as-wall-edges-corners-and-recessed-furniture-edges",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Omni-X12-Pro-cannot-effectively-clean-areas-such-as-wall-edges-corners-and-recessed-furniture-edges",
+        "view_count": 805,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:29:29",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-69f59c273b6e669ac32a",
+        "resource_type": "article",
+        "article_id": "90",
+        "title": "How Can I Optimize Omni X12 Pro's Cleaning Performance?",
+        "url_name": "How-Can-I-Optimize-Omni-X12-Pro-s-Cleaning-Performance",
+        "source_url": "https://service.eufy.com/article-description/How-Can-I-Optimize-Omni-X12-Pro-s-Cleaning-Performance",
+        "view_count": 791,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:34:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d6d824abba4afde81129",
+        "resource_type": "article",
+        "article_id": "97",
+        "title": "How Can I Optimize Omni X12 Pro's Mopping Performance?",
+        "url_name": "How-Can-I-Optimize-Omni-X12-Pro-s-Mopping-Performance",
+        "source_url": "https://service.eufy.com/article-description/How-Can-I-Optimize-Omni-X12-Pro-s-Mopping-Performance",
+        "view_count": 169,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:37:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-44c8031cb036a7350d8b",
+        "resource_type": "article",
+        "article_id": "84",
+        "title": "What should I do if water stains are left after mopping with the Omni X12 Pro?",
+        "url_name": "What-should-I-do-if-water-stains-are-left-after-mopping-with-the-Omni-X12-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-water-stains-are-left-after-mopping-with-the-Omni-X12-Pro",
+        "view_count": 921,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:41:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cd70bea023f752a0564a",
+        "resource_type": "article",
+        "article_id": "89",
+        "title": "How to clean the residual water tray of Omni X12 Pro?",
+        "url_name": "How-to-clean-the-residual-water-tray-of-Omni-X12-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-to-clean-the-residual-water-tray-of-Omni-X12-Pro",
+        "view_count": 803,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:47:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bbb965ab0c80d6538cf2",
+        "resource_type": "article",
+        "article_id": "83",
+        "title": "Omni X12 Pro Robot Vacuum: Smart Home Compatibility",
+        "url_name": "Omni-X12-Pro-Robot-Vacuum-Smart-Home-Compatibility",
+        "source_url": "https://service.eufy.com/article-description/Omni-X12-Pro-Robot-Vacuum-Smart-Home-Compatibility",
+        "view_count": 1293,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:49:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-29db0c6782dbd5000559",
+        "resource_type": "article",
+        "article_id": "98",
+        "title": "Omni X12 Pro Robot Vacuum: Drying Function Overview",
+        "url_name": "Omni-X12-Pro-Robot-Vacuum-Drying-Function-Overview",
+        "source_url": "https://service.eufy.com/article-description/Omni-X12-Pro-Robot-Vacuum-Drying-Function-Overview",
+        "view_count": 156,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:52:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7b1a278f5abe8e9da907",
+        "resource_type": "article",
+        "article_id": "96",
+        "title": "Can Omni X12 Pro be used with cleaning solution?",
+        "url_name": "Can-Omni-X12-Pro-be-used-with-cleaning-solution",
+        "source_url": "https://service.eufy.com/article-description/Can-Omni-X12-Pro-be-used-with-cleaning-solution",
+        "view_count": 183,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:53:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6e4001871c0cf27c7634",
+        "resource_type": "article",
+        "article_id": "93",
+        "title": "How should I correctly place the base station of my Omni X12 Pro?",
+        "url_name": "How-should-I-correctly-place-the-base-station-of-my-Omni-X12-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-should-I-correctly-place-the-base-station-of-my-Omni-X12-Pro",
+        "view_count": 219,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:55:29",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ad48ff99415b2f007dc3",
+        "resource_type": "article",
+        "article_id": "95",
+        "title": "Omni X12 Pro Robot Vacuum: Multi-Floor Cleaning and Map Storage",
+        "url_name": "Omni-X12-Pro-Robot-Vacuum-Multi-Floor-Cleaning-and-Map-Storage",
+        "source_url": "https://service.eufy.com/article-description/Omni-X12-Pro-Robot-Vacuum-Multi-Floor-Cleaning-and-Map-Storage",
+        "view_count": 200,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:57:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8241649609f88ccd2a0a",
+        "resource_type": "article",
+        "article_id": "92",
+        "title": "Omni X12 Pro Robot Vacuum: Operating Noise Levels",
+        "url_name": "Omni-X12-Pro-Robot-Vacuum-Operating-Noise-Levels",
+        "source_url": "https://service.eufy.com/article-description/Omni-X12-Pro-Robot-Vacuum-Operating-Noise-Levels",
+        "view_count": 265,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:58:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Voice_Control",
+            "category_label": "app > EufyHome_Voice_Control"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a46e37632fa6ca51a13f",
+        "resource_type": "article",
+        "article_id": "82",
+        "title": "Omni X12 Pro Robot Vacuum: Product Function Overview",
+        "url_name": "Omni-X12-Pro-Robot-Vacuum-Product-Function-Overview",
+        "source_url": "https://service.eufy.com/article-description/Omni-X12-Pro-Robot-Vacuum-Product-Function-Overview",
+        "view_count": 1324,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 04:00:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bdd2d3af3a5a1213497d",
+        "resource_type": "article",
+        "article_id": "87",
+        "title": "Why doesn't the Omni X12 Pro have mopping-only mode?",
+        "url_name": "Why-doesn-t-the-Omni-X12-Pro-have-mopping-only-mode",
+        "source_url": "https://service.eufy.com/article-description/Why-doesn-t-the-Omni-X12-Pro-have-mopping-only-mode",
+        "view_count": 823,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:14:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-434c9b5ae514646bbd91",
+        "resource_type": "article",
+        "article_id": "86",
+        "title": "When my Omni X12 Pro encounters a technical problem, what information do I need to provide to eufy to resolve the issue?",
+        "url_name": "When-my-Omni-X12-Pro-encounters-a-technical-problem-what-information-do-I-need-to-provide-to-eufy-to-resolve-the-issue",
+        "source_url": "https://service.eufy.com/article-description/When-my-Omni-X12-Pro-encounters-a-technical-problem-what-information-do-I-need-to-provide-to-eufy-to-resolve-the-issue",
+        "view_count": 852,
+        "like_count": 1,
+        "last_published_at": "2026-04-22 03:17:48",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8c1f1046219ddd216a02",
+        "resource_type": "article",
+        "article_id": "99",
+        "title": "What should I do if my Omni X12 Pro cannot return to the base station?",
+        "url_name": "What-should-I-do-if-my-Omni-X12-Pro-cannot-return-to-the-base-station",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-X12-Pro-cannot-return-to-the-base-station",
+        "view_count": 143,
+        "like_count": 1,
+        "last_published_at": "2026-04-24 10:53:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-16dc368a89b428b24854",
+        "resource_type": "article",
+        "article_id": "101",
+        "title": "What should I do if Omni X12 Pro misses some areas during cleaning?",
+        "url_name": "What-should-I-do-if-Omni-X12-Pro-misses-some-areas-during-cleaning",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-Omni-X12-Pro-misses-some-areas-during-cleaning",
+        "view_count": 129,
+        "like_count": 1,
+        "last_published_at": "2026-04-24 10:54:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-454f63ac30c8322997ef",
+        "resource_type": "article",
+        "article_id": "103",
+        "title": "What should I do if the Omni X12 Pro produces foam while mopping and washing the mop cloth?",
+        "url_name": "What-should-I-do-if-the-Omni-X12-Pro-produces-foam-while-mopping-and-washing-the-mop-cloth",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Omni-X12-Pro-produces-foam-while-mopping-and-washing-the-mop-cloth",
+        "view_count": 108,
+        "like_count": 1,
+        "last_published_at": "2026-04-24 10:58:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-37834f2f25762f23e1f7",
+        "resource_type": "article",
+        "article_id": "102",
+        "title": "What should I do if my Omni X12 Pro reports the error \"The base station tray is full of water. Please check”？",
+        "url_name": "What-should-I-do-if-my-Omni-X12-Pro-reports-the-error-The-base-station-tray-is-full-of-water-Please-check",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-X12-Pro-reports-the-error-The-base-station-tray-is-full-of-water-Please-check",
+        "view_count": 125,
+        "like_count": 1,
+        "last_published_at": "2026-04-24 10:59:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ad57366865126e55649e",
+        "resource_type": "article",
+        "article_id": "100",
+        "title": "What should I do if my Omni X12 Pro robot has poor cleaning performance on carpets?",
+        "url_name": "What-should-I-do-if-my-Omni-X12-Pro-robot-has-poor-cleaning-performance-on-carpets",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-X12-Pro-robot-has-poor-cleaning-performance-on-carpets",
+        "view_count": 133,
+        "like_count": 1,
+        "last_published_at": "2026-04-24 11:01:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-653ce3bba213c1c19798",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro Unboxing and Quick Start Guide Video",
+        "url_name": "eufy-Omni-X12-Pro-Unboxing-and-Quick-Start-Guide-Video",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-Unboxing-and-Quick-Start-Guide-Video",
+        "video_url": "https://www.youtube.com/embed/tgb0VXG9zXA?si=3CuCHGftyqVEGeQ7",
+        "thumbnail_url": "https://img.youtube.com/vi/tgb0VXG9zXA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 71,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-8f74c4f99f73f0bff64e",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro Cing and Maintaining Accessories",
+        "url_name": "eufy-Omni-X12-Pro-Cing-and-Maintaining-Accessories",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-Cing-and-Maintaining-Accessories",
+        "video_url": "https://www.youtube.com/embed/t0fe6vjgfiE?si=EXux-aJWQTTeTYYg",
+        "thumbnail_url": "https://img.youtube.com/vi/t0fe6vjgfiE/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 56,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-2fc9e334e2f5ef283f03",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro How to Connect to Wi-Fi (iOS/Android)",
+        "url_name": "eufy-Omni-X12-Pro-How-to-Connect-to-Wi-Fi-iOS-Android",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-How-to-Connect-to-Wi-Fi-iOS-Android",
+        "video_url": "https://www.youtube.com/embed/XkTgZamG1zE?si=6usfTgoN8yrs9gSU",
+        "thumbnail_url": "https://img.youtube.com/vi/XkTgZamG1zE/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 61,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-22219b9d23ffc04fb082",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro How to Control Your Device via the eufy App",
+        "url_name": "eufy-Omni-X12-Pro-How-to-Control-Your-Device-via-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-How-to-Control-Your-Device-via-the-eufy-App",
+        "video_url": "https://www.youtube.com/embed/VEtdbxwGJzY?si=7tb7oqAdlGmkn5da",
+        "thumbnail_url": "https://img.youtube.com/vi/VEtdbxwGJzY/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 64,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-a04a89eb26d108feda3d",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro How to Replace the Battery",
+        "url_name": "eufy-Omni-X12-Pro-How-to-Replace-the-Battery",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-How-to-Replace-the-Battery",
+        "video_url": "https://www.youtube.com/embed/3JK4avd8rDM?si=tu-LvuAPeshCMaeu",
+        "thumbnail_url": "https://img.youtube.com/vi/3JK4avd8rDM/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 61,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f41667683a1d40521c30",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro Troubleshooting Mop Cleaning Alerts",
+        "url_name": "eufy-Omni-X12-Pro-Troubleshooting-Mop-Cleaning-Alerts",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-Troubleshooting-Mop-Cleaning-Alerts",
+        "video_url": "https://www.youtube.com/embed/LyGfOb5QA_0?si=ZgjM57Hw8a1i9Uye",
+        "thumbnail_url": "https://img.youtube.com/vi/LyGfOb5QA_0/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 50,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f4b29b93c6ed82c9c289",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro Troubleshooting Mopping-Related Issues",
+        "url_name": "eufy-Omni-X12-Pro-Troubleshooting-Mopping-Related-Issues",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-Troubleshooting-Mopping-Related-Issues",
+        "video_url": "https://www.youtube.com/embed/HcXULwl3ctY?si=BXv9jYYaNvDuNftl",
+        "thumbnail_url": "https://img.youtube.com/vi/HcXULwl3ctY/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 51,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-d7f311f25a164cad4e5a",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro Troubleshooting Poor Cleaning Performance",
+        "url_name": "eufy-Omni-X12-Pro-Troubleshooting-Poor-Cleaning-Performance",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-Troubleshooting-Poor-Cleaning-Performance",
+        "video_url": "https://www.youtube.com/embed/mgl4DOq6Ocs?si=uVFnqLOqvFLwENWF",
+        "thumbnail_url": "https://img.youtube.com/vi/mgl4DOq6Ocs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 59,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-dbb33a0c7c69e7bf3e6a",
+        "resource_type": "video",
+        "title": "eufy Omni X12 Pro Troubleshooting Charging Issues",
+        "url_name": "eufy-Omni-X12-Pro-Troubleshooting-Charging-Issues",
+        "source_url": "https://service.eufy.com/article-description/eufy-Omni-X12-Pro-Troubleshooting-Charging-Issues",
+        "video_url": "https://www.youtube.com/embed/KAyLQ1ZmP2A?si=7d3E5rSgDnUg5HMt",
+        "thumbnail_url": "https://img.youtube.com/vi/KAyLQ1ZmP2A/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 60,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

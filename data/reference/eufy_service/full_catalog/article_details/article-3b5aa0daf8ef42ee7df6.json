@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3b5aa0daf8ef42ee7df6",
+  "fetched_at_utc": "2026-09-27T12:17:35.086797+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-system-support-AI",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-system-support-AI",
+    "content_type": "text/html",
+    "source_sha256": "c216c53e3cc25550a197bd5225865a091a83903bb7f147dc6d6ac293db1ce762",
+    "source_bytes": 293712,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2344",
+    "title": "Does eufy system support AI?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufyCam, SoloCam, Indoor Cam, Outdoor Cam, some Floodlight cameras and doorbells support AI. </span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tell me more about </span></span></span></span></span></span></span><a href=\"https://service.eufy.com/article-description/AI-Features-for-eufy-Devices\" target=\"_blank\" rel=\"noopener\">AI Features for eufy Devices</a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "eufyCam, SoloCam, Indoor Cam, Outdoor Cam, some Floodlight cameras and doorbells support AI.\nTell me more about AI Features for eufy Devices.",
+    "view_count": 2097,
+    "like_count": 1,
+    "last_published_at": "2026-08-05 03:26:04",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

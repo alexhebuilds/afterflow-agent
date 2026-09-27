@@ -1,0 +1,216 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000bDwtiAAC",
+  "fetched_at_utc": "2026-09-27T12:11:37.791260+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000bDwtiAAC",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000bDwtiAAC",
+    "content_type": "text/html",
+    "source_sha256": "4b555d6f027fed4cfb3c103acc9ac91ec7cf76b60097d1ec72bd238448cb7cd6",
+    "source_bytes": 271883,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "HomeBase Mini",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000CYiiu&operationContext=CHATTER&contentId=05Te200000IRRLK",
+    "id": "a08e200000bDwtiAAC"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-e65dc93913d4604f9238",
+        "resource_type": "download",
+        "title": "eufyCam C35 사용자 가이드 (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030448/en_US/000030448.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-07 10:18:49",
+        "last_published_at": null,
+        "view_count": 400
+      },
+      {
+        "resource_id": "download-d46224abf72b27699149",
+        "resource_type": "download",
+        "title": "eufyCam C35 دليل المستخدم (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030442/en_US/000030442.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:52:28",
+        "last_published_at": null,
+        "view_count": 310
+      },
+      {
+        "resource_id": "download-82c5721483b0edc393ec",
+        "resource_type": "download",
+        "title": "eufyCam C35 Benutzerhandbuch (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030443/en_US/000030443.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-22 02:12:34",
+        "last_published_at": null,
+        "view_count": 1660
+      },
+      {
+        "resource_id": "download-f01904fb54cf8a322f0e",
+        "resource_type": "download",
+        "title": "eufyCam C35 Guía del Usuario (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030444/en_US/000030444.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:07:54",
+        "last_published_at": null,
+        "view_count": 426
+      },
+      {
+        "resource_id": "download-3ea26dc7a9283e262b70",
+        "resource_type": "download",
+        "title": "eufyCam C35/C34 Guide de l'utilisateur (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030445/en_US/000030445.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:14:19",
+        "last_published_at": null,
+        "view_count": 792
+      },
+      {
+        "resource_id": "download-decc506bf9e2ad148304",
+        "resource_type": "download",
+        "title": "eufyCam C35 Guida per L'utente (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030446/en_US/000030446.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:17:22",
+        "last_published_at": null,
+        "view_count": 334
+      },
+      {
+        "resource_id": "download-ae005372bca8c9b62bb3",
+        "resource_type": "download",
+        "title": "eufyCam C35 Gebruikersgids (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030449/en_US/000030449.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:19:22",
+        "last_published_at": null,
+        "view_count": 533
+      },
+      {
+        "resource_id": "download-f011e30129b368f77004",
+        "resource_type": "download",
+        "title": "eufyCam C35 Guia do usuário (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030450/en_US/000030450.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-12-29 10:22:41",
+        "last_published_at": null,
+        "view_count": 314
+      },
+      {
+        "resource_id": "download-9e68c7e878655d1f60b5",
+        "resource_type": "download",
+        "title": "eufyCam C35 取扱説明書 (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030447/en_US/000030447.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-10 11:32:41",
+        "last_published_at": null,
+        "view_count": 2013
+      },
+      {
+        "resource_id": "download-1e808b7283bafe5f0c69",
+        "resource_type": "download",
+        "title": "Anker eufy A/V & Facial Recognition Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037003/en_US/000037003.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 04:19:56",
+        "last_published_at": null,
+        "view_count": 54
+      },
+      {
+        "resource_id": "download-d9d57e640e7c0e10d445",
+        "resource_type": "download",
+        "title": "eufyCam C35 User Guide (T8110)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029062/en_US/000029062.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-21 09:24:58",
+        "last_published_at": null,
+        "view_count": 9186
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2761,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 04:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 18021,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 10:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "face/human/Vehicle/pet",
+        "property": "AI",
+        "id": "a09e2000002mNPOAA2"
+      },
+      {
+        "value": "1.0T",
+        "property": "Computing power",
+        "id": "a09e2000002mkAfAAI"
+      },
+      {
+        "value": "8GB eMMC",
+        "property": "Built-in storage",
+        "id": "a09e2000002mkQnAAI"
+      },
+      {
+        "value": "1TB Micro SD card",
+        "property": "Expandable storage",
+        "id": "a09e2000002mkVdAAI"
+      }
+    ]
+  }
+}

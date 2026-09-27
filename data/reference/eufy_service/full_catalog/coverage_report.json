@@ -1,0 +1,169 @@
+{
+  "schema_version": 2,
+  "product_count": 241,
+  "category_node_count": 41,
+  "field_coverage": {
+    "product_id": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "product_name": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "model_number": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "brand": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "first_category": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "second_category": {
+      "present": 114,
+      "missing": 127,
+      "coverage_percent": 47.3
+    },
+    "category_path": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "source_product_url": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "detail_page_url": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "images": {
+      "present": 241,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "specifications": {
+      "present": 49,
+      "missing": 192,
+      "coverage_percent": 20.33
+    },
+    "description": {
+      "present": 0,
+      "missing": 241,
+      "coverage_percent": 0.0
+    },
+    "sn_instructions": {
+      "present": 0,
+      "missing": 241,
+      "coverage_percent": 0.0
+    },
+    "box_contents": {
+      "present": 0,
+      "missing": 241,
+      "coverage_percent": 0.0
+    },
+    "accessory_compatibility": {
+      "present": 0,
+      "missing": 241,
+      "coverage_percent": 0.0
+    },
+    "product_warranty_rules": {
+      "present": 0,
+      "missing": 241,
+      "coverage_percent": 0.0
+    },
+    "downloads": {
+      "present": 236,
+      "missing": 5,
+      "coverage_percent": 97.93
+    },
+    "articles": {
+      "present": 232,
+      "missing": 9,
+      "coverage_percent": 96.27
+    },
+    "videos": {
+      "present": 180,
+      "missing": 61,
+      "coverage_percent": 74.69
+    }
+  },
+  "top_level_category_counts": {
+    "Accessories": 1,
+    "Alarm System": 7,
+    "Baby Monitor": 9,
+    "Battery Camera": 36,
+    "Bottle Washer": 2,
+    "Brilliant Lights": 7,
+    "HomeVac": 9,
+    "Lawnbot": 3,
+    "PetCare": 5,
+    "PoE NVR": 5,
+    "RoboVac": 61,
+    "Security System": 9,
+    "Smart Box": 3,
+    "Smart Display": 1,
+    "Smart Floodlight": 6,
+    "Smart Health": 8,
+    "Smart Home": 5,
+    "Smart Lock": 23,
+    "SmartTrack": 5,
+    "Video Doorbell": 14,
+    "Wall Light Series": 3,
+    "Wearable Breast Pump": 5,
+    "WetVac": 1,
+    "Wired Cam": 13
+  },
+  "resource_count": 5456,
+  "resource_type_counts": {
+    "article": 3640,
+    "download": 1458,
+    "video": 358
+  },
+  "knowledge_type_counts": {
+    "app_guide": 774,
+    "compliance": 229,
+    "error_code": 88,
+    "faq": 51,
+    "maintenance": 59,
+    "manual": 765,
+    "other_document": 241,
+    "policy": 25,
+    "product_info": 636,
+    "quick_start": 215,
+    "setup_guide": 737,
+    "troubleshooting": 1278,
+    "video": 358
+  },
+  "knowledge_type_provenance_counts": {
+    "inferred": 1523,
+    "source_metadata": 3933
+  },
+  "article_content": {
+    "fetched_pages": 3640,
+    "nonempty_bodies": 3639,
+    "empty_bodies": 1,
+    "empty_body_resources": [
+      {
+        "resource_id": "article-7d86b48acdec123e6c4b",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum stops working after leaving the base station?",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station"
+      }
+    ]
+  },
+  "interpretation": [
+    "source_metadata means the public site exposed a matching record type or data category; inferred means a documented title/resource rule was applied.",
+    "Zero coverage for unpublished fields is intentional. The crawler does not fabricate descriptions, serial-number locations, box contents, accessory compatibility or warranty rules."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8e93e440f571a4dac326",
+  "fetched_at_utc": "2026-09-27T12:25:11.281246+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-devices-can-one-eufy-Smart-Scale-pair-with",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-devices-can-one-eufy-Smart-Scale-pair-with",
+    "content_type": "text/html",
+    "source_sha256": "8b5319580534358684dca8dda51026e4e5d1a8b9deaade24c0dcca55ea8c5b6a",
+    "source_bytes": 287969,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1887",
+    "title": "How many devices can one eufy Smart Scale pair with?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Smart Scale(T9140), Smart Scale C1(T9146), and Smart Scale P1(T9147) and Smart Scale A1(T9120) support up to 16 user accounts, while Smart Scale P2 series and P3 and C20（T9130） support unlimited user accounts. Each user can use their own smartphone to create profiles, or users can share a device and have multiple profiles for family members under the same EufyLife account.</span></span></span></span></span></span><br><br><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need any further assistance, please contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></p>",
+    "content_text": "Smart Scale(T9140), Smart Scale C1(T9146), and Smart Scale P1(T9147) and Smart Scale A1(T9120) support up to 16 user accounts, while Smart Scale P2 series and P3 and C20（T9130） support unlimited user accounts. Each user can use their own smartphone to create profiles, or users can share a device and have multiple profiles for family members under the same EufyLife account.\nIf you need any further assistance, please contact us.",
+    "view_count": 10109,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:24:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

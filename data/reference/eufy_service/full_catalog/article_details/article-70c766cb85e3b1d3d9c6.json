@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-70c766cb85e3b1d3d9c6",
+  "fetched_at_utc": "2026-09-27T12:22:34.374393+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Find-a-Proper-Position-for-Your-Floodlight-Cam",
+    "resolved_url": "https://service.eufy.com/article-description/Find-a-Proper-Position-for-Your-Floodlight-Cam",
+    "content_type": "text/html",
+    "source_sha256": "ff553990dec4d57d3012e6b75ce3f449acb88924f8a671ce6ffc7a9f4e15230c",
+    "source_bytes": 288218,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2644",
+    "title": "Find a Proper Position for Your Floodlight Cam",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Access the area you want to be lit and the area you need camera coverage, and install your Floodlight Camera on the <b>front wall</b> or on the <b>side wall</b>. In order to pick up all the motion you want to capture, the <b>latter way is highly recommended</b> to get optimal coverage for the floodlight and camera. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><b>The motion sensor is more sensitive to the movements across the camera field of view than movements towards or away from the sensor</b>. We highly recommend you install the floodlight camera on the sidewall.</span></span></span></span></span></span></span></p>",
+    "content_text": "Access the area you want to be lit and the area you need camera coverage, and install your Floodlight Camera on the front wall or on the side wall. In order to pick up all the motion you want to capture, the latter way is highly recommended to get optimal coverage for the floodlight and camera.\nThe motion sensor is more sensitive to the movements across the camera field of view than movements towards or away from the sensor. We highly recommend you install the floodlight camera on the sidewall.",
+    "view_count": 4484,
+    "like_count": 2,
+    "last_published_at": "2021-11-05 04:08:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

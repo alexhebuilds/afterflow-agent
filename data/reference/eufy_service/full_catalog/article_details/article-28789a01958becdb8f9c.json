@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-28789a01958becdb8f9c",
+  "fetched_at_utc": "2026-09-27T12:15:43.906966+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-there-a-default-passcode-on-smart-lock-before-setting-up",
+    "resolved_url": "https://service.eufy.com/article-description/Is-there-a-default-passcode-on-smart-lock-before-setting-up",
+    "content_type": "text/html",
+    "source_sha256": "d9c43270e8a02b3a9a07f93b692e010a4b5787ac22b608c8f9ac3f7b7cc6e536",
+    "source_bytes": 279897,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4213",
+    "title": "Is there a default passcode on smart lock before setting up?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, there is no default passcode on smart locks before setting up. </span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The lock will not lock itself automatically before setting up. Also, you can always unlock the lock using the provided keys.</span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "No, there is no default passcode on smart locks before setting up.\nThe lock will not lock itself automatically before setting up. Also, you can always unlock the lock using the provided keys.",
+    "view_count": 2939,
+    "like_count": 1,
+    "last_published_at": "2021-11-08 08:01:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9589262630f775d921be",
+  "fetched_at_utc": "2026-09-27T12:25:48.192033+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-are-the-differences-between-the-eufy-Baby-Monitor-E20-and-E21-models",
+    "resolved_url": "https://service.eufy.com/article-description/What-are-the-differences-between-the-eufy-Baby-Monitor-E20-and-E21-models",
+    "content_type": "text/html",
+    "source_sha256": "ad1153329a3eb1b951d8ec33296f632c2346e5e2408b3bdc1081df3ee4141dc8",
+    "source_bytes": 270530,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1807",
+    "title": "What are the differences between the eufy Baby Monitor E20 and E21 models?",
+    "content_html": "<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">The eufy Baby Monitor E20 model includes a 2K camera and a monitor.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">The eufy Baby Monitor E21 model includes a 4K camera, a monitor, a charging base, and a cradle stand.</span></p>\n</li></ul>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Baby Monitor E20/E21, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "The eufy Baby Monitor E20 model includes a 2K camera and a monitor.\nThe eufy Baby Monitor E21 model includes a 4K camera, a monitor, a charging base, and a cradle stand.\nIf you have any other questions regarding the Baby Monitor E20/E21, please don't hesitate to contact us for further assistance.",
+    "view_count": 8807,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:24",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

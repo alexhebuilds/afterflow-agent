@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-cab3c9da252d39d384da",
+  "fetched_at_utc": "2026-09-27T12:30:43.080381+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/The-Timestamp-in-the-Videos-Recorded-by-the-Garage-Control-Cam-Is-Incorrect",
+    "resolved_url": "https://service.eufy.com/article-description/The-Timestamp-in-the-Videos-Recorded-by-the-Garage-Control-Cam-Is-Incorrect",
+    "content_type": "text/html",
+    "source_sha256": "540cc56796e6e55b4379487f1cc34a77c214bcaefd366f58fd210074b241bcaf",
+    "source_bytes": 261083,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3418",
+    "title": "The Timestamp in the Videos Recorded by the Garage-Control Cam Is Incorrect",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the timestamp in the videos recorded by your Garage-Control Cam is incorrect, please try the following troubleshooting steps to verify if the issue can be resolved.</span></span></span></span></span></span></span></p>\n<p> </p>\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please confirm your current timezone settings in the eufy app to make sure the correct timezone is selected. You can check the settings by going to the Devices tab &gt; Garage-Control Cam &gt; “...” icon &gt; Gear icon &gt; Camera Settings &gt; General &gt; Timezone.</span></span></span></span></span></span></span></li></ol>\n<p> </p>\n<ol start=\"2\"><li style=\"list-style-type: decimal;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the timezone is already set to the correct location, please try setting it to another timezone and then set it back to the correct timezone for the system to refresh the settings.</span></span></span></span></span></span></span></li></ol>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the timestamp in the videos recorded by your Garage-Control Cam is still incorrect, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "If the timestamp in the videos recorded by your Garage-Control Cam is incorrect, please try the following troubleshooting steps to verify if the issue can be resolved.\nPlease confirm your current timezone settings in the eufy app to make sure the correct timezone is selected. You can check the settings by going to the Devices tab > Garage-Control Cam > “...” icon > Gear icon > Camera Settings > General > Timezone.\nIf the timezone is already set to the correct location, please try setting it to another timezone and then set it back to the correct timezone for the system to refresh the settings.\nIf the timestamp in the videos recorded by your Garage-Control Cam is still incorrect, please contact us for assistance.",
+    "view_count": 3397,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 06:52:44",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

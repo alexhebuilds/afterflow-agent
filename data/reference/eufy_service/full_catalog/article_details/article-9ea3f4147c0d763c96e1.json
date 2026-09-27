@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9ea3f4147c0d763c96e1",
+  "fetched_at_utc": "2026-09-27T12:26:41.838723+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Does-the-One-Touch-Locking-Feature-Work",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Does-the-One-Touch-Locking-Feature-Work",
+    "content_type": "text/html",
+    "source_sha256": "2bbeea1c8b10af715af9e70baa5b850c25f53d54808893bdc3a10137a6e0718d",
+    "source_bytes": 263474,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1584",
+    "title": "Smart Lock C34/E30: How Does the One-Touch Locking Feature Work?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The One-Touch Locking feature on the Smart Lock C34/E30 allows you to quickly and securely lock your Smart Lock with a single press.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Once the feature is enabled in the eufy app:</span></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">Simply press the &quot;Lock&quot; button on the keypad.</span></p>\n</li></ul>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">The Smart Lock will immediately engage, locking the door without needing to enter a passcode or use the app.</span></p>\n</li></ul>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">This feature is ideal for fast and convenient locking, especially when leaving the house.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> The One-Touch Locking feature must be enabled in the app settings before it can be used.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "The One-Touch Locking feature on the Smart Lock C34/E30 allows you to quickly and securely lock your Smart Lock with a single press.\nOnce the feature is enabled in the eufy app:\nSimply press the \"Lock\" button on the keypad.\nThe Smart Lock will immediately engage, locking the door without needing to enter a passcode or use the app.\nThis feature is ideal for fast and convenient locking, especially when leaving the house.\nNote: The One-Touch Locking feature must be enabled in the app settings before it can be used.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 808,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 07:33:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

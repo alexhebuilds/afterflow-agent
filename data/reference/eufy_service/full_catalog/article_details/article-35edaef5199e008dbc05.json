@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-35edaef5199e008dbc05",
+  "fetched_at_utc": "2026-09-27T12:17:01.663511+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Difference-between-X8-and-X8-Hybrid",
+    "resolved_url": "https://service.eufy.com/article-description/Difference-between-X8-and-X8-Hybrid",
+    "content_type": "text/html",
+    "source_sha256": "766255e5e0cbae67f513127e4111369abdd28f7a9b0ab3af5afa1776bb33ee87",
+    "source_bytes": 288020,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4274",
+    "title": "Difference between X8 and X8 Hybrid",
+    "content_html": "<span style=\"font-size: 16px;\">The main difference between X8 and X8 Hybrid is as follow:</span>\n<ol start=\"1\"><li><span style=\"font-size: 16px;\">X8 Hybrid is a <b>2-in-1 vacuum and mop vacuum</b>, while<b> X8 can only vacuum</b>.</span></li><li><span style=\"font-size: 16px;\">X8 comes with a <b>400ml dust collector and 250ml water tank</b>, while X8 comes with a <b>600ml dust collector</b>.</span></li><li><span style=\"font-size: 16px;\">Since <b>X8 Hybrid</b> is capable of mopping, it also comes with <b>Washable Mopping Cloth and Disposable Cloth</b>, which X8 doesn&#39;t have.</span></li></ol>",
+    "content_text": "The main difference between X8 and X8 Hybrid is as follow:\nX8 Hybrid is a 2-in-1 vacuum and mop vacuum, while X8 can only vacuum.\nX8 comes with a 400ml dust collector and 250ml water tank, while X8 comes with a 600ml dust collector.\nSince X8 Hybrid is capable of mopping, it also comes with Washable Mopping Cloth and Disposable Cloth, which X8 doesn't have.",
+    "view_count": 4829,
+    "like_count": 5,
+    "last_published_at": "2022-07-12 07:27:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

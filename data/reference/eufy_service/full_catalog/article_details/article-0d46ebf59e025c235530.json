@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0d46ebf59e025c235530",
+  "fetched_at_utc": "2026-09-27T12:13:44.587188+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-Should-I-Do-if-My-XF-XFi-Can-Not-Be-Charged",
+    "resolved_url": "https://service.eufy.com/article-description/What-Should-I-Do-if-My-XF-XFi-Can-Not-Be-Charged",
+    "content_type": "text/html",
+    "source_sha256": "8801af72c80367efc5544b03034b568e5689d4d24847b6eae6d0c65e739af09b",
+    "source_bytes": 252196,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2988",
+    "title": "What Should I Do if My XF/XFi Can Not Be Charged?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If your carpet &amp; upholstery cleaner is not charging, please try the following troubleshooting steps to resolve the issue.</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1) Try using another wall outlet, charging cable, and charger. Sometimes, the issue can be as simple as a faulty wall outlet or charging cable.</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2) Check the charging port on the machine to see if it is deformed or damaged in any way. </span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">3) Check the machine&#39;s LED indicator panel after plugging in a charging cable. If the red LED light stays on for 10 seconds, it indicates the machine has malfunctioned.</span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "If your carpet & upholstery cleaner is not charging, please try the following troubleshooting steps to resolve the issue.\n1) Try using another wall outlet, charging cable, and charger. Sometimes, the issue can be as simple as a faulty wall outlet or charging cable.\n2) Check the charging port on the machine to see if it is deformed or damaged in any way.\n3) Check the machine's LED indicator panel after plugging in a charging cable. If the red LED light stays on for 10 seconds, it indicates the machine has malfunctioned.",
+    "view_count": 1233,
+    "like_count": 1,
+    "last_published_at": "2023-11-10 03:41:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

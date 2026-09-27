@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5bba8f46cdedf6b48777",
+  "fetched_at_utc": "2026-09-27T12:20:30.769508+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-Scramble-Passcode-function-of-the-Smart-Lock-R20",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-Scramble-Passcode-function-of-the-Smart-Lock-R20",
+    "content_type": "text/html",
+    "source_sha256": "3c0f2b92f73e4d5eec776067075e1e6a07056286c68b244e811c35d9820f62bd",
+    "source_bytes": 255994,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3886",
+    "title": "What is the Scramble Passcode function of the Smart Lock R20?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Scramble Passcode function is the option for a user to input random numbers before or after the correct passcode (less than 12 digits in total).</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">With the Scramble Passcode function enabled, you can make the passcode even more complicated and difficult. It is harder for others to spy on your actual passcode when you are entering the passcode. </span></span></span></span></span></span></span></span></p>",
+    "content_text": "The Scramble Passcode function is the option for a user to input random numbers before or after the correct passcode (less than 12 digits in total).\nWith the Scramble Passcode function enabled, you can make the passcode even more complicated and difficult. It is harder for others to spy on your actual passcode when you are entering the passcode.",
+    "view_count": 918,
+    "like_count": 1,
+    "last_published_at": "2022-02-28 06:55:08",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d5b148567313dccf2eca",
+  "fetched_at_utc": "2026-09-27T12:31:46.401052+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-are-the-two-USB-ports-on-the-back-of-the-HomeBase-3-used-for",
+    "resolved_url": "https://service.eufy.com/article-description/What-are-the-two-USB-ports-on-the-back-of-the-HomeBase-3-used-for",
+    "content_type": "text/html",
+    "source_sha256": "bfa58f1014716c9e03fc5af4a6b9f93c603770a649b618974ca156125d8b8bbe",
+    "source_bytes": 278769,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1354",
+    "title": "What are the two USB ports on the back of the HomeBase 3 used for?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that the two USB ports on the back of the HomeBase 3 currently have the following functions:</span></span></span></span></span></span></p>\n\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Charge your eufyCam camera. We recommend using the USB-1 port since it has Quick Charge (QC) capability.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Insert a USB flash drive to back up video recordings.</span></span></span></span></span></span></li></ol>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Please note that the two USB ports on the back of the HomeBase 3 currently have the following functions:\nCharge your eufyCam camera. We recommend using the USB-1 port since it has Quick Charge (QC) capability.\nInsert a USB flash drive to back up video recordings.\nIf you have any other questions, please don't hesitate to contact us for further assistance.",
+    "view_count": 3044,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

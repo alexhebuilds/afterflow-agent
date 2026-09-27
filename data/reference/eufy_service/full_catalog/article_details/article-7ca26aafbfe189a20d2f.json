@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7ca26aafbfe189a20d2f",
+  "fetched_at_utc": "2026-09-27T12:23:37.114440+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-the-Mopping-Module-and-Cloth-Disposable",
+    "resolved_url": "https://service.eufy.com/article-description/Is-the-Mopping-Module-and-Cloth-Disposable",
+    "content_type": "text/html",
+    "source_sha256": "698b925a27bc835554f0d689bf4173a18baee354a7f07fc4d2c6de56f7f3b5dd",
+    "source_bytes": 283749,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4325",
+    "title": "Is the Mopping Module and Cloth Disposable? (H30 series)",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes, the mopping module and mopping cloth are disposable.</span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> One mopping module comes with 5 mopping cloths. </span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It’s recommended to </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">replace the mopping module when 5 mopping cloths have all been used. </span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can order the mopping replacement kit (mopping module &amp; mopping cloth) on Amazon EufyHome store or on </span></span></span></span></span></span><a href=\"https://us.eufylife.com/collections/accessory\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">eufy website</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></p>",
+    "content_text": "Yes, the mopping module and mopping cloth are disposable. One mopping module comes with 5 mopping cloths.\nIt’s recommended to replace the mopping module when 5 mopping cloths have all been used.\nYou can order the mopping replacement kit (mopping module & mopping cloth) on Amazon EufyHome store or on eufy website.",
+    "view_count": 942,
+    "like_count": 1,
+    "last_published_at": "2022-02-01 03:46:32",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

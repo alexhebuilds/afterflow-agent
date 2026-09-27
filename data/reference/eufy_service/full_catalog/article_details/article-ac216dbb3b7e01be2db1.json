@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ac216dbb3b7e01be2db1",
+  "fetched_at_utc": "2026-09-27T12:28:02.531334+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-RoboVac-s-movements-or-travel-path-are-abnormal-1617958291743",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-RoboVac-s-movements-or-travel-path-are-abnormal-1617958291743",
+    "content_type": "text/html",
+    "source_sha256": "12717e471b485f69e796f2586762553667f4f5189a89efac237441c032625763",
+    "source_bytes": 291410,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3964",
+    "title": "What should I do if RoboVac's movements or travel path are abnormal?",
+    "content_html": "- Clean the sensors on the bumper and on the bottom carefully with a dry cloth.<br><br>- Shake/tap the bumper and wheels to see whether they are stuck, and if necessary, remove any hair and debris from them.<br><br>- Restart RoboVac by turning the power switch off and on. ",
+    "content_text": "- Clean the sensors on the bumper and on the bottom carefully with a dry cloth.\n- Shake/tap the bumper and wheels to see whether they are stuck, and if necessary, remove any hair and debris from them.\n- Restart RoboVac by turning the power switch off and on.",
+    "view_count": 3995,
+    "like_count": 2,
+    "last_published_at": "2022-05-07 04:16:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

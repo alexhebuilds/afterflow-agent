@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000SPgQaAAL",
+  "fetched_at_utc": "2026-09-27T12:11:32.464345+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000SPgQaAAL",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000SPgQaAAL",
+    "content_type": "text/html",
+    "source_sha256": "1c46d1d4f5d044e34c298c8433eb0e33f58a3a68018d02b72649023b641f1759",
+    "source_bytes": 265595,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy LocalSecure System",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000Vk4l9&operationContext=CHATTER&contentId=05Te200000lfxJH",
+    "id": "a08e200000SPgQaAAL"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-41e26ca165d0348cf683",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System Guia do usuário (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036920/en_US/000036920.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-20 06:33:50",
+        "last_published_at": null,
+        "view_count": 11
+      },
+      {
+        "resource_id": "download-ac5d033961a937fbb2c2",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System Guía del Usuario (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036915/en_US/000036915.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-20 06:49:56",
+        "last_published_at": null,
+        "view_count": 14
+      },
+      {
+        "resource_id": "download-f01435d73aba4c7b3425",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System Gebruikersgids (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036918/en_US/000036918.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-20 06:58:36",
+        "last_published_at": null,
+        "view_count": 14
+      },
+      {
+        "resource_id": "download-ac5aaf992da0cbb86eef",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System Guida per L'utente (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036912/en_US/000036912.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-20 07:14:37",
+        "last_published_at": null,
+        "view_count": 27
+      },
+      {
+        "resource_id": "download-6555699076399b8aa731",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System Guide de l'utilisateur (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036914/en_US/000036914.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-20 07:25:22",
+        "last_published_at": null,
+        "view_count": 303
+      },
+      {
+        "resource_id": "download-4fe72589bc58870549b5",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System Benutzerhandbuch (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036917/en_US/000036917.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-20 07:34:39",
+        "last_published_at": null,
+        "view_count": 18
+      },
+      {
+        "resource_id": "download-59558bf836d5d4e1b672",
+        "resource_type": "download",
+        "title": "eufy LocalSecure System دليل المستخدم (E8170)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036937/en_US/000036937.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-21 03:02:13",
+        "last_published_at": null,
+        "view_count": 12
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-2c624232cdd221771294",
+        "resource_type": "article",
+        "article_id": "8",
+        "title": "Eufy Pre-Pairing Feature Guide & Setup Instructions",
+        "url_name": "Eufy-Pre-Pairing-Feature-Guide-Setup-Instructions",
+        "source_url": "https://service.eufy.com/article-description/Eufy-Pre-Pairing-Feature-Guide-Setup-Instructions",
+        "view_count": 1269,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:00:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": []
+  }
+}

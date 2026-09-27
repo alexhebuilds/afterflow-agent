@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-02141810795aab0ec079",
+  "fetched_at_utc": "2026-09-27T12:12:53.694888+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-material-is-the-charging-base-of-the-WetVac-W31-made-of",
+    "resolved_url": "https://service.eufy.com/article-description/What-material-is-the-charging-base-of-the-WetVac-W31-made-of",
+    "content_type": "text/html",
+    "source_sha256": "c23146e757a7b21f5a6292d841f512f80aa37fca1808c0734c7d6f800a5faa6e",
+    "source_bytes": 279266,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3683",
+    "title": "What material is the charging base of the WetVac W31 made of?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The charging base of the WetVac W31 is made of plastics. This is due to the limitation of fire-resistant and flame-retardant materials related to the power supply.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It is certified by the mainstream testing institutions worldwide, including ETL/CE/UL. Please rest assured of its safety and quality. </span></span></span></span></span></span></p>",
+    "content_text": "The charging base of the WetVac W31 is made of plastics. This is due to the limitation of fire-resistant and flame-retardant materials related to the power supply.\nIt is certified by the mainstream testing institutions worldwide, including ETL/CE/UL. Please rest assured of its safety and quality.",
+    "view_count": 875,
+    "like_count": 1,
+    "last_published_at": "2022-05-20 06:03:18",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

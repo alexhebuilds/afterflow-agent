@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-25e16cbd45433fc6878c",
+  "fetched_at_utc": "2026-09-27T12:15:29.365849+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-WetVac-have-fragrance-and-antibacterial-functions",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-WetVac-have-fragrance-and-antibacterial-functions",
+    "content_type": "text/html",
+    "source_sha256": "56f953afafd569c421004b2bf9b6bae4725717e4fb027101abbe4d0dc7a5dbc2",
+    "source_bytes": 283951,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3666",
+    "title": "Does the WetVac have fragrance and antibacterial functions?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Eufy WetVac W31 does not have fragrance and antibacterial functions. However, users can add fragrance to the cleaning solution, or you can put a fragrance stick in the filter section.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">At the same time, users can add the cleaning solution that comes with the WetVac into the clean water tank. The cleaning agent contains antibacterial ingredients, which can easily remove the dirt on the ground, and leave a fragrant smell after cleaning.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need any further assistance, please </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></p>",
+    "content_text": "Eufy WetVac W31 does not have fragrance and antibacterial functions. However, users can add fragrance to the cleaning solution, or you can put a fragrance stick in the filter section.\nAt the same time, users can add the cleaning solution that comes with the WetVac into the clean water tank. The cleaning agent contains antibacterial ingredients, which can easily remove the dirt on the ground, and leave a fragrant smell after cleaning.\nIf you need any further assistance, please contact us.",
+    "view_count": 1148,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:38:57",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

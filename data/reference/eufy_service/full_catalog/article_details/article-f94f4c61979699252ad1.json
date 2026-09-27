@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f94f4c61979699252ad1",
+  "fetched_at_utc": "2026-09-27T12:36:58.461455+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-use-the-panic-alarm-on-eufy-keypad",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-use-the-panic-alarm-on-eufy-keypad",
+    "content_type": "text/html",
+    "source_sha256": "019dc4a82d60d2ad9df8207baca799db438cceb22a867289b7417ff68cab6c2b",
+    "source_bytes": 280566,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10825",
+    "title": "How to use the panic alarm on eufy keypad?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Panic alarm can be used in the case of an emergency. If you have anything urgent, you can press the Panic button and </span></span></span><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">hold it for 3 seconds</span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">, it will scare the intruder and report to other family members. The Panic button is a red button at the top of the keypad.</span></span></span></span></span></span></span><span style=\"display: none;\"> </span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 477px;\"><span style=\"height: 378px;\"><img height=\"378\" src=\"https://lh5.googleusercontent.com/8XZNpiDx5eL9bKZ_qZgXx3PbjOnCRp55u2U8aftV8qWmn-8iNX4m7OEHUBOD68GS8E8VNpvA-aBRlTczR8B7gBc8IQt6ZCpBMUHFeUCf-j4GRxwF-sqji39by038tyjPl19HQf8pG8Qz2dluoq0OstUR5jZXs1SERCES7Zi915rdK4pNQi4CzB47Hdi_tw\" width=\"477\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Once the emergency alarm is triggered, the LED indicator blinks red quickly for 3 seconds, the alarm coming from HomeBase will be heard, and </span></span></span><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">text notifications</span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> will be sent to you/the administrator via the eufy App and email. </span></span></span></span></span></span></span><span style=\"display: none;\"> </span></p>\n<p><br> </p>",
+    "content_text": "The Panic alarm can be used in the case of an emergency. If you have anything urgent, you can press the Panic button and hold it for 3 seconds, it will scare the intruder and report to other family members. The Panic button is a red button at the top of the keypad.\nOnce the emergency alarm is triggered, the LED indicator blinks red quickly for 3 seconds, the alarm coming from HomeBase will be heard, and text notifications will be sent to you/the administrator via the eufy App and email.",
+    "view_count": 7013,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 06:22:15",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

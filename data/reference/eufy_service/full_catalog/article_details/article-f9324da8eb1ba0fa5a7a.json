@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f9324da8eb1ba0fa5a7a",
+  "fetched_at_utc": "2026-09-27T12:36:58.006171+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-do-I-not-see-timestamps-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/Why-do-I-not-see-timestamps-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "cd96786d9765b2d392782b7b23ef5241c1648e2f2aa81728a6da5eec1780faf2",
+    "source_bytes": 288515,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10977",
+    "title": "Why do I not see timestamps on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">By default, HomeKit disables timestamps. You can enable it on Eufy App. </span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 11pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: Arial;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 324px;\"><span style=\"height: 638px;\"><img height=\"638\" src=\"https://lh5.googleusercontent.com/_iSSgs1QuZCysH1UMb7sJSTFt5_g3ETxwOCtrptP1mHaoyhiUshWzMlg862B_C2hyVCVHjFZ4_Ph3-J02UEP7BoSH0YS0SENmOh-y8kCau5GKm93EoA9SQcmjdofNN4HhA-mawFQaPOJM6u8venWIIUaGujR53yr5C9HGzLG9QaSgjxKaL-iBWvSDSZZWQ\" width=\"324\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "By default, HomeKit disables timestamps. You can enable it on Eufy App.",
+    "view_count": 2993,
+    "like_count": 1,
+    "last_published_at": "2024-12-25 09:05:35",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

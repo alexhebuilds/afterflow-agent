@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-77ac7d024218f4f32ef1",
+  "fetched_at_utc": "2026-09-27T12:23:12.660753+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-order-the-right-cleaning-tool",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-order-the-right-cleaning-tool",
+    "content_type": "text/html",
+    "source_sha256": "f10a5e98f2f5da0534afa40c24fd26b53d20423536118793cb2ef03e83d8621a",
+    "source_bytes": 292768,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3067",
+    "title": "How to order the right cleaning tool?",
+    "content_html": "<span style=\"font-size: 16px;\">As for how to choose the correct accessory for your model, please follow the below steps.<br><br>1. Please check the model of your RoboVac on the bottom of the machine.<br>2. Choose the correct cleaning tool for your RoboVac model:<br><br>For RoboVac 11,11C,11S,11S PLUS,11S MAX,12,15C,15C MAX,15T,25C,30,30C ,30C MAX,G10 Hybrid,G20,G20 Hybrid,G30,G30 Edge,G30 Hybrid, G32 Pro: https://us.eufylife.com/collections/robovac-accessory/products/t2108111-94<br><br>For RoboVac L70 Hybrid: https://us.eufylife.com/collections/robovac-accessory/products/t2190121-91<br><br>For RoboVac G40, G40 Hybrid, G35+, G40+, G40 Hybrid+, X8, and X8 Hybrid: https://us.eufy.com/products/t2261111-94<br><br>If need further assistance, please <a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">email eufy support</a>.</span>",
+    "content_text": "As for how to choose the correct accessory for your model, please follow the below steps.\n1. Please check the model of your RoboVac on the bottom of the machine.\n2. Choose the correct cleaning tool for your RoboVac model:\nFor RoboVac 11,11C,11S,11S PLUS,11S MAX,12,15C,15C MAX,15T,25C,30,30C ,30C MAX,G10 Hybrid,G20,G20 Hybrid,G30,G30 Edge,G30 Hybrid, G32 Pro: https://us.eufylife.com/collections/robovac-accessory/products/t2108111-94\nFor RoboVac L70 Hybrid: https://us.eufylife.com/collections/robovac-accessory/products/t2190121-91\nFor RoboVac G40, G40 Hybrid, G35+, G40+, G40 Hybrid+, X8, and X8 Hybrid: https://us.eufy.com/products/t2261111-94\nIf need further assistance, please email eufy support.",
+    "view_count": 1213,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 02:34:06",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

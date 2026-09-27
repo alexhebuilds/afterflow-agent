@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ab9828ca390581b72629",
+  "fetched_at_utc": "2026-09-27T12:27:58.764251+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Panels",
+    "resolved_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Panels",
+    "content_type": "text/html",
+    "source_sha256": "ad121b7a89fc408a554d60a6af3ff4638ac6489c2929134d86af2efbe05125ab",
+    "source_bytes": 260972,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1100",
+    "title": "Floodlight Cam E30: Panels",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Are the Floodlight Cam E30&#39;s floodlight panels replaceable?</span></strong></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">No. The floodlight panels are not replaceable. However, they have a long, durable lifespan of over 100,000 hours.</span></p>\n</li></ul>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Can I adjust the tightness of the floodlight panels?</span></strong></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;text-wrap-mode: nowrap;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;text-wrap-mode: wrap;\">No. The floodlight panels are reinforced during production to ensure stability and wind resistance.</span></p>\n</li></ul>\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Floodlight Cam E30, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong> </p>",
+    "content_text": "Are the Floodlight Cam E30's floodlight panels replaceable?\nNo. The floodlight panels are not replaceable. However, they have a long, durable lifespan of over 100,000 hours.\nCan I adjust the tightness of the floodlight panels?\nNo. The floodlight panels are reinforced during production to ensure stability and wind resistance.\nIf you have any other questions regarding the Floodlight Cam E30, please don't hesitate to contact us for further assistance.",
+    "view_count": 1450,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:14",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

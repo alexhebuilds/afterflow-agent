@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-54006483f014c53f76d8",
+  "fetched_at_utc": "2026-09-27T12:19:51.759333+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-your-E25-E28-RoboVac-s-Wi-Fi-show-an-unsecured-network-during-the-setup-process",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-your-E25-E28-RoboVac-s-Wi-Fi-show-an-unsecured-network-during-the-setup-process",
+    "content_type": "text/html",
+    "source_sha256": "11772d27f1e4bb1564a983de8a792a9e31c007bd7f5c8a4bbb3ddb231d649622",
+    "source_bytes": 290448,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "775",
+    "title": "Why does your E25/E28 RoboVac’s Wi-Fi show an “unsecured network” during the setup process?",
+    "content_html": "<div>\n<div class=\"ace-line ace-line old-record-id-P4TBde4L4owngzxv5JZcoDRRnl8\">Before your E25/E28 connects to a router (your local WiFi network), it broadcasts with its WiFi indicator flashing white slowly (meaning it is ready to be connected), so it can be searched and connected by nearby devices. As a kind reminder, the eufy RoboVac E25/E28 model does not have a separate WiFi indicator light; therefore, when the RoboVac is broadcasting its WiFi signal, the two buttons on the top panel of the E25/E28 RoboVac will flash white.</div>\n<div class=\"ace-line ace-line old-record-id-K9PkdD8o2o5foyxPuCzclTKRned\"> </div>\n<div class=\"ace-line ace-line old-record-id-XhcAdJa7BoyTBRxC7gncvtexnJh\">When iOS devices connect to any WiFi without a password (like public WiFi without a password), it shows an “unsecured network”. Similarly, eufy RoboVac’s WiFi does not have a password, so it shows an “unsecured network”.</div>\n<div class=\"ace-line ace-line old-record-id-OPBtdH4bboMhzsxZ9zUcP9CrnIc\"> </div>\n<div class=\"ace-line ace-line old-record-id-Ojr8dTXKZoqLMFxsz2Dck5rVnVd\">Please note that eufy RoboVac’s WiFi can only be connected to one WiFi network. After your RoboVac is successfully connected to your home network, it will no longer exist in your WiFi list.</div>\n<div class=\"ace-line ace-line old-record-id-H3LRdovHroUJ7dx0v19c2wUBnEb\"> </div>\n<div class=\"ace-line ace-line old-record-id-GsptdhimdoDiBLx4Yg0cVCDanFN\">If you have other concerns, please feel free to contact<a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"> us</a>.</div>\n</div>",
+    "content_text": "Before your E25/E28 connects to a router (your local WiFi network), it broadcasts with its WiFi indicator flashing white slowly (meaning it is ready to be connected), so it can be searched and connected by nearby devices. As a kind reminder, the eufy RoboVac E25/E28 model does not have a separate WiFi indicator light; therefore, when the RoboVac is broadcasting its WiFi signal, the two buttons on the top panel of the E25/E28 RoboVac will flash white.\nWhen iOS devices connect to any WiFi without a password (like public WiFi without a password), it shows an “unsecured network”. Similarly, eufy RoboVac’s WiFi does not have a password, so it shows an “unsecured network”.\nPlease note that eufy RoboVac’s WiFi can only be connected to one WiFi network. After your RoboVac is successfully connected to your home network, it will no longer exist in your WiFi list.\nIf you have other concerns, please feel free to contact us.",
+    "view_count": 652,
+    "like_count": 1,
+    "last_published_at": "2025-05-16 02:42:19",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,616 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000S488XAAR",
+  "fetched_at_utc": "2026-09-27T12:11:32.908885+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000S488XAAR",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000S488XAAR",
+    "content_type": "text/html",
+    "source_sha256": "a03ad9e648ec5d1f5eb9e112cc6dae7c32808e036289ab51fec7caf9fdc3d921",
+    "source_bytes": 303457,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Robot Lawn Mower C15",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000RrrgD&operationContext=CHATTER&contentId=05Te200000fuQLa",
+    "id": "a08e200000S488XAAR"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-09a3ed76496853919c85",
+        "resource_type": "download",
+        "title": "eufy Robot Lawn Mower C15 User Guide (T280B)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036321/en_US/000036321.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-06-05 07:20:29",
+        "last_published_at": null,
+        "view_count": 185
+      },
+      {
+        "resource_id": "download-a5ef8231741b9f82003a",
+        "resource_type": "download",
+        "title": "【T280B】【eufy Robot Lawn Mower C15】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000038406/en_US/000038406.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-16 01:44:24",
+        "last_published_at": null,
+        "view_count": 2
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-718127812c05853f0bec",
+        "resource_type": "article",
+        "article_id": "274",
+        "title": "What should customers confirm before purchasing to ensure optimal performance?",
+        "url_name": "What-should-customers-confirm-before-purchasing-to-ensure-optimal-performance",
+        "source_url": "https://service.eufy.com/article-description/What-should-customers-confirm-before-purchasing-to-ensure-optimal-performance",
+        "view_count": 112,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:34:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1c6c0bb2c7ecdc3be8e1",
+        "resource_type": "article",
+        "article_id": "272",
+        "title": "What should customers prepare before mowing to ensure proper usage of the Robot Lawn Mower?",
+        "url_name": "What-should-customers-prepare-before-mowing-to-ensure-proper-usage-of-the-Robot-Lawn-Mower",
+        "source_url": "https://service.eufy.com/article-description/What-should-customers-prepare-before-mowing-to-ensure-proper-usage-of-the-Robot-Lawn-Mower",
+        "view_count": 217,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:36:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9e6a72557ada15d02001",
+        "resource_type": "article",
+        "article_id": "262",
+        "title": "What is the proper method to place the base station for the Robot Lawn Mower?",
+        "url_name": "What-is-the-proper-method-to-place-the-base-station-for-the-Robot-Lawn-Mower",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-proper-method-to-place-the-base-station-for-the-Robot-Lawn-Mower",
+        "view_count": 2409,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:42:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Appliances_Others_PDT",
+            "category_label": "website > Eufy_External_Appliances_Others_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bba58959c32abe688d9c",
+        "resource_type": "article",
+        "article_id": "264",
+        "title": "Can the Robot Lawn Mower be used in rainy weather or during thunderstorms?",
+        "url_name": "Can-the-Robot-Lawn-Mower-be-used-in-rainy-weather-or-during-thunderstorms",
+        "source_url": "https://service.eufy.com/article-description/Can-the-Robot-Lawn-Mower-be-used-in-rainy-weather-or-during-thunderstorms",
+        "view_count": 1141,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:44:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Appliances_Others_PDT",
+            "category_label": "website > Eufy_External_Appliances_Others_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4be84111a613654b3624",
+        "resource_type": "article",
+        "article_id": "263",
+        "title": "What should I pay attention to when using the Robot Lawn Mower for the first time?",
+        "url_name": "What-should-I-pay-attention-to-when-using-the-Robot-Lawn-Mower-for-the-first-time",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-pay-attention-to-when-using-the-Robot-Lawn-Mower-for-the-first-time",
+        "view_count": 1231,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:46:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Appliances_Others_PDT",
+            "category_label": "website > Eufy_External_Appliances_Others_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8b496bf96bbcc9e5ac11",
+        "resource_type": "article",
+        "article_id": "268",
+        "title": "What tips should users follow while using the Robot Lawn Mower?",
+        "url_name": "What-tips-should-users-follow-while-using-the-Robot-Lawn-Mower",
+        "source_url": "https://service.eufy.com/article-description/What-tips-should-users-follow-while-using-the-Robot-Lawn-Mower",
+        "view_count": 262,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:52:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-303c8bd55875dda24089",
+        "resource_type": "article",
+        "article_id": "273",
+        "title": "What Information Does Eufy Need to Help Solve Your Robot Lawn Mower Issue?",
+        "url_name": "What-Information-Does-Eufy-Need-to-Help-Solve-Your-Robot-Lawn-Mower-Issue",
+        "source_url": "https://service.eufy.com/article-description/What-Information-Does-Eufy-Need-to-Help-Solve-Your-Robot-Lawn-Mower-Issue",
+        "view_count": 180,
+        "like_count": 1,
+        "last_published_at": "2026-05-26 06:10:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3635a91e3da857f7847f",
+        "resource_type": "article",
+        "article_id": "271",
+        "title": "Why Does My Robot Lawn Mower C15 Go Into Areas It Should Avoid?",
+        "url_name": "Why-Does-My-Robot-Lawn-Mower-C15-Go-Into-Areas-It-Should-Avoid",
+        "source_url": "https://service.eufy.com/article-description/Why-Does-My-Robot-Lawn-Mower-C15-Go-Into-Areas-It-Should-Avoid",
+        "view_count": 223,
+        "like_count": 1,
+        "last_published_at": "2026-06-01 06:33:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-768b84ef05f655d57fe2",
+        "resource_type": "article",
+        "article_id": "265",
+        "title": "Welcome to the eufy Family! Your brand-new C15 Robotic Lawn Mower is ready to serve you",
+        "url_name": "Welcome-to-the-eufy-Family-Your-brand-new-C15-Robotic-Lawn-Mower-is-ready-to-serve-you",
+        "source_url": "https://service.eufy.com/article-description/Welcome-to-the-eufy-Family-Your-brand-new-C15-Robotic-Lawn-Mower-is-ready-to-serve-you",
+        "view_count": 327,
+        "like_count": 1,
+        "last_published_at": "2026-06-01 06:38:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ea5b27556fbb134def2c",
+        "resource_type": "article",
+        "article_id": "266",
+        "title": "Why Is My Robot Lawn Mower C15 Map Inaccurate or Showing Large Boundary Deviations?",
+        "url_name": "Why-Is-My-Robot-Lawn-Mower-C15-Map-Inaccurate-or-Showing-Large-Boundary-Deviations",
+        "source_url": "https://service.eufy.com/article-description/Why-Is-My-Robot-Lawn-Mower-C15-Map-Inaccurate-or-Showing-Large-Boundary-Deviations",
+        "view_count": 314,
+        "like_count": 1,
+        "last_published_at": "2026-06-01 08:55:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d8d1790737d57ac4fe91",
+        "resource_type": "article",
+        "article_id": "270",
+        "title": "Why Does My Robot Lawn Mower C15 Miss Certain Areas During Mowing?",
+        "url_name": "Why-Does-My-Robot-Lawn-Mower-C15-Miss-Certain-Areas-During-Mowing",
+        "source_url": "https://service.eufy.com/article-description/Why-Does-My-Robot-Lawn-Mower-C15-Miss-Certain-Areas-During-Mowing",
+        "view_count": 227,
+        "like_count": 1,
+        "last_published_at": "2026-06-01 08:58:20",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f747870ae666c39b589f",
+        "resource_type": "article",
+        "article_id": "269",
+        "title": "Why Does My Robot Lawn Mower C15 Get Stuck?",
+        "url_name": "Why-Does-My-Robot-Lawn-Mower-C15-Get-Stuck",
+        "source_url": "https://service.eufy.com/article-description/Why-Does-My-Robot-Lawn-Mower-C15-Get-Stuck",
+        "view_count": 229,
+        "like_count": 1,
+        "last_published_at": "2026-06-01 08:59:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8acc23987b8960d83c44",
+        "resource_type": "article",
+        "article_id": "267",
+        "title": "Why Does My Robot Lawn Mower C15 Fail to Complete Mapping?",
+        "url_name": "Why-Does-My-Robot-Lawn-Mower-C15-Fail-to-Complete-Mapping",
+        "source_url": "https://service.eufy.com/article-description/Why-Does-My-Robot-Lawn-Mower-C15-Fail-to-Complete-Mapping",
+        "view_count": 286,
+        "like_count": 1,
+        "last_published_at": "2026-06-05 06:33:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3a1dfb05d7257530e634",
+        "resource_type": "article",
+        "article_id": "275",
+        "title": "What should I do if my C15 Robot Lawn Mower has a failure?",
+        "url_name": "What-should-I-do-if-my-C15-Robot-Lawn-Mower-has-a-failure-new",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-C15-Robot-Lawn-Mower-has-a-failure-new",
+        "view_count": 108,
+        "like_count": 1,
+        "last_published_at": "2026-06-05 07:16:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-07af958c9b664c5ca9af",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 Garage Installation",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-Garage-Installation",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-Garage-Installation",
+        "video_url": "https://www.youtube.com/embed/ktlLR8TwVNI?si=HiWduPyFyejBfF_G",
+        "thumbnail_url": "https://img.youtube.com/vi/ktlLR8TwVNI/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 125,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-8ec3ea396e921dd146b4",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 Before Unboxing, Unboxing, and Quick Start Guide",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-Before-Unboxing-Unboxing-and-Quick-Start-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-Before-Unboxing-Unboxing-and-Quick-Start-Guide",
+        "video_url": "https://www.youtube.com/embed/WTE4v5DGZa8?si=9rz7SqABESrCWcvT",
+        "thumbnail_url": "https://img.youtube.com/vi/WTE4v5DGZa8/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 92,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-402baef4e1eeccb7ebd6",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 Cleaning and Maintaining Accessories",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-Cleaning-and-Maintaining-Accessories",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-Cleaning-and-Maintaining-Accessories",
+        "video_url": "https://www.youtube.com/embed/03AOzE0auH0?si=E6ftzBK2nrH_r_Na",
+        "thumbnail_url": "https://img.youtube.com/vi/03AOzE0auH0/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 88,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-71d2e6a41edfa9c2c6df",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 4G Module Installation and Anti-Theft Function",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-4G-Module-Installation-and-Anti-Theft-Function",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-4G-Module-Installation-and-Anti-Theft-Function",
+        "video_url": "https://www.youtube.com/embed/wzeujxF1evA?si=HklcWrNqHDW9QRXi",
+        "thumbnail_url": "https://img.youtube.com/vi/wzeujxF1evA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 141,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-5fc3e30417469e4e3379",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 Troubleshooting Guide",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-Troubleshooting-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-Troubleshooting-Guide",
+        "video_url": "https://www.youtube.com/embed/M-vg5j7vosU?si=6i9nU9ceEetZzjPJ",
+        "thumbnail_url": "https://img.youtube.com/vi/M-vg5j7vosU/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 103,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-50c1006a0f0f8b176e24",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 Series Wi-Fi Connection Tutorial (iOS / Android)",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-Series-Wi-Fi-Connection-Tutorial-iOS-Android",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-Series-Wi-Fi-Connection-Tutorial-iOS-Android",
+        "video_url": "https://www.youtube.com/embed/VOlH-QWkjpI?si=sSpeO3VU_yk7nh3_",
+        "thumbnail_url": "https://img.youtube.com/vi/VOlH-QWkjpI/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 141,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Connection",
+            "category_label": "app > EufyHome_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-a044340c6996d5c0342e",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 How to Control Your Device via the eufy App",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-How-to-Control-Your-Device-via-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-How-to-Control-Your-Device-via-the-eufy-App",
+        "video_url": "https://www.youtube.com/embed/_EdovxM1P6o?si=SctWr-plgOVpj7uk",
+        "thumbnail_url": "https://img.youtube.com/vi/_EdovxM1P6o/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 113,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-9578a67b381d0bab1e92",
+        "resource_type": "video",
+        "title": "eufy Robot Lawn Mower C15 Multi-Zone Pathway Setup",
+        "url_name": "eufy-Robot-Lawn-Mower-C15-Multi-Zone-Pathway-Setup",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Lawn-Mower-C15-Multi-Zone-Pathway-Setup",
+        "video_url": "https://www.youtube.com/embed/iyt8XoWTTEA?si=sTbNbOuutuaBPN_w",
+        "thumbnail_url": "https://img.youtube.com/vi/iyt8XoWTTEA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 132,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

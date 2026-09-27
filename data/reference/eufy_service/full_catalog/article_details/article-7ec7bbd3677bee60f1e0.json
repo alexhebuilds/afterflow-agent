@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7ec7bbd3677bee60f1e0",
+  "fetched_at_utc": "2026-09-27T12:23:48.810202+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Are-eufy-smart-locks-safe",
+    "resolved_url": "https://service.eufy.com/article-description/Are-eufy-smart-locks-safe",
+    "content_type": "text/html",
+    "source_sha256": "80947c19f7414bf619cb99abec8cd1aa26f68c3ca3d8e146bde30ef2831fe875",
+    "source_bytes": 279974,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4217",
+    "title": "Are eufy smart locks safe?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Smart Lock stores your fingerprint or passcode data <b>locally </b>rather than on the cloud to keep your personal information safe and private. A <b>bank-grade AES128 encryption chip</b> keeps your fingerprint and in-app data private.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "Yes.\nSmart Lock stores your fingerprint or passcode data locally rather than on the cloud to keep your personal information safe and private. A bank-grade AES128 encryption chip keeps your fingerprint and in-app data private.",
+    "view_count": 1987,
+    "like_count": 1,
+    "last_published_at": "2021-11-08 08:17:58",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

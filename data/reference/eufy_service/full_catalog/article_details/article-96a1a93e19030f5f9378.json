@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-96a1a93e19030f5f9378",
+  "fetched_at_utc": "2026-09-27T12:25:53.604023+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-screen-resolution-of-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-screen-resolution-of-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "15926b077df3cf92cc75bf9130e8da84da4f16ac97ef11e1f74a4e4ecb7cdd8e",
+    "source_bytes": 261743,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1736",
+    "title": "What is the screen resolution of the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Smart Display E10 has a screen resolution of 720p.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The Smart Display E10 has a screen resolution of 720p.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1099,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 04:11:26",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

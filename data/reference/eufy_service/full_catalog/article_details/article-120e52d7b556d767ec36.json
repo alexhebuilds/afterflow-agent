@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-120e52d7b556d767ec36",
+  "fetched_at_utc": "2026-09-27T12:14:13.632396+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Smart-Safe-support-Google-Voice-Assistant",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Smart-Safe-support-Google-Voice-Assistant",
+    "content_type": "text/html",
+    "source_sha256": "b07adf68310d912e9c75b77238e800331ed7e70216dac7dcc0473868b3c64e57",
+    "source_bytes": 260971,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3615",
+    "title": "Does eufy Smart Safe support Google Voice Assistant?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Currently, eufy Smart Safe does not work with Google Voice Assistant.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding eufy Smart Safe’s compatibility with Google Voice Assistant, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. Currently, eufy Smart Safe does not work with Google Voice Assistant.\nIf you have further questions regarding eufy Smart Safe’s compatibility with Google Voice Assistant, please contact us for assistance.",
+    "view_count": 528,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 17:39:24",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

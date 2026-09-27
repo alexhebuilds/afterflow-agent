@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-585579aed1c5241bcec5",
+  "fetched_at_utc": "2026-09-27T12:20:18.227589+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-there-a-percentage-on-the-app-to-show-the-remaining-power-of-the-RoboVac",
+    "resolved_url": "https://service.eufy.com/article-description/Is-there-a-percentage-on-the-app-to-show-the-remaining-power-of-the-RoboVac",
+    "content_type": "text/html",
+    "source_sha256": "47dce96e144f657a1234ef1e2d61676076a0a964945e1f490b79c5f7950f3733",
+    "source_bytes": 292980,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1214",
+    "title": "Is there a percentage on the app to show the remaining power of the RoboVac?",
+    "content_html": "<span style=\"font-size: 16px;\">For <a href=\"https://support.eufylife.com/s/article/Which-RoboVac-models-support-WiFi-app\" target=\"_blank\">WiFi RoboVacs</a>, you can see the estimated battery level on the app.<br> </span>\n<div style=\"text-align: center;\"><span style=\"font-size: 16px;\">For example:</span></div>\n\n<div style=\"text-align: center;\"><span style=\"font-size: 16px;\"><img alt=\"image.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0J1000000PQil&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000Rd7t\" style=\"width: 224px;height: 65px;\"></img></span><br> </div>\n<span style=\"font-size: 16px;\"> To have the real-time percentage indication, the vacuum would need to send data all the time, which consumes some power. Also, the RoboVac&#39;s WiFi connection might be inconsistent, so the remaining power indication might be inaccurate. </span>",
+    "content_text": "For WiFi RoboVacs, you can see the estimated battery level on the app.\nFor example:\nTo have the real-time percentage indication, the vacuum would need to send data all the time, which consumes some power. Also, the RoboVac's WiFi connection might be inconsistent, so the remaining power indication might be inaccurate.",
+    "view_count": 9515,
+    "like_count": 1,
+    "last_published_at": "2024-10-08 07:20:21",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

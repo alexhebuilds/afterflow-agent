@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f72b71f2cf7221d17e8e",
+  "fetched_at_utc": "2026-09-27T12:36:42.415779+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-security-cameras-can-you-have-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-security-cameras-can-you-have-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "0b91d92b93d5c7377404a80c73b747d57ed19ec0a9769f4b47f92fba9abd1f2c",
+    "source_bytes": 290067,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3742",
+    "title": "How many security cameras can you have on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">We have two series that can work with HomeKit: eufyCam 2 Series and Indoor Cam 2K Series. </span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For eufyCam 2 Series, a HomeBase must work as a bridge and can only <strong>add up to four eufyCams </strong>under the Home App at the same time. If you have more than four eufyCams, to get around this, you can <strong>prepare two HomeBase</strong> so as to connect with more than four eufyCams. </span></span></span></span></span></span></span></p>\n<p><span style=\"font-size: 16px;\"> </span></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For Indoor Cams, there is <strong>no limit on setting up indoor cams</strong> when you only live stream the indoor cams. If you want to record videos, you need a 200GB iCloud storage plan to support one indoor cam and a 2TB storage plan to support up to <strong>five indoor cams</strong>.</span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "We have two series that can work with HomeKit: eufyCam 2 Series and Indoor Cam 2K Series.\nFor eufyCam 2 Series, a HomeBase must work as a bridge and can only add up to four eufyCams under the Home App at the same time. If you have more than four eufyCams, to get around this, you can prepare two HomeBase so as to connect with more than four eufyCams.\nFor Indoor Cams, there is no limit on setting up indoor cams when you only live stream the indoor cams. If you want to record videos, you need a 200GB iCloud storage plan to support one indoor cam and a 2TB storage plan to support up to five indoor cams.",
+    "view_count": 30381,
+    "like_count": 1,
+    "last_published_at": "2026-07-16 06:36:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

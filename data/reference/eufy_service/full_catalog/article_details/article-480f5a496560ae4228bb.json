@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-480f5a496560ae4228bb",
+  "fetched_at_utc": "2026-09-27T12:18:47.492042+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-does-it-mean-if-the-camera-s-LED-light-is-constantly-on-or-flashing",
+    "resolved_url": "https://service.eufy.com/article-description/What-does-it-mean-if-the-camera-s-LED-light-is-constantly-on-or-flashing",
+    "content_type": "text/html",
+    "source_sha256": "acee11c09da2aec8c5b4df746a8936c1ca6426023c0d4b515b506147ce7f69c1",
+    "source_bytes": 264723,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "409",
+    "title": "What does it mean if the camera’s LED light is constantly on or flashing?",
+    "content_html": "<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;\"><strong><span style=\"font-size: 12pt;\">Red light flashing: The camera has not yet connected to the monitor or the app.</span></strong></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;\">White light flashing: The camera is currently connecting.</span></strong></p>\n</li></ul>\n<p><br><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Red light flashing: The camera has not yet connected to the monitor or the app.\nWhite light flashing: The camera is currently connecting.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1732,
+    "like_count": 1,
+    "last_published_at": "2025-12-16 01:42:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

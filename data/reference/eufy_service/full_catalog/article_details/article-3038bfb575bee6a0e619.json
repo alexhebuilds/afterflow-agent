@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3038bfb575bee6a0e619",
+  "fetched_at_utc": "2026-09-27T12:16:24.919210+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/My-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-tends-to-shift-or-fall-off-during-activities",
+    "resolved_url": "https://service.eufy.com/article-description/My-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-tends-to-shift-or-fall-off-during-activities",
+    "content_type": "text/html",
+    "source_sha256": "6d5bff966571ef519ff3e3c609d54697c6099f5ad605394cb901288b250456da",
+    "source_bytes": 89585,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "119",
+    "title": "My Wearable Breast Pump S2(T600P)/S2 Pro(T600P+T60A0) tends to shift or fall off during activities.",
+    "content_html": "<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Use a full-coverage nursing bra with a flap to create a tight seal between your breasts and the flange.</span></p>\n<p><strong style=\"font-weight: normal;\"> </strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Also,the breast pump should be firmly against your breast with the nipple centered in the flange tunnel.</span></p>\n<p><strong style=\"font-weight: normal;\"><br><br><br><br></strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you have any other questions, please don&#39;t hesitate to contact </span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></p>",
+    "content_text": "Use a full-coverage nursing bra with a flap to create a tight seal between your breasts and the flange.\nAlso,the breast pump should be firmly against your breast with the nipple centered in the flange tunnel.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 301,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 02:53:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

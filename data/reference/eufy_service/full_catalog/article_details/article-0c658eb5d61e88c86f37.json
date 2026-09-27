@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0c658eb5d61e88c86f37",
+  "fetched_at_utc": "2026-09-27T12:13:41.892521+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-E25-E28-robot-leaves-water-stains-after-mopping",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-E25-E28-robot-leaves-water-stains-after-mopping",
+    "content_type": "text/html",
+    "source_sha256": "56b90e626d928065ea307ae140cff2d41e0d84dc1c37e77ed9333a6af0f9c426",
+    "source_bytes": 290456,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "748",
+    "title": "What should I do if my E25/E28 robot leaves water stains after mopping?",
+    "content_html": "<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If your E25/E28 robot is leaving water stains after mopping, please try the following troubleshooting steps:</span></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Be aware that setting the water level to &quot;Low&quot; in the eufy app while mopping may lead to inconsistent wetting on uneven surfaces. It is recommended to select a suitable water level based on the specific type of flooring.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;\">If you notice uneven water streaks or missed areas while mopping, please start a self-cleaning and self-drying cycle for the roller mop using the eufy app. For future mopping tasks, it is recommended to increase the water level setting to a higher level.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E25/E28 robot, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "If your E25/E28 robot is leaving water stains after mopping, please try the following troubleshooting steps:\nBe aware that setting the water level to \"Low\" in the eufy app while mopping may lead to inconsistent wetting on uneven surfaces. It is recommended to select a suitable water level based on the specific type of flooring.\nIf you notice uneven water streaks or missed areas while mopping, please start a self-cleaning and self-drying cycle for the roller mop using the eufy app. For future mopping tasks, it is recommended to increase the water level setting to a higher level.\nIf you have any other questions about the E25/E28 robot, please don't hesitate to contact us for further assistance.",
+    "view_count": 2396,
+    "like_count": 1,
+    "last_published_at": "2025-06-16 09:50:27",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

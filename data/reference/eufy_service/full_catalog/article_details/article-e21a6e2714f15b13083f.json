@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e21a6e2714f15b13083f",
+  "fetched_at_utc": "2026-09-27T12:34:47.155766+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Understanding-and-Using-the-Video-Retrieval-Feature-for-Disconnected-Devices",
+    "resolved_url": "https://service.eufy.com/article-description/Understanding-and-Using-the-Video-Retrieval-Feature-for-Disconnected-Devices",
+    "content_type": "text/html",
+    "source_sha256": "8c7eaf558fec72023a8582d879d53c4f637f163ae74046d4c6c7bbc6f26f8bde",
+    "source_bytes": 283583,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3280",
+    "title": "Understanding and Using the Video Retrieval Feature for Disconnected Devices",
+    "content_html": "<span style=\"font-size: 16px;\"><b>What are the Disconnected Devices?</b><br>Disconnected devices refer to devices that are no longer connected to your eufy account for various reasons. This may occur under the following circumstances:<br><br>a. Your device has been stolen.<br>b. Your device has been reset.<br>c. Your device has been unlinked from your account.<br>d. You have manually removed the device from your account.<br>In these cases, the videos stored in your HomeBase may not be directly accessible.<br><br><b>How to Retrieve Videos of Disconnected Devices?</b><br>We provide a video retrieval feature to help you access the videos stored in your HomeBase even if your device is disconnected. Here&#39;s how you can use this feature:<br><br>a. Go to the &#39;Event&#39; page on your app.<br>b. Enter the filter option.<br>c. Select the &#39;Disconnected Devices&#39; option. The &#39;Event&#39; page will automatically filter and display the videos related to the disconnected devices.<br>d. Click on the video to view. You can replay, download, delete, or favorite the video.<br>Please note that the &#39;favorite&#39; function is only supported by HomeBase 3.<br>We hope this feature will help you maintain access to your important videos even in unfortunate circumstances. If you have any more questions or need further assistance, feel free to reach out to us team.</span>",
+    "content_text": "What are the Disconnected Devices?\nDisconnected devices refer to devices that are no longer connected to your eufy account for various reasons. This may occur under the following circumstances:\na. Your device has been stolen.\nb. Your device has been reset.\nc. Your device has been unlinked from your account.\nd. You have manually removed the device from your account.\nIn these cases, the videos stored in your HomeBase may not be directly accessible.\nHow to Retrieve Videos of Disconnected Devices?\nWe provide a video retrieval feature to help you access the videos stored in your HomeBase even if your device is disconnected. Here's how you can use this feature:\na. Go to the 'Event' page on your app.\nb. Enter the filter option.\nc. Select the 'Disconnected Devices' option. The 'Event' page will automatically filter and display the videos related to the disconnected devices.\nd. Click on the video to view. You can replay, download, delete, or favorite the video.\nPlease note that the 'favorite' function is only supported by HomeBase 3.\nWe hope this feature will help you maintain access to your important videos even in unfortunate circumstances. If you have any more questions or need further assistance, feel free to reach out to us team.",
+    "view_count": 7037,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 09:13:04",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

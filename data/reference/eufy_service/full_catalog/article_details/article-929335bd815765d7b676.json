@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-929335bd815765d7b676",
+  "fetched_at_utc": "2026-09-27T12:25:31.470124+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-expected-battery-life-of-the-eufyCam-S3-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-expected-battery-life-of-the-eufyCam-S3-Pro",
+    "content_type": "text/html",
+    "source_sha256": "4362ba0f78f076c691673f3365e2bd5556c5053857e079412c18978803f8588c",
+    "source_bytes": 277916,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1338",
+    "title": "What is the expected battery life of the eufyCam S3 Pro?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that the expected battery life of the eufyCam S3 Pro is 365 days per charge, based on a daily recording time of 300 seconds.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Note: Battery life varies and depends on the number of times motion is detected, recording time duration, environmental temperatures, etc.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the eufyCam S3 Pro, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Please note that the expected battery life of the eufyCam S3 Pro is 365 days per charge, based on a daily recording time of 300 seconds.\nNote: Battery life varies and depends on the number of times motion is detected, recording time duration, environmental temperatures, etc.\nIf you have any other questions regarding the eufyCam S3 Pro, please don't hesitate to contact us for further assistance.",
+    "view_count": 5912,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

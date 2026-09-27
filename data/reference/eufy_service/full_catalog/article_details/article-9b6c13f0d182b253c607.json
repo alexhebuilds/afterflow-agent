@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9b6c13f0d182b253c607",
+  "fetched_at_utc": "2026-09-27T12:26:21.154807+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-E25-E28-robot-is-repeating-cleaning-tasks-or-overlapping-its-cleaning-paths",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-E25-E28-robot-is-repeating-cleaning-tasks-or-overlapping-its-cleaning-paths",
+    "content_type": "text/html",
+    "source_sha256": "360aaba9868319ab1c4fac7097e587b7a16e051849f19579cdfd3d3b03ea3a51",
+    "source_bytes": 292561,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "762",
+    "title": "What should I do if my E25/E28 robot is repeating cleaning tasks or overlapping its cleaning paths?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If your E25/E28 robot is repeating cleaning tasks or overlapping its cleaning paths, please try the following troubleshooting steps:</span></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Please check if the &quot;Stain Cleaning&quot; feature is enabled. When this feature is activated, the E25/E28 robot will perform a double-cycle deep cleaning procedure upon sensing floor stains such as coffee spills.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">If the E25/E28 robot performs localized cleaning again in a room that has previously been cleaned, it is likely because the &quot;Re-sweep Logic&quot; feature has been activated. The E25/E28 robot automatically detects areas that were not completely cleaned in the previous cycle and returns to perform additional cleaning in those spots.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;\">Recurring cleaning paths observed near obstacles may stem from the E25/E28 robot&#39;s obstacle avoidance mechanism.</span></p>\n</li></ul>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E25/E28 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "If your E25/E28 robot is repeating cleaning tasks or overlapping its cleaning paths, please try the following troubleshooting steps:\nPlease check if the \"Stain Cleaning\" feature is enabled. When this feature is activated, the E25/E28 robot will perform a double-cycle deep cleaning procedure upon sensing floor stains such as coffee spills.\nIf the E25/E28 robot performs localized cleaning again in a room that has previously been cleaned, it is likely because the \"Re-sweep Logic\" feature has been activated. The E25/E28 robot automatically detects areas that were not completely cleaned in the previous cycle and returns to perform additional cleaning in those spots.\nRecurring cleaning paths observed near obstacles may stem from the E25/E28 robot's obstacle avoidance mechanism.\nIf you have any other questions about the E25/E28 robot, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1304,
+    "like_count": 1,
+    "last_published_at": "2025-05-07 04:06:37",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

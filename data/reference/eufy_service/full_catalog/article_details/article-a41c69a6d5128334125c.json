@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a41c69a6d5128334125c",
+  "fetched_at_utc": "2026-09-27T12:27:23.571586+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-add-a-second-Baby-Monitor-2-to-the-eufy-Care-app",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-add-a-second-Baby-Monitor-2-to-the-eufy-Care-app",
+    "content_type": "text/html",
+    "source_sha256": "3c72913242bc0246d3ea23b5334804c3126927ccd86ea12c309d5382334c616b",
+    "source_bytes": 265083,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3808",
+    "title": "Can I add a second Baby Monitor 2 to the eufy app?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes! You are able to add more than one eufy Baby Monitor 2 to the same eufy Baby account. Simply follow the same process you went through to set up the first baby monitor camera or refer to </span></span></span></span></span></span><a href=\"https://docs.google.com/document/d/1a-D-xRT7woNm06QPWLaP1hOqQStJOPxFrTiTQwjc8tg/edit\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Add eufy Baby Monitor 2 to the eufy App</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for detailed instructions on how to add a new eufy Baby Monitor 2 to your eufy app.</span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding how to add a second eufy Baby Monitor 2 to the eufy app, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Yes! You are able to add more than one eufy Baby Monitor 2 to the same eufy Baby account. Simply follow the same process you went through to set up the first baby monitor camera or refer to How to Add eufy Baby Monitor 2 to the eufy App for detailed instructions on how to add a new eufy Baby Monitor 2 to your eufy app.\nIf you have further questions regarding how to add a second eufy Baby Monitor 2 to the eufy app, please contact us for assistance.",
+    "view_count": 6056,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:27:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

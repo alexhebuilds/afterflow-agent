@@ -1,0 +1,529 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000YQd9IAG",
+  "fetched_at_utc": "2026-09-27T12:09:34.956244+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000YQd9IAG",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000YQd9IAG",
+    "content_type": "text/html",
+    "source_sha256": "bf8847eca2493df0c566b4379099a476501d4d2aaf57d92003da1bc505a472e6",
+    "source_bytes": 300347,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Floodlight Camera E30",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000006W65w&operationContext=CHATTER&contentId=05TJ100000M22i2",
+    "id": "a08J1000000YQd9IAG"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-616f04877ed065176e71",
+        "resource_type": "download",
+        "title": "‍⁣‌‍⁢⁡﻿⁢⁢⁣‍⁣⁢‍⁡⁢​‌‌‍​‍​⁡‌​​⁤⁣​‌﻿⁢​⁡‬⁢⁣﻿⁢⁤⁣​‍‍⁡⁡‍⁡⁤【T8426】【eufy Floodlight Cam E30】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028548/en_US/000028548.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-30 03:34:05",
+        "last_published_at": null,
+        "view_count": 648
+      },
+      {
+        "resource_id": "download-ed61a859d10e4a0b652c",
+        "resource_type": "download",
+        "title": "T8426_Floodlight Camera E30_EU_QSG",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028556/en_US/000028556.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-30 07:01:09",
+        "last_published_at": null,
+        "view_count": 1659
+      },
+      {
+        "resource_id": "download-918698ae22b76b5f9f8d",
+        "resource_type": "download",
+        "title": "eufy Floodlight Camera E30 User Guide (T8426)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028452/en_US/000028452.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-27 17:12:26",
+        "last_published_at": null,
+        "view_count": 10608
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2761,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 04:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 18021,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 10:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f1250af9005fb93c6bc8",
+        "resource_type": "article",
+        "article_id": "1094",
+        "title": "T8426: Scan the camera QR Code for setup",
+        "url_name": "T8426-Scan-the-camera-QR-Code-for-setup",
+        "source_url": "https://service.eufy.com/article-description/T8426-Scan-the-camera-QR-Code-for-setup",
+        "view_count": 5240,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4aec429ac0bfafdbb8da",
+        "resource_type": "article",
+        "article_id": "1098",
+        "title": "Floodlight Cam E30: Connectivity",
+        "url_name": "Floodlight-Cam-E30-Connectivity",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Connectivity",
+        "view_count": 3004,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0fe39b99b379952df916",
+        "resource_type": "article",
+        "article_id": "1063",
+        "title": "The eufy App: Troubleshooting Delayed/Missing Push Notification Issues",
+        "url_name": "The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "view_count": 14533,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-330e14d4ae80612334d9",
+        "resource_type": "article",
+        "article_id": "1099",
+        "title": "Floodlight Cam E30: What are the screws in the package used for?",
+        "url_name": "Floodlight-Cam-E30-What-are-the-screws-in-the-package-used-for",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-What-are-the-screws-in-the-package-used-for",
+        "view_count": 1512,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8352dd9eb8b64669e0a8",
+        "resource_type": "article",
+        "article_id": "1096",
+        "title": "Floodlight Cam E30: Smart Home Compatibility",
+        "url_name": "Floodlight-Cam-E30-Smart-Home-Compatibility",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Smart-Home-Compatibility",
+        "view_count": 3672,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ab9828ca390581b72629",
+        "resource_type": "article",
+        "article_id": "1100",
+        "title": "Floodlight Cam E30: Panels",
+        "url_name": "Floodlight-Cam-E30-Panels",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Panels",
+        "view_count": 1450,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e0d8014e6e3c51d78046",
+        "resource_type": "article",
+        "article_id": "1095",
+        "title": "Floodlight Cam E30: Motion Detection and Settings",
+        "url_name": "Floodlight-Cam-E30-Motion-Detection-and-Settings",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Motion-Detection-and-Settings",
+        "view_count": 5055,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5f302d143dace627a6a8",
+        "resource_type": "article",
+        "article_id": "1092",
+        "title": "Floodlight Cam E30: HomeBase and Storage",
+        "url_name": "Floodlight-Cam-E30-HomeBase-and-Storage",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-HomeBase-and-Storage",
+        "view_count": 11912,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1ff7b91c979ea3442988",
+        "resource_type": "article",
+        "article_id": "1093",
+        "title": "Floodlight Cam E30: Installation",
+        "url_name": "Floodlight-Cam-E30-Installation",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Installation",
+        "view_count": 7100,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-235aa062e6372588dbae",
+        "resource_type": "article",
+        "article_id": "1097",
+        "title": "Floodlight Cam E30: Key Features",
+        "url_name": "Floodlight-Cam-E30-Key-Features",
+        "source_url": "https://service.eufy.com/article-description/Floodlight-Cam-E30-Key-Features",
+        "view_count": 3589,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65264,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-dd492a42cdf91a2f9980",
+        "resource_type": "video",
+        "title": "How to Install Floodlight Cam E30 (US)",
+        "url_name": "How-to-Install-Floodlight-Cam-E30-US",
+        "source_url": "https://service.eufy.com/article-description/How-to-Install-Floodlight-Cam-E30-US",
+        "video_url": "https://www.youtube.com/embed/oxdR8Qk1qC8?si=HVVeavGPPnvVtCCu",
+        "thumbnail_url": "https://img.youtube.com/vi/oxdR8Qk1qC8/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1516,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "2,000 lm (2 light Panels)",
+        "property": "Lighting Brightness",
+        "id": "a09J1000002VwWrIAK"
+      },
+      {
+        "value": "4000 Kelvin",
+        "property": "Lighting Temperature",
+        "id": "a09J1000002VwWvIAK"
+      },
+      {
+        "value": "Yes, Half-duplex audio",
+        "property": "Two Way Talk",
+        "id": "a09J1000002VwWsIAK"
+      },
+      {
+        "value": "AC100V~240V, 50~60Hz\r\n5V/1A (For set up ONLY)",
+        "property": "Power Supply",
+        "id": "a09J1000002VwWwIAK"
+      },
+      {
+        "value": "supports up to 128GB(Not include)",
+        "property": "microSD Card",
+        "id": "a09J1000002VwWxIAK"
+      }
+    ]
+  }
+}

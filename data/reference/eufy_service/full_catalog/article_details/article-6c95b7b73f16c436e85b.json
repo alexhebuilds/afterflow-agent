@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6c95b7b73f16c436e85b",
+  "fetched_at_utc": "2026-09-27T12:22:17.060064+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-support-Apple-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-support-Apple-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "1c200c1ee80b882d564a8a1689dfef9439600fd03100c303e7b539deee6640fa",
+    "source_bytes": 259855,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3377",
+    "title": "Does eufy C210 Smart Lock support Apple HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Currently, eufy C210 Smart Lock does not work with Apple HomeKit.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy C210 Smart Lock, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. Currently, eufy C210 Smart Lock does not work with Apple HomeKit.\nIf you have any further questions regarding eufy C210 Smart Lock, please contact us for assistance.",
+    "view_count": 3329,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:05",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

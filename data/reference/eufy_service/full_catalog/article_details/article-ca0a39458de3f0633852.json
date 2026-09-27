@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ca0a39458de3f0633852",
+  "fetched_at_utc": "2026-09-27T12:30:40.436129+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-Outdoor-Pathway-Lights-E10-Can-the-cables-withstand-insects",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-Outdoor-Pathway-Lights-E10-Can-the-cables-withstand-insects",
+    "content_type": "text/html",
+    "source_sha256": "b3e3e9718f9d1b9d5682fd9bae6f7d482a2f7a680de0d4b8ba5ed710d65d3bea",
+    "source_bytes": 259154,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1429",
+    "title": "eufy Outdoor Pathway Lights E10: Can the cables withstand insects?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. The cables are wrapped with two layers of anti-corrosion material to prevent potential damage caused by erosion or insects.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the Outdoor Pathway Lights E10, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Yes. The cables are wrapped with two layers of anti-corrosion material to prevent potential damage caused by erosion or insects.\nIf you have any other questions regarding the Outdoor Pathway Lights E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 722,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:38:08",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2ae7ffb0ec4d1bccf01b",
+  "fetched_at_utc": "2026-09-27T12:15:55.164334+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Location-of-the-S1-Robot-Base-Station-Affect-the-Robot-s-Cleaning-Performance",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Location-of-the-S1-Robot-Base-Station-Affect-the-Robot-s-Cleaning-Performance",
+    "content_type": "text/html",
+    "source_sha256": "5c95aee276bad315c29f8ff3af68ed3d72eb1fb38fd5420c784e044adc3edf26",
+    "source_bytes": 272153,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1555",
+    "title": "Does the Location of the S1 Robot Base Station Affect the Robot's Cleaning Performance?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note that the location of your S1 robot base station is crucial to ensuring the robot&#39;s optimal cleaning performance. To ensure that the S1 robot base station functions properly, we recommend placing it as shown in the diagram below:</span></p>\n<p style=\"line-height: 1.8;text-align: center;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"300\" width=\"602\" src=\"https://lh7-rt.googleusercontent.com/docsz/AD_4nXcVEevfUkMcGUXwVV6CBPc0EoJNnmKRLz3uFJEWH5fNf4PuL8CbwqtA-s3722Dn9o1KfmzPQnC8MmB7N8LJ0wzZlrytDXnS-IRuP9SIwyEQ9kvsERh46QMG2cth9ZViSdwDdxK05dwor-PV5wrWgHBaWKQ?key=zE-y6p6HsqF_GP9-1lxuEA\"></img></span></span></p>\n<p><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the S1 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Please note that the location of your S1 robot base station is crucial to ensuring the robot's optimal cleaning performance. To ensure that the S1 robot base station functions properly, we recommend placing it as shown in the diagram below:\nIf you have any other questions regarding the S1 robot, please don't hesitate to contact us for further assistance.",
+    "view_count": 969,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:12",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

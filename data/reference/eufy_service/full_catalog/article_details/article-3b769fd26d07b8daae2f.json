@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3b769fd26d07b8daae2f",
+  "fetched_at_utc": "2026-09-27T12:17:35.246949+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Method-to-Power-eufy-Care-Baby-Monitor-2",
+    "resolved_url": "https://service.eufy.com/article-description/Method-to-Power-eufy-Care-Baby-Monitor-2",
+    "content_type": "text/html",
+    "source_sha256": "e87186a1683e373dbd178ce0730fd1626153f4593a25b0bd2992647d27d5136f",
+    "source_bytes": 266141,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3831",
+    "title": "Method to Power eufy Baby Monitor 2",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note eufy Baby Monitor 2 does not have a built-in battery and it needs to be connected to a wall outlet at all times to stay powered on.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 312px;\"><span style=\"height: 185px;\"><img height=\"185\" src=\"https://lh4.googleusercontent.com/JoG0e3bylDsFaNypHD2JZ64TVYxMZl5QYJ_V2dJSFaqNaYHzaxV7er1qW9uYNyo8W6oMJjP5hlRdjeh1FgESrX4tdanIMOe1CsuqHSGiX90nfN1uqH2CsCa0xKKPUn_2smFf1-yul3koX_L-ukmi605Xz2ypw_vLW2fix6C4eSA4mBEBFhyhwh4vUiYpNg\" width=\"312\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please connect the USB-C cable to the Baby Monitor 2’s USB-C port and the other end to the included 5V/2A power adapter, then plug the power adapter into a wall outlet to power the camera.</span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding the method to power eufy Baby Monitor 2, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span>",
+    "content_text": "Please note eufy Baby Monitor 2 does not have a built-in battery and it needs to be connected to a wall outlet at all times to stay powered on.\nPlease connect the USB-C cable to the Baby Monitor 2’s USB-C port and the other end to the included 5V/2A power adapter, then plug the power adapter into a wall outlet to power the camera.\nIf you have further questions regarding the method to power eufy Baby Monitor 2, please contact us for assistance.",
+    "view_count": 2213,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:03:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

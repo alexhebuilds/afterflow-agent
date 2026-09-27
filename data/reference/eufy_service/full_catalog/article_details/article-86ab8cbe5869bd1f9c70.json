@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-86ab8cbe5869bd1f9c70",
+  "fetched_at_utc": "2026-09-27T12:24:25.646501+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-pay-attention-to-when-my-E28-robot-is-creating-a-map-for-the-first-time",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-pay-attention-to-when-my-E28-robot-is-creating-a-map-for-the-first-time",
+    "content_type": "text/html",
+    "source_sha256": "052ea1da67a732245f88d4183ab4935726ce5301efcd3058b8f3da3c2448710d",
+    "source_bytes": 292844,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "755",
+    "title": "What should I pay attention to when my E25/E28 robot is creating a map for the first time?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">When using the E28 robot to create a map for the first time, please pay attention to the following useful tips:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Start the robot from the base station to ensure optimal performance and complete map creation.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Kindly ensure that all doors to areas you want the robot to clean are open during the mapping process.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Please remove any toys, wires, or other small objects from the floors beforehand to assist the robot in navigating without encountering any potential issues.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;\">Refrain from manually picking up or moving the robot during the mapping process. After the mapping process is finished, the robot will automatically return to the base station or its initial starting location.</span></p>\n</li></ol>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E28 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "When using the E28 robot to create a map for the first time, please pay attention to the following useful tips:\nStart the robot from the base station to ensure optimal performance and complete map creation.\nKindly ensure that all doors to areas you want the robot to clean are open during the mapping process.\nPlease remove any toys, wires, or other small objects from the floors beforehand to assist the robot in navigating without encountering any potential issues.\nRefrain from manually picking up or moving the robot during the mapping process. After the mapping process is finished, the robot will automatically return to the base station or its initial starting location.\nIf you have any other questions about the E28 robot, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1603,
+    "like_count": 1,
+    "last_published_at": "2025-04-23 08:50:59",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

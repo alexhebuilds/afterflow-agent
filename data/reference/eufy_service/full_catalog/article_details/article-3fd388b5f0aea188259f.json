@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3fd388b5f0aea188259f",
+  "fetched_at_utc": "2026-09-27T12:17:59.058531+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-emits-an-audible-voice-prompt-that-says-Please-clean-the-rolling-brush",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-WetVac-emits-an-audible-voice-prompt-that-says-Please-clean-the-rolling-brush",
+    "content_type": "text/html",
+    "source_sha256": "2b40af470e9b5b68c14124411dbf7e9ad9a17e50668f2d303f684a3886cbd5e2",
+    "source_bytes": 284965,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3652",
+    "title": "What should I do if my WetVac emits an audible voice prompt that says \"Please clean the rolling brush\"?",
+    "content_html": " \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the WetVac emits an audible voice alert &quot;Please clean the rolling brush&quot; during the normal cleaning process, please follow the troubleshooting tips below:</span></span></span></span></span></span></p>\n\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Clean the debris that is stuck on both ends of the rolling brush, then reinstall the rolling brush handle and the snap ring;</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Remove the debris that is stuck on both ends of the brush motor.</span></span></span></span></span></span></li></ol>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need further assistance, please </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">eufy support</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></p>",
+    "content_text": "If the WetVac emits an audible voice alert \"Please clean the rolling brush\" during the normal cleaning process, please follow the troubleshooting tips below:\nClean the debris that is stuck on both ends of the rolling brush, then reinstall the rolling brush handle and the snap ring;\nRemove the debris that is stuck on both ends of the brush motor.\nIf you need further assistance, please contact eufy support.",
+    "view_count": 1618,
+    "like_count": 1,
+    "last_published_at": "2022-05-20 06:14:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

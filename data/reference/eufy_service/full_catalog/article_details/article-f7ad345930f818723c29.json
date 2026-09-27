@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f7ad345930f818723c29",
+  "fetched_at_utc": "2026-09-27T12:36:52.867084+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-the-eufy-app-and-Alexa-Google-simultaneously-to-control-my-Video-Smart-Lock-E330",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-the-eufy-app-and-Alexa-Google-simultaneously-to-control-my-Video-Smart-Lock-E330",
+    "content_type": "text/html",
+    "source_sha256": "d3e1798ffad679c9c5753725917283b81d03463c77d58447d36895538979d1ff",
+    "source_bytes": 274684,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2723",
+    "title": "Can I use the eufy app and Alexa/Google simultaneously to control my Video Smart Lock E330?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Currently, the Video Smart Lock E330 does not support multiple remote accesses at the same time.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. This is designed with a focus on stability and safety.</span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. This will not interfere with the regular operation of your Video Smart Lock E330. Please simply avoid using the eufy app and Alexa/Google simultaneously to control the lock.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to reach out to </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Currently, the Video Smart Lock E330 does not support multiple remote accesses at the same time.\n1. This is designed with a focus on stability and safety.\n2. This will not interfere with the regular operation of your Video Smart Lock E330. Please simply avoid using the eufy app and Alexa/Google simultaneously to control the lock.\nIf you have any other questions, please don't hesitate to reach out to us for further assistance.",
+    "view_count": 917,
+    "like_count": 1,
+    "last_published_at": "2026-08-17 07:02:09",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

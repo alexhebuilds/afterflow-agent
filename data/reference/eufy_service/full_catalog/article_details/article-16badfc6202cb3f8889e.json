@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-16badfc6202cb3f8889e",
+  "fetched_at_utc": "2026-09-27T12:14:33.091593+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-can-t-my-eufyCam-C37-T814X-connect-to-5G-WiFi",
+    "resolved_url": "https://service.eufy.com/article-description/Why-can-t-my-eufyCam-C37-T814X-connect-to-5G-WiFi",
+    "content_type": "text/html",
+    "source_sha256": "06b43ff4cd5d879f5077e5bc779061bc8ff23ac00fdfa13ef9587c9d7f3bf378",
+    "source_bytes": 281573,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "217",
+    "title": "Why can't my eufyCam C37 (T814X) connect to 5G WiFi?",
+    "content_html": "<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Try these steps:</span></p>\n<ol style=\"margin-top: 0;margin-bottom: 0;padding-inline-start: 48px;\"><li dir=\"ltr\" style=\"list-style-type: decimal;font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">This device only supports 2.4G WiFi. If your router uses a mixed 5G/2.4G band, remove &quot;5G&quot; from the WiFi name</span></p>\n</li><li dir=\"ltr\" style=\"list-style-type: decimal;font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you&#39;re unsure, check if the camera can find any WiFi networks. If not, make sure your router&#39;s WiFi is turned on</span></p>\n</li></ol>\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If the issue persists:</span></p>\n<p dir=\"ltr\" style=\"line-height: 1.38;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">Please contact support with your device SN, when it happened, and a recording or screenshot.</span></p>\n<p><strong style=\"font-weight: normal;\"> </strong></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you have any other questions, please don&#39;t hesitate to contact </span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></p>",
+    "content_text": "Try these steps:\nThis device only supports 2.4G WiFi. If your router uses a mixed 5G/2.4G band, remove \"5G\" from the WiFi name\nIf you're unsure, check if the camera can find any WiFi networks. If not, make sure your router's WiFi is turned on\nIf the issue persists:\nPlease contact support with your device SN, when it happened, and a recording or screenshot.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 153,
+    "like_count": 1,
+    "last_published_at": "2026-06-25 01:31:49",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

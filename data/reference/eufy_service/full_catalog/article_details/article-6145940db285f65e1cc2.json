@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6145940db285f65e1cc2",
+  "fetched_at_utc": "2026-09-27T12:20:55.825774+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-much-noise-does-the-HomeVac-S11-make-when-in-use",
+    "resolved_url": "https://service.eufy.com/article-description/How-much-noise-does-the-HomeVac-S11-make-when-in-use",
+    "content_type": "text/html",
+    "source_sha256": "8056a6e3e999463fc1726bf5efe998db9c024e6a91396fffffba5015a86dcb15",
+    "source_bytes": 267641,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11344",
+    "title": "How much noise does the HomeVac S11 make when in use?",
+    "content_html": "Around 80dB in Max mode.",
+    "content_text": "Around 80dB in Max mode.",
+    "view_count": 879,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 07:12:15",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

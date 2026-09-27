@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0359bdb72fa3b3ee4adf",
+  "fetched_at_utc": "2026-09-27T12:13:04.889446+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-the-body-fat-accurate-or-an-approximation-1618458382809",
+    "resolved_url": "https://service.eufy.com/article-description/Is-the-body-fat-accurate-or-an-approximation-1618458382809",
+    "content_type": "text/html",
+    "source_sha256": "da0c223c9fe71d5ac9b35c72acd15a817ad36ba41362c2f207845a1b023fb156",
+    "source_bytes": 274124,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1885",
+    "title": "Is the body fat % accurate or an approximation?",
+    "content_html": "<span style=\"font-size: 16px;\">The body fat % is an approximation obtained from sending a finite electric current through your body from one foot to the other and measuring the resistance.</span>",
+    "content_text": "The body fat % is an approximation obtained from sending a finite electric current through your body from one foot to the other and measuring the resistance.",
+    "view_count": 10167,
+    "like_count": 5,
+    "last_published_at": "2021-10-26 02:27:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

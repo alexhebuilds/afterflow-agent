@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6d271914b437b2dacc23",
+  "fetched_at_utc": "2026-09-27T12:22:16.423284+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-the-Group-Control-feature-disappear-when-switching-from-Home-to-All-Devices-on-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-the-Group-Control-feature-disappear-when-switching-from-Home-to-All-Devices-on-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "a1edd1975c11f89690ba2e9db25959e900e80a3291baabb2b635d4372a126be0",
+    "source_bytes": 262628,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1737",
+    "title": "Why does the Group Control feature disappear when switching from Home to All Devices on the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note that the Group Control feature is designed to control devices that belong to the same group created by the user based on the user&#39;s specific Home profile. On the other hand, the All Devices profile includes devices from all Home profiles; as a result, the Group Control feature is not accessible when the user switches from Home to All Devices.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Please note that the Group Control feature is designed to control devices that belong to the same group created by the user based on the user's specific Home profile. On the other hand, the All Devices profile includes devices from all Home profiles; as a result, the Group Control feature is not accessible when the user switches from Home to All Devices.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1090,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 04:30:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

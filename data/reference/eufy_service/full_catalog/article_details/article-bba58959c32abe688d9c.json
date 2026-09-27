@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-bba58959c32abe688d9c",
+  "fetched_at_utc": "2026-09-27T12:29:26.452252+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-Robot-Lawn-Mower-be-used-in-rainy-weather-or-during-thunderstorms",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-Robot-Lawn-Mower-be-used-in-rainy-weather-or-during-thunderstorms",
+    "content_type": "text/html",
+    "source_sha256": "01d04929cd4027d5dc5940c94d9ab29d81ec2ce55d26a293c5f503170ed324c6",
+    "source_bytes": 282207,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "264",
+    "title": "Can the Robot Lawn Mower be used in rainy weather or during thunderstorms?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">No</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">. Following the rain, the grass remains moist, and cutting it might not produce optimal results. The clumped grass clippings can cause the Robot Lawn Mower to become clogged, possibly reducing its lifespan. Moreover, the Robot Lawn Mower might lose traction on wet surfaces. Due to these factors, the Robot Lawn Mower autonomously returns to its base station in rainy weather or during thunderstorms.</span></p>\n<p> </p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you have any other questions about the Robot Lawn Mower, please contact</span><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\"> eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></p>",
+    "content_text": "No. Following the rain, the grass remains moist, and cutting it might not produce optimal results. The clumped grass clippings can cause the Robot Lawn Mower to become clogged, possibly reducing its lifespan. Moreover, the Robot Lawn Mower might lose traction on wet surfaces. Due to these factors, the Robot Lawn Mower autonomously returns to its base station in rainy weather or during thunderstorms.\nIf you have any other questions about the Robot Lawn Mower, please contact eufy Support Engineers for further assistance.",
+    "view_count": 1141,
+    "like_count": 1,
+    "last_published_at": "2026-05-26 06:44:26",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

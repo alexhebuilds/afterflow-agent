@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-51e1424eeb5145600819",
+  "fetched_at_utc": "2026-09-27T12:19:41.389961+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-prevent-the-Omni-C20-from-getting-stuck-on-small-objects-or-cables",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-prevent-the-Omni-C20-from-getting-stuck-on-small-objects-or-cables",
+    "content_type": "text/html",
+    "source_sha256": "5b21bb53506cc653e570a41c6276e70a1422f88c4ecfb846e32e936a722f6643",
+    "source_bytes": 287570,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1263",
+    "title": "How can I prevent the Omni C20 from getting stuck on small objects or cables?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that while the Omni C20 can accurately create a cleaning map, it cannot always recognize small objects or cables; therefore, please remove small items or cables from the floor before activating the robot, and it will be able to prevent the robot from potentially getting entangled or stuck on small objects.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Omni C20, please don&#39;t hesitate to contact</span></span></span></span></span></span><a href=\"https://support.eufy.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span>",
+    "content_text": "Please note that while the Omni C20 can accurately create a cleaning map, it cannot always recognize small objects or cables; therefore, please remove small items or cables from the floor before activating the robot, and it will be able to prevent the robot from potentially getting entangled or stuck on small objects.\nIf you have any further questions regarding the Omni C20, please don't hesitate to contact us for assistance.",
+    "view_count": 1188,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

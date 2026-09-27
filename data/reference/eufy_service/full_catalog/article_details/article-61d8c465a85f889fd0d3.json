@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-61d8c465a85f889fd0d3",
+  "fetched_at_utc": "2026-09-27T12:20:59.414595+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Cannot-scan-the-QR-code-for-my-S100-Wall-Light-Cam",
+    "resolved_url": "https://service.eufy.com/article-description/Cannot-scan-the-QR-code-for-my-S100-Wall-Light-Cam",
+    "content_type": "text/html",
+    "source_sha256": "59d8bc06f0ccab1aff4dc38226c7e4e636cebb26171628c77c8a256f3c9b3a70",
+    "source_bytes": 275394,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3177",
+    "title": "Cannot scan the QR code for my S100 Wall Light Cam",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you are unable to scan the QR code for your S100 Wall Light Cam, please try the following troubleshooting steps to verify if the issue can be resolved:</span></span></span></span></span></span></p>\n \n\n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">To ensure your phone can accurately scan the QR code, please keep the distance between your phone and the QR code at approximately 4~8 in/10~20cm apart.</span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It is recommended not to tilt the phone upwards when scanning the QR code in order to avoid potential interferences caused by the surrounding environment’s lighting or sunlight.</span></span></span></span></span></span></li></ul>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span>",
+    "content_text": "If you are unable to scan the QR code for your S100 Wall Light Cam, please try the following troubleshooting steps to verify if the issue can be resolved:\nTo ensure your phone can accurately scan the QR code, please keep the distance between your phone and the QR code at approximately 4~8 in/10~20cm apart.\nIt is recommended not to tilt the phone upwards when scanning the QR code in order to avoid potential interferences caused by the surrounding environment’s lighting or sunlight.\nIf you have any further questions, please contact us for assistance.",
+    "view_count": 1501,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:36",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

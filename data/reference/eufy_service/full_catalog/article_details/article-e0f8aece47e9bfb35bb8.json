@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e0f8aece47e9bfb35bb8",
+  "fetched_at_utc": "2026-09-27T12:34:34.403665+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-2K-Pro-Wired-Doorbell-Device-Introduction",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-2K-Pro-Wired-Doorbell-Device-Introduction",
+    "content_type": "text/html",
+    "source_sha256": "588a83cd80a1b00726813ff675983b467e56a5b13ce3301e2cfce8478bcc73d7",
+    "source_bytes": 280159,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11115",
+    "title": "eufy 2K Pro Wired Doorbell Device Introduction",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Product Overview</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Doorbell</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.8;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 567px;\"><span style=\"height: 374px;\"><img height=\"374\" src=\"https://lh3.googleusercontent.com/YgQh4G3aIyPEPJ2vdAxpWal4Au_dcU9c_VPcu_Jg2yaKpTbeXX4DMQHkKoMiE5D25DorJgjNyDYsjj7EvUqvs6KrjqpjSouioCCpHMFNl_k67MyotPmMXR8dWPmXjspf2EFzD2UmSlQwm_kILgbDG7SvY98kQGKqDY0l7ehBNjPaIM-FAZQSrhszbXv-gQ\" width=\"567\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Indoor Chime</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.8;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 567px;\"><span style=\"height: 397px;\"><img height=\"397\" src=\"https://lh6.googleusercontent.com/wAwqlioko_D1bgx2o_e3wwKdTsGvSLK61YgIUbpo3gEP6tsRSdxF5o-zrZzuNtPRbX7aj8hF_dOK43GwAA2FryM1UziJRkzs0GGyat1NtzKmQ7ZyhgWyT5tTuy4nUoBnosR5kXrmnfKqBm3PbEoQKENEmim_t2QYgw4XzEUo03OrLaVZlObFF5APNq_sbg\" width=\"567\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Any questions, please contact </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a> <span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for further assistance.</span></span></span></span></span></span></span>\n\n<div id=\"\" style=\"left: 41.8333px;top: 626.333px;\"> </div>",
+    "content_text": "Product Overview\nDoorbell\nIndoor Chime\nAny questions, please contact us for further assistance.",
+    "view_count": 892,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 18:04:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

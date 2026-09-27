@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-86d082c140779e5c1e65",
+  "fetched_at_utc": "2026-09-27T12:24:27.026296+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-S220-SoloCam-record-24-7",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-S220-SoloCam-record-24-7",
+    "content_type": "text/html",
+    "source_sha256": "4097eaef28d451cde032490ee86131e5bab869ce1727d53c0d7166374e4d63b3",
+    "source_bytes": 272801,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2924",
+    "title": "Can eufy S220 SoloCam record 24/7?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Please note that eufy S220 SoloCam does not have the 24/7 continuous recording feature. The camera will not be able to record continuously even if it is connected to eufy HomeBase 3 due to it being a battery-operated camera.</span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy S220 SoloCam, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span>",
+    "content_text": "No. Please note that eufy S220 SoloCam does not have the 24/7 continuous recording feature. The camera will not be able to record continuously even if it is connected to eufy HomeBase 3 due to it being a battery-operated camera.\nIf you have any further questions regarding eufy S220 SoloCam, please contact us for assistance.",
+    "view_count": 8429,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:06:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

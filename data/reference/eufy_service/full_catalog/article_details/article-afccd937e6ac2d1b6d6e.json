@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-afccd937e6ac2d1b6d6e",
+  "fetched_at_utc": "2026-09-27T12:28:25.425377+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-should-I-correctly-place-my-E28-robot-s-base-station",
+    "resolved_url": "https://service.eufy.com/article-description/How-should-I-correctly-place-my-E28-robot-s-base-station",
+    "content_type": "text/html",
+    "source_sha256": "ac0ce1772cd4b5816626d6c9579a0aa7a7a3c74e86637b6d54541bf57423c0fa",
+    "source_bytes": 291428,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "760",
+    "title": "How should I correctly place my E25/E28 robot's base station?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please refer to the image below for the recommended placement of the base station：</span></p>\n<p style=\"line-height: 1.8;text-align: center;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"><span style=\"border: none;\"><img height=\"408\" width=\"602\" src=\"https://lh7-rt.googleusercontent.com/docsz/AD_4nXdzYcI6pXlcVbaXydXNy_LZ6qpVLa3qz6EfAGBKYZJM9Ch0BStOxsHo97ZSi3jdQx3Ngd1TMwzpcaD-pu_Ep9asriRpDpZYqXOzPlUPesLPVC1aPsvsGbSite2zPAiJ60i8n4_4?key=0pcaRSnHEoK1sIv8tdYF57Dx\"></img></span></span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> Please ensure there is ample space surrounding the base station, as shown in the image above, to allow the robot to return to it automatically.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E28 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Please refer to the image below for the recommended placement of the base station：\nNote: Please ensure there is ample space surrounding the base station, as shown in the image above, to allow the robot to return to it automatically.\nIf you have any other questions about the E28 robot, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1334,
+    "like_count": 1,
+    "last_published_at": "2025-04-23 08:55:44",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

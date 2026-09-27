@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c43804ea600ae2f14eb2",
+  "fetched_at_utc": "2026-09-27T12:30:08.124456+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-physical-size-of-the-Micro-SD-Card-needed",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-physical-size-of-the-Micro-SD-Card-needed",
+    "content_type": "text/html",
+    "source_sha256": "02a4e218a924ed64e4d0bf6c8b11760adf9705c86c8945fe61cd1f0473bfbde4",
+    "source_bytes": 293757,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4194",
+    "title": "What is the physical size of the Micro SD Card needed?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note the measurements of micro SD cards that are compatible with certain eufy devices are 11mm x 15mm / 0.43in x 0.59in.</span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For a complete list of eufy devices that support using a Class-10 micro SD card and the recommended micro SD cards, please visit </span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/article/What-type-of-microSD-card-does-eufySecurity-device-use\" target=\"_blank\" rel=\"noopener\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">What type of microSD card does eufy device use?</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for detailed information.</span></span></span></span></span></p>\n<p><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding the physical size of the micro SD card needed, please contact </span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></p>",
+    "content_text": "Please note the measurements of micro SD cards that are compatible with certain eufy devices are 11mm x 15mm / 0.43in x 0.59in.\nFor a complete list of eufy devices that support using a Class-10 micro SD card and the recommended micro SD cards, please visit What type of microSD card does eufy device use? for detailed information.\nIf you have further questions regarding the physical size of the micro SD card needed, please contact us for assistance.",
+    "view_count": 31467,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 08:49:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

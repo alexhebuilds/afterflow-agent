@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0e17daca5f3e175f448b",
+  "fetched_at_utc": "2026-09-27T12:13:48.903334+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-much-vertical-space-is-required-to-place-Bottle-Washer-S1-T6600-S1-Pro-T6010-on-a-kitchen-countertop",
+    "resolved_url": "https://service.eufy.com/article-description/How-much-vertical-space-is-required-to-place-Bottle-Washer-S1-T6600-S1-Pro-T6010-on-a-kitchen-countertop",
+    "content_type": "text/html",
+    "source_sha256": "5e897f869486db871c0b148a620ca691d0a533277ebf1666b56d29e5a579fa43",
+    "source_bytes": 262316,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "49",
+    "title": "How much vertical space is required to place Bottle Washer S1（T6600）/S1 Pro（T6010） on a kitchen countertop?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">There should be at least 60 cm (24 in) of clearance between the countertop and the overhead cabinet.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "There should be at least 60 cm (24 in) of clearance between the countertop and the overhead cabinet.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 142,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 03:32:31",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

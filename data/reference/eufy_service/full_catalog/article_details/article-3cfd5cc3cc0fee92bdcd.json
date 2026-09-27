@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3cfd5cc3cc0fee92bdcd",
+  "fetched_at_utc": "2026-09-27T12:17:45.477081+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-wired-doorbell-require-existing-doorbell-wiring",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-wired-doorbell-require-existing-doorbell-wiring",
+    "content_type": "text/html",
+    "source_sha256": "a25a1d221f22629bb3299cc5c40a29a97212f112e1145fbfc92919897dbc7bb0",
+    "source_bytes": 282030,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11109",
+    "title": "Does the wired doorbell require existing doorbell wiring?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Not exactly. You can have the existing wires for power. Besides, you can also charge the wired doorbell via a power adapter. For eufy wired doorbell, it needs a <b>16-24V 30VA</b> or above transformer to work.<br><br>Regarding the power adapter, please refer to</span></span></span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Hardwire-Your-eufy-Wired-Doorbell-without-an-Existing-Wires\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Hardwire Your eufy Wired Doorbell without Existing Wires</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span>",
+    "content_text": "Not exactly. You can have the existing wires for power. Besides, you can also charge the wired doorbell via a power adapter. For eufy wired doorbell, it needs a 16-24V 30VA or above transformer to work.\nRegarding the power adapter, please refer to How to Hardwire Your eufy Wired Doorbell without Existing Wires.",
+    "view_count": 6405,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 10:10:06",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

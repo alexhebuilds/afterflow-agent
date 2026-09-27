@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-53f15ca2c3a39541db96",
+  "fetched_at_utc": "2026-09-27T12:19:53.496085+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-can-I-do-if-my-RoboVac-does-not-dispense-water-while-mopping-the-floor-For-RoboVac-G10-G30-Hybrid-Series",
+    "resolved_url": "https://service.eufy.com/article-description/What-can-I-do-if-my-RoboVac-does-not-dispense-water-while-mopping-the-floor-For-RoboVac-G10-G30-Hybrid-Series",
+    "content_type": "text/html",
+    "source_sha256": "b4013561a3a4bb7dfaa7bb35dbc25a4859354fb0c45e0a5d94a7b23ffff1c524",
+    "source_bytes": 294251,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2046",
+    "title": "What if my RoboVac does not dispense water while mopping the floor? (For RoboVac G10/G20/G30/G40/G50 Hybrid/X8/L35/LR30 Series)",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">If you notice the RoboVac is not dispensing water while mopping the floor, please try the following troubleshooting steps.</span></p>\n\n<ol start=\"1\"><li><span style=\"font-size: 16px;\">Remove the water tank from the RoboVac and make sure there is enough water in the water tank.</span></li></ol>\n\n<ol start=\"2\"><li><span style=\"font-size: 16px;\">Please make sure only pure water or eufy cleaning solution is being used. Do not fill the water tank with any liquid except pure water or eufy cleaning solution.</span></li></ol>\n\n<ol start=\"3\"><li><span style=\"font-size: 16px;\">Verify filters are installed correctly.</span></li></ol>\n\n<ol start=\"4\"><li><span style=\"font-size: 16px;\">Check if the water dispensing outlets are clogged.</span></li></ol>\n\n<ol start=\"5\"><li><span style=\"font-size: 16px;\">For RoboVac G40/G50 Hybrid/X8/L35/LR30 Series, make sure the mopping cloth is damp before attaching it to the mopping module underneath the vacuum.</span></li></ol>\n\n<ol start=\"6\"><li><span style=\"font-size: 16px;\">Verify the mopping module is installed correctly.</span></li></ol>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">If your RoboVac is still unable to dispense water while mopping the floor, please contact <u><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\">us</a></u> for assistance.</span></p>",
+    "content_text": "If you notice the RoboVac is not dispensing water while mopping the floor, please try the following troubleshooting steps.\nRemove the water tank from the RoboVac and make sure there is enough water in the water tank.\nPlease make sure only pure water or eufy cleaning solution is being used. Do not fill the water tank with any liquid except pure water or eufy cleaning solution.\nVerify filters are installed correctly.\nCheck if the water dispensing outlets are clogged.\nFor RoboVac G40/G50 Hybrid/X8/L35/LR30 Series, make sure the mopping cloth is damp before attaching it to the mopping module underneath the vacuum.\nVerify the mopping module is installed correctly.\nIf your RoboVac is still unable to dispense water while mopping the floor, please contact us for assistance.",
+    "view_count": 19778,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:23:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

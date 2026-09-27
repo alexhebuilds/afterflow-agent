@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-994aa605e86d263f1818",
+  "fetched_at_utc": "2026-09-27T12:26:06.191654+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Floodlight-system-support-24x7-recording",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Floodlight-system-support-24x7-recording",
+    "content_type": "text/html",
+    "source_sha256": "18a986b7f72c128a72239cb86a3f16b0b56bc6f3c059704f5f3ce75897859dbf",
+    "source_bytes": 286361,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2632",
+    "title": "Does eufy Floodlight system support 24x7 recording?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The floodlight camera is designed based on a trigger event to record. It doesn&#39;t support 24x7 recording.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. The floodlight camera is designed based on a trigger event to record. It doesn't support 24x7 recording.",
+    "view_count": 7295,
+    "like_count": 5,
+    "last_published_at": "2021-11-04 08:23:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

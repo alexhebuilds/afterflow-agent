@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-49a57aab5a13e0550685",
+  "fetched_at_utc": "2026-09-27T12:18:54.874134+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/FAQs-about-Battery-Charger-Kit-of-the-H30",
+    "resolved_url": "https://service.eufy.com/article-description/FAQs-about-Battery-Charger-Kit-of-the-H30",
+    "content_type": "text/html",
+    "source_sha256": "8f4bca318cb33c9953a274c3e3f12ebb898e4700a4dede6f82e4a0d0ac66b7b3",
+    "source_bytes": 284090,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4317",
+    "title": "FAQs about Battery Charger Kit of the H30",
+    "content_html": " \n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How long can the battery be fully charged?</span></span></span></span></span></span></li></ul>\n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">With a charger of 5V, 2A, it takes about 5 hours for the battery to be fully charged. When the battery is fully charged, all the 3 charging indicators light up and will turn off after 5 mins. </span></span></span></span></span></span></p>\n<br><ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Why does the charger kit show steady red light and then turn off?</span></span></span></span></span></span></li></ul>\n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">There might be something wrong with the battery, please reach out to</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "How long can the battery be fully charged?\nWith a charger of 5V, 2A, it takes about 5 hours for the battery to be fully charged. When the battery is fully charged, all the 3 charging indicators light up and will turn off after 5 mins.\nWhy does the charger kit show steady red light and then turn off?\nThere might be something wrong with the battery, please reach out to us for further assistance.",
+    "view_count": 1211,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:38:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

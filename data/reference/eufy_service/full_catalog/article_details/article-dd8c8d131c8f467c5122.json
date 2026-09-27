@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-dd8c8d131c8f467c5122",
+  "fetched_at_utc": "2026-09-27T12:34:08.009947+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-wired-doorbell-work-with-existing-mechanical-chime",
+    "resolved_url": "https://service.eufy.com/article-description/Does-wired-doorbell-work-with-existing-mechanical-chime",
+    "content_type": "text/html",
+    "source_sha256": "2d6c2d17b8f257da5a7f33e6a0a1fce6fcf0b384740387c5b4fbf06e075fb22f",
+    "source_bytes": 279600,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11104",
+    "title": "Does wired doorbell work with existing mechanical chime?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The wired doorbell <b>doesn&#39;t work with the existing chime</b>.<br><br>The wired doorbell wiring requirement is 16-24VAC, 30VA or above. The wired doorbell will indicate a red LED if the voltage is too low to operate.</span></span></span></span></span></span></span></span>",
+    "content_text": "The wired doorbell doesn't work with the existing chime.\nThe wired doorbell wiring requirement is 16-24VAC, 30VA or above. The wired doorbell will indicate a red LED if the voltage is too low to operate.",
+    "view_count": 8667,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 09:49:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

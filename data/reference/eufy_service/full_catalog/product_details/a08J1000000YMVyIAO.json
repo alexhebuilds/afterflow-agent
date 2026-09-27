@@ -1,0 +1,256 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000YMVyIAO",
+  "fetched_at_utc": "2026-09-27T12:09:32.490003+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000YMVyIAO",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000YMVyIAO",
+    "content_type": "text/html",
+    "source_sha256": "2819b9027aa03396d14ff88cc6b7e80df05d333e69513d2bd435cf43b28f09ff",
+    "source_bytes": 278839,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Familock S3",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068J100000Axs4a&operationContext=CHATTER&contentId=05TJ100000cSxf7",
+    "id": "a08J1000000YMVyIAO"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-a9acf703025a58e434f5",
+        "resource_type": "download",
+        "title": "eufy Familock S3 User Guide (T85V0C)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000023691/en_US/000023691.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-04-30 07:37:16",
+        "last_published_at": null,
+        "view_count": 2047
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-fbe10beedf9d29cf5313",
+        "resource_type": "article",
+        "article_id": "983",
+        "title": "eufy Smart Locks’ Matter Functionality FAQ",
+        "url_name": "eufy-Smart-Locks-Matter-Functionality-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-Smart-Locks-Matter-Functionality-FAQ",
+        "view_count": 6047,
+        "like_count": 1,
+        "last_published_at": "2025-07-25 06:31:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ba9c5622470525f1bbed",
+        "resource_type": "article",
+        "article_id": "988",
+        "title": "Why didn't the lock automatically lock at the set time?",
+        "url_name": "Why-didn-t-the-lock-automatically-lock-at-the-set-time",
+        "source_url": "https://service.eufy.com/article-description/Why-didn-t-the-lock-automatically-lock-at-the-set-time",
+        "view_count": 1687,
+        "like_count": 1,
+        "last_published_at": "2025-09-16 09:42:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dff17949eb4f9ecd9361",
+        "resource_type": "article",
+        "article_id": "982",
+        "title": "eufy Smart Lock: Auto-Lock Function Overview and Troubleshooting Guide",
+        "url_name": "eufy-Smart-Lock-Auto-Lock-Function-Overview-and-Troubleshooting-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Smart-Lock-Auto-Lock-Function-Overview-and-Troubleshooting-Guide",
+        "view_count": 9654,
+        "like_count": 1,
+        "last_published_at": "2026-08-24 09:28:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-72805ff7c0f210f3aa6e",
+        "resource_type": "article",
+        "article_id": "984",
+        "title": "Which hubs are compatible with Matter integration?",
+        "url_name": "Which-hubs-are-compatible-with-Matter-integration",
+        "source_url": "https://service.eufy.com/article-description/Which-hubs-are-compatible-with-Matter-integration",
+        "view_count": 5909,
+        "like_count": 1,
+        "last_published_at": "2025-06-20 02:08:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-70d432707ec2478670d5",
+        "resource_type": "article",
+        "article_id": "985",
+        "title": "How do I connect my Matter devices to Apple Home?",
+        "url_name": "How-do-I-connect-my-Matter-devices-to-Apple-Home",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-connect-my-Matter-devices-to-Apple-Home",
+        "view_count": 4908,
+        "like_count": 1,
+        "last_published_at": "2025-06-20 02:26:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2c3f699f4b5f7734ed80",
+        "resource_type": "article",
+        "article_id": "986",
+        "title": "How do I connect my Matter devices to Google Home?",
+        "url_name": "How-do-I-connect-my-Matter-devices-to-Google-Home",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-connect-my-Matter-devices-to-Google-Home",
+        "view_count": 3328,
+        "like_count": 1,
+        "last_published_at": "2025-06-20 02:29:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-55c8079ac96c6a4f6a94",
+        "resource_type": "article",
+        "article_id": "987",
+        "title": "How do I connect my Matter devices to Amazon Alexa?",
+        "url_name": "How-do-I-connect-my-Matter-devices-to-Amazon-Alexa",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-connect-my-Matter-devices-to-Amazon-Alexa",
+        "view_count": 2836,
+        "like_count": 1,
+        "last_published_at": "2025-06-20 02:11:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "Achieve recognition in just 0.1 seconds with secure, forgery-proof palm vein technology. Your palm vein data is stored locally on the lock, keeping your privacy entirely in your hands.",
+        "property": "Palm Vein Unlocking",
+        "id": "a09J1000003k4XaIAI"
+      },
+      {
+        "value": "This smart lock features a 2K HD night-vision camera, a 150° wide-angle video doorbell, and a smart lock with real-time alerts—keeping your home secure.",
+        "property": "All-in-One Smart Lock",
+        "id": "a09J1000003k4XfIAI"
+      },
+      {
+        "value": "With two batteries, enjoy up to 5 months of total usage, plus 4 AAA backup batteries for uninterrupted performance during power outages.",
+        "property": "Dual Power Supply System",
+        "id": "a09J1000003k4XkIAI"
+      },
+      {
+        "value": "Reduce false alarms by 95% with advanced PIR and Radar dual-sensor technology, delivering faster and more reliable access.",
+        "property": "PIR and Radar Dual Sensors",
+        "id": "a09J1000003k4XlIAI"
+      },
+      {
+        "value": "Easily integrate with the eufy Ecosystem & HomeBase 3 for advanced AI security features. Supports Matter for smooth, secure connections with Apple Home, Google Home, Alexa, and SmartThings—giving you a privacy-first, future-ready smart home experience.",
+        "property": "Home Automation with Matter & Apple Home",
+        "id": "a09J1000003k4XbIAI"
+      }
+    ]
+  }
+}

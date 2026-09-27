@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-183d58f7c3e44c77886c",
+  "fetched_at_utc": "2026-09-27T12:14:37.004154+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Pet-Grooming-Vacuum-N930-Cannot-Power-on",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Pet-Grooming-Vacuum-N930-Cannot-Power-on",
+    "content_type": "text/html",
+    "source_sha256": "bb8bd9b0ea8aac03d6c6a18fc67f982fb8ee9cdb0992e61933819f01cacd4da4",
+    "source_bytes": 273805,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3230",
+    "title": "What should I do if my Pet Grooming Vacuum N930 Cannot Power on?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the vacuum cannot power on, it may be due to an issue with the connection between the power cord and wall outlet, the wall outlet, or the vacuum itself. Please try the following troubleshooting steps to verify if the issue can be resolved:</span></span></span></span></span></span></p>\n \n\n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Unplug the power cord and plug it into a wall outlet again.</span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Try to use another wall outlet to verify if the issue is due to a defective outlet.</span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Press the main power switch on the vacuum to power it on again.</span></span></span></span></span></span></li></ul>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions, please contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> and include a video showing the problem.</span></span></span></span></span></span></p>",
+    "content_text": "If the vacuum cannot power on, it may be due to an issue with the connection between the power cord and wall outlet, the wall outlet, or the vacuum itself. Please try the following troubleshooting steps to verify if the issue can be resolved:\nUnplug the power cord and plug it into a wall outlet again.\nTry to use another wall outlet to verify if the issue is due to a defective outlet.\nPress the main power switch on the vacuum to power it on again.\nIf you have any further questions, please contact us and include a video showing the problem.",
+    "view_count": 1586,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:35",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

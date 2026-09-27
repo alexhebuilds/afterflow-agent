@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0a5b046d07f6f971b777",
+  "fetched_at_utc": "2026-09-27T12:13:32.451749+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-is-my-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-leaking-from-the-bottom-of-the-collection-cup-during-use",
+    "resolved_url": "https://service.eufy.com/article-description/Why-is-my-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-leaking-from-the-bottom-of-the-collection-cup-during-use",
+    "content_type": "text/html",
+    "source_sha256": "1ba64001607fa7763210165ed19bfffec6dbccdeb7c01ce38b2a359ac4f93260",
+    "source_bytes": 278229,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "146",
+    "title": "Why is my Wearable Breast Pump S2 (T600P)/S2 Pro (T600P+T60A0) leaking from the bottom of the collection cup during use?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">1. Disassemble all parts and reassemble carefully.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">2. The most common cause is the diaphragm not fully seated. Re-do assembly step 3: fit the diaphragm into the contoured position at the container back, ensure the diaphragm rim is fully sealed along the groove edge, and press the diaphragm lid firmly.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">3. Ensure the container back is firmly pushed in and fully seated under all four check marks—two on the left and right sides of the pouring spout, and two at the bottom.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">4. Check for any cracks or damage to the container or silicone seal. If found, contact support for a replacement.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Do not disassemble the container before transferring the milk.</span><br><br><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "1. Disassemble all parts and reassemble carefully.\n2. The most common cause is the diaphragm not fully seated. Re-do assembly step 3: fit the diaphragm into the contoured position at the container back, ensure the diaphragm rim is fully sealed along the groove edge, and press the diaphragm lid firmly.\n3. Ensure the container back is firmly pushed in and fully seated under all four check marks—two on the left and right sides of the pouring spout, and two at the bottom.\n4. Check for any cracks or damage to the container or silicone seal. If found, contact support for a replacement.\nDo not disassemble the container before transferring the milk.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 196,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 06:33:42",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

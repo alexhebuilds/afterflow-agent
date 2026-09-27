@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6532ddd66812255b7414",
+  "fetched_at_utc": "2026-09-27T12:21:13.070061+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Which-RoboVacs-are-better-for-pet-hair",
+    "resolved_url": "https://service.eufy.com/article-description/Which-RoboVacs-are-better-for-pet-hair",
+    "content_type": "text/html",
+    "source_sha256": "fd81034571d6507e97d4c1d28bf31837a962eef76481221d88199502cac2ba30",
+    "source_bytes": 294038,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2162",
+    "title": "Which RoboVacs are better for pet hair?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">All eufy RoboVacs can be used to clean pet hair. You can choose the models with stronger suction, like the MAX series (max suction 2000pa), G30 series, G32 Pro, G40 series (max suction 2000pa), and L70 Hybrid (max suction 2200pa), G20 Series, G+series(max suction 2500pa), X8 series (max suction 2× 2000 pa), RoboVac LR30/LR20 series(max suction 3000pa), L35 series(max suction 3200pa), L50 series(max suction 4000pa), L60 series(max suction 5000Pa).</span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 2.16;background-color: #ffffff;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">However, for users with long-haired pets, we recommend cleaning the roller brush more often so hair won&#39;t be stuck in the roller brush. You can use the included cleaning tool to cut off the long hair and remove them with ease.</span></span></span></span></span></span></p>",
+    "content_text": "All eufy RoboVacs can be used to clean pet hair. You can choose the models with stronger suction, like the MAX series (max suction 2000pa), G30 series, G32 Pro, G40 series (max suction 2000pa), and L70 Hybrid (max suction 2200pa), G20 Series, G+series(max suction 2500pa), X8 series (max suction 2× 2000 pa), RoboVac LR30/LR20 series(max suction 3000pa), L35 series(max suction 3200pa), L50 series(max suction 4000pa), L60 series(max suction 5000Pa).\nHowever, for users with long-haired pets, we recommend cleaning the roller brush more often so hair won't be stuck in the roller brush. You can use the included cleaning tool to cut off the long hair and remove them with ease.",
+    "view_count": 5536,
+    "like_count": 1,
+    "last_published_at": "2024-01-25 02:11:30",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

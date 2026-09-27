@@ -1,0 +1,348 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000Y7PaIAK",
+  "fetched_at_utc": "2026-09-27T12:09:22.929190+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000Y7PaIAK",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000Y7PaIAK",
+    "content_type": "text/html",
+    "source_sha256": "06cb3d94fdbb1190fb92c76bb673fc30ce3e0c70a39943f187394e62abb50b6c",
+    "source_bytes": 285818,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufyCam S3 Pro Add-on Camera",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000004e58F&operationContext=CHATTER&contentId=05TJ100000GofYq",
+    "id": "a08J1000000Y7PaIAK"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-e2e57b1cef4a23461629",
+        "resource_type": "download",
+        "title": "‍‬‌⁣​⁣‍⁤⁤⁡‌⁣​​‍⁤‍⁢⁤‬‬‍‌​﻿⁡⁤​‍⁢⁣⁡⁡​​﻿​⁡⁣​﻿⁢‬​⁡‬​‌‌⁣【T8162】【eufyCam S3 Pro】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028623/en_US/000028623.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-31 04:00:37",
+        "last_published_at": null,
+        "view_count": 816
+      },
+      {
+        "resource_id": "download-d6b9f46a6fd48659cf83",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Add-on Camera Navodila uporabnika (T8162)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030324/en_US/000030324.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-15 07:27:55",
+        "last_published_at": null,
+        "view_count": 109
+      },
+      {
+        "resource_id": "download-4fa229b1204831a9f5f5",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Add-on Camera Uživatelská Příručka (T8162)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030320/en_US/000030320.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-15 07:17:49",
+        "last_published_at": null,
+        "view_count": 220
+      },
+      {
+        "resource_id": "download-d04330b43c6b9bcb5332",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Add-on Camera Használati útmutató (T8162)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030321/en_US/000030321.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-15 07:20:11",
+        "last_published_at": null,
+        "view_count": 101
+      },
+      {
+        "resource_id": "download-87f5636f201f646dfb7b",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Add-on Camera Ghidul utilizatorului (T8162)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030322/en_US/000030322.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-15 07:23:07",
+        "last_published_at": null,
+        "view_count": 125
+      },
+      {
+        "resource_id": "download-0cd17daf6c79ac38d8b1",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Add-on Camera Používateľská príručka (T8162)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030323/en_US/000030323.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-15 07:25:47",
+        "last_published_at": null,
+        "view_count": 94
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2761,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 04:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5e5c743a015ff8d81e23",
+        "resource_type": "article",
+        "article_id": "510",
+        "title": "AUSTRALIA & NEW ZEALAND WARRANTY",
+        "url_name": "AUSTRALIA-NEW-ZEALAND-WARRANTY",
+        "source_url": "https://service.eufy.com/article-description/AUSTRALIA-NEW-ZEALAND-WARRANTY",
+        "view_count": 5395,
+        "like_count": 1,
+        "last_published_at": "2026-03-10 12:01:21",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_privacy_policy",
+            "category_label": "website > External_privacy_policy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-12b637dd6a40e81118a1",
+        "resource_type": "article",
+        "article_id": "1208",
+        "title": "eufy App Beta Test Install & Rollback & Feedback FAQ",
+        "url_name": "eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "view_count": 14937,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:33:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 18021,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 10:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0fe39b99b379952df916",
+        "resource_type": "article",
+        "article_id": "1063",
+        "title": "The eufy App: Troubleshooting Delayed/Missing Push Notification Issues",
+        "url_name": "The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "view_count": 14533,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65263,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": []
+  }
+}

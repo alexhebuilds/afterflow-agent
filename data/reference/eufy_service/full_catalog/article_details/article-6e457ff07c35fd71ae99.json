@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6e457ff07c35fd71ae99",
+  "fetched_at_utc": "2026-09-27T12:22:20.778435+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Video-Smart-Lock-connect-to-eufy-HomeBase",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Video-Smart-Lock-connect-to-eufy-HomeBase",
+    "content_type": "text/html",
+    "source_sha256": "b87edb6e46e524bb68e235a36cf55bff4edc149703bef9214249e696a8a583b4",
+    "source_bytes": 277136,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2694",
+    "title": "Can eufy Video Smart Lock connect to eufy HomeBase?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, the Video Smart Lock cannot connect to eufy HomeBase. The Video Smart Lock is designed to pair with the WiFi Bridge that is included with the Video Smart Lock.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For more information about the compatibility between eufy devices, please refer to the following article: </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://service.eufy.com/article-description/Compatibility-Between-eufy-Devices\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Compatibility Between eufy Devices</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding eufy Video Smart Lock, please contact </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No, the Video Smart Lock cannot connect to eufy HomeBase. The Video Smart Lock is designed to pair with the WiFi Bridge that is included with the Video Smart Lock.\nFor more information about the compatibility between eufy devices, please refer to the following article: Compatibility Between eufy Devices.\nIf you have further questions regarding eufy Video Smart Lock, please contact us for assistance.",
+    "view_count": 6930,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 07:37:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

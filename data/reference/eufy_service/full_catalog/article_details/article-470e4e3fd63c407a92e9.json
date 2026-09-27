@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-470e4e3fd63c407a92e9",
+  "fetched_at_utc": "2026-09-27T12:18:40.439206+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-average-data-consumption-needed-per-month-for-eufyCams",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-average-data-consumption-needed-per-month-for-eufyCams",
+    "content_type": "text/html",
+    "source_sha256": "48043fef63b199ae9ce0434c07635cf148a7ff318a2e21579a94590ac853bd37",
+    "source_bytes": 291676,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11180",
+    "title": "What is the average data consumption needed per month for eufyCams?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In most common scenarios, a HomeBase and two cameras will consume about <b>528 MB</b> per month. The test was done in the following conditions: </span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">- Live view three times per camera per day</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">- Live view for 30 seconds each time</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">- The streaming rate is 100KB/s.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The data consumption varies, depending on the number of times live feed is watched, live streaming time duration, and streaming rate.</span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "In most common scenarios, a HomeBase and two cameras will consume about 528 MB per month. The test was done in the following conditions:\n- Live view three times per camera per day\n- Live view for 30 seconds each time\n- The streaming rate is 100KB/s.\nThe data consumption varies, depending on the number of times live feed is watched, live streaming time duration, and streaming rate.",
+    "view_count": 14146,
+    "like_count": 11,
+    "last_published_at": "2021-11-04 08:55:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

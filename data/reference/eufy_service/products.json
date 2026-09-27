@@ -1,0 +1,4709 @@
+{
+  "schema_version": 1,
+  "collected_at_utc": "2026-09-25T16:53:38.014299+00:00",
+  "source": {
+    "canonical_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
+    "requested_url": "/tmp/eufy-service-full.html",
+    "resolved_url": "file:///private/tmp/eufy-service-full.html",
+    "source_sha256": "20a7306d53cee03e32d7d7a06c276401509fa0a99bd91c1df46b660da9314c9e",
+    "next_build_id": "1TbHg4N090egnLY4INjAp",
+    "locale": "us"
+  },
+  "filters": {
+    "product_query": null
+  },
+  "counts": {
+    "top_level_categories": 24,
+    "category_nodes": 41,
+    "all_products": 241,
+    "exported_products": 241
+  },
+  "categories": [
+    {
+      "category_id": "Battery Camera",
+      "category_name": "Battery Camera",
+      "category_path": [
+        "Battery Camera"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/battery-cam.jpg",
+      "direct_product_count": 3,
+      "subcategory_count": 3
+    },
+    {
+      "category_id": "eufyCam",
+      "category_name": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "parent_category": "Battery Camera",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/eufyCam.jpg",
+      "direct_product_count": 20,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "SoloCam",
+      "category_name": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "parent_category": "Battery Camera",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/SoloCam.jpg",
+      "direct_product_count": 11,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "4G Camera",
+      "category_name": "4G Camera",
+      "category_path": [
+        "Battery Camera",
+        "4G Camera"
+      ],
+      "parent_category": "Battery Camera",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/4GCamera.jpg",
+      "direct_product_count": 2,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "RoboVac",
+      "category_name": "RoboVac",
+      "category_path": [
+        "RoboVac"
+      ],
+      "parent_category": null,
+      "image_url": null,
+      "direct_product_count": 0,
+      "subcategory_count": 3
+    },
+    {
+      "category_id": "iPath Navigation Series",
+      "category_name": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "parent_category": "RoboVac",
+      "image_url": "",
+      "direct_product_count": 31,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Dynamic Navigation Series",
+      "category_name": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "parent_category": "RoboVac",
+      "image_url": "",
+      "direct_product_count": 15,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Bounce Series",
+      "category_name": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "parent_category": "RoboVac",
+      "image_url": "",
+      "direct_product_count": 15,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Bottle Washer",
+      "category_name": "Bottle Washer",
+      "category_path": [
+        "Bottle Washer"
+      ],
+      "parent_category": null,
+      "image_url": "",
+      "direct_product_count": 2,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Wearable Breast Pump",
+      "category_name": "Wearable Breast Pump",
+      "category_path": [
+        "Wearable Breast Pump"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/WearableBreastPump.jpg",
+      "direct_product_count": 5,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Wall Light Series",
+      "category_name": "Wall Light Series",
+      "category_path": [
+        "Wall Light Series"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Wall-Light-Series.jpg",
+      "direct_product_count": 3,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Accessories",
+      "category_name": "Accessories",
+      "category_path": [
+        "Accessories"
+      ],
+      "parent_category": null,
+      "image_url": null,
+      "direct_product_count": 0,
+      "subcategory_count": 1
+    },
+    {
+      "category_id": "Chime",
+      "category_name": "Chime",
+      "category_path": [
+        "Accessories",
+        "Chime"
+      ],
+      "parent_category": "Accessories",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Chime.jpg",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Smart Lock",
+      "category_name": "Smart Lock",
+      "category_path": [
+        "Smart Lock"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-lock.jpg",
+      "direct_product_count": 23,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Lawnbot",
+      "category_name": "Lawnbot",
+      "category_path": [
+        "Lawnbot"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Lawnbot.jpg",
+      "direct_product_count": 3,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Security System",
+      "category_name": "Security System",
+      "category_path": [
+        "Security System"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/securitysystem.jpg",
+      "direct_product_count": 9,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Baby Monitor",
+      "category_name": "Baby Monitor",
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/baby-monitor.jpg",
+      "direct_product_count": 9,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "PoE NVR",
+      "category_name": "PoE NVR",
+      "category_path": [
+        "PoE NVR"
+      ],
+      "parent_category": null,
+      "image_url": null,
+      "direct_product_count": 0,
+      "subcategory_count": 4
+    },
+    {
+      "category_id": "NVR",
+      "category_name": "NVR",
+      "category_path": [
+        "PoE NVR",
+        "NVR"
+      ],
+      "parent_category": "PoE NVR",
+      "image_url": "",
+      "direct_product_count": 2,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Turret Cam",
+      "category_name": "Turret Cam",
+      "category_path": [
+        "PoE NVR",
+        "Turret Cam"
+      ],
+      "parent_category": "PoE NVR",
+      "image_url": "",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Bullet Cam",
+      "category_name": "Bullet Cam",
+      "category_path": [
+        "PoE NVR",
+        "Bullet Cam"
+      ],
+      "parent_category": "PoE NVR",
+      "image_url": "",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Bullet-PTZ Cam",
+      "category_name": "Bullet-PTZ Cam",
+      "category_path": [
+        "PoE NVR",
+        "Bullet-PTZ Cam"
+      ],
+      "parent_category": "PoE NVR",
+      "image_url": "",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Brilliant Lights",
+      "category_name": "Brilliant Lights",
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/BrilliantLights.jpg",
+      "direct_product_count": 7,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Video Doorbell",
+      "category_name": "Video Doorbell",
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/video-doorbell.jpg",
+      "direct_product_count": 14,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Wired Cam",
+      "category_name": "Wired Cam",
+      "category_path": [
+        "Wired Cam"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/indoor-cam.jpg",
+      "direct_product_count": 13,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Smart Floodlight",
+      "category_name": "Smart Floodlight",
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/flood-light.jpg",
+      "direct_product_count": 6,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Smart Display",
+      "category_name": "Smart Display",
+      "category_path": [
+        "Smart Display"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smartdisplay.jpg",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "SmartTrack",
+      "category_name": "SmartTrack",
+      "category_path": [
+        "SmartTrack"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-track.jpg",
+      "direct_product_count": 5,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Smart Health",
+      "category_name": "Smart Health",
+      "category_path": [
+        "Smart Health"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-health.jpg",
+      "direct_product_count": 8,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "HomeVac",
+      "category_name": "HomeVac",
+      "category_path": [
+        "HomeVac"
+      ],
+      "parent_category": null,
+      "image_url": null,
+      "direct_product_count": 0,
+      "subcategory_count": 4
+    },
+    {
+      "category_id": "Cordless Carpet & Upholstery Vacuum",
+      "category_name": "Cordless Carpet & Upholstery Vacuum",
+      "category_path": [
+        "HomeVac",
+        "Cordless Carpet & Upholstery Vacuum"
+      ],
+      "parent_category": "HomeVac",
+      "image_url": "",
+      "direct_product_count": 2,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Pet Grooming Vacuum",
+      "category_name": "Pet Grooming Vacuum",
+      "category_path": [
+        "HomeVac",
+        "Pet Grooming Vacuum"
+      ],
+      "parent_category": "HomeVac",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Pet-Grooming-Vacuum.jpg",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Cordless Handheld",
+      "category_name": "Cordless Handheld",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handheld"
+      ],
+      "parent_category": "HomeVac",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T2520-1.jpg",
+      "direct_product_count": 5,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Cordless Handstick",
+      "category_name": "Cordless Handstick",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handstick"
+      ],
+      "parent_category": "HomeVac",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T2501-1.jpg",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Alarm System",
+      "category_name": "Alarm System",
+      "category_path": [
+        "Alarm System"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/alarm-system.jpg",
+      "direct_product_count": 7,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Smart Box",
+      "category_name": "Smart Box",
+      "category_path": [
+        "Smart Box"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-drop.jpg",
+      "direct_product_count": 3,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "PetCare",
+      "category_name": "PetCare",
+      "category_path": [
+        "PetCare"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/pet-care.jpg",
+      "direct_product_count": 5,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "WetVac",
+      "category_name": "WetVac",
+      "category_path": [
+        "WetVac"
+      ],
+      "parent_category": null,
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/wetvac.jpg",
+      "direct_product_count": 1,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Smart Home",
+      "category_name": "Smart Home",
+      "category_path": [
+        "Smart Home"
+      ],
+      "parent_category": null,
+      "image_url": null,
+      "direct_product_count": 0,
+      "subcategory_count": 2
+    },
+    {
+      "category_id": "LED Bulbs",
+      "category_name": "LED Bulbs",
+      "category_path": [
+        "Smart Home",
+        "LED Bulbs"
+      ],
+      "parent_category": "Smart Home",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T1015-1.jpg",
+      "direct_product_count": 3,
+      "subcategory_count": 0
+    },
+    {
+      "category_id": "Night Lights",
+      "category_name": "Night Lights",
+      "category_path": [
+        "Smart Home",
+        "Night Lights"
+      ],
+      "parent_category": "Smart Home",
+      "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T1303-1.jpg",
+      "direct_product_count": 2,
+      "subcategory_count": 0
+    }
+  ],
+  "products": [
+    {
+      "product_id": "a08e200000bDwtiAAC",
+      "product_name": "HomeBase Mini",
+      "model_number": "T8025",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": null,
+      "category_path": [
+        "Battery Camera"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000bDwtiAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000bDwtiAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000CYiiu&operationContext=CHATTER&contentId=05Te200000IRRLK"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000003BxFxAAK",
+      "product_name": "HomeBase Mini",
+      "model_number": "T8025",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": null,
+      "category_path": [
+        "Battery Camera"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000003BxFxAAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000003BxFxAAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000CYiiu&operationContext=CHATTER&contentId=05Te200000IRRLK"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000003BUkHAAW",
+      "product_name": "eufyCam C35",
+      "model_number": "T8110",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": null,
+      "category_path": [
+        "Battery Camera"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000003BUkHAAW",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000003BUkHAAW",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000CYpdw&operationContext=CHATTER&contentId=05Te200000IRL1M"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000d9HfuAAE",
+      "product_name": "eufyCam C37 4K with Solar Panel",
+      "model_number": "T814XS",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000d9HfuAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000d9HfuAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000fhjOt&operationContext=CHATTER&contentId=05Te2000011KCic"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000LL5FDAA1",
+      "product_name": "eufyCam C37 with Solar Panel",
+      "model_number": "T814X",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000LL5FDAA1",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000LL5FDAA1",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000WZpte&operationContext=CHATTER&contentId=05Te200000muT9C"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000UFdPqAAL",
+      "product_name": "eufy Wired Cam C31",
+      "model_number": "T817L",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000UFdPqAAL",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000UFdPqAAL",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000006QUX1&operationContext=CHATTER&contentId=05Te20000097uyB"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018Mc4IAE",
+      "product_name": "eufyCam S4",
+      "model_number": "T8172",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018Mc4IAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018Mc4IAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000An650&operationContext=CHATTER&contentId=05Te200000FqqnP"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YlIQIA0",
+      "product_name": "eufyCam E40",
+      "model_number": "T8144",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YlIQIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YlIQIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000009haIr&operationContext=CHATTER&contentId=05TJ100000Yb3xG"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y9SUIA0",
+      "product_name": "eufyCam S3 Pro",
+      "model_number": "T8892",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y9SUIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y9SUIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000004e58F&operationContext=CHATTER&contentId=05TJ100000GofYq"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y7PaIAK",
+      "product_name": "eufyCam S3 Pro Add-on Camera",
+      "model_number": "T8162",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y7PaIAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y7PaIAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000004e58F&operationContext=CHATTER&contentId=05TJ100000GofYq"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018N2EIAU",
+      "product_name": "eufy Security Indoor Cam C210",
+      "model_number": "T8419",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018N2EIAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018N2EIAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000CObaa&operationContext=CHATTER&contentId=05TJ100000hROt6"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050ID2AAM",
+      "product_name": "HomeBase 2",
+      "model_number": "T8010",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050ID2AAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050ID2AAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000FSKrR&operationContext=CHATTER&contentId=05T5g00000poPEH"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050ICxAAM",
+      "product_name": "Homebase S380",
+      "model_number": "T8030",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050ICxAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050ICxAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000FSLoA&operationContext=CHATTER&contentId=05T5g00000poO63"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004yGWzAAM",
+      "product_name": "S300 eufyCam(eufyCam 3C)",
+      "model_number": "T8161",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004yGWzAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004yGWzAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009vnBe&operationContext=CHATTER&contentId=05T5g00000Wnal7",
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009uP3w&operationContext=CHATTER&contentId=05T5g00000VIP8b"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004yDlGAAU",
+      "product_name": "S330 eufyCam(eufyCam 3)",
+      "model_number": "T8160",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004yDlGAAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004yDlGAAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009vn9n&operationContext=CHATTER&contentId=05T5g00000WnaeQ",
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009uIPw&operationContext=CHATTER&contentId=05T5g00000VI1Kk"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000ObCGAA0",
+      "product_name": "Backup Battery for HomeBase 2",
+      "model_number": "T8732",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000ObCGAA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000ObCGAA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000003j557&operationContext=CHATTER&contentId=05T5g00000C7dd0"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4NAAS",
+      "product_name": "eufyCam Solar Panel",
+      "model_number": "T8700",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4NAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4NAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4T&operationContext=CHATTER&contentId=05T5g0000006NTi"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5LAAS",
+      "product_name": "eufyCam E",
+      "model_number": "T8112",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5LAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5LAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000008z43&operationContext=CHATTER&contentId=05T5g0000006NRc"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5KAAS",
+      "product_name": "eufyCam",
+      "model_number": "T8111",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5KAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5KAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000008z40&operationContext=CHATTER&contentId=05T5g0000006NNM"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5JAAS",
+      "product_name": "eufyCam 2C",
+      "model_number": "T8113",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5JAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5JAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z46&operationContext=CHATTER&contentId=05T5g0000006NRh"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5IAAS",
+      "product_name": "eufyCam 2",
+      "model_number": "T8114",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5IAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5IAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z47&operationContext=CHATTER&contentId=05T5g0000006NRr"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5HAAS",
+      "product_name": "eufyCam 2C Pro",
+      "model_number": "T8142",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5HAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5HAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z49&operationContext=CHATTER&contentId=05T5g0000006NRw"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5GAAS",
+      "product_name": "eufyCam 2 Pro",
+      "model_number": "T8140",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "eufyCam",
+      "category_path": [
+        "Battery Camera",
+        "eufyCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5GAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5GAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z48&operationContext=CHATTER&contentId=05T5g0000006NM9"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000SPgQaAAL",
+      "product_name": "eufy LocalSecure System",
+      "model_number": "E8170",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000SPgQaAAL",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000SPgQaAAL",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000Vk4l9&operationContext=CHATTER&contentId=05Te200000lfxJH"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018MkPIAU",
+      "product_name": "SoloCam E42",
+      "model_number": "T8173",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018MkPIAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018MkPIAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000005EUhp&operationContext=CHATTER&contentId=05Te20000079Hw1"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YQfyIAG",
+      "product_name": "eufy SoloCam E30",
+      "model_number": "T8171",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YQfyIAG",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YQfyIAG",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000006W645&operationContext=CHATTER&contentId=05TJ100000M22db"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000EHUMDAA5",
+      "product_name": "SoloCam S340 (T8170)",
+      "model_number": "T8170",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000EHUMDAA5",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000EHUMDAA5",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000GxlDi&operationContext=CHATTER&contentId=05T5g00000w6wx2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050PNUAA2",
+      "product_name": "SoloCam C210",
+      "model_number": "T8B00",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050PNUAA2",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050PNUAA2",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000Ejw2k&operationContext=CHATTER&contentId=05T5g00000o7fWm"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zutUAAQ",
+      "product_name": "S220 SoloCam",
+      "model_number": "T8134",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zutUAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zutUAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000DaYvS&operationContext=CHATTER&contentId=05T5g00000kUsm8"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm46AAC",
+      "product_name": "SoloCam L40",
+      "model_number": "T8123",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm46AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm46AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000000AbNQ&operationContext=CHATTER&contentId=05T5g000006VkRD"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm47AAC",
+      "product_name": "SoloCam S230",
+      "model_number": "T8124",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm47AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm47AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000000AabI&operationContext=CHATTER&contentId=05T5g000006Vdjh"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm45AAC",
+      "product_name": "SoloCam L20",
+      "model_number": "T8122",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm45AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm45AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000000AabJ&operationContext=CHATTER&contentId=05T5g000006Vdjm"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm44AAC",
+      "product_name": "SoloCam E40",
+      "model_number": "T8131",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm44AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm44AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000000AabH&operationContext=CHATTER&contentId=05T5g000006VdVl"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm43AAC",
+      "product_name": "SoloCam E20",
+      "model_number": "T8130",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm43AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm43AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002quKN&operationContext=CHATTER&contentId=05T5g000009WA4W"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050UFEAA2",
+      "product_name": "4G LTE Cam S330",
+      "model_number": "T86P2",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "4G Camera",
+      "category_path": [
+        "Battery Camera",
+        "4G Camera"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050UFEAA2",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050UFEAA2",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000KlV6B&operationContext=CHATTER&contentId=05T5g00001CeNQr"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000PDGdAAO",
+      "product_name": "4G Camera S230",
+      "model_number": "T8150",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "4G Camera",
+      "category_path": [
+        "Battery Camera",
+        "4G Camera"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000PDGdAAO",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000PDGdAAO",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000006xTVn&operationContext=CHATTER&contentId=05T5g00000LJiS1"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000YKUhVAAX",
+      "product_name": "ANKER eufy Robot Vacuum Omni C30",
+      "model_number": "T210S",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000YKUhVAAX",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000YKUhVAAX",
+      "image_urls": [
+        "https://support.eufy.com/"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000YKSUPAA5",
+      "product_name": "ANKER eufy Robot Vacuum Omni C30 Edge",
+      "model_number": "T210Q",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000YKSUPAA5",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000YKSUPAA5",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000gDIDb&operationContext=CHATTER&contentId=05Te2000012Acpv"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000TRmizAAD",
+      "product_name": "Anker eufy Robot Vacuum Omni E35",
+      "model_number": "T210M",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000TRmizAAD",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000TRmizAAD",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000b76rU&operationContext=CHATTER&contentId=05Te200000to9Ux"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000OtSt8AAF",
+      "product_name": "eufy Omni X12 Pro",
+      "model_number": "T211AV11",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000OtSt8AAF",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000OtSt8AAF",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000RBVxf&operationContext=CHATTER&contentId=05Te200000esBsX"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000AO5onAAD",
+      "product_name": "eufy Robot Vacuum Omni C28",
+      "model_number": "T211A",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000AO5onAAD",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000AO5onAAD",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000BpEp3&operationContext=CHATTER&contentId=05Te200000HNrE7"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000001TnMgAAK",
+      "product_name": "eufy Robot Vacuum Omni S2",
+      "model_number": "T2081",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000001TnMgAAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000001TnMgAAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000HRMU6&operationContext=CHATTER&contentId=05Te200000QJvN6"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YoWEIA0",
+      "product_name": "eufy Robot Vacuum Omni E25",
+      "model_number": "T2353",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YoWEIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YoWEIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000AO7Px&operationContext=CHATTER&contentId=05TJ100000b3Mha"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YoWJIA0",
+      "product_name": "eufy Robot Vacuum Omni E28",
+      "model_number": "T2352",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YoWJIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YoWJIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000AOzp2&operationContext=CHATTER&contentId=05TJ100000bqV4f"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YglkIAC",
+      "product_name": "Robot Vacuum Auto-Empty C10",
+      "model_number": "T2292",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YglkIAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YglkIAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000009h3R4&operationContext=CHATTER&contentId=05TJ100000Y5grh"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YPFQIA4",
+      "product_name": "Robot Vacuum 3-in-1 E20",
+      "model_number": "T2070",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YPFQIA4",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YPFQIA4",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000008Gf3o&operationContext=CHATTER&contentId=05TJ100000Rib0Y"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YA74IAG",
+      "product_name": "eufy Omni C20",
+      "model_number": "T2280",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YA74IAG",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YA74IAG",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003r8Aq&operationContext=CHATTER&contentId=05TJ100000F6S9c"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y53SIAS",
+      "product_name": "eufy S1",
+      "model_number": "T2071",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y53SIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y53SIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005YCV1&operationContext=CHATTER&contentId=05TJ100000Hm6Ff"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000GjKGLAA3",
+      "product_name": "eufy S1 Pro",
+      "model_number": "T2080",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000GjKGLAA3",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000NKbN8&operationContext=CHATTER&contentId=05T5g00001JFw2E"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000Gj2stAAB",
+      "product_name": "eufy Clean L60 Hybrid SES",
+      "model_number": "T2278",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000Gj2stAAB",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000Gj2stAAB",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000Kkgyd&operationContext=CHATTER&contentId=05T5g00001BWhOg"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000Gj2soAAB",
+      "product_name": "eufy Clean L60 Hybrid",
+      "model_number": "T2268",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000Gj2soAAB",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000Gj2soAAB",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000Kkguz&operationContext=CHATTER&contentId=05T5g00001BWhOR"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000GiufvAAB",
+      "product_name": "eufy Clean L60 SES",
+      "model_number": "T2277",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000GiufvAAB",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000GiufvAAB",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000Jgiur&operationContext=CHATTER&contentId=05T5g000018nqXl"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000BdaluAAB",
+      "product_name": "eufy Clean X10 Pro Omni",
+      "model_number": "T2351",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000BdaluAAB",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000BdaluAAB",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000KioGO&operationContext=CHATTER&contentId=05T5g00001AHSQn"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000EghPyAAJ",
+      "product_name": "eufy Clean L60",
+      "model_number": "T2267",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000EghPyAAJ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000EghPyAAJ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000DnSue&operationContext=CHATTER&contentId=05T5g00000xpQat"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050caFAAQ",
+      "product_name": "eufy Clean L50 SES",
+      "model_number": "T2275",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050caFAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050caFAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000GxKWf&operationContext=CHATTER&contentId=05T5g00000w5d3B"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050caAAAQ",
+      "product_name": "eufy Clean L50",
+      "model_number": "T2265",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050caAAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050caAAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000GxJdm&operationContext=CHATTER&contentId=05T5g00000w5cTL"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050aApAAI",
+      "product_name": "eufy Clean X8 Pro",
+      "model_number": "T2266",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050aApAAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050aApAAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000GwuRi&operationContext=CHATTER&contentId=05T5g00000w4UAg"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050aAkAAI",
+      "product_name": "eufy Clean X8 Pro SES",
+      "model_number": "T2276",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050aAkAAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050aAkAAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000GwuRd&operationContext=CHATTER&contentId=05T5g00000w4UAb"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zzTWAAY",
+      "product_name": "eufy Clean X9 Pro",
+      "model_number": "T2320",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zzTWAAY",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zzTWAAY",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000Eh8hB&operationContext=CHATTER&contentId=05T5g00000mCOiE"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xt84AAA",
+      "product_name": "RoboVac LR20",
+      "model_number": "T2192",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xt84AAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xt84AAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009tj8R&operationContext=CHATTER&contentId=05T5g00000TlZrK"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xFkwAAE",
+      "product_name": "RoboVac L35 Hybrid+",
+      "model_number": "T2182",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xFkwAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xFkwAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000008xpQ6&operationContext=CHATTER&contentId=05T5g00000QzcY2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xFg6AAE",
+      "product_name": "RoboVac L35 Hybrid",
+      "model_number": "T2194",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xFg6AAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xFg6AAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000008xjso&operationContext=CHATTER&contentId=05T5g00000QzI5Z"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xD5bAAE",
+      "product_name": "RoboVac LR30 Hybrid+",
+      "model_number": "T2181",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xD5bAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xD5bAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000008N3Ra&operationContext=CHATTER&contentId=05T5g00000PVu3z"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004x2lKAAQ",
+      "product_name": "RoboVac LR30 Hybrid",
+      "model_number": "T2193",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004x2lKAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004x2lKAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000007g5O4&operationContext=CHATTER&contentId=05T5g00000MQpwV"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Npi7AAC",
+      "product_name": "RoboVac X8 Hybrid",
+      "model_number": "T2261",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Npi7AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Npi7AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002qcoN&operationContext=CHATTER&contentId=05T5g000009V2Zs"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4tAAC",
+      "product_name": "RoboVac X8",
+      "model_number": "T2262",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4tAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4tAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002qYpM&operationContext=CHATTER&contentId=05T5g000009UnDH"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4sAAC",
+      "product_name": "RoboVac L70 Hybrid",
+      "model_number": "T2190",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "iPath Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "iPath Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4sAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4sAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3s&operationContext=CHATTER&contentId=05T5g0000006NPl"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000GjBSRAA3",
+      "product_name": "eufy Clean G50 Hybrid",
+      "model_number": "T2212",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000GjBSRAA3",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000GjBSRAA3",
+      "image_urls": [
+        "https://support.eufy.com/"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000GjBSMAA3",
+      "product_name": "eufy Clean G50",
+      "model_number": "T2210",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000GjBSMAA3",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000GjBSMAA3",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000Lok3q&operationContext=CHATTER&contentId=05T5g00001Dhuyn"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zdwLAAQ",
+      "product_name": "RoboVac G40 Hybrid",
+      "model_number": "T2256",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zdwLAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zdwLAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000CNyHv&operationContext=CHATTER&contentId=05T5g00000cTb67"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zdw6AAA",
+      "product_name": "RoboVac G40",
+      "model_number": "T2255",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zdw6AAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zdw6AAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000CNyI0&operationContext=CHATTER&contentId=05T5g00000cTb87"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xt8JAAQ",
+      "product_name": "RoboVac G40 Hybrid+",
+      "model_number": "T2273",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xt8JAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xt8JAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009tj8c&operationContext=CHATTER&contentId=05T5g00000TlZuc"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xt8EAAQ",
+      "product_name": "RoboVac G40+",
+      "model_number": "T2272",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xt8EAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xt8EAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009tj8l&operationContext=CHATTER&contentId=05T5g00000TlZur"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xt89AAA",
+      "product_name": "RoboVac G35+",
+      "model_number": "T2270",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xt89AAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xt89AAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000009tj8g&operationContext=CHATTER&contentId=05T5g00000TlZum"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004x4NtAAI",
+      "product_name": "RoboVac G32 Pro",
+      "model_number": "T2259",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004x4NtAAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004x4NtAAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000009tj8b&operationContext=CHATTER&contentId=05T5g00000TlZuS"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000PFJxAAO",
+      "product_name": "RoboVac G20 Hybrid",
+      "model_number": "T2258",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000PFJxAAO",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000PFJxAAO",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g0000061vti&operationContext=CHATTER&contentId=05T5g00000GmStE"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000PFJsAAO",
+      "product_name": "RoboVac G20",
+      "model_number": "T2257",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000PFJsAAO",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000PFJsAAO",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000061vrd&operationContext=CHATTER&contentId=05T5g00000GmSmw"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4rAAC",
+      "product_name": "RoboVac G30 Hybrid",
+      "model_number": "T2253",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4rAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4rAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3w&operationContext=CHATTER&contentId=05T5g0000006NQK"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4qAAC",
+      "product_name": "RoboVac G30 Verge",
+      "model_number": "T2252",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4qAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4qAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3v&operationContext=CHATTER&contentId=05T5g0000006NQA"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4pAAC",
+      "product_name": "RoboVac G30 Edge",
+      "model_number": "T2251",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4pAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4pAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3u&operationContext=CHATTER&contentId=05T5g0000006NQ5"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4oAAC",
+      "product_name": "RoboVac G30",
+      "model_number": "T2250",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4oAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4oAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3t&operationContext=CHATTER&contentId=05T5g0000006NQ0"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4nAAC",
+      "product_name": "RoboVac G10 Hybrid",
+      "model_number": "T2150",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Dynamic Navigation Series",
+      "category_path": [
+        "RoboVac",
+        "Dynamic Navigation Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4nAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4nAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3r&operationContext=CHATTER&contentId=05T5g0000006NPb"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4ZAAS",
+      "product_name": "RoboVac 15T",
+      "model_number": "T2115",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4ZAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4ZAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3i&operationContext=CHATTER&contentId=05T5g0000006NO9"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4YAAS",
+      "product_name": "RoboVac 25C Max",
+      "model_number": "T2132",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4YAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4YAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g0000008z3qAAA&operationContext=CHATTER&contentId=05T5g0000006NPWEA2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4VAAS",
+      "product_name": "RoboVac 30C Max",
+      "model_number": "T2130",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4VAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4VAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3g&operationContext=CHATTER&contentId=05T5g0000006NOK"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4UAAS",
+      "product_name": "RoboVac 15C Max",
+      "model_number": "T2128",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4UAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4UAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3p&operationContext=CHATTER&contentId=05T5g0000006NPM"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4TAAS",
+      "product_name": "RoboVac 11S Max",
+      "model_number": "T2126",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4TAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4TAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3o&operationContext=CHATTER&contentId=05T5g0000006NPC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4SAAS",
+      "product_name": "RoboVac 25C",
+      "model_number": "T2123",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4SAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4SAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3n&operationContext=CHATTER&contentId=05T5g0000006NP2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4RAAS",
+      "product_name": "RoboVac 30",
+      "model_number": "T2116",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4RAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4RAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3Z&operationContext=CHATTER&contentId=05T5g0000006NOJ"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4PAAS",
+      "product_name": "RoboVac 11S",
+      "model_number": "T2108",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4PAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4PAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3d&operationContext=CHATTER&contentId=05T5g0000006NNL"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4QAAS",
+      "product_name": "RoboVac 30C",
+      "model_number": "T2118",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4QAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4QAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3j&operationContext=CHATTER&contentId=05T5g0000006NOd"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4fAAC",
+      "product_name": "RoboVac R500",
+      "model_number": "T2112",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4fAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4fAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3Y&operationContext=CHATTER&contentId=05T5g0000006NNz"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4eAAC",
+      "product_name": "RoboVac R450",
+      "model_number": "T2110",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4eAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4eAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3f&operationContext=CHATTER&contentId=05T5g0000006NNf"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4dAAC",
+      "product_name": "RoboVac 12",
+      "model_number": "T2109",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4dAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4dAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000008z3e&operationContext=CHATTER&contentId=05T5g0000006NNa"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4cAAC",
+      "product_name": "RoboVac 15C",
+      "model_number": "T2120",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4cAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4cAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3m&operationContext=CHATTER&contentId=05T5g0000006NOs"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4bAAC",
+      "product_name": "RoboVac 11S Plus",
+      "model_number": "T2119",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4bAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4bAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3b&operationContext=CHATTER&contentId=05T5g0000006NOi"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4aAAC",
+      "product_name": "RoboVac 35C",
+      "model_number": "T2117",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4aAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4aAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3a&operationContext=CHATTER&contentId=05T5g0000006NOO"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000PZxrfAAD",
+      "product_name": "eufy Bottle Washer S1",
+      "model_number": "T6600",
+      "brand": "Eufy",
+      "first_category": "Bottle Washer",
+      "second_category": null,
+      "category_path": [
+        "Bottle Washer"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000PZxrfAAD",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000PZxrfAAD",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000RxeqB&operationContext=CHATTER&contentId=05Te200000g2onQ"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000008jEi9AAE",
+      "product_name": "eufy Bottle Washer S1 Pro",
+      "model_number": "T6010",
+      "brand": "Eufy",
+      "first_category": "Bottle Washer",
+      "second_category": null,
+      "category_path": [
+        "Bottle Washer"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000008jEi9AAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000008jEi9AAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000Rrmjy&operationContext=CHATTER&contentId=05Te200000ftrS7"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000NtHEHAA3",
+      "product_name": "eufy Wearable Breast Pump S2 Pro",
+      "model_number": "T600P",
+      "brand": "Eufy",
+      "first_category": "Wearable Breast Pump",
+      "second_category": null,
+      "category_path": [
+        "Wearable Breast Pump"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000NtHEHAA3",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000NtHEHAA3",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000Tqfpu&operationContext=CHATTER&contentId=05Te200000iuJ1W"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YeGuIAK",
+      "product_name": "eufy Wearable Breast Pump E20",
+      "model_number": "T6060",
+      "brand": "Eufy",
+      "first_category": "Wearable Breast Pump",
+      "second_category": null,
+      "category_path": [
+        "Wearable Breast Pump"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YeGuIAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YeGuIAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000B0tEg&operationContext=CHATTER&contentId=05TJ100000eCZxv"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000XzwTIAS",
+      "product_name": "Wearable Breast Pump E10",
+      "model_number": "T8D03",
+      "brand": "Eufy",
+      "first_category": "Wearable Breast Pump",
+      "second_category": null,
+      "category_path": [
+        "Wearable Breast Pump"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000XzwTIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000XzwTIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000002GcD1&operationContext=CHATTER&contentId=05TJ1000007Yp4a"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y0B7IAK",
+      "product_name": "Wearable Breast Pump S1",
+      "model_number": "T8D02",
+      "brand": "Eufy",
+      "first_category": "Wearable Breast Pump",
+      "second_category": null,
+      "category_path": [
+        "Wearable Breast Pump"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y0B7IAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y0B7IAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000002GcD0&operationContext=CHATTER&contentId=05TJ1000007Yp4P"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y0BHIA0",
+      "product_name": "Wearable Breast Pump S1 Pro",
+      "model_number": "T8D04",
+      "brand": "Eufy",
+      "first_category": "Wearable Breast Pump",
+      "second_category": null,
+      "category_path": [
+        "Wearable Breast Pump"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y0BHIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y0BHIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000002GcFg&operationContext=CHATTER&contentId=05TJ1000007YpD7"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000LSuKvAAL",
+      "product_name": "eufy Wall Light Cam S4",
+      "model_number": "T86C1",
+      "brand": "Eufy",
+      "first_category": "Wall Light Series",
+      "second_category": null,
+      "category_path": [
+        "Wall Light Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000LSuKvAAL",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000LSuKvAAL",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000blYde&operationContext=CHATTER&contentId=05Te200000uyGcn"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zqKtAAI",
+      "product_name": "Wall Light Cam (Battery)",
+      "model_number": "T81A0",
+      "brand": "Eufy",
+      "first_category": "Wall Light Series",
+      "second_category": null,
+      "category_path": [
+        "Wall Light Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zqKtAAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zqKtAAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000DYKVV&operationContext=CHATTER&contentId=05T5g00000hwXo2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zRiqAAE",
+      "product_name": "S100 Wall Light Cam",
+      "model_number": "T84A1",
+      "brand": "Eufy",
+      "first_category": "Wall Light Series",
+      "second_category": null,
+      "category_path": [
+        "Wall Light Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zRiqAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zRiqAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000BG768&operationContext=CHATTER&contentId=05T5g00000a35QT"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000H9f9PAAR",
+      "product_name": "Doorbell Chime2",
+      "model_number": "T8026",
+      "brand": "Eufy",
+      "first_category": "Accessories",
+      "second_category": "Chime",
+      "category_path": [
+        "Accessories",
+        "Chime"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000H9f9PAAR",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000H9f9PAAR",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000JB0mX&operationContext=CHATTER&contentId=05Te200000SuY8Z"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000GWYFAAA5",
+      "product_name": "eufy FamiLock E32",
+      "model_number": "T85F2",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000GWYFAAA5",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000GWYFAAA5",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000bkjmZ&operationContext=CHATTER&contentId=05Te200000uy3Ky"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000ZOJjjAAH",
+      "product_name": "eufy FamiLock E40",
+      "model_number": "T85M0",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000ZOJjjAAH",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000ZOJjjAAH",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000bkr9A&operationContext=CHATTER&contentId=05Te200000uxBcm"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000UFVgeAAH",
+      "product_name": "eufy FamiLock C32",
+      "model_number": "T85L1",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000UFVgeAAH",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000UFVgeAAH",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000WZwBo&operationContext=CHATTER&contentId=05Te200000muZHc"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YbW9IAK",
+      "product_name": "eufy FamiLock E35",
+      "model_number": "T85P1",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YbW9IAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YbW9IAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000COJnc&operationContext=CHATTER&contentId=05TJ100000hQBNy"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YbW4IAK",
+      "product_name": "eufy FamiLock E34",
+      "model_number": "T85P0",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YbW4IAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YbW4IAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000COJnc&operationContext=CHATTER&contentId=05TJ100000hQBNy"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YMWDIA4",
+      "product_name": "eufy Familock S3 Max",
+      "model_number": "T85V0",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YMWDIA4",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YMWDIA4",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000AxrqE&operationContext=CHATTER&contentId=05TJ100000cSwdP"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YMVyIAO",
+      "product_name": "eufy Familock S3",
+      "model_number": "T85V0C",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YMVyIAO",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YMVyIAO",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068J100000Axs4a&operationContext=CHATTER&contentId=05TJ100000cSxf7"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y1DPIA0",
+      "product_name": "eufy Smart Lock E30",
+      "model_number": "T85F1",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y1DPIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y1DPIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000090zMb&operationContext=CHATTER&contentId=05Te200000DJIEL"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y1D5IAK",
+      "product_name": "eufy Smart Lock C34",
+      "model_number": "T85D2",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y1D5IAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y1D5IAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000915qB&operationContext=CHATTER&contentId=05Te200000DJsrx"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y916IAC",
+      "product_name": "eufy Smart Lock C30",
+      "model_number": "T85D0",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y916IAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y916IAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003ptn9&operationContext=CHATTER&contentId=05TJ100000EQ9kB"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000XrAdIAK",
+      "product_name": "Smart Lever Lock C33",
+      "model_number": "T85L0",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000XrAdIAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000XrAdIAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003Atos&operationContext=CHATTER&contentId=05TJ100000BwHbx"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050au5AAA",
+      "product_name": "Video Smart Lock E330",
+      "model_number": "T8531",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050au5AAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050au5AAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000HjIpn&operationContext=CHATTER&contentId=05T5g0000115bkd"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050Q4kAAE",
+      "product_name": "Smart Lock C220",
+      "model_number": "T8506",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050Q4kAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050Q4kAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000EkgEd&operationContext=CHATTER&contentId=05T5g00000pB6M5"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xt7kAAA",
+      "product_name": "Video Smart Lock S330",
+      "model_number": "T8530",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xt7kAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xt7kAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000CPpo9&operationContext=CHATTER&contentId=05T5g00000e7XdM"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zjxAAAQ",
+      "product_name": "Smart Lock C210",
+      "model_number": "T8502",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zjxAAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zjxAAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000CPz4r&operationContext=CHATTER&contentId=05T5g00000e7yey"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004x1gbAAA",
+      "product_name": "Retrofit Smart Lock E110",
+      "model_number": "T8503",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004x1gbAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004x1gbAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000007fDIk&operationContext=CHATTER&contentId=05T5g00000LheRO"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wcU9AAI",
+      "product_name": "Retrofit Smart Lock E130",
+      "model_number": "T8504",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wcU9AAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wcU9AAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000064nHN&operationContext=CHATTER&contentId=05T5g00000IZIwA"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000ObC1AAK",
+      "product_name": "Smart Lock C110",
+      "model_number": "T8501",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000ObC1AAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000ObC1AAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000003j4xc&operationContext=CHATTER&contentId=05T5g00000C7ejN"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4IAAS",
+      "product_name": "Smart Lock S230&S231",
+      "model_number": "T8520",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4IAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4IAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g0000008z4SAAQ&operationContext=CHATTER&contentId=05T5g0000006NTTEA2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4HAAS",
+      "product_name": "Smart Lock E130 with Wi-Fi Bridge",
+      "model_number": "T8510013",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4HAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4HAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002smAa&operationContext=CHATTER&contentId=05T5g00000BKF3i"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4GAAS",
+      "product_name": "Smart Lock C110 with Wi-Fi Bridge",
+      "model_number": "T8500083",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4GAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4GAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002slzb&operationContext=CHATTER&contentId=05T5g00000BKBeW"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4FAAS",
+      "product_name": "Smart Lock C100",
+      "model_number": "T8500",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4FAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4FAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4M&operationContext=CHATTER&contentId=05T5g0000006NTE"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4EAAS",
+      "product_name": "E130 Smart Lock",
+      "model_number": "T8510",
+      "brand": "Eufy",
+      "first_category": "Smart Lock",
+      "second_category": null,
+      "category_path": [
+        "Smart Lock"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4EAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4EAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002sm1C&operationContext=CHATTER&contentId=05T5g00000BKEYB"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000S488XAAR",
+      "product_name": "eufy Robot Lawn Mower C15",
+      "model_number": "T280B",
+      "brand": "Eufy",
+      "first_category": "Lawnbot",
+      "second_category": null,
+      "category_path": [
+        "Lawnbot"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000S488XAAR",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000S488XAAR",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000RrrgD&operationContext=CHATTER&contentId=05Te200000fuQLa"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YhxNIAS",
+      "product_name": "eufy Auto Robot Lawn Mower E18",
+      "model_number": "T2801",
+      "brand": "Eufy",
+      "first_category": "Lawnbot",
+      "second_category": null,
+      "category_path": [
+        "Lawnbot"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YhxNIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YhxNIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=068e2000005sx8W&operationContext=CHATTER&contentId=05Te2000008BhlD"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YhxDIAS",
+      "product_name": "eufy Auto Robot Lawn Mower E15&E18",
+      "model_number": "T2880",
+      "brand": "Eufy",
+      "first_category": "Lawnbot",
+      "second_category": null,
+      "category_path": [
+        "Lawnbot"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YhxDIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YhxDIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J10000092e1s&operationContext=CHATTER&contentId=05TJ100000WZlKq"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007j2L6AAI",
+      "product_name": "eufy HomeBase Professional S1",
+      "model_number": "T9000",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007j2L6AAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007j2L6AAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000092Wt6&operationContext=CHATTER&contentId=05Te200000DL2CZ"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007nUAcAAM",
+      "product_name": "eufy Motion Sensor E20",
+      "model_number": "T90M0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007nUAcAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007nUAcAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088bVg&operationContext=CHATTER&contentId=05Te200000Bz4VM"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007nIO1AAM",
+      "product_name": "eufy Entry Sensor E20",
+      "model_number": "T90E0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007nIO1AAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007nIO1AAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088KBV&operationContext=CHATTER&contentId=05Te200000Bym7H"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007nGAvAAM",
+      "product_name": "eufy Key Fob E10",
+      "model_number": "T90K0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007nGAvAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007nGAvAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088UVp&operationContext=CHATTER&contentId=05Te200000ByuzN"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007mvlCAAQ",
+      "product_name": "eufy Flood &Freeze Sensor E20",
+      "model_number": "T90F0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007mvlCAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007mvlCAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088VLQ&operationContext=CHATTER&contentId=05Te200000ByZYO"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007mpaqAAA",
+      "product_name": "eufy Smoke Alarm E10",
+      "model_number": "T90S0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007mpaqAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007mpaqAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000087tL5&operationContext=CHATTER&contentId=05Te200000ByyD2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007lCMpAAM",
+      "product_name": "eufy Panic Button E10",
+      "model_number": "T90P0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007lCMpAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007lCMpAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000008887C&operationContext=CHATTER&contentId=05Te200000ByzPB"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000007mXnKAAU",
+      "product_name": "eufy Indoor Siren E20",
+      "model_number": "T90R0",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000007mXnKAAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000007mXnKAAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088I4u&operationContext=CHATTER&contentId=05Te200000Bz52r"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018M4TIAU",
+      "product_name": "eufy ExpertSecure Sytem",
+      "model_number": "E9000",
+      "brand": "Eufy",
+      "first_category": "Security System",
+      "second_category": null,
+      "category_path": [
+        "Security System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018M4TIAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018M4TIAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000Bu6JY&operationContext=CHATTER&contentId=05TJ100000ggF24"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000004nLIyAAM",
+      "product_name": "Baby Monitor C10",
+      "model_number": "T6310",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000004nLIyAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000004nLIyAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000EsWZU&operationContext=CHATTER&contentId=05Te200000M5kIz"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y9SFIA0",
+      "product_name": "eufy Baby Monitor E21",
+      "model_number": "T8354",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y9SFIA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y9SFIA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005bnCG&operationContext=CHATTER&contentId=05TJ100000KUtXt"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y9S0IAK",
+      "product_name": "eufy Baby Monitor E20",
+      "model_number": "T8352",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y9S0IAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y9S0IAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005bnC6&operationContext=CHATTER&contentId=05TJ100000KUtXe"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xGGnAAM",
+      "product_name": "S320 Smart Sock",
+      "model_number": "E8340",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xGGnAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xGGnAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000008yIZd&operationContext=CHATTER&contentId=05T5g00000RhL1E"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wkU8AAI",
+      "product_name": "Baby Monitor 2",
+      "model_number": "T8360",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wkU8AAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wkU8AAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000065QTW&operationContext=CHATTER&contentId=05T5g00000IbaL6"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm49AAC",
+      "product_name": "SpaceView Pro",
+      "model_number": "E8312",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm49AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm49AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3J&operationContext=CHATTER&contentId=05T5g0000006NLF"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm48AAC",
+      "product_name": "SpaceView S Baby Monitor",
+      "model_number": "T8301",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm48AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm48AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4D&operationContext=CHATTER&contentId=05T5g0000006NSa"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5UAAS",
+      "product_name": "720p Video Baby Monitor",
+      "model_number": "T8321",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5UAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5UAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4G&operationContext=CHATTER&contentId=05T5g0000006NSf"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5TAAS",
+      "product_name": "SpaceView Baby Monitor",
+      "model_number": "T8300",
+      "brand": "Eufy",
+      "first_category": "Baby Monitor",
+      "second_category": null,
+      "category_path": [
+        "Baby Monitor"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5TAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5TAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4C&operationContext=CHATTER&contentId=05T5g0000006NSL"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e200000KplMVAAZ",
+      "product_name": "eufy Wi-Fi Module",
+      "model_number": "T8709",
+      "brand": "Eufy",
+      "first_category": "PoE NVR",
+      "second_category": "NVR",
+      "category_path": [
+        "PoE NVR",
+        "NVR"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000KplMVAAZ",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000KplMVAAZ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000NC7q5&operationContext=CHATTER&contentId=05Te200000Yl6zG"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018ISGIA2",
+      "product_name": "Network Video Recorder S4",
+      "model_number": "T8N00",
+      "brand": "Eufy",
+      "first_category": "PoE NVR",
+      "second_category": "NVR",
+      "category_path": [
+        "PoE NVR",
+        "NVR"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018ISGIA2",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018ISGIA2",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000BuDjG&operationContext=CHATTER&contentId=05TJ100000ggmvW"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018ItFIAU",
+      "product_name": "PoE Cam E41",
+      "model_number": "T8P10",
+      "brand": "Eufy",
+      "first_category": "PoE NVR",
+      "second_category": "Turret Cam",
+      "category_path": [
+        "PoE NVR",
+        "Turret Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018ItFIAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018ItFIAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000BuFUT&operationContext=CHATTER&contentId=05TJ100000ggu76"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018It5IAE",
+      "product_name": "PoE Cam E40",
+      "model_number": "T8P00",
+      "brand": "Eufy",
+      "first_category": "PoE NVR",
+      "second_category": "Bullet Cam",
+      "category_path": [
+        "PoE NVR",
+        "Bullet Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018It5IAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018It5IAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000BuDu9&operationContext=CHATTER&contentId=05TJ100000ggoAc"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018IsvIAE",
+      "product_name": "PoE Cam S4",
+      "model_number": "T8E00",
+      "brand": "Eufy",
+      "first_category": "PoE NVR",
+      "second_category": "Bullet-PTZ Cam",
+      "category_path": [
+        "PoE NVR",
+        "Bullet-PTZ Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018IsvIAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018IsvIAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000BuFTa&operationContext=CHATTER&contentId=05TJ100000ggvAy"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000000y5ZfAAI",
+      "product_name": "Permanent Outdoor Lights S4",
+      "model_number": "T8L04",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000000y5ZfAAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000000y5ZfAAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000005x8Zr&operationContext=CHATTER&contentId=05Te2000008I5L2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y8qiIAC",
+      "product_name": "Indoor Floor Lamp E10",
+      "model_number": "T8L40",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y8qiIAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y8qiIAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003qOpV&operationContext=CHATTER&contentId=05TJ100000ERsaI"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y8qdIAC",
+      "product_name": "Outdoor Pathway Lights E10",
+      "model_number": "T8L30",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y8qdIAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y8qdIAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003qO8n&operationContext=CHATTER&contentId=05TJ100000ERozV"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y8qYIAS",
+      "product_name": "Outdoor Spotlights E10",
+      "model_number": "T8L20",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y8qYIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y8qYIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003qO8Y&operationContext=CHATTER&contentId=05TJ100000ERq4K"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y8qOIAS",
+      "product_name": "Outdoor String Lights E10",
+      "model_number": "T8L10",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y8qOIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y8qOIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=068J100000AOpX9&operationContext=CHATTER&contentId=05TJ100000bpphV"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000Y5gJIAS",
+      "product_name": "Permanent Outdoor Lights E22",
+      "model_number": "T8L02",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000Y5gJIAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000Y5gJIAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000003AuMP&operationContext=CHATTER&contentId=05TJ100000BwGfj"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000Egn28AAB",
+      "product_name": "eufy Permanent Outdoor Light E120",
+      "model_number": "T8L00",
+      "brand": "Eufy",
+      "first_category": "Brilliant Lights",
+      "second_category": null,
+      "category_path": [
+        "Brilliant Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000Egn28AAB",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000Egn28AAB",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000AOnX6&operationContext=CHATTER&contentId=05TJ100000bppNa"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J10000018MkjIAE",
+      "product_name": "eufy WiFi Repeater",
+      "model_number": "T8024",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J10000018MkjIAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J10000018MkjIAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000005KmP6&operationContext=CHATTER&contentId=05Te2000007JsvD"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YA4QIAW",
+      "product_name": "Video Doorbell C30",
+      "model_number": "T8224",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YA4QIAW",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YA4QIAW",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005a4Hv&operationContext=CHATTER&contentId=05TJ100000Ji1zs"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YA4KIAW",
+      "product_name": "Video Doorbell C31",
+      "model_number": "T8223",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YA4KIAW",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YA4KIAW",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005a486&operationContext=CHATTER&contentId=05TJ100000Ji1zi"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000EHUIVAA5",
+      "product_name": "Video Doorbell E340",
+      "model_number": "T8214",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000EHUIVAA5",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000EHUIVAA5",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000GxklC&operationContext=CHATTER&contentId=05T5g00000w6uXj"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xCCHAA2",
+      "product_name": "Video Doorbell 2E (Battery-Powered)",
+      "model_number": "T8221",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xCCHAA2",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xCCHAA2",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000008MBRY&operationContext=CHATTER&contentId=05T5g00000OvBRX"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wyaUAAQ",
+      "product_name": "Video Doorbell Dual 2K (Wired)",
+      "model_number": "T8203",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wyaUAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wyaUAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000006xYXE&operationContext=CHATTER&contentId=05T5g00000LK0HB"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wZdhAAE",
+      "product_name": "Video Doorbell Dual 2K (Battery-Powered)",
+      "model_number": "T8213",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wZdhAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wZdhAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000063Cx3&operationContext=CHATTER&contentId=05T5g00000I8ccz"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5aAAC",
+      "product_name": "Video Doorbell 2C (Battery-Powered)",
+      "model_number": "T8212",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5aAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5aAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002quRA&operationContext=CHATTER&contentId=05T5g000009WAC1"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5RAAS",
+      "product_name": "Video Doorbell Slim",
+      "model_number": "T8220",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5RAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5RAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3G&operationContext=CHATTER&contentId=05T5g0000006NL0"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5QAAS",
+      "product_name": "Video Doorbell 1080p (Battery-Powered)",
+      "model_number": "E8222",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5QAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5QAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3I&operationContext=CHATTER&contentId=05T5g0000006NL5"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5PAAS",
+      "product_name": "Video Doorbell 2K Pro (Wired)",
+      "model_number": "T8202",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5PAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5PAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3F&operationContext=CHATTER&contentId=05T5g0000006NKq"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5OAAS",
+      "product_name": "Video Doorbell 1080p (Wired)",
+      "model_number": "T8201",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5OAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5OAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000004FT4D&operationContext=CHATTER&contentId=05T5g00000DhVXd"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5NAAS",
+      "product_name": "Video Doorbell 2K (Battery-Powered)",
+      "model_number": "T8210",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5NAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5NAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002quPE&operationContext=CHATTER&contentId=05T5g000009WA6c",
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000092Gr&operationContext=CHATTER&contentId=05T5g0000006dRq"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5MAAS",
+      "product_name": "Video Doorbell 2K (Wired)",
+      "model_number": "T8200",
+      "brand": "Eufy",
+      "first_category": "Video Doorbell",
+      "second_category": null,
+      "category_path": [
+        "Video Doorbell"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5MAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5MAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4B&operationContext=CHATTER&contentId=05T5g0000006NS6"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YShNIAW",
+      "product_name": "eufy Indoor Cam E30",
+      "model_number": "T8417",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YShNIAW",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YShNIAW",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000007OhDD&operationContext=CHATTER&contentId=05TJ100000PL4PM"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000BdG5pAAF",
+      "product_name": "Indoor Cam C220",
+      "model_number": "T8W11",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000BdG5pAAF",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000BdG5pAAF",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g00000JfnLB&operationContext=CHATTER&contentId=05T5g000017TOR1"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050X7GAAU",
+      "product_name": "eufyCam E330 (Professional)",
+      "model_number": "T8600",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050X7GAAU",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050X7GAAU",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000GwXOK&operationContext=CHATTER&contentId=05T5g00000v6SxO"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g0000050Pj7AAE",
+      "product_name": "Indoor Cam S350",
+      "model_number": "T8416",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g0000050Pj7AAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g0000050Pj7AAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000FRWrB&operationContext=CHATTER&contentId=05T5g00000pEAAT"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xgF8AAI",
+      "product_name": "Garage-Control Cam",
+      "model_number": "T8452",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xgF8AAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xgF8AAI",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000009tA3J&operationContext=CHATTER&contentId=05T5g00000TjQtd"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wogRAAQ",
+      "product_name": "Garage-Control Cam Plus",
+      "model_number": "E8453",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wogRAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wogRAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000009tA3O&operationContext=CHATTER&contentId=05T5g00000TjQti"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000ObCBAA0",
+      "product_name": "Indoor Cam Mini 2K",
+      "model_number": "T8414",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000ObCBAA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000ObCBAA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000003j4rT&operationContext=CHATTER&contentId=05T5g00000C7ejh"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5WAAS",
+      "product_name": "Outdoor Cam (Solo OutdoorCam C22)",
+      "model_number": "T8442",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5WAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5WAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002qi5M&operationContext=CHATTER&contentId=05T5g000009VXG2⁣"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000MKDGAA4",
+      "product_name": "Outdoor Cam Pro (Solo OutdoorCam C24)",
+      "model_number": "T8441",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000MKDGAA4",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000MKDGAA4",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002qhzB&operationContext=CHATTER&contentId=05T5g000009VX54⁣"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4DAAS",
+      "product_name": "Indoor Cam 1080p Pan & Tilt (Solo IndoorCam P22)",
+      "model_number": "T8411",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4DAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4DAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4Q&operationContext=CHATTER&contentId=05T5g0000006NMJ"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4CAAS",
+      "product_name": "Indoor Cam 1080p (Solo IndoorCam C22)",
+      "model_number": "T8401",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4CAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4CAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4F&operationContext=CHATTER&contentId=05T5g0000006NSu"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4BAAS",
+      "product_name": "Indoor Cam 2K Pan & Tilt (Solo IndoorCam P24)",
+      "model_number": "T8410",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4BAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4BAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4L&operationContext=CHATTER&contentId=05T5g0000006NSz"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4AAAS",
+      "product_name": "Indoor Cam 2K (Solo IndoorCam C24)",
+      "model_number": "T8400",
+      "brand": "Eufy",
+      "first_category": "Wired Cam",
+      "second_category": null,
+      "category_path": [
+        "Wired Cam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4AAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4AAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4E&operationContext=CHATTER&contentId=05T5g0000006NSk"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YQd9IAG",
+      "product_name": "eufy Floodlight Camera E30",
+      "model_number": "T8426",
+      "brand": "Eufy",
+      "first_category": "Smart Floodlight",
+      "second_category": null,
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YQd9IAG",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YQd9IAG",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000006W65w&operationContext=CHATTER&contentId=05TJ100000M22i2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g00000EHUGPAA5",
+      "product_name": "Floodlight Cam E340",
+      "model_number": "T8425",
+      "brand": "Eufy",
+      "first_category": "Smart Floodlight",
+      "second_category": null,
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g00000EHUGPAA5",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g00000EHUGPAA5",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000Gxk6R&operationContext=CHATTER&contentId=05T5g00000w6sUC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5ZAAS",
+      "product_name": "Floodlight Cam 2 Pro",
+      "model_number": "T8423",
+      "brand": "Eufy",
+      "first_category": "Smart Floodlight",
+      "second_category": null,
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5ZAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5ZAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002qwao&operationContext=CHATTER&contentId=05T5g000009WIYb",
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000000Aohl&operationContext=CHATTER&contentId=05T5g000006Wcj8",
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000000AodL&operationContext=CHATTER&contentId=05T5g000006Wcit"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5YAAS",
+      "product_name": "Floodlight Cam E 2K",
+      "model_number": "T8422",
+      "brand": "Eufy",
+      "first_category": "Smart Floodlight",
+      "second_category": null,
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5YAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5YAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002rIkT&operationContext=CHATTER&contentId=05T5g00000AlE12"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5XAAS",
+      "product_name": "Floodlight Cam 2K",
+      "model_number": "T8424",
+      "brand": "Eufy",
+      "first_category": "Smart Floodlight",
+      "second_category": null,
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5XAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5XAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002qwdT&operationContext=CHATTER&contentId=05T5g000009WIiH"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5SAAS",
+      "product_name": "Floodlight Cam 1080p",
+      "model_number": "T8420",
+      "brand": "Eufy",
+      "first_category": "Smart Floodlight",
+      "second_category": null,
+      "category_path": [
+        "Smart Floodlight"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5SAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5SAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g000002qwcG&operationContext=CHATTER&contentId=05T5g000009WIfN"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YShcIAG",
+      "product_name": "eufy Smart Display E10",
+      "model_number": "T87A0",
+      "brand": "Eufy",
+      "first_category": "Smart Display",
+      "second_category": null,
+      "category_path": [
+        "Smart Display"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YShcIAG",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YShcIAG",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000COIuY&operationContext=CHATTER&contentId=05TJ100000hQ7yC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000YST0IAO",
+      "product_name": "eufy SmartTrack Card E30",
+      "model_number": "T87B1",
+      "brand": "Eufy",
+      "first_category": "SmartTrack",
+      "second_category": null,
+      "category_path": [
+        "SmartTrack"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000YST0IAO",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000YST0IAO",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005bs98&operationContext=CHATTER&contentId=05TJ100000KVBbC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000002zysbAAA",
+      "product_name": "SmartTrack Card (Android)",
+      "model_number": "T87B5",
+      "brand": "Eufy",
+      "first_category": "SmartTrack",
+      "second_category": null,
+      "category_path": [
+        "SmartTrack"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000002zysbAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000002zysbAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000003vwaH&operationContext=CHATTER&contentId=05Te2000005Giof"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08e2000002zx3kAAA",
+      "product_name": "SmartTrack Link (Android)",
+      "model_number": "T87B4",
+      "brand": "Eufy",
+      "first_category": "SmartTrack",
+      "second_category": null,
+      "category_path": [
+        "SmartTrack"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e2000002zx3kAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e2000002zx3kAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e2000003xD5z&operationContext=CHATTER&contentId=05Te2000005GrFC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zY3mAAE",
+      "product_name": "SmartTrack Card",
+      "model_number": "T87B2",
+      "brand": "Eufy",
+      "first_category": "SmartTrack",
+      "second_category": null,
+      "category_path": [
+        "SmartTrack"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zY3mAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zY3mAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000CPpV9&operationContext=CHATTER&contentId=05T5g00000e7X7n"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xKsdAAE",
+      "product_name": "SmartTrack Link",
+      "model_number": "T87B0",
+      "brand": "Eufy",
+      "first_category": "SmartTrack",
+      "second_category": null,
+      "category_path": [
+        "SmartTrack"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xKsdAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xKsdAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000CPpQx&operationContext=CHATTER&contentId=05T5g00000e7XFw"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000XqjzIAC",
+      "product_name": "Smart Scale A1",
+      "model_number": "T9120",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000XqjzIAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000XqjzIAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=068J1000001V7Df&operationContext=CHATTER&contentId=05TJ10000044LxY"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a08J1000000XnIuIAK",
+      "product_name": "Smart Scale C20",
+      "model_number": "T9130",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08J1000000XnIuIAK",
+      "detail_page_url": "https://service.eufy.com/product-description/a08J1000000XnIuIAK",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=068J1000001V7Dg&operationContext=CHATTER&contentId=05TJ10000044Now"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zMokAAE",
+      "product_name": "Smart Scale P3",
+      "model_number": "T9150",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zMokAAE",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zMokAAE",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000FRaG7&operationContext=CHATTER&contentId=05T5g00000plzC6"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wnz4AAA",
+      "product_name": "Smart Scale P2",
+      "model_number": "T9148",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wnz4AAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wnz4AAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000006xH5Y&operationContext=CHATTER&contentId=05T5g00000KYquY"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wnypAAA",
+      "product_name": "Smart Scale P2 Pro",
+      "model_number": "T9149",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wnypAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wnypAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000006voFS&operationContext=CHATTER&contentId=05T5g00000Jw36J"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5FAAS",
+      "product_name": "Smart Scale(T9140)",
+      "model_number": "T9140",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5FAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5FAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4I&operationContext=CHATTER&contentId=05T5g0000006NUM"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5EAAS",
+      "product_name": "Smart Scale C1",
+      "model_number": "T9146",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5EAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5EAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4J&operationContext=CHATTER&contentId=05T5g0000006NNC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm5DAAS",
+      "product_name": "Smart Scale P1",
+      "model_number": "T9147",
+      "brand": "Eufy",
+      "first_category": "Smart Health",
+      "second_category": null,
+      "category_path": [
+        "Smart Health"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm5DAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm5DAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4V&operationContext=CHATTER&contentId=05T5g0000006NUW"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004znlzAAA",
+      "product_name": "XFi",
+      "model_number": "T2530",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Carpet & Upholstery Vacuum",
+      "category_path": [
+        "HomeVac",
+        "Cordless Carpet & Upholstery Vacuum"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004znlzAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004znlzAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000HjGir&operationContext=CHATTER&contentId=05T5g0000115Tl5"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004znluAAA",
+      "product_name": "XF",
+      "model_number": "T2531",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Carpet & Upholstery Vacuum",
+      "category_path": [
+        "HomeVac",
+        "Cordless Carpet & Upholstery Vacuum"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004znluAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004znluAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000HjGiw&operationContext=CHATTER&contentId=05T5g0000115U8c"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004yrSRAAY",
+      "product_name": "Pet Grooming Vacuum N930",
+      "model_number": "T2560",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Pet Grooming Vacuum",
+      "category_path": [
+        "HomeVac",
+        "Pet Grooming Vacuum"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004yrSRAAY",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004yrSRAAY",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000CRSPp&operationContext=CHATTER&contentId=05T5g00000fcRmR"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004x2rjAAA",
+      "product_name": "HomeVac H15",
+      "model_number": "T2550X",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Handheld",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handheld"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004x2rjAAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004x2rjAAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000008yaqE&operationContext=CHATTER&contentId=05T5g00000RiRMe"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004x2rAAAQ",
+      "product_name": "HomeVac H20",
+      "model_number": "T2550",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Handheld",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handheld"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004x2rAAAQ",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004x2rAAAQ",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000008ya6t&operationContext=CHATTER&contentId=05T5g00000RiO52"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000NoqyAAC",
+      "product_name": "HomeVac H30 series",
+      "model_number": "T2522",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Handheld",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handheld"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000NoqyAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000NoqyAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000002qYn1&operationContext=CHATTER&contentId=05T5g000009Un3M"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4wAAC",
+      "product_name": "HomeVac H11 Pure",
+      "model_number": "T2520",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Handheld",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handheld"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4wAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4wAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z41&operationContext=CHATTER&contentId=05T5g0000006NR3"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4vAAC",
+      "product_name": "HomeVac H11",
+      "model_number": "T2521",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Handheld",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handheld"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4vAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4vAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z42&operationContext=CHATTER&contentId=05T5g0000006NNb"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4yAAC",
+      "product_name": "HomeVac S11 Go/Reach/Infinity",
+      "model_number": "T2501",
+      "brand": "Eufy",
+      "first_category": "HomeVac",
+      "second_category": "Cordless Handstick",
+      "category_path": [
+        "HomeVac",
+        "Cordless Handstick"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4yAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4yAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3l&operationContext=CHATTER&contentId=05T5g0000006NQt"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zZDJAA2",
+      "product_name": "Universal Smoke Alarm Listener",
+      "model_number": "T8931",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zZDJAA2",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zZDJAA2",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000KkK2V&operationContext=CHATTER&contentId=05T5g00001BVZHu"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zZD9AAM",
+      "product_name": "Siren",
+      "model_number": "T8970",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zZD9AAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zZD9AAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000KkJuL&operationContext=CHATTER&contentId=05T5g00001BVZ7H"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zZD4AAM",
+      "product_name": "Water and Freeze Sensor",
+      "model_number": "T8920",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zZD4AAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zZD4AAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000KkK3d&operationContext=CHATTER&contentId=05T5g00001BVZJq"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4MAAS",
+      "product_name": "Keypad",
+      "model_number": "T8960",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4MAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4MAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4U&operationContext=CHATTER&contentId=05T5g0000006NU2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4LAAS",
+      "product_name": "Entry Sensor",
+      "model_number": "T8900",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4LAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4LAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4N&operationContext=CHATTER&contentId=05T5g0000006NTn"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4KAAS",
+      "product_name": "Motion Sensor",
+      "model_number": "T8910",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4KAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4KAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4O&operationContext=CHATTER&contentId=05T5g0000006NTx"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4JAAS",
+      "product_name": "5-Piece Home Alarm Kit",
+      "model_number": "T8990",
+      "brand": "Eufy",
+      "first_category": "Alarm System",
+      "second_category": null,
+      "category_path": [
+        "Alarm System"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4JAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4JAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z4P&operationContext=CHATTER&contentId=05T5g0000006NUC"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004zXZGAA2",
+      "product_name": "Smart Safe S10",
+      "model_number": "T7400",
+      "brand": "Eufy",
+      "first_category": "Smart Box",
+      "second_category": null,
+      "category_path": [
+        "Smart Box"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004zXZGAA2",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004zXZGAA2",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000BHDyo&operationContext=CHATTER&contentId=05T5g00000bBTo5"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xEAhAAM",
+      "product_name": "Smart Safe S12",
+      "model_number": "T7401",
+      "brand": "Eufy",
+      "first_category": "Smart Box",
+      "second_category": null,
+      "category_path": [
+        "Smart Box"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xEAhAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xEAhAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g00000BHDzi&operationContext=CHATTER&contentId=05T5g00000bBTqu"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000OqmbAAC",
+      "product_name": "SmartDrop",
+      "model_number": "T8790",
+      "brand": "Eufy",
+      "first_category": "Smart Box",
+      "second_category": null,
+      "category_path": [
+        "Smart Box"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000OqmbAAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000OqmbAAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000004GBh1&operationContext=CHATTER&contentId=05T5g00000ELzfN"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004xFLrAAM",
+      "product_name": "Pet Water Fountain (New Version)",
+      "model_number": "T7320",
+      "brand": "Eufy",
+      "first_category": "PetCare",
+      "second_category": null,
+      "category_path": [
+        "PetCare"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004xFLrAAM",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004xFLrAAM",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000008xJCE&operationContext=CHATTER&contentId=05T5g00000QxfJ1"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004wmIBAAY",
+      "product_name": "Dog Claw Cleaner",
+      "model_number": "T7240",
+      "brand": "Eufy",
+      "first_category": "PetCare",
+      "second_category": null,
+      "category_path": [
+        "PetCare"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004wmIBAAY",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004wmIBAAY",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g000006wCeE&operationContext=CHATTER&contentId=05T5g00000JxR2X"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Oqn0AAC",
+      "product_name": "Dog Training Collar",
+      "model_number": "T7250",
+      "brand": "Eufy",
+      "first_category": "PetCare",
+      "second_category": null,
+      "category_path": [
+        "PetCare"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Oqn0AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Oqn0AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000004GBzI&operationContext=CHATTER&contentId=05T5g00000EM0ai"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000OjYRAA0",
+      "product_name": "Dog Camera D605",
+      "model_number": "T7200",
+      "brand": "Eufy",
+      "first_category": "PetCare",
+      "second_category": null,
+      "category_path": [
+        "PetCare"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000OjYRAA0",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000OjYRAA0",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000004Edg6&operationContext=CHATTER&contentId=05T5g00000DF9tl"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4OAAS",
+      "product_name": "Pet Water Fountain (Old Version)",
+      "model_number": "T7220",
+      "brand": "Eufy",
+      "first_category": "PetCare",
+      "second_category": null,
+      "category_path": [
+        "PetCare"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4OAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4OAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000008z3z&operationContext=CHATTER&contentId=05T5g0000006NRN"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000004x2t1AAA",
+      "product_name": "WetVac W31",
+      "model_number": "T2730",
+      "brand": "Eufy",
+      "first_category": "WetVac",
+      "second_category": null,
+      "category_path": [
+        "WetVac"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000004x2t1AAA",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000004x2t1AAA",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000007g5X5&operationContext=CHATTER&contentId=05T5g00000MQqb9"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4XAAS",
+      "product_name": "Lumos Smart Bulb 2.0-Tunable White",
+      "model_number": "T1016",
+      "brand": "Eufy",
+      "first_category": "Smart Home",
+      "second_category": "LED Bulbs",
+      "category_path": [
+        "Smart Home",
+        "LED Bulbs"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4XAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4XAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000009Myk&operationContext=CHATTER&contentId=05T5g000004DHaO"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm54AAC",
+      "product_name": "Lumos Smart Bulb 2.0-Dimmable White",
+      "model_number": "T1015",
+      "brand": "Eufy",
+      "first_category": "Smart Home",
+      "second_category": "LED Bulbs",
+      "category_path": [
+        "Smart Home",
+        "LED Bulbs"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm54AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm54AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3M&operationContext=CHATTER&contentId=05T5g0000006NLe"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm53AAC",
+      "product_name": "Lumos Smart Bulb 2.0 Lite-White&Color",
+      "model_number": "T1018",
+      "brand": "Eufy",
+      "first_category": "Smart Home",
+      "second_category": "LED Bulbs",
+      "category_path": [
+        "Smart Home",
+        "LED Bulbs"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm53AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm53AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Png&versionId=0685g0000009M2L&operationContext=CHATTER&contentId=05T5g000004D8il"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm52AAC",
+      "product_name": "Lumi Stick-On Night Light",
+      "model_number": "T1301",
+      "brand": "Eufy",
+      "first_category": "Smart Home",
+      "second_category": "Night Lights",
+      "category_path": [
+        "Smart Home",
+        "Night Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm52AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm52AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g0000008z3TAAQ&operationContext=CHATTER&contentId=05T5g0000006NMXEA2"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm51AAC",
+      "product_name": "Lumi Plug-in Night Light",
+      "model_number": "T1303",
+      "brand": "Eufy",
+      "first_category": "Smart Home",
+      "second_category": "Night Lights",
+      "category_path": [
+        "Smart Home",
+        "Night Lights"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm51AAC",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm51AAC",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g0000008z3UAAQ&operationContext=CHATTER&contentId=05T5g0000006NMcEAM"
+      ],
+      "spec_parameters": null
+    }
+  ]
+}

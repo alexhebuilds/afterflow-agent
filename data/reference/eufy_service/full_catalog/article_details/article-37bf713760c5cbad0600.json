@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-37bf713760c5cbad0600",
+  "fetched_at_utc": "2026-09-27T12:17:13.780128+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-eufy-Floodlight-LED-bulbs-turn-on-during-the-day-when-detecting-motions",
+    "resolved_url": "https://service.eufy.com/article-description/Do-eufy-Floodlight-LED-bulbs-turn-on-during-the-day-when-detecting-motions",
+    "content_type": "text/html",
+    "source_sha256": "9f8562fcf9af9ca54eaf41b621ed987b1d30f21668f33e696065ad79b0ea1c91",
+    "source_bytes": 283686,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4366",
+    "title": "Do eufy Floodlight LED bulbs turn on during the day when detecting motions?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. In the daytime, the sun is full of light, and the lighting has no obvious lighting effect. It is more energy-saving to turn on the light at night.</span></span></span></span></span></span></span>",
+    "content_text": "No. In the daytime, the sun is full of light, and the lighting has no obvious lighting effect. It is more energy-saving to turn on the light at night.",
+    "view_count": 2035,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 07:37:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

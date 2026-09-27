@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e84909d7fba7798e68cb",
+  "fetched_at_utc": "2026-09-27T12:35:24.765769+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-color-temperature-of-a-white-light",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-color-temperature-of-a-white-light",
+    "content_type": "text/html",
+    "source_sha256": "29745a9ce08c2f6799a1eafca74e735bc005dc66ae651dfe0bb0b9ea4fd7d98a",
+    "source_bytes": 271133,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1623",
+    "title": "What is the color temperature of a white light?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The color temperature of a white light is 2700K~6500K.</span></span></span></span></span></span><br> \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Permanent Outdoor Light E22, please don&#39;t hesitate to reach out to</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "The color temperature of a white light is 2700K~6500K.\nIf you have any further questions regarding the Permanent Outdoor Light E22, please don't hesitate to reach out to us for assistance.",
+    "view_count": 846,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:38:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

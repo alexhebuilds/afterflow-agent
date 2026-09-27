@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-25fc0e7096fc65371820",
+  "fetched_at_utc": "2026-09-27T12:15:30.403046+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-should-bottles-and-accessories-be-arranged-in-Bottle-Washer-S1-T6600-S1-Pro-T6010-for-the-best-cleaning-results",
+    "resolved_url": "https://service.eufy.com/article-description/How-should-bottles-and-accessories-be-arranged-in-Bottle-Washer-S1-T6600-S1-Pro-T6010-for-the-best-cleaning-results",
+    "content_type": "text/html",
+    "source_sha256": "319b56523d5711cb528024a63ff041f1c63128d31e8026f3b2637988767d52b4",
+    "source_bytes": 262477,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "46",
+    "title": "How should bottles and accessories be arranged in Bottle Washer S1（T6600）/S1 Pro（T6010） for the best cleaning results?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Follow the QSG instructions. Place bottles upside down on the rack, keep them separated to avoid overlap, and place small items such as nipples in the designated upper basket.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "Follow the QSG instructions. Place bottles upside down on the rack, keep them separated to avoid overlap, and place small items such as nipples in the designated upper basket.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 167,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 04:10:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-41e521adf8ae7a0f419e",
+  "fetched_at_utc": "2026-09-27T12:18:10.104384+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-put-the-Wearable-Breast-Pump-S2-T600P-into-the-charging-case-The-magnetic-connection-of-the-Wearable-Breast-Pump-S2-T600P-doesn-t-seem-very-secure",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-put-the-Wearable-Breast-Pump-S2-T600P-into-the-charging-case-The-magnetic-connection-of-the-Wearable-Breast-Pump-S2-T600P-doesn-t-seem-very-secure",
+    "content_type": "text/html",
+    "source_sha256": "5a798c09bd5a51fe10a4e90b43ef644f8c3f361f6b6329ba6e5bbf0116cb1c5e",
+    "source_bytes": 277980,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "174",
+    "title": "How do I put the Wearable Breast Pump S2 (T600P) into the charging case? / The magnetic connection of the Wearable Breast Pump S2 (T600P) doesn't seem very secure.",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Charging Case:</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">1. Align the pump hub&#39;s charging pins with the port inside the case until you hear them click.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">2. Let go of the pumps to allow the entire pump to be placed in the slot.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">3. Ensure the indicator light flashes white, indicating the pumps are charging properly.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note: The pump connects most easily without the flange attached. Try removing the flange before placing the hub in the case.</span></p>\n<p><br><br><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Charging Case:\n1. Align the pump hub's charging pins with the port inside the case until you hear them click.\n2. Let go of the pumps to allow the entire pump to be placed in the slot.\n3. Ensure the indicator light flashes white, indicating the pumps are charging properly.\nNote: The pump connects most easily without the flange attached. Try removing the flange before placing the hub in the case.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 143,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 07:03:55",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

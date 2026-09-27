@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-aafee1a675603cc425b2",
+  "fetched_at_utc": "2026-09-27T12:27:56.900971+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-add-a-second-eufy-Pet-camera-to-the-eufy-Pet-app",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-add-a-second-eufy-Pet-camera-to-the-eufy-Pet-app",
+    "content_type": "text/html",
+    "source_sha256": "12c733586c1148dd4ce973d99cd090101de2997a1e2a4e5503918ed952ea1173",
+    "source_bytes": 264222,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4131",
+    "title": "Can I add a second eufy Pet camera to the eufy app?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. You are able to add more than one eufy Pet camera to the same eufy account. Simply follow the same process you went through to set up the first pet camera, or refer to </span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Add-eufy-Dog-Camera-D605-to-eufy-Pet-App\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Add eufy Dog Camera D605 to eufy App</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for detailed instructions on how to add a new eufy Pet camera to your eufy app.</span></span></span></span></span></p>\n<p><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding how to add a second eufy Pet camera to the eufy app, please contact </span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></a> <span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></p>",
+    "content_text": "Yes. You are able to add more than one eufy Pet camera to the same eufy account. Simply follow the same process you went through to set up the first pet camera, or refer to How to Add eufy Dog Camera D605 to eufy App for detailed instructions on how to add a new eufy Pet camera to your eufy app.\nIf you have further questions regarding how to add a second eufy Pet camera to the eufy app, please contact us for assistance.",
+    "view_count": 2036,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:27:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

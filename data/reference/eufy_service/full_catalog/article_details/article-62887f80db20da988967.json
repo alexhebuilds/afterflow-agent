@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-62887f80db20da988967",
+  "fetched_at_utc": "2026-09-27T12:21:03.487847+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-meaning-of-the-letter-C-in-eufyCam-2C-and-eufyCam-2C-Pro",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-meaning-of-the-letter-C-in-eufyCam-2C-and-eufyCam-2C-Pro",
+    "content_type": "text/html",
+    "source_sha256": "e2718ccd2ca068b953f720649ab3573b57859c3a0514c121233c3676f3d33461",
+    "source_bytes": 288193,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11215",
+    "title": "What is the meaning of the letter \"C\" in eufyCam 2C and eufyCam 2C Pro?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufyCam 2C and eufyCam 2C Pro models are two of eufy’s second-generation camera systems, and the letter C stands for Classic.</span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding the meaning of eufyCam 2C and eufyCam 2C Pro, please contact </span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span>",
+    "content_text": "eufyCam 2C and eufyCam 2C Pro models are two of eufy’s second-generation camera systems, and the letter C stands for Classic.\nIf you have further questions regarding the meaning of eufyCam 2C and eufyCam 2C Pro, please contact us for assistance.",
+    "view_count": 2015,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:02:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

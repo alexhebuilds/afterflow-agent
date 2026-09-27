@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0c44f8669d62623c62fe",
+  "fetched_at_utc": "2026-09-27T12:13:41.147051+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Wi-Fi-doorbell-chime-need-to-be-hardwired",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Wi-Fi-doorbell-chime-need-to-be-hardwired",
+    "content_type": "text/html",
+    "source_sha256": "fc2bf632d8cdd30780d0682e5125583f71fc742b6b7cf301a527875ba6b55d38",
+    "source_bytes": 289318,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4424",
+    "title": "Does eufy Wi-Fi doorbell chime need to be hardwired?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy Wi-Fi doorbell chime does not need to be hardwired. It should be plugged into a <b>power outlet at</b> <b>100-240VAC</b>. Easy assemble and plug it into a standard power outlet inside your house. For how to assemble the Wi-Fi doorbell chime, please refer to </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/How-to-Assemble-eufy-Chime\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How to Assemble eufy Chime</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "No.\neufy Wi-Fi doorbell chime does not need to be hardwired. It should be plugged into a power outlet at 100-240VAC. Easy assemble and plug it into a standard power outlet inside your house. For how to assemble the Wi-Fi doorbell chime, please refer to How to Assemble eufy Chime.",
+    "view_count": 2996,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 10:15:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

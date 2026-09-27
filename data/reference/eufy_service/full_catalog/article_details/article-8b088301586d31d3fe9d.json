@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8b088301586d31d3fe9d",
+  "fetched_at_utc": "2026-09-27T12:24:47.174727+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Fail-hard-to-manual-unlock-my-smart-lock",
+    "resolved_url": "https://service.eufy.com/article-description/Fail-hard-to-manual-unlock-my-smart-lock",
+    "content_type": "text/html",
+    "source_sha256": "5c0cb966acdb6090fa3e3a8169fcb5ea24d79c7d27183c7ea62001c40aa22a60",
+    "source_bytes": 260512,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3725",
+    "title": "Fail/hard to manual unlock my smart lock",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In the unlikely event the thumbturn on the inside section of your lock fails to work, an easy backup method exists to unlock your door. Simply double click the sync button and your door will unlock. You can also unlock with the eufy app, Alexa, and the Google Voice Assistant from inside your home.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 303px;\"><span style=\"height: 300px;\"><img height=\"300\" src=\"https://lh4.googleusercontent.com/9gZ5MrolD-lpx293ZY0NhDtk1_pFuOUHvl-nFiGVV4amqUOYd-z-9Uo_apOkKc25F0GbNGADFkS6urFDv_-okMfVFk72e5nDZpf1JWNfPKtUbkSEOUa1VhihUDZ2PtRSJqmQjxNGvNh0DesM6MUar3PknIYYBDA8TYP0Mdh6o6kVVZhMmkhZSvoqipMuJA\" width=\"303\"></img></span></span></span></span></span></span></span></span></span></span></span></p>",
+    "content_text": "In the unlikely event the thumbturn on the inside section of your lock fails to work, an easy backup method exists to unlock your door. Simply double click the sync button and your door will unlock. You can also unlock with the eufy app, Alexa, and the Google Voice Assistant from inside your home.",
+    "view_count": 2326,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 03:28:53",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

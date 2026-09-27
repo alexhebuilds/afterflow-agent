@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9f273a349b224b830bf8",
+  "fetched_at_utc": "2026-09-27T12:26:56.100769+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-is-a-noise-while-the-Smart-Display-E10-is-charging",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-is-a-noise-while-the-Smart-Display-E10-is-charging",
+    "content_type": "text/html",
+    "source_sha256": "d9c3773c0cae3a5a9fc6ed2fb98a5d6e6814ea1828c9b67782251d4a2f67724f",
+    "source_bytes": 262225,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1764",
+    "title": "What should I do if there is a noise while the Smart Display E10 is charging?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If the noise level is minimal and the Smart Display E10 is charging properly, it is a normal phenomenon. If you notice a louder noise accompanied by high temperature and a burning smell, please stop charging the device immediately and contact eufy Support Engineers for assistance.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "If the noise level is minimal and the Smart Display E10 is charging properly, it is a normal phenomenon. If you notice a louder noise accompanied by high temperature and a burning smell, please stop charging the device immediately and contact eufy Support Engineers for assistance.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 636,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 11:33:37",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

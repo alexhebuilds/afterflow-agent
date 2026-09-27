@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b1390a8dc4b5d29bbb2e",
+  "fetched_at_utc": "2026-09-27T12:28:35.038666+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-does-the-One-Touch-Locking-Function-of-the-Smart-Lock-R10-work",
+    "resolved_url": "https://service.eufy.com/article-description/How-does-the-One-Touch-Locking-Function-of-the-Smart-Lock-R10-work",
+    "content_type": "text/html",
+    "source_sha256": "2dd35a33013c749c0bd0b06f3837e7c84931b2d9a086bc2079d4a22dd56754b8",
+    "source_bytes": 262365,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3727",
+    "title": "How does the One-Touch Locking Function of the Smart Lock R10 work?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The One-Touch Locking function can </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">easily and quickly lock your door.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can lock the door by simply pressing the &quot;Lock&quot; button on the keypad after you have enabled the One-Touch Locking function.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions about the </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Smart Lock R10</span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "The One-Touch Locking function can easily and quickly lock your door.\nYou can lock the door by simply pressing the \"Lock\" button on the keypad after you have enabled the One-Touch Locking function.\nIf there are any other questions about the Smart Lock R10, please contact us for further assistance.",
+    "view_count": 1891,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:38:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

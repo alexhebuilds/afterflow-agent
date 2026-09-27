@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-dc6c71acab0099be6703",
+  "fetched_at_utc": "2026-09-27T12:33:58.811633+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-use-two-way-audio-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-use-two-way-audio-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "2e05581a254306021f8d81c9491b2521d052c39d96d454428038044462edb8f0",
+    "source_bytes": 287877,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10962",
+    "title": "How can I use two-way audio on HomeKit for eufy devices?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Apple HomeKit does not support two-way audio for eufy devices currently. </span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">By using HomeKit, you can hear the sound from the camera’s end but cannot talk to the person at the camera’s end from your phone. If you want two-way audio, please use the eufy app.</span></span></span></span></span></span></p>",
+    "content_text": "Apple HomeKit does not support two-way audio for eufy devices currently.\nBy using HomeKit, you can hear the sound from the camera’s end but cannot talk to the person at the camera’s end from your phone. If you want two-way audio, please use the eufy app.",
+    "view_count": 14722,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 06:35:04",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

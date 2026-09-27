@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5bb7843e0a9344f274f9",
+  "fetched_at_utc": "2026-09-27T12:20:29.908713+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-mopping-cloth-made-of",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-mopping-cloth-made-of",
+    "content_type": "text/html",
+    "source_sha256": "5a8a1a7fe961fbe4fe71508e8f30330fd3deb6ce0301e6339317b39a5dc4d757",
+    "source_bytes": 294312,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2113",
+    "title": "What is the mopping cloth made of?",
+    "content_html": "<h1><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Currently, RoboVac G10 Hybrid, G20 Hybrid, G30 Hybrid, G40 Hybrid, G40 Hybrid+</span></span></span></span></span></span></span><span style=\"font-size: 16px;\">, G50 Hybrid, </span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #080707;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">L70 Hybrid, X8 Hybrid, LR30 Hybrid, LR30 Hybrid+, L35 Hybrid, L35 Hybrid+, and X9 Pro have the mopping feature. The washable mopping clothes of the above model are mainly made of Nylon and Polyester. </span></span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For X9 Pro, the material for mopping clothes is a blend of polyester and nylon, which makes up the outer layer. The inner layer is made of a sponge, which provides extra water absorbency.</span></span></span></span></span></span></h1>",
+    "content_text": "Currently, RoboVac G10 Hybrid, G20 Hybrid, G30 Hybrid, G40 Hybrid, G40 Hybrid+, G50 Hybrid, L70 Hybrid, X8 Hybrid, LR30 Hybrid, LR30 Hybrid+, L35 Hybrid, L35 Hybrid+, and X9 Pro have the mopping feature. The washable mopping clothes of the above model are mainly made of Nylon and Polyester. For X9 Pro, the material for mopping clothes is a blend of polyester and nylon, which makes up the outer layer. The inner layer is made of a sponge, which provides extra water absorbency.",
+    "view_count": 1105,
+    "like_count": 1,
+    "last_published_at": "2024-03-16 04:15:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

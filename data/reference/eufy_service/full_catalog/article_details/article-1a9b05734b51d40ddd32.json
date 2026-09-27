@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-1a9b05734b51d40ddd32",
+  "fetched_at_utc": "2026-09-27T12:14:45.603573+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-record-and-playback-events-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-record-and-playback-events-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "746df3f9c6b568393b86a95dd10a7e6fb48071b27ebf0ccf3ddf057d4f6b64d0",
+    "source_bytes": 289802,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10961",
+    "title": "How can I record and playback events on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You may need to use the HomeKit Secure Video feature. Click </span></span></span></span></span></span><a href=\"https://support.apple.com/en-hk/HT210538\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">here</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for more details.</span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you use eufy App, it supports motion detection and recording. </span></span></span><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The recordings stored on HomeBase (for eufyCam 2K Series) or microSD card (for Indoor Cam 2K Series) can only access via eufy App.</span></span></span></span></span></span></span></p>",
+    "content_text": "You may need to use the HomeKit Secure Video feature. Click here for more details.\nIf you use eufy App, it supports motion detection and recording. The recordings stored on HomeBase (for eufyCam 2K Series) or microSD card (for Indoor Cam 2K Series) can only access via eufy App.",
+    "view_count": 16419,
+    "like_count": 1,
+    "last_published_at": "2026-07-16 06:42:32",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

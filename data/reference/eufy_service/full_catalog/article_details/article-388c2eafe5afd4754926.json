@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-388c2eafe5afd4754926",
+  "fetched_at_utc": "2026-09-27T12:17:17.925986+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Eufy-Wi-Fi-repeater-installation",
+    "resolved_url": "https://service.eufy.com/article-description/Eufy-Wi-Fi-repeater-installation",
+    "content_type": "text/html",
+    "source_sha256": "00569e57ba4da3d23e55a9830dd752ec1da61aa6c2a197cc251f88cb1a1b6ec4",
+    "source_bytes": 235714,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "524",
+    "title": "Eufy Wi-Fi repeater installation",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Recommended installation location for a Wi-Fi repeater</span></strong></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">It is recommended to install it in the middle of the router/Homebase3 and camera/doorbell, and try to avoid obstacles and metal signal shields as much as possible</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Recommended installation method for WiFi repeater</span></strong></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;text-align: justify;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;\">It is necessary to keep the antenna open and install it perpendicularly on the wall socket, and try not to install it on the extension cord plug.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any further questions regarding the eufy Wi-Fi Repeater, please don&#39;t hesitate to contact us.</span></strong></p>",
+    "content_text": "Recommended installation location for a Wi-Fi repeater\nIt is recommended to install it in the middle of the router/Homebase3 and camera/doorbell, and try to avoid obstacles and metal signal shields as much as possible\nRecommended installation method for WiFi repeater\nIt is necessary to keep the antenna open and install it perpendicularly on the wall socket, and try not to install it on the extension cord plug.\nIf you have any further questions regarding the eufy Wi-Fi Repeater, please don't hesitate to contact us.",
+    "view_count": 9915,
+    "like_count": 1,
+    "last_published_at": "2025-08-29 09:55:35",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

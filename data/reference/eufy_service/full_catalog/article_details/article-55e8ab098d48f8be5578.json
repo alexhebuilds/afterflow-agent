@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-55e8ab098d48f8be5578",
+  "fetched_at_utc": "2026-09-27T12:20:02.303682+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-night-vision-video-quality-of-my-eufyCam-E40-is-poor",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-night-vision-video-quality-of-my-eufyCam-E40-is-poor",
+    "content_type": "text/html",
+    "source_sha256": "cc5702c2e6829def23813e62a7f73c2a700f01d84231d9b7243d041a0380d218",
+    "source_bytes": 275366,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "843",
+    "title": "What should I do if the night vision video quality of my eufyCam E40 is poor?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If the night vision video quality of your eufyCam E40 is poor, please try the following troubleshooting steps:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Regularly clean the lens of the camera. Spider webs, water stains, and tiny dust particles can pose a significant issue for outdoor security cameras. Spider webs will obstruct the lens with their threads, creating a false impression of lens malfunction, whereas dust and water droplets will result in a blurry image. Make sure to regularly clean your security camera with a clean cloth.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Choose an ideal location to mount the camera. Refrain from mounting the camera too close to a wall or a light fixture. Mounting a camera too close to a wall or a light source results in light reflections during the night, thereby affecting the quality of the video image. Furthermore, the camera&#39;s image quality is impacted by its mounting height and infrared range. Generally, your eufyCam E40 features night vision that reaches up to 5m/16ft; therefore, the camera may have difficulty detecting objects or movement if they are beyond 5m/16ft from it.</span></p>\n</li></ol>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the eufyCam E40, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "If the night vision video quality of your eufyCam E40 is poor, please try the following troubleshooting steps:\nRegularly clean the lens of the camera. Spider webs, water stains, and tiny dust particles can pose a significant issue for outdoor security cameras. Spider webs will obstruct the lens with their threads, creating a false impression of lens malfunction, whereas dust and water droplets will result in a blurry image. Make sure to regularly clean your security camera with a clean cloth.\nChoose an ideal location to mount the camera. Refrain from mounting the camera too close to a wall or a light fixture. Mounting a camera too close to a wall or a light source results in light reflections during the night, thereby affecting the quality of the video image. Furthermore, the camera's image quality is impacted by its mounting height and infrared range. Generally, your eufyCam E40 features night vision that reaches up to 5m/16ft; therefore, the camera may have difficulty detecting objects or movement if they are beyond 5m/16ft from it.\nIf you have any other questions about the eufyCam E40, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 854,
+    "like_count": 1,
+    "last_published_at": "2025-04-30 07:17:28",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

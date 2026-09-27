@@ -1,0 +1,1631 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000YPFQIA4",
+  "fetched_at_utc": "2026-09-27T12:09:34.416527+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000YPFQIA4",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000YPFQIA4",
+    "content_type": "text/html",
+    "source_sha256": "b9ea17a01497034224cb250b17ef004af89f51c34f72602e91d53f8b5ead89b6",
+    "source_bytes": 337830,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Robot Vacuum 3-in-1 E20",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000008Gf3o&operationContext=CHATTER&contentId=05TJ100000Rib0Y",
+    "id": "a08J1000000YPFQIA4"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-07f498f144e3eedd6f04",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 User Guide (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024120/en_US/000024120.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-25 10:00:09",
+        "last_published_at": null,
+        "view_count": 7010
+      },
+      {
+        "resource_id": "download-198e7b79fe163c15578f",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 מדריך למשתמש (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028971/en_US/000028971.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-08-12 07:29:41",
+        "last_published_at": null,
+        "view_count": 562
+      },
+      {
+        "resource_id": "download-145e08a5fec1a441fb00",
+        "resource_type": "download",
+        "title": "【T2070】 eufy Robot Vacuum 3-in-1 E 20 EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024071/en_US/000024071.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-18 02:46:27",
+        "last_published_at": null,
+        "view_count": 833
+      },
+      {
+        "resource_id": "download-36281bc964678386f1f0",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Guía del Usuario (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024234/en_US/000024234.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:31:26",
+        "last_published_at": null,
+        "view_count": 540
+      },
+      {
+        "resource_id": "download-f9bb3fc87457320148cd",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Gebruikersgids (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024236/en_US/000024236.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:32:16",
+        "last_published_at": null,
+        "view_count": 565
+      },
+      {
+        "resource_id": "download-e345556c6b4d1c859f32",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 사용자 가이드 (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024251/en_US/000024251.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:32:53",
+        "last_published_at": null,
+        "view_count": 522
+      },
+      {
+        "resource_id": "download-241c801bd1699a6262f4",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Brugervejledning (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027618/en_US/000027618.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:33:43",
+        "last_published_at": null,
+        "view_count": 571
+      },
+      {
+        "resource_id": "download-9233d91bf65182a55289",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Navodila uporabnika (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027627/en_US/000027627.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:40:00",
+        "last_published_at": null,
+        "view_count": 564
+      },
+      {
+        "resource_id": "download-60b400b5c0e0ec7cb339",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Korisnički vodič (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027625/en_US/000027625.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:35:43",
+        "last_published_at": null,
+        "view_count": 519
+      },
+      {
+        "resource_id": "download-3936b742241984b1d27d",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Guida per L'utente (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024241/en_US/000024241.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:32:33",
+        "last_published_at": null,
+        "view_count": 581
+      },
+      {
+        "resource_id": "download-3a8e4ffeb5ae6ecaf5db",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 取扱説明書 (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024237/en_US/000024237.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:33:26",
+        "last_published_at": null,
+        "view_count": 594
+      },
+      {
+        "resource_id": "download-20572f9e356fbfc33173",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Användarhandledning (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027621/en_US/000027621.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:34:34",
+        "last_published_at": null,
+        "view_count": 528
+      },
+      {
+        "resource_id": "download-9fe156cfab728a44268d",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Przewodnik Użytkownika (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027623/en_US/000027623.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:35:26",
+        "last_published_at": null,
+        "view_count": 524
+      },
+      {
+        "resource_id": "download-868143d2ea93d10b7c66",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Uživatelská Příručka (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027630/en_US/000027630.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:38:36",
+        "last_published_at": null,
+        "view_count": 509
+      },
+      {
+        "resource_id": "download-86b7abab361c7a6296d9",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Käyttöopas (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027619/en_US/000027619.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:33:59",
+        "last_published_at": null,
+        "view_count": 487
+      },
+      {
+        "resource_id": "download-fdb2520f0096e014d849",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Kullanım Kılavuzu (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027622/en_US/000027622.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:34:52",
+        "last_published_at": null,
+        "view_count": 450
+      },
+      {
+        "resource_id": "download-9b117d6f6a450b3e0a8f",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Упутство за кориснике (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027626/en_US/000027626.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:35:59",
+        "last_published_at": null,
+        "view_count": 492
+      },
+      {
+        "resource_id": "download-006ee0d55a43555df136",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Brukerhåndbok (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027620/en_US/000027620.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:34:19",
+        "last_published_at": null,
+        "view_count": 512
+      },
+      {
+        "resource_id": "download-4ad53535b6a7a96c3752",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Ghidul utilizatorului (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027624/en_US/000027624.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:35:10",
+        "last_published_at": null,
+        "view_count": 583
+      },
+      {
+        "resource_id": "download-97f5918b88171229ba3b",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Používateľská príručka (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027629/en_US/000027629.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:39:01",
+        "last_published_at": null,
+        "view_count": 464
+      },
+      {
+        "resource_id": "download-c1a361b9fe84fd94e12f",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Guide de l'utilisateur (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024235/en_US/000024235.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:31:45",
+        "last_published_at": null,
+        "view_count": 529
+      },
+      {
+        "resource_id": "download-82e6fab15d39ad08dc46",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 用户指南 (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024266/en_US/000024266.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:33:09",
+        "last_published_at": null,
+        "view_count": 520
+      },
+      {
+        "resource_id": "download-ad3637f3c23aa35f4754",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Benutzerhandbuch (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024233/en_US/000024233.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:31:08",
+        "last_published_at": null,
+        "view_count": 595
+      },
+      {
+        "resource_id": "download-db0b563de290cbd8d635",
+        "resource_type": "download",
+        "title": "Robot Vacuum 3-in-1 E20 Udhëzuesi i përdoruesit (T2070)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027628/en_US/000027628.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-27 08:40:18",
+        "last_published_at": null,
+        "view_count": 506
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-48ce32e8ec7741594c87",
+        "resource_type": "article",
+        "article_id": "483",
+        "title": "🤝How Your eufy Warranty Service Works",
+        "url_name": "How-Your-eufy-Warranty-Service-Works",
+        "source_url": "https://service.eufy.com/article-description/How-Your-eufy-Warranty-Service-Works",
+        "view_count": 45472,
+        "like_count": 1,
+        "last_published_at": "2025-11-07 04:15:33",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-68c6c6e9ad314d1a5c4d",
+        "resource_type": "article",
+        "article_id": "724",
+        "title": "What should I do if my RoboVac does not start cleaning at the scheduled time in the app or start cleaning during normal time?",
+        "url_name": "What-should-I-do-if-my-S1-Pro-does-not-start-cleaning-at-the-scheduled-time",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-start-cleaning-at-the-scheduled-time",
+        "view_count": 7512,
+        "like_count": 1,
+        "last_published_at": "2025-11-13 03:32:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a42e815c58f3977fe531",
+        "resource_type": "article",
+        "article_id": "484",
+        "title": "Clean to eufy App Migration Guide - FAQ",
+        "url_name": "Clean-to-eufy-App-Migration-Guide---FAQ",
+        "source_url": "https://service.eufy.com/article-description/Clean-to-eufy-App-Migration-Guide---FAQ",
+        "view_count": 8043,
+        "like_count": 22,
+        "last_published_at": "2026-01-14 02:26:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9f006addc898a6458ff2",
+        "resource_type": "article",
+        "article_id": "803",
+        "title": "eufy Repair Application Instructions",
+        "url_name": "eufy-Repair-Application-Instructions",
+        "source_url": "https://service.eufy.com/article-description/eufy-Repair-Application-Instructions",
+        "view_count": 8911,
+        "like_count": 4,
+        "last_published_at": "2026-01-16 02:40:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-88820462180e5c893eff",
+        "resource_type": "article",
+        "article_id": "320",
+        "title": "How to Find Your Product’s Serial Number (SN) and Product Number (PN)",
+        "url_name": "How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
+        "source_url": "https://service.eufy.com/article-description/How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
+        "view_count": 7360,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:01:21",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9e468662812f45d0558e",
+        "resource_type": "article",
+        "article_id": "1164",
+        "title": "How do I maximize the effectiveness of my 3-in-1 E20 robot vacuum's Anti-Tangle feature?",
+        "url_name": "How-do-I-maximize-the-effectiveness-of-my-3-in-1-E20-robot-vacuum-s-Anti-Tangle-feature",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-maximize-the-effectiveness-of-my-3-in-1-E20-robot-vacuum-s-Anti-Tangle-feature",
+        "view_count": 829,
+        "like_count": 1,
+        "last_published_at": "2025-01-23 07:47:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a3ab7bbaf7390c1faafb",
+        "resource_type": "article",
+        "article_id": "1151",
+        "title": "Welcome to the eufy Family! Your New Robot 3-in-1 E20 Is Ready to Serve",
+        "url_name": "Welcome-to-the-eufy-Family-Your-New-Robot-3-in-1-E20-Is-Ready-to-Serve",
+        "source_url": "https://service.eufy.com/article-description/Welcome-to-the-eufy-Family-Your-New-Robot-3-in-1-E20-Is-Ready-to-Serve",
+        "view_count": 1645,
+        "like_count": 1,
+        "last_published_at": "2025-02-10 08:16:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-41966e55400c17d81139",
+        "resource_type": "article",
+        "article_id": "1138",
+        "title": "Voice Alerts & Quick Solutions for E20",
+        "url_name": "Voice-Alerts-Quick-Solutions-for-E20",
+        "source_url": "https://service.eufy.com/article-description/Voice-Alerts-Quick-Solutions-for-E20",
+        "view_count": 7429,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:37:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-76bf061a545d61832da4",
+        "resource_type": "article",
+        "article_id": "1157",
+        "title": "Introducing the Edit Carpet function of the E20 robot vacuum",
+        "url_name": "Introducing-the-Edit-Carpet-function-of-the-E20-robot-vacuum",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Edit-Carpet-function-of-the-E20-robot-vacuum",
+        "view_count": 1312,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 06:46:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bc10b57514d76124b412",
+        "resource_type": "article",
+        "article_id": "1140",
+        "title": "Where can I find the serial number (SN) and device information for my E20?",
+        "url_name": "What-information-does-eufy-need-to-resolve-a-technical-issue-with-my-E20",
+        "source_url": "https://service.eufy.com/article-description/What-information-does-eufy-need-to-resolve-a-technical-issue-with-my-E20",
+        "view_count": 6770,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:33:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-35ca46713cea7233ec95",
+        "resource_type": "article",
+        "article_id": "1136",
+        "title": "Troubleshooting Related to Recharging Issue",
+        "url_name": "Troubleshooting-Related-to-Recharging-Issue",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Related-to-Recharging-Issue",
+        "view_count": 9043,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-28fdc24c9abb066ea734",
+        "resource_type": "article",
+        "article_id": "1144",
+        "title": "Troubleshooting Related to Obstacle Avoidance Issues",
+        "url_name": "Troubleshooting-Related-to-Obstacle-Avoidance-Issues",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Related-to-Obstacle-Avoidance-Issues",
+        "view_count": 3048,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a183251a8414fd819da0",
+        "resource_type": "article",
+        "article_id": "1143",
+        "title": "Troubleshooting for Navigation-Related Error",
+        "url_name": "Troubleshooting-for-Navigation-Related-Error",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-for-Navigation-Related-Error",
+        "view_count": 3445,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6cc6eefb674286f7d1a0",
+        "resource_type": "article",
+        "article_id": "1134",
+        "title": "The 3-in-1 E20 Robot Vacuum User Guide",
+        "url_name": "The-3-in-1-E20-Robot-Vacuum-User-Guide",
+        "source_url": "https://service.eufy.com/article-description/The-3-in-1-E20-Robot-Vacuum-User-Guide",
+        "view_count": 10549,
+        "like_count": 2,
+        "last_published_at": "2025-04-08 08:32:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3aa82834b765ea042146",
+        "resource_type": "article",
+        "article_id": "1156",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum fails to return to the base station?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-fails-to-return-to-the-base-station",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-fails-to-return-to-the-base-station",
+        "view_count": 1398,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-434dbd07bc54f593ede0",
+        "resource_type": "article",
+        "article_id": "1141",
+        "title": "How do I enable/disable the \"Child Lock\" function on my E20 robot vacuum?",
+        "url_name": "How-do-I-enable-disable-the-Child-Lock-function-on-my-E20-robot-vacuum",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-enable-disable-the-Child-Lock-function-on-my-E20-robot-vacuum",
+        "view_count": 6350,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d7008e68b135c3c77bdf",
+        "resource_type": "article",
+        "article_id": "1135",
+        "title": "How do I empty the dustbin on my 3-in-1 E20 robot vacuum?",
+        "url_name": "How-do-I-empty-the-dustbin-on-my-3-in-1-E20-robot-vacuum",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-empty-the-dustbin-on-my-3-in-1-E20-robot-vacuum",
+        "view_count": 9709,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-06ec44ccee3b23b9e067",
+        "resource_type": "article",
+        "article_id": "1154",
+        "title": "What should I do if the roller brush of my 3-in-1 E20 robot vacuum is not spinning?",
+        "url_name": "What-should-I-do-if-the-roller-brush-of-my-3-in-1-E20-robot-vacuum-is-not-spinning",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-roller-brush-of-my-3-in-1-E20-robot-vacuum-is-not-spinning",
+        "view_count": 1460,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-77523aa0395b6ee08998",
+        "resource_type": "article",
+        "article_id": "1160",
+        "title": "How do I install the wall mount bracket for my 3-in-1 E20 robot vacuum?",
+        "url_name": "How-do-I-install-the-wall-mount-bracket-for-my-3-in-1-E20-robot-vacuum",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-install-the-wall-mount-bracket-for-my-3-in-1-E20-robot-vacuum",
+        "view_count": 1197,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-118a91dd9d8f92a02d5d",
+        "resource_type": "article",
+        "article_id": "1159",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum gets stuck on thin carpets and stops working?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-gets-stuck-on-thin-carpets-and-stops-working",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-gets-stuck-on-thin-carpets-and-stops-working",
+        "view_count": 1205,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-73401dfc9377b9ed6ea5",
+        "resource_type": "article",
+        "article_id": "1142",
+        "title": "How do I set up my 3-in-1 E20 robot vacuum for the first time?",
+        "url_name": "How-do-I-set-up-my-3-in-1-E20-robot-vacuum-for-the-first-time",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-set-up-my-3-in-1-E20-robot-vacuum-for-the-first-time",
+        "view_count": 4465,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0eaa69a16d7c358a329a",
+        "resource_type": "article",
+        "article_id": "1150",
+        "title": "Can the 3-in-1 E20 robot vacuum clean corners and edges?",
+        "url_name": "Can-the-3-in-1-E20-robot-vacuum-clean-corners-and-edges",
+        "source_url": "https://service.eufy.com/article-description/Can-the-3-in-1-E20-robot-vacuum-clean-corners-and-edges",
+        "view_count": 1658,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-542cacae1d41132ac9e1",
+        "resource_type": "article",
+        "article_id": "1148",
+        "title": "Introducing the Obstacle Avoidance Function of the 3-in-1 E20 Robot Vacuum",
+        "url_name": "Introducing-the-Obstacle-Avoidance-Function-of-the-3-in-1-E20-Robot-Vacuum",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Obstacle-Avoidance-Function-of-the-3-in-1-E20-Robot-Vacuum",
+        "view_count": 2134,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0b36980af5c0346a818b",
+        "resource_type": "article",
+        "article_id": "1146",
+        "title": "What is the maximum carpet pile height that can be cleaned by the 3-in-1 E20 robot vacuum?",
+        "url_name": "What-is-the-maximum-carpet-pile-height-that-can-be-cleaned-by-the-3-in-1-E20-robot-vacuum",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-maximum-carpet-pile-height-that-can-be-cleaned-by-the-3-in-1-E20-robot-vacuum",
+        "view_count": 2315,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-998bae6a40b82ac12dd1",
+        "resource_type": "article",
+        "article_id": "1163",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum runs with a loud noise?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-runs-with-a-loud-noise",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-runs-with-a-loud-noise",
+        "view_count": 963,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a5bef651c8e3fd6cc63c",
+        "resource_type": "article",
+        "article_id": "1145",
+        "title": "The Meaning of Different LED Indicator Statuses on the E20 Robot Vacuum",
+        "url_name": "The-Meaning-of-Different-LED-Indicator-Statuses-on-the-E20-Robot-Vacuum",
+        "source_url": "https://service.eufy.com/article-description/The-Meaning-of-Different-LED-Indicator-Statuses-on-the-E20-Robot-Vacuum",
+        "view_count": 2992,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-589302a339e5059513c1",
+        "resource_type": "article",
+        "article_id": "1158",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum makes loud noises while collecting dust?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-makes-loud-noises-while-collecting-dust",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-makes-loud-noises-while-collecting-dust",
+        "view_count": 1247,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-96be21608a6aa9d2424e",
+        "resource_type": "article",
+        "article_id": "1137",
+        "title": "Tips for the 3-in-1 E20 Robot Vacuum to Build a Map Quickly",
+        "url_name": "Tips-for-the-3-in-1-E20-Robot-Vacuum-to-Build-a-Map-Quickly",
+        "source_url": "https://service.eufy.com/article-description/Tips-for-the-3-in-1-E20-Robot-Vacuum-to-Build-a-Map-Quickly",
+        "view_count": 7897,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7ec62885a6b7777a7d9c",
+        "resource_type": "article",
+        "article_id": "1162",
+        "title": "Why do certain unknown areas appear on the map of my 3-in-1 E20 robot vacuum?",
+        "url_name": "Why-do-certain-unknown-areas-appear-on-the-map-of-my-3-in-1-E20-robot-vacuum",
+        "source_url": "https://service.eufy.com/article-description/Why-do-certain-unknown-areas-appear-on-the-map-of-my-3-in-1-E20-robot-vacuum",
+        "view_count": 971,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5b64147d2864c61f08bd",
+        "resource_type": "article",
+        "article_id": "1139",
+        "title": "Dimensions of the E20 and the Self-Empty Station",
+        "url_name": "Dimensions-of-the-E20-and-the-Self-Empty-Station",
+        "source_url": "https://service.eufy.com/article-description/Dimensions-of-the-E20-and-the-Self-Empty-Station",
+        "view_count": 6951,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-37b1267a4ff4e12dddfe",
+        "resource_type": "article",
+        "article_id": "1155",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum misses cleaning certain areas?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-misses-cleaning-certain-areas",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-misses-cleaning-certain-areas",
+        "view_count": 1415,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c28474616c0273f299e9",
+        "resource_type": "article",
+        "article_id": "1153",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum cannot climb onto carpets to clean or leave behind a messy cleaning path on carpets?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-cannot-climb-onto-carpets-to-clean-or-leave-behind-a-messy-cleaning-path-on-carpets",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-cannot-climb-onto-carpets-to-clean-or-leave-behind-a-messy-cleaning-path-on-carpets",
+        "view_count": 1488,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-28dbec0e0501d3cc5641",
+        "resource_type": "article",
+        "article_id": "1165",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum emits an abnormal noise?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-emits-an-abnormal-noise",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-emits-an-abnormal-noise",
+        "view_count": 741,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7987e36c43f067b54276",
+        "resource_type": "article",
+        "article_id": "1147",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum cannot automatically empty the dustbin?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-cannot-automatically-empty-the-dustbin",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-cannot-automatically-empty-the-dustbin",
+        "view_count": 2231,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f1de64eac803d9604ccb",
+        "resource_type": "article",
+        "article_id": "1161",
+        "title": "What should I do if the roller brush of my 3-in-1 E20 robot vacuum does not clean the floor properly?",
+        "url_name": "What-should-I-do-if-the-roller-brush-of-my-3-in-1-E20-robot-vacuum-does-not-clean-the-floor-properly",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-roller-brush-of-my-3-in-1-E20-robot-vacuum-does-not-clean-the-floor-properly",
+        "view_count": 1122,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3b2252403733f1c121b7",
+        "resource_type": "article",
+        "article_id": "1149",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum is not cleaning effectively?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-is-not-cleaning-effectively",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-is-not-cleaning-effectively",
+        "view_count": 2065,
+        "like_count": 1,
+        "last_published_at": "2025-04-09 09:24:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a367613375c7fcd74029",
+        "resource_type": "article",
+        "article_id": "1152",
+        "title": "What should I do if there's still debris left after my 3-in-1 E20 robot has collected dust?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-cannot-automatically-empty-its-dustbin",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-cannot-automatically-empty-its-dustbin",
+        "view_count": 1637,
+        "like_count": 1,
+        "last_published_at": "2025-04-27 03:17:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7d86b48acdec123e6c4b",
+        "resource_type": "article",
+        "article_id": "1166",
+        "title": "What should I do if my 3-in-1 E20 robot vacuum stops working after leaving the base station?",
+        "url_name": "What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station",
+        "view_count": 699,
+        "like_count": 1,
+        "last_published_at": "2025-04-30 06:55:44",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-bcb9bdf5141935ea5052",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20 Troubleshooting: Not Clean Well or Reduced Suction Power",
+        "url_name": "eufy-3-in-1-E20-Troubleshooting-Not-Clean-Well-or-Reduced-Suction-Power",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-Troubleshooting-Not-Clean-Well-or-Reduced-Suction-Power",
+        "video_url": "https://www.youtube.com/embed/iFtnIxhgBNY?si=vVebxeGl5RvBwWSv",
+        "thumbnail_url": "https://img.youtube.com/vi/iFtnIxhgBNY/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1325,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-58df1a5bf28ff587a8cd",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20 Troubleshooting: Noise When in Use",
+        "url_name": "eufy-3-in-1-E20-Troubleshooting-Noise-When-in-Use",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-Troubleshooting-Noise-When-in-Use",
+        "video_url": "https://www.youtube.com/embed/NQaWSgzWRJU?si=boQ14r9cfA6_br-a",
+        "thumbnail_url": "https://img.youtube.com/vi/NQaWSgzWRJU/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 769,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-8cdf723be76c9ff4d203",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20: How to Replace the Battery",
+        "url_name": "eufy-3-in-1-E20-How-to-Replace-the-Battery",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-How-to-Replace-the-Battery",
+        "video_url": "https://www.youtube.com/embed/-468TxFIqHc?si=kBQFhhtHeoPZP0gH",
+        "thumbnail_url": "https://img.youtube.com/vi/-468TxFIqHc/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1414,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Charging_Battery_Info",
+            "category_label": "app > EufyHome_Charging_Battery_Info"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-991fead4e22dc4d6f5e4",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20: How to Connect to Wi-Fi (iOS/Android)",
+        "url_name": "eufy-3-in-1-E20-How-to-Connect-to-Wi-Fi-iOS-Android",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-How-to-Connect-to-Wi-Fi-iOS-Android",
+        "video_url": "https://www.youtube.com/embed/MqeCkiB00YA?si=Xr0gSrZCIiMAoQgo",
+        "thumbnail_url": "https://img.youtube.com/vi/MqeCkiB00YA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1571,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Connection",
+            "category_label": "app > EufyHome_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-eb960400b41eff78e700",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20: Unboxing and Quick Start Guide Video",
+        "url_name": "eufy-3-in-1-E20-Unboxing-and-Quick-Start-Guide-Video",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-Unboxing-and-Quick-Start-Guide-Video",
+        "video_url": "https://www.youtube.com/embed/VUTJ89AG-6I?si=-txtoL__SRgv8lqX",
+        "thumbnail_url": "https://img.youtube.com/vi/VUTJ89AG-6I/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1821,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-1365a9b8f0b69accb5a0",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20: Clean and Maintain the Accessories",
+        "url_name": "eufy-3-in-1-E20-Clean-and-Maintain-the-Accessories",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-Clean-and-Maintain-the-Accessories",
+        "video_url": "https://www.youtube.com/embed/9kXCvsiOlA0?si=QRo6DwpZU-IYNdbn",
+        "thumbnail_url": "https://img.youtube.com/vi/9kXCvsiOlA0/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1127,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f1709857aa1ab8ce1aea",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20 Troubleshooting: Not Working and Error Related",
+        "url_name": "eufy-3-in-1-E20-Troubleshooting-Not-Working-and-Error-Related",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-Troubleshooting-Not-Working-and-Error-Related",
+        "video_url": "https://www.youtube.com/embed/mSLzevGGZCs?si=6gFo6AsMyavM7gie",
+        "thumbnail_url": "https://img.youtube.com/vi/mSLzevGGZCs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1608,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Beep_Error_Voice_Prompt",
+            "category_label": "app > EufyHome_Beep_Error_Voice_Prompt"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-cb1d605b9c44e950fb51",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20 Troubleshooting: Base Station Issue Related",
+        "url_name": "eufy-3-in-1-E20-Troubleshooting-Base-Station-Issue-Related",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-Troubleshooting-Base-Station-Issue-Related",
+        "video_url": "https://www.youtube.com/embed/arXOl1SKJGU?si=qFDbbmZeZcgTo8Mo",
+        "thumbnail_url": "https://img.youtube.com/vi/arXOl1SKJGU/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1049,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-ab245ac18dc8fbdcad55",
+        "resource_type": "video",
+        "title": "eufy 3-in-1 E20: How to Control Your Device via the eufy Clean App",
+        "url_name": "eufy-3-in-1-E20-How-to-Control-Your-Device-via-the-eufy-Clean-App",
+        "source_url": "https://service.eufy.com/article-description/eufy-3-in-1-E20-How-to-Control-Your-Device-via-the-eufy-Clean-App",
+        "video_url": "https://www.youtube.com/embed/nmR0dFww4Fs?si=5UZOAOXeJz2KMg0c",
+        "thumbnail_url": "https://img.youtube.com/vi/nmR0dFww4Fs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1488,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Connection",
+            "category_label": "app > EufyHome_Connection"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

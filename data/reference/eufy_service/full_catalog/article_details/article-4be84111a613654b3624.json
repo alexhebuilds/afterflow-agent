@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4be84111a613654b3624",
+  "fetched_at_utc": "2026-09-27T12:19:04.600290+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-pay-attention-to-when-using-the-Robot-Lawn-Mower-for-the-first-time",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-pay-attention-to-when-using-the-Robot-Lawn-Mower-for-the-first-time",
+    "content_type": "text/html",
+    "source_sha256": "d802d7d25d54beb00bec992d5402de7348834cab2c235403d5a0f02830afc8c7",
+    "source_bytes": 283027,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "263",
+    "title": "What should I pay attention to when using the Robot Lawn Mower for the first time?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">When using the Robot Lawn Mower for the first time, please pay attention to the following points:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">The height of the grass should be kept under 9cm/3.5in.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;\">Refrain from using the Robot Lawn Mower after sunset. To protect wildlife, numerous regions have legislatively prohibited mowing at night.</span></p>\n</li></ol>\n<p> </p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If you have any other questions about the Robot Lawn Mower, please contact</span><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\"> eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"> </p>",
+    "content_text": "When using the Robot Lawn Mower for the first time, please pay attention to the following points:\nThe height of the grass should be kept under 9cm/3.5in.\nRefrain from using the Robot Lawn Mower after sunset. To protect wildlife, numerous regions have legislatively prohibited mowing at night.\nIf you have any other questions about the Robot Lawn Mower, please contact eufy Support Engineers for further assistance.",
+    "view_count": 1231,
+    "like_count": 1,
+    "last_published_at": "2026-05-26 06:46:16",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-275a8cd33ae587d9de70",
+  "fetched_at_utc": "2026-09-27T12:15:38.483065+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-Dog-Claw-Cleaner-be-used-to-clean-the-cat-s-paws",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-Dog-Claw-Cleaner-be-used-to-clean-the-cat-s-paws",
+    "content_type": "text/html",
+    "source_sha256": "3a79506d7f62526e68452c1184c1dd9f6dcf228059398a73ba829c4018a019d2",
+    "source_bytes": 248773,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3789",
+    "title": "Can the Dog Claw Cleaner be used to clean the cat's paws?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Dog Claw Cleaner is designed to clean the dog’s paws and it cannot be used to clean the cat&#39;s paws.</span></span></span></span></span></span></span>",
+    "content_text": "The Dog Claw Cleaner is designed to clean the dog’s paws and it cannot be used to clean the cat's paws.",
+    "view_count": 1322,
+    "like_count": 1,
+    "last_published_at": "2022-03-09 07:31:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

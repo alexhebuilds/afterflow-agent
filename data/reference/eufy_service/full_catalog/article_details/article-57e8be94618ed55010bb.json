@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-57e8be94618ed55010bb",
+  "fetched_at_utc": "2026-09-27T12:20:09.914168+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-function-of-eufy-Backup-Battery-for-HomeBase-2",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-function-of-eufy-Backup-Battery-for-HomeBase-2",
+    "content_type": "text/html",
+    "source_sha256": "2f7dfea0ea1a188cc2e1b9749e92c32d5fe75bfcc51ce9e12566793ac886167a",
+    "source_bytes": 281184,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3934",
+    "title": "What is the function of eufy Backup Battery for HomeBase 2?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy Backup Battery for HomeBase 2 keeps the HomeBase 2 powered on to stay connected to devices that are on the HomeBase 2 when there is a power outage.</span></span></span></span></span></span></span>",
+    "content_text": "eufy Backup Battery for HomeBase 2 keeps the HomeBase 2 powered on to stay connected to devices that are on the HomeBase 2 when there is a power outage.",
+    "view_count": 1647,
+    "like_count": 1,
+    "last_published_at": "2021-11-11 03:14:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000LSuKvAAL",
+  "fetched_at_utc": "2026-09-27T12:11:27.902250+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000LSuKvAAL",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000LSuKvAAL",
+    "content_type": "text/html",
+    "source_sha256": "aa8adaa41d35b5b1d330477a347cbfbb7caa649e340af39566cb43472f14b8a0",
+    "source_bytes": 255219,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Wall Light Cam S4",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000blYde&operationContext=CHATTER&contentId=05Te200000uyGcn",
+    "id": "a08e200000LSuKvAAL"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      }
+    ],
+    "articles": [],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "The industry-first 60 GHz mmWave radar detects motion with a 120° ultra-wide view and up to 12 m (39.37 ft) range, greatly reducing false alarms from pets or plants. Features multi-level light and siren warnings to instantly drive away intruders for proactive protection.",
+        "property": "Groundbreaking Radar-Activated Security",
+        "id": "a09e200000R8MyHAAV"
+      },
+      {
+        "value": "The 4K / 8 MP camera with a f/1.6 wide aperture and manually adjustable viewing angle captures brilliant detail day and night. AI-powered recognition for people, vehicles, and pets ensures smarter alerts and focused monitoring where you need it most.",
+        "property": "Crystal-Clear 4K Vision and Flexible Coverage",
+        "id": "a09e200000R8MztAAF"
+      },
+      {
+        "value": "Automatically adjusts between white, warm, or RGB lighting based on time and ambient brightness. Switch freely between security mode and festive party lights.",
+        "property": "Adaptive and Dynamic Lighting for Every Scenario",
+        "id": "a09e200000R8N37AAF"
+      },
+      {
+        "value": "Equipped with a detachable solar panel and high-capacity battery for continuous, year-round operation. The flexible design supports rooftop or eave placement, ensuring sufficient sunlight for non-stop protection.",
+        "property": "Solar-Powered, Reliable for All Seasons",
+        "id": "a09e200000R8N6LAAV"
+      },
+      {
+        "value": "Works with the eufy Security ecosystem, HomeKit (via hub), and Google Home. Features one-step quick-mount installation and easy app management for effortless monitoring.",
+        "property": "Seamless Smart Home Integration and Quick Setup",
+        "id": "a09e200000R8NCnAAN"
+      }
+    ]
+  }
+}

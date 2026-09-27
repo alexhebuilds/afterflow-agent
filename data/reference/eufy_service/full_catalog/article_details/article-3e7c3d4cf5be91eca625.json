@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3e7c3d4cf5be91eca625",
+  "fetched_at_utc": "2026-09-27T12:17:54.370292+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-floodlight-camera-support-cloud-storage",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-floodlight-camera-support-cloud-storage",
+    "content_type": "text/html",
+    "source_sha256": "7264e7786e8552ea5a4f4d0d13e4ff1e242cf14b256d68b29692046a5bdbb64c",
+    "source_bytes": 287274,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4343",
+    "title": "Does the floodlight camera support cloud backup?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span></span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy floodlight cameras can subscribe to eufy cloud backup. It </span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">does not support third-party cloud backup such as Dropbox, Google Drive, or OneDrive.</span></span></span></span></span></span></span></span></p>\n<span style=\"font-size: 16px;\"> </span>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For how to </span></span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">subscribe to</span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> cloud backup, please refer to </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Introducing-Cloud-Storage\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Introducing cloud Backup</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "Yes. eufy floodlight cameras can subscribe to eufy cloud backup. It does not support third-party cloud backup such as Dropbox, Google Drive, or OneDrive.\nFor how to subscribe to cloud backup, please refer to Introducing cloud Backup.",
+    "view_count": 9920,
+    "like_count": 1,
+    "last_published_at": "2024-04-28 09:41:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

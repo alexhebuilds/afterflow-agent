@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "collected_at_utc": "2026-09-27T12:33:27.929117+00:00",
+  "crawl_config": {
+    "workers": 10,
+    "request_interval_seconds": 0.12,
+    "resume": true,
+    "max_products": null,
+    "include_article_content": true,
+    "article_scope": "linked",
+    "max_articles": null
+  },
+  "sources": {
+    "catalog": {
+      "requested_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
+      "resolved_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
+      "content_type": "text/html",
+      "source_sha256": "1076d39b25c7c85bb8c7dd2f234f74209e439dd118d2876c116a88d04118cca6",
+      "next_build_id": "1TbHg4N090egnLY4INjAp"
+    },
+    "product_sitemap": {
+      "requested_url": "https://service.eufy.com/server-sitemap-index-product.xml",
+      "resolved_url": "https://service.eufy.com/server-sitemap-index-product.xml",
+      "content_type": "text/xml",
+      "source_sha256": "ad835d70aea8bad247ff153c031c22a932d6df111f4fa8f4a6397fb2386354c5"
+    },
+    "article_sitemap": null
+  },
+  "counts": {
+    "top_level_categories": 24,
+    "category_nodes": 41,
+    "catalog_products": 241,
+    "requested_product_details": 241,
+    "successful_product_details": 241,
+    "failed_product_details": 0,
+    "sitemap_product_urls": 261,
+    "stale_sitemap_product_urls": 20,
+    "catalog_ids_missing_from_sitemap": 0,
+    "unique_resources": 5456,
+    "downloads": 1458,
+    "articles": 3640,
+    "videos": 358,
+    "product_resource_links": 22569,
+    "article_bodies": 3639,
+    "article_pages": 3640,
+    "empty_article_bodies": 1,
+    "failed_article_pages": 0,
+    "knowledge_type_counts": {
+      "app_guide": 774,
+      "compliance": 229,
+      "error_code": 88,
+      "faq": 51,
+      "maintenance": 59,
+      "manual": 765,
+      "other_document": 241,
+      "policy": 25,
+      "product_info": 636,
+      "quick_start": 215,
+      "setup_guide": 737,
+      "troubleshooting": 1278,
+      "video": 358
+    }
+  },
+  "limitations": [
+    "Product descriptions, serial-number instructions, box contents, accessory compatibility and per-model warranty rules are not exposed by the current public product payload.",
+    "Media binaries and PDF files are referenced by official URLs but are not downloaded by this crawler.",
+    "Sitemap-only product URLs are audited but excluded from active profiles when the catalog no longer lists them."
+  ],
+  "postprocessing": {
+    "knowledge_taxonomy": "traceweave-eufy-v1",
+    "knowledge_type_provenance_values": [
+      "source_metadata",
+      "inferred"
+    ],
+    "cache_inventory_algorithm": "sha256"
+  }
+}

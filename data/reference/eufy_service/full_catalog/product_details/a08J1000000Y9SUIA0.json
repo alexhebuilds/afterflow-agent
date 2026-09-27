@@ -1,0 +1,2149 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000Y9SUIA0",
+  "fetched_at_utc": "2026-09-27T12:09:29.336105+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000Y9SUIA0",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000Y9SUIA0",
+    "content_type": "text/html",
+    "source_sha256": "9fdf73d58d02e98b116e90c4a16fc0e09e99d69fc1261add8dba665b8cce1a77",
+    "source_bytes": 343885,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufyCam S3 Pro",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000004e58F&operationContext=CHATTER&contentId=05TJ100000GofYq",
+    "id": "a08J1000000Y9SUIA0"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-d76e6d3b4331d21b258a",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Uživatelská Příručka (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030526/en_US/000030526.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 04:09:49",
+        "last_published_at": null,
+        "view_count": 121
+      },
+      {
+        "resource_id": "download-ca62973a3be40cfef985",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Használati útmutató (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030527/en_US/000030527.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 04:11:38",
+        "last_published_at": null,
+        "view_count": 142
+      },
+      {
+        "resource_id": "download-28323c5406f0a94c9d70",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Ghidul utilizatorului (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030528/en_US/000030528.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 04:13:00",
+        "last_published_at": null,
+        "view_count": 110
+      },
+      {
+        "resource_id": "download-fd663e7b11521e12b92a",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Používateľská príručka (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030529/en_US/000030529.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 04:16:07",
+        "last_published_at": null,
+        "view_count": 57
+      },
+      {
+        "resource_id": "download-5eece5de44367bf06e35",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Navodila uporabnika (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030530/en_US/000030530.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 04:17:23",
+        "last_published_at": null,
+        "view_count": 177
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      },
+      {
+        "resource_id": "download-0627d32b4c632159e92e",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro User Guide (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000021630/en_US/000021630.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-25 03:19:13",
+        "last_published_at": null,
+        "view_count": 14147
+      },
+      {
+        "resource_id": "download-d1fdde313dfc0959e415",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro User Guide (T8892)-AU",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000021631/en_US/000021631.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-25 03:19:15",
+        "last_published_at": null,
+        "view_count": 8229
+      },
+      {
+        "resource_id": "download-f2ad5b6bb17b3cd014ec",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Guida per L'utente (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022317/en_US/000022317.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:04:56",
+        "last_published_at": null,
+        "view_count": 1420
+      },
+      {
+        "resource_id": "download-2b309c53d884be66bbf8",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Brugervejledning (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022315/en_US/000022315.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:31",
+        "last_published_at": null,
+        "view_count": 1151
+      },
+      {
+        "resource_id": "download-5bea9533ee3d0d1c45b6",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Guía del Usuario (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022314/en_US/000022314.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:33",
+        "last_published_at": null,
+        "view_count": 966
+      },
+      {
+        "resource_id": "download-8d5258b0999473939a81",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Användarhandledning (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022320/en_US/000022320.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:26",
+        "last_published_at": null,
+        "view_count": 1007
+      },
+      {
+        "resource_id": "download-8794646d5372ffaea040",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Gebruikersgids (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022318/en_US/000022318.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:29",
+        "last_published_at": null,
+        "view_count": 3221
+      },
+      {
+        "resource_id": "download-b800102615d68f0bfa94",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Käyttöopas (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022316/en_US/000022316.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:30",
+        "last_published_at": null,
+        "view_count": 852
+      },
+      {
+        "resource_id": "download-f0769ab1798a6b9ca549",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Guia do usuário (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022321/en_US/000022321.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:24",
+        "last_published_at": null,
+        "view_count": 731
+      },
+      {
+        "resource_id": "download-101e4563b3427dbbf854",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Guide de l'utilisateur (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022313/en_US/000022313.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:34",
+        "last_published_at": null,
+        "view_count": 1749
+      },
+      {
+        "resource_id": "download-f9b579a05280c4fbbcd9",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Brukerhåndbok (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022319/en_US/000022319.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:09:27",
+        "last_published_at": null,
+        "view_count": 912
+      },
+      {
+        "resource_id": "download-71e4b889cf92d4c327d2",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro دليل المستخدم (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022311/en_US/000022311.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:46:55",
+        "last_published_at": null,
+        "view_count": 618
+      },
+      {
+        "resource_id": "download-4a4adcc5e9b4fecd3294",
+        "resource_type": "download",
+        "title": "eufyCam S3 Pro Benutzerhandbuch (T8892)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000022312/en_US/000022312.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:46:49",
+        "last_published_at": null,
+        "view_count": 2997
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2761,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 04:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6d62aa4b52071e39f064",
+        "resource_type": "article",
+        "article_id": "1322",
+        "title": "S380 HomeBase (HomeBase 3) Compatibility",
+        "url_name": "S380-HomeBase-HomeBase-3-Compatibility",
+        "source_url": "https://service.eufy.com/article-description/S380-HomeBase-HomeBase-3-Compatibility",
+        "view_count": 1000176,
+        "like_count": 1,
+        "last_published_at": "2026-07-08 03:59:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7a5df5ffa0dec2228d90",
+        "resource_type": "article",
+        "article_id": "1010",
+        "title": "HomeKit on eufy Devices",
+        "url_name": "HomeKit-on-eufy-Devices",
+        "source_url": "https://service.eufy.com/article-description/HomeKit-on-eufy-Devices",
+        "view_count": 640867,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:40:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Smart_Intergrations",
+            "category_label": "app > Eufy_Security_Smart_Intergrations"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a2cdc3e5a34ca7321a76",
+        "resource_type": "article",
+        "article_id": "1362",
+        "title": "Does the eufyCam S3 Pro support cloud storage?",
+        "url_name": "Does-the-eufyCam-S3-Pro-support-cloud-storage",
+        "source_url": "https://service.eufy.com/article-description/Does-the-eufyCam-S3-Pro-support-cloud-storage",
+        "view_count": 2474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 03:14:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Storage",
+            "category_label": "app > Eufy_Security_Storage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-12b637dd6a40e81118a1",
+        "resource_type": "article",
+        "article_id": "1208",
+        "title": "eufy App Beta Test Install & Rollback & Feedback FAQ",
+        "url_name": "eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "view_count": 14937,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:33:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-040fe555cb4f5459547e",
+        "resource_type": "article",
+        "article_id": "1328",
+        "title": "Can I use Alexa Echo/Google Home as a chime?",
+        "url_name": "Can-I-use-Alexa-Echo-Google-Home-as-a-chime",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-Alexa-Echo-Google-Home-as-a-chime",
+        "view_count": 11920,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:36:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 18021,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 10:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6f42ae6ab479ee169805",
+        "resource_type": "article",
+        "article_id": "1349",
+        "title": "What should I do if I cannot receive push notifications to my Android phone from my eufyCam S3 Pro?",
+        "url_name": "What-should-I-do-if-I-cannot-receive-push-notifications-to-my-Android-phone-from-my-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-receive-push-notifications-to-my-Android-phone-from-my-eufyCam-S3-Pro",
+        "view_count": 3654,
+        "like_count": 1,
+        "last_published_at": "2026-08-27 03:37:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0fe39b99b379952df916",
+        "resource_type": "article",
+        "article_id": "1063",
+        "title": "The eufy App: Troubleshooting Delayed/Missing Push Notification Issues",
+        "url_name": "The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "view_count": 14533,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5631e5efadc1db19f6b2",
+        "resource_type": "article",
+        "article_id": "1346",
+        "title": "What should I do if I cannot receive push notifications from my eufyCam S3 Pro?",
+        "url_name": "What-should-I-do-if-I-cannot-receive-push-notifications-from-my-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-receive-push-notifications-from-my-eufyCam-S3-Pro",
+        "view_count": 4048,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ed6f2060379b3b2192ea",
+        "resource_type": "article",
+        "article_id": "1351",
+        "title": "How do I schedule different Security modes for my eufyCam S3 Pro?",
+        "url_name": "How-do-I-schedule-different-Security-modes-for-my-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-schedule-different-Security-modes-for-my-eufyCam-S3-Pro",
+        "view_count": 3240,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ce0d320a502ecee73ce0",
+        "resource_type": "article",
+        "article_id": "1329",
+        "title": "How do I share cameras with my family members（T8126）?",
+        "url_name": "How-do-I-share-cameras-with-my-family-members-T8126",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-share-cameras-with-my-family-members-T8126",
+        "view_count": 10258,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0546542b90c76d50b3f8",
+        "resource_type": "article",
+        "article_id": "1330",
+        "title": "How do I update the firmware on my HomeBase?",
+        "url_name": "How-do-I-update-the-firmware-on-my-HomeBase",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-update-the-firmware-on-my-HomeBase",
+        "view_count": 10188,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dd49477b0b970dde26d5",
+        "resource_type": "article",
+        "article_id": "1324",
+        "title": "How do I transfer my existing devices from HomeBase 2 to HomeBase 3?",
+        "url_name": "How-do-I-transfer-my-existing-devices-from-HomeBase-2-to-HomeBase-3",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-transfer-my-existing-devices-from-HomeBase-2-to-HomeBase-3",
+        "view_count": 24389,
+        "like_count": 6,
+        "last_published_at": "2025-04-08 08:32:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-50e9a8665b62c8d68bcc",
+        "resource_type": "article",
+        "article_id": "1364",
+        "title": "Which eufy app version is compatible with the eufyCam S3 Pro?",
+        "url_name": "Which-eufy-Security-app-version-is-compatible-with-the-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/Which-eufy-Security-app-version-is-compatible-with-the-eufyCam-S3-Pro",
+        "view_count": 2377,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-866cf6ce0c5209505ff7",
+        "resource_type": "article",
+        "article_id": "1341",
+        "title": "Does eufy have a Wi-Fi extender that works with the HomeBase 3?",
+        "url_name": "Does-eufy-have-a-Wi-Fi-extender-that-works-with-the-HomeBase-3",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-have-a-Wi-Fi-extender-that-works-with-the-HomeBase-3",
+        "view_count": 5292,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eed5fe88eedf687582e3",
+        "resource_type": "article",
+        "article_id": "1369",
+        "title": "Can the eufyCam S3 Pro use wall mounts from other eufyCam models?",
+        "url_name": "Can-the-eufyCam-S3-Pro-use-wall-mounts-from-other-eufyCam-models",
+        "source_url": "https://service.eufy.com/article-description/Can-the-eufyCam-S3-Pro-use-wall-mounts-from-other-eufyCam-models",
+        "view_count": 1928,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c4ee858b268931acbb6",
+        "resource_type": "article",
+        "article_id": "1336",
+        "title": "Does the eufyCam S3 Pro support RTSP/NAS?",
+        "url_name": "Does-the-eufyCam-S3-Pro-support-RTSP-NAS",
+        "source_url": "https://service.eufy.com/article-description/Does-the-eufyCam-S3-Pro-support-RTSP-NAS",
+        "view_count": 6989,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f3e055913a0b1eb0f073",
+        "resource_type": "article",
+        "article_id": "1357",
+        "title": "Does the eufyCam S3 Pro work with HomeBase models other than the HomeBase 3?",
+        "url_name": "Does-the-eufyCam-S3-Pro-work-with-HomeBase-models-other-than-the-HomeBase-3",
+        "source_url": "https://service.eufy.com/article-description/Does-the-eufyCam-S3-Pro-work-with-HomeBase-models-other-than-the-HomeBase-3",
+        "view_count": 2806,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eb43272640b269219a01",
+        "resource_type": "article",
+        "article_id": "1334",
+        "title": "How do I turn on my camera?",
+        "url_name": "How-do-I-turn-on-my-camera",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-turn-on-my-camera",
+        "view_count": 7484,
+        "like_count": 4,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aa13fda43018c393de70",
+        "resource_type": "article",
+        "article_id": "1344",
+        "title": "How do I power on my camera?",
+        "url_name": "How-do-I-power-on-my-camera",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-power-on-my-camera",
+        "view_count": 4393,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b01672c37b296eaf3f18",
+        "resource_type": "article",
+        "article_id": "1327",
+        "title": "How do I restart my HomeBase?",
+        "url_name": "How-do-I-restart-my-HomeBase",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-restart-my-HomeBase",
+        "view_count": 14502,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-59c4d02848bada0d9850",
+        "resource_type": "article",
+        "article_id": "1325",
+        "title": "How do I turn off my camera?",
+        "url_name": "How-do-I-turn-off-my-camera",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-turn-off-my-camera",
+        "view_count": 24103,
+        "like_count": 5,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04ad22d7630382dd5ece",
+        "resource_type": "article",
+        "article_id": "1353",
+        "title": "How do I turn off my HomeBase 3?",
+        "url_name": "How-do-I-turn-off-my-HomeBase-3",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-turn-off-my-HomeBase-3",
+        "view_count": 3058,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2b0ebe245db547be83a6",
+        "resource_type": "article",
+        "article_id": "1343",
+        "title": "Can I view video recordings from my eufy cameras on a desktop?",
+        "url_name": "Can-I-view-video-recordings-from-my-eufy-cameras-on-a-desktop",
+        "source_url": "https://service.eufy.com/article-description/Can-I-view-video-recordings-from-my-eufy-cameras-on-a-desktop",
+        "view_count": 4701,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a985bb36df0be53b3487",
+        "resource_type": "article",
+        "article_id": "1368",
+        "title": "Should I be concerned if my HomeBase 3 feels warm to the touch after inserting an additional HDD/SSD?",
+        "url_name": "Should-I-be-concerned-if-my-HomeBase-3-feels-warm-to-the-touch-after-inserting-an-additional-HDD-SSD",
+        "source_url": "https://service.eufy.com/article-description/Should-I-be-concerned-if-my-HomeBase-3-feels-warm-to-the-touch-after-inserting-an-additional-HDD-SSD",
+        "view_count": 1957,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-80b6b4d2701219ca5ada",
+        "resource_type": "article",
+        "article_id": "1359",
+        "title": "Does the eufyCam S3 Pro work with third-party smart home platforms?",
+        "url_name": "Does-the-eufyCam-S3-Pro-work-with-third-party-smart-home-platforms",
+        "source_url": "https://service.eufy.com/article-description/Does-the-eufyCam-S3-Pro-work-with-third-party-smart-home-platforms",
+        "view_count": 2703,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a2144767f33525b47ccd",
+        "resource_type": "article",
+        "article_id": "1372",
+        "title": "Do I need to power off the HomeBase 3 before inserting or removing a hard drive?",
+        "url_name": "Do-I-need-to-power-off-the-HomeBase-3-before-inserting-or-removing-a-hard-drive",
+        "source_url": "https://service.eufy.com/article-description/Do-I-need-to-power-off-the-HomeBase-3-before-inserting-or-removing-a-hard-drive",
+        "view_count": 1382,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8d30c678193105253b54",
+        "resource_type": "article",
+        "article_id": "1345",
+        "title": "What should I do if my eufyCam S3 Pro cannot update the firmware?",
+        "url_name": "What-should-I-do-if-my-eufyCam-S3-Pro-cannot-update-the-firmware",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufyCam-S3-Pro-cannot-update-the-firmware",
+        "view_count": 4303,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-32718321fcedd1bcfbef",
+        "resource_type": "article",
+        "article_id": "1326",
+        "title": "What type of hard drive can I use for my eufyCam S3 Pro’s HomeBase 3?",
+        "url_name": "What-type-of-hard-drive-can-I-use-for-my-eufyCam-S3-Pro-s-HomeBase-3",
+        "source_url": "https://service.eufy.com/article-description/What-type-of-hard-drive-can-I-use-for-my-eufyCam-S3-Pro-s-HomeBase-3",
+        "view_count": 15596,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-462b01670e50875a9df9",
+        "resource_type": "article",
+        "article_id": "1339",
+        "title": "What should I do if my HomeBase 3 cannot update the firmware?",
+        "url_name": "What-should-I-do-if-my-HomeBase-3-cannot-update-the-firmware",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-HomeBase-3-cannot-update-the-firmware",
+        "view_count": 5761,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9d551151d715267077b3",
+        "resource_type": "article",
+        "article_id": "1352",
+        "title": "What happens to the video recordings from my eufyCam S3 Pro when the storage is full?",
+        "url_name": "What-happens-to-the-video-recordings-from-my-eufyCam-S3-Pro-when-the-storage-is-full",
+        "source_url": "https://service.eufy.com/article-description/What-happens-to-the-video-recordings-from-my-eufyCam-S3-Pro-when-the-storage-is-full",
+        "view_count": 3163,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Storage",
+            "category_label": "app > Eufy_Security_Storage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b24e3e21870645af14da",
+        "resource_type": "article",
+        "article_id": "1323",
+        "title": "Does the HomeBase 3 support Apple HomeKit?",
+        "url_name": "Does-the-HomeBase-3-support-Apple-HomeKit",
+        "source_url": "https://service.eufy.com/article-description/Does-the-HomeBase-3-support-Apple-HomeKit",
+        "view_count": 26571,
+        "like_count": 2,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c399e9273f18bf50d4fc",
+        "resource_type": "article",
+        "article_id": "1335",
+        "title": "How long can the eufyCam S3 Pro store video recordings?",
+        "url_name": "How-long-can-the-eufyCam-S3-Pro-store-video-recordings",
+        "source_url": "https://service.eufy.com/article-description/How-long-can-the-eufyCam-S3-Pro-store-video-recordings",
+        "view_count": 7444,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Recording",
+            "category_label": "app > Eufy_Security_Recording"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2a1d1388f992dbcacd05",
+        "resource_type": "article",
+        "article_id": "1377",
+        "title": "Does the Garage-Control Cam work with third-party smart home platforms?",
+        "url_name": "Does-the-Garage-Control-Cam-work-with-third-party-smart-home-platforms",
+        "source_url": "https://service.eufy.com/article-description/Does-the-Garage-Control-Cam-work-with-third-party-smart-home-platforms",
+        "view_count": 1026,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7f9401303ba2dafb41c9",
+        "resource_type": "article",
+        "article_id": "1348",
+        "title": "Can I use an external eufy Solar Panel with my eufyCam S3 Pro at the same time?",
+        "url_name": "Can-I-use-an-external-eufy-Solar-Panel-with-my-eufyCam-S3-Pro-at-the-same-time",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-an-external-eufy-Solar-Panel-with-my-eufyCam-S3-Pro-at-the-same-time",
+        "view_count": 3755,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-81a4373c77b042b75ad6",
+        "resource_type": "article",
+        "article_id": "1378",
+        "title": "Can Amazon Alexa/Google Assistant distinguish my cameras if two cameras have the same name?",
+        "url_name": "Can-Amazon-Alexa-Google-Assistant-distinguish-my-cameras-if-two-cameras-have-the-same-name",
+        "source_url": "https://service.eufy.com/article-description/Can-Amazon-Alexa-Google-Assistant-distinguish-my-cameras-if-two-cameras-have-the-same-name",
+        "view_count": 875,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-68d49968602df15aad40",
+        "resource_type": "article",
+        "article_id": "1367",
+        "title": "Why isn’t the integrated solar panel keeping my eufyCam S3 Pro fully charged all the time?",
+        "url_name": "Why-isn-t-the-integrated-solar-panel-keeping-my-eufyCam-S3-Pro-fully-charged-all-the-time",
+        "source_url": "https://service.eufy.com/article-description/Why-isn-t-the-integrated-solar-panel-keeping-my-eufyCam-S3-Pro-fully-charged-all-the-time",
+        "view_count": 1967,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d818f221cbcb7016316f",
+        "resource_type": "article",
+        "article_id": "1375",
+        "title": "Does the eufyCam S3 Pro support Amazon Alexa/Google Assistant?",
+        "url_name": "Does-the-eufyCam-S3-Pro-support-Amazon-Alexa-Google-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Does-the-eufyCam-S3-Pro-support-Amazon-Alexa-Google-Assistant",
+        "view_count": 1285,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f74fee330886f88ceea2",
+        "resource_type": "article",
+        "article_id": "1347",
+        "title": "Why is my eufyCam S3 Pro’s battery life not reaching the advertised battery life of 365 days per charge?",
+        "url_name": "Why-is-my-eufyCam-S3-Pro-s-battery-life-not-reaching-the-advertised-battery-life-of-365-days-per-charge",
+        "source_url": "https://service.eufy.com/article-description/Why-is-my-eufyCam-S3-Pro-s-battery-life-not-reaching-the-advertised-battery-life-of-365-days-per-charge",
+        "view_count": 4024,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f3fc4fc7ae34fab1ec7c",
+        "resource_type": "article",
+        "article_id": "1376",
+        "title": "Does the eufyCam S3 Pro support the Geofencing feature?",
+        "url_name": "Does-the-eufyCam-S3-Pro-support-the-Geofencing-feature",
+        "source_url": "https://service.eufy.com/article-description/Does-the-eufyCam-S3-Pro-support-the-Geofencing-feature",
+        "view_count": 1239,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-929335bd815765d7b676",
+        "resource_type": "article",
+        "article_id": "1338",
+        "title": "What is the expected battery life of the eufyCam S3 Pro?",
+        "url_name": "What-is-the-expected-battery-life-of-the-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-expected-battery-life-of-the-eufyCam-S3-Pro",
+        "view_count": 5912,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b2493a63065944321efe",
+        "resource_type": "article",
+        "article_id": "1371",
+        "title": "What should I do if I receive too many push notifications from my eufyCam S3 Pro?",
+        "url_name": "What-should-I-do-if-I-receive-too-many-push-notifications-from-my-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-receive-too-many-push-notifications-from-my-eufyCam-S3-Pro",
+        "view_count": 1578,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-117019447c8cafa16c8c",
+        "resource_type": "article",
+        "article_id": "1374",
+        "title": "How heavy does the eufyCam S3 Pro weigh?",
+        "url_name": "How-heavy-does-the-eufyCam-S3-Pro-weigh",
+        "source_url": "https://service.eufy.com/article-description/How-heavy-does-the-eufyCam-S3-Pro-weigh",
+        "view_count": 1286,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-07e9bba1c63a7a01f935",
+        "resource_type": "article",
+        "article_id": "1370",
+        "title": "Can the images taken by the 24/7 Snapshot feature be deleted or downloaded?",
+        "url_name": "Can-the-images-taken-by-the-24-7-Snapshot-feature-be-deleted-or-downloaded",
+        "source_url": "https://service.eufy.com/article-description/Can-the-images-taken-by-the-24-7-Snapshot-feature-be-deleted-or-downloaded",
+        "view_count": 1731,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40207240ec43f8d817b9",
+        "resource_type": "article",
+        "article_id": "1358",
+        "title": "What are the product dimensions of the eufyCam S3 Pro?",
+        "url_name": "What-are-the-product-dimensions-of-the-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-product-dimensions-of-the-eufyCam-S3-Pro",
+        "view_count": 2703,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-16c6411a67ff85c3c3ab",
+        "resource_type": "article",
+        "article_id": "1373",
+        "title": "What should I do if the quality of the images taken by the 24/7 Snapshot feature is low?",
+        "url_name": "What-should-I-do-if-the-quality-of-the-images-taken-by-the-24-7-Snapshot-feature-is-low",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-quality-of-the-images-taken-by-the-24-7-Snapshot-feature-is-low",
+        "view_count": 1341,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cba8d3a39041d4164e60",
+        "resource_type": "article",
+        "article_id": "1350",
+        "title": "What are the different power supply modes of the eufyCam S3 Pro?",
+        "url_name": "What-are-the-different-power-supply-modes-of-the-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-different-power-supply-modes-of-the-eufyCam-S3-Pro",
+        "view_count": 3468,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2ee1a4c2b1f11f0ca375",
+        "resource_type": "article",
+        "article_id": "1361",
+        "title": "What should I do if the 24/7 Snapshot feature drains my eufyCam S3 Pro’s battery quickly?",
+        "url_name": "What-should-I-do-if-the-24-7-Snapshot-feature-drains-my-eufyCam-S3-Pro-s-battery-quickly",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-24-7-Snapshot-feature-drains-my-eufyCam-S3-Pro-s-battery-quickly",
+        "view_count": 2496,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a5a3f1ccc4741c424479",
+        "resource_type": "article",
+        "article_id": "1355",
+        "title": "Can the eufyCam S3 Pro work as a standalone device?",
+        "url_name": "Can-the-eufyCam-S3-Pro-work-as-a-standalone-device",
+        "source_url": "https://service.eufy.com/article-description/Can-the-eufyCam-S3-Pro-work-as-a-standalone-device",
+        "view_count": 2926,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6fdd9b073bc00a5da50b",
+        "resource_type": "article",
+        "article_id": "1333",
+        "title": "What is the eufyCam S3 Pro’s 24/7 Snapshot feature?",
+        "url_name": "What-is-the-eufyCam-S3-Pro-s-24-7-Snapshot-feature",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-eufyCam-S3-Pro-s-24-7-Snapshot-feature",
+        "view_count": 8274,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d034a904e224b629947d",
+        "resource_type": "article",
+        "article_id": "1360",
+        "title": "What is the new eufyCam S3 Pro?",
+        "url_name": "What-is-the-new-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-new-eufyCam-S3-Pro",
+        "view_count": 2533,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7ba7d31bfa1ed86327ec",
+        "resource_type": "article",
+        "article_id": "1331",
+        "title": "Why is the integrated solar panel not charging my eufyCam S3 Pro?",
+        "url_name": "Why-is-the-integrated-solar-panel-not-charging-my-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/Why-is-the-integrated-solar-panel-not-charging-my-eufyCam-S3-Pro",
+        "view_count": 9282,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Changing",
+            "category_label": "app > Eufy_Security_Changing"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9e0bc0a9aa374eab9ae1",
+        "resource_type": "article",
+        "article_id": "1340",
+        "title": "How do I recharge the eufyCam S3 Pro?",
+        "url_name": "How-do-I-recharge-the-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-recharge-the-eufyCam-S3-Pro",
+        "view_count": 5679,
+        "like_count": 2,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Changing",
+            "category_label": "app > Eufy_Security_Changing"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-67d1514f9bb64c1adcec",
+        "resource_type": "article",
+        "article_id": "1365",
+        "title": "How long does it take to charge the eufyCam S3 Pro fully?",
+        "url_name": "How-long-does-it-take-to-charge-the-eufyCam-S3-Pro-fully",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-it-take-to-charge-the-eufyCam-S3-Pro-fully",
+        "view_count": 2240,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Changing",
+            "category_label": "app > Eufy_Security_Changing"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a6f988d30328bd706c66",
+        "resource_type": "article",
+        "article_id": "1366",
+        "title": "What should I do if my eufyCam S3 Pro has a weak or no signal?",
+        "url_name": "What-should-I-do-if-my-eufyCam-S3-Pro-has-a-weak-or-no-signal",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufyCam-S3-Pro-has-a-weak-or-no-signal",
+        "view_count": 2108,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-24fd7e2735af185459f2",
+        "resource_type": "article",
+        "article_id": "1332",
+        "title": "How many cameras and sensors can one HomeBase 3 support?",
+        "url_name": "How-many-cameras-and-sensors-can-one-HomeBase-3-support",
+        "source_url": "https://service.eufy.com/article-description/How-many-cameras-and-sensors-can-one-HomeBase-3-support",
+        "view_count": 9224,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-85e63bcfdcfcf1a63cce",
+        "resource_type": "article",
+        "article_id": "1356",
+        "title": "What should I do if my eufyCam S3 Pro does not emit a beeping sound when the SYNC button is pressed?",
+        "url_name": "What-should-I-do-if-my-eufyCam-S3-Pro-does-not-emit-a-beeping-sound-when-the-SYNC-button-is-pressed",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufyCam-S3-Pro-does-not-emit-a-beeping-sound-when-the-SYNC-button-is-pressed",
+        "view_count": 2839,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-52558cb584c322ce06bc",
+        "resource_type": "article",
+        "article_id": "1363",
+        "title": "What should I do if I cannot add my eufyCam S3 Pro to the app?",
+        "url_name": "What-should-I-do-if-I-cannot-add-my-eufyCam-S3-Pro-to-the-app",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-add-my-eufyCam-S3-Pro-to-the-app",
+        "view_count": 2469,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5db1fee4b5703808c480",
+        "resource_type": "article",
+        "article_id": "1337",
+        "title": "How should I install my eufyCam S3 Pro?",
+        "url_name": "How-should-I-install-my-eufyCam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-should-I-install-my-eufyCam-S3-Pro",
+        "view_count": 6677,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1c0e147e6071fdf6fbda",
+        "resource_type": "article",
+        "article_id": "1342",
+        "title": "Can I use the USB ports on the back of the HomeBase 3 to connect to an external hard drive to expand storage?",
+        "url_name": "Can-I-use-the-USB-ports-on-the-back-of-the-HomeBase-3-to-connect-to-an-external-hard-drive-to-expand-storage",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-the-USB-ports-on-the-back-of-the-HomeBase-3-to-connect-to-an-external-hard-drive-to-expand-storage",
+        "view_count": 5172,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Storage",
+            "category_label": "app > Eufy_Security_Storage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d5b148567313dccf2eca",
+        "resource_type": "article",
+        "article_id": "1354",
+        "title": "What are the two USB ports on the back of the HomeBase 3 used for?",
+        "url_name": "What-are-the-two-USB-ports-on-the-back-of-the-HomeBase-3-used-for",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-two-USB-ports-on-the-back-of-the-HomeBase-3-used-for",
+        "view_count": 3044,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65263,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-7aa79e98dabd664ef969",
+        "resource_type": "video",
+        "title": "How to install eufycam S3 Pro",
+        "url_name": "How-to-install-eufycam-S3-Pro",
+        "source_url": "https://service.eufy.com/article-description/How-to-install-eufycam-S3-Pro",
+        "video_url": "https://www.youtube.com/embed/zcfXdQPwhBo?si=2YtX1cDXbVeSPmue",
+        "thumbnail_url": "https://img.youtube.com/vi/zcfXdQPwhBo/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 2128,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "4K (3840x2160)",
+        "property": "Resolution",
+        "id": "a09J1000002UGaxIAG"
+      },
+      {
+        "value": "F1.0",
+        "property": "Aperture",
+        "id": "a09J1000002UGZzIAO"
+      },
+      {
+        "value": "135°\r\n（Horizion 112°, Vertical 60°）",
+        "property": "Field of View",
+        "id": "a09J1000002UGb2IAG"
+      },
+      {
+        "value": "MaxColor Vision\r\nInfrared & Color, 25ft",
+        "property": "Night Vision",
+        "id": "a09J1000002UGd3IAG"
+      },
+      {
+        "value": "PIR and Radar\r\nUp to 40ft/12m",
+        "property": "Motion Sensor",
+        "id": "a09J1000002UGb3IAG"
+      }
+    ]
+  }
+}

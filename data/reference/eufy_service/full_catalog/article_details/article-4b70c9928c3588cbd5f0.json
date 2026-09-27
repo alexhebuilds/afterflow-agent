@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4b70c9928c3588cbd5f0",
+  "fetched_at_utc": "2026-09-27T12:19:03.882251+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Baby-Smart-Sock-work-with-other-smart-home-platforms",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Baby-Smart-Sock-work-with-other-smart-home-platforms",
+    "content_type": "text/html",
+    "source_sha256": "3257e73be15e84be6c092bf6ddc01535ec0a56a34a422048ac24a48d833fb8c0",
+    "source_bytes": 263073,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3504",
+    "title": "Does eufy Baby Smart Sock work with other smart home platforms?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. Currently, there are no plans for eufy Baby Smart Sock to work with third-party smart home platforms, such as SmartThings, Wink, Nest, HomeKit, and Blue Iris.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding the compatibility between your eufy Baby Smart Sock and other smart home platforms, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. Currently, there are no plans for eufy Baby Smart Sock to work with third-party smart home platforms, such as SmartThings, Wink, Nest, HomeKit, and Blue Iris.\nIf you have further questions regarding the compatibility between your eufy Baby Smart Sock and other smart home platforms, please contact us for assistance.",
+    "view_count": 1841,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:38:28",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

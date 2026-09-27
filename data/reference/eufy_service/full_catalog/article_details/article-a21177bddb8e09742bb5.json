@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a21177bddb8e09742bb5",
+  "fetched_at_utc": "2026-09-27T12:27:06.805795+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-watch-eufy-Pet-camera-live-feed-on-my-laptop",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-watch-eufy-Pet-camera-live-feed-on-my-laptop",
+    "content_type": "text/html",
+    "source_sha256": "2c39e755750f19818e3163b387583867be7f3c3be594e5479a7b2675bfe47f32",
+    "source_bytes": 266485,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4122",
+    "title": "Can I watch eufy Pet camera live feed on my laptop?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note the live feed on eufy Pet camera cannot be watched on a laptop. The live feed on eufy Pet camera can be accessed only through the eufy app that is available on Apple and Android smartphones. Please download the eufy app from </span></span></span></span></span><a href=\"https://play.google.com/store/apps/details?id=com.oceanwing.pet.cam&amp;hl=en&amp;gl=US\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Google Play</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> or </span></span></span></span></span><a href=\"https://apps.apple.com/us/app/eufy-pet/id1579034198\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">App Store</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> to watch eufy Pet camera live feed.</span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding how to access eufy Pet camera live feed, please contact </span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></p>",
+    "content_text": "Please note the live feed on eufy Pet camera cannot be watched on a laptop. The live feed on eufy Pet camera can be accessed only through the eufy app that is available on Apple and Android smartphones. Please download the eufy app from Google Play or App Store to watch eufy Pet camera live feed.\nIf you have further questions regarding how to access eufy Pet camera live feed, please contact us for assistance.",
+    "view_count": 2369,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:27:09",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

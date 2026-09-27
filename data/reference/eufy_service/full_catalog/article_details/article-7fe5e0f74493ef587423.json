@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7fe5e0f74493ef587423",
+  "fetched_at_utc": "2026-09-27T12:23:52.004305+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-switch-off-my-Garage-Control-Cam-in-the-eufy-app",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-switch-off-my-Garage-Control-Cam-in-the-eufy-app",
+    "content_type": "text/html",
+    "source_sha256": "fccfbcaa38894e2d31dd9157b4bfb2bab6a0b2b12bc0381a68c47221cabbcb44",
+    "source_bytes": 260642,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3428",
+    "title": "How to switch off my Garage-Control Cam in the eufy app?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can switch off the Garage-Control Cam in the eufy app by going to the Devices Tab Page &gt; Garage-Control Cam &gt; the &quot;…&quot; Icon &gt; Gear Icon &gt; Settings.</span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 206px;\"><span style=\"height: 308px;\"><img style=\"margin-top: -5px;\" src=\"https://lh4.googleusercontent.com/9VphSQLo0SY1oE51kOtnvl311Pebe4SS-ghbVtAMiNRIUIytc7zSA7Xo42B2QTEKI6SzM5TDuuXM0pX9pA_zeg8FRU2sJsYd79uOExTEopWYFJuNTr3NT4_NPcsBwwDgZO3G-of60qAPbjg3hI6-RfFDbrr2t1gzGCtbMimMhsI7NgrUHm0iYAGrn5lM_Q\" width=\"250.10705596107056\" height=\"435.49999999999994\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;margin-top: 16px;margin-bottom: 16px;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions regarding the eufy Garage-Control Cam, </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">please contact </span></span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "You can switch off the Garage-Control Cam in the eufy app by going to the Devices Tab Page > Garage-Control Cam > the \"…\" Icon > Gear Icon > Settings.\nIf there are any other questions regarding the eufy Garage-Control Cam, please contact us for assistance.",
+    "view_count": 2476,
+    "like_count": 1,
+    "last_published_at": "2026-08-17 07:00:07",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c2a181d8178a9f753b01",
+  "fetched_at_utc": "2026-09-27T12:29:56.942490+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-E25-E28-robot-s-roller-mop-takes-too-long-to-dry",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-E25-E28-robot-s-roller-mop-takes-too-long-to-dry",
+    "content_type": "text/html",
+    "source_sha256": "16292005454e82bc0d81791a20f69f7564e46b127a2bc90de9332a0ca6ff83b0",
+    "source_bytes": 291645,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "734",
+    "title": "What should I do if my E25/E28 robot's roller mop takes too long to dry?",
+    "content_html": "<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The &quot;Dry Mop&quot; function automatically adjusts the drying temperature by monitoring the ambient temperature. The primary objective of ensuring the roller mop dries completely is to reduce the smell resulting from a damp roller mop over time.</span></p>\n<p> </p>\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The default drying duration of 5 hours ensures that the roller mop is completely dried and reduces the likelihood of producing odors. Moreover, the eufy app provides users with two drying modes: a &quot;Standard Dry&quot; mode that lasts 5 hours and a &quot;Quick Dry&quot; mode that lasts 3.5 hours.</span></p>\n<p> </p>\n<p style=\"margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">For faster drying, if the humidity in your home is low, manually adjust the setting to &quot;Quick Dry&quot; and verify whether the roller mop is completely dried following a complete self-cleaning and self-drying cycle. If the roller mop remains damp after a &quot;Quick Dry&quot; cycle, it is recommended to select &quot;Standard Dry&quot; mode and dry the roller mop again to prevent any potential smell from a damp roller mop.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E25/E28 robot, please don&#39;t hesitate to contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">us for further assistance.</span></strong></p>",
+    "content_text": "The \"Dry Mop\" function automatically adjusts the drying temperature by monitoring the ambient temperature. The primary objective of ensuring the roller mop dries completely is to reduce the smell resulting from a damp roller mop over time.\nThe default drying duration of 5 hours ensures that the roller mop is completely dried and reduces the likelihood of producing odors. Moreover, the eufy app provides users with two drying modes: a \"Standard Dry\" mode that lasts 5 hours and a \"Quick Dry\" mode that lasts 3.5 hours.\nFor faster drying, if the humidity in your home is low, manually adjust the setting to \"Quick Dry\" and verify whether the roller mop is completely dried following a complete self-cleaning and self-drying cycle. If the roller mop remains damp after a \"Quick Dry\" cycle, it is recommended to select \"Standard Dry\" mode and dry the roller mop again to prevent any potential smell from a damp roller mop.\nIf you have any other questions about the E25/E28 robot, please don't hesitate to contact us for further assistance.",
+    "view_count": 3296,
+    "like_count": 1,
+    "last_published_at": "2025-06-16 09:46:07",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

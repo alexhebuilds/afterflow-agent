@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b39c1d3efa910e962e3b",
+  "fetched_at_utc": "2026-09-27T12:28:48.394523+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-automatically-track-my-dog-s-movement",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-automatically-track-my-dog-s-movement",
+    "content_type": "text/html",
+    "source_sha256": "299cd9f00ed8756c4767cae57d6215400fb9804cc5d5cd6ad4a13c3c6367e40b",
+    "source_bytes": 259956,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4171",
+    "title": "Can eufy Pet Camera D605 automatically track my dog’s movement?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. eufy Pet Camera D605 is able to automatically track your dog’s  movement using its built-in AI and the camera also pans 270° to locate your furry friend.</span></span></span></span></span></span>",
+    "content_text": "Yes. eufy Pet Camera D605 is able to automatically track your dog’s movement using its built-in AI and the camera also pans 270° to locate your furry friend.",
+    "view_count": 1068,
+    "like_count": 1,
+    "last_published_at": "2022-05-24 02:24:56",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fb84a9739699e1a2c6c5",
+  "fetched_at_utc": "2026-09-27T12:37:09.026470+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufyCam-S4---Storage-Specifications-and-Management",
+    "resolved_url": "https://service.eufy.com/article-description/eufyCam-S4---Storage-Specifications-and-Management",
+    "content_type": "text/html",
+    "source_sha256": "60ab8ed884c8258698cd19293f6f7109114239af50012bc8ac101dd11957407d",
+    "source_bytes": 271364,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "575",
+    "title": "eufyCam S4 - Storage Specifications and Management",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The eufyCam S4 is equipped with 32GB of built-in local storage. For additional storage capacity, users can expand storage by inserting a microSD card that is up to 256GB.</span></p>\n<p style=\"margin-top: 14pt;margin-bottom: 4pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Storage Priority</span></strong></p>\n<ul style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">When a microSD card is inserted, video recordings are saved to the microSD card first.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">If no microSD card is present, video recordings are stored on the internal 32GB storage.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;\">If the eufyCam S4 is paired with HomeBase 3, video recordings are stored on HomeBase 3 by default, regardless of local or SD card storage.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the eufyCam S4, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "The eufyCam S4 is equipped with 32GB of built-in local storage. For additional storage capacity, users can expand storage by inserting a microSD card that is up to 256GB.\nStorage Priority\nWhen a microSD card is inserted, video recordings are saved to the microSD card first.\nIf no microSD card is present, video recordings are stored on the internal 32GB storage.\nIf the eufyCam S4 is paired with HomeBase 3, video recordings are stored on HomeBase 3 by default, regardless of local or SD card storage.\nIf you have any other questions regarding the eufyCam S4, please don't hesitate to contact us for assistance.",
+    "view_count": 6731,
+    "like_count": 1,
+    "last_published_at": "2025-09-18 02:47:19",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

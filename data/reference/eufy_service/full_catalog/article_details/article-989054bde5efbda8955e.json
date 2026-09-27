@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-989054bde5efbda8955e",
+  "fetched_at_utc": "2026-09-27T12:26:02.670122+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-long-does-the-battery-on-eufy-Smart-Lock-Touch-Wi-Fi-last-for",
+    "resolved_url": "https://service.eufy.com/article-description/How-long-does-the-battery-on-eufy-Smart-Lock-Touch-Wi-Fi-last-for",
+    "content_type": "text/html",
+    "source_sha256": "3aac73171be0c75dd5c3a281aac0c16bf1e81bc18acfa4e4a11e0e17a5e9aafc",
+    "source_bytes": 266065,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10874",
+    "title": "How long does the battery on eufy Smart Lock Touch & Wi-Fi last for?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The battery on eufy Smart Lock Touch &amp; Wi-Fi can usually last about <b>365 days</b> (When the door locks and unlocks 10 times per day on average).</span></span></span></span></span></span></span></span></p>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The 1-year battery life had been tested based on our laboratory simulation. It will vary depending on your actual usage. Features like</span></span></span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Auto-Lock-Function-on-eufy-Smart-Locks\" target=\"_blank\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Auto-Lock</span></span></span></span></span></span></span></a><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> will also affect battery life.</span></span></span></span></span></span></span>",
+    "content_text": "The battery on eufy Smart Lock Touch & Wi-Fi can usually last about 365 days (When the door locks and unlocks 10 times per day on average).\nThe 1-year battery life had been tested based on our laboratory simulation. It will vary depending on your actual usage. Features like Auto-Lock will also affect battery life.",
+    "view_count": 16275,
+    "like_count": 5,
+    "last_published_at": "2021-11-01 13:45:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

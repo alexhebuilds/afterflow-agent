@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-22fc91dc876c50db64ef",
+  "fetched_at_utc": "2026-09-27T12:15:16.696024+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-install-it-without-using-wire-fasteners-and-nails-for-reinforced-installation",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-install-it-without-using-wire-fasteners-and-nails-for-reinforced-installation",
+    "content_type": "text/html",
+    "source_sha256": "11e67df83197b05291c3ef8119712290ea4c15add5aae5b86a7dd8817d743e40",
+    "source_bytes": 268750,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1626",
+    "title": "Can I install it without using wire fasteners and nails for reinforced installation?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you want the light to be able to use for a long time, we strongly recommend the use of wire fasteners and screws for reinforced installation, which can ensure that even if the adhesive backing falls off due to environmental and other force majeure factors, the light strip will not be suspended in mid-air.</span></span></span></span></span></span>",
+    "content_text": "If you want the light to be able to use for a long time, we strongly recommend the use of wire fasteners and screws for reinforced installation, which can ensure that even if the adhesive backing falls off due to environmental and other force majeure factors, the light strip will not be suspended in mid-air.",
+    "view_count": 780,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:27:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

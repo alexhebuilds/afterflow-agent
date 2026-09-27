@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a353004563dc8967a3e4",
+  "fetched_at_utc": "2026-09-27T12:27:15.646620+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-4G-Starlight-Camera-support-24-7-continuous-recording",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-4G-Starlight-Camera-support-24-7-continuous-recording",
+    "content_type": "text/html",
+    "source_sha256": "7e204cc77a15508fc595456a7b899001f91347fe662bbd7b5f2a605965124cd1",
+    "source_bytes": 260037,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3994",
+    "title": "Does the 4G Starlight Camera support 24/7 continuous recording?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The 4G Starlight Camera doesn’t support </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">24/7 continuous </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">recording.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. The 4G Starlight Camera doesn’t support 24/7 continuous recording.",
+    "view_count": 2781,
+    "like_count": 1,
+    "last_published_at": "2022-04-18 10:06:56",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

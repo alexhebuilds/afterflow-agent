@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7125e777a6b199fc4e8c",
+  "fetched_at_utc": "2026-09-27T12:22:34.093712+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-is-the-integrated-solar-panel-not-fully-charging-my-eufyCam-E40",
+    "resolved_url": "https://service.eufy.com/article-description/Why-is-the-integrated-solar-panel-not-fully-charging-my-eufyCam-E40",
+    "content_type": "text/html",
+    "source_sha256": "f14b082901b159459f6a612b144a6ae43f3f0b100a81db50d1429a10b43f1a2e",
+    "source_bytes": 273625,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "841",
+    "title": "Why is the integrated solar panel not fully charging my eufyCam E40?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please be aware that although the eufyCam E40&#39;s integrated solar panel continuously charges the battery, the camera continues to draw power while in operation. As a result, if the battery drains quicker than the solar panel can recharge it, the battery percentage display will indicate that the camera is not fully charged.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Moreover, several environmental factors, such as weather conditions, will also directly impact the charging efficiency of the camera&#39;s integrated solar panel, which needs direct sunlight to ensure its optimal charging performance.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the eufyCam E40, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Please be aware that although the eufyCam E40's integrated solar panel continuously charges the battery, the camera continues to draw power while in operation. As a result, if the battery drains quicker than the solar panel can recharge it, the battery percentage display will indicate that the camera is not fully charged.\nMoreover, several environmental factors, such as weather conditions, will also directly impact the charging efficiency of the camera's integrated solar panel, which needs direct sunlight to ensure its optimal charging performance.\nIf you have any other questions about the eufyCam E40, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1006,
+    "like_count": 1,
+    "last_published_at": "2025-04-30 03:23:18",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

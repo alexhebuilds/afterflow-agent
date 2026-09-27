@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f7cf83f3d4f3226fa25a",
+  "fetched_at_utc": "2026-09-27T12:36:53.850466+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-my-eufy-S220-SoloCam-only-record-the-end-of-an-event",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-my-eufy-S220-SoloCam-only-record-the-end-of-an-event",
+    "content_type": "text/html",
+    "source_sha256": "439d8f02e4457fdcf3557a7304d76b13fbbe8231be9fd915817649103b85589a",
+    "source_bytes": 275915,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2949",
+    "title": "Why does my eufy S220 SoloCam only record the end of an event?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If your eufy S220 SoloCam starts recording videos later than expected, please try the following troubleshooting steps to verify if the issue can be resolved.</span></span></span></span></span></span></span></p>\n<p> </p>\n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please select All Motions under the Detection Type in Motion Detection settings, and then increase the motion detection sensitivity level. Please launch the eufy app &gt; select the Devices tab &gt; S220 SoloCam &gt; Camera Settings &gt; Motion Detection.</span></span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have set an activity zone, it is recommended to delete the activity zone. Please launch the eufy app &gt; select the Devices tab &gt; S220 SoloCam &gt; Camera Settings &gt; Motion Detection &gt; Activity Zone.</span></span></span></span></span></span></span></li></ul>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy S220 SoloCam, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "If your eufy S220 SoloCam starts recording videos later than expected, please try the following troubleshooting steps to verify if the issue can be resolved.\nPlease select All Motions under the Detection Type in Motion Detection settings, and then increase the motion detection sensitivity level. Please launch the eufy app > select the Devices tab > S220 SoloCam > Camera Settings > Motion Detection.\nIf you have set an activity zone, it is recommended to delete the activity zone. Please launch the eufy app > select the Devices tab > S220 SoloCam > Camera Settings > Motion Detection > Activity Zone.\nIf you have any further questions regarding eufy S220 SoloCam, please contact us for assistance.",
+    "view_count": 1812,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 03:02:04",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

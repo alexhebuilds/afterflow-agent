@@ -1,0 +1,229 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000000Nm51AAC",
+  "fetched_at_utc": "2026-09-27T12:06:57.412847+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000000Nm51AAC",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000000Nm51AAC",
+    "content_type": "text/html",
+    "source_sha256": "33f9873453aa7ae9960fa85a8501a620b55393ac660c145efe89045b292e7dbc",
+    "source_bytes": 271861,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Lumi Plug-in Night Light",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpeg&versionId=0685g0000008z3UAAQ&operationContext=CHATTER&contentId=05T5g0000006NMcEAM",
+    "id": "a085g000000Nm51AAC"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-893dda8f7a2149628312",
+        "resource_type": "download",
+        "title": "Lumi Plug-in Night Light_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000001722/en_US/000001722.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 05:59:21",
+        "last_published_at": null,
+        "view_count": 1727
+      },
+      {
+        "resource_id": "download-16570170adfa13c0d0ba",
+        "resource_type": "download",
+        "title": "T1303_UKCA&EU Declaration of Conformity",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000006601/en_US/000006601.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:08:29",
+        "last_published_at": null,
+        "view_count": 786
+      },
+      {
+        "resource_id": "download-46e9e5d2b0e6d29c240a",
+        "resource_type": "download",
+        "title": "T1303323_ EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000006340/en_US/000006340.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:08:50",
+        "last_published_at": null,
+        "view_count": 729
+      },
+      {
+        "resource_id": "download-d9d637cc34a007cf62b9",
+        "resource_type": "download",
+        "title": "T1305_UKCA&EU Declaration of Conformity",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000006600/en_US/000006600.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:11:19",
+        "last_published_at": null,
+        "view_count": 810
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-ac1f1175a35ecd20af11",
+        "resource_type": "article",
+        "article_id": "11298",
+        "title": "Q&A for Lumi Plug-in Night Light",
+        "url_name": "Q-A-for-Lumi-Plug-in-Night-Light",
+        "source_url": "https://service.eufy.com/article-description/Q-A-for-Lumi-Plug-in-Night-Light",
+        "view_count": 3169,
+        "like_count": 1,
+        "last_published_at": "2022-07-12 06:58:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Appliances_Others_PDT",
+            "category_label": "website > Eufy_External_Appliances_Others_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Appliances_Others_PDT",
+            "category_label": "website > Eufy_Internal_Appliances_Others_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 16:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fb5316204aa75301303e",
+        "resource_type": "article",
+        "article_id": "1058",
+        "title": "eufy US Official Website Order FAQ",
+        "url_name": "eufy-US-Official-Website-Order-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-US-Official-Website-Order-FAQ",
+        "view_count": 17286,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8c6c42f379f08f03b796",
+        "resource_type": "article",
+        "article_id": "1041",
+        "title": "eufy Warranty Policy",
+        "url_name": "eufy-Warranty-Policy",
+        "source_url": "https://service.eufy.com/article-description/eufy-Warranty-Policy",
+        "view_count": 79260,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:27:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": []
+  }
+}

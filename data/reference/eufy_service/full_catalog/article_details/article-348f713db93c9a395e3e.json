@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-348f713db93c9a395e3e",
+  "fetched_at_utc": "2026-09-27T12:16:52.778752+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufyCam-series-be-used-outside",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufyCam-series-be-used-outside",
+    "content_type": "text/html",
+    "source_sha256": "16fb64732f1a6e2f4182224f9c1b0a63e7635ade48b242e2a2877dfd1c8ce6fd",
+    "source_bytes": 291377,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11185",
+    "title": "Can eufyCam series be used outside?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. </span></span></span></span></span></span></span><br><br><span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufyCam is operational outdoors in temperatures ranging from </span></span></span><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">-4°F to 122°F (-20°C to 50°C)</span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the temperature is below -4°F (-20°C), the battery’s chemistry activity is reduced, resulting in lower battery levels and shorter battery life; however, eufyCam remains operational in such conditions. When the weather becomes warmer, battery life will resume to normal times.</span></span></span></span></span></span></span></p>\n<p><span style=\"font-size: 16px;\"> </span></p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the temperature is higher than 122°F (50°C), eufyCam will indicate in the eufy app when it is overheating and switch off automatically. Once eufyCam cools down, it will boot up and continue to run.</span></span></span></span></span></span></span><span style=\"display: none;\"> </span></p>\n<p><br> </p>",
+    "content_text": "Yes.\nThe eufyCam is operational outdoors in temperatures ranging from -4°F to 122°F (-20°C to 50°C).\nIf the temperature is below -4°F (-20°C), the battery’s chemistry activity is reduced, resulting in lower battery levels and shorter battery life; however, eufyCam remains operational in such conditions. When the weather becomes warmer, battery life will resume to normal times.\nIf the temperature is higher than 122°F (50°C), eufyCam will indicate in the eufy app when it is overheating and switch off automatically. Once eufyCam cools down, it will boot up and continue to run.",
+    "view_count": 9598,
+    "like_count": 1,
+    "last_published_at": "2024-12-30 12:09:01",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-091eba7a9636388dfd27",
+  "fetched_at_utc": "2026-09-27T12:13:26.692703+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Are-basic-data-weight-BMI-water-weight-etc-visible-on-the-Smart-Scale-s-LED-display-or-do-I-need-to-download-and-install-the-EufyLife-app-on-my-device-to-view-the-results",
+    "resolved_url": "https://service.eufy.com/article-description/Are-basic-data-weight-BMI-water-weight-etc-visible-on-the-Smart-Scale-s-LED-display-or-do-I-need-to-download-and-install-the-EufyLife-app-on-my-device-to-view-the-results",
+    "content_type": "text/html",
+    "source_sha256": "5137b09400004f67b8b2ba179cb21360f433923105b49863685c059aad788f9a",
+    "source_bytes": 275004,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11266",
+    "title": "Are basic data (weight, BMI, water weight, etc.) visible on the Smart Scale’s LED display, or do I need to download and install the EufyLife app on my device to view the results?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You are only able to read the weight from the Smart Scale’s LED display. Other body composition measurements are displayed through the EufyLife app, which also provides a graph to track your data.</span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "You are only able to read the weight from the Smart Scale’s LED display. Other body composition measurements are displayed through the EufyLife app, which also provides a graph to track your data.",
+    "view_count": 1596,
+    "like_count": 1,
+    "last_published_at": "2022-04-13 07:20:31",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

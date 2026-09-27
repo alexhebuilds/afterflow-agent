@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-52a6932d5af5316a815a",
+  "fetched_at_utc": "2026-09-27T12:19:46.743897+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-purpose-of-the-power-switch-on-the-Baby-Monitor-E20-E21-camera",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-purpose-of-the-power-switch-on-the-Baby-Monitor-E20-E21-camera",
+    "content_type": "text/html",
+    "source_sha256": "862bc82cabd8aea6ee727dba015d91ac4e91f74aff8c535b73dba532a9c21d11",
+    "source_bytes": 270439,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1827",
+    "title": "What is the purpose of the power switch on the Baby Monitor E20/E21 camera?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The camera is equipped with a </span><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">5,000mAh battery</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">, allowing for wireless operation. When used wirelessly, you can control the power state of the camera using the physical power switch. When connected to a power source, the camera will automatically power on.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Baby Monitor E20/E21, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong> </p>",
+    "content_text": "The camera is equipped with a 5,000mAh battery, allowing for wireless operation. When used wirelessly, you can control the power state of the camera using the physical power switch. When connected to a power source, the camera will automatically power on.\nIf you have any other questions regarding the Baby Monitor E20/E21, please don't hesitate to contact us for further assistance.",
+    "view_count": 1612,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

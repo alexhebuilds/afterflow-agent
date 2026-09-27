@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e85a870aeb6eed9e5602",
+  "fetched_at_utc": "2026-09-27T12:35:27.430200+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-operating-temperature-of-eufy-Outdoor-Cam",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-operating-temperature-of-eufy-Outdoor-Cam",
+    "content_type": "text/html",
+    "source_sha256": "29c157c5068e67eecc42985da28d69b60d9cf77736a86fbaceccab4002c142dc",
+    "source_bytes": 284298,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4520",
+    "title": "What is the operating temperature of eufy Outdoor Cam?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The operating temperature of eufy Outdoor Cam is -4°F to 113°F.</span></span></span></span></span></span>",
+    "content_text": "The operating temperature of eufy Outdoor Cam is -4°F to 113°F.",
+    "view_count": 8616,
+    "like_count": 6,
+    "last_published_at": "2021-12-30 10:05:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

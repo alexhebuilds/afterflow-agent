@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4ab34cdf3e765ab1629e",
+  "fetched_at_utc": "2026-09-27T12:18:59.462548+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-app-only-logs-one-of-the-two-sides-of-my-session",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-app-only-logs-one-of-the-two-sides-of-my-session",
+    "content_type": "text/html",
+    "source_sha256": "f499191d6e5d129ec35cc0c5a3060c870047e28f2af197b880da5f003b14a0f0",
+    "source_bytes": 296525,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1650",
+    "title": "What should I do if the app only logs one of the two sides of my session?",
+    "content_html": "<p style=\"line-height: 1.8;\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that if one of the two sides finishes pumping first, the app will log only a single-side session; if both sides finish pumping simultaneously, the app will log a dual-side session.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.8;\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the eufy app, please don&#39;t hesitate to reach out to</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;, sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;font-variant-emoji: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>\n<p><br style=\"color: #000000;font-style: normal;font-weight: 400;text-align: start;white-space: normal;text-decoration: none;\"><br> </p>",
+    "content_text": "Please note that if one of the two sides finishes pumping first, the app will log only a single-side session; if both sides finish pumping simultaneously, the app will log a dual-side session.\nIf you have any further questions regarding the eufy app, please don't hesitate to reach out to us for assistance.",
+    "view_count": 1142,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

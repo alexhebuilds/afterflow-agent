@@ -1,0 +1,772 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000004nLIyAAM",
+  "fetched_at_utc": "2026-09-27T12:11:12.713170+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000004nLIyAAM",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000004nLIyAAM",
+    "content_type": "text/html",
+    "source_sha256": "614b32a0ee4e8cf8305c35164bd346906417459f71aa867d37d57993d2aaaba5",
+    "source_bytes": 305986,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Baby Monitor C10",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000EsWZU&operationContext=CHATTER&contentId=05Te200000M5kIz",
+    "id": "a08e2000004nLIyAAM"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-ced77bc3d90c2871be1c",
+        "resource_type": "download",
+        "title": "Baby Monitor C10 User Guide (T6310)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030946/en_US/000030946.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-13 02:28:52",
+        "last_published_at": null,
+        "view_count": 1902
+      },
+      {
+        "resource_id": "download-43067b911dc012ad194c",
+        "resource_type": "download",
+        "title": "Baby Monitor C10 取扱説明書 (T6310)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000031721/en_US/000031721.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-19 12:32:09",
+        "last_published_at": null,
+        "view_count": 650
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      },
+      {
+        "resource_id": "download-e4503a4512110b22e42a",
+        "resource_type": "download",
+        "title": "【T6310】【eufy Baby Monitor C】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000038404/en_US/000038404.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-16 01:38:21",
+        "last_published_at": null,
+        "view_count": 2
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-6b3c238ebcf1f3c07cf0",
+        "resource_type": "article",
+        "article_id": "404",
+        "title": "What are the differences between E20/E21 and C10?",
+        "url_name": "What-are-the-differences-between-E20-E21-and-C10",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-differences-between-E20-E21-and-C10",
+        "view_count": 3726,
+        "like_count": 1,
+        "last_published_at": "2025-12-05 07:56:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-52f14fc33ef45dd80ac2",
+        "resource_type": "article",
+        "article_id": "411",
+        "title": "Is the first-generation baby monitor camera compatible with E20/E21 models?",
+        "url_name": "Is-the-first-generation-baby-monitor-camera-compatible-with-E20-E21-models",
+        "source_url": "https://service.eufy.com/article-description/Is-the-first-generation-baby-monitor-camera-compatible-with-E20-E21-models",
+        "view_count": 1517,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 01:45:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a5abb1500bdeaef41e2e",
+        "resource_type": "article",
+        "article_id": "407",
+        "title": "What is the principle of the split-screen function?",
+        "url_name": "What-is-the-principle-of-the-split-screen-function",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-principle-of-the-split-screen-function",
+        "view_count": 1874,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:13:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-67e0bdb7b6c549d4fa83",
+        "resource_type": "article",
+        "article_id": "416",
+        "title": "How can I view playback when two cameras are connected in split-screen mode?",
+        "url_name": "How-can-I-view-playback-when-two-cameras-are-connected-in-split-screen-mode",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-view-playback-when-two-cameras-are-connected-in-split-screen-mode",
+        "view_count": 1272,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:16:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b7c7470e59e2a2df1bfd",
+        "resource_type": "article",
+        "article_id": "402",
+        "title": "How can I access and view 24/7 recording and playback?",
+        "url_name": "How-can-I-access-and-view-24-7-recording-and-playback",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-access-and-view-24-7-recording-and-playback",
+        "view_count": 4325,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:17:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cc6aed2709b80e146beb",
+        "resource_type": "article",
+        "article_id": "419",
+        "title": "How to perform OTA on the monitor and camera？",
+        "url_name": "How-to-perform-OTA-on-the-monitor-and-camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-perform-OTA-on-the-monitor-and-camera",
+        "view_count": 864,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:18:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a73b320dc0d3a57c03f8",
+        "resource_type": "article",
+        "article_id": "405",
+        "title": "What is Privacy Mode?",
+        "url_name": "What-is-Privacy-Mode",
+        "source_url": "https://service.eufy.com/article-description/What-is-Privacy-Mode",
+        "view_count": 3423,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:20:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1c49f22f6de9bd15e5e5",
+        "resource_type": "article",
+        "article_id": "413",
+        "title": "Does the device support viewing events and playback?",
+        "url_name": "Does-the-device-support-viewing-events-and-playback",
+        "source_url": "https://service.eufy.com/article-description/Does-the-device-support-viewing-events-and-playback",
+        "view_count": 1376,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:23:29",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fc72c98a6c2916c1bbf9",
+        "resource_type": "article",
+        "article_id": "415",
+        "title": "What is the maximum distance used by a local connection?",
+        "url_name": "What-is-the-maximum-distance-used-by-a-local-connection",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-maximum-distance-used-by-a-local-connection",
+        "view_count": 1288,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:25:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-afcf8bc077e68eb94dfe",
+        "resource_type": "article",
+        "article_id": "417",
+        "title": "What is the function of the Wi-Fi switch on the monitor?",
+        "url_name": "What-is-the-function-of-the-Wi-Fi-switch-on-the-monitor",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-function-of-the-Wi-Fi-switch-on-the-monitor",
+        "view_count": 993,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:33:29",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e6f47e008cc58b38596e",
+        "resource_type": "article",
+        "article_id": "408",
+        "title": "What types of detection functions does the camera support？",
+        "url_name": "What-types-of-detection-functions-does-the-camera-support",
+        "source_url": "https://service.eufy.com/article-description/What-types-of-detection-functions-does-the-camera-support",
+        "view_count": 1802,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:38:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0dfcddb0440e967f05bb",
+        "resource_type": "article",
+        "article_id": "425",
+        "title": "Does the camera have a built-in battery?",
+        "url_name": "Does-the-camera-have-a-built-in-battery",
+        "source_url": "https://service.eufy.com/article-description/Does-the-camera-have-a-built-in-battery",
+        "view_count": 566,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:39:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4c8d5b6c695d265fb63d",
+        "resource_type": "article",
+        "article_id": "418",
+        "title": "Can the monitor battery be replaced?",
+        "url_name": "Can-the-monitor-battery-be-replaced",
+        "source_url": "https://service.eufy.com/article-description/Can-the-monitor-battery-be-replaced",
+        "view_count": 941,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:40:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-480f5a496560ae4228bb",
+        "resource_type": "article",
+        "article_id": "409",
+        "title": "What does it mean if the camera’s LED light is constantly on or flashing?",
+        "url_name": "What-does-it-mean-if-the-camera-s-LED-light-is-constantly-on-or-flashing",
+        "source_url": "https://service.eufy.com/article-description/What-does-it-mean-if-the-camera-s-LED-light-is-constantly-on-or-flashing",
+        "view_count": 1732,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 01:42:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8111eb1556229541d7d2",
+        "resource_type": "article",
+        "article_id": "414",
+        "title": "How to Enable VOX Mode？",
+        "url_name": "How-to-Enable-VOX-Mode",
+        "source_url": "https://service.eufy.com/article-description/How-to-Enable-VOX-Mode",
+        "view_count": 1352,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:42:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9be3da431e0a833d2b07",
+        "resource_type": "article",
+        "article_id": "426",
+        "title": "Can I replay events on the monitor when there is no Wi-Fi connection (with an inserted SD card)?",
+        "url_name": "Can-I-replay-events-on-the-monitor-when-there-is-no-Wi-Fi-connection-with-an-inserted-SD-card",
+        "source_url": "https://service.eufy.com/article-description/Can-I-replay-events-on-the-monitor-when-there-is-no-Wi-Fi-connection-with-an-inserted-SD-card",
+        "view_count": 565,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 01:43:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-814fd2e8e45e9a6d3e1f",
+        "resource_type": "article",
+        "article_id": "424",
+        "title": "What does Smart Connect do on the monitor?",
+        "url_name": "What-does-Smart-Connect-do-on-the-monitor",
+        "source_url": "https://service.eufy.com/article-description/What-does-Smart-Connect-do-on-the-monitor",
+        "view_count": 573,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:43:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fabf5b7fedb3e62a81c9",
+        "resource_type": "article",
+        "article_id": "412",
+        "title": "How many cameras can be connected to the monitor?",
+        "url_name": "How-many-cameras-can-be-connected-to-the-monitor",
+        "source_url": "https://service.eufy.com/article-description/How-many-cameras-can-be-connected-to-the-monitor",
+        "view_count": 1372,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:44:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-db55da3fc3098e9c4231",
+        "resource_type": "article",
+        "article_id": "420",
+        "title": "What is the battery life of the monitor?",
+        "url_name": "What-is-the-battery-life-of-the-monitor",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-battery-life-of-the-monitor",
+        "view_count": 789,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:46:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-814bb6b8dc12188a44b7",
+        "resource_type": "article",
+        "article_id": "423",
+        "title": "Does it support the zoom function?",
+        "url_name": "Does-it-support-the-zoom-function",
+        "source_url": "https://service.eufy.com/article-description/Does-it-support-the-zoom-function",
+        "view_count": 597,
+        "like_count": 1,
+        "last_published_at": "2025-12-16 02:49:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d26eae87829adde551bf",
+        "resource_type": "article",
+        "article_id": "403",
+        "title": "Where is the SD card slot?",
+        "url_name": "Where-is-the-SD-card-slot",
+        "source_url": "https://service.eufy.com/article-description/Where-is-the-SD-card-slot",
+        "view_count": 4232,
+        "like_count": 1,
+        "last_published_at": "2025-12-17 10:34:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5658b88806a236b6439a",
+        "resource_type": "article",
+        "article_id": "422",
+        "title": "Is the camera compatible with other smart home controllers?",
+        "url_name": "Is-the-camera-compatible-with-other-smart-home-controllers",
+        "source_url": "https://service.eufy.com/article-description/Is-the-camera-compatible-with-other-smart-home-controllers",
+        "view_count": 706,
+        "like_count": 1,
+        "last_published_at": "2025-12-17 10:37:21",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-612111a352a571cbed39",
+        "resource_type": "article",
+        "article_id": "410",
+        "title": "eufy Baby Monitor C10: Initial Connection and Setup",
+        "url_name": "eufy-Baby-Monitor-C10-Initial-Connection-and-Setup",
+        "source_url": "https://service.eufy.com/article-description/eufy-Baby-Monitor-C10-Initial-Connection-and-Setup",
+        "view_count": 1604,
+        "like_count": 1,
+        "last_published_at": "2025-12-29 06:35:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f64f410744d9470ffe2d",
+        "resource_type": "article",
+        "article_id": "406",
+        "title": "eufy Baby Monitor C10: Connecting Multiple Cameras to One Screen",
+        "url_name": "eufy-Baby-Monitor-C10-Connecting-Multiple-Cameras-to-One-Screen",
+        "source_url": "https://service.eufy.com/article-description/eufy-Baby-Monitor-C10-Connecting-Multiple-Cameras-to-One-Screen",
+        "view_count": 2075,
+        "like_count": 1,
+        "last_published_at": "2025-12-30 09:04:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5092c37bcbc9f0fb33cb",
+        "resource_type": "article",
+        "article_id": "421",
+        "title": "What should be done if the Baby Monitor C10 device does not receive a notification?",
+        "url_name": "What-should-be-done-if-the-Baby-Monitor-C10-device-does-not-receive-a-notification",
+        "source_url": "https://service.eufy.com/article-description/What-should-be-done-if-the-Baby-Monitor-C10-device-does-not-receive-a-notification",
+        "view_count": 750,
+        "like_count": 1,
+        "last_published_at": "2026-02-27 06:10:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-42f25adecf47629878e8",
+        "resource_type": "article",
+        "article_id": "427",
+        "title": "Eufy Baby Monitor C10 (T6310) How to switch audio when displaying dual-camera view",
+        "url_name": "Eufy-Baby-Monitor-C10-T6310-How-to-switch-audio-when-displaying-dual-camera-view",
+        "source_url": "https://service.eufy.com/article-description/Eufy-Baby-Monitor-C10-T6310-How-to-switch-audio-when-displaying-dual-camera-view",
+        "view_count": 271,
+        "like_count": 1,
+        "last_published_at": "2026-05-09 01:26:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dcaadad1cfce437735b8",
+        "resource_type": "article",
+        "article_id": "401",
+        "title": "Can I share my device with others through the app?",
+        "url_name": "Can-I-share-my-device-with-others-through-the-app",
+        "source_url": "https://service.eufy.com/article-description/Can-I-share-my-device-with-others-through-the-app",
+        "view_count": 5790,
+        "like_count": 1,
+        "last_published_at": "2026-05-18 04:05:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-13fa33f32dad0e8d8608",
+        "resource_type": "video",
+        "title": "How to Mount eufy Baby Monitor C10 Camera to the Wall",
+        "url_name": "How-to-Mount-eufy-Baby-Monitor-C10-Camera-to-the-Wall",
+        "source_url": "https://service.eufy.com/article-description/How-to-Mount-eufy-Baby-Monitor-C10-Camera-to-the-Wall",
+        "video_url": "https://www.youtube.com/embed/n3BUXB0wkdY?si=L6teAi3hWEMmv6e4",
+        "thumbnail_url": "https://img.youtube.com/vi/n3BUXB0wkdY/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 617,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Monitor",
+            "category_label": "app > Eufy_Security_Monitor"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-466da9ccb8da45968674",
+        "resource_type": "video",
+        "title": "How to Install eufy Baby Monitor C10 Crib Mount",
+        "url_name": "How-to-Install-eufy-Baby-Monitor-C10-Crib-Mount",
+        "source_url": "https://service.eufy.com/article-description/How-to-Install-eufy-Baby-Monitor-C10-Crib-Mount",
+        "video_url": "https://www.youtube.com/embed/oB1odzX-3rE?si=ybG-c26DEU-2C5Sc",
+        "thumbnail_url": "https://img.youtube.com/vi/oB1odzX-3rE/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 741,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Get_Started",
+            "category_label": "app > Eufy_Care_Get_Started"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "2K, 351° Pan & 60° Tilt",
+        "property": "Camera Resolution",
+        "id": "a09e200000Bz9pfAAB"
+      },
+      {
+        "value": "Hybrid Local and Wi-Fi Connection",
+        "property": "Connection Mode",
+        "id": "a09e200000BynlwAAB"
+      },
+      {
+        "value": "5000mAh (12hr) Battery",
+        "property": "Display Battery Life",
+        "id": "a09e200000Bz0pcAAB"
+      },
+      {
+        "value": "Motion / Crying / Loud Sounds / Temperature",
+        "property": "Detection and Alert",
+        "id": "a09e200000Bz0rFAAR"
+      },
+      {
+        "value": "24/7 Recording, Supports Up to 128 GB Micro-SD Card",
+        "property": "Video Record & Storage",
+        "id": "a09e200000Bz3lqAAB"
+      }
+    ]
+  }
+}

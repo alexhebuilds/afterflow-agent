@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-1cac2e47c58f84d0b8e1",
+  "fetched_at_utc": "2026-09-27T12:14:57.017005+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Backup-Battery-for-HomeBase-2-arrive-fully-charged",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Backup-Battery-for-HomeBase-2-arrive-fully-charged",
+    "content_type": "text/html",
+    "source_sha256": "4cada1a3eef1ac6eb7180498bf164041f4f2a1fa0c6938d4676028024d2f3106",
+    "source_bytes": 280960,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3938",
+    "title": "Does eufy Backup Battery for HomeBase 2 arrive fully charged?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #0f1111;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Every backup battery ships out from the factory with the battery charged to approximately 60%~80%.</span></span></span></span></span></span>",
+    "content_text": "Every backup battery ships out from the factory with the battery charged to approximately 60%~80%.",
+    "view_count": 1099,
+    "like_count": 1,
+    "last_published_at": "2021-11-11 03:18:54",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

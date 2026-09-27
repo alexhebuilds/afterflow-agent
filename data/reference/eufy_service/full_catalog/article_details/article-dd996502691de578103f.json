@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-dd996502691de578103f",
+  "fetched_at_utc": "2026-09-27T12:34:09.622332+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Outdoor-Cam-have-the-anti-theft-alarm-feature-similar-to-eufyCam-2",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Outdoor-Cam-have-the-anti-theft-alarm-feature-similar-to-eufyCam-2",
+    "content_type": "text/html",
+    "source_sha256": "9fe391c27c430c3698b9277eea3b21b29b53b584904a305f270515386d544c15",
+    "source_bytes": 284441,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4528",
+    "title": "Does eufy Outdoor Cam have the anti-theft alarm feature similar to eufyCam 2?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No.  eufy Outdoor Cam does not have the anti-theft alarm feature.</span></span></span></span></span></span></p>",
+    "content_text": "No. eufy Outdoor Cam does not have the anti-theft alarm feature.",
+    "view_count": 4433,
+    "like_count": 1,
+    "last_published_at": "2021-12-30 15:28:32",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

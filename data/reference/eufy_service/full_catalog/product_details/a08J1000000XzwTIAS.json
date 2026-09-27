@@ -1,0 +1,1135 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000XzwTIAS",
+  "fetched_at_utc": "2026-09-27T12:09:17.840757+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000XzwTIAS",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000XzwTIAS",
+    "content_type": "text/html",
+    "source_sha256": "950c172fcb45a52b51cc246dd65b94e09abcd8e4169c2cbe7482782dfbd471b5",
+    "source_bytes": 322861,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Wearable Breast Pump E10",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000002GcD1&operationContext=CHATTER&contentId=05TJ1000007Yp4a",
+    "id": "a08J1000000XzwTIAS"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-d872b5b86a6024db86ec",
+        "resource_type": "download",
+        "title": "【T8D03】eufy Wearable Breast Pump E10 EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028123/en_US/000028123.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-23 06:13:14",
+        "last_published_at": null,
+        "view_count": 645
+      },
+      {
+        "resource_id": "download-a4c41d77efc17b1b346a",
+        "resource_type": "download",
+        "title": "QSG of E10 (EN)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000019341/en_US/000019341.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 08:23:00",
+        "last_published_at": null,
+        "view_count": 773
+      },
+      {
+        "resource_id": "download-ba0b79c857fa6690f446",
+        "resource_type": "download",
+        "title": "QSG of E10 (EU)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000019342/en_US/000019342.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-21 08:26:16",
+        "last_published_at": null,
+        "view_count": 521
+      },
+      {
+        "resource_id": "download-63a7c9cdcb5fc009acd6",
+        "resource_type": "download",
+        "title": "Wearable Breast Pump E10 User Guide (T8D03)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032682/en_US/000032682.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-12 06:49:32",
+        "last_published_at": null,
+        "view_count": 1767
+      },
+      {
+        "resource_id": "download-f8e5f41fceb0691f7782",
+        "resource_type": "download",
+        "title": "Wearable Breast Pump E10 Benutzerhandbuch (T8D03)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032875/en_US/000032875.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-19 04:29:23",
+        "last_published_at": null,
+        "view_count": 253
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      },
+      {
+        "resource_id": "download-60646d7399934a3f7271",
+        "resource_type": "download",
+        "title": "E10 User Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000019388/en_US/000019388.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:32:37",
+        "last_published_at": null,
+        "view_count": 2741
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-4ab34cdf3e765ab1629e",
+        "resource_type": "article",
+        "article_id": "1650",
+        "title": "What should I do if the app only logs one of the two sides of my session?",
+        "url_name": "What-should-I-do-if-the-app-only-logs-one-of-the-two-sides-of-my-session",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-app-only-logs-one-of-the-two-sides-of-my-session",
+        "view_count": 1142,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3cc16f8f6eede20fc562",
+        "resource_type": "article",
+        "article_id": "1649",
+        "title": "How much battery usage does the eufy Breast Pump’s Heating function consume?",
+        "url_name": "How-much-battery-usage-does-the-eufy-Breast-Pump-s-Heating-function-consume",
+        "source_url": "https://service.eufy.com/article-description/How-much-battery-usage-does-the-eufy-Breast-Pump-s-Heating-function-consume",
+        "view_count": 1492,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:30:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c4c9f099e7a471df3389",
+        "resource_type": "article",
+        "article_id": "1646",
+        "title": "What should I do if the app fails to log my session after using the eufy Breast Pump?",
+        "url_name": "What-should-I-do-if-the-app-fails-to-log-my-session-after-using-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-app-fails-to-log-my-session-after-using-the-eufy-Breast-Pump",
+        "view_count": 2697,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:30:21",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a16c0ab260e30b22cd06",
+        "resource_type": "article",
+        "article_id": "1648",
+        "title": "What is the function of each button on the eufy Breast Pump E10 / S1 / S1 Pro ?",
+        "url_name": "What-is-the-function-of-each-button-on-the-eufy-Breast-Pump-E10-S1-S1-Pro",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-function-of-each-button-on-the-eufy-Breast-Pump-E10-S1-S1-Pro",
+        "view_count": 2360,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:30:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-920232613e4a67a07d6c",
+        "resource_type": "article",
+        "article_id": "1647",
+        "title": "What does the status of each LED indicator on the eufy Breast Pump E10/S1/S1 Pro represent?",
+        "url_name": "What-does-the-status-of-each-LED-indicator-on-the-eufy-Breast-Pump-E10-S1-S1-Pro-representWhy-does-the-eufy-Breast-Pump-s-flange-stick-to-my-breast",
+        "source_url": "https://service.eufy.com/article-description/What-does-the-status-of-each-LED-indicator-on-the-eufy-Breast-Pump-E10-S1-S1-Pro-representWhy-does-the-eufy-Breast-Pump-s-flange-stick-to-my-breast",
+        "view_count": 2582,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:30:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7e5cb8429dce239403fe",
+        "resource_type": "article",
+        "article_id": "1645",
+        "title": "How many different sizes are available for the eufy Breast Pump’s flange?",
+        "url_name": "How-many-different-sizes-are-available-for-the-eufy-Breast-Pump-s-flange",
+        "source_url": "https://service.eufy.com/article-description/How-many-different-sizes-are-available-for-the-eufy-Breast-Pump-s-flange",
+        "view_count": 8766,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:30:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3658d7fa3c43456f3c9c",
+        "resource_type": "article",
+        "article_id": "972",
+        "title": "3 Key Points to Consider Before Using eufy Breast Pump",
+        "url_name": "3-Key-Points-to-Consider-Before-Using-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/3-Key-Points-to-Consider-Before-Using-eufy-Breast-Pump",
+        "view_count": 1991,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:22:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Others",
+            "category_label": "app > Eufy_Care_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3cb65cad26f0a517866e",
+        "resource_type": "article",
+        "article_id": "976",
+        "title": "3 Simple Steps to Pour Expressed Breast Milk Properly",
+        "url_name": "3-Simple-Steps-to-Pour-Expressed-Breast-Milk-Properly",
+        "source_url": "https://service.eufy.com/article-description/3-Simple-Steps-to-Pour-Expressed-Breast-Milk-Properly",
+        "view_count": 1368,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:18:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Others",
+            "category_label": "app > Eufy_Care_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-38879b6376fbabdc8fbf",
+        "resource_type": "article",
+        "article_id": "980",
+        "title": "What should I do if my eufy Breast Pump’s duckbill valve is difficult to remove?",
+        "url_name": "What-should-I-do-if-my-eufy-Breast-Pump-s-duckbill-valve-is-difficult-to-remove",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-Breast-Pump-s-duckbill-valve-is-difficult-to-remove",
+        "view_count": 841,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2f1d593cd98cb5bf81eb",
+        "resource_type": "article",
+        "article_id": "965",
+        "title": "How do I disassemble the eufy Breast Pump?",
+        "url_name": "How-do-I-disassemble-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-disassemble-the-eufy-Breast-Pump",
+        "view_count": 2809,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:40:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b22eb34537f6f6753da6",
+        "resource_type": "article",
+        "article_id": "963",
+        "title": "Breast milk gets stuck in the diaphragm chamber and spills during transfer",
+        "url_name": "Breast-milk-gets-stuck-in-the-diaphragm-chamber-and-spills-during-transfer",
+        "source_url": "https://service.eufy.com/article-description/Breast-milk-gets-stuck-in-the-diaphragm-chamber-and-spills-during-transfer",
+        "view_count": 3322,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:42:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ce7d916f3b5c6edb4212",
+        "resource_type": "article",
+        "article_id": "970",
+        "title": "eufy Breast Pump cannot empty the bottle when transferring breast milk",
+        "url_name": "eufy-Breast-Pump-cannot-empty-the-bottle-when-transferring-breast-milk",
+        "source_url": "https://service.eufy.com/article-description/eufy-Breast-Pump-cannot-empty-the-bottle-when-transferring-breast-milk",
+        "view_count": 2121,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:43:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6953c2a883537cc80135",
+        "resource_type": "article",
+        "article_id": "953",
+        "title": "How do I check the battery level of the eufy Breast Pump?",
+        "url_name": "How-do-I-check-the-battery-level-of-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-check-the-battery-level-of-the-eufy-Breast-Pump",
+        "view_count": 5430,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:47:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5538e771949ffec150f6",
+        "resource_type": "article",
+        "article_id": "950",
+        "title": "Can I clean the eufy Breast Pump in the dishwasher?",
+        "url_name": "Can-I-clean-the-eufy-Breast-Pump-in-the-dishwasher",
+        "source_url": "https://service.eufy.com/article-description/Can-I-clean-the-eufy-Breast-Pump-in-the-dishwasher",
+        "view_count": 8742,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 07:50:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c24cf8d31cf7e596ba05",
+        "resource_type": "article",
+        "article_id": "973",
+        "title": "Can I use the microwave to heat and sterilize the eufy Breast Pump?",
+        "url_name": "Can-I-use-the-microwave-to-heat-and-sterilize-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-the-microwave-to-heat-and-sterilize-the-eufy-Breast-Pump",
+        "view_count": 1732,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:15:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-51cfe39433c33d8144a4",
+        "resource_type": "article",
+        "article_id": "974",
+        "title": "What should I do if my eufy Breast Pump’s duckbill valve is difficult to install?",
+        "url_name": "What-should-I-do-if-my-eufy-Breast-Pump-s-duckbill-valve-is-difficult-to-install",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-Breast-Pump-s-duckbill-valve-is-difficult-to-install",
+        "view_count": 1727,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:16:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e6d3cee8c029277da8d9",
+        "resource_type": "article",
+        "article_id": "959",
+        "title": "How do I assemble the eufy Breast Pump?",
+        "url_name": "How-do-I-assemble-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-assemble-the-eufy-Breast-Pump",
+        "view_count": 3705,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:17:28",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4d0198f4905a08812518",
+        "resource_type": "article",
+        "article_id": "947",
+        "title": "Why does my eufy Breast Pump have no suction or weak suction?",
+        "url_name": "Why-does-my-eufy-Breast-Pump-have-no-suction-or-weak-suction",
+        "source_url": "https://service.eufy.com/article-description/Why-does-my-eufy-Breast-Pump-have-no-suction-or-weak-suction",
+        "view_count": 11763,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:23:29",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40a7ae9a07a94bf510c8",
+        "resource_type": "article",
+        "article_id": "967",
+        "title": "Why is there breast milk trapped in the duckbill valve?",
+        "url_name": "Why-is-there-breast-milk-trapped-in-the-duckbill-valve",
+        "source_url": "https://service.eufy.com/article-description/Why-is-there-breast-milk-trapped-in-the-duckbill-valve",
+        "view_count": 2608,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:25:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-339d9d13edbaa267cb97",
+        "resource_type": "article",
+        "article_id": "966",
+        "title": "My eufy Breast Pump cannot connect to the app automatically after it powers on",
+        "url_name": "My-eufy-Breast-Pump-cannot-connect-to-the-app-automatically-after-it-powers-on",
+        "source_url": "https://service.eufy.com/article-description/My-eufy-Breast-Pump-cannot-connect-to-the-app-automatically-after-it-powers-on",
+        "view_count": 2631,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:19:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0aa598c735f77296910c",
+        "resource_type": "article",
+        "article_id": "975",
+        "title": "Why does the eufy Breast Pump’s flange stick to my breast?",
+        "url_name": "Why-does-the-eufy-Breast-Pump-s-flange-stick-to-my-breast",
+        "source_url": "https://service.eufy.com/article-description/Why-does-the-eufy-Breast-Pump-s-flange-stick-to-my-breast",
+        "view_count": 1600,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:21:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-759b87b87ba0c0c701d1",
+        "resource_type": "article",
+        "article_id": "978",
+        "title": "What suction level is right for me？",
+        "url_name": "What-suction-level-is-right-for-me",
+        "source_url": "https://service.eufy.com/article-description/What-suction-level-is-right-for-me",
+        "view_count": 969,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:21:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8a8b2d66735ed03d0841",
+        "resource_type": "article",
+        "article_id": "951",
+        "title": "What are the recommended sterilization methods and the cleaning frequency for the eufy Breast Pump?",
+        "url_name": "What-are-the-recommended-sterilization-methods-and-the-cleaning-frequency-for-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-recommended-sterilization-methods-and-the-cleaning-frequency-for-the-eufy-Breast-Pump",
+        "view_count": 7320,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:13:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b471aeea26820f379ea5",
+        "resource_type": "article",
+        "article_id": "954",
+        "title": "Why is my eufy Breast Pump output not stable?",
+        "url_name": "Why-is-my-eufy-Breast-Pump-output-not-stable",
+        "source_url": "https://service.eufy.com/article-description/Why-is-my-eufy-Breast-Pump-output-not-stable",
+        "view_count": 5080,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:22:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d6420a4ee44bc345c7bf",
+        "resource_type": "article",
+        "article_id": "968",
+        "title": "Why is there breast milk trapped under the diaphragm chamber?",
+        "url_name": "Why-is-there-breast-milk-trapped-under-the-diaphragm-chamber",
+        "source_url": "https://service.eufy.com/article-description/Why-is-there-breast-milk-trapped-under-the-diaphragm-chamber",
+        "view_count": 2326,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:24:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-debc96817a3523d6f3cd",
+        "resource_type": "article",
+        "article_id": "958",
+        "title": "What should I do if the eufy Breast Pump is leaking breast milk?",
+        "url_name": "What-should-I-do-if-the-eufy-Breast-Pump-is-leaking-breast-milk",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-eufy-Breast-Pump-is-leaking-breast-milk",
+        "view_count": 3821,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:26:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ad8fa913d25b3970c6ef",
+        "resource_type": "article",
+        "article_id": "952",
+        "title": "How long does it take for the eufy Breast Pump to be fully charged?",
+        "url_name": "How-long-does-it-take-for-the-eufy-Breast-Pump-to-be-fully-charged",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-it-take-for-the-eufy-Breast-Pump-to-be-fully-charged",
+        "view_count": 5806,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:35:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-16b30490a644117a249c",
+        "resource_type": "article",
+        "article_id": "969",
+        "title": "What should I do if my eufy Breast Pump cannot reconnect to the app automatically after I set it up?",
+        "url_name": "What-should-I-do-if-my-eufy-Breast-Pump-cannot-reconnect-to-the-app-automatically-after-I-set-it-up",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-Breast-Pump-cannot-reconnect-to-the-app-automatically-after-I-set-it-up",
+        "view_count": 2318,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:28:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fbb2a73b0bacf3953186",
+        "resource_type": "article",
+        "article_id": "956",
+        "title": "Why does the eufy Breast Pump produce less breast milk than my other breast pump?",
+        "url_name": "Why-does-the-eufy-Breast-Pump-produce-less-breast-milk-than-my-other-breast-pump",
+        "source_url": "https://service.eufy.com/article-description/Why-does-the-eufy-Breast-Pump-produce-less-breast-milk-than-my-other-breast-pump",
+        "view_count": 4491,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:36:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eef79a6a04f78a54832c",
+        "resource_type": "article",
+        "article_id": "961",
+        "title": "What should I do if I cannot connect my eufy Breast Pump to the app?",
+        "url_name": "What-should-I-do-if-I-cannot-connect-my-eufy-Breast-Pump-to-the-app",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-connect-my-eufy-Breast-Pump-to-the-app",
+        "view_count": 3539,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:30:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4652614c4d8778e57a97",
+        "resource_type": "article",
+        "article_id": "955",
+        "title": "What is the refund policy for the eufy Breast Pump?",
+        "url_name": "What-is-the-refund-policy-for-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-refund-policy-for-the-eufy-Breast-Pump",
+        "view_count": 4628,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:30:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b1e92fe0fa7edab2161f",
+        "resource_type": "article",
+        "article_id": "948",
+        "title": "What is the warranty policy for the eufy Breast Pump?",
+        "url_name": "What-is-the-warranty-policy-for-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-warranty-policy-for-the-eufy-Breast-Pump",
+        "view_count": 10772,
+        "like_count": 2,
+        "last_published_at": "2025-05-20 08:31:44",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-084917af148384c1e839",
+        "resource_type": "article",
+        "article_id": "962",
+        "title": "How do I get a better pumping experience using the eufy Breast Pump?",
+        "url_name": "How-do-I-get-a-better-pumping-experience-using-the-eufy-Breast-Pump",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-get-a-better-pumping-experience-using-the-eufy-Breast-Pump",
+        "view_count": 3383,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:33:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3837e1aa083f578c9179",
+        "resource_type": "article",
+        "article_id": "977",
+        "title": "What should I do if the app keeps sending a pumping reminder notification?",
+        "url_name": "What-should-I-do-if-the-app-keeps-sending-a-pumping-reminder-notification",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-app-keeps-sending-a-pumping-reminder-notification",
+        "view_count": 1050,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy",
+            "category_label": "website > Eufy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-46d4c7c3285e2d04cbf9",
+        "resource_type": "article",
+        "article_id": "957",
+        "title": "How long does the eufy Breast Pump’s battery last?",
+        "url_name": "How-long-does-the-eufy-Breast-Pump-s-battery-last",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-the-eufy-Breast-Pump-s-battery-last",
+        "view_count": 4159,
+        "like_count": 1,
+        "last_published_at": "2025-05-20 08:34:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Community",
+            "category_label": "website > External_Community"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Community",
+            "category_label": "website > Internal_Community"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-fd47699126422576b93b",
+        "resource_type": "video",
+        "title": "How to set up eufy Wearable Breast Pump E10",
+        "url_name": "How-to-set-up-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-set-up-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/s0OGA5eOxeU?si=CdC_qpGv6gvl80Zg",
+        "thumbnail_url": "https://img.youtube.com/vi/s0OGA5eOxeU/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 619,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Setup",
+            "category_label": "app > Eufy_Care_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f60a696e7289da53dc58",
+        "resource_type": "video",
+        "title": "How to use the pump and eufy Baby App for Wearable Breast Pump E10",
+        "url_name": "How-to-use-the-pump-and-eufy-Baby-App-for-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-use-the-pump-and-eufy-Baby-App-for-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/44RUTvKQZqs?si=9FILWdvM9P8a7Vmv",
+        "thumbnail_url": "https://img.youtube.com/vi/44RUTvKQZqs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1121,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Setup",
+            "category_label": "app > Eufy_Care_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-da163944d86863560595",
+        "resource_type": "video",
+        "title": "How to disassemble the eufy Wearable Breast Pump E10",
+        "url_name": "How-to-disassemble-the-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-disassemble-the-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/b_EDWiiGr7k?si=zTbmVTb_ddXzV24d",
+        "thumbnail_url": "https://img.youtube.com/vi/b_EDWiiGr7k/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1041,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Connection",
+            "category_label": "app > Eufy_Care_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-3b31f9856d9ae65f0785",
+        "resource_type": "video",
+        "title": "How to assemble the eufy Wearable Breast Pump E10",
+        "url_name": "How-to-assemble-the-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-assemble-the-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/4FdEbmqvjRM?si=KHLMBLYR64SHlxNT",
+        "thumbnail_url": "https://img.youtube.com/vi/4FdEbmqvjRM/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 624,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Others",
+            "category_label": "app > Eufy_Care_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-fe79e51fd941837507ce",
+        "resource_type": "video",
+        "title": "How to find the best flange size for eufy Wearable Breast Pump E10",
+        "url_name": "How-to-find-the-best-flange-size-for-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-find-the-best-flange-size-for-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/o3ZlRtmDPrE?si=0DOIw03DQ4crasiF",
+        "thumbnail_url": "https://img.youtube.com/vi/o3ZlRtmDPrE/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 878,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Get_Started",
+            "category_label": "app > Eufy_Care_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-0a71efb0da28a6d0689f",
+        "resource_type": "video",
+        "title": "How to end a session and transfer milk with eufy Wearable Breast Pump E10",
+        "url_name": "How-to-end-a-session-and-transfer-milk-with-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-end-a-session-and-transfer-milk-with-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/D8MtXge10as?si=z6beINUCmko3F1a9",
+        "thumbnail_url": "https://img.youtube.com/vi/D8MtXge10as/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 765,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Get_Started",
+            "category_label": "app > Eufy_Care_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-e96d9f88acfeae5077e2",
+        "resource_type": "video",
+        "title": "How to clean up the eufy Wearable Breast Pump E10",
+        "url_name": "How-to-clean-up-the-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-clean-up-the-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/2bGQkeFclVc?si=1UBrC3scYzX7eQYS",
+        "thumbnail_url": "https://img.youtube.com/vi/2bGQkeFclVc/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1051,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Others",
+            "category_label": "app > Eufy_Care_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f3d459486fcc25fb6884",
+        "resource_type": "video",
+        "title": "How to charge the eufy Wearable Breast Pump E10",
+        "url_name": "How-to-charge-the-eufy-Wearable-Breast-Pump-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-charge-the-eufy-Wearable-Breast-Pump-E10",
+        "video_url": "https://www.youtube.com/embed/TdFOsXcIZvA?si=SVHx9AWkuJoK-WEN",
+        "thumbnail_url": "https://img.youtube.com/vi/TdFOsXcIZvA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1380,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Battery",
+            "category_label": "app > Eufy_Care_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-284c1956401eeb72eb4a",
+        "resource_type": "video",
+        "title": "How to Find Your Flange Size",
+        "url_name": "How-to-Find-Your-Flange-Size",
+        "source_url": "https://service.eufy.com/article-description/How-to-Find-Your-Flange-Size",
+        "video_url": "https://www.youtube.com/embed/Zr_52fGYcfA?si=FkJcwod_-EfUWqLW",
+        "thumbnail_url": "https://img.youtube.com/vi/Zr_52fGYcfA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 838,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Get_Started",
+            "category_label": "app > Eufy_Care_Get_Started"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d6245609f9341aa80225",
+  "fetched_at_utc": "2026-09-27T12:31:49.324844+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-there-any-latency-with-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/Is-there-any-latency-with-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "05fe6d97b6fc9b406fb762143dc9238a257a27fb1d1579ceb1952f611308ba96",
+    "source_bytes": 261798,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1787",
+    "title": "Is there any latency with the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note that the latency of the Smart Display E10 is comparable to that of smartphones and tablets.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Please note that the latency of the Smart Display E10 is comparable to that of smartphones and tablets.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 595,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 04:13:55",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

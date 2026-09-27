@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-451b01cbb6bdda2450c4",
+  "fetched_at_utc": "2026-09-27T12:18:26.414474+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-access-the-Settings-screen-on-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-access-the-Settings-screen-on-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "35bb46e1f9200f2934fab60395faaef1a286c315e0792985f25480a29eb61ac6",
+    "source_bytes": 262810,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1720",
+    "title": "How do I access the Settings screen on the Smart Display E10?",
+    "content_html": "<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Once the Smart Display E10 is unlocked, tap the gear icon located in the upper right corner of the home screen.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">On the locked screen, swipe down from the top of the screen and tap the Settings box.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Once the Smart Display E10 is unlocked, tap the gear icon located in the upper right corner of the home screen.\nOn the locked screen, swipe down from the top of the screen and tap the Settings box.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1933,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 07:02:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b03fe167cb5990717dfb",
+  "fetched_at_utc": "2026-09-27T12:28:29.407753+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-subscribe-to-eufy-cloud-storage",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-subscribe-to-eufy-cloud-storage",
+    "content_type": "text/html",
+    "source_sha256": "1c80e2243425ad13a699707b179ef9e37d8570580dc1276e74418f316e727eca",
+    "source_bytes": 259880,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4172",
+    "title": "Can eufy Pet Camera D605 subscribe to eufy cloud backup?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. eufy Pet Camera D605 cannot subscribe to eufy cloud backup. All video recordings are saved to the built-in 16GB local storage on the camera.</span></span></span></span></span></span>",
+    "content_text": "No. eufy Pet Camera D605 cannot subscribe to eufy cloud backup. All video recordings are saved to the built-in 16GB local storage on the camera.",
+    "view_count": 1045,
+    "like_count": 1,
+    "last_published_at": "2024-04-28 09:41:23",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

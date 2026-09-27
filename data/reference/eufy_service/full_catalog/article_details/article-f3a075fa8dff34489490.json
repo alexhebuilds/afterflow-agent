@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f3a075fa8dff34489490",
+  "fetched_at_utc": "2026-09-27T12:36:25.998981+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-much-water-is-need-when-using-the-Dog-Claw-Cleaner",
+    "resolved_url": "https://service.eufy.com/article-description/How-much-water-is-need-when-using-the-Dog-Claw-Cleaner",
+    "content_type": "text/html",
+    "source_sha256": "9492bab46fc84c8b9929662c5b0b9aa4c1ceba6f9e470d6cc96338a065f5a1d9",
+    "source_bytes": 248941,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3790",
+    "title": "How much water is need when using the Dog Claw Cleaner?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Different amount of water is needed according to different dog paw sizes. Please make sure the dog&#39;s paws can be immersed in water.</span></span></span></span></span></span></span></p>",
+    "content_text": "Different amount of water is needed according to different dog paw sizes. Please make sure the dog's paws can be immersed in water.",
+    "view_count": 1263,
+    "like_count": 1,
+    "last_published_at": "2022-03-09 07:47:18",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

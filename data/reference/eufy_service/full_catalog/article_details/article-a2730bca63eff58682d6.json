@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a2730bca63eff58682d6",
+  "fetched_at_utc": "2026-09-27T12:27:10.555891+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-HomeKit-and-eufy-App-simultaneously",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-HomeKit-and-eufy-App-simultaneously",
+    "content_type": "text/html",
+    "source_sha256": "9e7c6ce99d9e78aeace631b12b8c70cbc6f8a315f01cfc8834b53263e60b95c7",
+    "source_bytes": 288344,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4195",
+    "title": "Can I use HomeKit and eufy App simultaneously?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. The eufy system can support up to 2 devices to stream video simultaneously.<br><br>You can get more information about how to use the Homekit according to this article: </span></span></span></span></span></span></span><br><a style=\"text-decoration: none;\" href=\"https://service.eufy.com/article-description/HomeKit-on-eufy-Devices\" target=\"_blank\" rel=\"noopener\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">HomeKit on eufy Devices</span></span></span></span></span></span></a><span style=\"color: #000000;font-family: Open Sans, sans-serif;\"><span style=\"font-size: 16px;white-space: pre-wrap;\">.</span></span></p>",
+    "content_text": "Yes. The eufy system can support up to 2 devices to stream video simultaneously.\nYou can get more information about how to use the Homekit according to this article:\nHomeKit on eufy Devices.",
+    "view_count": 26364,
+    "like_count": 1,
+    "last_published_at": "2026-07-16 06:31:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

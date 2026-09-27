@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-64ce47d15992e40da1dd",
+  "fetched_at_utc": "2026-09-27T12:21:12.334415+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-HomeVac-H11-battery-replacable",
+    "resolved_url": "https://service.eufy.com/article-description/Is-HomeVac-H11-battery-replacable",
+    "content_type": "text/html",
+    "source_sha256": "19aaf38749e0cda9d7a4c9e9f89f80e479c1aa91e44a08304ede0827f0348537",
+    "source_bytes": 265473,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11362",
+    "title": "Is HomeVac H11/H11 Pure battery replacable ?",
+    "content_html": "No.",
+    "content_text": "No.",
+    "view_count": 2815,
+    "like_count": 3,
+    "last_published_at": "2022-04-08 06:47:26",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

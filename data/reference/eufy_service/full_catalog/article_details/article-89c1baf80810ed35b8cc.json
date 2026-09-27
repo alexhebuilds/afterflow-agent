@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-89c1baf80810ed35b8cc",
+  "fetched_at_utc": "2026-09-27T12:24:41.311788+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-eufySecurity-App-use-Android-phone-s-location-when-setting-up-the-smart-lock",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-eufySecurity-App-use-Android-phone-s-location-when-setting-up-the-smart-lock",
+    "content_type": "text/html",
+    "source_sha256": "ae40904f6b6c7740155cba7e4ee8d7ae8439e8f08b6dbc5638362306d5b9f344",
+    "source_bytes": 279014,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4218",
+    "title": "Why does eufy App use Android phone's location when setting up the smart lock?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">With the Android 6.0 or above version, eufy app requires your device’s general location to access BLE (Bluetooth Low Energy) devices. This data will not be saved and is only used to establish a connection to your smart lock device.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "With the Android 6.0 or above version, eufy app requires your device’s general location to access BLE (Bluetooth Low Energy) devices. This data will not be saved and is only used to establish a connection to your smart lock device.",
+    "view_count": 1740,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 06:51:36",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

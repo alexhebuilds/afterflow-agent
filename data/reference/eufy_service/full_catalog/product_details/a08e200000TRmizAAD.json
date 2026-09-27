@@ -1,0 +1,733 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000TRmizAAD",
+  "fetched_at_utc": "2026-09-27T12:11:33.182287+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000TRmizAAD",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000TRmizAAD",
+    "content_type": "text/html",
+    "source_sha256": "f4de7d96f3571f152000eb070d41aada40c74e3038cd1070faa55b5185620891",
+    "source_bytes": 307807,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Anker eufy Robot Vacuum Omni E35",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000b76rU&operationContext=CHATTER&contentId=05Te200000to9Ux",
+    "id": "a08e200000TRmizAAD"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-95709ce1ee678f816268",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni E35 取扱説明書 (T210M)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000036841/en_US/000036841.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-04 02:02:41",
+        "last_published_at": null,
+        "view_count": 10
+      },
+      {
+        "resource_id": "download-0f54222c866d247e3e49",
+        "resource_type": "download",
+        "title": "Anker eufy Robot Vacuum Omni E35 Benutzerhandbuch (T210M)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000038694/en_US/000038694.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-18 12:03:44",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-666656ce2ca3ad0a4979",
+        "resource_type": "download",
+        "title": "Anker eufy Robot Vacuum Omni E35 User Guide (T210M)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000038213/en_US/000038213.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-17 08:20:59",
+        "last_published_at": null,
+        "view_count": 28
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-6a42036d7846de911956",
+        "resource_type": "article",
+        "article_id": "11609",
+        "title": "What's the Difference Between the Omni E35 and Omni E25/E28?",
+        "url_name": "What-s-the-Difference-Between-the-Omni-E35-and-Omni-E25-E28",
+        "source_url": "https://service.eufy.com/article-description/What-s-the-Difference-Between-the-Omni-E35-and-Omni-E25-E28",
+        "view_count": 47,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0619d3314c5ee4c20f55",
+        "resource_type": "article",
+        "article_id": "27680",
+        "title": "What should I do if my Omni E35 misses some areas when cleaning?",
+        "url_name": "What-should-I-do-if-my-Omni-E35-misses-some-areas-when-cleaning",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Omni-E35-misses-some-areas-when-cleaning",
+        "view_count": 12,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-51b150ef134b260f1104",
+        "resource_type": "article",
+        "article_id": "11607",
+        "title": "What are the key features of the eufy Robot Vacuum Omni E35?",
+        "url_name": "What-are-the-key-features-of-the-eufy-Robot-Vacuum-Omni-E35",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-key-features-of-the-eufy-Robot-Vacuum-Omni-E35",
+        "view_count": 60,
+        "like_count": 1,
+        "last_published_at": "2026-08-24 09:41:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7f67483d7ce284293a83",
+        "resource_type": "article",
+        "article_id": "27673",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 gets stuck under furniture？",
+        "url_name": "What-to-Do-If-the-Omni-E35-Gets-Stuck-Under-Furniture",
+        "source_url": "https://service.eufy.com/article-description/What-to-Do-If-the-Omni-E35-Gets-Stuck-Under-Furniture",
+        "view_count": 9,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-45f8fd2c1cb77813187f",
+        "resource_type": "article",
+        "article_id": "27670",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 gets stuck on small objects?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-gets-stuck-on-small-objects",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-gets-stuck-on-small-objects",
+        "view_count": 14,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-709438539f015a86a497",
+        "resource_type": "article",
+        "article_id": "27671",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 gets stuck on carpet/rug edges?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-gets-stuck-on-carpet-rug-edges",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-gets-stuck-on-carpet-rug-edges",
+        "view_count": 7,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-93f4a55f8bbe4a57c067",
+        "resource_type": "article",
+        "article_id": "27681",
+        "title": "What to Do If the Omni E35 Keeps Bumping Into Furniture?",
+        "url_name": "What-to-Do-If-the-Omni-E35-Keeps-Bumping-Into-Furniture",
+        "source_url": "https://service.eufy.com/article-description/What-to-Do-If-the-Omni-E35-Keeps-Bumping-Into-Furniture",
+        "view_count": 9,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fdddf4e3a7c69e3a05ca",
+        "resource_type": "article",
+        "article_id": "27674",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 leaves debris behind?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-leaves-debris-behind",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-leaves-debris-behind",
+        "view_count": 10,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f43069c3064bcea1be2e",
+        "resource_type": "article",
+        "article_id": "27682",
+        "title": "What should I do if the eufy Robot Vacuum Omni E35 fails to dock?",
+        "url_name": "What-should-I-do-if-the-eufy-Robot-Vacuum-Omni-E35-fails-to-dock",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-eufy-Robot-Vacuum-Omni-E35-fails-to-dock",
+        "view_count": 11,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-27eb6eda383b5066e24b",
+        "resource_type": "article",
+        "article_id": "27684",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 map is incorrect?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-map-is-incorrect",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-map-is-incorrect",
+        "view_count": 11,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-83f556eb7873e6854475",
+        "resource_type": "article",
+        "article_id": "27669",
+        "title": "What to do if there are mop streaks or water marks on the eufy Robot Vacuum Omni E35?",
+        "url_name": "What-to-do-if-there-are-mop-streaks-or-water-marks-on-the-eufy-Robot-Vacuum-Omni-E35",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-there-are-mop-streaks-or-water-marks-on-the-eufy-Robot-Vacuum-Omni-E35",
+        "view_count": 7,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-45093a59fa5a988fcd5b",
+        "resource_type": "article",
+        "article_id": "27676",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 battery drains too quickly?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-battery-drains-too-quickly",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-battery-drains-too-quickly",
+        "view_count": 7,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-265de69480c62b0620a8",
+        "resource_type": "article",
+        "article_id": "27683",
+        "title": "Why does the eufy Robot Vacuum Omni E35 base station drying take so long?",
+        "url_name": "Why-does-the-eufy-Robot-Vacuum-Omni-E35-base-station-drying-take-so-long",
+        "source_url": "https://service.eufy.com/article-description/Why-does-the-eufy-Robot-Vacuum-Omni-E35-base-station-drying-take-so-long",
+        "view_count": 9,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7697b388861aaddea5d7",
+        "resource_type": "article",
+        "article_id": "11606",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 firmware update fails or gets stuck?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-firmware-update-fails-or-gets-stuck",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-firmware-update-fails-or-gets-stuck",
+        "view_count": 36,
+        "like_count": 1,
+        "last_published_at": "2026-08-24 09:42:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bdda7a880525cb59a774",
+        "resource_type": "article",
+        "article_id": "27679",
+        "title": "What to do if the eufy Robot Vacuum Omni E35 (T210M) won't turn on?",
+        "url_name": "What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-T210M-won-t-turn-on",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-the-eufy-Robot-Vacuum-Omni-E35-T210M-won-t-turn-on",
+        "view_count": 8,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b285735f1b02b45eb5ac",
+        "resource_type": "article",
+        "article_id": "27677",
+        "title": "How to set No-Go Zones & Virtual Boundary on the eufy Robot Vacuum Omni E35?",
+        "url_name": "How-to-set-No-Go-Zones-Virtual-Boundary-on-the-eufy-Robot-Vacuum-Omni-E35",
+        "source_url": "https://service.eufy.com/article-description/How-to-set-No-Go-Zones-Virtual-Boundary-on-the-eufy-Robot-Vacuum-Omni-E35",
+        "view_count": 8,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2bf410b3cae0f55adefd",
+        "resource_type": "article",
+        "article_id": "27672",
+        "title": "How to Zone Clean a Specific Area with the Omni E35",
+        "url_name": "How-to-Zone-Clean-a-Specific-Area-with-the-Omni-E35",
+        "source_url": "https://service.eufy.com/article-description/How-to-Zone-Clean-a-Specific-Area-with-the-Omni-E35",
+        "view_count": 10,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b6351d5225f7eff4b12c",
+        "resource_type": "article",
+        "article_id": "27678",
+        "title": "How to Adjust the Suction Power, Water Flow, and Cleaning Schedule for the Omni E35 in the App?",
+        "url_name": "How-to-Adjust-the-Suction-Power-Water-Flow-and-Cleaning-Schedule-for-the-Omni-E35-in-the-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Adjust-the-Suction-Power-Water-Flow-and-Cleaning-Schedule-for-the-Omni-E35-in-the-App",
+        "view_count": 14,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e60dc853f995b2d3f59b",
+        "resource_type": "article",
+        "article_id": "27675",
+        "title": "How to upload logs and device info to customer support for the eufy Robot Vacuum Omni E35?",
+        "url_name": "How-to-upload-logs-and-device-info-to-customer-support-for-the-eufy-Robot-Vacuum-Omni-E35",
+        "source_url": "https://service.eufy.com/article-description/How-to-upload-logs-and-device-info-to-customer-support-for-the-eufy-Robot-Vacuum-Omni-E35",
+        "view_count": 18,
+        "like_count": 1,
+        "last_published_at": "2026-09-03 01:30:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-d1f64795800d0e9cbb71",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35 Unboxing and Quick Start Guide",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-Unboxing-and-Quick-Start-Guide",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-Unboxing-and-Quick-Start-Guide",
+        "video_url": "https://www.youtube.com/embed/0nTNvEK_wck?si=tPpVCQ4vFub9EATT",
+        "thumbnail_url": "https://img.youtube.com/vi/0nTNvEK_wck/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 9,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-1d62d11013f45ec88f4d",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35 Troubleshooting Charging Issues",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-Troubleshooting-Charging-Issues",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-Troubleshooting-Charging-Issues",
+        "video_url": "https://www.youtube.com/embed/4R3ndzynaOA?si=7RR1wkQKXDRKjHTK",
+        "thumbnail_url": "https://img.youtube.com/vi/4R3ndzynaOA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 10,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-ca87c0a734c00fc9bde4",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35  Cleaning and Maintaining Accessories",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-Cleaning-and-Maintaining-Accessories",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-Cleaning-and-Maintaining-Accessories",
+        "video_url": "https://www.youtube.com/embed/JYZth7DhZ4I?si=no0MN2_BVWiBq6S-",
+        "thumbnail_url": "https://img.youtube.com/vi/JYZth7DhZ4I/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 10,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-e5bf9f4c8cbfedf5bafa",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35 How to Connect to Wi-Fi (iOS / Android)",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-How-to-Connect-to-Wi-Fi-iOS-Android",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-How-to-Connect-to-Wi-Fi-iOS-Android",
+        "video_url": "https://www.youtube.com/embed/YmH539ryNqI?si=QhEEfor9sLwIGYN4",
+        "thumbnail_url": "https://img.youtube.com/vi/YmH539ryNqI/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 11,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-7af18659a7072444e386",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35 How to Control Your Device in the eufy App",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-How-to-Control-Your-Device-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-How-to-Control-Your-Device-in-the-eufy-App",
+        "video_url": "https://www.youtube.com/embed/zDzCV-mEpX4?si=rTd2AH_cgwLPkbyp",
+        "thumbnail_url": "https://img.youtube.com/vi/zDzCV-mEpX4/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 9,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-81b3e22409f270a22bdc",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35  How to Replace the Battery",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-How-to-Replace-the-Battery",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-How-to-Replace-the-Battery",
+        "video_url": "https://www.youtube.com/embed/ebB8AJd9glw?si=vEBTz6X-eX-cL4oe",
+        "thumbnail_url": "https://img.youtube.com/vi/ebB8AJd9glw/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 9,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-05ebf038ffc5728cfbbf",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35: Troubleshooting Water Trail and Suction Issues",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-Troubleshooting-Water-Trail-and-Suction-Issues",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-Troubleshooting-Water-Trail-and-Suction-Issues",
+        "video_url": "https://www.youtube.com/embed/6Qn9ukyex4Y?si=0v5vcUrgcM6WTIwE",
+        "thumbnail_url": "https://img.youtube.com/vi/6Qn9ukyex4Y/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 9,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-0a63a5a13951d7454fa2",
+        "resource_type": "video",
+        "title": "Anker eufy Robot Vacuum Omni E35  Troubleshooting Cleaning Performance Issues",
+        "url_name": "Anker-eufy-Robot-Vacuum-Omni-E35-Troubleshooting-Cleaning-Performance-Issues",
+        "source_url": "https://service.eufy.com/article-description/Anker-eufy-Robot-Vacuum-Omni-E35-Troubleshooting-Cleaning-Performance-Issues",
+        "video_url": "https://www.youtube.com/embed/FsdTfha-Z7g?si=HL-ZUtrnk-DCqZer",
+        "thumbnail_url": "https://img.youtube.com/vi/FsdTfha-Z7g/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 7,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f2181bdc4e4094389ed6",
+        "resource_type": "video",
+        "title": "ANKER eufy Saug- und Wischroboter Hydrojet E35 Unboxing und Schnellstartanleitung",
+        "url_name": "ANKER-eufy-Saug--und-Wischroboter-Hydrojet-E35-Unboxing-und-Schnellstartanleitung",
+        "source_url": "https://service.eufy.com/article-description/ANKER-eufy-Saug--und-Wischroboter-Hydrojet-E35-Unboxing-und-Schnellstartanleitung",
+        "video_url": "https://www.youtube.com/embed/K1Pf1_5pXaY?si=k02wmUssDrsVa8Ai",
+        "thumbnail_url": "https://img.youtube.com/vi/K1Pf1_5pXaY/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome",
+            "category_label": "app > EufyHome"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

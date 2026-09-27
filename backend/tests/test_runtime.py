@@ -1,0 +1,165 @@
+"""Real HTTP and process boundary checks, using only the isolated test database."""
+
+import asyncio
+import json
+import os
+import socket
+import subprocess
+import sys
+import threading
+import time
+from contextlib import contextmanager
+from datetime import timedelta
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+import httpx
+import pytest
+from sqlalchemy import select
+from test_api import act, create, identify, post, source
+
+from app.config import get_settings
+from app.db import Job, SessionLocal, now
+from app.model import run_one
+
+
+@pytest.mark.parametrize("mode", ["answer", "bad_citation", "handoff", "lease_reclaimed"])
+def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode):
+    source()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "local-protocol-test")
+    monkeypatch.setattr(settings, "llm_model", "local-protocol-test")
+    received = []
+
+    class Provider(BaseHTTPRequestHandler):
+        def log_message(self, *_args):
+            pass
+
+        def do_POST(self):  # noqa: N802
+            received.append(json.loads(self.rfile.read(int(self.headers["Content-Length"]))))
+            assert self.path == "/v1/chat/completions"
+            if mode == "handoff":
+                latest = client.get(f"/api/services/{service['service_ref']}").json()
+                assert act(client, latest, "handoff").status_code == 200
+            if mode == "lease_reclaimed":
+                with SessionLocal.begin() as db:
+                    db.scalar(select(Job)).lease_until = now() + timedelta(seconds=240)
+            answer = {
+                "answer": "等待滤网完全干燥后再安装。",
+                "source_ids": ["invented" if mode == "bad_citation" else "official-manual:1"],
+            }
+            body = json.dumps({"choices": [{"message": {"content": json.dumps(answer)}}]}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    monkeypatch.setattr(settings, "llm_base_url", f"http://127.0.0.1:{server.server_port}/v1")
+    try:
+        identify(client)
+        service = create(client, "清洁滤网以后怎么处理？")
+        assert asyncio.run(run_one())
+        actual = client.get(f"/api/services/{service['service_ref']}").json()
+        assert received[0]["model"] == "local-protocol-test"
+        assert "official-manual:1" in received[0]["messages"][0]["content"]
+        assert received[0]["messages"][-1]["content"] == "清洁滤网以后怎么处理？"
+        if mode == "answer":
+            assert actual["messages"][-1]["role"] == "ai"
+            assert actual["messages"][-1]["citations"][0]["id"] == "official-manual:1"
+        elif mode == "bad_citation":
+            assert actual["messages"][-1]["role"] == "system"
+            assert actual["messages"][-1]["citations"] == []
+        else:
+            assert len(actual["messages"]) == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
+@contextmanager
+def backend_process(tmp_path):
+    with socket.socket() as candidate:
+        candidate.bind(("127.0.0.1", 0))
+        port = candidate.getsockname()[1]
+    environment = {
+        **os.environ,
+        "UPLOAD_DIR": get_settings().upload_dir,
+        "LLM_API_KEY": "",
+        "LLM_MODEL": "",
+    }
+    with (tmp_path / "server.log").open("a") as log:
+        process = subprocess.Popen(
+            [
+                sys.executable,
+                "-m",
+                "uvicorn",
+                "app.main:app",
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(port),
+            ],
+            cwd=Path(__file__).parents[1],
+            env=environment,
+            stdout=log,
+            stderr=log,
+        )
+        try:
+            with httpx.Client(base_url=f"http://127.0.0.1:{port}", timeout=5) as http:
+                deadline = time.monotonic() + 10
+                while True:
+                    assert process.poll() is None
+                    try:
+                        if http.get("/api/health").status_code == 200:
+                            break
+                    except httpx.TransportError:
+                        pass
+                    assert time.monotonic() < deadline, "Backend did not start"
+                    time.sleep(0.05)
+                yield http
+        finally:
+            process.terminate()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
+
+
+def test_process_restart_restores_identity_service_messages_and_sse_cursor(client, tmp_path):
+    identify(client)
+    service = create(client)
+    ref = service["service_ref"]
+    cursor = max(e["id"] for e in service["events"])
+    for _restart in range(2):
+        with backend_process(tmp_path) as http:
+            http.cookies.update(dict(client.cookies.items()))
+            assert http.get("/api/services").json()[0]["service_ref"] == ref
+            snapshot = http.get(f"/api/services/{ref}").json()
+            assert snapshot["messages"] == service["messages"]
+            response = post(
+                client,
+                f"/api/services/{ref}/messages",
+                {"content": "重启后补充情况", "expected_version": snapshot["version"]},
+            )
+            assert response.status_code == 200
+            service = response.json()
+            with http.stream(
+                "GET",
+                f"/api/services/{ref}/events",
+                headers={"Last-Event-ID": str(cursor)},
+            ) as events:
+                assert events.status_code == 200
+                for line in events.iter_lines():
+                    if line.startswith("id: "):
+                        next_cursor = int(line[4:])
+                        assert next_cursor > cursor
+                        cursor = next_cursor
+                        break
+                else:
+                    pytest.fail("No persisted event replayed")

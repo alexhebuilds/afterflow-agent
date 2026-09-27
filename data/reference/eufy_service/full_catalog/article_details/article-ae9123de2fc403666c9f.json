@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ae9123de2fc403666c9f",
+  "fetched_at_utc": "2026-09-27T12:28:17.893675+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-are-all-my-shared-devices-not-visible-after-logging-in-to-the-eufy-app-v4-0",
+    "resolved_url": "https://service.eufy.com/article-description/Why-are-all-my-shared-devices-not-visible-after-logging-in-to-the-eufy-app-v4-0",
+    "content_type": "text/html",
+    "source_sha256": "2d9c320039edeb68780896932f055bd84cde615f81f0006631c948101d09301d",
+    "source_bytes": 291589,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2332",
+    "title": "Why are all my shared devices not visible after logging in to the eufy app v4.0?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please tap &quot;Avatar&quot; and then tap the &quot;Shared Device&quot; to view all devices currently being shared with you.</span></span></span></span></span></span></p>\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><br></p>\n<p><br> </p>",
+    "content_text": "Please tap \"Avatar\" and then tap the \"Shared Device\" to view all devices currently being shared with you.",
+    "view_count": 8987,
+    "like_count": 1,
+    "last_published_at": "2026-08-05 04:22:12",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a8cee66e4788af8b8559",
+  "fetched_at_utc": "2026-09-27T12:27:44.756485+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-EufyHome-app-work-with-Windows-OS-phones",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-EufyHome-app-work-with-Windows-OS-phones",
+    "content_type": "text/html",
+    "source_sha256": "32f9c06327498b94fad2e4133dda2ca16df2875ab0bc5a35de7a2adca871d2ef",
+    "source_bytes": 291439,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "753",
+    "title": "Can the eufy Clean app work with Windows OS phones?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">No.<br><br>The eufy Clean app can only work with Android phones (Android 5.0 and above) and iOS phones (iOS 9.0 and above ).</span></p>",
+    "content_text": "No.\nThe eufy Clean app can only work with Android phones (Android 5.0 and above) and iOS phones (iOS 9.0 and above ).",
+    "view_count": 1721,
+    "like_count": 1,
+    "last_published_at": "2025-05-16 03:21:33",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

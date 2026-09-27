@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b4106e79a7db2401426a",
+  "fetched_at_utc": "2026-09-27T12:28:49.339788+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-use-the-BoostIQ-feature-of-my-RoboVac",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-use-the-BoostIQ-feature-of-my-RoboVac",
+    "content_type": "text/html",
+    "source_sha256": "76932e016d964a224ed46f01189bc69b79cfa39685656df5b138ba7256449983",
+    "source_bytes": 297211,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2075",
+    "title": "How to use the BoostIQ feature of my RoboVac?",
+    "content_html": "<span style=\"font-size: 16px;\"><b>1. What&#39;s BoostIQ</b></span><br><br><span style=\"font-size: 16px;\">RoboVac will automatically increase the suction power if it detects that stronger power is needed to ensure the best clean. BoostIQ™ is ideal for cleaning thicker carpets and hard-to-sweep messes, which will reduce the total cleaning time, but increase the noise level.<br><br><b>2.</b> </span><span style=\"font-size: 16px;\"><b>How to use BoostIQ feature for Bounce Non-WiFi series</b></span><br><span style=\"font-size: 16px;\">For <a href=\"https://us.eufylife.com/collections/bounce-series\" target=\"_blank\">bounce series</a> non-WiFi models such as RoboVac 11S, 11S Max, 30, in auto or single room cleaning mode, press the &quot;Fan&quot; button on the remote control to adjust the suction power level. The corresponding icon is displayed on the screen of the remote control.</span><br><img alt=\"1.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka05g000001GFlV&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RTgC\"></img><br><img alt=\"boostiq.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka05g000001GFlV&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RTg8\"></img><br><br><span style=\"font-size: 16px;\"><b>3. How to use BoostIQ feature for Bounce WiFi series </b></span><br><span style=\"font-size: 16px;\">For <a href=\"https://us.eufylife.com/collections/bounce-series\" target=\"_blank\">bounce series</a> WiFi models such as RoboVac 15C, 15C Max, 30C, 30C max, in auto or quick cleaning mode, press the &quot;Fan&quot; button on the remote control to adjust the suction power level.<br>You&#39;ll hear 2 beeps that mean the BoostIQ is chosen.</span><br><img alt=\"boostip2.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka05g000001GFlV&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RTgH\"></img><br><br><span style=\"font-size: 16px;\"><b>4. How to use BoostIQ feature for Dynamic Navigation series and iPath laser navigation series</b><br><br>For<a href=\"https://us.eufylife.com/collections/smart-dynamic-navigation-series\" target=\"_blank\"> Dynamic Navigation Series</a> and <a href=\"https://us.eufylife.com/collections/ipath-laser-navigation-series\" target=\"_blank\">iPath laser navigation series</a>, on the eufy Clean app, select the BoostIQ™ feature.</span><br><img alt=\"eufyhome app.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka05g000001GFlV&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RTgR\"></img><br><span style=\"font-size: 16px;\">If you need further assistance, please <a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">email eufy support</a>.</span>\n<div id=\"\" style=\"left: 20px;top: 1215px;\"> </div>",
+    "content_text": "1. What's BoostIQ\nRoboVac will automatically increase the suction power if it detects that stronger power is needed to ensure the best clean. BoostIQ™ is ideal for cleaning thicker carpets and hard-to-sweep messes, which will reduce the total cleaning time, but increase the noise level.\n2. How to use BoostIQ feature for Bounce Non-WiFi series\nFor bounce series non-WiFi models such as RoboVac 11S, 11S Max, 30, in auto or single room cleaning mode, press the \"Fan\" button on the remote control to adjust the suction power level. The corresponding icon is displayed on the screen of the remote control.\n3. How to use BoostIQ feature for Bounce WiFi series\nFor bounce series WiFi models such as RoboVac 15C, 15C Max, 30C, 30C max, in auto or quick cleaning mode, press the \"Fan\" button on the remote control to adjust the suction power level.\nYou'll hear 2 beeps that mean the BoostIQ is chosen.\n4. How to use BoostIQ feature for Dynamic Navigation series and iPath laser navigation series\nFor Dynamic Navigation Series and iPath laser navigation series, on the eufy Clean app, select the BoostIQ™ feature.\nIf you need further assistance, please email eufy support.",
+    "view_count": 8925,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 03:17:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

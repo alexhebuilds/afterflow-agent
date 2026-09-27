@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5292478e83f6b244c7c7",
+  "fetched_at_utc": "2026-09-27T12:19:44.735728+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-X10-Pro-Omni-triggers-the-suction-fan-error",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-X10-Pro-Omni-triggers-the-suction-fan-error",
+    "content_type": "text/html",
+    "source_sha256": "4ae8ce315576c63aad08c188bd92683fb57e4040b9ed0cf2dd639261e83fb364",
+    "source_bytes": 291798,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2269",
+    "title": "What should I do if my X10 Pro Omni triggers the suction fan error?",
+    "content_html": " \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The first step is to check and clean the dustbin and filter to verify if there are any blockages. If the dustbin is full, please empty it and clean it thoroughly. If the filter is clogged due to excessive dust and dirt, please wash the filter with cold water and allow it to dry completely before reinstalling the filter again.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 545px;\"><span style=\"height: 300px;\"><img height=\"300\" src=\"https://lh7-us.googleusercontent.com/h4OKfpMbLC0MXa3VD1F1Px7uBhCWAsROXc--56h_r2YEp-FuYsGSW2zdA2x2YZl-W_027wyOxvEn-5ecFZo12phbq2fEwXv5jqPhkCVWHsIwwSt6JPqWMeFxKiIecafLhj_vnfNoGcNQup2G8tQjTpc\" width=\"545\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions or concerns, please don&#39;t hesitate to contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "The first step is to check and clean the dustbin and filter to verify if there are any blockages. If the dustbin is full, please empty it and clean it thoroughly. If the filter is clogged due to excessive dust and dirt, please wash the filter with cold water and allow it to dry completely before reinstalling the filter again.\nIf you have any further questions or concerns, please don't hesitate to contact us for assistance.",
+    "view_count": 2198,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 08:13:41",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

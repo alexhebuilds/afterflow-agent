@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-eb25198438a00b734ec6",
+  "fetched_at_utc": "2026-09-27T12:35:40.009593+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-edit-each-category-displayed-on-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-edit-each-category-displayed-on-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "90d529b1dacf2621df0824d36c992367bed6ecaafc8f355a4eebab0011699e13",
+    "source_bytes": 261925,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1767",
+    "title": "How do I edit each category displayed on the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Once the Smart Display E10 is unlocked, swipe left on the home screen and tap the pencil icon to enter the Home Page Edit screen.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Once the Smart Display E10 is unlocked, swipe left on the home screen and tap the pencil icon to enter the Home Page Edit screen.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 711,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 07:33:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

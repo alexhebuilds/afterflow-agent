@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7f3ee9fe1fbf452b0c24",
+  "fetched_at_utc": "2026-09-27T12:23:48.790296+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-happens-when-the-video-storage-limit-of-my-eufyCam-E40-is-reached",
+    "resolved_url": "https://service.eufy.com/article-description/What-happens-when-the-video-storage-limit-of-my-eufyCam-E40-is-reached",
+    "content_type": "text/html",
+    "source_sha256": "a21f93dd7ca6e3265bbe967e90696c80fdbb352d06927d5dbaae92320567b039",
+    "source_bytes": 273416,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "839",
+    "title": "What happens when the video storage limit of my eufyCam E40 is reached?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Please note that when the video storage has reached its limit, your eufyCam E40 will continue recording videos by overwriting the oldest recordings.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note: </span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">To extend the storage duration of video recordings, it is recommended to install a compatible HDD/SSD in your HomeBase S380 to increase storage capacity.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the eufyCam E40, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Please note that when the video storage has reached its limit, your eufyCam E40 will continue recording videos by overwriting the oldest recordings.\nNote: To extend the storage duration of video recordings, it is recommended to install a compatible HDD/SSD in your HomeBase S380 to increase storage capacity.\nIf you have any other questions about the eufyCam E40, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1056,
+    "like_count": 1,
+    "last_published_at": "2025-04-30 03:41:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

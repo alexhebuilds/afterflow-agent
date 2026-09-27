@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fde3f2e7127f6810eb41",
+  "fetched_at_utc": "2026-09-27T12:37:28.411921+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-SoloCams-support-NAS",
+    "resolved_url": "https://service.eufy.com/article-description/Do-SoloCams-support-NAS",
+    "content_type": "text/html",
+    "source_sha256": "b20cf9a2f5e55689d6e571f3a2eddabe86a1ccb0328f8959343fd703482f9ccd",
+    "source_bytes": 283380,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1074",
+    "title": "Do SoloCams support NAS?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Not yet. But we are working on it. Hope we can make it soon. eufyCam 2 Series support NAS storage.</span></span></span></span></span></span></span>",
+    "content_text": "Not yet. But we are working on it. Hope we can make it soon. eufyCam 2 Series support NAS storage.",
+    "view_count": 9868,
+    "like_count": 4,
+    "last_published_at": "2024-11-27 02:13:41",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

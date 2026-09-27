@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-12fb7b835d44de11f6cf",
+  "fetched_at_utc": "2026-09-27T12:14:16.739935+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-Smart-Scale-does-not-automatically-proceed-to-analyze-my-body-composition",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-Smart-Scale-does-not-automatically-proceed-to-analyze-my-body-composition",
+    "content_type": "text/html",
+    "source_sha256": "ccb24c1b99468bbc9aa7fe7cbdb9bcd98b5f62eff1cfb26d398ea909333f98ae",
+    "source_bytes": 291732,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1894",
+    "title": "What should I do if my eufy Smart Scale does not automatically proceed to analyze my body composition?",
+    "content_html": "<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. Body composition cannot be analyzed when the user is wearing shoes or socks. Please step barefoot on the Smart Scale and maintain full contact with the electrodes to receive body composition analysis.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. The process of body composition analysis has not finished. Please stand still until the measurement on the LED display locks.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If these suggestions did not resolve your issue, please contact</span></span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #777777;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us </span></span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for further assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "1. Body composition cannot be analyzed when the user is wearing shoes or socks. Please step barefoot on the Smart Scale and maintain full contact with the electrodes to receive body composition analysis.\n2. The process of body composition analysis has not finished. Please stand still until the measurement on the LED display locks.\nIf these suggestions did not resolve your issue, please contact us for further assistance.",
+    "view_count": 7285,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:24:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

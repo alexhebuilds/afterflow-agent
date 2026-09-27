@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-40d2273d85cf40f02a8c",
+  "fetched_at_utc": "2026-09-27T12:18:04.644736+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-Power-eufy-Smart-Safe",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-Power-eufy-Smart-Safe",
+    "content_type": "text/html",
+    "source_sha256": "995ce5a81707fe03d062b044bd6a911d48a3668956bfc7d0b6ac656555037299",
+    "source_bytes": 261347,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3613",
+    "title": "How to Power eufy Smart Safe",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy Smart Safe is powered by a built-in rechargeable 2,600mAh lithium-ion battery and the battery lasts approximately 6 months under normal usage before it needs to be recharged. Alternatively, you can also plug in a USB C charging cable into the Smart Safe without needing to recharge the battery periodically.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding how to power eufy Smart Safe, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "eufy Smart Safe is powered by a built-in rechargeable 2,600mAh lithium-ion battery and the battery lasts approximately 6 months under normal usage before it needs to be recharged. Alternatively, you can also plug in a USB C charging cable into the Smart Safe without needing to recharge the battery periodically.\nIf you have further questions regarding how to power eufy Smart Safe, please contact us for assistance.",
+    "view_count": 952,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:39:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8ed5f6c97c680e72cf3d",
+  "fetched_at_utc": "2026-09-27T12:25:12.476112+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-the-chime-sound-randomly-even-no-one-is-pressing-the-wired-doorbell",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-the-chime-sound-randomly-even-no-one-is-pressing-the-wired-doorbell",
+    "content_type": "text/html",
+    "source_sha256": "68080c0ae5f117efb16a3b2e718c1ccd78610e00ce104fd11509af50505ad69a",
+    "source_bytes": 288256,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4411",
+    "title": "Why does the wireless chime sound randomly even no one is pressing the wired doorbell?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"display: none;\"> </span><span style=\"color: #000000;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the wireless chime sounds randomly even while no one is pressing the wired doorbell, please try the following tips to see if the issue can be solved:</span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"color: #000000;\">- Re-add the indoor chime in the app. Steps: Main Page &gt; Security &gt; Add Device &gt; Search Device<br>- Unplug the indoor chime and leave it unplugged for a night, then replug it back in.<br><br><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For more information, please refer to </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Troubleshoot-eufy-Doorbell-Chime-Issues\" target=\"_blank\"><span style=\"color: #2980b9;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Troubleshoot eufy Doorbell Chime Issues</span></span></span></span></span></span></span></a><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>\n<p><span style=\"font-size: 16px;\"><span style=\"color: #000000;\">If the issue persists, please contact </span><u><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"color: #2980b9;\">us</span></a></u><span style=\"color: #000000;\"> for further assistance.</span></span><br><span style=\"display: none;\"> </span> </p>",
+    "content_text": "If the wireless chime sounds randomly even while no one is pressing the wired doorbell, please try the following tips to see if the issue can be solved:\n- Re-add the indoor chime in the app. Steps: Main Page > Security > Add Device > Search Device\n- Unplug the indoor chime and leave it unplugged for a night, then replug it back in.\nFor more information, please refer to Troubleshoot eufy Doorbell Chime Issues.\nIf the issue persists, please contact us for further assistance.",
+    "view_count": 10681,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:27:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

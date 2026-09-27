@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c47affb712a521d4fdd0",
+  "fetched_at_utc": "2026-09-27T12:30:08.609343+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Video-Doorbell-C30-What-s-in-the-Box",
+    "resolved_url": "https://service.eufy.com/article-description/Video-Doorbell-C30-What-s-in-the-Box",
+    "content_type": "text/html",
+    "source_sha256": "2d8637a91664e93c3e61f2a7690464bd1fefe81a3d23153266a989614eaedab0",
+    "source_bytes": 270191,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1283",
+    "title": "Video Doorbell C30: What's in the Box?",
+    "content_html": "<h3 style=\"line-height: 1.8;margin-top: 14pt;margin-bottom: 4pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">What&#39;s included in the eufy Video Doorbell C30 package?</span></strong></h3>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x Video Doorbell C30</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x Quick Start Guide</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x Type-C USB Cable</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x Mounting Bracket</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x 15-degree Mount</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x Screw Hole Position Card</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">1x Doorbell Detaching Pin</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;\">1x Security Warning Sticker</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Video Doorbell C30, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "What's included in the eufy Video Doorbell C30 package?\n1x Video Doorbell C30\n1x Quick Start Guide\n1x Type-C USB Cable\n1x Mounting Bracket\n1x 15-degree Mount\n1x Screw Hole Position Card\n1x Doorbell Detaching Pin\n1x Security Warning Sticker\nIf you have any other questions regarding the Video Doorbell C30, please don't hesitate to contact us for further assistance.",
+    "view_count": 2788,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

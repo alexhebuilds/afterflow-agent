@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a2258ffaf9a1490a7a7a",
+  "fetched_at_utc": "2026-09-27T12:27:07.829998+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-Troubleshooting-QR-Code-Scanning-Issues",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-Troubleshooting-QR-Code-Scanning-Issues",
+    "content_type": "text/html",
+    "source_sha256": "a4bfc6db480527b0f0b2e7f4125773ddb54fd582dbcade11d20baab15748c1f5",
+    "source_bytes": 264917,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1568",
+    "title": "Smart Lock C34/E30: Troubleshooting QR Code Scanning Issues",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If the QR code on your Smart Lock C34/E30 fails to scan, please follow the troubleshooting steps below:</span></p>\n<ol style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;\">Verify Device Model Selection</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Make sure you have selected the correct device model (Smart Lock C34/E30) in the eufy app before attempting to scan the QR code. Selecting the wrong model can prevent the QR code from being recognized.</span></p>\n<ol start=\"2\" style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;\">Adjust Scanning Technique</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If the QR code does not scan after several attempts, try adjusting the angle or distance of your smartphone’s camera when aiming at the QR code. Ensure the QR code is well-lit and fully visible on your screen.</span></p>\n<ol start=\"3\" style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;\">Enter Serial Number Manually</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If scanning still fails, use the option in the eufy app to manually enter the device’s serial number. This can typically be found next to or below the QR code on your Smart Lock C34/E30.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "If the QR code on your Smart Lock C34/E30 fails to scan, please follow the troubleshooting steps below:\nVerify Device Model Selection\nMake sure you have selected the correct device model (Smart Lock C34/E30) in the eufy app before attempting to scan the QR code. Selecting the wrong model can prevent the QR code from being recognized.\nAdjust Scanning Technique\nIf the QR code does not scan after several attempts, try adjusting the angle or distance of your smartphone’s camera when aiming at the QR code. Ensure the QR code is well-lit and fully visible on your screen.\nEnter Serial Number Manually\nIf scanning still fails, use the option in the eufy app to manually enter the device’s serial number. This can typically be found next to or below the QR code on your Smart Lock C34/E30.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 1648,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 07:00:17",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

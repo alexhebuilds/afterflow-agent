@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4ef4ab127df86fdaac34",
+  "fetched_at_utc": "2026-09-27T12:19:21.080510+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-HomeKit-on-an-Android-phone",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-HomeKit-on-an-Android-phone",
+    "content_type": "text/html",
+    "source_sha256": "073f98edad1fde2754615e6b9978e13037c3739f80a3d4f7d8162d5ad6d28dd1",
+    "source_bytes": 288732,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10960",
+    "title": "Can I use HomeKit on an Android phone?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">HomeKit is an</span></span></span><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> iOS feature</span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> and it’s not available on the Android system.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">But you can use the eufyCam 2 Series, Indoor Cam 2K Series via HomeKit on iOS devices and eufy App on Android devices simultaneously.</span></span></span></span></span></span></span></p>\n<p><br><span style=\"display: none;\"> </span> </p>",
+    "content_text": "HomeKit is an iOS feature and it’s not available on the Android system.\nBut you can use the eufyCam 2 Series, Indoor Cam 2K Series via HomeKit on iOS devices and eufy App on Android devices simultaneously.",
+    "view_count": 18202,
+    "like_count": 4,
+    "last_published_at": "2024-12-25 12:57:31",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

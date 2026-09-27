@@ -1,0 +1,1081 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000004yrSRAAY",
+  "fetched_at_utc": "2026-09-27T12:08:24.107803+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000004yrSRAAY",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000004yrSRAAY",
+    "content_type": "text/html",
+    "source_sha256": "d1096283e6be1f2f37a1b03b869134bee5be6d461cab6cc7c28c2a3d2f116d9d",
+    "source_bytes": 317475,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Pet Grooming Vacuum N930",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000CRSPp&operationContext=CHATTER&contentId=05T5g00000fcRmR",
+    "id": "a085g000004yrSRAAY"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-2a4d0e5bf6c9faae21a9",
+        "resource_type": "download",
+        "title": "T2560 EU DOC",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000016671/en_US/000016671.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:46:34",
+        "last_published_at": null,
+        "view_count": 661
+      },
+      {
+        "resource_id": "download-54ae3732de72389496e9",
+        "resource_type": "download",
+        "title": "Pet Grooming Vacuum N930_EN/DE/ES/FR_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000010963/en_US/000010963.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 07:55:33",
+        "last_published_at": null,
+        "view_count": 784
+      },
+      {
+        "resource_id": "download-d49fc098665619b17c92",
+        "resource_type": "download",
+        "title": "Pet Grooming Vacuum N930_EN_Quick Start Guide",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000010962/en_US/000010962.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:11:40",
+        "last_published_at": null,
+        "view_count": 749
+      },
+      {
+        "resource_id": "download-1c9a6e99096d6d518598",
+        "resource_type": "download",
+        "title": "T2560_UKCA&EU Declaration of Conformity",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000011355/en_US/000011355.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:11:45",
+        "last_published_at": null,
+        "view_count": 657
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-59c260251c827eeac4d2",
+        "resource_type": "article",
+        "article_id": "3239",
+        "title": "Can HomeVac be used in humid environments?",
+        "url_name": "Can-HomeVac-S11-be-used-in-humid-environments",
+        "source_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-be-used-in-humid-environments",
+        "view_count": 876,
+        "like_count": 1,
+        "last_published_at": "2022-04-08 06:50:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c2ef1901bee3a4866d6",
+        "resource_type": "article",
+        "article_id": "3231",
+        "title": "What objects should I avoid when vacuuming with HomeVac?",
+        "url_name": "What-objects-should-I-avoid-when-vacuuming-with-HomoVac-1617431327456",
+        "source_url": "https://service.eufy.com/article-description/What-objects-should-I-avoid-when-vacuuming-with-HomoVac-1617431327456",
+        "view_count": 1363,
+        "like_count": 1,
+        "last_published_at": "2022-05-12 01:37:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6589ed9b9dd4caa59d93",
+        "resource_type": "article",
+        "article_id": "2090",
+        "title": "How to recycle my eufy?",
+        "url_name": "How-to-recycle-my-eufy-1617365033060",
+        "source_url": "https://service.eufy.com/article-description/How-to-recycle-my-eufy-1617365033060",
+        "view_count": 5511,
+        "like_count": 1,
+        "last_published_at": "2022-12-29 02:36:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8a376a996f6d7e958bbd",
+        "resource_type": "article",
+        "article_id": "2104",
+        "title": "How to Unsubscribe Newsletter From Anker/Soundcore/eufy/Nebula?",
+        "url_name": "How-to-Unsubscribe-Newsletter-From-Anker-Soundcore-eufy-Nebula",
+        "source_url": "https://service.eufy.com/article-description/How-to-Unsubscribe-Newsletter-From-Anker-Soundcore-eufy-Nebula",
+        "view_count": 3346,
+        "like_count": 1,
+        "last_published_at": "2023-01-12 02:15:18",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Security",
+            "category_label": "website > Internal_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Appliances",
+            "category_label": "website > Internal_Appliances"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_website_promotion",
+            "category_label": "website > External_website_promotion"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_website_promotion",
+            "category_label": "website > Internal_website_promotion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 16:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c7c1b4da9b9f745dff12",
+        "resource_type": "article",
+        "article_id": "2035",
+        "title": "eufy Product Warranty FAQ",
+        "url_name": "eufy-Product-Warranty-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-Product-Warranty-FAQ",
+        "view_count": 53597,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:40:34",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fb5316204aa75301303e",
+        "resource_type": "article",
+        "article_id": "1058",
+        "title": "eufy US Official Website Order FAQ",
+        "url_name": "eufy-US-Official-Website-Order-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-US-Official-Website-Order-FAQ",
+        "view_count": 17286,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b85bf0f7330be0793331",
+        "resource_type": "article",
+        "article_id": "3232",
+        "title": "eufy Pet Grooming Vacuum N930 filters FAQ",
+        "url_name": "eufy-Pet-Grooming-Vacuum-N930-filters-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-Pet-Grooming-Vacuum-N930-filters-FAQ",
+        "view_count": 1315,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-83f317efec40450fbf5f",
+        "resource_type": "article",
+        "article_id": "3236",
+        "title": "How Loud is the Pet Grooming Vacuum N930 when it is being Used?",
+        "url_name": "How-Loud-is-the-Pet-Grooming-Vacuum-N930-when-it-is-being-Used",
+        "source_url": "https://service.eufy.com/article-description/How-Loud-is-the-Pet-Grooming-Vacuum-N930-when-it-is-being-Used",
+        "view_count": 990,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-183d58f7c3e44c77886c",
+        "resource_type": "article",
+        "article_id": "3230",
+        "title": "What should I do if my Pet Grooming Vacuum N930 Cannot Power on?",
+        "url_name": "What-should-I-do-if-my-Pet-Grooming-Vacuum-N930-Cannot-Power-on",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-Pet-Grooming-Vacuum-N930-Cannot-Power-on",
+        "view_count": 1586,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-078468f27b81b84b5e85",
+        "resource_type": "article",
+        "article_id": "3237",
+        "title": "What should I do if the suction mode indicator light on my Pet Grooming Vacuum N930 stays on but the vacuum stops working?",
+        "url_name": "What-should-I-do-if-the-suction-mode-indicator-light-on-my-Pet-Grooming-Vacuum-N930-stays-on-but-the-vacuum-stops-working",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-suction-mode-indicator-light-on-my-Pet-Grooming-Vacuum-N930-stays-on-but-the-vacuum-stops-working",
+        "view_count": 967,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fcfe44d0a0769b1a6afa",
+        "resource_type": "article",
+        "article_id": "3229",
+        "title": "What should I do if the suction mode indicator light on my Pet Grooming Vacuum N930 flashes for 10 seconds and the vacuum stops working?",
+        "url_name": "What-should-I-do-if-the-suction-mode-indicator-light-on-my-Pet-Grooming-Vacuum-N930-flashes-for-10-seconds-and-the-vacuum-stops-working",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-suction-mode-indicator-light-on-my-Pet-Grooming-Vacuum-N930-flashes-for-10-seconds-and-the-vacuum-stops-working",
+        "view_count": 1823,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b3b130b344c28e52c7bd",
+        "resource_type": "article",
+        "article_id": "3241",
+        "title": "What should I do if the suction power for my Pet Grooming Vacuum N930 has diminished?",
+        "url_name": "What-should-I-do-if-the-suction-power-for-my-Pet-Grooming-Vacuum-N930-has-diminished",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-suction-power-for-my-Pet-Grooming-Vacuum-N930-has-diminished",
+        "view_count": 826,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c7d86cb26af8d4344b7d",
+        "resource_type": "article",
+        "article_id": "3242",
+        "title": "How to Store Accessories for the Pet Grooming Vacuum N930",
+        "url_name": "How-to-Store-Accessories-for-the-Pet-Grooming-Vacuum-N930",
+        "source_url": "https://service.eufy.com/article-description/How-to-Store-Accessories-for-the-Pet-Grooming-Vacuum-N930",
+        "view_count": 818,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-354a29c28b8f14855a20",
+        "resource_type": "article",
+        "article_id": "3235",
+        "title": "How to Achieve Different Pet Hair Lengths",
+        "url_name": "How-to-Achieve-Different-Pet-Hair-Lengths",
+        "source_url": "https://service.eufy.com/article-description/How-to-Achieve-Different-Pet-Hair-Lengths",
+        "view_count": 1002,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-46008e02d0ac39b1a34c",
+        "resource_type": "article",
+        "article_id": "3243",
+        "title": "The Hose Length of the Pet Grooming Vacuum N930",
+        "url_name": "The-Hose-Length-of-the-Pet-Grooming-Vacuum-N930",
+        "source_url": "https://service.eufy.com/article-description/The-Hose-Length-of-the-Pet-Grooming-Vacuum-N930",
+        "view_count": 779,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8e690b5f738766924945",
+        "resource_type": "article",
+        "article_id": "3240",
+        "title": "The Power Cord Length of the Pet Grooming Vacuum N930",
+        "url_name": "The-Power-Cord-Length-of-the-Pet-Grooming-Vacuum-N930",
+        "source_url": "https://service.eufy.com/article-description/The-Power-Cord-Length-of-the-Pet-Grooming-Vacuum-N930",
+        "view_count": 873,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3157fb5efb99f26b67b7",
+        "resource_type": "article",
+        "article_id": "3244",
+        "title": "The Dust Cup Capacity of the Pet Grooming Vacuum N930",
+        "url_name": "The-Dust-Cup-Capacity-of-the-Pet-Grooming-Vacuum-N930",
+        "source_url": "https://service.eufy.com/article-description/The-Dust-Cup-Capacity-of-the-Pet-Grooming-Vacuum-N930",
+        "view_count": 697,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-49982c8e082e073b414e",
+        "resource_type": "article",
+        "article_id": "3234",
+        "title": "How to Select the Suction Power Level for the Pet Grooming Vacuum N930",
+        "url_name": "How-to-Select-the-Suction-Power-Level-for-the-Pet-Grooming-Vacuum-N930",
+        "source_url": "https://service.eufy.com/article-description/How-to-Select-the-Suction-Power-Level-for-the-Pet-Grooming-Vacuum-N930",
+        "view_count": 1014,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a96fe578bd6bfa165bbc",
+        "resource_type": "article",
+        "article_id": "3238",
+        "title": "How to Assemble the Pet Grooming Vacuum N930",
+        "url_name": "How-to-Assemble-the-Pet-Grooming-Vacuum-N930",
+        "source_url": "https://service.eufy.com/article-description/How-to-Assemble-the-Pet-Grooming-Vacuum-N930",
+        "view_count": 902,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-84d133d968520db52e04",
+        "resource_type": "article",
+        "article_id": "3233",
+        "title": "Tips on Using the Pet Grooming Vacuum N930 Attachment Tools",
+        "url_name": "Tips-on-Using-the-Pet-Grooming-Vacuum-N930-Attachment-Tools",
+        "source_url": "https://service.eufy.com/article-description/Tips-on-Using-the-Pet-Grooming-Vacuum-N930-Attachment-Tools",
+        "view_count": 1121,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6c0f3412848008d49d18",
+        "resource_type": "article",
+        "article_id": "718",
+        "title": "How can I provide sufficient proof of purchase to claim a warranty?",
+        "url_name": "How-can-I-provide-sufficient-proof-of-purchase-to-claim-a-warranty",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-provide-sufficient-proof-of-purchase-to-claim-a-warranty",
+        "view_count": 14256,
+        "like_count": 1,
+        "last_published_at": "2025-05-16 03:09:08",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Appliances",
+            "category_label": "website > Internal_Appliances"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40794500a2845c943a0f",
+        "resource_type": "article",
+        "article_id": "1045",
+        "title": "How to contact a Human Customer Service Representative?",
+        "url_name": "How-to-contact-a-Human-Customer-Service-Representative",
+        "source_url": "https://service.eufy.com/article-description/How-to-contact-a-Human-Customer-Service-Representative",
+        "view_count": 54383,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:43:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-0fe1b3f48695e2043569",
+        "resource_type": "video",
+        "title": "eufy Clean N930: Quick Start Guide",
+        "url_name": "eufy-Clean-N930-Quick-Start-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-N930-Quick-Start-Guide",
+        "video_url": "https://www.youtube.com/embed/xMEfuNmGYf4",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/230217_174709_eufy-clean-n930-quick-start-guide.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 951,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-dbcbfc1cd1d037e081cb",
+        "resource_type": "video",
+        "title": "eufy Clean N930:  Cleaning and Maintenance",
+        "url_name": "eufy-Clean-N930-Cleaning-and-Maintenance",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-N930-Cleaning-and-Maintenance",
+        "video_url": "https://www.youtube.com/embed/rWDpmeXSVXs",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/230217_174707_eufy-clean-n930-cleaning-and-maintenance.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 781,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-3dbc751f45655469dcfa",
+        "resource_type": "video",
+        "title": "eufy Clean N930:  Troubleshooting for Suction Decrease",
+        "url_name": "eufy-Clean-N930-Troubleshooting-for-Suction-Decrease",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-N930-Troubleshooting-for-Suction-Decrease",
+        "video_url": "https://www.youtube.com/embed/m_H6rlOpfq0",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/230217_174711_eufy-clean-n930-troubleshooting-for-suction-decrease.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 784,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-3b75c8e7d5a81cdc51d5",
+        "resource_type": "video",
+        "title": "eufy Clean N930: Troubleshooting When the Device Stop Working during Use",
+        "url_name": "eufy-Clean-N930-Troubleshooting-when-the-Device-Stop-Working-during-Use",
+        "source_url": "https://service.eufy.com/article-description/eufy-Clean-N930-Troubleshooting-when-the-Device-Stop-Working-during-Use",
+        "video_url": "https://www.youtube.com/embed/-NsUDdXDWDk",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/230217_174713_eufy-clean-n930-troubleshooting-when-the-device-stop-working-during-use.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 744,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

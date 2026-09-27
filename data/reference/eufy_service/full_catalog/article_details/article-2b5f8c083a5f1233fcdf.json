@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2b5f8c083a5f1233fcdf",
+  "fetched_at_utc": "2026-09-27T12:15:58.911108+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-unlock-and-lock-eufy-C210-Smart-Lock-if-I-do-not-have-the-administrator-access-permission",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-unlock-and-lock-eufy-C210-Smart-Lock-if-I-do-not-have-the-administrator-access-permission",
+    "content_type": "text/html",
+    "source_sha256": "24f511fa0d29344ed1c68d5acfa3984c9896ea78090e4006a3ac813d8721f0a8",
+    "source_bytes": 260270,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3400",
+    "title": "Can I unlock and lock eufy C210 Smart Lock if I do not have the administrator access permission?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. Please rest assured that users who have been granted authorized access by the owner of the C210 Smart Lock with either admin or guest permission are able to unlock and lock the door by using the eufy app.</span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy C210 Smart Lock, please contact </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Yes. Please rest assured that users who have been granted authorized access by the owner of the C210 Smart Lock with either admin or guest permission are able to unlock and lock the door by using the eufy app.\nIf you have any further questions regarding eufy C210 Smart Lock, please contact us for assistance.",
+    "view_count": 18,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 09:44:41",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

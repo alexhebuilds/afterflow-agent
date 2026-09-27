@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-05b9c3cba9bacd7210ab",
+  "fetched_at_utc": "2026-09-27T12:13:13.533815+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Outdoor-Cam-have-the-geofencing-feature",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Outdoor-Cam-have-the-geofencing-feature",
+    "content_type": "text/html",
+    "source_sha256": "8e46e91684f538986268fb4dfe276a150c1758a074004fd28f8c05737bb0be5d",
+    "source_bytes": 286113,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4532",
+    "title": "Does eufy Outdoor Cam have the geofencing feature?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.  eufy Outdoor Cam has the geofencing feature, please make sure eufySecuirty app is updated to the latest version. Learn more from </span></span></span></span></span><a href=\"https://service.eufy.com/article-description/How-Does-Geofencing-Work-for-eufy-Devices\" target=\"_blank\" rel=\"noopener\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">How Does Geofencing Work for eufy Devices</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></p>",
+    "content_text": "Yes. eufy Outdoor Cam has the geofencing feature, please make sure eufySecuirty app is updated to the latest version. Learn more from How Does Geofencing Work for eufy Devices.",
+    "view_count": 2425,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 08:31:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

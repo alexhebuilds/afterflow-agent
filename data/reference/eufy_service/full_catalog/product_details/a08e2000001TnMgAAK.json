@@ -1,0 +1,1131 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000001TnMgAAK",
+  "fetched_at_utc": "2026-09-27T12:11:02.040578+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000001TnMgAAK",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000001TnMgAAK",
+    "content_type": "text/html",
+    "source_sha256": "7f598f26a35fdd66ff79c8df0294dcb1ef1fb7df56250e44200e7da255242937",
+    "source_bytes": 323801,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Robot Vacuum Omni S2",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000HRMU6&operationContext=CHATTER&contentId=05Te200000QJvN6",
+    "id": "a08e2000001TnMgAAK"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-2f8b0ebf668848f02c44",
+        "resource_type": "download",
+        "title": "【T2081】【S2】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032573/en_US/000032573.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-06 02:45:18",
+        "last_published_at": null,
+        "view_count": 275
+      },
+      {
+        "resource_id": "download-e0a187eaacce2955e457",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Gebruikersgids (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032447/en_US/000032447.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:41:01",
+        "last_published_at": null,
+        "view_count": 552
+      },
+      {
+        "resource_id": "download-225279df5830a2fce58b",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Brukerhåndbok (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032448/en_US/000032448.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:41:40",
+        "last_published_at": null,
+        "view_count": 213
+      },
+      {
+        "resource_id": "download-2800af11577ecc2fd9e1",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Przewodnik Użytkownika (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032449/en_US/000032449.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:43:30",
+        "last_published_at": null,
+        "view_count": 242
+      },
+      {
+        "resource_id": "download-aa27568f169bd61180b1",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Användarhandledning (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032450/en_US/000032450.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:44:06",
+        "last_published_at": null,
+        "view_count": 271
+      },
+      {
+        "resource_id": "download-369787488cb51609bd0d",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Kullanım Kılavuzu (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032452/en_US/000032452.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:44:32",
+        "last_published_at": null,
+        "view_count": 226
+      },
+      {
+        "resource_id": "download-e5003a9d719d1c196a40",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 User Guide (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032309/en_US/000032309.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:32:40",
+        "last_published_at": null,
+        "view_count": 2089
+      },
+      {
+        "resource_id": "download-ea6e7e1da1afe6e5560b",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2   Hướng dẫn sử dụng (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032453/en_US/000032453.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:45:05",
+        "last_published_at": null,
+        "view_count": 236
+      },
+      {
+        "resource_id": "download-db6477ac160c8f6a898f",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 دليل المستخدم (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032439/en_US/000032439.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:33:39",
+        "last_published_at": null,
+        "view_count": 274
+      },
+      {
+        "resource_id": "download-704fb58d42f787fd21f1",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 用户指南 (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032451/en_US/000032451.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:45:33",
+        "last_published_at": null,
+        "view_count": 456
+      },
+      {
+        "resource_id": "download-9dcb5136b344c3b2f10b",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Brugervejledning (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032440/en_US/000032440.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:34:19",
+        "last_published_at": null,
+        "view_count": 282
+      },
+      {
+        "resource_id": "download-315fa2abfcaf46e4c31b",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Benutzerhandbuch (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032441/en_US/000032441.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:35:27",
+        "last_published_at": null,
+        "view_count": 372
+      },
+      {
+        "resource_id": "download-575f3a20ad8b07f4dba5",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Guía del Usuario (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032442/en_US/000032442.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:36:35",
+        "last_published_at": null,
+        "view_count": 294
+      },
+      {
+        "resource_id": "download-dcf8bd77a0f3bd806fd3",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Guide de l'utilisateur (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032444/en_US/000032444.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:38:04",
+        "last_published_at": null,
+        "view_count": 459
+      },
+      {
+        "resource_id": "download-dbee43d930c86532afd9",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 מדריך למשתמש (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032445/en_US/000032445.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:39:10",
+        "last_published_at": null,
+        "view_count": 277
+      },
+      {
+        "resource_id": "download-fab4d7b23df4aba4ea81",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Guida per L'utente (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032446/en_US/000032446.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-01-09 03:40:24",
+        "last_published_at": null,
+        "view_count": 239
+      },
+      {
+        "resource_id": "download-6e2941c4dd9ea8848653",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S2 Käyttöopas (T2081)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000032443/en_US/000032443.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-03-16 06:16:27",
+        "last_published_at": null,
+        "view_count": 256
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-48ce32e8ec7741594c87",
+        "resource_type": "article",
+        "article_id": "483",
+        "title": "🤝How Your eufy Warranty Service Works",
+        "url_name": "How-Your-eufy-Warranty-Service-Works",
+        "source_url": "https://service.eufy.com/article-description/How-Your-eufy-Warranty-Service-Works",
+        "view_count": 45472,
+        "like_count": 1,
+        "last_published_at": "2025-11-07 04:15:33",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1158e7e12c5e7362318e",
+        "resource_type": "article",
+        "article_id": "501",
+        "title": "S2 Features Introduction",
+        "url_name": "S2-Features-Introduction",
+        "source_url": "https://service.eufy.com/article-description/S2-Features-Introduction",
+        "view_count": 847,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 06:25:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5344c4110f483793dc35",
+        "resource_type": "article",
+        "article_id": "502",
+        "title": "What to Do if My S2 Robot Has Poor Obstacle Avoidance or Collides with Furniture",
+        "url_name": "What-to-Do-if-My-S2-Robot-Has-Poor-Obstacle-Avoidance-or-Collides-with-Furniture",
+        "source_url": "https://service.eufy.com/article-description/What-to-Do-if-My-S2-Robot-Has-Poor-Obstacle-Avoidance-or-Collides-with-Furniture",
+        "view_count": 812,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 07:03:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-db3defda18fafc0c1977",
+        "resource_type": "article",
+        "article_id": "499",
+        "title": "What to Do if My S2 Robot Disconnects from the Base Station",
+        "url_name": "What-to-Do-if-My-S2-Robot-Disconnects-from-the-Base-Station",
+        "source_url": "https://service.eufy.com/article-description/What-to-Do-if-My-S2-Robot-Disconnects-from-the-Base-Station",
+        "view_count": 887,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 07:06:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7182dd431b5c8833ed3c",
+        "resource_type": "article",
+        "article_id": "503",
+        "title": "What Should I Do if My S2 Robot Makes an Unusual Noise",
+        "url_name": "What-Should-I-Do-if-My-S2-Robot-Makes-an-Unusual-Noise",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-if-My-S2-Robot-Makes-an-Unusual-Noise",
+        "view_count": 725,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 07:13:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d18b29d80a8bd366b77c",
+        "resource_type": "article",
+        "article_id": "494",
+        "title": "Does the S2 Robot Support Multiple Floors? Can the S2 Robot Save Multiple Maps?",
+        "url_name": "Does-the-S2-Robot-Support-Multiple-Floors-Can-the-S2-Robot-Save-Multiple-Maps",
+        "source_url": "https://service.eufy.com/article-description/Does-the-S2-Robot-Support-Multiple-Floors-Can-the-S2-Robot-Save-Multiple-Maps",
+        "view_count": 1472,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 09:09:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a2075145d3cc47b2b56a",
+        "resource_type": "article",
+        "article_id": "506",
+        "title": "What Should I do If my S2 Robot Gets Stuck on a Carpet or Rug",
+        "url_name": "What-Should-I-do-If-my-S2-Robot-Gets-Stuck-on-a-Carpet-or-Rug",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-do-If-my-S2-Robot-Gets-Stuck-on-a-Carpet-or-Rug",
+        "view_count": 511,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 06:45:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ba689abd93c9c6a7d08b",
+        "resource_type": "article",
+        "article_id": "504",
+        "title": "What Should I Do If My S2 Shows Error 6119: \"Base Station Dust Collection Duct Blocked\"",
+        "url_name": "What-Should-I-Do-If-My-S2-Shows-Error-6119-Base-Station-Dust-Collection-Duct-Blocked",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Shows-Error-6119-Base-Station-Dust-Collection-Duct-Blocked",
+        "view_count": 704,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 09:11:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f138665c5aa660080145",
+        "resource_type": "article",
+        "article_id": "498",
+        "title": "What Should I Do If My S2 Robot Is Set to Vacuum and Mop Mode but Only Performs Vacuuming",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Is-Set-to-Vacuum-and-Mop-Mode-but-Only-Performs-Vacuuming",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Is-Set-to-Vacuum-and-Mop-Mode-but-Only-Performs-Vacuuming",
+        "view_count": 893,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 09:13:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-35bbce4007c5cd57a4c6",
+        "resource_type": "article",
+        "article_id": "496",
+        "title": "What Should I Do If My S2 Robot Leaves Streaks Or Water Marks During Mopping",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Leaves-Streaks-Or-Water-Marks-During-Mopping",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Leaves-Streaks-Or-Water-Marks-During-Mopping",
+        "view_count": 1310,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 09:15:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dcb5d6e69e4ded78464a",
+        "resource_type": "article",
+        "article_id": "497",
+        "title": "What Should I Do If My S2 Shows Error 6011: \"Base Station Clean Water Tank Is Empty, Please Add Water.\"",
+        "url_name": "What-Should-I-Do-If-My-S2-Shows-Error-6011-Base-Station-Clean-Water-Tank-Is-Empty-Please-Add-Water",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Shows-Error-6011-Base-Station-Clean-Water-Tank-Is-Empty-Please-Add-Water",
+        "view_count": 999,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 09:17:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e13b778ae833ca8c5d75",
+        "resource_type": "article",
+        "article_id": "505",
+        "title": "What Should I Do If My S2 Robot’s Map or Furniture Display Is Inaccurate",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-s-Map-or-Furniture-Display-Is-Inaccurate",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-s-Map-or-Furniture-Display-Is-Inaccurate",
+        "view_count": 642,
+        "like_count": 1,
+        "last_published_at": "2026-01-07 09:18:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a42e815c58f3977fe531",
+        "resource_type": "article",
+        "article_id": "484",
+        "title": "Clean to eufy App Migration Guide - FAQ",
+        "url_name": "Clean-to-eufy-App-Migration-Guide---FAQ",
+        "source_url": "https://service.eufy.com/article-description/Clean-to-eufy-App-Migration-Guide---FAQ",
+        "view_count": 8043,
+        "like_count": 22,
+        "last_published_at": "2026-01-14 02:26:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a77b6cbdf6fae1676369",
+        "resource_type": "article",
+        "article_id": "488",
+        "title": "What Should I Do If My S2 Robot Cannot Connect to Wi-Fi or Shows Offline",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Cannot-Connect-to-Wi-Fi-or-Shows-Offline",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Cannot-Connect-to-Wi-Fi-or-Shows-Offline",
+        "view_count": 3520,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 01:20:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e4be97ce765e6cfcd703",
+        "resource_type": "article",
+        "article_id": "489",
+        "title": "What Should I Do If My S2 Robot Misses Areas or Does Not Mop Certain Spots",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Misses-Areas-or-Does-Not-Mop-Certain-Spots",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Misses-Areas-or-Does-Not-Mop-Certain-Spots",
+        "view_count": 3361,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 01:20:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-23e8b0175874e1bb3b47",
+        "resource_type": "article",
+        "article_id": "492",
+        "title": "What to Do If my S2 Robot Cannot Charge or Charges Slowly",
+        "url_name": "What-to-Do-If-my-S2-Robot-Cannot-Charge-or-Charges-Slowly",
+        "source_url": "https://service.eufy.com/article-description/What-to-Do-If-my-S2-Robot-Cannot-Charge-or-Charges-Slowly",
+        "view_count": 1928,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 01:21:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0604cd3138feed202ef2",
+        "resource_type": "article",
+        "article_id": "500",
+        "title": "What Should I Do If My S2 Robot Has Poor Edge Cleaning Performance",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Has-Poor-Edge-Cleaning-Performance",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Has-Poor-Edge-Cleaning-Performance",
+        "view_count": 871,
+        "like_count": 1,
+        "last_published_at": "2026-01-20 02:05:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-227445a988500528d782",
+        "resource_type": "article",
+        "article_id": "491",
+        "title": "What Should I Do If My S2 Robot Has Poor Mopping or Cleaning Performance",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Has-Poor-Mopping-or-Cleaning-Performance",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Has-Poor-Mopping-or-Cleaning-Performance",
+        "view_count": 3234,
+        "like_count": 1,
+        "last_published_at": "2026-01-20 02:09:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-560aa3e6e94314c78236",
+        "resource_type": "article",
+        "article_id": "493",
+        "title": "How should I correctly place my S2 robot's base station?",
+        "url_name": "How-should-I-correctly-place-my-S2-robot-s-base-station",
+        "source_url": "https://service.eufy.com/article-description/How-should-I-correctly-place-my-S2-robot-s-base-station",
+        "view_count": 1866,
+        "like_count": 1,
+        "last_published_at": "2026-01-20 02:17:49",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9b19f9ab816598a0809e",
+        "resource_type": "article",
+        "article_id": "487",
+        "title": "What information does Eufy need to resolve a technical issue with my S2 robot?",
+        "url_name": "What-information-does-Eufy-need-to-resolve-a-technical-issue-with-my-S2-robot",
+        "source_url": "https://service.eufy.com/article-description/What-information-does-Eufy-need-to-resolve-a-technical-issue-with-my-S2-robot",
+        "view_count": 4432,
+        "like_count": 1,
+        "last_published_at": "2026-01-20 02:19:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ac1270c5058af65025e5",
+        "resource_type": "article",
+        "article_id": "495",
+        "title": "What Should I Do If my S2 Robot Cannot Cross a Threshold",
+        "url_name": "What-Should-I-Do-If-my-S2-Robot-Cannot-Cross-a-Threshold",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-my-S2-Robot-Cannot-Cross-a-Threshold",
+        "view_count": 1343,
+        "like_count": 1,
+        "last_published_at": "2026-01-20 02:26:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Map_Navigation",
+            "category_label": "app > EufyHome_Map_Navigation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cbd02d97b0731d88c78d",
+        "resource_type": "article",
+        "article_id": "490",
+        "title": "What Should I Do If My S2 Robot Shows Error 6018 Base Station Water Injection Abnormal",
+        "url_name": "What-Should-I-Do-If-My-S2-Robot-Shows-Error-6018-Base-Station-Water-Injection-Abnormal",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-If-My-S2-Robot-Shows-Error-6018-Base-Station-Water-Injection-Abnormal",
+        "view_count": 3351,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 01:20:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5844a72aee9269a68da2",
+        "resource_type": "article",
+        "article_id": "485",
+        "title": "What is the difference between S1 pro and S2?",
+        "url_name": "What-is-the-difference-between-S1-pro-and-S2",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-difference-between-S1-pro-and-S2",
+        "view_count": 7973,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 01:19:47",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-86b700fab5db37977a73",
+        "resource_type": "article",
+        "article_id": "486",
+        "title": "Welcome to the eufy family!Your brand-new S2 robot is ready and waiting to serve you.",
+        "url_name": "Welcome-to-the-eufy-family-Your-brand-new-S2-robot-is-ready-and-waiting-to-serve-you",
+        "source_url": "https://service.eufy.com/article-description/Welcome-to-the-eufy-family-Your-brand-new-S2-robot-is-ready-and-waiting-to-serve-you",
+        "view_count": 4601,
+        "like_count": 1,
+        "last_published_at": "2026-01-06 01:22:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a435270b90e9b7091c77",
+        "resource_type": "article",
+        "article_id": "507",
+        "title": "What to Do if Your S2 Robot (T2081) or App Reports error 6026 \"Base station dirty water pump error. Please contact customer service.\"",
+        "url_name": "What-to-Do-if-Your-S2-Robot-T2081-or-App-Reports-error-6026-Base-station-dirty-water-pump-error-Please-contact-customer-service",
+        "source_url": "https://service.eufy.com/article-description/What-to-Do-if-Your-S2-Robot-T2081-or-App-Reports-error-6026-Base-station-dirty-water-pump-error-Please-contact-customer-service",
+        "view_count": 86,
+        "like_count": 1,
+        "last_published_at": "2026-07-28 08:15:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-88820462180e5c893eff",
+        "resource_type": "article",
+        "article_id": "320",
+        "title": "How to Find Your Product’s Serial Number (SN) and Product Number (PN)",
+        "url_name": "How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
+        "source_url": "https://service.eufy.com/article-description/How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
+        "view_count": 7360,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:01:21",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-ef847ee37baa124ad8f8",
+        "resource_type": "video",
+        "title": "Troubleshooting Noise Issues",
+        "url_name": "Troubleshooting-Noise-Issues",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Noise-Issues",
+        "video_url": "https://www.youtube.com/embed/TdkRme6K1aE?si=eRB9pNpc8jt-YRgG",
+        "thumbnail_url": "https://img.youtube.com/vi/TdkRme6K1aE/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 402,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-2247b65c96519b0fab1e",
+        "resource_type": "video",
+        "title": "Troubleshooting Odor Issues",
+        "url_name": "Troubleshooting-Odor-Issues",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Odor-Issues",
+        "video_url": "https://www.youtube.com/embed/aN--34NE9a8?si=ST230Ti0e7hZvNNA",
+        "thumbnail_url": "https://img.youtube.com/vi/aN--34NE9a8/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 458,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-c86e0e0a9a06fde88817",
+        "resource_type": "video",
+        "title": "Pairing the Base Station and Robot",
+        "url_name": "Pairing-the-Base-Station-and-Robot",
+        "source_url": "https://service.eufy.com/article-description/Pairing-the-Base-Station-and-Robot",
+        "video_url": "https://www.youtube.com/embed/y1nt3DRA6xw?si=489tpZ7k5f1tNdRs",
+        "thumbnail_url": "https://img.youtube.com/vi/y1nt3DRA6xw/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 383,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Manual_and_Download",
+            "category_label": "website > External_Manual_and_Download"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-aabfe52b4147777c80ca",
+        "resource_type": "video",
+        "title": "How to control S2 via the App",
+        "url_name": "How-to-control-S2-via-the-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-control-S2-via-the-App",
+        "video_url": "https://www.youtube.com/embed/7W3upCy3hrw?si=iPbcD3VZ37GAmrY0",
+        "thumbnail_url": "https://img.youtube.com/vi/7W3upCy3hrw/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 219,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-a4603d0f079a425cdf5f",
+        "resource_type": "video",
+        "title": "S2 WiFi connection Tutorial",
+        "url_name": "S2-WiFi-connection-Tutorial",
+        "source_url": "https://service.eufy.com/article-description/S2-WiFi-connection-Tutorial",
+        "video_url": "https://www.youtube.com/embed/rcIlnU3tExo?si=aCpW41XB17BCzndw",
+        "thumbnail_url": "https://img.youtube.com/vi/rcIlnU3tExo/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 310,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Connection",
+            "category_label": "app > EufyHome_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-ee1e9ebad928fd833730",
+        "resource_type": "video",
+        "title": "Eufy Robot Vacuum Omni S2 & S1 Pro Unboxing and Installation Instructions for the Auto Refill and Drainage System",
+        "url_name": "Eufy-Robot-Vacuum-Omni-S2-S1-Pro-Unboxing-and-Installation-Instructions-for-the-Auto-Refill-and-Drainage-System",
+        "source_url": "https://service.eufy.com/article-description/Eufy-Robot-Vacuum-Omni-S2-S1-Pro-Unboxing-and-Installation-Instructions-for-the-Auto-Refill-and-Drainage-System",
+        "video_url": "https://www.youtube.com/embed/KzEnQyPTwCc?si=u7DUleQiuG94_djU",
+        "thumbnail_url": "https://img.youtube.com/vi/KzEnQyPTwCc/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1059,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-62ec8856b5412d33d781",
+        "resource_type": "video",
+        "title": "Eufy S2 Robot Vacuum Unboxing and How-to Video",
+        "url_name": "Eufy-S2-Robot-Vacuum-Unboxing-and-How-to-Video",
+        "source_url": "https://service.eufy.com/article-description/Eufy-S2-Robot-Vacuum-Unboxing-and-How-to-Video",
+        "video_url": "https://www.youtube.com/embed/0kZZWTQEO_I?si=pqK_svQf1hgdveuc",
+        "thumbnail_url": "https://img.youtube.com/vi/0kZZWTQEO_I/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 567,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-b17e044028ceb5ec3d22",
+        "resource_type": "video",
+        "title": "Cleaning and Maintaining Accessories",
+        "url_name": "Cleaning-and-Maintaining-Accessories",
+        "source_url": "https://service.eufy.com/article-description/Cleaning-and-Maintaining-Accessories",
+        "video_url": "https://www.youtube.com/embed/aTNrP6QlqF8?si=9KXxILyUzxXtmYgk",
+        "thumbnail_url": "https://img.youtube.com/vi/aTNrP6QlqF8/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 335,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Manual_and_Download",
+            "category_label": "website > External_Manual_and_Download"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-e8dfc54b2531ea2eae89",
+        "resource_type": "video",
+        "title": "Troubleshooting Vacuuming Issues",
+        "url_name": "Troubleshooting-Vacuuming-Issues",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Vacuuming-Issues",
+        "video_url": "https://www.youtube.com/embed/5p9KL4Fe0s0?si=1qdvr8N28cSlTUr1",
+        "thumbnail_url": "https://img.youtube.com/vi/5p9KL4Fe0s0/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 328,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-05a0b23cf75cab0c2e63",
+        "resource_type": "video",
+        "title": "Charging failed or dust collection issue",
+        "url_name": "Charging-failed-or-dust-collection-issue",
+        "source_url": "https://service.eufy.com/article-description/Charging-failed-or-dust-collection-issue",
+        "video_url": "https://www.youtube.com/embed/pkMyDZ9ZZDs?si=sFnE8qXOilzpACiD",
+        "thumbnail_url": "https://img.youtube.com/vi/pkMyDZ9ZZDs/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 265,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-af679c725ce944a3895f",
+        "resource_type": "video",
+        "title": "Troubleshooting Base Station Water Level and Pumping Issues",
+        "url_name": "Troubleshooting-Base-Station-Water-Level-and-Pumping-Issues",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Base-Station-Water-Level-and-Pumping-Issues",
+        "video_url": "https://www.youtube.com/embed/9cMbuaeuGsk?si=dSPIWy8AP-gjbBa8",
+        "thumbnail_url": "https://img.youtube.com/vi/9cMbuaeuGsk/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 370,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-615c9946db15196ff9f5",
+        "resource_type": "video",
+        "title": "Battery Replacement Guide",
+        "url_name": "Battery-Replacement-Guide",
+        "source_url": "https://service.eufy.com/article-description/Battery-Replacement-Guide",
+        "video_url": "https://www.youtube.com/embed/DsZBHNkbnmA?si=WsQcZBaf6aLTj5g2",
+        "thumbnail_url": "https://img.youtube.com/vi/DsZBHNkbnmA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1216,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

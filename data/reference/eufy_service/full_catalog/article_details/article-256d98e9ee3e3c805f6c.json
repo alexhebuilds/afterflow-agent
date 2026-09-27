@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-256d98e9ee3e3c805f6c",
+  "fetched_at_utc": "2026-09-27T12:15:28.300952+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-record-24x7",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-record-24x7",
+    "content_type": "text/html",
+    "source_sha256": "7f7e60b4fc599872ef87a911ec87c1dd2e8feeb03c1d715eccace0e839468fc0",
+    "source_bytes": 259886,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4169",
+    "title": "Can eufy Pet Camera D605 record 24x7?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. eufy Pet Camera D605 cannot record 24x7. Please note video recordings are triggered by motion or sound.</span></span></span></span></span></span></p>",
+    "content_text": "No. eufy Pet Camera D605 cannot record 24x7. Please note video recordings are triggered by motion or sound.",
+    "view_count": 1076,
+    "like_count": 1,
+    "last_published_at": "2022-05-24 02:35:26",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

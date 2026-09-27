@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6589ed9b9dd4caa59d93",
+  "fetched_at_utc": "2026-09-27T12:21:14.561187+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-recycle-my-eufy-1617365033060",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-recycle-my-eufy-1617365033060",
+    "content_type": "text/html",
+    "source_sha256": "87e8518315ba10f4e72d201320ae7b1fd8001e7032b39e4c59f9481418ff905b",
+    "source_bytes": 299356,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2090",
+    "title": "How to recycle my eufy?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In order to reduce waste and protect the environment, we recommend customers dispose of all their outdated electronics with rechargeable batteries at an electronics recycling center.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please refer to the link below to find one near you:</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">US: </span></span></span></span></span></span></span><a href=\"https://www.call2recycle.org/locator/\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">https://www.call2recycle.org/locator/</span></span></span></span></span></span></span></a></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">UK: </span></span></span></span></span></span></span><a href=\"https://www.recyclenow.com/recycling-locator\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">www.recyclenow.com/recycling-locator</span></span></span></span></span></span></span></a></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">CA: </span></span></span></span></span></span></span><a href=\"https://www.calrecycle.ca.gov/publiced/Earths911.htm\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">www.calrecycle.ca.gov/publiced/Earths911.htm</span></span></span></span></span></span></span></a></p>",
+    "content_text": "In order to reduce waste and protect the environment, we recommend customers dispose of all their outdated electronics with rechargeable batteries at an electronics recycling center.\nPlease refer to the link below to find one near you:\nUS: https://www.call2recycle.org/locator/\nUK: www.recyclenow.com/recycling-locator\nCA: www.calrecycle.ca.gov/publiced/Earths911.htm",
+    "view_count": 5511,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 02:36:55",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

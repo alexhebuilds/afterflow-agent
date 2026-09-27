@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2ced184d847746598759",
+  "fetched_at_utc": "2026-09-27T12:16:08.348707+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-does-the-Smart-Connect-feature-work-on-the-Baby-Monitor-E20-E21",
+    "resolved_url": "https://service.eufy.com/article-description/How-does-the-Smart-Connect-feature-work-on-the-Baby-Monitor-E20-E21",
+    "content_type": "text/html",
+    "source_sha256": "6a7fdc2e0da113a6b93282966509123f94c67432facc441eb012b96fb120f2b0",
+    "source_bytes": 269762,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1824",
+    "title": "How does the Smart Connect feature work on the Baby Monitor E20/E21?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Once the Smart Connect feature is activated, the camera will connect directly to the router. The monitor will then connect to the router through the camera, enabling video streaming.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><br><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Baby Monitor E20/E21, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong> </p>",
+    "content_text": "Once the Smart Connect feature is activated, the camera will connect directly to the router. The monitor will then connect to the router through the camera, enabling video streaming.\nIf you have any other questions regarding the Baby Monitor E20/E21, please don't hesitate to contact us for further assistance.",
+    "view_count": 2052,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:23",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

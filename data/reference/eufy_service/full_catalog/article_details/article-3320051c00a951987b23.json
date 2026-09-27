@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3320051c00a951987b23",
+  "fetched_at_utc": "2026-09-27T12:16:40.209709+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Is-eufy-floodlight-HomeKit-compatible",
+    "resolved_url": "https://service.eufy.com/article-description/Is-eufy-floodlight-HomeKit-compatible",
+    "content_type": "text/html",
+    "source_sha256": "a9714400c6ca6bdd09a7ecc8a991251e36035649c878d4f402e6d06960bca9c7",
+    "source_bytes": 283489,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4339",
+    "title": "Is eufy floodlight HomeKit compatible?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. We are sorry that eufy floodlight camera does not work with Homekit.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. We are sorry that eufy floodlight camera does not work with Homekit.",
+    "view_count": 20683,
+    "like_count": 14,
+    "last_published_at": "2021-11-04 08:29:09",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

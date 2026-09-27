@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3d34f102d1708fc5edd3",
+  "fetched_at_utc": "2026-09-27T12:17:48.434386+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-Night-Vision-modes-does-the-eufyCam-E40-have",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-Night-Vision-modes-does-the-eufyCam-E40-have",
+    "content_type": "text/html",
+    "source_sha256": "e36fc7238c0dd3511af2253bc6d2fe76ab2ba58182795eecb62fdb10756b214a",
+    "source_bytes": 273812,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "845",
+    "title": "How many Night Vision modes does the eufyCam E40 have?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The eufyCam E40 features two Night Vision modes designed for various scenarios:</span></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Standard mode: This mode is suitable for urban areas and neighborhoods that have some level of lighting at night.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Spotlights mode: This mode is better suited for rural areas, farms, and other places with diminished nighttime lighting.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the eufyCam E40, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "The eufyCam E40 features two Night Vision modes designed for various scenarios:\nStandard mode: This mode is suitable for urban areas and neighborhoods that have some level of lighting at night.\nSpotlights mode: This mode is better suited for rural areas, farms, and other places with diminished nighttime lighting.\nIf you have any other questions about the eufyCam E40, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 650,
+    "like_count": 1,
+    "last_published_at": "2025-04-30 07:18:35",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

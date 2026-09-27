@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-19467c37dfdd09d246ea",
+  "fetched_at_utc": "2026-09-27T12:14:38.921139+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Video-Doorbell-2E-Battery-Powered-require-an-existing-doorbell-wiring",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Video-Doorbell-2E-Battery-Powered-require-an-existing-doorbell-wiring",
+    "content_type": "text/html",
+    "source_sha256": "b87a37c875152b4ff1633c912ebc798706ba9e5a7bc3747ad5c2965d94b0623a",
+    "source_bytes": 267298,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3577",
+    "title": "Does the Video Doorbell 2E (Battery-Powered) require an existing doorbell wiring?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The eufy Video Doorbell 2E is a battery-powered model and an existing doorbell wiring is not required. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions regarding the Video Doorbell 2E (Battery-Powered), please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "No. The eufy Video Doorbell 2E is a battery-powered model and an existing doorbell wiring is not required.\nIf there are any other questions regarding the Video Doorbell 2E (Battery-Powered), please contact us for further assistance.",
+    "view_count": 1569,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:39:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

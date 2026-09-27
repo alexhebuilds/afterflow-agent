@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-35135aaa6cc23891b40c",
+  "fetched_at_utc": "2026-09-27T12:16:57.134613+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-drainage-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-poor",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-drainage-of-Bottle-Washer-S1-T6600-S1-Pro-T6010-is-poor",
+    "content_type": "text/html",
+    "source_sha256": "2e6f8a2e5c0a0420cba4e770fbf6f3095208f4ca7faf1ee366f63c5808210a93",
+    "source_bytes": 262302,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "29",
+    "title": "What should I do if the drainage of Bottle Washer S1（T6600）/S1 Pro（T6010） is poor?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Check whether the drain hose is clogged or bent. Clean it and then try draining again.</span></p>\n<p><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "Check whether the drain hose is clogged or bent. Clean it and then try draining again.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 250,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 16:28:35",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-050e057359dff4728a18",
+  "fetched_at_utc": "2026-09-27T12:13:10.543219+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Device-Introduction-for-Floodlight-Camera",
+    "resolved_url": "https://service.eufy.com/article-description/Device-Introduction-for-Floodlight-Camera",
+    "content_type": "text/html",
+    "source_sha256": "f8412c4d8d087606d1bb43b65c65ef793f685a245888acf19a3accde40a04156",
+    "source_bytes": 276494,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11041",
+    "title": "eufy Floodlight Cam 1080p Device Introduction",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Product Overview</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 567px;\"><span style=\"height: 317px;\"><img height=\"317\" src=\"https://lh5.googleusercontent.com/lvCxba3V5HTKxGE3TVJkyevWmwaALtFkk7kW54y2F1vM7XkRYh6jpBsYN1lxWJpnlA5DFTPgk-gxL_MSV1P8fAk9car4Pf1ifloeVl6jfxwkl0q7_2XZZ68FrCE2UhqBPz8T3CD8=s0\" width=\"567\"></img></span></span></span></span></span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Any questions, please contact</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #4a86e8;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for further assistance.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "Product Overview\nAny questions, please contact us for further assistance.",
+    "view_count": 946,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:03:09",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

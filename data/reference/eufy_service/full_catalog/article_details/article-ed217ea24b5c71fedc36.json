@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-ed217ea24b5c71fedc36",
+  "fetched_at_utc": "2026-09-27T12:35:50.310727+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-adjust-motion-detection-sensitivity-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-adjust-motion-detection-sensitivity-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "57d4461024d81ee06df2407f49d1d219850c4797137d704e742e1e77f294eb0a",
+    "source_bytes": 288432,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10967",
+    "title": "How can I adjust motion detection sensitivity on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">HomeKit doesn’t support motion detection sensitivity adjustment. But it supports motion detection. </span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Your camera can record when any motion is detected or when a specific motion is detected. If you want to adjust the motion detection sensitivity, </span></span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">please use the eufy App for this setting.</span></span></span></span></span></span></span></p>",
+    "content_text": "HomeKit doesn’t support motion detection sensitivity adjustment. But it supports motion detection.\nYour camera can record when any motion is detected or when a specific motion is detected. If you want to adjust the motion detection sensitivity, please use the eufy App for this setting.",
+    "view_count": 7713,
+    "like_count": 1,
+    "last_published_at": "2024-12-30 12:12:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

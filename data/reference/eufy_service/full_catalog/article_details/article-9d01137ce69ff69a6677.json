@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9d01137ce69ff69a6677",
+  "fetched_at_utc": "2026-09-27T12:26:33.235366+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-difference-between-Daytime-Sleep-versus-Nighttime-Sleep",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-difference-between-Daytime-Sleep-versus-Nighttime-Sleep",
+    "content_type": "text/html",
+    "source_sha256": "3b2273b150b3096bdc9a49acf9a3d2ad9e323c90db6da74e43ef3c28f2af0a3a",
+    "source_bytes": 266385,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3511",
+    "title": "What is the difference between Daytime Sleep versus Nighttime Sleep?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that the main difference between Daytime Sleep and Nighttime Sleep is the time of the day when data are being tracked and recorded.</span></span></span></span></span></span></span></p>\n \n\n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Daytime Sleep:</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> 8:00 AM to 6:00 PM</span></span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Nighttime Sleep:</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> 6:01 PM to 7:59 AM</span></span></span></span></span></span></span></li></ul>\n<br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding the difference between Daytime Sleep and Nighttime Sleep, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span>",
+    "content_text": "Please note that the main difference between Daytime Sleep and Nighttime Sleep is the time of the day when data are being tracked and recorded.\nDaytime Sleep: 8:00 AM to 6:00 PM\nNighttime Sleep: 6:01 PM to 7:59 AM\nIf you have further questions regarding the difference between Daytime Sleep and Nighttime Sleep, please contact us for assistance.",
+    "view_count": 1233,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:38:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

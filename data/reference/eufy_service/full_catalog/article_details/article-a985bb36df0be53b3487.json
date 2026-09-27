@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a985bb36df0be53b3487",
+  "fetched_at_utc": "2026-09-27T12:27:49.870407+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Should-I-be-concerned-if-my-HomeBase-3-feels-warm-to-the-touch-after-inserting-an-additional-HDD-SSD",
+    "resolved_url": "https://service.eufy.com/article-description/Should-I-be-concerned-if-my-HomeBase-3-feels-warm-to-the-touch-after-inserting-an-additional-HDD-SSD",
+    "content_type": "text/html",
+    "source_sha256": "5f5f9a7eed9668f7ff43b3986edca22e0d3fdf222b6e9eca609f1c768ba748cc",
+    "source_bytes": 278364,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1368",
+    "title": "Should I be concerned if my HomeBase 3 feels warm to the touch after inserting an additional HDD/SSD?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;margin-bottom: 13px;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please rest assured that the HomeBase 3 has been rigorously tested, and the temperatures of all components are within a safe range for the HomeBase 3 to function normally.</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;margin-bottom: 13px;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Additionally, the HomeBase 3 has an internal cooling fan that dynamically guides airflow and dissipates heat. It is also recommended that the HomeBase 3 be placed in an open area if your environment permits.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Please rest assured that the HomeBase 3 has been rigorously tested, and the temperatures of all components are within a safe range for the HomeBase 3 to function normally.\nAdditionally, the HomeBase 3 has an internal cooling fan that dynamically guides airflow and dissipates heat. It is also recommended that the HomeBase 3 be placed in an open area if your environment permits.\nIf you have any other questions, please don't hesitate to contact us for further assistance.",
+    "view_count": 1957,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:47",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fd0f7e53c5b02b688a57",
+  "fetched_at_utc": "2026-09-27T12:37:22.628699+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-add-my-eufyCam-E40-to-the-app",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-add-my-eufyCam-E40-to-the-app",
+    "content_type": "text/html",
+    "source_sha256": "3bec1a98ebc54b8f123a22f63c1ee54d7f6b2da2ecb20fb0beb7c18c57067544",
+    "source_bytes": 275511,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "840",
+    "title": "What should I do if I cannot add my eufyCam E40 to the app?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you cannot add your eufyCam E40 to the app, please try the following troubleshooting steps:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Remove the plastic film from the camera lens.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Ensure that you have pressed and held the SYNC button on the eufyCam E40 for at least two seconds until a beeping sound is heard. If you do not hear a beeping sound and the LED light is not flashing, please charge the camera.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Verify whether your HomeBase 2/HomeBase S380 is connected to the Internet. Please note that the LED light on the HomeBase 2/HomeBase S380 should display a solid blue light.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">Maintain a distance of no more than 3.3ft/1m between the camera and HomeBase 2/HomeBase S380 while pairing the camera with the HomeBase.</span></p>\n</li></ol>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the eufyCam E40, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "If you cannot add your eufyCam E40 to the app, please try the following troubleshooting steps:\nRemove the plastic film from the camera lens.\nEnsure that you have pressed and held the SYNC button on the eufyCam E40 for at least two seconds until a beeping sound is heard. If you do not hear a beeping sound and the LED light is not flashing, please charge the camera.\nVerify whether your HomeBase 2/HomeBase S380 is connected to the Internet. Please note that the LED light on the HomeBase 2/HomeBase S380 should display a solid blue light.\nMaintain a distance of no more than 3.3ft/1m between the camera and HomeBase 2/HomeBase S380 while pairing the camera with the HomeBase.\nIf you have any other questions about the eufyCam E40, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 1029,
+    "like_count": 1,
+    "last_published_at": "2025-04-30 03:38:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

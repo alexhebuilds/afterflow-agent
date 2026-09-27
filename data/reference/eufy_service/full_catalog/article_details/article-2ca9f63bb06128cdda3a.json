@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-2ca9f63bb06128cdda3a",
+  "fetched_at_utc": "2026-09-27T12:16:07.356846+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-WetVac-s-water-spray-volume-be-adjusted",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-WetVac-s-water-spray-volume-be-adjusted",
+    "content_type": "text/html",
+    "source_sha256": "f4c71d25421849ccb1a894a92f309782d62bd8fda6bcdbd7d6c5806a15cfd65f",
+    "source_bytes": 284206,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3677",
+    "title": "Can the WetVac's water spray volume be adjusted?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">In order to prevent the rolling brush from becoming too dry to clean the floor thoroughly, a small amount of water (about 10ml) will be sprayed to wet the rolling brush when the vacuum is powered on. After the vacuum is powered on, you can then choose whether to dispense water according to your preferences.</span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note the amount of water being dispensed cannot be adjusted. However, please rest assured that if you trigger the spray water button, it will not spray water continually. Therefore, you do not have to worry about the floor becoming too wet to potentially damage or soil your carpet.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need any further assistance, please </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span>",
+    "content_text": "In order to prevent the rolling brush from becoming too dry to clean the floor thoroughly, a small amount of water (about 10ml) will be sprayed to wet the rolling brush when the vacuum is powered on. After the vacuum is powered on, you can then choose whether to dispense water according to your preferences.\nPlease note the amount of water being dispensed cannot be adjusted. However, please rest assured that if you trigger the spray water button, it will not spray water continually. Therefore, you do not have to worry about the floor becoming too wet to potentially damage or soil your carpet.\nIf you need any further assistance, please contact us.",
+    "view_count": 951,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:38:57",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

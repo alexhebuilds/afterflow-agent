@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c1a6860e444ca046186f",
+  "fetched_at_utc": "2026-09-27T12:29:52.729504+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Troubleshooting-for-SmartTrack-Devices-Left-Behind-Alarm-Issue",
+    "resolved_url": "https://service.eufy.com/article-description/Troubleshooting-for-SmartTrack-Devices-Left-Behind-Alarm-Issue",
+    "content_type": "text/html",
+    "source_sha256": "8e909d01943b1cfc1b359f647ccff87a7291f15f7c8c973c2bc081b6bd911e19",
+    "source_bytes": 268129,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3096",
+    "title": "Troubleshooting for SmartTrack Devices’ Left-Behind Alarm Issue",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. If there are too many false alarms, you can add a do not disturb location to restrict notifications in specific locations.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. If there&#39;s no alarm when the tracker is disconnected, make sure to enable your phone&#39;s system permissions appropriately.</span></span></span></span></span></span></p>",
+    "content_text": "1. If there are too many false alarms, you can add a do not disturb location to restrict notifications in specific locations.\n2. If there's no alarm when the tracker is disconnected, make sure to enable your phone's system permissions appropriately.",
+    "view_count": 2844,
+    "like_count": 1,
+    "last_published_at": "2023-06-05 11:56:30",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

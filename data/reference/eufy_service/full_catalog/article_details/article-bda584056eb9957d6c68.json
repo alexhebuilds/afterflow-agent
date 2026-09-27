@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-bda584056eb9957d6c68",
+  "fetched_at_utc": "2026-09-27T12:29:33.532571+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-type-of-network-cable-is-included-with-the-PoE-NVR-Security-System",
+    "resolved_url": "https://service.eufy.com/article-description/What-type-of-network-cable-is-included-with-the-PoE-NVR-Security-System",
+    "content_type": "text/html",
+    "source_sha256": "a3273f5d0d35b9d2aee4b9b3391c8bd363e49c0f6df8f3592c9950d7aa984c45",
+    "source_bytes": 279694,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "637",
+    "title": "What type of network cable is included with the PoE NVR Security System?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The accessory kit includes an 18-meter Cat5 network cable for the PoE NVR Security System.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> To ensure reliable PoE power and data transmission, it is recommended to use Cat5 or Cat6 network cables, with Cat6 being preferred for extended distances.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the PoE NVR Security System, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The accessory kit includes an 18-meter Cat5 network cable for the PoE NVR Security System.\nNote: To ensure reliable PoE power and data transmission, it is recommended to use Cat5 or Cat6 network cables, with Cat6 being preferred for extended distances.\nIf you have any other questions about the PoE NVR Security System, please don't hesitate to contact us for further assistance.",
+    "view_count": 3036,
+    "like_count": 1,
+    "last_published_at": "2025-07-02 10:08:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

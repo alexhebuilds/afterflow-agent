@@ -1,0 +1,1374 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000Y53SIAS",
+  "fetched_at_utc": "2026-09-27T12:09:21.234981+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000Y53SIAS",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000Y53SIAS",
+    "content_type": "text/html",
+    "source_sha256": "8988cb1c7fa3453374ed69bccce6252df81e6ee5039346d3a0ca6c6fb33fdd85",
+    "source_bytes": 325777,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy S1",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005YCV1&operationContext=CHATTER&contentId=05TJ100000Hm6Ff",
+    "id": "a08J1000000Y53SIAS"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-899bf68a99bf69bd8466",
+        "resource_type": "download",
+        "title": "eufy Robot Vacuum Omni S1 User Guide (T2071)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000020385/en_US/000020385.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-25 03:18:11",
+        "last_published_at": null,
+        "view_count": 6722
+      },
+      {
+        "resource_id": "download-9396dc2bcf0dbc53195f",
+        "resource_type": "download",
+        "title": "eufy S1 用戶指南 (T2071)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000023786/en_US/000023786.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-01-17 11:15:13",
+        "last_published_at": null,
+        "view_count": 2335
+      },
+      {
+        "resource_id": "download-737bcae382fa7f28d1d6",
+        "resource_type": "download",
+        "title": "【T2071】eufy Robot Vacuum Omni S 1 EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028121/en_US/000028121.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-18 03:12:01",
+        "last_published_at": null,
+        "view_count": 635
+      },
+      {
+        "resource_id": "download-0ab9d750066fa99cf0d3",
+        "resource_type": "download",
+        "title": "eufy S1 Przewodnik Użytkownika (T2071)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027631/en_US/000027631.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-06-26 01:13:52",
+        "last_published_at": null,
+        "view_count": 1
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-48ce32e8ec7741594c87",
+        "resource_type": "article",
+        "article_id": "483",
+        "title": "🤝How Your eufy Warranty Service Works",
+        "url_name": "How-Your-eufy-Warranty-Service-Works",
+        "source_url": "https://service.eufy.com/article-description/How-Your-eufy-Warranty-Service-Works",
+        "view_count": 45472,
+        "like_count": 1,
+        "last_published_at": "2025-11-07 04:15:33",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-68c6c6e9ad314d1a5c4d",
+        "resource_type": "article",
+        "article_id": "724",
+        "title": "What should I do if my RoboVac does not start cleaning at the scheduled time in the app or start cleaning during normal time?",
+        "url_name": "What-should-I-do-if-my-S1-Pro-does-not-start-cleaning-at-the-scheduled-time",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-start-cleaning-at-the-scheduled-time",
+        "view_count": 7512,
+        "like_count": 1,
+        "last_published_at": "2025-11-13 03:32:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a42e815c58f3977fe531",
+        "resource_type": "article",
+        "article_id": "484",
+        "title": "Clean to eufy App Migration Guide - FAQ",
+        "url_name": "Clean-to-eufy-App-Migration-Guide---FAQ",
+        "source_url": "https://service.eufy.com/article-description/Clean-to-eufy-App-Migration-Guide---FAQ",
+        "view_count": 8043,
+        "like_count": 22,
+        "last_published_at": "2026-01-14 02:26:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9f006addc898a6458ff2",
+        "resource_type": "article",
+        "article_id": "803",
+        "title": "eufy Repair Application Instructions",
+        "url_name": "eufy-Repair-Application-Instructions",
+        "source_url": "https://service.eufy.com/article-description/eufy-Repair-Application-Instructions",
+        "view_count": 8911,
+        "like_count": 4,
+        "last_published_at": "2026-01-16 02:40:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2cec8cf0e321c284fa0c",
+        "resource_type": "article",
+        "article_id": "1205",
+        "title": "Can't find devices?",
+        "url_name": "Can-t-find-devices",
+        "source_url": "https://service.eufy.com/article-description/Can-t-find-devices",
+        "view_count": 27959,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 08:14:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-88820462180e5c893eff",
+        "resource_type": "article",
+        "article_id": "320",
+        "title": "How to Find Your Product’s Serial Number (SN) and Product Number (PN)",
+        "url_name": "How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
+        "source_url": "https://service.eufy.com/article-description/How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
+        "view_count": 7360,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:01:21",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-12b637dd6a40e81118a1",
+        "resource_type": "article",
+        "article_id": "1208",
+        "title": "eufy App Beta Test Install & Rollback & Feedback FAQ",
+        "url_name": "eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
+        "view_count": 14937,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 12:33:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b51e45a12fbae3d0ee2b",
+        "resource_type": "article",
+        "article_id": "1536",
+        "title": "eufy Website Order FAQ - For all eufy sites",
+        "url_name": "eufy-Website-Order-FAQ-For-all-eufy-sites",
+        "source_url": "https://service.eufy.com/article-description/eufy-Website-Order-FAQ-For-all-eufy-sites",
+        "view_count": 5141,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Orders_Shipment",
+            "category_label": "app > EufyHome_Orders_Shipment"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6a27eece1c1658b237ae",
+        "resource_type": "article",
+        "article_id": "1537",
+        "title": "S1 Robot - Warranty Policy and Customer Support Guide",
+        "url_name": "S1-Robot-Warranty-Policy-and-Customer-Support-Guide",
+        "source_url": "https://service.eufy.com/article-description/S1-Robot-Warranty-Policy-and-Customer-Support-Guide",
+        "view_count": 4768,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:12",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6f52d3110a0e41e462ac",
+        "resource_type": "article",
+        "article_id": "1529",
+        "title": "Navigating Multi-Level Cleaning with the S1 Series (S1 and S1 Pro)",
+        "url_name": "Navigating-Multi-Level-Cleaning-with-the-S1-Series-S1-and-S1-Pro",
+        "source_url": "https://service.eufy.com/article-description/Navigating-Multi-Level-Cleaning-with-the-S1-Series-S1-and-S1-Pro",
+        "view_count": 15841,
+        "like_count": 3,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8b1fbeee2ea27bf5b180",
+        "resource_type": "article",
+        "article_id": "1545",
+        "title": "Introducing the Real-Time Self-Cleaning Capability of S1 Series (S1 and S1 Pro)",
+        "url_name": "Introducing-the-Real-Time-Self-Cleaning-Capability-of-S1-Series-S1-and-S1-Pro",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Real-Time-Self-Cleaning-Capability-of-S1-Series-S1-and-S1-Pro",
+        "view_count": 1804,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8ff9538e65e6781d654b",
+        "resource_type": "article",
+        "article_id": "1530",
+        "title": "Mapping Instructions and Tips for the S1 Robot",
+        "url_name": "Mapping-Instructions-and-Tips-for-the-S1-Robot",
+        "source_url": "https://service.eufy.com/article-description/Mapping-Instructions-and-Tips-for-the-S1-Robot",
+        "view_count": 11973,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-50a0a04f2d67b4a26d3a",
+        "resource_type": "article",
+        "article_id": "1543",
+        "title": "Are accessories covered under warranty?",
+        "url_name": "Are-accessories-covered-under-warranty",
+        "source_url": "https://service.eufy.com/article-description/Are-accessories-covered-under-warranty",
+        "view_count": 2407,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7ab74ac64fd9a732609f",
+        "resource_type": "article",
+        "article_id": "1535",
+        "title": "How do I track my eufy order?",
+        "url_name": "How-do-I-track-my-eufy-order",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-track-my-eufy-order",
+        "view_count": 5566,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Orders_Shipment",
+            "category_label": "app > EufyHome_Orders_Shipment"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-495afe547befeedeef19",
+        "resource_type": "article",
+        "article_id": "1546",
+        "title": "S1 Robot - A Comprehensive Guide to Accessories, Additional Purchases, and Maintenance Tips",
+        "url_name": "S1-Robot-A-Comprehensive-Guide-to-Accessories-Additional-Purchases-and-Maintenance-Tips",
+        "source_url": "https://service.eufy.com/article-description/S1-Robot-A-Comprehensive-Guide-to-Accessories-Additional-Purchases-and-Maintenance-Tips",
+        "view_count": 1692,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c27484c7087191b29f05",
+        "resource_type": "article",
+        "article_id": "1550",
+        "title": "Introducing the Self-Cleaning and Self-Drying Functions of the S1",
+        "url_name": "Introducing-the-Self-Cleaning-and-Self-Drying-Functions-of-the-S1",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Self-Cleaning-and-Self-Drying-Functions-of-the-S1",
+        "view_count": 1457,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2ae7ffb0ec4d1bccf01b",
+        "resource_type": "article",
+        "article_id": "1555",
+        "title": "Does the Location of the S1 Robot Base Station Affect the Robot's Cleaning Performance?",
+        "url_name": "Does-the-Location-of-the-S1-Robot-Base-Station-Affect-the-Robot-s-Cleaning-Performance",
+        "source_url": "https://service.eufy.com/article-description/Does-the-Location-of-the-S1-Robot-Base-Station-Affect-the-Robot-s-Cleaning-Performance",
+        "view_count": 969,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-731d65cdd441fde25333",
+        "resource_type": "article",
+        "article_id": "1539",
+        "title": "What information does eufy need to resolve a technical issue with my S1 robot?",
+        "url_name": "What-information-does-eufy-need-to-resolve-a-technical-issue-with-my-S1-robot",
+        "source_url": "https://service.eufy.com/article-description/What-information-does-eufy-need-to-resolve-a-technical-issue-with-my-S1-robot",
+        "view_count": 2977,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1e61da9318ad5f39fa34",
+        "resource_type": "article",
+        "article_id": "1551",
+        "title": "Does the S1 Robot Support Automatic Water Inlet and Drainage?",
+        "url_name": "Does-the-S1-Robot-Support-Automatic-Water-Inlet-and-Drainage",
+        "source_url": "https://service.eufy.com/article-description/Does-the-S1-Robot-Support-Automatic-Water-Inlet-and-Drainage",
+        "view_count": 1428,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-194af3b3d7b007443c26",
+        "resource_type": "article",
+        "article_id": "1544",
+        "title": "Is the S1 robot safe to run on uneven surfaces or close to the stairs?",
+        "url_name": "Is-the-S1-robot-safe-to-run-on-uneven-surfaces-or-close-to-the-stairs",
+        "source_url": "https://service.eufy.com/article-description/Is-the-S1-robot-safe-to-run-on-uneven-surfaces-or-close-to-the-stairs",
+        "view_count": 2018,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-05fb3c9a7f20d8c60ade",
+        "resource_type": "article",
+        "article_id": "1547",
+        "title": "Does the S1 Series (S1 and S1 Pro) support the Self-Emptying function?",
+        "url_name": "Does-the-S1-Series-S1-and-S1-Pro-support-the-Self-Emptying-function",
+        "source_url": "https://service.eufy.com/article-description/Does-the-S1-Series-S1-and-S1-Pro-support-the-Self-Emptying-function",
+        "view_count": 1569,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-75abf1771c0d9038e452",
+        "resource_type": "article",
+        "article_id": "1549",
+        "title": "What should I do if my S1 robot gets stuck?",
+        "url_name": "What-should-I-do-if-my-S1-robot-gets-stuck",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-robot-gets-stuck",
+        "view_count": 1494,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-13be5b896be039957e79",
+        "resource_type": "article",
+        "article_id": "1534",
+        "title": "S1 Series (S1 and S1 Pro) Mop-Drying Function FAQ",
+        "url_name": "S1-Series-S1-and-S1-Pro-Mop-Drying-Function-FAQ",
+        "source_url": "https://service.eufy.com/article-description/S1-Series-S1-and-S1-Pro-Mop-Drying-Function-FAQ",
+        "view_count": 8214,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-51e6811411165c04f691",
+        "resource_type": "article",
+        "article_id": "1552",
+        "title": "How do I maintain the S1 robot to prevent hair entanglement?",
+        "url_name": "How-do-I-maintain-the-S1-robot-to-prevent-hair-entanglement",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-maintain-the-S1-robot-to-prevent-hair-entanglement",
+        "view_count": 1398,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8012472a35fd40939e08",
+        "resource_type": "article",
+        "article_id": "1553",
+        "title": "What should I do if my S1 Series (S1 and S1 Pro) cannot clean efficiently?",
+        "url_name": "What-should-I-do-if-my-S1-Series-S1-and-S1-Pro-cannot-clean-efficiently",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Series-S1-and-S1-Pro-cannot-clean-efficiently",
+        "view_count": 1384,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Device_Issues",
+            "category_label": "app > EufyHome_Device_Issues"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-477e2d13152129e72c4a",
+        "resource_type": "article",
+        "article_id": "1541",
+        "title": "A comprehensive guide to the noise levels of the S1 robot",
+        "url_name": "A-comprehensive-guide-to-the-noise-levels-of-the-S1-robot",
+        "source_url": "https://service.eufy.com/article-description/A-comprehensive-guide-to-the-noise-levels-of-the-S1-robot",
+        "view_count": 2605,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Voice_Control",
+            "category_label": "app > EufyHome_Voice_Control"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f1294f35f19846cd0125",
+        "resource_type": "article",
+        "article_id": "1531",
+        "title": "The S1 Series (S1 and S1 Pro) Cleaning Solution Information",
+        "url_name": "The-S1-Series-S1-and-S1-Pro-Cleaning-Solution-Information",
+        "source_url": "https://service.eufy.com/article-description/The-S1-Series-S1-and-S1-Pro-Cleaning-Solution-Information",
+        "view_count": 11201,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6fb4775fed7293b1da12",
+        "resource_type": "article",
+        "article_id": "1554",
+        "title": "What types of flooring are suitable for the S1 robot?",
+        "url_name": "What-types-of-flooring-are-suitable-for-the-S1-robot",
+        "source_url": "https://service.eufy.com/article-description/What-types-of-flooring-are-suitable-for-the-S1-robot",
+        "view_count": 1331,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f76cb816b3f74ecf30d3",
+        "resource_type": "article",
+        "article_id": "1532",
+        "title": "How often do I need to replace the dust bag in the Uniclean™ Station?",
+        "url_name": "How-often-do-I-need-to-replace-the-dust-bag-in-the-Uniclean-Station",
+        "source_url": "https://service.eufy.com/article-description/How-often-do-I-need-to-replace-the-dust-bag-in-the-Uniclean-Station",
+        "view_count": 11129,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-596d0c702ba6d2083598",
+        "resource_type": "article",
+        "article_id": "1542",
+        "title": "Can the S1 robot clean my entire house？",
+        "url_name": "Can-the-S1-robot-clean-my-entire-house",
+        "source_url": "https://service.eufy.com/article-description/Can-the-S1-robot-clean-my-entire-house",
+        "view_count": 2554,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Charging_Battery_Info",
+            "category_label": "app > EufyHome_Charging_Battery_Info"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-15310fd04ea644831030",
+        "resource_type": "article",
+        "article_id": "1533",
+        "title": "What is the clearance height of furniture for the S1 Series (S1 and S1 Pro) to clean under furniture?",
+        "url_name": "What-is-the-clearance-height-of-furniture-for-the-S1-Series-S1-and-S1-Pro-to-clean-under-furniture",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-clearance-height-of-furniture-for-the-S1-Series-S1-and-S1-Pro-to-clean-under-furniture",
+        "view_count": 10302,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-48f31b127dde9f650b07",
+        "resource_type": "article",
+        "article_id": "1548",
+        "title": "How do I prevent the S1 robot from getting scratched?",
+        "url_name": "How-do-I-prevent-the-S1-robot-from-getting-scratched",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-prevent-the-S1-robot-from-getting-scratched",
+        "view_count": 1525,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c73c63198a1338f0d195",
+        "resource_type": "article",
+        "article_id": "1540",
+        "title": "Does the S1 Series (S1 and S1 Pro) recognize carpets?",
+        "url_name": "Does-the-S1-Series-S1-and-S1-Pro-recognize-carpets",
+        "source_url": "https://service.eufy.com/article-description/Does-the-S1-Series-S1-and-S1-Pro-recognize-carpets",
+        "view_count": 2880,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7e46d737fdcad87443ca",
+        "resource_type": "article",
+        "article_id": "1528",
+        "title": "What are the differences between the S1 robot and the S1 Pro robot?",
+        "url_name": "What-are-the-differences-between-the-S1-robot-and-the-S1-Pro-robot",
+        "source_url": "https://service.eufy.com/article-description/What-are-the-differences-between-the-S1-robot-and-the-S1-Pro-robot",
+        "view_count": 29170,
+        "like_count": 3,
+        "last_published_at": "2025-04-08 08:31:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0f8e631d28e2a339b435",
+        "resource_type": "article",
+        "article_id": "1538",
+        "title": "Why Does the X10 Pro Omni and S1 Get Stuck on Cords, Paper, or Carpets",
+        "url_name": "Why-Does-the-X10-Pro-Omni-and-S1-Get-Stuck-on-Cords-Paper-or-Carpets",
+        "source_url": "https://service.eufy.com/article-description/Why-Does-the-X10-Pro-Omni-and-S1-Get-Stuck-on-Cords-Paper-or-Carpets",
+        "view_count": 3030,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-304f8a3cb84f4a35b613",
+        "resource_type": "video",
+        "title": "eufy Robot Vacuum Omni S1 Unboxing and Quick Start Guide",
+        "url_name": "eufy-Robot-Vacuum-Omni-S1-Unboxing-and-Quick-Start-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Vacuum-Omni-S1-Unboxing-and-Quick-Start-Guide",
+        "video_url": "https://www.youtube.com/embed/4OtG-VJrpfA?si=CbvLiCRePl3BVGZN",
+        "thumbnail_url": "https://img.youtube.com/vi/4OtG-VJrpfA/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 2214,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Get_Started",
+            "category_label": "app > EufyHome_Get_Started"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-e2d11d1dae4134bfefbd",
+        "resource_type": "video",
+        "title": "How to Connect eufy S1 Series to Wi-Fi",
+        "url_name": "How-to-Connect-eufy-S1-Series-to-Wi-Fi",
+        "source_url": "https://service.eufy.com/article-description/How-to-Connect-eufy-S1-Series-to-Wi-Fi",
+        "video_url": "https://www.youtube.com/embed/AcOOz-8m8x0?si=WjvvZEAK7UMxYhWg",
+        "thumbnail_url": "https://img.youtube.com/vi/AcOOz-8m8x0/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 688,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Connection",
+            "category_label": "app > EufyHome_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-7fcb9aaff4609d31a8d0",
+        "resource_type": "video",
+        "title": "How to Control eufy S1 series via the eufy Clean App",
+        "url_name": "How-to-Control-eufy-S1-series-via-the-eufy-Clean-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Control-eufy-S1-series-via-the-eufy-Clean-App",
+        "video_url": "https://www.youtube.com/embed/4tMeCgvtGb8?si=KUXwaJ7pYHSlcvcV",
+        "thumbnail_url": "https://img.youtube.com/vi/4tMeCgvtGb8/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 867,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-f8e5d2b5da3644bf9545",
+        "resource_type": "video",
+        "title": "eufy Robot Vacuum Omni S1 Series Cleaning and Maintenance",
+        "url_name": "eufy-Robot-Vacuum-Omni-S1-Series-Cleaning-and-Maintenance",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Vacuum-Omni-S1-Series-Cleaning-and-Maintenance",
+        "video_url": "https://www.youtube.com/embed/ErhaNJKN7TQ?si=fsZfRlQ_uiikUXXU",
+        "thumbnail_url": "https://img.youtube.com/vi/ErhaNJKN7TQ/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 1583,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-fd2a36860dd938d615a4",
+        "resource_type": "video",
+        "title": "How to Replace the Battery",
+        "url_name": "How-to-Replace-the-Battery",
+        "source_url": "https://service.eufy.com/article-description/How-to-Replace-the-Battery",
+        "video_url": "https://www.youtube.com/embed/_FoejyySXxo?si=wzRFp_PMmwNduh-O",
+        "thumbnail_url": "https://img.youtube.com/vi/_FoejyySXxo/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 11129,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Charging_Battery_Info",
+            "category_label": "app > EufyHome_Charging_Battery_Info"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-369bf28532dfbddb8a72",
+        "resource_type": "video",
+        "title": "eufy Robot Vacuum Omni S1 Series Troubleshooting Issues Related to Mopping",
+        "url_name": "eufy-Robot-Vacuum-Omni-S1-Series-Troubleshooting-Issues-Related-to-Mopping",
+        "source_url": "https://service.eufy.com/article-description/eufy-Robot-Vacuum-Omni-S1-Series-Troubleshooting-Issues-Related-to-Mopping",
+        "video_url": "https://www.youtube.com/embed/7HxjQYFrz9s?si=wdGaOLHxqpuGLD0G",
+        "thumbnail_url": "https://img.youtube.com/vi/7HxjQYFrz9s/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 889,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Mopping",
+            "category_label": "app > EufyHome_Mopping"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

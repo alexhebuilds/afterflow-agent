@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a812c832adb8c843f1dd",
+  "fetched_at_utc": "2026-09-27T12:27:41.446788+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-devices-can-be-added-to-eufy-HomeBase",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-devices-can-be-added-to-eufy-HomeBase",
+    "content_type": "text/html",
+    "source_sha256": "bdc428902dedef233b1b538ce702a27ab6bff38b40be1b8438393be862e70a23",
+    "source_bytes": 296365,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2545",
+    "title": "How many devices can be added to eufy HomeBase?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy HomeBase 2 supports up to 16 cameras +16 entry sensors +15 motion sensors + 3 keypads. </span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">eufy HomeBase 3 supports up to 16 cameras + 34 other compatible devices.</span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">However, it is highly recommended to set up devices on multiple HomeBases for optimal performance when more than 10 cameras need to be added to the eufy app.</span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 2.16;background-color: #ffffff;padding: 3.75pt 0pt 3.75pt 0pt;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions, please contact</span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "eufy HomeBase 2 supports up to 16 cameras +16 entry sensors +15 motion sensors + 3 keypads.\neufy HomeBase 3 supports up to 16 cameras + 34 other compatible devices.\nHowever, it is highly recommended to set up devices on multiple HomeBases for optimal performance when more than 10 cameras need to be added to the eufy app.\nIf you have any further questions, please contact us for assistance.",
+    "view_count": 41613,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 06:45:27",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

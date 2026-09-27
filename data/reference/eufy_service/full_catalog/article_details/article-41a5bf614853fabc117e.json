@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-41a5bf614853fabc117e",
+  "fetched_at_utc": "2026-09-27T12:18:07.221221+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Smart-Display-E10-fails-to-detect-the-inserted-microSD-card",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-Smart-Display-E10-fails-to-detect-the-inserted-microSD-card",
+    "content_type": "text/html",
+    "source_sha256": "93d8049c3bd8bb41e253018e921b3d0913026594dd9b54474816da059b65850e",
+    "source_bytes": 265733,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1724",
+    "title": "What should I do if the Smart Display E10 fails to detect the inserted microSD card?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Inspect the microSD card to confirm it is not physically damaged. Moreover, please make sure the microSD card meets the following specifications:</span></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Type:</span></strong><span style=\"font-size: 12pt;\"> A Class-10 or higher microSD card that uses SDXC format</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Speed: </span></strong><span style=\"font-size: 12pt;\">UHS-1</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Capacity: </span></strong><span style=\"font-size: 12pt;\">A</span><strong><span style=\"font-size: 12pt;\"> </span></strong><span style=\"font-size: 12pt;\">maximum capacity of 512GB</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">After inserting a compatible microSD card into your Smart Display E10, it is recommended to format the microSD card to ensure it works correctly. To format the microSD card, tap the gear icon located in the upper right corner of the home screen &gt; select My Device &gt; select Storage &gt; select Format in the External Storage box.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "Inspect the microSD card to confirm it is not physically damaged. Moreover, please make sure the microSD card meets the following specifications:\nType: A Class-10 or higher microSD card that uses SDXC format\nSpeed: UHS-1\nCapacity: A maximum capacity of 512GB\nAfter inserting a compatible microSD card into your Smart Display E10, it is recommended to format the microSD card to ensure it works correctly. To format the microSD card, tap the gear icon located in the upper right corner of the home screen > select My Device > select Storage > select Format in the External Storage box.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1596,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 06:20:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

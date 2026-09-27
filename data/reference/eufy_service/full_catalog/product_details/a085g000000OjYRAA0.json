@@ -1,0 +1,4490 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000000OjYRAA0",
+  "fetched_at_utc": "2026-09-27T12:07:40.270197+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000000OjYRAA0",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000000OjYRAA0",
+    "content_type": "text/html",
+    "source_sha256": "af6e80029d82b3cd9edf5af9be2f362d14382dee008d3bfc96a3dc4f21810dfb",
+    "source_bytes": 392470,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Dog Camera D605",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g000004Edg6&operationContext=CHATTER&contentId=05T5g00000DF9tl",
+    "id": "a085g000000OjYRAA0"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-e1be3504653c69d3190b",
+        "resource_type": "download",
+        "title": "T7200 EU Declaration of Conformity V3.0",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000010626/en_US/000010626.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:46:43",
+        "last_published_at": null,
+        "view_count": 696
+      },
+      {
+        "resource_id": "download-9028b05faf7d8c4c054c",
+        "resource_type": "download",
+        "title": "eufy_Pet_Camera_D605_manual_us",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000005715/en_US/000005715.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 08:51:04",
+        "last_published_at": null,
+        "view_count": 1920
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-545fae2efd81862725c4",
+        "resource_type": "article",
+        "article_id": "4184",
+        "title": "Can I control the number of treats launched from eufy Pet Camera each time?",
+        "url_name": "Can-I-control-the-number-of-treats-launched-from-eufy-Pet-Dog-Camera-each-time",
+        "source_url": "https://service.eufy.com/article-description/Can-I-control-the-number-of-treats-launched-from-eufy-Pet-Dog-Camera-each-time",
+        "view_count": 831,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:34:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-256d98e9ee3e3c805f6c",
+        "resource_type": "article",
+        "article_id": "4169",
+        "title": "Can eufy Pet Camera D605 record 24x7?",
+        "url_name": "Can-eufy-Pet-Dog-Camera-D605-record-24x7",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-record-24x7",
+        "view_count": 1076,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:35:26",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9c27727c109abd005def",
+        "resource_type": "article",
+        "article_id": "4174",
+        "title": "Does eufy Pet Camera D605 support activity zones?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-support-activity-zones",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-support-activity-zones",
+        "view_count": 962,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:37:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b57d0618b4bcdc1c1520",
+        "resource_type": "article",
+        "article_id": "4157",
+        "title": "Which eufy app do I need for my eufy Pet Camera D605?",
+        "url_name": "Which-eufy-app-do-I-need-for-my-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Which-eufy-app-do-I-need-for-my-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1404,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:20:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b6351211106fc1fc6b1b",
+        "resource_type": "article",
+        "article_id": "4126",
+        "title": "Does eufy Pet Camera D605 support 5GHz WiFi network?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-support-5GHz-WiFi-network",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-support-5GHz-WiFi-network",
+        "view_count": 2302,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:20:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ecdf40652aebdf50b736",
+        "resource_type": "article",
+        "article_id": "4182",
+        "title": "Does eufy Pet Camera D605 work at night?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-work-at-night",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-work-at-night",
+        "view_count": 864,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:21:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-95d4362bd3cd4315d0bb",
+        "resource_type": "article",
+        "article_id": "4163",
+        "title": "Can I upgrade the capacity of the internal storage on eufy Pet Camera?",
+        "url_name": "Can-I-upgrade-the-capacity-of-the-internal-storage-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Can-I-upgrade-the-capacity-of-the-internal-storage-on-eufy-Pet-Dog-Camera",
+        "view_count": 1270,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:23:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3b96b9d2dc7cd7d338d7",
+        "resource_type": "article",
+        "article_id": "4180",
+        "title": "Can I speak to my dog from the eufy Pet Camera and hear my dog at the same time?",
+        "url_name": "Can-I-speak-to-my-dog-from-the-eufy-Pet-Camera-and-hear-my-dog-at-the-same-time",
+        "source_url": "https://service.eufy.com/article-description/Can-I-speak-to-my-dog-from-the-eufy-Pet-Camera-and-hear-my-dog-at-the-same-time",
+        "view_count": 867,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:22:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fadb90c1c496f050cefd",
+        "resource_type": "article",
+        "article_id": "4178",
+        "title": "Will eufy Pet Camera D605 still work if the internal memory is full?",
+        "url_name": "Will-eufy-Pet-Dog-Camera-D605-still-work-if-the-internal-memory-is-full",
+        "source_url": "https://service.eufy.com/article-description/Will-eufy-Pet-Dog-Camera-D605-still-work-if-the-internal-memory-is-full",
+        "view_count": 879,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:23:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-25616f4178f09f6e1560",
+        "resource_type": "article",
+        "article_id": "4162",
+        "title": "Is eufy Pet Camera D605 compatible with Amazon Alexa?",
+        "url_name": "Is-eufy-Pet-Dog-Camera-D605-compatible-with-Amazon-Alexa",
+        "source_url": "https://service.eufy.com/article-description/Is-eufy-Pet-Dog-Camera-D605-compatible-with-Amazon-Alexa",
+        "view_count": 1325,
+        "like_count": 4,
+        "last_published_at": "2022-05-24 02:35:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7a04507a06765b6605c0",
+        "resource_type": "article",
+        "article_id": "4177",
+        "title": "Can I use eufy Pet Camera D605 outdoors?",
+        "url_name": "Can-I-use-eufy-Pet-Dog-Camera-D605-outdoors",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-eufy-Pet-Dog-Camera-D605-outdoors",
+        "view_count": 896,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:37:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-98c94daf4e5bd960b618",
+        "resource_type": "article",
+        "article_id": "4159",
+        "title": "Can eufy Pet Camera D605 differentiate between human and dog?",
+        "url_name": "Can-eufy-Pet-Dog-Camera-D605-differentiate-between-human-and-dog",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-differentiate-between-human-and-dog",
+        "view_count": 1396,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:24:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Motion",
+            "category_label": "app > Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b39c1d3efa910e962e3b",
+        "resource_type": "article",
+        "article_id": "4171",
+        "title": "Can eufy Pet Camera D605 automatically track my dog’s movement?",
+        "url_name": "Can-eufy-Pet-Dog-Camera-D605-automatically-track-my-dog-s-movement",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-automatically-track-my-dog-s-movement",
+        "view_count": 1068,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:24:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Motion",
+            "category_label": "app > Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-059f5e543bd484b00e23",
+        "resource_type": "article",
+        "article_id": "4112",
+        "title": "What size of treats can be used with eufy Pet Camera D605?",
+        "url_name": "What-size-of-treats-can-be-used-with-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/What-size-of-treats-can-be-used-with-eufy-Pet-Dog-Camera-D605",
+        "view_count": 2829,
+        "like_count": 2,
+        "last_published_at": "2022-05-24 02:26:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b874ed7f13a09e5b8e0c",
+        "resource_type": "article",
+        "article_id": "4173",
+        "title": "Can I use dog food instead of dog treats when using eufy Pet Camera?",
+        "url_name": "Can-I-use-dog-food-instead-of-dog-treats-when-using-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-dog-food-instead-of-dog-treats-when-using-eufy-Pet-Dog-Camera",
+        "view_count": 971,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:27:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d6acb3c1a79e57bcc03d",
+        "resource_type": "article",
+        "article_id": "4181",
+        "title": "Does eufy Pet Camera D605 have a backup battery?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-have-a-backup-battery",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-have-a-backup-battery",
+        "view_count": 866,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:38:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-de83c8c1ab866148371b",
+        "resource_type": "article",
+        "article_id": "4183",
+        "title": "Does eufy Pet Camera D605 support using NAS?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-support-using-NAS",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-support-using-NAS",
+        "view_count": 861,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:50:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a77bd5e6de66e9e1a2bf",
+        "resource_type": "article",
+        "article_id": "4170",
+        "title": "Is eufy Pet Camera D605 compatible with Google Voice Assistant?",
+        "url_name": "Is-eufy-Pet-Dog-Camera-D605-compatible-with-Google-Voice-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Is-eufy-Pet-Dog-Camera-D605-compatible-with-Google-Voice-Assistant",
+        "view_count": 1074,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 02:36:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-690b51acbaa9c5edc85f",
+        "resource_type": "article",
+        "article_id": "4164",
+        "title": "What is eufy Pet Camera D605’s daily diary?",
+        "url_name": "What-is-eufy-Pet-Dog-Camera-D605-s-daily-diary",
+        "source_url": "https://service.eufy.com/article-description/What-is-eufy-Pet-Dog-Camera-D605-s-daily-diary",
+        "view_count": 1202,
+        "like_count": 1,
+        "last_published_at": "2022-05-24 07:20:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-80d1f44e05395f8b79fe",
+        "resource_type": "article",
+        "article_id": "2448",
+        "title": "eufy Security / eufy Care / eufy Pet Devices Occasionally Miss Some Events",
+        "url_name": "eufy-Security-eufy-Care-eufy-Pet-Devices-Occasionally-Miss-Some-Events",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-eufy-Care-eufy-Pet-Devices-Occasionally-Miss-Some-Events",
+        "view_count": 4810,
+        "like_count": 1,
+        "last_published_at": "2023-05-08 03:26:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Motion",
+            "category_label": "app > Eufy_Security_Motion"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Motion",
+            "category_label": "app > Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-069170cf54b2e58a1057",
+        "resource_type": "article",
+        "article_id": "2442",
+        "title": "Image Quality Issues on eufy Security / eufy Baby / eufy Pet Devices",
+        "url_name": "Image-Quality-Issues-on-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "source_url": "https://service.eufy.com/article-description/Image-Quality-Issues-on-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "view_count": 6328,
+        "like_count": 1,
+        "last_published_at": "2023-05-08 03:55:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Others",
+            "category_label": "app > Eufy_Care_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bba1dc9846ddd9a44c3d",
+        "resource_type": "article",
+        "article_id": "2452",
+        "title": "eufy Security / eufy Pet / eufy Baby Devices Cannot Power On",
+        "url_name": "eufy-Security-eufy-Pet-eufy-Care-Devices-Cannot-Power-On",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-eufy-Pet-eufy-Care-Devices-Cannot-Power-On",
+        "view_count": 3031,
+        "like_count": 1,
+        "last_published_at": "2023-05-08 03:52:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b815f5c630593b36d5a8",
+        "resource_type": "article",
+        "article_id": "2451",
+        "title": "eufy Security / eufy Pet Devices Fail to Record Videos",
+        "url_name": "eufy-Security-eufy-Pet-Devices-Fail-to-Record-Videos",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-eufy-Pet-Devices-Fail-to-Record-Videos",
+        "view_count": 3541,
+        "like_count": 1,
+        "last_published_at": "2023-05-08 03:23:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Recording",
+            "category_label": "app > Eufy_Security_Recording"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Recording",
+            "category_label": "app > Eufy_Care_Recording"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ada4f0b8bc65ecbaf7ad",
+        "resource_type": "article",
+        "article_id": "2850",
+        "title": "Too Many False Detection From eufy Security / eufy Care / eufy Pet Devices",
+        "url_name": "Too-Many-False-Detection-From-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "source_url": "https://service.eufy.com/article-description/Too-Many-False-Detection-From-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "view_count": 5578,
+        "like_count": 1,
+        "last_published_at": "2023-05-11 07:32:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Motion",
+            "category_label": "app > Eufy_Security_Motion"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Motion",
+            "category_label": "app > Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b03fe167cb5990717dfb",
+        "resource_type": "article",
+        "article_id": "4172",
+        "title": "Can eufy Pet Camera D605 subscribe to eufy cloud backup?",
+        "url_name": "Can-eufy-Pet-Dog-Camera-D605-subscribe-to-eufy-cloud-storage",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-Pet-Dog-Camera-D605-subscribe-to-eufy-cloud-storage",
+        "view_count": 1045,
+        "like_count": 1,
+        "last_published_at": "2024-04-28 09:41:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2761,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 04:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fc70db0a12d574a3a3b2",
+        "resource_type": "article",
+        "article_id": "4142",
+        "title": "Unable to Play Livestream on eufy Pet Camera",
+        "url_name": "Unable-to-Play-Livestream-on-eufy-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-Play-Livestream-on-eufy-Dog-Camera",
+        "view_count": 1701,
+        "like_count": 1,
+        "last_published_at": "2026-07-16 03:42:21",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 16:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b0b03d744a85f4459c71",
+        "resource_type": "article",
+        "article_id": "2450",
+        "title": "Notification Issues on eufy Security / eufy Care / eufy Pet Devices",
+        "url_name": "Notification-Issues-on-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "source_url": "https://service.eufy.com/article-description/Notification-Issues-on-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "view_count": 4212,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 09:02:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Notification",
+            "category_label": "app > Eufy_Care_Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-100e667d1f4c2509d4c8",
+        "resource_type": "article",
+        "article_id": "2336",
+        "title": "Understanding the eufy App's Login Password Protection Mechanism",
+        "url_name": "Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "view_count": 7241,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:51:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 18022,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 10:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aae49ea590f262f6ac48",
+        "resource_type": "article",
+        "article_id": "4158",
+        "title": "Can I share my eufy Pet Camera D605 with my family members?",
+        "url_name": "Can-I-share-my-eufy-Pet-Dog-Camera-D605-with-my-family-members",
+        "source_url": "https://service.eufy.com/article-description/Can-I-share-my-eufy-Pet-Dog-Camera-D605-with-my-family-members",
+        "view_count": 1396,
+        "like_count": 1,
+        "last_published_at": "2024-12-26 04:10:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-956ed71cc6e09d5b8c29",
+        "resource_type": "article",
+        "article_id": "4135",
+        "title": "How to Enable Touch ID or Face ID Login on eufy Pet App",
+        "url_name": "How-to-Enable-Touch-ID-or-Face-ID-Login-on-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Enable-Touch-ID-or-Face-ID-Login-on-eufy-Pet-App",
+        "view_count": 1906,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5765dac074bd446d1635",
+        "resource_type": "article",
+        "article_id": "4110",
+        "title": "Will I keep receiving barking notifications from eufy Pet App if my dog barks all the time?",
+        "url_name": "Will-I-keep-receiving-barking-notifications-from-eufy-Pet-App-if-my-dog-barks-all-the-time",
+        "source_url": "https://service.eufy.com/article-description/Will-I-keep-receiving-barking-notifications-from-eufy-Pet-App-if-my-dog-barks-all-the-time",
+        "view_count": 2973,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aa35818bff67437abfd1",
+        "resource_type": "article",
+        "article_id": "4121",
+        "title": "How to Grant Permissions to the eufy Pet App",
+        "url_name": "How-to-Grant-Permissions-to-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Grant-Permissions-to-the-eufy-Pet-App",
+        "view_count": 2485,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ab86fe44dea15e7a6b43",
+        "resource_type": "article",
+        "article_id": "4143",
+        "title": "How to Upload eufy Pet App Logs",
+        "url_name": "How-to-Upload-eufy-Pet-App-Logs",
+        "source_url": "https://service.eufy.com/article-description/How-to-Upload-eufy-Pet-App-Logs",
+        "view_count": 1660,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8b926d75599a618e21f1",
+        "resource_type": "article",
+        "article_id": "4096",
+        "title": "eufy Pet Camera D605 FAQ",
+        "url_name": "eufy-Pet-Dog-Camera-D605-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-Pet-Dog-Camera-D605-FAQ",
+        "view_count": 5789,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fee4ab8f26b871371c83",
+        "resource_type": "article",
+        "article_id": "4089",
+        "title": "Introducing eufy Pet Camera D605",
+        "url_name": "Introducing-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Introducing-eufy-Pet-Dog-Camera-D605",
+        "view_count": 16762,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a21177bddb8e09742bb5",
+        "resource_type": "article",
+        "article_id": "4122",
+        "title": "Can I watch eufy Pet camera live feed on my laptop?",
+        "url_name": "Can-I-watch-eufy-Pet-camera-live-feed-on-my-laptop",
+        "source_url": "https://service.eufy.com/article-description/Can-I-watch-eufy-Pet-camera-live-feed-on-my-laptop",
+        "view_count": 2369,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-41ef109e70a58a12aa88",
+        "resource_type": "article",
+        "article_id": "4154",
+        "title": "eufy Pet Camera D605 Occasionally Misses Some Events",
+        "url_name": "eufy-Dog-Camera-D605-Occasionally-Misses-Some-Events",
+        "source_url": "https://service.eufy.com/article-description/eufy-Dog-Camera-D605-Occasionally-Misses-Some-Events",
+        "view_count": 1445,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Motion",
+            "category_label": "app > Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-84bdcd156603935b711c",
+        "resource_type": "article",
+        "article_id": "4150",
+        "title": "Do I need to pay a subscription fee to watch my dog's Pet Diary on eufy Pet Camera D605?",
+        "url_name": "Do-I-need-to-pay-a-subscription-fee-to-watch-my-dog-s-Dog-Diary-on-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Do-I-need-to-pay-a-subscription-fee-to-watch-my-dog-s-Dog-Diary-on-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1531,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-24d884a9e09adde4f514",
+        "resource_type": "article",
+        "article_id": "4167",
+        "title": "Can the eufy Pet Camera automatically dispense treats at random or based on a schedule?",
+        "url_name": "Can-the-eufy-Pet-Dog-Camera-automatically-dispense-treats-at-random-or-based-on-a-schedule",
+        "source_url": "https://service.eufy.com/article-description/Can-the-eufy-Pet-Dog-Camera-automatically-dispense-treats-at-random-or-based-on-a-schedule",
+        "view_count": 1085,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1f58dbec71994620de8a",
+        "resource_type": "article",
+        "article_id": "4111",
+        "title": "eufy Pet Camera D605 Goes Offline",
+        "url_name": "eufy-Dog-Camera-D605-Goes-Offline",
+        "source_url": "https://service.eufy.com/article-description/eufy-Dog-Camera-D605-Goes-Offline",
+        "view_count": 2911,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0f9c6877b9e900ca618d",
+        "resource_type": "article",
+        "article_id": "4103",
+        "title": "How to Avoid False Triggers on eufy Pet Camera",
+        "url_name": "How-to-Avoid-False-Triggers-on-eufy-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-Avoid-False-Triggers-on-eufy-Dog-Camera",
+        "view_count": 3445,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Motion",
+            "category_label": "app > Motion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-550b182719f37fc1561f",
+        "resource_type": "article",
+        "article_id": "4105",
+        "title": "Failed to Connect eufy Pet Camera to WiFi Network",
+        "url_name": "Failed-to-Connect-eufy-Pet-Dog-Camera-to-WiFi-Network",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Connect-eufy-Pet-Dog-Camera-to-WiFi-Network",
+        "view_count": 3359,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fbc1f6898b3fd1d2d806",
+        "resource_type": "article",
+        "article_id": "4144",
+        "title": "eufy Pet Camera D605 Failed to Record Events",
+        "url_name": "eufy-Pet-Dog-Camera-D605-Failed-to-Record-Events",
+        "source_url": "https://service.eufy.com/article-description/eufy-Pet-Dog-Camera-D605-Failed-to-Record-Events",
+        "view_count": 1658,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eb51765053fdd178d143",
+        "resource_type": "article",
+        "article_id": "4134",
+        "title": "Unable to Connect to the eufy Pet App After Setting Up eufy Pet Camera",
+        "url_name": "Unable-to-Connect-to-the-eufy-Pet-App-After-Setting-Up-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-Connect-to-the-eufy-Pet-App-After-Setting-Up-eufy-Pet-Dog-Camera",
+        "view_count": 1927,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-50202bdf2944d9bb8c63",
+        "resource_type": "article",
+        "article_id": "4108",
+        "title": "How to Change My eufy Pet App Account",
+        "url_name": "How-to-Change-My-eufy-Pet-App-Account",
+        "source_url": "https://service.eufy.com/article-description/How-to-Change-My-eufy-Pet-App-Account",
+        "view_count": 3072,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1f74494f923e9bf4bedc",
+        "resource_type": "article",
+        "article_id": "4140",
+        "title": "Failed to Toss Treats via eufy Pet App",
+        "url_name": "Failed-to-Toss-Treats-via-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Toss-Treats-via-eufy-Pet-App",
+        "view_count": 1752,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-808b0748b38c67a2d886",
+        "resource_type": "article",
+        "article_id": "4109",
+        "title": "How to Change the App Alert Tones When Receiving Notifications on eufy Pet Camera",
+        "url_name": "How-to-Change-the-App-Alert-Tones-When-Receiving-Notifications-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-Change-the-App-Alert-Tones-When-Receiving-Notifications-on-eufy-Pet-Dog-Camera",
+        "view_count": 3063,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e0058e47da8c0ae9152f",
+        "resource_type": "article",
+        "article_id": "4141",
+        "title": "Can I choose the types of notification I receive from eufy Pet Camera on my phone?",
+        "url_name": "Can-I-choose-the-types-of-notification-I-receive-from-eufy-Pet-Dog-Camera-on-my-phone",
+        "source_url": "https://service.eufy.com/article-description/Can-I-choose-the-types-of-notification-I-receive-from-eufy-Pet-Dog-Camera-on-my-phone",
+        "view_count": 1749,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c5f9eb390a108b485997",
+        "resource_type": "article",
+        "article_id": "4124",
+        "title": "My eufy Pet Camera Makes a Clicking Noise When Panning Horizontally",
+        "url_name": "My-eufy-Pet-Dog-Camera-Makes-a-Clicking-Noise-When-Panning-Horizontally",
+        "source_url": "https://service.eufy.com/article-description/My-eufy-Pet-Dog-Camera-Makes-a-Clicking-Noise-When-Panning-Horizontally",
+        "view_count": 2313,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-18cb37e2865113e63404",
+        "resource_type": "article",
+        "article_id": "4152",
+        "title": "How to Donate eufy Pet Camera Videos in the eufy App",
+        "url_name": "How-to-Donate-eufy-Pet-Dog-Camera-Videos-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Donate-eufy-Pet-Dog-Camera-Videos-in-the-eufy-Pet-App",
+        "view_count": 1508,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-081c68229e69ec1a2bef",
+        "resource_type": "article",
+        "article_id": "4104",
+        "title": "Can my family members and I connect to the eufy Pet app at the same time?",
+        "url_name": "Can-my-family-members-and-I-connect-to-the-eufy-Pet-app-at-the-same-time",
+        "source_url": "https://service.eufy.com/article-description/Can-my-family-members-and-I-connect-to-the-eufy-Pet-app-at-the-same-time",
+        "view_count": 3426,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-71b3af35d9d53d24e746",
+        "resource_type": "article",
+        "article_id": "4113",
+        "title": "Introducing the Pet Diary on eufy Pet Camera D605",
+        "url_name": "Introducing-the-Dog-Diary-on-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Introducing-the-Dog-Diary-on-eufy-Pet-Dog-Camera-D605",
+        "view_count": 2810,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-23e2c21019bd22649075",
+        "resource_type": "article",
+        "article_id": "4160",
+        "title": "How to Keep the Data Safe on My eufy Pet Camera",
+        "url_name": "How-to-Keep-the-Data-Safe-on-My-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-Keep-the-Data-Safe-on-My-eufy-Pet-Dog-Camera",
+        "view_count": 1391,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_privacy_policy",
+            "category_label": "website > Internal_privacy_policy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_privacy_policy",
+            "category_label": "website > External_privacy_policy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cae3f2d4f75f1834c9fb",
+        "resource_type": "article",
+        "article_id": "4098",
+        "title": "How to Download Videos From My eufy Pet Camera",
+        "url_name": "How-to-Download-Videos-From-My-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-Download-Videos-From-My-eufy-Pet-Dog-Camera",
+        "view_count": 4994,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-938243a1748decb6ce56",
+        "resource_type": "article",
+        "article_id": "4145",
+        "title": "Failed to Add My eufy Pet Camera D605 to eufy Pet App",
+        "url_name": "Failed-to-Add-My-eufy-Pet-Dog-Camera-D605-to-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Add-My-eufy-Pet-Dog-Camera-D605-to-eufy-Pet-App",
+        "view_count": 1636,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2a31dee3cd372662b4b6",
+        "resource_type": "article",
+        "article_id": "4156",
+        "title": "How to Share eufy Pet Camera Videos in the eufy App",
+        "url_name": "How-to-Share-eufy-Pet-Dog-Camera-Videos-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Share-eufy-Pet-Dog-Camera-Videos-in-the-eufy-Pet-App",
+        "view_count": 1421,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-95807b29ae7ff1c03c14",
+        "resource_type": "article",
+        "article_id": "4097",
+        "title": "Can I return or exchange my eufy Pet Camera D605 after purchase?",
+        "url_name": "Can-I-return-or-exchange-my-eufy-Pet-Dog-Camera-D605-after-purchase",
+        "source_url": "https://service.eufy.com/article-description/Can-I-return-or-exchange-my-eufy-Pet-Dog-Camera-D605-after-purchase",
+        "view_count": 5451,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aac67e6564d6a0ffb29d",
+        "resource_type": "article",
+        "article_id": "4116",
+        "title": "How to Filter Specific Activity in the eufy App",
+        "url_name": "How-to-Filter-Specific-Activity-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Filter-Specific-Activity-in-the-eufy-Pet-App",
+        "view_count": 2697,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8296f1f76b7d679cfb8d",
+        "resource_type": "article",
+        "article_id": "4130",
+        "title": "Troubleshooting eufy Pet Camera's Power Adapter and Cable Issues",
+        "url_name": "Troubleshooting-eufy-Pet-Dog-Camera-s-Power-Adapter-and-Cable-Issues",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-eufy-Pet-Dog-Camera-s-Power-Adapter-and-Cable-Issues",
+        "view_count": 2132,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:02",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-54acfadf2c86190a1db8",
+        "resource_type": "article",
+        "article_id": "4125",
+        "title": "How to Change the Avatar for My eufy Account",
+        "url_name": "How-to-Change-the-Avatar-for-My-eufy-Pet-Account",
+        "source_url": "https://service.eufy.com/article-description/How-to-Change-the-Avatar-for-My-eufy-Pet-Account",
+        "view_count": 2308,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a4aab274a57a4958eb0c",
+        "resource_type": "article",
+        "article_id": "4149",
+        "title": "Is the eufy Pet Camera's viewing angle wide enough to see what my dog is doing throughout the day?",
+        "url_name": "Is-the-eufy-Pet-Dog-Camera-s-viewing-angle-wide-enough-to-see-what-my-dog-is-doing-throughout-the-day",
+        "source_url": "https://service.eufy.com/article-description/Is-the-eufy-Pet-Dog-Camera-s-viewing-angle-wide-enough-to-see-what-my-dog-is-doing-throughout-the-day",
+        "view_count": 1554,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-da45ecf1bf77a6207d38",
+        "resource_type": "article",
+        "article_id": "4166",
+        "title": "There Is a Delay in Treat-Tossing Sound on eufy Pet Camera",
+        "url_name": "There-Is-a-Delay-in-Treat-Tossing-Sound-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/There-Is-a-Delay-in-Treat-Tossing-Sound-on-eufy-Pet-Dog-Camera",
+        "view_count": 1156,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-164ac2402a315348ddab",
+        "resource_type": "article",
+        "article_id": "4132",
+        "title": "How much Internet data does eufy Pet Camera D605 use?",
+        "url_name": "How-much-Internet-data-does-eufy-Pet-Dog-Camera-D605-use",
+        "source_url": "https://service.eufy.com/article-description/How-much-Internet-data-does-eufy-Pet-Dog-Camera-D605-use",
+        "view_count": 2032,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a31497a11dc922de61ce",
+        "resource_type": "article",
+        "article_id": "4119",
+        "title": "The Steps to Receive Notifications From eufy Pet Camera",
+        "url_name": "The-Steps-to-Receive-Notifications-From-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/The-Steps-to-Receive-Notifications-From-eufy-Pet-Dog-Camera",
+        "view_count": 2629,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-481d60bc802f51580e81",
+        "resource_type": "article",
+        "article_id": "4115",
+        "title": "Cannot Receive Notifications From eufy Pet Camera",
+        "url_name": "Cannot-Receive-Notifications-From-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Cannot-Receive-Notifications-From-eufy-Pet-Dog-Camera",
+        "view_count": 2747,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c9f5614c4fb86da8a8ba",
+        "resource_type": "article",
+        "article_id": "4147",
+        "title": "Failed to Set Up My eufy Pet Camera After Entering WiFi Password",
+        "url_name": "Failed-to-Set-Up-My-eufy-Pet-Dog-Camera-After-Entering-WiFi-Password",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Set-Up-My-eufy-Pet-Dog-Camera-After-Entering-WiFi-Password",
+        "view_count": 1605,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5f9e5489871b8a643366",
+        "resource_type": "article",
+        "article_id": "4179",
+        "title": "Tips on Helping Your Dog to Become Familiar With eufy Pet Camera",
+        "url_name": "Tips-on-Helping-Your-Dog-to-Become-Familiar-With-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Tips-on-Helping-Your-Dog-to-Become-Familiar-With-eufy-Pet-Dog-Camera",
+        "view_count": 871,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f0f92eb79cec3fad7e7a",
+        "resource_type": "article",
+        "article_id": "4127",
+        "title": "What is the minimum WiFi upload speed required for eufy Pet Camera D605 to transmit data smoothly?",
+        "url_name": "What-is-the-minimum-WiFi-upload-speed-required-for-eufy-Pet-Dog-Camera-D605-to-transmit-data-smoothly",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-minimum-WiFi-upload-speed-required-for-eufy-Pet-Dog-Camera-D605-to-transmit-data-smoothly",
+        "view_count": 2249,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b3658670d2a52e2c9af9",
+        "resource_type": "article",
+        "article_id": "4151",
+        "title": "Where should I place my eufy Pet Camera D605?",
+        "url_name": "Where-should-I-place-my-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Where-should-I-place-my-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1515,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fb5316204aa75301303e",
+        "resource_type": "article",
+        "article_id": "1058",
+        "title": "eufy US Official Website Order FAQ",
+        "url_name": "eufy-US-Official-Website-Order-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-US-Official-Website-Order-FAQ",
+        "view_count": 17286,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f0f131c311ca28a0075e",
+        "resource_type": "article",
+        "article_id": "4176",
+        "title": "Does eufy Pet Camera D605 need batteries?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-need-batteries",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-need-batteries",
+        "view_count": 937,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cbaa265082e8b5348b13",
+        "resource_type": "article",
+        "article_id": "4146",
+        "title": "Does eufy Pet Camera D605 come with a warranty?",
+        "url_name": "Does-eufy-Pet-Dog-Camera-D605-come-with-a-warranty",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-Pet-Dog-Camera-D605-come-with-a-warranty",
+        "view_count": 1622,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c25b5a63510f96f2e0a2",
+        "resource_type": "article",
+        "article_id": "4123",
+        "title": "How to Set/Change Time Zone on eufy Pet Camera D605",
+        "url_name": "How-to-Set-Change-Time-Zone-on-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Change-Time-Zone-on-eufy-Pet-Dog-Camera-D605",
+        "view_count": 2349,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2e311bdd3398de229dfc",
+        "resource_type": "article",
+        "article_id": "4185",
+        "title": "What is the field of view of eufy Pet Camera D605?",
+        "url_name": "What-is-the-field-of-view-of-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-field-of-view-of-eufy-Pet-Dog-Camera-D605",
+        "view_count": 824,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a07cf27590e57bf85102",
+        "resource_type": "article",
+        "article_id": "4133",
+        "title": "Method to Power eufy Pet Camera D605",
+        "url_name": "Method-to-Power-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Method-to-Power-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1938,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-af58873a6f4884dad1c1",
+        "resource_type": "article",
+        "article_id": "4139",
+        "title": "How to Clean the Treat Container of eufy Pet Camera D605",
+        "url_name": "How-to-Clean-the-Treat-Container-of-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/How-to-Clean-the-Treat-Container-of-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1772,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0fe1ddab30b57543f93a",
+        "resource_type": "article",
+        "article_id": "4165",
+        "title": "What is the storage capacity on eufy Pet Camera D605?",
+        "url_name": "What-is-the-storage-capacity-on-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-storage-capacity-on-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1167,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c3aba2c5aaffce50be36",
+        "resource_type": "article",
+        "article_id": "4155",
+        "title": "What happens when the storage capacity on eufy Pet Camera D605 becomes full?",
+        "url_name": "What-happens-when-the-storage-capacity-on-eufy-Pet-Dog-Camera-D605-becomes-full",
+        "source_url": "https://service.eufy.com/article-description/What-happens-when-the-storage-capacity-on-eufy-Pet-Dog-Camera-D605-becomes-full",
+        "view_count": 1419,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:39:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1f61c05e5a94a1995a4d",
+        "resource_type": "article",
+        "article_id": "4138",
+        "title": "My eufy Pet Camera D605 Cannot Power On",
+        "url_name": "My-eufy-Pet-Dog-Camera-D605-Cannot-Power-On",
+        "source_url": "https://service.eufy.com/article-description/My-eufy-Pet-Dog-Camera-D605-Cannot-Power-On",
+        "view_count": 1853,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-be87fcc57797f6239f88",
+        "resource_type": "article",
+        "article_id": "4092",
+        "title": "Troubleshooting the Two-Way Talking Audio Issue on eufy Pet Camera",
+        "url_name": "Troubleshooting-the-Two-Way-Talking-Audio-Issue-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-the-Two-Way-Talking-Audio-Issue-on-eufy-Pet-Dog-Camera",
+        "view_count": 9599,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-133806ca086fa756e78e",
+        "resource_type": "article",
+        "article_id": "4128",
+        "title": "eufy Pet Camera D605 Device Introduction",
+        "url_name": "eufy-Pet-Dog-Camera-D605-Device-Introduction",
+        "source_url": "https://service.eufy.com/article-description/eufy-Pet-Dog-Camera-D605-Device-Introduction",
+        "view_count": 2229,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-abd285e8b11e18cabfd3",
+        "resource_type": "article",
+        "article_id": "4114",
+        "title": "How can I turn up the two-way audio volume on eufy Pet Camera?",
+        "url_name": "How-can-I-turn-up-the-two-way-audio-volume-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-turn-up-the-two-way-audio-volume-on-eufy-Pet-Dog-Camera",
+        "view_count": 2775,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1afc50560ae4c6f49a38",
+        "resource_type": "article",
+        "article_id": "4095",
+        "title": "How Does the Barking Detection Feature Work on eufy Pet Camera",
+        "url_name": "How-Does-the-Barking-Detection-Feature-Work-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-Does-the-Barking-Detection-Feature-Work-on-eufy-Pet-Dog-Camera",
+        "view_count": 8119,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-efbcc6e235db0bb4ee55",
+        "resource_type": "article",
+        "article_id": "4099",
+        "title": "How Does the Motion Tracking Feature Work on eufy Pet Camera",
+        "url_name": "How-Does-the-Motion-Tracking-Feature-Work-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-Does-the-Motion-Tracking-Feature-Work-on-eufy-Pet-Dog-Camera",
+        "view_count": 4750,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fbdf4ba3e18f62312eae",
+        "resource_type": "article",
+        "article_id": "4107",
+        "title": "How to Customize the Notification Content Extension of eufy Pet Camera",
+        "url_name": "How-to-Customize-the-Notification-Content-Extension-of-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-Customize-the-Notification-Content-Extension-of-eufy-Pet-Dog-Camera",
+        "view_count": 3121,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b480ebaca8524fee45f0",
+        "resource_type": "article",
+        "article_id": "4153",
+        "title": "How to Edit the Video Quality of eufy Pet Camera D605",
+        "url_name": "How-to-Edit-the-Video-Quality-of-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/How-to-Edit-the-Video-Quality-of-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1464,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eb8bff7a00ba4c11dd9b",
+        "resource_type": "article",
+        "article_id": "4090",
+        "title": "Motion Detection Settings on eufy Pet Camera",
+        "url_name": "Motion-Detection-Settings-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Motion-Detection-Settings-on-eufy-Pet-Dog-Camera",
+        "view_count": 12867,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d5c4f67a138cbcbcf840",
+        "resource_type": "article",
+        "article_id": "4102",
+        "title": "How to Add and Use the Quick Pet Command in the eufy Pet App",
+        "url_name": "How-to-Add-and-Use-the-Quick-Pet-Command-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Add-and-Use-the-Quick-Pet-Command-in-the-eufy-Pet-App",
+        "view_count": 3737,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-15255f94f98f709cbe42",
+        "resource_type": "article",
+        "article_id": "4161",
+        "title": "Can I customize the treat-tossing sound on eufy Pet Camera before tossing treats?",
+        "url_name": "Can-I-customize-the-treat-tossing-sound-on-eufy-Pet-Dog-Camera-before-tossing-treats",
+        "source_url": "https://service.eufy.com/article-description/Can-I-customize-the-treat-tossing-sound-on-eufy-Pet-Dog-Camera-before-tossing-treats",
+        "view_count": 1360,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a80fa91d5d26d02cf702",
+        "resource_type": "article",
+        "article_id": "4106",
+        "title": "How to Set Up an Activity Zone on eufy Pet Camera",
+        "url_name": "How-to-Set-Up-an-Activity-Zone-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Up-an-Activity-Zone-on-eufy-Pet-Dog-Camera",
+        "view_count": 3269,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-43851f52f306b05b9702",
+        "resource_type": "article",
+        "article_id": "4175",
+        "title": "What should I do if the dog treat icon shows an inaccurate amount of dog treats left?",
+        "url_name": "What-should-I-do-if-the-dog-treat-icon-shows-an-inaccurate-amount-of-dog-treats-left",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-dog-treat-icon-shows-an-inaccurate-amount-of-dog-treats-left",
+        "view_count": 953,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f723386d3487b4a2dab0",
+        "resource_type": "article",
+        "article_id": "4186",
+        "title": "What if my dog tries to knock eufy Pet Camera D605 down?",
+        "url_name": "What-if-my-dog-tries-to-knock-eufy-Pet-Dog-Camera-D605-down",
+        "source_url": "https://service.eufy.com/article-description/What-if-my-dog-tries-to-knock-eufy-Pet-Dog-Camera-D605-down",
+        "view_count": 823,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c0d427f8b87540119883",
+        "resource_type": "article",
+        "article_id": "2456",
+        "title": "The Differences Between eufySecurity, eufyCare, and eufy Pet Apps",
+        "url_name": "The-Differences-Between-eufySecurity-eufyCare-and-eufy-Pet-Apps",
+        "source_url": "https://service.eufy.com/article-description/The-Differences-Between-eufySecurity-eufyCare-and-eufy-Pet-Apps",
+        "view_count": 2346,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c365ff931ecb0e3c0f0",
+        "resource_type": "article",
+        "article_id": "4129",
+        "title": "How to Delete eufy Pet Camera Videos in the eufy Pet App",
+        "url_name": "How-to-Delete-eufy-Pet-Dog-Camera-Videos-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Delete-eufy-Pet-Dog-Camera-Videos-in-the-eufy-Pet-App",
+        "view_count": 2139,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1fdc5156dff53e1ed8fe",
+        "resource_type": "article",
+        "article_id": "4120",
+        "title": "How to Check the Activity History in the eufy Pet App",
+        "url_name": "How-to-Check-the-Activity-History-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Check-the-Activity-History-in-the-eufy-Pet-App",
+        "view_count": 2522,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0ba896169af5b24dcc87",
+        "resource_type": "article",
+        "article_id": "4118",
+        "title": "Can't Find My WiFi Network in the eufy Pet App",
+        "url_name": "Can-t-Find-My-WiFi-Network-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/Can-t-Find-My-WiFi-Network-in-the-eufy-Pet-App",
+        "view_count": 2669,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8d2efba45f136abdd6d9",
+        "resource_type": "article",
+        "article_id": "4137",
+        "title": "How to Toss Dog Treats by Using the eufy Pet App",
+        "url_name": "How-to-Toss-Dog-Treats-by-Using-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Toss-Dog-Treats-by-Using-the-eufy-Pet-App",
+        "view_count": 1872,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2a3b858f52f7682689e5",
+        "resource_type": "article",
+        "article_id": "4148",
+        "title": "How to Remove the Treat Container from eufy Pet Camera D605",
+        "url_name": "How-to-Remove-the-Treat-Container-from-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/How-to-Remove-the-Treat-Container-from-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1579,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-69898c7bb333c6ad353c",
+        "resource_type": "article",
+        "article_id": "4100",
+        "title": "Learn About the LED Indicator Light Status on eufy Pet Camera D605",
+        "url_name": "Learn-About-the-LED-Indicator-Light-Status-on-eufy-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/Learn-About-the-LED-Indicator-Light-Status-on-eufy-Dog-Camera-D605",
+        "view_count": 4261,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bdf27cc797d40a3b96e4",
+        "resource_type": "article",
+        "article_id": "4168",
+        "title": "How many dog treats can I put into the treat container of eufy Pet Camera D605?",
+        "url_name": "How-many-dog-treats-can-I-put-into-the-treat-container-of-eufy-Pet-Dog-Camera-D605",
+        "source_url": "https://service.eufy.com/article-description/How-many-dog-treats-can-I-put-into-the-treat-container-of-eufy-Pet-Dog-Camera-D605",
+        "view_count": 1083,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f766456ab1966f4b9c02",
+        "resource_type": "article",
+        "article_id": "4094",
+        "title": "Troubleshooting Login Issues on Your eufy Pet App",
+        "url_name": "Troubleshooting-Login-Issues-on-Your-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Login-Issues-on-Your-eufy-Pet-App",
+        "view_count": 8373,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-00629d85f8558597cdba",
+        "resource_type": "article",
+        "article_id": "4091",
+        "title": "How Does the Two-Way Talking Feature Work on eufy Pet Camera",
+        "url_name": "How-Does-the-Two-Way-Talking-Feature-Work-on-eufy-Pet-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/How-Does-the-Two-Way-Talking-Feature-Work-on-eufy-Pet-Dog-Camera",
+        "view_count": 9826,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-37a12a55b2d08d1247aa",
+        "resource_type": "article",
+        "article_id": "4136",
+        "title": "How to Play eufy Pet Camera Live View in the eufy Pet App",
+        "url_name": "How-to-Play-eufy-Dog-Camera-Live-View-in-the-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Play-eufy-Dog-Camera-Live-View-in-the-eufy-Pet-App",
+        "view_count": 1891,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-354948ef61d10149fa91",
+        "resource_type": "article",
+        "article_id": "4101",
+        "title": "How to Share eufy Pet Camera D605 With Family Members",
+        "url_name": "How-to-Share-eufy-Pet-Dog-Camera-D605-With-Family-Members",
+        "source_url": "https://service.eufy.com/article-description/How-to-Share-eufy-Pet-Dog-Camera-D605-With-Family-Members",
+        "view_count": 4201,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1115fd804c8295496031",
+        "resource_type": "article",
+        "article_id": "4117",
+        "title": "How to Add eufy Pet Camera D605 to eufy Pet App",
+        "url_name": "How-to-Add-eufy-Dog-Camera-D605-to-eufy-Pet-App",
+        "source_url": "https://service.eufy.com/article-description/How-to-Add-eufy-Dog-Camera-D605-to-eufy-Pet-App",
+        "view_count": 2669,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9ff0419d067b9543723a",
+        "resource_type": "article",
+        "article_id": "4093",
+        "title": "Can I use the same eufy account on multiple devices simultaneously?",
+        "url_name": "Can-I-use-the-same-eufy-Pet-account-on-multiple-devices-simultaneously",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-the-same-eufy-Pet-account-on-multiple-devices-simultaneously",
+        "view_count": 9061,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Setup",
+            "category_label": "app > Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aafee1a675603cc425b2",
+        "resource_type": "article",
+        "article_id": "4131",
+        "title": "Can I add a second eufy Pet camera to the eufy app?",
+        "url_name": "Can-I-add-a-second-eufy-Pet-camera-to-the-eufy-Pet-app",
+        "source_url": "https://service.eufy.com/article-description/Can-I-add-a-second-eufy-Pet-camera-to-the-eufy-Pet-app",
+        "view_count": 2036,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0fe39b99b379952df916",
+        "resource_type": "article",
+        "article_id": "1063",
+        "title": "The eufy App: Troubleshooting Delayed/Missing Push Notification Issues",
+        "url_name": "The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "view_count": 14533,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3dd9c0995d54c0abd51a",
+        "resource_type": "article",
+        "article_id": "1011",
+        "title": "Introduction to New eufy App",
+        "url_name": "Introduction-to-New-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introduction-to-New-eufy-App",
+        "view_count": 65264,
+        "like_count": 10,
+        "last_published_at": "2025-06-04 06:38:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufylife_PDT",
+            "category_label": "website > Eufy_External_Eufylife_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Mopping_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Mopping_Cleaner_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyLife_App_Usage",
+            "category_label": "app > EufyLife_App_Usage"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_App_Usage",
+            "category_label": "app > EufyHome_App_Usage"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-6451645f14005997c835",
+        "resource_type": "video",
+        "title": "Launch Fur-tastic Fun with Pet Camera",
+        "url_name": "Launch-Fur-tastic-Fun-with-Dog-Camera",
+        "source_url": "https://service.eufy.com/article-description/Launch-Fur-tastic-Fun-with-Dog-Camera",
+        "video_url": "https://www.youtube.com/embed/GBBmJIzA-Ss",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113815_n39.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 875,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-3589c089f48fb44efe82",
+        "resource_type": "video",
+        "title": "eufy Pet Camera User Guide Video",
+        "url_name": "eufy-Pet-Dog-Camera-User-Guide-Video",
+        "source_url": "https://service.eufy.com/article-description/eufy-Pet-Dog-Camera-User-Guide-Video",
+        "video_url": "https://www.youtube.com/embed/1HiX6kuzEE4",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113814_n38.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 2900,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-080c5b6dda69654dc204",
+        "resource_type": "video",
+        "title": "Race to the Dog Camera Treats",
+        "url_name": "Race-to-the-Dog-Camera-Treats",
+        "source_url": "https://service.eufy.com/article-description/Race-to-the-Dog-Camera-Treats",
+        "video_url": "https://www.youtube.com/embed/eAJK6qwTStM",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220701_113816_n40.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 849,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

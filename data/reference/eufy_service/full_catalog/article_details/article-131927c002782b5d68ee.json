@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-131927c002782b5d68ee",
+  "fetched_at_utc": "2026-09-27T12:14:20.345780+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Will-the-official-eufy-Solar-Panel-be-able-to-supply-power-to-Solo-OutdoorCam",
+    "resolved_url": "https://service.eufy.com/article-description/Will-the-official-eufy-Solar-Panel-be-able-to-supply-power-to-Solo-OutdoorCam",
+    "content_type": "text/html",
+    "source_sha256": "a78392b77b02be6ff0d619313be53c178d0f3e5f4f7309ca5d5cbe1768332d4f",
+    "source_bytes": 284629,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4537",
+    "title": "Will the official eufy Solar Panel be able to supply power to Solo OutdoorCam?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufy Solar Panel does not compatible with eufy Solo OutdoorCam.</span></span></span></span></span></span></span>",
+    "content_text": "The eufy Solar Panel does not compatible with eufy Solo OutdoorCam.",
+    "view_count": 1684,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 07:55:00",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

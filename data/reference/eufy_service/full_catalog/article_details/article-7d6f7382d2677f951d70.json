@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7d6f7382d2677f951d70",
+  "fetched_at_utc": "2026-09-27T12:23:40.457955+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-HomeVac-S11-come-with-a-charger",
+    "resolved_url": "https://service.eufy.com/article-description/Does-HomeVac-S11-come-with-a-charger",
+    "content_type": "text/html",
+    "source_sha256": "9c2a7f915ed740f4e9af0b23f8fc68b2383c6bd1200838f993493f8d472df53e",
+    "source_bytes": 267637,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11332",
+    "title": "Does HomeVac S11 come with a charger?",
+    "content_html": "Yes, an AC charger is included.",
+    "content_text": "Yes, an AC charger is included.",
+    "view_count": 1175,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:30:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

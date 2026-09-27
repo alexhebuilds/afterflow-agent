@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3a1dfb05d7257530e634",
+  "fetched_at_utc": "2026-09-27T12:17:26.564397+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-C15-Robot-Lawn-Mower-has-a-failure-new",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-C15-Robot-Lawn-Mower-has-a-failure-new",
+    "content_type": "text/html",
+    "source_sha256": "478aee6749b30c16d93e07bc21c1aee2e993a1596f9e776382ac54f8efee7d5f",
+    "source_bytes": 268814,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "275",
+    "title": "What should I do if my C15 Robot Lawn Mower has a failure?",
+    "content_html": "<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If your Robot Lawn Mower has a failure, try to restart it. Press and hold the power button on the mower until you hear a prompt sound, then verify if the problem is resolved.</span></p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;margin-top: 0pt;margin-bottom: 0pt;\"> </p>\n<p dir=\"ltr\" style=\"line-height: 1.7999999999999998;text-align: center;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: 400;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"><span style=\"border: none;overflow: hidden;width: 501px;height: 475px;\"><img style=\"margin-left: 0px;margin-top: 0px;\" src=\"https://salesforce-knowledge.s3.us-west-2.amazonaws.com/knowledge/ka0e2000000BDDFAA4/images/image_1780643727536_7a0daee6f476f8.png\" width=\"345\" height=\"327\"></img></span></span></p>\n<p><strong id=\"docs-internal-guid-508d165f-7fff-d4e8-fc9b-788a24830b10\" style=\"font-weight: normal;\"><br><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\">If the issue persists or you have any other questions about the C15 Robot Lawn Mower, please contact</span><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #1155cc;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: underline;-webkit-text-decoration-skip: none;text-decoration-skip-ink: none;vertical-align: baseline;\"> eufy Support Engineers</span></a><span style=\"font-size: 11pt;font-family: &#39;Open Sans&#39;,sans-serif;color: #000000;background-color: transparent;font-weight: bold;font-style: normal;font-variant: normal;text-decoration: none;vertical-align: baseline;\"> for further assistance.</span></strong></p>",
+    "content_text": "If your Robot Lawn Mower has a failure, try to restart it. Press and hold the power button on the mower until you hear a prompt sound, then verify if the problem is resolved.\nIf the issue persists or you have any other questions about the C15 Robot Lawn Mower, please contact eufy Support Engineers for further assistance.",
+    "view_count": 108,
+    "like_count": 1,
+    "last_published_at": "2026-06-05 07:16:18",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d4b9aead1dd10a596542",
+  "fetched_at_utc": "2026-09-27T12:31:32.258120+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Connecting-Longer-Light-Strips",
+    "resolved_url": "https://service.eufy.com/article-description/Permanent-Outdoor-Lights-S4-Connecting-Longer-Light-Strips",
+    "content_type": "text/html",
+    "source_sha256": "67a2abbfe75bd7b49c37bd8aa9be3fb756ef1b5eb456d89a7c8ac656ab70a764",
+    "source_bytes": 254822,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "515",
+    "title": "Permanent Outdoor Lights S4: Connecting Longer Light Strips",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">The Permanent Outdoor Lights S4 system supports light strips up to a maximum length of 200 feet (144 lights).</span></p>\n<p> </p>\n<ol style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;\">Maximum Supported Length</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">The system is designed to support up to 200 feet of lighting, which equals 144 individual lights.</span></p>\n<ol start=\"2\" style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;\">Why the Limit Exists</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">This limitation is due to power constraints and signal attenuation in the adapter. Connecting strips beyond this length may result in performance issues, including signal loss or insufficient power delivery.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">For best results, do not exceed the recommended maximum length.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 10pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Permanent Outdoor Lights S4, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "The Permanent Outdoor Lights S4 system supports light strips up to a maximum length of 200 feet (144 lights).\nMaximum Supported Length\nThe system is designed to support up to 200 feet of lighting, which equals 144 individual lights.\nWhy the Limit Exists\nThis limitation is due to power constraints and signal attenuation in the adapter. Connecting strips beyond this length may result in performance issues, including signal loss or insufficient power delivery.\nFor best results, do not exceed the recommended maximum length.\nIf you have any other questions regarding the Permanent Outdoor Lights S4, please don't hesitate to contact us for assistance.",
+    "view_count": 2436,
+    "like_count": 1,
+    "last_published_at": "2025-10-13 07:30:12",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

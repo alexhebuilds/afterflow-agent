@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b9b1195fd5b5620d9b67",
+  "fetched_at_utc": "2026-09-27T12:29:22.287777+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-does-eufy-Baby-Monitor-2-sense-temperature",
+    "resolved_url": "https://service.eufy.com/article-description/How-does-eufy-Baby-Monitor-2-sense-temperature",
+    "content_type": "text/html",
+    "source_sha256": "7f9848b54647406486283aee034e4040607bc74dea93dca7c7c99b09ae0959c2",
+    "source_bytes": 265102,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3803",
+    "title": "How does eufy Baby Monitor 2 sense temperature?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The built-in antenna on the back of eufy Baby Monitor 2 is used to sense temperature. In order for the temperature sensor to work accurately, please make sure the antenna is not next to a heat source or a fan.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 156px;\"><span style=\"height: 210px;\"><img height=\"210\" src=\"https://lh6.googleusercontent.com/0OqtGCwbF7y2-EyMUDQwsCm8hV3_5Yn6J6H9FS9hNT3smImRw0nkmhsagiuyKGQ4ZEWYCSVm1QA_ZYWIbEoqDPD1y38fd1-yBg4z1EiD7iikTYcK1zUz5yR3veh4q5Yuegb8te_P_wCqh_hBNctytH8FynHOkDoUKCyAReAWu5sb5Yr8XYvqvhqeYPEogw\" width=\"156\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding eufy Baby Monitor 2’s temperature sensor, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "The built-in antenna on the back of eufy Baby Monitor 2 is used to sense temperature. In order for the temperature sensor to work accurately, please make sure the antenna is not next to a heat source or a fan.\nIf you have further questions regarding eufy Baby Monitor 2’s temperature sensor, please contact us for assistance.",
+    "view_count": 9544,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:03:38",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

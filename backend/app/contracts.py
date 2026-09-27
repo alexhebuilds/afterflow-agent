@@ -1,0 +1,73 @@
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+
+class Input(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class Credentials(Input):
+    email: str = Field(min_length=5, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
+    password: str = Field(min_length=10, max_length=128)
+    name: str = Field(default="", max_length=80)
+
+    @field_validator("email")
+    @classmethod
+    def normalize(cls, value: str) -> str:
+        return value.lower()
+
+
+class NewService(Input):
+    content: str = Field(min_length=2, max_length=8000)
+
+
+class Send(Input):
+    content: str = Field(min_length=1, max_length=8000)
+    expected_version: int = Field(ge=1)
+    use_images: bool = False
+
+
+class Action(Input):
+    action: Literal[
+        "handoff",
+        "cancel_handoff",
+        "takeover",
+        "renew",
+        "release",
+        "transfer",
+        "note",
+        "summary",
+        "close",
+        "reopen",
+        "confirm",
+        "cancel_task",
+        "resolve_task",
+        "rate",
+    ]
+    expected_version: int = Field(ge=1)
+    text: str = Field(default="", max_length=8000)
+    task_id: str = Field(default="", max_length=36)
+    target: str = Field(default="", max_length=36)
+    rating: int | None = Field(default=None, ge=1, le=5)
+    summary: dict[Literal["facts", "tried", "promises"], str] | None = None
+
+
+class Proposal(Input):
+    expected_version: int = Field(ge=1)
+    kind: Literal["troubleshoot", "repair", "exchange", "return", "warranty", "dealer"]
+    title: str = Field(min_length=2, max_length=120)
+    detail: str = Field(min_length=5, max_length=4000)
+
+
+class KnowledgeInput(Input):
+    title: str = Field(min_length=2, max_length=160)
+    answer: str = Field(min_length=10, max_length=12000)
+    conditions: str = Field(min_length=2, max_length=2000)
+    source_ids: list[str] = Field(min_length=1, max_length=10)
+
+
+class KnowledgeAction(Input):
+    action: Literal["review", "check", "publish", "reject", "rollback"]
+    expected_version: int
+    reason: str = Field(min_length=2, max_length=2000)

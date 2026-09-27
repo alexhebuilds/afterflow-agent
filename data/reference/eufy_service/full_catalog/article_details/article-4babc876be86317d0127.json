@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4babc876be86317d0127",
+  "fetched_at_utc": "2026-09-27T12:19:08.080721+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/HomeVac-H30-Why-does-the-pipe-tool-detach-from-the-hard-floor-brush-during-cleaning",
+    "resolved_url": "https://service.eufy.com/article-description/HomeVac-H30-Why-does-the-pipe-tool-detach-from-the-hard-floor-brush-during-cleaning",
+    "content_type": "text/html",
+    "source_sha256": "a907df9b1f25186fc4d5c38249fd7960393eb4382ccf62fde9c90065dc589f7f",
+    "source_bytes": 283325,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4327",
+    "title": "HomeVac H30-Why does the pipe tool detach from the hard floor brush during cleaning?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Normally, the pipe tool will not detach from the hard floor brush if it is installed properly. If both parts are not physically broken, please confirm if the pipe tool was installed properly as shown in the pictures below：</span></span></span></span></span></span><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 531px;\"><span style=\"height: 400px;\"><img height=\"400\" src=\"https://lh4.googleusercontent.com/hXx5Yj6uk5MrJupBMLC1iUOfwoDVrmH_UBFjRbBaKUJjht3siPipV_CM7-r2J7wPcxoheNYylOV-WmR9N7o3uNBpwlTArMkaXUFPEJqIzCkeu_HlFJnJHHbcq9HhK03xyoyzjNAlWS8tc6UQ88PScXNxBBwEl8wKep4iCQyOWLrB3gkPS0ULcpsFXQHAZw\" width=\"531\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have other questions, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></p>",
+    "content_text": "Normally, the pipe tool will not detach from the hard floor brush if it is installed properly. If both parts are not physically broken, please confirm if the pipe tool was installed properly as shown in the pictures below：\nIf you have other questions, please contact us.",
+    "view_count": 909,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:03:38",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

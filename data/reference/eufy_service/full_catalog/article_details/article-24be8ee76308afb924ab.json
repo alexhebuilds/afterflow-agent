@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-24be8ee76308afb924ab",
+  "fetched_at_utc": "2026-09-27T12:15:24.433637+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-connect-my-router-to-one-of-the-PoE-ports-on-the-NVR-central-hub",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-connect-my-router-to-one-of-the-PoE-ports-on-the-NVR-central-hub",
+    "content_type": "text/html",
+    "source_sha256": "279c1925a3a64fcdc02917b43f6053a039c9275832234c644f1d2d2749a56445",
+    "source_bytes": 279679,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "657",
+    "title": "Can I connect my router to one of the PoE ports on the NVR central hub?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">No. The PoE ports on the NVR central hub are intended solely for connecting to PoE cameras, not for connecting to your router or other network devices.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Note:</span></strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> Do not connect other network devices to the PoE ports on the NVR central hub, as this may interfere with the network configuration.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the PoE NVR Security System, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "No. The PoE ports on the NVR central hub are intended solely for connecting to PoE cameras, not for connecting to your router or other network devices.\nNote: Do not connect other network devices to the PoE ports on the NVR central hub, as this may interfere with the network configuration.\nIf you have any other questions about the PoE NVR Security System, please don't hesitate to contact us for further assistance.",
+    "view_count": 938,
+    "like_count": 1,
+    "last_published_at": "2025-07-04 07:59:38",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

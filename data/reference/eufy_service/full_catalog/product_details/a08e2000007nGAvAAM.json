@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e2000007nGAvAAM",
+  "fetched_at_utc": "2026-09-27T12:11:18.003247+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e2000007nGAvAAM",
+    "resolved_url": "https://service.eufy.com/product-description/a08e2000007nGAvAAM",
+    "content_type": "text/html",
+    "source_sha256": "d5d8688472138e86bb9eef2f5524e424ccf242b36774b37923657ff049497f70",
+    "source_bytes": 256564,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy Key Fob E10",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e20000088UVp&operationContext=CHATTER&contentId=05Te200000ByuzN",
+    "id": "a08e2000007nGAvAAM"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-11af2d9f94570f798bf9",
+        "resource_type": "download",
+        "title": "eufy Key Fob E10 User Guide (T90K0)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030033/en_US/000030033.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-14 11:28:34",
+        "last_published_at": null,
+        "view_count": 1143
+      },
+      {
+        "resource_id": "download-38fb3d4a5d4d5eb23bfa",
+        "resource_type": "download",
+        "title": "eufy Key Fob E10 Benutzerhandbuch (T90K0)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000033115/en_US/000033115.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-02-01 16:03:27",
+        "last_published_at": null,
+        "view_count": 413
+      }
+    ],
+    "articles": [],
+    "videos": [
+      {
+        "resource_id": "video-4882bb0a4dbb9790d161",
+        "resource_type": "video",
+        "title": "How to Set Up and Use Key Fob E10",
+        "url_name": "How-to-Set-Up-and-Use-Key-Fob-E10",
+        "source_url": "https://service.eufy.com/article-description/How-to-Set-Up-and-Use-Key-Fob-E10",
+        "video_url": "https://www.youtube.com/embed/11yiciuWZxc?si=SqyiU0jmLdNoDty4",
+        "thumbnail_url": "https://img.youtube.com/vi/11yiciuWZxc/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 2065,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "DIFM_PDT",
+            "category_label": "website > DIFM_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "62.1*34*11mm",
+        "property": "Dimension",
+        "id": "a09e2000006u7BRAAY"
+      },
+      {
+        "value": "Replacebale battery CR2032",
+        "property": "Battery",
+        "id": "a09e2000006ttRrAAI"
+      },
+      {
+        "value": "IP65",
+        "property": "Water Proof",
+        "id": "a09e2000006trWVAAY"
+      },
+      {
+        "value": "0°C~50°C",
+        "property": "Working temperature",
+        "id": "a09e2000006u7UnAAI"
+      }
+    ]
+  }
+}

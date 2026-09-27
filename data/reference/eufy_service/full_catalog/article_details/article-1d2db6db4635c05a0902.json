@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-1d2db6db4635c05a0902",
+  "fetched_at_utc": "2026-09-27T12:14:57.891762+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-to-do-if-the-light-on-the-charging-base-of-my-RoboVac-is-off",
+    "resolved_url": "https://service.eufy.com/article-description/What-to-do-if-the-light-on-the-charging-base-of-my-RoboVac-is-off",
+    "content_type": "text/html",
+    "source_sha256": "19f6205382e1e5478ee899404c2c6fdc777e6796cea0f1ec36f2b1f950ef0afb",
+    "source_bytes": 294387,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3045",
+    "title": "What to do if the light on the charging base/auto-empty station of my RoboVac is off?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;padding: 0pt 0pt 9pt 0pt;\"><span style=\"font-size: 16px;\">Except for LR30 Hybrid+, L35 Hybrid+, and G+ series models charge with an auto-empty station, all other models charge with a charging base. The light on the charging base/auto-empty station refers to the charging base/auto-empty station function.<br><br>On: the Charging Base/auto-empty station connects to AC power<br>Off: the Charging Based/auto-empty station is not connected to AC power<br><br>If the light is off when the charging base/auto-empty station is connected to AC power and the RoboVac is not docked, please follow the steps below for troubleshooting:</span></p>\n\n<ol start=\"1\"><li><span style=\"font-size: 16px;\">Reconnect the AC adapter to the charging base/auto-empty station and the other side to another wall outlet.</span></li></ol>\n\n<ol start=\"2\"><li><span style=\"font-size: 16px;\">Try an alternative AC adapter if you have one.</span></li></ol>\n \n\n<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;padding: 0pt 0pt 9pt 0pt;\"><span style=\"font-size: 16px;\"><strong>Note: For L70 Hybrid, the light on the charging base is off when RoboVac is docked into it.</strong><br><br>If it still doesn&#39;t light up, please<a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\"> </a>contact <u><a href=\"https://support.eufylife.com/s/emailcontactus\" target=\"_blank\">us</a></u> to replace the charging base.</span></p>",
+    "content_text": "Except for LR30 Hybrid+, L35 Hybrid+, and G+ series models charge with an auto-empty station, all other models charge with a charging base. The light on the charging base/auto-empty station refers to the charging base/auto-empty station function.\nOn: the Charging Base/auto-empty station connects to AC power\nOff: the Charging Based/auto-empty station is not connected to AC power\nIf the light is off when the charging base/auto-empty station is connected to AC power and the RoboVac is not docked, please follow the steps below for troubleshooting:\nReconnect the AC adapter to the charging base/auto-empty station and the other side to another wall outlet.\nTry an alternative AC adapter if you have one.\nNote: For L70 Hybrid, the light on the charging base is off when RoboVac is docked into it.\nIf it still doesn't light up, please contact us to replace the charging base.",
+    "view_count": 6548,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:40:42",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

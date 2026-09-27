@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6a975659a3a10d4bb7d3",
+  "fetched_at_utc": "2026-09-27T12:21:57.481156+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/When-should-HomeVac-S11-accessories-be-used",
+    "resolved_url": "https://service.eufy.com/article-description/When-should-HomeVac-S11-accessories-be-used",
+    "content_type": "text/html",
+    "source_sha256": "7f9a98e94bc2b00360c75728dac3e8f60bec8b16f018fa35a6dc03f1244ca0ff",
+    "source_bytes": 268835,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11329",
+    "title": "When should HomeVac S11 accessories be used?",
+    "content_html": "<b>2-in-1 Crevice Tool </b>- Composed of a wide and soft brush. The soft brush is for hard surface furniture and the wide brush can be used to vacuum upholstered furniture, curtains, etc.<br><br><b>Long Crevice Tool</b> - For corners, niches and other hard-to-reach places, such as car seats, mats, and picture frames etc.<br><br><b>Mini Motorized Brush Tool </b>- The mini-brush with motor can be used to rid your bed or sofa of allergens and mites.<br><br><b>Extension Hose </b>- Connect the extension hose with other accessories when flexible movement is needed.",
+    "content_text": "2-in-1 Crevice Tool - Composed of a wide and soft brush. The soft brush is for hard surface furniture and the wide brush can be used to vacuum upholstered furniture, curtains, etc.\nLong Crevice Tool - For corners, niches and other hard-to-reach places, such as car seats, mats, and picture frames etc.\nMini Motorized Brush Tool - The mini-brush with motor can be used to rid your bed or sofa of allergens and mites.\nExtension Hose - Connect the extension hose with other accessories when flexible movement is needed.",
+    "view_count": 1203,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:16:45",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

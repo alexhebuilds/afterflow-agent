@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-8c9eda5bb5b3cc9e59a1",
+  "fetched_at_utc": "2026-09-27T12:24:57.289253+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-the-app-need-my-location-permission-when-setting-up-the-Smart-Lock-C33",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-the-app-need-my-location-permission-when-setting-up-the-Smart-Lock-C33",
+    "content_type": "text/html",
+    "source_sha256": "f75ded33ae98edc2e2525be38b52ffcc7d74bc852ca1889aa1b7783d566f96ac",
+    "source_bytes": 263436,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1868",
+    "title": "Why does the app need my location permission when setting up the Smart Lock C33?",
+    "content_html": "<ul><li><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that with Android 6.0 and newer versions, the app needs your device’s location to access BLE (Bluetooth Low Energy) devices. This data will not be saved and the only purpose of it is to establish a connection to your Smart Lock C33.</span></span></span></span></span></span><br>\t \n\t<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the eufy Smart Lock C33, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></p>\n\t</li></ul>",
+    "content_text": "Please note that with Android 6.0 and newer versions, the app needs your device’s location to access BLE (Bluetooth Low Energy) devices. This data will not be saved and the only purpose of it is to establish a connection to your Smart Lock C33.\nIf you have any further questions regarding the eufy Smart Lock C33, please don't hesitate to contact us for assistance.",
+    "view_count": 862,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

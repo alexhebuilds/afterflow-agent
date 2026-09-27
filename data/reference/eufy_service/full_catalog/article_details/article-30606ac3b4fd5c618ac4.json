@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-30606ac3b4fd5c618ac4",
+  "fetched_at_utc": "2026-09-27T12:16:27.014102+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-maximum-duration-for-viewing-the-live-stream-on-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-maximum-duration-for-viewing-the-live-stream-on-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "89472151ffff8c1715c79075b80b0ec7902b18e332904bbce51d1207e74f0d8f",
+    "source_bytes": 265973,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1738",
+    "title": "What is the maximum duration for viewing the live stream on the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The maximum duration for viewing the live stream on the Smart Display E10 varies based on the camera type.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Battery Camera</span></strong></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">3 minutes. The live stream will end automatically after 3 minutes; however, the user has the option to tap the Play button to keep viewing the live stream.</span></p>\n</li></ul>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Wired Camera</span></strong></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">No limitations. The live stream will not end automatically.</span></p>\n</li></ul>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Battery Camera Connected via Wired Mode</span></strong></p>\n<ul style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;\">No limitations. The live stream will not end automatically.</span></p>\n</li></ul>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The maximum duration for viewing the live stream on the Smart Display E10 varies based on the camera type.\nBattery Camera\n3 minutes. The live stream will end automatically after 3 minutes; however, the user has the option to tap the Play button to keep viewing the live stream.\nWired Camera\nNo limitations. The live stream will not end automatically.\nBattery Camera Connected via Wired Mode\nNo limitations. The live stream will not end automatically.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 1084,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 04:09:43",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

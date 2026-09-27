@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f478525457dcd5ec6223",
+  "fetched_at_utc": "2026-09-27T12:36:32.304628+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-What-should-I-do-if-the-doorbell-is-offline",
+    "resolved_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-What-should-I-do-if-the-doorbell-is-offline",
+    "content_type": "text/html",
+    "source_sha256": "996ced1c66fe90ae3f2244f8f60d70a2f51a8da5d70333144426884ebfca8fc3",
+    "source_bytes": 277683,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1279",
+    "title": "Video Doorbell C31/C30: What should I do if the doorbell is offline?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 12pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If your doorbell is offline, please try the following troubleshooting steps to solve the issue:</span></p>\n<ol style=\"margin-top: 0px;margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 12pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Battery Level</span></strong><span style=\"font-size: 12pt;\">: Ensure the doorbell&#39;s battery level is sufficient. Charge the doorbell if the battery level is too low.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Ring Button</span></strong><span style=\"font-size: 12pt;\">: Press and release the ring button. If the LED indicator does not light up, open the eufy app and set the doorbell to the “On” position in Doorbell Settings.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Relocation</span></strong><span style=\"font-size: 12pt;\">: If you recently moved the doorbell to another location, try placing it closer to the HomeBase.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;\">Re-add the Doorbell</span></strong><span style=\"font-size: 12pt;\">: Remove the offline doorbell from the eufy app and then add it again.</span></p>\n</li><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 12pt;\"><strong><span style=\"font-size: 12pt;\">HomeBase Connection</span></strong><span style=\"font-size: 12pt;\">: Check if your HomeBase is disconnected from the router. The LED indicator on the HomeBase should display a solid blue light; if the indicator is a red light, it indicates that the HomeBase cannot connect to the Internet.</span></p>\n</li></ol>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Video Doorbell C31/C30, please don&#39;t hesitate to contact </span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "If your doorbell is offline, please try the following troubleshooting steps to solve the issue:\nBattery Level: Ensure the doorbell's battery level is sufficient. Charge the doorbell if the battery level is too low.\nRing Button: Press and release the ring button. If the LED indicator does not light up, open the eufy app and set the doorbell to the “On” position in Doorbell Settings.\nRelocation: If you recently moved the doorbell to another location, try placing it closer to the HomeBase.\nRe-add the Doorbell: Remove the offline doorbell from the eufy app and then add it again.\nHomeBase Connection: Check if your HomeBase is disconnected from the router. The LED indicator on the HomeBase should display a solid blue light; if the indicator is a red light, it indicates that the HomeBase cannot connect to the Internet.\nIf you have any other questions regarding the Video Doorbell C31/C30, please don't hesitate to contact us for further assistance.",
+    "view_count": 6200,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:38",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,1213 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J10000018It5IAE",
+  "fetched_at_utc": "2026-09-27T12:10:27.809916+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J10000018It5IAE",
+    "resolved_url": "https://service.eufy.com/product-description/a08J10000018It5IAE",
+    "content_type": "text/html",
+    "source_sha256": "5ae161da184afb2fc006a74154add3a7bd241b9b92f6e903141eb3a8bf3fa91a",
+    "source_bytes": 321337,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "PoE Cam E40",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J100000BuDu9&operationContext=CHATTER&contentId=05TJ100000ggoAc",
+    "id": "a08J10000018It5IAE"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-0e027855803a88ddb00e",
+        "resource_type": "download",
+        "title": "NVR USB Flash Driver Update User Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027865/en_US/000027865.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-23 04:15:11",
+        "last_published_at": null,
+        "view_count": 1418
+      },
+      {
+        "resource_id": "download-2cfd6e5a15ad766a0c80",
+        "resource_type": "download",
+        "title": "NVR Security System Przewodnik Użytkownika (E8P10)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028977/en_US/000028977.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-09-09 02:39:11",
+        "last_published_at": null,
+        "view_count": 636
+      },
+      {
+        "resource_id": "download-d90559f807d7b09c6098",
+        "resource_type": "download",
+        "title": "NVR Security System Brugervejledning (E8P10)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029368/en_US/000029368.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-09-09 02:35:24",
+        "last_published_at": null,
+        "view_count": 659
+      },
+      {
+        "resource_id": "download-2c3ae7efd3a033b6d2a3",
+        "resource_type": "download",
+        "title": "NVR Security System Brukerhåndbok (E8P10)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029370/en_US/000029370.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-09-09 02:51:55",
+        "last_published_at": null,
+        "view_count": 508
+      },
+      {
+        "resource_id": "download-e65c29c2e6c0130d3f1a",
+        "resource_type": "download",
+        "title": "【T8P00】【eufy PoE Cam E40】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029543/en_US/000029543.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-09-15 09:01:34",
+        "last_published_at": null,
+        "view_count": 609
+      },
+      {
+        "resource_id": "download-ec04a0fd1fb32179b91f",
+        "resource_type": "download",
+        "title": "Bullet_Turret Cam Firmware_V1.0.7.4(Camera SN starts with T8P)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027861/en_US/000027861.zip",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-11-24 09:59:02",
+        "last_published_at": null,
+        "view_count": 604
+      },
+      {
+        "resource_id": "download-1e808b7283bafe5f0c69",
+        "resource_type": "download",
+        "title": "Anker eufy A/V & Facial Recognition Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037003/en_US/000037003.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 04:19:56",
+        "last_published_at": null,
+        "view_count": 54
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      },
+      {
+        "resource_id": "download-740e076117cff7721a13",
+        "resource_type": "download",
+        "title": "NVR Security System User Guide (E8P10)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000026533/en_US/000026533.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-04 09:34:57",
+        "last_published_at": null,
+        "view_count": 1589
+      },
+      {
+        "resource_id": "download-d0dd92f1120c57234364",
+        "resource_type": "download",
+        "title": "NVR Security System Användarhandledning (E8P10)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029371/en_US/000029371.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-04 11:09:14",
+        "last_published_at": null,
+        "view_count": 535
+      },
+      {
+        "resource_id": "download-afb2090b448949b47b60",
+        "resource_type": "download",
+        "title": "NVR Security System Käyttöopas (E8P10)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000029369/en_US/000029369.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-09-04 11:15:33",
+        "last_published_at": null,
+        "view_count": 490
+      },
+      {
+        "resource_id": "download-3976328b6814d24ee5c5",
+        "resource_type": "download",
+        "title": "Australia & New Zealand Warranty for eufy PoE NVR Products",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027470/en_US/000027470.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-03 03:17:25",
+        "last_published_at": null,
+        "view_count": 2843
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-1ad269a743bd01b5bb74",
+        "resource_type": "article",
+        "article_id": "629",
+        "title": "What connection methods can be used to set up the PoE NVR Security System?",
+        "url_name": "What-connection-methods-can-be-used-to-set-up-the-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/What-connection-methods-can-be-used-to-set-up-the-PoE-NVR-Security-System",
+        "view_count": 6276,
+        "like_count": 1,
+        "last_published_at": "2025-08-05 02:33:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-21900f41ecb7b8e6cfd9",
+        "resource_type": "article",
+        "article_id": "630",
+        "title": "Can the PoE NVR Security System connect to cameras wirelessly?",
+        "url_name": "Can-the-PoE-NVR-Security-System-connect-to-cameras-wirelessly",
+        "source_url": "https://service.eufy.com/article-description/Can-the-PoE-NVR-Security-System-connect-to-cameras-wirelessly",
+        "view_count": 6152,
+        "like_count": 1,
+        "last_published_at": "2025-08-05 02:34:17",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2099a9b5f777e242d1f9",
+        "resource_type": "article",
+        "article_id": "650",
+        "title": "Is the PoE NVR Security System suitable for outdoor environments?",
+        "url_name": "Is-the-PoE-NVR-Security-System-suitable-for-outdoor-environments",
+        "source_url": "https://service.eufy.com/article-description/Is-the-PoE-NVR-Security-System-suitable-for-outdoor-environments",
+        "view_count": 1152,
+        "like_count": 1,
+        "last_published_at": "2025-08-05 02:34:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5f128c8385e577cd1539",
+        "resource_type": "article",
+        "article_id": "653",
+        "title": "Does the PoE NVR Security System camera require an additional power source?",
+        "url_name": "Does-the-PoE-NVR-Security-System-camera-require-an-additional-power-source",
+        "source_url": "https://service.eufy.com/article-description/Does-the-PoE-NVR-Security-System-camera-require-an-additional-power-source",
+        "view_count": 1030,
+        "like_count": 1,
+        "last_published_at": "2025-08-05 02:35:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-455ae2dfc77dd77562c0",
+        "resource_type": "article",
+        "article_id": "641",
+        "title": "What type of hard drive is suitable for the PoE NVR Security System?",
+        "url_name": "What-kind-of-hard-disk-can-I-use-on-my-NVR",
+        "source_url": "https://service.eufy.com/article-description/What-kind-of-hard-disk-can-I-use-on-my-NVR",
+        "view_count": 2302,
+        "like_count": 1,
+        "last_published_at": "2025-08-05 02:38:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b6b1b469ea43c90a602e",
+        "resource_type": "article",
+        "article_id": "633",
+        "title": "How do I update the firmware on my PoE NVR Security System?",
+        "url_name": "How-do-I-update-the-firmware-on-my-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-update-the-firmware-on-my-PoE-NVR-Security-System",
+        "view_count": 3569,
+        "like_count": 1,
+        "last_published_at": "2025-08-05 02:39:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-62e66f3e9936906923fe",
+        "resource_type": "article",
+        "article_id": "643",
+        "title": "How do I configure the alarm light on my PoE camera?",
+        "url_name": "How-do-I-configure-the-alarm-light-on-my-PoE-camera",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-configure-the-alarm-light-on-my-PoE-camera",
+        "view_count": 1855,
+        "like_count": 1,
+        "last_published_at": "2026-08-27 03:33:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-68fcd1eb684859a314bb",
+        "resource_type": "article",
+        "article_id": "642",
+        "title": "What is the maximum number of cameras that can be connected to the PoE NVR Security System?",
+        "url_name": "What-is-the-maximum-number-of-cameras-that-can-be-connected-to-the-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-maximum-number-of-cameras-that-can-be-connected-to-the-PoE-NVR-Security-System",
+        "view_count": 2200,
+        "like_count": 1,
+        "last_published_at": "2025-07-02 09:56:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ed0b853bd9c28435b6aa",
+        "resource_type": "article",
+        "article_id": "646",
+        "title": "What is the maximum storage capacity that the PoE NVR Security System can support?",
+        "url_name": "What-is-the-maximum-storage-capacity-that-the-PoE-NVR-Security-System-can-support",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-maximum-storage-capacity-that-the-PoE-NVR-Security-System-can-support",
+        "view_count": 1638,
+        "like_count": 1,
+        "last_published_at": "2025-07-02 09:59:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bda584056eb9957d6c68",
+        "resource_type": "article",
+        "article_id": "637",
+        "title": "What type of network cable is included with the PoE NVR Security System?",
+        "url_name": "What-type-of-network-cable-is-included-with-the-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/What-type-of-network-cable-is-included-with-the-PoE-NVR-Security-System",
+        "view_count": 3036,
+        "like_count": 1,
+        "last_published_at": "2025-07-02 10:08:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-02c000a36dcd047f5738",
+        "resource_type": "article",
+        "article_id": "636",
+        "title": "Does the PoE NVR Security System work with HomeBase 2 and HomeBase 3?",
+        "url_name": "Does-the-PoE-NVR-Security-System-work-with-HomeBase-2-and-HomeBase-3",
+        "source_url": "https://service.eufy.com/article-description/Does-the-PoE-NVR-Security-System-work-with-HomeBase-2-and-HomeBase-3",
+        "view_count": 3093,
+        "like_count": 1,
+        "last_published_at": "2025-07-02 10:17:09",
+        "data_categories": []
+      },
+      {
+        "resource_id": "article-87e50b28705900bb064d",
+        "resource_type": "article",
+        "article_id": "644",
+        "title": "Is the PoE NVR Security System compatible with cameras from other brands?",
+        "url_name": "Is-the-PoE-NVR-Security-System-compatible-with-cameras-from-other-brands",
+        "source_url": "https://service.eufy.com/article-description/Is-the-PoE-NVR-Security-System-compatible-with-cameras-from-other-brands",
+        "view_count": 1670,
+        "like_count": 1,
+        "last_published_at": "2025-07-02 10:10:20",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c86a2932e1c79343a3c1",
+        "resource_type": "article",
+        "article_id": "648",
+        "title": "How many ports does the PoE NVR Security System have?",
+        "url_name": "How-many-ports-does-the-PoE-NVR-Security-System-have",
+        "source_url": "https://service.eufy.com/article-description/How-many-ports-does-the-PoE-NVR-Security-System-have",
+        "view_count": 1439,
+        "like_count": 1,
+        "last_published_at": "2025-07-03 03:09:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9f6cb78c09b22a1a1056",
+        "resource_type": "article",
+        "article_id": "655",
+        "title": "Can data be recovered from the PoE NVR Security System following a hard drive failure?",
+        "url_name": "Can-data-be-recovered-from-the-PoE-NVR-Security-System-following-a-hard-drive-failure",
+        "source_url": "https://service.eufy.com/article-description/Can-data-be-recovered-from-the-PoE-NVR-Security-System-following-a-hard-drive-failure",
+        "view_count": 968,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:01:36",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5480ab857f30bc9abdc0",
+        "resource_type": "article",
+        "article_id": "649",
+        "title": "Does the PoE NVR Security System support eufy Cloud storage?",
+        "url_name": "Does-the-PoE-NVR-Security-System-support-eufy-Cloud-storage",
+        "source_url": "https://service.eufy.com/article-description/Does-the-PoE-NVR-Security-System-support-eufy-Cloud-storage",
+        "view_count": 1180,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 06:58:34",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9ae8f17cfc8ba7fd8fb3",
+        "resource_type": "article",
+        "article_id": "665",
+        "title": "How do I connect PoE cameras to the NVR central hub?",
+        "url_name": "How-do-I-connect-PoE-cameras-to-the-NVR-central-hub",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-connect-PoE-cameras-to-the-NVR-central-hub",
+        "view_count": 112,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:28:58",
+        "data_categories": []
+      },
+      {
+        "resource_id": "article-3f1bb7c0da3c01e685ed",
+        "resource_type": "article",
+        "article_id": "640",
+        "title": "How do I add my PoE NVR Security System to the eufy app?",
+        "url_name": "How-do-I-add-my-PoE-NVR-Security-System-to-the-eufy-app",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-add-my-PoE-NVR-Security-System-to-the-eufy-app",
+        "view_count": 2480,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:37:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-709df012e236dc3f5c53",
+        "resource_type": "article",
+        "article_id": "634",
+        "title": "How do I connect PoE cameras to the NVR central hub through a PoE switch?",
+        "url_name": "How-do-I-connect-PoE-cameras-to-the-NVR-central-hub-through-a-PoE-switch",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-connect-PoE-cameras-to-the-NVR-central-hub-through-a-PoE-switch",
+        "view_count": 3495,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:33:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3bcc1340d90b3d55accb",
+        "resource_type": "article",
+        "article_id": "632",
+        "title": "How do I set up my PoE NVR Security System?",
+        "url_name": "How-do-I-set-up-my-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-set-up-my-PoE-NVR-Security-System",
+        "view_count": 3806,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:35:12",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c22e1a4acbd2d996ff19",
+        "resource_type": "article",
+        "article_id": "658",
+        "title": "What is included in the PoE NVR Security System package?",
+        "url_name": "What-is-included-in-the-PoE-NVR-Security-System-package",
+        "source_url": "https://service.eufy.com/article-description/What-is-included-in-the-PoE-NVR-Security-System-package",
+        "view_count": 886,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:20:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-09eac95eb995b821f453",
+        "resource_type": "article",
+        "article_id": "664",
+        "title": "How can I check the connection status of the PoE NVR Security System by looking at the LED lights on the front panel?",
+        "url_name": "How-can-I-check-the-connection-status-of-the-PoE-NVR-Security-System-by-looking-at-the-LED-lights-on-the-front-panel",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-check-the-connection-status-of-the-PoE-NVR-Security-System-by-looking-at-the-LED-lights-on-the-front-panel",
+        "view_count": 327,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:27:15",
+        "data_categories": []
+      },
+      {
+        "resource_id": "article-83eaf4dc5e19bcbeb238",
+        "resource_type": "article",
+        "article_id": "652",
+        "title": "How do I update the user password for my PoE NVR Security System?",
+        "url_name": "How-do-I-update-the-user-password-for-my-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-update-the-user-password-for-my-PoE-NVR-Security-System",
+        "view_count": 1045,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:41:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7b81eb727ed48055fa55",
+        "resource_type": "article",
+        "article_id": "631",
+        "title": "How do I replace the hard drive in the NVR central hub?",
+        "url_name": "How-do-I-replace-the-hard-drive-in-the-NVR-central-hub",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-replace-the-hard-drive-in-the-NVR-central-hub",
+        "view_count": 4092,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:46:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c7e616822f366fb1b5e0",
+        "resource_type": "article",
+        "article_id": "666",
+        "title": "How do I configure the spotlight on my PoE camera to remain on constantly?",
+        "url_name": "How-do-I-configure-the-spotlight-on-my-PoE-camera-to-remain-on-constantly",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-configure-the-spotlight-on-my-PoE-camera-to-remain-on-constantly",
+        "view_count": 75,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:54:27",
+        "data_categories": []
+      },
+      {
+        "resource_id": "article-2618182c3894875e16ee",
+        "resource_type": "article",
+        "article_id": "635",
+        "title": "How do I enable the Mirror View or Rotate Image 180 feature on my PoE camera?",
+        "url_name": "How-do-I-enable-the-Mirror-View-or-Rotate-Image-180-feature-on-my-PoE-camera",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-enable-the-Mirror-View-or-Rotate-Image-180-feature-on-my-PoE-camera",
+        "view_count": 3221,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:06:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d62a7b3da232bd0ac1f7",
+        "resource_type": "article",
+        "article_id": "656",
+        "title": "Can the facial recognition database on my HomeBase 3 be integrated with the PoE NVR Security System?",
+        "url_name": "Can-the-facial-recognition-database-on-my-HomeBase-3-be-integrated-with-the-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/Can-the-facial-recognition-database-on-my-HomeBase-3-be-integrated-with-the-PoE-NVR-Security-System",
+        "view_count": 946,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:08:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-24be8ee76308afb924ab",
+        "resource_type": "article",
+        "article_id": "657",
+        "title": "Can I connect my router to one of the PoE ports on the NVR central hub?",
+        "url_name": "Can-I-connect-my-router-to-one-of-the-PoE-ports-on-the-NVR-central-hub",
+        "source_url": "https://service.eufy.com/article-description/Can-I-connect-my-router-to-one-of-the-PoE-ports-on-the-NVR-central-hub",
+        "view_count": 938,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 07:59:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-81f27f8a7d8766c72c03",
+        "resource_type": "article",
+        "article_id": "662",
+        "title": "How do I use keywords to search relevant video footage on the PoE NVR Security System?",
+        "url_name": "How-do-I-use-keywords-to-search-relevant-video-footage-on-the-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-use-keywords-to-search-relevant-video-footage-on-the-PoE-NVR-Security-System",
+        "view_count": 764,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:01:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5c17cac5569c1ab72a3f",
+        "resource_type": "article",
+        "article_id": "659",
+        "title": "What is the maximum number of PoE Bullet-PTZ cameras that the PoE NVR Security System can support?",
+        "url_name": "What-is-the-maximum-number-of-PoE-Bullet-PTZ-cameras-that-the-PoE-NVR-Security-System-can-support",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-maximum-number-of-PoE-Bullet-PTZ-cameras-that-the-PoE-NVR-Security-System-can-support",
+        "view_count": 855,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:11:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fc9e91cc78e1817d80b4",
+        "resource_type": "article",
+        "article_id": "660",
+        "title": "Does the PoE NVR Security System support the Cross-Camera Tracking function?",
+        "url_name": "Does-the-PoE-NVR-Security-System-support-the-Cross-Camera-Tracking-function",
+        "source_url": "https://service.eufy.com/article-description/Does-the-PoE-NVR-Security-System-support-the-Cross-Camera-Tracking-function",
+        "view_count": 816,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:14:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c2308b1bc64683e5aed",
+        "resource_type": "article",
+        "article_id": "645",
+        "title": "How do I set up my PoE NVR Security System for continuous recording?",
+        "url_name": "How-do-I-set-up-my-PoE-NVR-Security-System-for-continuous-recording",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-set-up-my-PoE-NVR-Security-System-for-continuous-recording",
+        "view_count": 1674,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:04:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f4dd301311d96b70a2ee",
+        "resource_type": "article",
+        "article_id": "638",
+        "title": "Can I use the eufy app on my MacBook?",
+        "url_name": "Can-I-use-the-eufy-app-on-my-MacBook",
+        "source_url": "https://service.eufy.com/article-description/Can-I-use-the-eufy-app-on-my-MacBook",
+        "view_count": 3025,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:21:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4b8ba4b13094beaef100",
+        "resource_type": "article",
+        "article_id": "663",
+        "title": "Can I snooze my PoE camera via the eufy app?",
+        "url_name": "Can-I-snooze-my-PoE-camera-via-the-eufy-app",
+        "source_url": "https://service.eufy.com/article-description/Can-I-snooze-my-PoE-camera-via-the-eufy-app",
+        "view_count": 688,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:24:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-86bc00bf176c8b99e9cb",
+        "resource_type": "article",
+        "article_id": "647",
+        "title": "What do the different LED indicators on the front panel of the NVR central hub represent in terms of status?",
+        "url_name": "What-do-the-different-LED-indicators-on-the-front-panel-of-the-NVR-central-hub-represent-in-terms-of-status",
+        "source_url": "https://service.eufy.com/article-description/What-do-the-different-LED-indicators-on-the-front-panel-of-the-NVR-central-hub-represent-in-terms-of-status",
+        "view_count": 1499,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:41:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-316c0f93c7fe125865d8",
+        "resource_type": "article",
+        "article_id": "661",
+        "title": "What is the purpose of the Enhance Lighting feature on PoE cameras?",
+        "url_name": "What-is-the-purpose-of-the-Enhance-Lighting-feature-on-PoE-cameras",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-purpose-of-the-Enhance-Lighting-feature-on-PoE-cameras",
+        "view_count": 765,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:37:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-92a6a32f99def322d70e",
+        "resource_type": "article",
+        "article_id": "654",
+        "title": "What is the purpose of the SYNC button and microSD card slot on PoE cameras?",
+        "url_name": "What-is-the-purpose-of-the-SYNC-button-and-microSD-card-slot-on-PoE-cameras",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-purpose-of-the-SYNC-button-and-microSD-card-slot-on-PoE-cameras",
+        "view_count": 982,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:43:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e9ad42e2c3f4805614f5",
+        "resource_type": "article",
+        "article_id": "651",
+        "title": "Can the PoE NVR Security System provide continuous recording 24/7?",
+        "url_name": "Can-the-PoE-NVR-Security-System-provide-continuous-recording-24-7",
+        "source_url": "https://service.eufy.com/article-description/Can-the-PoE-NVR-Security-System-provide-continuous-recording-24-7",
+        "view_count": 1049,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:44:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2cfd4b162e427e8e59a2",
+        "resource_type": "article",
+        "article_id": "639",
+        "title": "What is the purpose of the web portal designed for the PoE NVR Security System?",
+        "url_name": "What-is-the-purpose-of-the-web-portal-designed-for-the-PoE-NVR-Security-System",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-purpose-of-the-web-portal-designed-for-the-PoE-NVR-Security-System",
+        "view_count": 2716,
+        "like_count": 1,
+        "last_published_at": "2025-07-04 08:46:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-217a1cb24d658da726c9",
+        "resource_type": "video",
+        "title": "Setting Up and Installing",
+        "url_name": "Setting-Up-and-Installing",
+        "source_url": "https://service.eufy.com/article-description/Setting-Up-and-Installing",
+        "video_url": "https://www.youtube.com/embed/gbe1Sd4xG60?si=NyMrSQKL7Nrgp9uc",
+        "thumbnail_url": "https://img.youtube.com/vi/gbe1Sd4xG60/hqdefault.jpg",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 714,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "74×73×262 mm",
+        "property": "Product Dimensions",
+        "id": "a09J1000001KW1GIAW"
+      },
+      {
+        "value": "1*DC Inport + 1*PoE Port",
+        "property": "Hardware Interface",
+        "id": "a09J1000001KW1KIAW"
+      },
+      {
+        "value": "20FPS",
+        "property": "FPS",
+        "id": "a09J1000001KW1BIAW"
+      },
+      {
+        "value": "F1.6 / Focal length: 2.8mm / Field of view: 123.3° （Horizion 105.4°，Vertical 58.8°）",
+        "property": "Lens: Aperture",
+        "id": "a09J1000001KW1HIAW"
+      }
+    ]
+  }
+}

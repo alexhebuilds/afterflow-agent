@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d6c29d5bb1162b7b0a77",
+  "fetched_at_utc": "2026-09-27T12:31:51.550494+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-Smart-Lock-R10-connect-to-eufy-Homebase",
+    "resolved_url": "https://service.eufy.com/article-description/Can-Smart-Lock-R10-connect-to-eufy-Homebase",
+    "content_type": "text/html",
+    "source_sha256": "535c0955689ff4e5701d7ecbfb9a6a244df4f20d3e11608a71dbe500e104654c",
+    "source_bytes": 260084,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3733",
+    "title": "Can Smart Lock R10 connect to eufy Homebase?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The Smart Lock R10 cannot pair with Homebase and it connects to a 2.4GHz WiFi network directly.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions about the </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Smart Lock R10</span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. The Smart Lock R10 cannot pair with Homebase and it connects to a 2.4GHz WiFi network directly.\nIf there are any other questions about the Smart Lock R10, please contact us for further assistance.",
+    "view_count": 1328,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:38:50",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

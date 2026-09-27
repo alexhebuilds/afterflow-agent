@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-71eebf8f5760b70c2eb1",
+  "fetched_at_utc": "2026-09-27T12:22:38.333932+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-update-the-firmware-of-the-eufy-Garage-Control-Cam",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-update-the-firmware-of-the-eufy-Garage-Control-Cam",
+    "content_type": "text/html",
+    "source_sha256": "124b37d41eebac93e493ef9878458a0c0f400f558793d34b64c4ca716a8aff53",
+    "source_bytes": 260950,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3416",
+    "title": "How to update the firmware of the eufy Garage-Control Cam?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Generally, the eufy Garage-Control Cam will automatically check and update its firmware when a new firmware version becomes available.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">When you first install the Garage-Control Cam, the eufy app will automatically run a firmware version check to ensure the Garage-Control Cam is updated to the latest firmware version.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can also manually update your eufy Garage-Control Cam’s firmware in the eufy app by going to My Devices &gt; Select Devices &gt; the “...” Icon &gt; Gear Icon &gt; Settings &gt; General &gt; About Device &gt; Check for firmware update. </span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;margin-top: 16px;margin-bottom: 16px;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions regarding the eufy Garage-Control Cam, </span></span></span></span><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">please contact </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "Generally, the eufy Garage-Control Cam will automatically check and update its firmware when a new firmware version becomes available.\nWhen you first install the Garage-Control Cam, the eufy app will automatically run a firmware version check to ensure the Garage-Control Cam is updated to the latest firmware version.\nYou can also manually update your eufy Garage-Control Cam’s firmware in the eufy app by going to My Devices > Select Devices > the “...” Icon > Gear Icon > Settings > General > About Device > Check for firmware update.\nIf there are any other questions regarding the eufy Garage-Control Cam, please contact us for assistance.",
+    "view_count": 37,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 14:52:20",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

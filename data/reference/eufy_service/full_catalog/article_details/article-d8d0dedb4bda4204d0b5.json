@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d8d0dedb4bda4204d0b5",
+  "fetched_at_utc": "2026-09-27T12:32:06.737325+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-Voice-Announcements-feature-on-the-Smart-Display-E10-work-differently-when-the-screen-is-locked-compared-to-when-viewing-a-live-stream",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-Voice-Announcements-feature-on-the-Smart-Display-E10-work-differently-when-the-screen-is-locked-compared-to-when-viewing-a-live-stream",
+    "content_type": "text/html",
+    "source_sha256": "532979a4dbe2fee8bdca407d7bcae6e135f1549bd28c5d4cc010592ff225cf06",
+    "source_bytes": 262328,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1780",
+    "title": "Does the Voice Announcements feature on the Smart Display E10 work differently when the screen is locked compared to when viewing a live stream?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">No. The Voice Announcements feature on the Smart Display E10 works the same way, whether the screen is locked or the user is viewing a live stream.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "No. The Voice Announcements feature on the Smart Display E10 works the same way, whether the screen is locked or the user is viewing a live stream.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 536,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 14:17:33",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,669 @@
+{
+  "schema_version": 2,
+  "product_id": "a08J1000000YA4KIAW",
+  "fetched_at_utc": "2026-09-27T12:09:31.636809+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08J1000000YA4KIAW",
+    "resolved_url": "https://service.eufy.com/product-description/a08J1000000YA4KIAW",
+    "content_type": "text/html",
+    "source_sha256": "9bbdd8927452ec1e6dd28ed2fed7947438309b74fe5e815be86d888c012767a0",
+    "source_bytes": 304728,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Video Doorbell C31",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068J1000005a486&operationContext=CHATTER&contentId=05TJ100000Ji1zi",
+    "id": "a08J1000000YA4KIAW"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-9c84a601901994086325",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Uživatelská Příručka (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030166/en_US/000030166.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-14 10:23:43",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-a7c63ebcc61bfcc0fb52",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Használati útmutató (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030167/en_US/000030167.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-14 10:29:05",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-b6d660b9382894833433",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Ghidul utilizatorului (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030168/en_US/000030168.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-14 10:33:25",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-a5fd0bf5f3f2787d7652",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Používateľská príručka (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030169/en_US/000030169.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-14 10:36:43",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-a3d7a7c5d94e5b8f8179",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Navodila uporabnika (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000030170/en_US/000030170.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-10-14 10:38:58",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-1e808b7283bafe5f0c69",
+        "resource_type": "download",
+        "title": "Anker eufy A/V & Facial Recognition Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037003/en_US/000037003.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 12:19:56",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-47932d035b3cd6d1afac",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 User Guide (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000021198/en_US/000021198.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-08-25 11:18:46",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-080d0ec4d1b6d7667b62",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Guida per L'utente (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024469/en_US/000024469.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 17:03:09",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-93cf4fcb296ec3530c35",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Brugervejledning (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024465/en_US/000024465.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 11:10:49",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-12550b54e34ecdee3ce5",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Gebruikersgids (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024470/en_US/000024470.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 17:17:17",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-598a5fe333bd8e8535ff",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Benutzerhandbuch (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024466/en_US/000024466.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 13:06:17",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-d18b1391c44b7a2d37db",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Brukerhåndbok (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024471/en_US/000024471.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 18:00:49",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-808dc44eab8cbfc58776",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Guide de l'utilisateur (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024369/en_US/000024369.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 16:16:49",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-e353d152504d3663f6dd",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Guia do usuário (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024472/en_US/000024472.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 18:11:49",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-7608f500c550225ae935",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Guía del Usuario (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024467/en_US/000024467.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 16:20:13",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-209b07124401b8d2f92e",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Användarhandledning (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024473/en_US/000024473.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 18:20:43",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-3fbc3a866c12b0544e83",
+        "resource_type": "download",
+        "title": "Video Doorbell C31 Käyttöopas (T8223)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024468/en_US/000024468.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-02-03 16:22:42",
+        "last_published_at": null,
+        "view_count": 1
+      },
+      {
+        "resource_id": "download-cd6b7c36e8cbea9761ca",
+        "resource_type": "download",
+        "title": "【T8223】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028182/en_US/000028182.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2025-07-11 15:51:24",
+        "last_published_at": null,
+        "view_count": 1
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-3c1b7053f0edd447b778",
+        "resource_type": "article",
+        "article_id": "396",
+        "title": "The eufy App: Problems with Push Notifications on Samsung Devices",
+        "url_name": "The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Problems-with-Push-Notifications-on-Samsung-Devices",
+        "view_count": 2525,
+        "like_count": 1,
+        "last_published_at": "2026-01-12 12:15:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0f2cb44170f42cc96653",
+        "resource_type": "article",
+        "article_id": "1301",
+        "title": "Video Doorbell: How Do We Choose the Power Mode for eufy Doorbell C31?",
+        "url_name": "Video-Doorbell-How-Do-We-Choose-the-Power-Mode-for-eufy-Doorbell-C31",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-How-Do-We-Choose-the-Power-Mode-for-eufy-Doorbell-C31",
+        "view_count": 329,
+        "like_count": 1,
+        "last_published_at": "2026-06-10 18:54:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f8726da5732fa9095e01",
+        "resource_type": "article",
+        "article_id": "1274",
+        "title": "Video Doorbell C31/C30: How do I set up the chime and adjust its volume?",
+        "url_name": "Video-Doorbell-C31-C30-How-do-I-set-up-the-chime-and-adjust-its-volume",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-How-do-I-set-up-the-chime-and-adjust-its-volume",
+        "view_count": 109,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 20:38:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7cbc1f697e71f94e5e48",
+        "resource_type": "article",
+        "article_id": "1277",
+        "title": "Video Doorbell C31/C30: Troubleshooting Connection and Playback Issues",
+        "url_name": "Video-Doorbell-C31-C30-Troubleshooting-Connection-and-Playback-Issues",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Troubleshooting-Connection-and-Playback-Issues",
+        "view_count": 95,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 20:39:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6f13d39f5c4665967f7d",
+        "resource_type": "article",
+        "article_id": "1280",
+        "title": "Video Doorbell C31/C30: Does the doorbell support Amazon Alexa and Google Assistant?",
+        "url_name": "Video-Doorbell-C31-C30-Does-the-doorbell-support-Amazon-Alexa-and-Google-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Does-the-doorbell-support-Amazon-Alexa-and-Google-Assistant",
+        "view_count": 66,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 20:46:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Adaptability",
+            "category_label": "app > Eufy_Security_Adaptability"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-04d19fde0a08b17aca69",
+        "resource_type": "article",
+        "article_id": "394",
+        "title": "eufy Security: Complete HomeBase Compatibility Guide",
+        "url_name": "eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-Complete-HomeBase-Compatibility-Guide",
+        "view_count": 273,
+        "like_count": 1,
+        "last_published_at": "2026-08-26 18:00:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0fe39b99b379952df916",
+        "resource_type": "article",
+        "article_id": "1063",
+        "title": "The eufy App: Troubleshooting Delayed/Missing Push Notification Issues",
+        "url_name": "The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "source_url": "https://service.eufy.com/article-description/The-eufy-App-Troubleshooting-Delayed-Missing-Push-Notification-Issues",
+        "view_count": 13405,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:32:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fa9b1cc5d156de5b6ebd",
+        "resource_type": "article",
+        "article_id": "1278",
+        "title": "Google Assistant Compatibility: HomeBase, Chime, and Video Doorbell​​ Models",
+        "url_name": "Google-Assistant-Compatibility-HomeBase-Chime-and-Video-Doorbell-Models",
+        "source_url": "https://service.eufy.com/article-description/Google-Assistant-Compatibility-HomeBase-Chime-and-Video-Doorbell-Models",
+        "view_count": 5804,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:32:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a1bb364ad3761439e833",
+        "resource_type": "article",
+        "article_id": "1275",
+        "title": "Video Doorbell C31/C30: HomeBase Wi-Fi Connection FAQ",
+        "url_name": "Video-Doorbell-C31-C30-HomeBase-Wi-Fi-Connection-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-HomeBase-Wi-Fi-Connection-FAQ",
+        "view_count": 7322,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:32:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c8bcad7f2864e0f66e4f",
+        "resource_type": "article",
+        "article_id": "1276",
+        "title": "Video Doorbell C31/C30: Recording Features FAQ",
+        "url_name": "Video-Doorbell-C31-C30-Recording-Features-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Recording-Features-FAQ",
+        "view_count": 7626,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:32:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f478525457dcd5ec6223",
+        "resource_type": "article",
+        "article_id": "1279",
+        "title": "Video Doorbell C31/C30: What should I do if the doorbell is offline?",
+        "url_name": "Video-Doorbell-C31-C30-What-should-I-do-if-the-doorbell-is-offline",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-What-should-I-do-if-the-doorbell-is-offline",
+        "view_count": 4811,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:32:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ee47968ec53bbe68eaf5",
+        "resource_type": "article",
+        "article_id": "1302",
+        "title": "Video Doorbell C31: What's in the Box?",
+        "url_name": "Video-Doorbell-C31-What-s-in-the-Box",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-What-s-in-the-Box",
+        "view_count": 3227,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:32:10",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7deef068fe937f6dcc20",
+        "resource_type": "article",
+        "article_id": "1273",
+        "title": "Video Doorbell C31/C30: Storage Information FAQ",
+        "url_name": "Video-Doorbell-C31-C30-Storage-Information-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Storage-Information-FAQ",
+        "view_count": 16246,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:31:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Storage",
+            "category_label": "app > Eufy_Security_Storage"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3ac84a052226066874f3",
+        "resource_type": "article",
+        "article_id": "1282",
+        "title": "Video Doorbell C31/C30: What should I do if I cannot watch the livestream from the doorbell?",
+        "url_name": "Video-Doorbell-C31-C30-What-should-I-do-if-I-cannot-watch-the-livestream-from-the-doorbell",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-What-should-I-do-if-I-cannot-watch-the-livestream-from-the-doorbell",
+        "view_count": 2319,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:31:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Monitor",
+            "category_label": "app > Eufy_Security_Monitor"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c676b6e9a4ca6b5ac363",
+        "resource_type": "article",
+        "article_id": "1272",
+        "title": "Video Doorbell C31/C30: Power and Charging Requirements FAQ",
+        "url_name": "Video-Doorbell-C31-C30-Power-and-Charging-Requirements-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Power-and-Charging-Requirements-FAQ",
+        "view_count": 14767,
+        "like_count": 8,
+        "last_published_at": "2025-04-08 16:31:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c2a824544a0afd72c9bf",
+        "resource_type": "article",
+        "article_id": "1281",
+        "title": "Video Doorbell C31/C30: Video Quality and Features FAQ",
+        "url_name": "Video-Doorbell-C31-C30-Video-Quality-and-Features-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Video-Doorbell-C31-C30-Video-Quality-and-Features-FAQ",
+        "view_count": 2973,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 16:31:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Monitor",
+            "category_label": "app > Eufy_Security_Monitor"
+          }
+        ]
+      }
+    ],
+    "videos": [],
+    "notices": [],
+    "parameters": []
+  }
+}

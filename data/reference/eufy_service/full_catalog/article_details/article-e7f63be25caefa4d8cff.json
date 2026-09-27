@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e7f63be25caefa4d8cff",
+  "fetched_at_utc": "2026-09-27T12:35:20.711831+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-I-need-to-subscribe-to-a-cloud-storage-plan-to-record-video",
+    "resolved_url": "https://service.eufy.com/article-description/Do-I-need-to-subscribe-to-a-cloud-storage-plan-to-record-video",
+    "content_type": "text/html",
+    "source_sha256": "6e1f615f03056801f1aea8933ce1a89cd718b4d401f41a3cdb81d944653f34b6",
+    "source_bytes": 294390,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2308",
+    "title": "Do I need to subscribe to a cloud backup plan to record video?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No.  </span></span></span></span></span><br><br><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Recording footage doesn’t require a subscription. The footage is saved to the built-in storage if you don’t subscribe to a cloud backup service. <br><br>For storage methods of eufy devices, please refer to </span></span></span></span></span></span><a href=\"https://service.eufy.com/article-description/Storage-Methods-Compatibility-for-eufy-Device\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Storage Methods Compatibility for eufy Devices</span></span></span></span></span></a><span style=\"color: #000000;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span></p>",
+    "content_text": "No.\nRecording footage doesn’t require a subscription. The footage is saved to the built-in storage if you don’t subscribe to a cloud backup service.\nFor storage methods of eufy devices, please refer to Storage Methods Compatibility for eufy Devices.",
+    "view_count": 61404,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 10:27:41",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>eufy Smart Service — AI 智能售后</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+  * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  body { -webkit-font-smoothing: antialiased; }
+
+  /* 渐变背景 */
+  .hero-gradient {
+    background: linear-gradient(180deg, #0a1628 0%, #0d2847 40%, #f5f7fa 100%);
+  }
+
+  /* 玻璃拟态卡片 */
+  .glass-card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  /* 输入框发光 */
+  .input-glow:focus-within {
+    box-shadow: 0 0 0 3px rgba(0,150,255,0.2), 0 8px 32px rgba(0,150,255,0.15);
+    border-color: rgba(0,150,255,0.5);
+  }
+
+  /* 产品卡片 */
+  .product-card {
+    transition: all 0.3s ease;
+  }
+  .product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+  }
+
+  /* 能力图标动画 */
+  .feature-icon {
+    transition: all 0.3s ease;
+  }
+  .feature-card:hover .feature-icon {
+    transform: scale(1.1);
+    background: #0096ff;
+    color: white;
+  }
+
+  /* 聊天预览 */
+  .chat-preview-bubble {
+    animation: fade-up 0.6s ease-out both;
+  }
+  .chat-preview-bubble:nth-child(2) { animation-delay: 0.2s; }
+  .chat-preview-bubble:nth-child(3) { animation-delay: 0.4s; }
+  .chat-preview-bubble:nth-child(4) { animation-delay: 0.6s; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 打字光标 */
+  .typing-cursor::after {
+    content: '▋';
+    animation: blink 1s step-end infinite;
+    color: #0096ff;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* 滚动条 */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #c1c9d4; border-radius: 3px; }
+
+  /* 浮动操作按钮 */
+  .fab {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0,150,255,0.4);
+  }
+  .fab:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 28px rgba(0,150,255,0.5);
+  }
+
+  /* 装饰圆点 */
+  .dot-pattern {
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+</style>
+</head>
+<body class="bg-white">
+
+  <!-- 导航栏 -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-lg border-b border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-8">
+        <span class="text-xl font-bold text-gray-900">eufy</span>
+        <div class="hidden md:flex items-center gap-6 text-sm text-gray-600">
+          <a href="#" class="hover:text-gray-900 transition-colors">首页</a>
+          <a href="#" class="hover:text-gray-900 transition-colors">便捷服务</a>
+          <a href="#" class="hover:text-gray-900 transition-colors">服务咨询</a>
+          <a href="#" class="hover:text-gray-900 transition-colors">零件及配件</a>
+          <a href="#" class="hover:text-gray-900 transition-colors">联系我们</a>
+        </div>
+      </div>
+      <button class="md:hidden text-gray-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero 区域 -->
+  <section class="hero-gradient pt-24 pb-20 sm:pb-32 relative overflow-hidden">
+    <div class="absolute inset-0 dot-pattern"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+
+      <!-- 标题 -->
+      <div class="text-center mb-10">
+        <div class="inline-flex items-center gap-2 bg-white/10 rounded-full px-4 py-1.5 mb-6 border border-white/20">
+          <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+          <span class="text-xs text-white/90">AI 智能售后 · 7×24 在线</span>
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-bold text-white mb-4 leading-tight">
+          描述你的问题，<br class="sm:hidden"/>AI 帮你解决
+        </h1>
+        <p class="text-base sm:text-lg text-white/70 max-w-xl mx-auto">
+          不用翻文档，不用打电话。拍张照片，说几句话，我们的 AI 客服帮你从诊断到办理，一步到位。
+        </p>
+      </div>
+
+      <!-- 主输入框 -->
+      <div class="glass-card rounded-2xl p-2 mb-6 input-glow transition-all">
+        <div class="flex items-center gap-2">
+          <button class="w-10 h-10 rounded-xl hover:bg-white/10 flex items-center justify-center flex-shrink-0 transition-colors">
+            <svg class="w-5 h-5 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </button>
+          <input
+            type="text"
+            placeholder="例如：我的 S1 Pro 不吸了，报 E03..."
+            class="flex-1 bg-transparent outline-none text-white placeholder-white/40 text-sm sm:text-base py-3 min-w-0"
+          >
+          <button class="w-10 h-10 rounded-xl bg-blue-500 hover:bg-blue-400 flex items-center justify-center flex-shrink-0 transition-colors">
+            <svg class="w-5 h-5 text-white ml-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 快捷问题标签 -->
+      <div class="flex flex-wrap justify-center gap-2 mb-12">
+        <button class="text-xs sm:text-sm px-4 py-2 rounded-full bg-white/10 text-white/80 border border-white/15 hover:bg-white/20 transition-colors">
+          🔍 故障诊断
+        </button>
+        <button class="text-xs sm:text-sm px-4 py-2 rounded-full bg-white/10 text-white/80 border border-white/15 hover:bg-white/20 transition-colors">
+          📦 物流查询
+        </button>
+        <button class="text-xs sm:text-sm px-4 py-2 rounded-full bg-white/10 text-white/80 border border-white/15 hover:bg-white/20 transition-colors">
+          🛡️ 保修查询
+        </button>
+        <button class="text-xs sm:text-sm px-4 py-2 rounded-full bg-white/10 text-white/80 border border-white/15 hover:bg-white/20 transition-colors">
+          ↩️ 退换货
+        </button>
+        <button class="text-xs sm:text-sm px-4 py-2 rounded-full bg-white/10 text-white/80 border border-white/15 hover:bg-white/20 transition-colors">
+          📞 联系人工
+        </button>
+      </div>
+
+      <!-- 产品选择 -->
+      <div class="text-center">
+        <div class="text-white/50 text-xs mb-4 uppercase tracking-widest">或选择你的产品</div>
+        <div class="flex gap-3 overflow-x-auto pb-2 justify-start sm:justify-center px-4 sm:px-0 -mx-4 sm:mx-0">
+          <button class="product-card flex-shrink-0 w-28 sm:w-36 bg-white/10 rounded-2xl p-4 border border-white/10 text-center">
+            <div class="text-4xl mb-2">🍼</div>
+            <div class="text-sm text-white font-medium">可穿戴吸奶器</div>
+            <div class="text-xs text-white/50">S1 Pro</div>
+          </button>
+          <button class="product-card flex-shrink-0 w-28 sm:w-36 bg-white/10 rounded-2xl p-4 border border-white/10 text-center">
+            <div class="text-4xl mb-2">🤖</div>
+            <div class="text-sm text-white font-medium">扫地机器人</div>
+            <div class="text-xs text-white/50">Omni C20</div>
+          </button>
+          <button class="product-card flex-shrink-0 w-28 sm:w-36 bg-white/10 rounded-2xl p-4 border border-white/10 text-center">
+            <div class="text-4xl mb-2">📹</div>
+            <div class="text-sm text-white font-medium">安防摄像头</div>
+            <div class="text-xs text-white/50">cam3 S3 Pro</div>
+          </button>
+          <button class="product-card flex-shrink-0 w-28 sm:w-36 bg-white/10 rounded-2xl p-4 border border-white/10 text-center">
+            <div class="text-4xl mb-2">🔔</div>
+            <div class="text-sm text-white font-medium">视频门铃</div>
+            <div class="text-xs text-white/50">C31</div>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 核心能力 -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">不只是回答，更是解决</h2>
+        <p class="text-gray-500 max-w-lg mx-auto">从看懂图片到办理退换货，AI 客服全程帮你跑完整个流程</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 能力 1：看图诊断 -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-lg transition-all">
+          <div class="feature-icon w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">看图诊断</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">拍一张故障照片，AI 自动识别错误码、损坏部位和故障类型，不用自己描述。</p>
+        </div>
+
+        <!-- 能力 2：分步排障 -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-lg transition-all">
+          <div class="feature-icon w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">分步排障</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">一步一步引导你操作，每步只做一件事。做完点"解决了"，AI 自动推进下一步。</p>
+        </div>
+
+        <!-- 能力 3：情绪懂你 -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-lg transition-all">
+          <div class="feature-icon w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">情绪懂你</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">暴躁时先安抚，着急时给最直接的方案。不是一套话术打天下，而是真正懂你的客服。</p>
+        </div>
+
+        <!-- 能力 4：闭环办理 -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-lg transition-all">
+          <div class="feature-icon w-12 h-12 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">闭环办理</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">不只是告诉你怎么做，退换货、维修、派单，AI 直接帮你办，不用跳转到别的页面。</p>
+        </div>
+
+        <!-- 能力 5：多渠道识别 -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-lg transition-all">
+          <div class="feature-icon w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">多渠道识别</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">官方渠道、经销商渠道、不同区域政策，AI 自动识别并匹配对应的服务方案。</p>
+        </div>
+
+        <!-- 能力 6：诚实可靠 -->
+        <div class="feature-card bg-gray-50 rounded-2xl p-6 hover:bg-white hover:shadow-lg transition-all">
+          <div class="feature-icon w-12 h-12 rounded-xl bg-red-100 text-red-500 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <h3 class="font-semibold text-lg mb-2">诚实可靠</h3>
+          <p class="text-sm text-gray-500 leading-relaxed">不确定的问题不瞎编，直接转人工。严格按质保政策办事，不违规承诺。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 对话预览 -->
+  <section class="py-16 sm:py-20 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">看看它怎么工作</h2>
+        <p class="text-gray-500">一个真实场景的完整对话</p>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="bg-white rounded-3xl shadow-xl overflow-hidden">
+          <!-- 对话头部 -->
+          <div class="bg-gray-900 px-4 py-3 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-sm font-semibold">A</div>
+            <div>
+              <div class="text-white text-sm font-medium">eufy AI 客服</div>
+              <div class="text-gray-400 text-xs flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span> 在线
+              </div>
+            </div>
+          </div>
+
+          <!-- 对话内容 -->
+          <div class="p-4 sm:p-6 space-y-4 bg-gray-50 min-h-[400px]">
+
+            <!-- 用户消息 -->
+            <div class="flex justify-end">
+              <div class="max-w-[85%]">
+                <div class="bg-blue-500 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm">
+                  明天要开派对，S1 Pro 突然不吸了！订单 D20240901 查不到！
+                </div>
+                <div class="mt-1 flex justify-end">
+                  <div class="w-16 h-16 rounded-lg bg-gray-200 flex items-center justify-center">📸</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI 回复 -->
+            <div class="chat-preview-bubble">
+              <div class="max-w-[90%]">
+                <div class="bg-white rounded-2xl rounded-tl-sm px-4 py-3 text-sm shadow-sm">
+                  <p class="text-gray-800">非常抱歉！明天派对确实很急，我马上帮您排查。</p>
+                  <p class="text-gray-800 mt-1.5">照片看到了，显示屏报 <span class="font-semibold text-red-500">E03</span>，这是吸力不足。已确认您的是 <span class="font-semibold text-blue-600">S1 Pro 吸奶器</span>，经销商渠道质保内，请放心。</p>
+                </div>
+                <div class="mt-1.5">
+                  <span class="inline-flex items-center gap-1.5 text-xs px-2.5 py-1 bg-blue-50 text-blue-600 rounded-full">
+                    🔍 已识别：E03 吸力不足
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 用户消息 -->
+            <div class="flex justify-end chat-preview-bubble">
+              <div class="max-w-[85%]">
+                <div class="bg-blue-500 text-white rounded-2xl rounded-tr-sm px-4 py-3 text-sm">
+                  灯亮的，还是不吸，快点行不行！
+                </div>
+              </div>
+            </div>
+
+            <!-- AI 排障卡片 -->
+            <div class="chat-preview-bubble">
+              <div class="max-w-[95%]">
+                <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+                  <div class="px-4 pt-3 pb-2">
+                    <div class="flex justify-between text-xs mb-1.5">
+                      <span class="text-gray-500">排障步骤 2/3</span>
+                      <span class="text-green-600 bg-green-50 px-2 py-0.5 rounded-full">5分钟</span>
+                    </div>
+                    <div class="h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full" style="width:66%"></div>
+                    </div>
+                  </div>
+                  <div class="px-4 pb-3">
+                    <h4 class="font-semibold text-sm mb-1.5">清洁尘盒</h4>
+                    <ol class="text-xs text-gray-600 space-y-1">
+                      <li>1. 取下尘盒，倒掉灰尘</li>
+                      <li>2. 清水冲洗滤网</li>
+                      <li>3. 完全晾干后装回</li>
+                    </ol>
+                  </div>
+                  <div class="px-4 pb-3 flex gap-2">
+                    <button class="flex-1 text-xs py-2 bg-blue-500 text-white rounded-full">✓ 解决了</button>
+                    <button class="flex-1 text-xs py-2 bg-gray-100 text-gray-700 rounded-full">✗ 没解决</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 CTA -->
+  <section class="py-16 sm:py-20 bg-white">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
+      <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-4">现在就开始</h2>
+      <p class="text-gray-500 mb-8">拍张照片或说几句话，让 AI 帮你解决问题</p>
+      <button class="px-8 py-3.5 bg-blue-500 hover:bg-blue-600 text-white rounded-full font-medium text-sm transition-colors shadow-lg shadow-blue-500/30">
+        开始对话 →
+      </button>
+    </div>
+  </section>
+
+  <!-- 右下角浮动按钮 -->
+  <button class="fab fixed bottom-6 right-6 w-14 h-14 rounded-full bg-blue-500 flex items-center justify-center z-40">
+    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+    </svg>
+  </button>
+
+</body>
+</html>

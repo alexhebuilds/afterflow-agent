@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0e3c49c57d4ab2494d55",
+  "fetched_at_utc": "2026-09-27T12:13:55.482083+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-measurement-unit-of-the-visceral-fat",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-measurement-unit-of-the-visceral-fat",
+    "content_type": "text/html",
+    "source_sha256": "384f777a9bda517567360a9b33a0d773073f0c5e026ebd42856d0cfa46b4109e",
+    "source_bytes": 275080,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1897",
+    "title": "What is the measurement unit of the visceral fat?",
+    "content_html": "<h3><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Visceral fat is a type of body fat that is stored within the abdominal cavity and protects important internal organs. Compared to &quot;normal&quot; fat, visceral fat is stored deeper in the skin. There is no unit of measurement for visceral fat.</span></span></span></span></span></span></span></h3>",
+    "content_text": "Visceral fat is a type of body fat that is stored within the abdominal cavity and protects important internal organs. Compared to \"normal\" fat, visceral fat is stored deeper in the skin. There is no unit of measurement for visceral fat.",
+    "view_count": 5935,
+    "like_count": 1,
+    "last_published_at": "2023-05-06 03:27:44",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9c55b07c46330c6621ef",
+  "fetched_at_utc": "2026-09-27T12:26:24.637752+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-Floodlight-Camera-supports-AI",
+    "resolved_url": "https://service.eufy.com/article-description/Does-Floodlight-Camera-supports-AI",
+    "content_type": "text/html",
+    "source_sha256": "c179a71c5db922ee27611ecf6baadcbf03e29c9cad712301bb86e4da125a63d5",
+    "source_bytes": 289999,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2655",
+    "title": "Does Floodlight Camera support AI?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Floodlight Camera (first generation)</span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> does not support AI (human Detection/face Detection). Floodlight Cam </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">(first generation) </span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">supports Activity Zones.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">However, the Floodlight Cam 2K and Floodlight Cam E 2K support human detection. They can differentiate people from objects.</span></span></span></span></span></span></span></span></p>\n<span style=\"font-size: 16px;\"> </span>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For more differences, please refer to </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Differences-Between-eufy-Floodlight-Cameras\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Differences Between eufy Floodlight Cameras</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "The Floodlight Camera (first generation) does not support AI (human Detection/face Detection). Floodlight Cam (first generation) supports Activity Zones.\nHowever, the Floodlight Cam 2K and Floodlight Cam E 2K support human detection. They can differentiate people from objects.\nFor more differences, please refer to Differences Between eufy Floodlight Cameras.",
+    "view_count": 2012,
+    "like_count": 2,
+    "last_published_at": "2021-11-04 08:02:09",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

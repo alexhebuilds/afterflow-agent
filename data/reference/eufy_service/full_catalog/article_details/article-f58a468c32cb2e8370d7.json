@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f58a468c32cb2e8370d7",
+  "fetched_at_utc": "2026-09-27T12:36:35.183390+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Which-App-should-I-use-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/Which-App-should-I-use-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "b5deb284af223c6ca0241c475b5d223a3151971f6dd5141618aba92ae5326998",
+    "source_bytes": 291013,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10952",
+    "title": "Which App should I use HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"color: #2c3e50;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The iOS Home App comes with the iOS system. Use it for all HomeKit features. </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"color: #2c3e50;\">For more information, visit the following Apple support article:</span> </span></span></span></span></span><a href=\"https://support.apple.com/en-us/HT207057\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">https://support.apple.com/en-us/HT207057</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 92px;\"><span style=\"height: 92px;\"><img height=\"92\" src=\"https://lh5.googleusercontent.com/cKi6f48hhMNwaCOTazvKjNCS2uhpMD9PPY2jxkdaBzCUvgZCTlYYU67pAWZ3Aon005qKduR05Lt9PQpDVkjK9yLPoxBETvCHNFdj21bqwf5iMhhXQx7QRIpa1ujoCfalUu8BAulH4v5KdV5Q17YU6CfFP4-iiaJN9JGhIUWONwgT7-VdIqmYVOa8LBFZog\" width=\"92\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "The iOS Home App comes with the iOS system. Use it for all HomeKit features. For more information, visit the following Apple support article: https://support.apple.com/en-us/HT207057.",
+    "view_count": 40218,
+    "like_count": 3,
+    "last_published_at": "2023-01-05 07:59:21",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

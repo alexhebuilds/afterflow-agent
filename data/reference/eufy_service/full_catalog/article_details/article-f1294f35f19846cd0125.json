@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-f1294f35f19846cd0125",
+  "fetched_at_utc": "2026-09-27T12:36:20.509313+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/The-S1-Series-S1-and-S1-Pro-Cleaning-Solution-Information",
+    "resolved_url": "https://service.eufy.com/article-description/The-S1-Series-S1-and-S1-Pro-Cleaning-Solution-Information",
+    "content_type": "text/html",
+    "source_sha256": "c6e10e1eb42a76145f3e520e60bbc15fe71470b878b3fa33e3ae9b2ad3cff770",
+    "source_bytes": 292286,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1531",
+    "title": "The S1 Series (S1 and S1 Pro) Cleaning Solution Information",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The S1 and S1 Pro robot&#39;s Uniclean™ Station is designed to automatically mix cleaning solution with water, before injecting it directly into the robot&#39;s clean water tank during the water refill process. This process ensures the robot&#39;s optimal cleaning performance while minimizing the consumption of the cleaning solution.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">A 600ml bottle of the S1 and S1 Pro&#39;s cleaning solution, when automatically mixed by the Uniclean™ Station at a 1:100 ratio, yields about 60,000ml of mixed cleaning solution. If the S1 and S1 Pro robot runs a daily mopping session and consumes a full clean water tank of water that includes mopping and rinsing the mopping pads, which is roughly estimated at 500ml, the entire bottle should last for approximately 120 days.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Additionally, please note that it is not recommended to use alternative brands of cleaning solutions. This is mainly because the S1 and S1 Pro robot&#39;s compatibility with other brands of cleaning solutions has not been tested, and there is a potential risk of clogging the robot&#39;s filter. Therefore, please make sure to only use the designated cleaning solution for your S1 and S1 Pro robot to avoid causing any potential damage that may arise from using untested products.</span></p>\n<p><br><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any further questions regarding the S1 and S1 Pro, please don&#39;t hesitate to contact</span><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> </span><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">us</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for assistance.</span> </p>",
+    "content_text": "The S1 and S1 Pro robot's Uniclean™ Station is designed to automatically mix cleaning solution with water, before injecting it directly into the robot's clean water tank during the water refill process. This process ensures the robot's optimal cleaning performance while minimizing the consumption of the cleaning solution.\nA 600ml bottle of the S1 and S1 Pro's cleaning solution, when automatically mixed by the Uniclean™ Station at a 1:100 ratio, yields about 60,000ml of mixed cleaning solution. If the S1 and S1 Pro robot runs a daily mopping session and consumes a full clean water tank of water that includes mopping and rinsing the mopping pads, which is roughly estimated at 500ml, the entire bottle should last for approximately 120 days.\nAdditionally, please note that it is not recommended to use alternative brands of cleaning solutions. This is mainly because the S1 and S1 Pro robot's compatibility with other brands of cleaning solutions has not been tested, and there is a potential risk of clogging the robot's filter. Therefore, please make sure to only use the designated cleaning solution for your S1 and S1 Pro robot to avoid causing any potential damage that may arise from using untested products.\nIf you have any further questions regarding the S1 and S1 Pro, please don't hesitate to contact us for assistance.",
+    "view_count": 11201,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

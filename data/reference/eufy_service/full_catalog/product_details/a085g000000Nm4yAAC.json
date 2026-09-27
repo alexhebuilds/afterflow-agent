@@ -1,0 +1,1779 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000000Nm4yAAC",
+  "fetched_at_utc": "2026-09-27T12:06:56.503398+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000000Nm4yAAC",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000000Nm4yAAC",
+    "content_type": "text/html",
+    "source_sha256": "f61cb151c3e61612a7798845087108e077a357bd1d0af1c092f1e54fb3070d50",
+    "source_bytes": 334535,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "HomeVac S11 Go/Reach/Infinity",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3l&operationContext=CHATTER&contentId=05T5g0000006NQt",
+    "id": "a085g000000Nm4yAAC"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-84d5e65f1bec2f2639e5",
+        "resource_type": "download",
+        "title": "T2501 EU DOC",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000016669/en_US/000016669.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:37:53",
+        "last_published_at": null,
+        "view_count": 869
+      },
+      {
+        "resource_id": "download-1c8466fd39c240dabee7",
+        "resource_type": "download",
+        "title": "HomeVac S11 Go/Reach/Infinity_CN+KR+AR_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000001768/en_US/000001768.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:51:46",
+        "last_published_at": null,
+        "view_count": 1505
+      },
+      {
+        "resource_id": "download-dcb00c5e86dfc8bb5902",
+        "resource_type": "download",
+        "title": "HomeVac S11 Lite_EN+ES_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000001707/en_US/000001707.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-23 09:18:34",
+        "last_published_at": null,
+        "view_count": 5957
+      },
+      {
+        "resource_id": "download-8335052cf4c770817353",
+        "resource_type": "download",
+        "title": "HomeVac S11 Go/Reach/Infinity_EN+ES_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000001710/en_US/000001710.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 05:59:50",
+        "last_published_at": null,
+        "view_count": 2281
+      },
+      {
+        "resource_id": "download-540b38a2508a3d627510",
+        "resource_type": "download",
+        "title": "HomeVac S11 Go/Reach/Infinity_EU_Manual",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000001769/en_US/000001769.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 06:01:37",
+        "last_published_at": null,
+        "view_count": 2684
+      },
+      {
+        "resource_id": "download-a9baf9dfde492bd0210f",
+        "resource_type": "download",
+        "title": "T2501_ EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000006347/en_US/000006347.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:11:03",
+        "last_published_at": null,
+        "view_count": 891
+      },
+      {
+        "resource_id": "download-7faf47dc8da9eaeb00d5",
+        "resource_type": "download",
+        "title": "T2501_UKCA&EU Declaration of Conformity",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000006470/en_US/000006470.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2024-10-25 08:11:40",
+        "last_published_at": null,
+        "view_count": 799
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-720929c85276796617b0",
+        "resource_type": "article",
+        "article_id": "11318",
+        "title": "What is the warranty for HomeVac S11?",
+        "url_name": "What-is-the-warranty-for-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-warranty-for-HomeVac-S11",
+        "view_count": 3547,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:29:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-475fcbe4f385de8726a6",
+        "resource_type": "article",
+        "article_id": "11343",
+        "title": "Is the motor a brush type or brushless DC motor with digital control?",
+        "url_name": "Is-the-motor-a-brush-type-or-brushless-DC-motor-with-digital-control-1617431327459",
+        "source_url": "https://service.eufy.com/article-description/Is-the-motor-a-brush-type-or-brushless-DC-motor-with-digital-control-1617431327459",
+        "view_count": 893,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:17:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6145940db285f65e1cc2",
+        "resource_type": "article",
+        "article_id": "11344",
+        "title": "How much noise does the HomeVac S11 make when in use?",
+        "url_name": "How-much-noise-does-the-HomeVac-S11-make-when-in-use",
+        "source_url": "https://service.eufy.com/article-description/How-much-noise-does-the-HomeVac-S11-make-when-in-use",
+        "view_count": 879,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 07:12:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7d6f7382d2677f951d70",
+        "resource_type": "article",
+        "article_id": "11332",
+        "title": "Does HomeVac S11 come with a charger?",
+        "url_name": "Does-HomeVac-S11-come-with-a-charger",
+        "source_url": "https://service.eufy.com/article-description/Does-HomeVac-S11-come-with-a-charger",
+        "view_count": 1175,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:30:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3f725dca10c20657311f",
+        "resource_type": "article",
+        "article_id": "11340",
+        "title": "How much suction power does the HomeVac S11 have?",
+        "url_name": "How-much-suction-power-does-the-HomeVac-S11-have",
+        "source_url": "https://service.eufy.com/article-description/How-much-suction-power-does-the-HomeVac-S11-have",
+        "view_count": 950,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:17:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-59a5445f4da1b9f2d93e",
+        "resource_type": "article",
+        "article_id": "11317",
+        "title": "How do I wash the filter of HomeVac S11?",
+        "url_name": "How-do-I-wash-the-filter-of-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-wash-the-filter-of-HomeVac-S11",
+        "view_count": 3621,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:31:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-16744de5ffc2db508428",
+        "resource_type": "article",
+        "article_id": "11347",
+        "title": "How long is the charging cord of HomeVac S11?",
+        "url_name": "How-long-is-the-charging-cord-of-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/How-long-is-the-charging-cord-of-HomeVac-S11",
+        "view_count": 817,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:30:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ef798f2b78c6e85e821c",
+        "resource_type": "article",
+        "article_id": "11335",
+        "title": "How often does the HomeVac S11's dust collector need to be emptied?",
+        "url_name": "How-often-does-the-HomeVac-S11-s-dust-collector-need-to-be-emptied-1617431327914",
+        "source_url": "https://service.eufy.com/article-description/How-often-does-the-HomeVac-S11-s-dust-collector-need-to-be-emptied-1617431327914",
+        "view_count": 1032,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:31:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4d4aeba697c8e3760eff",
+        "resource_type": "article",
+        "article_id": "11333",
+        "title": "Does the HomeVac S11 come with wall mount?",
+        "url_name": "Does-the-HomeVac-S11-come-with-wall-mount",
+        "source_url": "https://service.eufy.com/article-description/Does-the-HomeVac-S11-come-with-wall-mount",
+        "view_count": 1147,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:30:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e7209000d3fec69a5052",
+        "resource_type": "article",
+        "article_id": "11342",
+        "title": "What is the best re-charge method for the HomeVac S11?",
+        "url_name": "What-is-the-best-re-charge-method-for-the-HomeVac-S11-1617431328221",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-best-re-charge-method-for-the-HomeVac-S11-1617431328221",
+        "view_count": 892,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:29:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d304b81d23d61f3fcb5b",
+        "resource_type": "article",
+        "article_id": "11325",
+        "title": "What's the difference between S11 Infinity and S11 Go ?",
+        "url_name": "What-s-the-difference-between-S11-Infinity-and-S11-Go",
+        "source_url": "https://service.eufy.com/article-description/What-s-the-difference-between-S11-Infinity-and-S11-Go",
+        "view_count": 1851,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 03:15:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6a975659a3a10d4bb7d3",
+        "resource_type": "article",
+        "article_id": "11329",
+        "title": "When should HomeVac S11 accessories be used?",
+        "url_name": "When-should-HomeVac-S11-accessories-be-used",
+        "source_url": "https://service.eufy.com/article-description/When-should-HomeVac-S11-accessories-be-used",
+        "view_count": 1203,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:16:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c077ad291c7b691b8def",
+        "resource_type": "article",
+        "article_id": "11320",
+        "title": "Can I purchase the back-up battery for HomeVac S11 seperately?",
+        "url_name": "Can-I-purchase-the-back-up-battery-for-HomeVac-S11-seperately",
+        "source_url": "https://service.eufy.com/article-description/Can-I-purchase-the-back-up-battery-for-HomeVac-S11-seperately",
+        "view_count": 2241,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 02:33:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-889f501f4c27ea7494bf",
+        "resource_type": "article",
+        "article_id": "11338",
+        "title": "What is the dustbin capacity of HomeVac S11?",
+        "url_name": "What-is-the-dustbin-capacity-of-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-dustbin-capacity-of-HomeVac-S11",
+        "view_count": 992,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:18:00",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4104378e68f797b704f9",
+        "resource_type": "article",
+        "article_id": "11341",
+        "title": "Where is HomeVac S11 best used?",
+        "url_name": "Where-is-HomeVac-S11-best-used-1617431327443",
+        "source_url": "https://service.eufy.com/article-description/Where-is-HomeVac-S11-best-used-1617431327443",
+        "view_count": 938,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:16:33",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a6def126ab5e799f31da",
+        "resource_type": "article",
+        "article_id": "11339",
+        "title": "Can HomeVac S11 remove pet hair from clothes and bedding?",
+        "url_name": "Can-HomeVac-S11-remove-pet-hair-from-clothes-and-bedding",
+        "source_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-remove-pet-hair-from-clothes-and-bedding",
+        "view_count": 957,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:16:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-089a0c69c4b660b8a52d",
+        "resource_type": "article",
+        "article_id": "11326",
+        "title": "Can the device be charged via a different another power adapter?",
+        "url_name": "Can-the-device-be-charged-via-a-different-another-power-adapter-1617431328222",
+        "source_url": "https://service.eufy.com/article-description/Can-the-device-be-charged-via-a-different-another-power-adapter-1617431328222",
+        "view_count": 1522,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 03:23:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0150efd603e45cdef3d6",
+        "resource_type": "article",
+        "article_id": "11346",
+        "title": "Does the charger of HomeVac S11 cut out when it reaches full charge?",
+        "url_name": "Does-the-charger-of-HomeVac-S11-cut-out-when-it-reaches-full-charge",
+        "source_url": "https://service.eufy.com/article-description/Does-the-charger-of-HomeVac-S11-cut-out-when-it-reaches-full-charge",
+        "view_count": 872,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:30:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0e3cdfe71052fcf00968",
+        "resource_type": "article",
+        "article_id": "11330",
+        "title": "How do I clean the roller of HomeVac S11?",
+        "url_name": "How-do-I-clean-the-roller-of-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-clean-the-roller-of-HomeVac-S11",
+        "view_count": 1191,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 02:54:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5d549e925c70f395823d",
+        "resource_type": "article",
+        "article_id": "11345",
+        "title": "Will the HomeVac stand up on it's own or do you have to lean it against something?",
+        "url_name": "Will-the-vacuum-stand-up-on-it-s-own-or-do-you-have-to-lean-it-against-something-1617431328225",
+        "source_url": "https://service.eufy.com/article-description/Will-the-vacuum-stand-up-on-it-s-own-or-do-you-have-to-lean-it-against-something-1617431328225",
+        "view_count": 877,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:29:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b0acadc3765a54e81a20",
+        "resource_type": "article",
+        "article_id": "11327",
+        "title": "How does the wall-mount base work? Does it have to be near a plug?",
+        "url_name": "How-does-the-wall-mount-base-work-Does-it-have-to-be-near-a-plug-1617431328224",
+        "source_url": "https://service.eufy.com/article-description/How-does-the-wall-mount-base-work-Does-it-have-to-be-near-a-plug-1617431328224",
+        "view_count": 1298,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:29:51",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fba2cf643df6fa7b7359",
+        "resource_type": "article",
+        "article_id": "11337",
+        "title": "Why is dust coming out of my HomeVac S11 while in use?",
+        "url_name": "Why-is-dust-coming-out-of-my-HomeVac-S11-while-in-use",
+        "source_url": "https://service.eufy.com/article-description/Why-is-dust-coming-out-of-my-HomeVac-S11-while-in-use",
+        "view_count": 1012,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 03:23:50",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bf515bf88fb9df00a0e2",
+        "resource_type": "article",
+        "article_id": "11322",
+        "title": "How long does it take for the HomeVac S11 to charge from 0%-100%?",
+        "url_name": "How-long-does-it-take-for-the-HomeVac-S11-to-charge-from-0-100-1617431328218",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-it-take-for-the-HomeVac-S11-to-charge-from-0-100-1617431328218",
+        "view_count": 2115,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:30:29",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ba58962548a4615a278a",
+        "resource_type": "article",
+        "article_id": "11331",
+        "title": "How long does the HomeVac S11 battery last in each mode?",
+        "url_name": "How-long-does-the-HomeVac-S11-battery-last-in-each-mode",
+        "source_url": "https://service.eufy.com/article-description/How-long-does-the-HomeVac-S11-battery-last-in-each-mode",
+        "view_count": 1187,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:29:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0ebc7bbafaa0e8bcd1d1",
+        "resource_type": "article",
+        "article_id": "11336",
+        "title": "Can HomeVac S11 clean long carpet?",
+        "url_name": "Can-HomeVac-S11-clean-long-carpet",
+        "source_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-clean-long-carpet",
+        "view_count": 1021,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 03:06:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-81cb2c83cfca1e0f3af8",
+        "resource_type": "article",
+        "article_id": "11311",
+        "title": "How do I wash the HomeVac S11's filter?",
+        "url_name": "How-do-I-wash-the-HomeVac-S11-s-filter",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-wash-the-HomeVac-S11-s-filter",
+        "view_count": 6045,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:26:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fcb16b23cb5fcbc2c6d3",
+        "resource_type": "article",
+        "article_id": "11328",
+        "title": "Why is my HomeVac S11 making a strange noise while in use?",
+        "url_name": "Why-is-my-HomeVac-S11-making-a-strange-noise-while-in-use",
+        "source_url": "https://service.eufy.com/article-description/Why-is-my-HomeVac-S11-making-a-strange-noise-while-in-use",
+        "view_count": 1301,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 03:24:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8bdb4fc4d7debe1e4693",
+        "resource_type": "article",
+        "article_id": "11349",
+        "title": "Can you charge 2 batteries of HomeVac S11 series at once, or just one at a time?",
+        "url_name": "Can-you-charge-2-batteries-of-HomeVac-S11-series-at-once-or-just-one-at-a-time",
+        "source_url": "https://service.eufy.com/article-description/Can-you-charge-2-batteries-of-HomeVac-S11-series-at-once-or-just-one-at-a-time",
+        "view_count": 773,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:30:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-171c6f4dae85c56846b8",
+        "resource_type": "article",
+        "article_id": "11348",
+        "title": "How wide is the vacuum head of HomeVac S11?",
+        "url_name": "How-wide-is-the-vacuum-head-of-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/How-wide-is-the-vacuum-head-of-HomeVac-S11",
+        "view_count": 811,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 01:29:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d4ed6737078e43989a47",
+        "resource_type": "article",
+        "article_id": "11324",
+        "title": "What to do if my HomeVac S11 sucked up liquids by accident?",
+        "url_name": "What-to-do-if-my-HomeVac-S11-sucked-up-liquids-by-accident",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-my-HomeVac-S11-sucked-up-liquids-by-accident",
+        "view_count": 1998,
+        "like_count": 1,
+        "last_published_at": "2021-10-26 03:14:23",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4978f72a379aaa535c5b",
+        "resource_type": "article",
+        "article_id": "3691",
+        "title": "How many times can you wash the HomeVac filter before it should be replaced?",
+        "url_name": "How-many-times-can-you-wash-the-HomeVac-filter-before-it-should-be-replaced",
+        "source_url": "https://service.eufy.com/article-description/How-many-times-can-you-wash-the-HomeVac-filter-before-it-should-be-replaced",
+        "view_count": 5155,
+        "like_count": 3,
+        "last_published_at": "2022-04-08 06:37:48",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-59c260251c827eeac4d2",
+        "resource_type": "article",
+        "article_id": "3239",
+        "title": "Can HomeVac be used in humid environments?",
+        "url_name": "Can-HomeVac-S11-be-used-in-humid-environments",
+        "source_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-be-used-in-humid-environments",
+        "view_count": 876,
+        "like_count": 1,
+        "last_published_at": "2022-04-08 06:50:59",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9ec0ec041bf15aae5c37",
+        "resource_type": "article",
+        "article_id": "11323",
+        "title": "How to remove the dustbin of HomeVac S11?",
+        "url_name": "How-to-remove-the-dustbin-of-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/How-to-remove-the-dustbin-of-HomeVac-S11",
+        "view_count": 2043,
+        "like_count": 1,
+        "last_published_at": "2022-04-27 04:00:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3c2ef1901bee3a4866d6",
+        "resource_type": "article",
+        "article_id": "3231",
+        "title": "What objects should I avoid when vacuuming with HomeVac?",
+        "url_name": "What-objects-should-I-avoid-when-vacuuming-with-HomoVac-1617431327456",
+        "source_url": "https://service.eufy.com/article-description/What-objects-should-I-avoid-when-vacuuming-with-HomoVac-1617431327456",
+        "view_count": 1363,
+        "like_count": 1,
+        "last_published_at": "2022-05-12 01:37:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-995e6d18fd6dd12d54ea",
+        "resource_type": "article",
+        "article_id": "2081",
+        "title": "Getting the Most out of Batteries of RoboVac",
+        "url_name": "Getting-the-Most-out-of-Batteries",
+        "source_url": "https://service.eufy.com/article-description/Getting-the-Most-out-of-Batteries",
+        "view_count": 7093,
+        "like_count": 1,
+        "last_published_at": "2022-12-28 08:44:45",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Charging_Battery_Info",
+            "category_label": "app > EufyHome_Charging_Battery_Info"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0d884f1a931ecc379d32",
+        "resource_type": "article",
+        "article_id": "3027",
+        "title": "How to order the right battery for my RoboVac and HomeVac?",
+        "url_name": "How-to-order-the-right-battery-for-my-RoboVac",
+        "source_url": "https://service.eufy.com/article-description/How-to-order-the-right-battery-for-my-RoboVac",
+        "view_count": 34671,
+        "like_count": 3,
+        "last_published_at": "2022-12-29 02:31:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Maintenance_Accessaries",
+            "category_label": "app > EufyHome_Maintenance_Accessaries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6589ed9b9dd4caa59d93",
+        "resource_type": "article",
+        "article_id": "2090",
+        "title": "How to recycle my eufy?",
+        "url_name": "How-to-recycle-my-eufy-1617365033060",
+        "source_url": "https://service.eufy.com/article-description/How-to-recycle-my-eufy-1617365033060",
+        "view_count": 5511,
+        "like_count": 1,
+        "last_published_at": "2022-12-29 02:36:55",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8a376a996f6d7e958bbd",
+        "resource_type": "article",
+        "article_id": "2104",
+        "title": "How to Unsubscribe Newsletter From Anker/Soundcore/eufy/Nebula?",
+        "url_name": "How-to-Unsubscribe-Newsletter-From-Anker-Soundcore-eufy-Nebula",
+        "source_url": "https://service.eufy.com/article-description/How-to-Unsubscribe-Newsletter-From-Anker-Soundcore-eufy-Nebula",
+        "view_count": 3346,
+        "like_count": 1,
+        "last_published_at": "2023-01-12 02:15:18",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Security",
+            "category_label": "website > Internal_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Appliances",
+            "category_label": "website > Internal_Appliances"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_website_promotion",
+            "category_label": "website > External_website_promotion"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_website_promotion",
+            "category_label": "website > Internal_website_promotion"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-22fb7dcde13992abf3d0",
+        "resource_type": "article",
+        "article_id": "11334",
+        "title": "How to use the cleaning tools of the HomeVac S11",
+        "url_name": "How-to-use-the-cleaning-tools-of-the-HomeVac-S11",
+        "source_url": "https://service.eufy.com/article-description/How-to-use-the-cleaning-tools-of-the-HomeVac-S11",
+        "view_count": 1148,
+        "like_count": 1,
+        "last_published_at": "2023-01-04 09:36:47",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-af3360f632b927e8c60e",
+        "resource_type": "article",
+        "article_id": "11319",
+        "title": "How to Install the Wall Mount for HomeVac S11 Series Vacuums",
+        "url_name": "How-to-Install-the-Wall-Mount-for-HomeVac-S11-Series-Vacuums",
+        "source_url": "https://service.eufy.com/article-description/How-to-Install-the-Wall-Mount-for-HomeVac-S11-Series-Vacuums",
+        "view_count": 2517,
+        "like_count": 1,
+        "last_published_at": "2023-01-05 06:02:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6b32c01a019bd349ff3c",
+        "resource_type": "article",
+        "article_id": "2066",
+        "title": "How to find the model number of my eufy cleaner?",
+        "url_name": "How-to-find-the-model-number-of-my-eufy-cleaner",
+        "source_url": "https://service.eufy.com/article-description/How-to-find-the-model-number-of-my-eufy-cleaner",
+        "view_count": 10562,
+        "like_count": 1,
+        "last_published_at": "2023-01-12 02:55:46",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Tips_Features",
+            "category_label": "app > EufyHome_Tips_Features"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 16:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9f3e62b138fd783f92d5",
+        "resource_type": "article",
+        "article_id": "11321",
+        "title": "Why has my HomeVac S11's suction become weaker?",
+        "url_name": "Why-has-my-HomeVac-S11-s-suction-become-weaker-1617431328227",
+        "source_url": "https://service.eufy.com/article-description/Why-has-my-HomeVac-S11-s-suction-become-weaker-1617431328227",
+        "view_count": 2203,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:02:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8f4af53dfe390fd75183",
+        "resource_type": "article",
+        "article_id": "11315",
+        "title": "What should I do if the floor brush of HomeVac S11 stops spinning?",
+        "url_name": "What-should-I-do-if-the-floor-brush-of-HomeVac-S11-stops-spinning",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-the-floor-brush-of-HomeVac-S11-stops-spinning",
+        "view_count": 4806,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:03:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c7c1b4da9b9f745dff12",
+        "resource_type": "article",
+        "article_id": "2035",
+        "title": "eufy Product Warranty FAQ",
+        "url_name": "eufy-Product-Warranty-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-Product-Warranty-FAQ",
+        "view_count": 53597,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:40:34",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_External_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Robot_Vacuum_PDT",
+            "category_label": "website > Eufy_Internal_Robot_Vacuum_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fb5316204aa75301303e",
+        "resource_type": "article",
+        "article_id": "1058",
+        "title": "eufy US Official Website Order FAQ",
+        "url_name": "eufy-US-Official-Website-Order-FAQ",
+        "source_url": "https://service.eufy.com/article-description/eufy-US-Official-Website-Order-FAQ",
+        "view_count": 17286,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Others",
+            "category_label": "app > Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-894a8e3c6515eaa57df6",
+        "resource_type": "article",
+        "article_id": "11316",
+        "title": "What Should I Do if My HomeVac S11 Cannot Be Charged?",
+        "url_name": "What-Should-I-Do-if-My-HomeVac-S11-Cannot-Be-Charged",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-if-My-HomeVac-S11-Cannot-Be-Charged",
+        "view_count": 4055,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:38:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f709f755d797705c6395",
+        "resource_type": "article",
+        "article_id": "11309",
+        "title": "Where to Order Spare Parts for S11 Series Vacuum Cleaner?",
+        "url_name": "Where-to-Order-Spare-Parts-for-S11-Series-Vacuum-Cleaner",
+        "source_url": "https://service.eufy.com/article-description/Where-to-Order-Spare-Parts-for-S11-Series-Vacuum-Cleaner",
+        "view_count": 13377,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:37:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-eaf2067e34d6876930d2",
+        "resource_type": "article",
+        "article_id": "1207",
+        "title": "eufy UK Official Website Order FAQ (For UK only)",
+        "url_name": "eufy-UK-Official-Website-Order-FAQ-For-UK-only",
+        "source_url": "https://service.eufy.com/article-description/eufy-UK-Official-Website-Order-FAQ-For-UK-only",
+        "view_count": 16237,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:25:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dcecd385d9a8aae54c55",
+        "resource_type": "article",
+        "article_id": "11310",
+        "title": "What Should I Do if My HomeVac S11 Series Vacuum’s Indicator Is Abnormal?",
+        "url_name": "What-Should-I-Do-if-My-HomeVac-S11-Series-Vacuum-s-Indicator-Is-Abnormal",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-if-My-HomeVac-S11-Series-Vacuum-s-Indicator-Is-Abnormal",
+        "view_count": 12864,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:04:20",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6b61e611d25ec81e8349",
+        "resource_type": "article",
+        "article_id": "11312",
+        "title": "What Should I Do if My HomeVac S11 Discharges Quickly",
+        "url_name": "What-Should-I-Do-if-My-HomeVac-S11-Discharges-Quickly",
+        "source_url": "https://service.eufy.com/article-description/What-Should-I-Do-if-My-HomeVac-S11-Discharges-Quickly",
+        "view_count": 5279,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-35d33e5fabc7e424371f",
+        "resource_type": "article",
+        "article_id": "11313",
+        "title": "What to do if my HomeVac S11 Infinity/Go/Reach cannot be turned on?",
+        "url_name": "What-to-do-if-my-HomeVac-S11-Infinity-Go-Reach-cannot-be-turned-on",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-my-HomeVac-S11-Infinity-Go-Reach-cannot-be-turned-on",
+        "view_count": 5131,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9c67113a0ed4961dd46c",
+        "resource_type": "article",
+        "article_id": "11308",
+        "title": "The Differences Between HomeVac S11 Go, S11 Reach, S11 Infinity, and S11 Lite",
+        "url_name": "The-Differences-Between-HomeVac-S11-Go-S11-Reach-S11-Infinity-and-S11-Lite",
+        "source_url": "https://service.eufy.com/article-description/The-Differences-Between-HomeVac-S11-Go-S11-Reach-S11-Infinity-and-S11-Lite",
+        "view_count": 14560,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9623c0ab3dee4bc754f9",
+        "resource_type": "article",
+        "article_id": "11314",
+        "title": "What to do if my HomeVac S11 has no/lower suction or debris fell off after the vacuum is turned off",
+        "url_name": "What-to-do-if-my-HomeVac-S11-has-no-lower-suction-or-debris-fell-off-after-the-vacuum-is-turned-off",
+        "source_url": "https://service.eufy.com/article-description/What-to-do-if-my-HomeVac-S11-has-no-lower-suction-or-debris-fell-off-after-the-vacuum-is-turned-off",
+        "view_count": 4950,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:03:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_External_Vacuum_Cleaner_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Vacuum_Cleaner_PDT",
+            "category_label": "website > Eufy_Internal_Vacuum_Cleaner_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6c0f3412848008d49d18",
+        "resource_type": "article",
+        "article_id": "718",
+        "title": "How can I provide sufficient proof of purchase to claim a warranty?",
+        "url_name": "How-can-I-provide-sufficient-proof-of-purchase-to-claim-a-warranty",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-provide-sufficient-proof-of-purchase-to-claim-a-warranty",
+        "view_count": 14256,
+        "like_count": 1,
+        "last_published_at": "2025-05-16 03:09:08",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Appliances",
+            "category_label": "website > Internal_Appliances"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8c6c42f379f08f03b796",
+        "resource_type": "article",
+        "article_id": "1041",
+        "title": "eufy Warranty Policy",
+        "url_name": "eufy-Warranty-Policy",
+        "source_url": "https://service.eufy.com/article-description/eufy-Warranty-Policy",
+        "view_count": 79260,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:27:18",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40794500a2845c943a0f",
+        "resource_type": "article",
+        "article_id": "1045",
+        "title": "How to contact a Human Customer Service Representative?",
+        "url_name": "How-to-contact-a-Human-Customer-Service-Representative",
+        "source_url": "https://service.eufy.com/article-description/How-to-contact-a-Human-Customer-Service-Representative",
+        "view_count": 54383,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:43:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-c94954b3524546f214aa",
+        "resource_type": "video",
+        "title": "How to Maintain Peak Suction Performance of HomeVac S11 Series",
+        "url_name": "How-to-Maintain-Peak-Suction-Performance-of-HomeVac-S11-Series",
+        "source_url": "https://service.eufy.com/article-description/How-to-Maintain-Peak-Suction-Performance-of-HomeVac-S11-Series",
+        "video_url": "https://www.youtube.com/embed/zormnWzc5YU",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_093902_s11-clean.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 3591,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      },
+      {
+        "resource_id": "video-e93305d7c102942d2cfc",
+        "resource_type": "video",
+        "title": "How to Reassemble the Dust Collector of HomeVac S11 Series",
+        "url_name": "How-to-Reassemble-the-Dust-Collector-of-HomeVac-S11-Series",
+        "source_url": "https://service.eufy.com/article-description/How-to-Reassemble-the-Dust-Collector-of-HomeVac-S11-Series",
+        "video_url": "https://www.youtube.com/embed/1tgPgCO5G_8",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220728_100016_s11-dust-bin.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 3093,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

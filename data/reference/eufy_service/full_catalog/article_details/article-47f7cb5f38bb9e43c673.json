@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-47f7cb5f38bb9e43c673",
+  "fetched_at_utc": "2026-09-27T12:18:47.790604+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-connect-to-other-smart-home-devices-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-connect-to-other-smart-home-devices-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "77c4fe65d82eb3d84b99b07b8da580014d1a8cece89495be3913b5286df99a8e",
+    "source_bytes": 288079,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10974",
+    "title": "How can I connect to other smart home devices on HomeKit?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You may need a home hub to set up automation on HomeKit. Click </span></span></span></span></span></span><a href=\"https://support.apple.com/en-us/HT208940\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">here</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for more details.</span></span></span></span></span></span></span>",
+    "content_text": "You may need a home hub to set up automation on HomeKit. Click here for more details.",
+    "view_count": 4301,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 10:33:35",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

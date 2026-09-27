@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-27cf14dfc2232b941066",
+  "fetched_at_utc": "2026-09-27T12:15:40.449539+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/eufy-Outdoor-String-Lights-E10-Is-the-device-waterproof",
+    "resolved_url": "https://service.eufy.com/article-description/eufy-Outdoor-String-Lights-E10-Is-the-device-waterproof",
+    "content_type": "text/html",
+    "source_sha256": "6d5ab3b37c0dd10288983347c017fb9a86bdb686e90353164f0e118c4626dbba",
+    "source_bytes": 271790,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1494",
+    "title": "eufy Outdoor String Lights E10: Is the device waterproof?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1f2329;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that the device is rated IP65, which can withstand heavy rain. However, the power adapter is rated IP44, and it is safer to place it in a covered outdoor socket with a lid to prevent it from potentially being damaged due to heavy rain.</span></span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the Outdoor String Lights E10, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Please note that the device is rated IP65, which can withstand heavy rain. However, the power adapter is rated IP44, and it is safer to place it in a covered outdoor socket with a lid to prevent it from potentially being damaged due to heavy rain.\nIf you have any other questions regarding the Outdoor String Lights E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 990,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:37:36",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

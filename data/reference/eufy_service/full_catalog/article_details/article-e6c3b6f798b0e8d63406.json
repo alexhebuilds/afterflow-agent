@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e6c3b6f798b0e8d63406",
+  "fetched_at_utc": "2026-09-27T12:35:12.623946+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/On-which-surfaces-are-the-products-suitable-for-installation-Are-there-any-special-requirements",
+    "resolved_url": "https://service.eufy.com/article-description/On-which-surfaces-are-the-products-suitable-for-installation-Are-there-any-special-requirements",
+    "content_type": "text/html",
+    "source_sha256": "df162da65a59e9fd2cb1e81ac2949c1a2fc00d291c296cf0716350a0d04c533d",
+    "source_bytes": 271797,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1628",
+    "title": "On which surfaces are the products suitable for installation? Are there any special requirements?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">E22 supports the installation of relatively flat surfaces, such as glass, concrete, wood, metal and other materials. You need to make sure the surface is not coated, some coatings may affect the adhesion of the adhesive.</span></span></span><br><br><br><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding the Permanent Outdoor Light E22, please don&#39;t hesitate to reach out to</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\"> us</span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant-ligatures: normal;font-variant-alternates: normal;font-variant-numeric: normal;font-variant-east-asian: normal;font-variant-position: normal;white-space: pre-wrap;\"><span style=\"font-family: &quot;Open Sans&quot;, sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span>",
+    "content_text": "E22 supports the installation of relatively flat surfaces, such as glass, concrete, wood, metal and other materials. You need to make sure the surface is not coated, some coatings may affect the adhesion of the adhesive.\nIf you have any further questions regarding the Permanent Outdoor Light E22, please don't hesitate to reach out to us for assistance.",
+    "view_count": 724,
+    "like_count": 1,
+    "last_published_at": "2025-06-04 06:38:57",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

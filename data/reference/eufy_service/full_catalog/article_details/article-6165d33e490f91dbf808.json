@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-6165d33e490f91dbf808",
+  "fetched_at_utc": "2026-09-27T12:20:55.253860+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-s-the-BoostIQ-feature-1617365032707",
+    "resolved_url": "https://service.eufy.com/article-description/What-s-the-BoostIQ-feature-1617365032707",
+    "content_type": "text/html",
+    "source_sha256": "2f93942ca2ea79276eea31fcda7ac6c2fb0371aa4d3f43b28e7d63a60eded73d",
+    "source_bytes": 291263,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "749",
+    "title": "What's the BoostIQ™ feature?",
+    "content_html": "The BoostIQ™ feature automatically increases the suction power if it detects stronger power is needed to ensure the best clean, which is ideal for cleaning thicker carpets and hard-to-clean messes.",
+    "content_text": "The BoostIQ™ feature automatically increases the suction power if it detects stronger power is needed to ensure the best clean, which is ideal for cleaning thicker carpets and hard-to-clean messes.",
+    "view_count": 2184,
+    "like_count": 1,
+    "last_published_at": "2025-05-16 03:08:22",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

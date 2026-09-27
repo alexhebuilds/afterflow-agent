@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5325302e6a26d6e63f09",
+  "fetched_at_utc": "2026-09-27T12:19:49.732402+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-does-the-scale-tell-who-is-using-the-scale-while-there-are-multi-users",
+    "resolved_url": "https://service.eufy.com/article-description/How-does-the-scale-tell-who-is-using-the-scale-while-there-are-multi-users",
+    "content_type": "text/html",
+    "source_sha256": "22bfdf1110fa1efc7cf8363eaa7887248ca49299a683ba549275aa10b0064a41",
+    "source_bytes": 288965,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1890",
+    "title": "How does the scale tell who is using the scale while there are multi-users?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Smart Scale(T9140), Smart Scale C1(T9146), and Smart Scale P1(T9147) and Smart Scale A1(T9120) can track up to 16 users, while Smart Scale P2, P2 Pro, and P3 and C20（T9130）can track unlimited users.</span></span></span></span></span></span></span><br> </p>\n\n<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Once you&#39;ve set up your user profile, then all you need to do is step on the scale and it will automatically determine which user you are according to your weight. The scale can store up to 100 readings and once a smartphone is connected, the data recorded on the scale will sync to the smartphone.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you need any further assistance, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/emailcontactus\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;\"> </p>",
+    "content_text": "Smart Scale(T9140), Smart Scale C1(T9146), and Smart Scale P1(T9147) and Smart Scale A1(T9120) can track up to 16 users, while Smart Scale P2, P2 Pro, and P3 and C20（T9130）can track unlimited users.\nOnce you've set up your user profile, then all you need to do is step on the scale and it will automatically determine which user you are according to your weight. The scale can store up to 100 readings and once a smartphone is connected, the data recorded on the scale will sync to the smartphone.\nIf you need any further assistance, please contact us.",
+    "view_count": 8547,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:24:25",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

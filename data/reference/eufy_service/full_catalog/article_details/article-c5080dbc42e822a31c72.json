@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c5080dbc42e822a31c72",
+  "fetched_at_utc": "2026-09-27T12:30:12.150571+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Many-Passcodes-Can-Smart-Lock-Store",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-How-Many-Passcodes-Can-Smart-Lock-Store",
+    "content_type": "text/html",
+    "source_sha256": "470a157eca0f102e879e8569b9157cfbf03169eaf054acf8f327146ed7bc9631",
+    "source_bytes": 260023,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1589",
+    "title": "Smart Lock C34/E30: How Many Passcodes Can Smart Lock Store?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Smart Lock C34/E30 can store up to 100 unique passcodes, allowing multiple users to have personalized access.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "The Smart Lock C34/E30 can store up to 100 unique passcodes, allowing multiple users to have personalized access.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 629,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 07:26:17",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

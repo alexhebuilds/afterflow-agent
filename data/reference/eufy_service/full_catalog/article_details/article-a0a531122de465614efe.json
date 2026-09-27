@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a0a531122de465614efe",
+  "fetched_at_utc": "2026-09-27T12:26:57.935574+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-SoloCam-connect-to-eufy-HomeBase",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-SoloCam-connect-to-eufy-HomeBase",
+    "content_type": "text/html",
+    "source_sha256": "b5afea17f2f2cb066491fcd4fec1f0a5aaa51b7156c63340e038dea3e057d1d3",
+    "source_bytes": 286701,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1044",
+    "title": "Can eufy SoloCam connect to eufy HomeBase?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note eufy SoloCams are currently unable to connect to eufy HomeBase 2.  However, some SoloCams are compatible with HomeBase 3. You can refer to this link: https://support.eufy.com/s/article/Centralize-Your-Security-Ecosystem-with-HomeBase-3 </span></span></span></span></span></p>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding eufy SoloCam’s compatibility with eufy HomeBase, please contact </span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span>",
+    "content_text": "Please note eufy SoloCams are currently unable to connect to eufy HomeBase 2. However, some SoloCams are compatible with HomeBase 3. You can refer to this link: https://support.eufy.com/s/article/Centralize-Your-Security-Ecosystem-with-HomeBase-3\nIf you have further questions regarding eufy SoloCam’s compatibility with eufy HomeBase, please contact us for assistance.",
+    "view_count": 58464,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:26:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

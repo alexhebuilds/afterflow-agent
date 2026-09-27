@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b0981fa41b7abd6f7823",
+  "fetched_at_utc": "2026-09-27T12:28:36.203480+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-update-floodlight-cam-s-firmware",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-update-floodlight-cam-s-firmware",
+    "content_type": "text/html",
+    "source_sha256": "d3bc8e71ca93931f674834a2f78b79e0758eb703b5f2ab9ac0aedbba58efe131",
+    "source_bytes": 289794,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2639",
+    "title": "How do I update Floodlight Cam’s firmware?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"display: none;\"> </span><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Floodlight Cam is designed for a hassle-free user experience; it will check and update to new firmware versions (when available) when idle.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">And when you first set up Floodlight Cam, the eufy app will run a firmware version check automatically to ensure the device is updated to the latest firmware version.</span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can manually update the devices’ software as well in the<b>“...” icon&gt;</b> </span></span></span><span style=\"font-weight: bold;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Camera Settings &gt; General&gt;About Device &gt; Check for firmware’s update</span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">. </span></span></span></span></span></span></span><span style=\"display: none;\"> </span></p>",
+    "content_text": "Floodlight Cam is designed for a hassle-free user experience; it will check and update to new firmware versions (when available) when idle.\nAnd when you first set up Floodlight Cam, the eufy app will run a firmware version check automatically to ensure the device is updated to the latest firmware version.\nYou can manually update the devices’ software as well in the“...” icon> Camera Settings > General>About Device > Check for firmware’s update.",
+    "view_count": 5397,
+    "like_count": 1,
+    "last_published_at": "2024-12-25 11:53:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

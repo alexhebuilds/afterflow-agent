@@ -1,0 +1,470 @@
+[
+  {
+    "category_id": "Battery Camera",
+    "category_name": "Battery Camera",
+    "category_path": [
+      "Battery Camera"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/battery-cam.jpg",
+    "direct_product_count": 3,
+    "subcategory_count": 3
+  },
+  {
+    "category_id": "eufyCam",
+    "category_name": "eufyCam",
+    "category_path": [
+      "Battery Camera",
+      "eufyCam"
+    ],
+    "parent_category": "Battery Camera",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/eufyCam.jpg",
+    "direct_product_count": 20,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "SoloCam",
+    "category_name": "SoloCam",
+    "category_path": [
+      "Battery Camera",
+      "SoloCam"
+    ],
+    "parent_category": "Battery Camera",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/SoloCam.jpg",
+    "direct_product_count": 11,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "4G Camera",
+    "category_name": "4G Camera",
+    "category_path": [
+      "Battery Camera",
+      "4G Camera"
+    ],
+    "parent_category": "Battery Camera",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/4GCamera.jpg",
+    "direct_product_count": 2,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "RoboVac",
+    "category_name": "RoboVac",
+    "category_path": [
+      "RoboVac"
+    ],
+    "parent_category": null,
+    "image_url": null,
+    "direct_product_count": 0,
+    "subcategory_count": 3
+  },
+  {
+    "category_id": "iPath Navigation Series",
+    "category_name": "iPath Navigation Series",
+    "category_path": [
+      "RoboVac",
+      "iPath Navigation Series"
+    ],
+    "parent_category": "RoboVac",
+    "image_url": "",
+    "direct_product_count": 31,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Dynamic Navigation Series",
+    "category_name": "Dynamic Navigation Series",
+    "category_path": [
+      "RoboVac",
+      "Dynamic Navigation Series"
+    ],
+    "parent_category": "RoboVac",
+    "image_url": "",
+    "direct_product_count": 15,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Bounce Series",
+    "category_name": "Bounce Series",
+    "category_path": [
+      "RoboVac",
+      "Bounce Series"
+    ],
+    "parent_category": "RoboVac",
+    "image_url": "",
+    "direct_product_count": 15,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Bottle Washer",
+    "category_name": "Bottle Washer",
+    "category_path": [
+      "Bottle Washer"
+    ],
+    "parent_category": null,
+    "image_url": "",
+    "direct_product_count": 2,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Wearable Breast Pump",
+    "category_name": "Wearable Breast Pump",
+    "category_path": [
+      "Wearable Breast Pump"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/WearableBreastPump.jpg",
+    "direct_product_count": 5,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Wall Light Series",
+    "category_name": "Wall Light Series",
+    "category_path": [
+      "Wall Light Series"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Wall-Light-Series.jpg",
+    "direct_product_count": 3,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Accessories",
+    "category_name": "Accessories",
+    "category_path": [
+      "Accessories"
+    ],
+    "parent_category": null,
+    "image_url": null,
+    "direct_product_count": 0,
+    "subcategory_count": 1
+  },
+  {
+    "category_id": "Chime",
+    "category_name": "Chime",
+    "category_path": [
+      "Accessories",
+      "Chime"
+    ],
+    "parent_category": "Accessories",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Chime.jpg",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Smart Lock",
+    "category_name": "Smart Lock",
+    "category_path": [
+      "Smart Lock"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-lock.jpg",
+    "direct_product_count": 23,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Lawnbot",
+    "category_name": "Lawnbot",
+    "category_path": [
+      "Lawnbot"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Lawnbot.jpg",
+    "direct_product_count": 3,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Security System",
+    "category_name": "Security System",
+    "category_path": [
+      "Security System"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/securitysystem.jpg",
+    "direct_product_count": 9,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Baby Monitor",
+    "category_name": "Baby Monitor",
+    "category_path": [
+      "Baby Monitor"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/baby-monitor.jpg",
+    "direct_product_count": 9,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "PoE NVR",
+    "category_name": "PoE NVR",
+    "category_path": [
+      "PoE NVR"
+    ],
+    "parent_category": null,
+    "image_url": null,
+    "direct_product_count": 0,
+    "subcategory_count": 4
+  },
+  {
+    "category_id": "NVR",
+    "category_name": "NVR",
+    "category_path": [
+      "PoE NVR",
+      "NVR"
+    ],
+    "parent_category": "PoE NVR",
+    "image_url": "",
+    "direct_product_count": 2,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Turret Cam",
+    "category_name": "Turret Cam",
+    "category_path": [
+      "PoE NVR",
+      "Turret Cam"
+    ],
+    "parent_category": "PoE NVR",
+    "image_url": "",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Bullet Cam",
+    "category_name": "Bullet Cam",
+    "category_path": [
+      "PoE NVR",
+      "Bullet Cam"
+    ],
+    "parent_category": "PoE NVR",
+    "image_url": "",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Bullet-PTZ Cam",
+    "category_name": "Bullet-PTZ Cam",
+    "category_path": [
+      "PoE NVR",
+      "Bullet-PTZ Cam"
+    ],
+    "parent_category": "PoE NVR",
+    "image_url": "",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Brilliant Lights",
+    "category_name": "Brilliant Lights",
+    "category_path": [
+      "Brilliant Lights"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/BrilliantLights.jpg",
+    "direct_product_count": 7,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Video Doorbell",
+    "category_name": "Video Doorbell",
+    "category_path": [
+      "Video Doorbell"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/video-doorbell.jpg",
+    "direct_product_count": 14,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Wired Cam",
+    "category_name": "Wired Cam",
+    "category_path": [
+      "Wired Cam"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/indoor-cam.jpg",
+    "direct_product_count": 13,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Smart Floodlight",
+    "category_name": "Smart Floodlight",
+    "category_path": [
+      "Smart Floodlight"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/flood-light.jpg",
+    "direct_product_count": 6,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Smart Display",
+    "category_name": "Smart Display",
+    "category_path": [
+      "Smart Display"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smartdisplay.jpg",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "SmartTrack",
+    "category_name": "SmartTrack",
+    "category_path": [
+      "SmartTrack"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-track.jpg",
+    "direct_product_count": 5,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Smart Health",
+    "category_name": "Smart Health",
+    "category_path": [
+      "Smart Health"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-health.jpg",
+    "direct_product_count": 8,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "HomeVac",
+    "category_name": "HomeVac",
+    "category_path": [
+      "HomeVac"
+    ],
+    "parent_category": null,
+    "image_url": null,
+    "direct_product_count": 0,
+    "subcategory_count": 4
+  },
+  {
+    "category_id": "Cordless Carpet & Upholstery Vacuum",
+    "category_name": "Cordless Carpet & Upholstery Vacuum",
+    "category_path": [
+      "HomeVac",
+      "Cordless Carpet & Upholstery Vacuum"
+    ],
+    "parent_category": "HomeVac",
+    "image_url": "",
+    "direct_product_count": 2,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Pet Grooming Vacuum",
+    "category_name": "Pet Grooming Vacuum",
+    "category_path": [
+      "HomeVac",
+      "Pet Grooming Vacuum"
+    ],
+    "parent_category": "HomeVac",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/Pet-Grooming-Vacuum.jpg",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Cordless Handheld",
+    "category_name": "Cordless Handheld",
+    "category_path": [
+      "HomeVac",
+      "Cordless Handheld"
+    ],
+    "parent_category": "HomeVac",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T2520-1.jpg",
+    "direct_product_count": 5,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Cordless Handstick",
+    "category_name": "Cordless Handstick",
+    "category_path": [
+      "HomeVac",
+      "Cordless Handstick"
+    ],
+    "parent_category": "HomeVac",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T2501-1.jpg",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Alarm System",
+    "category_name": "Alarm System",
+    "category_path": [
+      "Alarm System"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/alarm-system.jpg",
+    "direct_product_count": 7,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Smart Box",
+    "category_name": "Smart Box",
+    "category_path": [
+      "Smart Box"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/smart-drop.jpg",
+    "direct_product_count": 3,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "PetCare",
+    "category_name": "PetCare",
+    "category_path": [
+      "PetCare"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/pet-care.jpg",
+    "direct_product_count": 5,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "WetVac",
+    "category_name": "WetVac",
+    "category_path": [
+      "WetVac"
+    ],
+    "parent_category": null,
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/wetvac.jpg",
+    "direct_product_count": 1,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Smart Home",
+    "category_name": "Smart Home",
+    "category_path": [
+      "Smart Home"
+    ],
+    "parent_category": null,
+    "image_url": null,
+    "direct_product_count": 0,
+    "subcategory_count": 2
+  },
+  {
+    "category_id": "LED Bulbs",
+    "category_name": "LED Bulbs",
+    "category_path": [
+      "Smart Home",
+      "LED Bulbs"
+    ],
+    "parent_category": "Smart Home",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T1015-1.jpg",
+    "direct_product_count": 3,
+    "subcategory_count": 0
+  },
+  {
+    "category_id": "Night Lights",
+    "category_name": "Night Lights",
+    "category_path": [
+      "Smart Home",
+      "Night Lights"
+    ],
+    "parent_category": "Smart Home",
+    "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/T1303-1.jpg",
+    "direct_product_count": 2,
+    "subcategory_count": 0
+  }
+]

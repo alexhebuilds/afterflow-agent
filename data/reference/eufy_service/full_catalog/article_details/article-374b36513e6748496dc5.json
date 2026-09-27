@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-374b36513e6748496dc5",
+  "fetched_at_utc": "2026-09-27T12:17:10.370620+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-disable-notifications-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-disable-notifications-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "07e0be447c6475f57789e4292a5046ca6edcb1c9e04ec38d6fca2db3dc5cb5a5",
+    "source_bytes": 288814,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10973",
+    "title": "How can I disable notifications on HomeKit?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 14px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">On Home App, go to <b>camera settings &gt; Notifications</b> to enable notification on your iOS device and set a specific time when you want to receive it. </span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 277px;\"><span style=\"height: 540px;\"><img height=\"540\" src=\"https://lh3.googleusercontent.com/w4riwpWOfbvw0pdBABrsraCKRp3TSzrnaFX8gnAjYDiBk4YGjwImzBRwdND8g-WII4Aa_jFfN-sQ6WLb8_Za6Xosc2y3NwST4wEktwAHJ37zhMCQk5_tDQdGC4zZQb7nefrdv6DxlemmmDcSJpY-hw8C0tDdK95YZgL8zgvo69aydiyY4EAdvCdXd00o7g\" width=\"277\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "On Home App, go to camera settings > Notifications to enable notification on your iOS device and set a specific time when you want to receive it.",
+    "view_count": 4519,
+    "like_count": 1,
+    "last_published_at": "2023-01-05 08:02:21",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

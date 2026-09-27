@@ -1,0 +1,397 @@
+import asyncio
+import io
+from datetime import timedelta
+from uuid import uuid4
+
+from fastapi.testclient import TestClient
+from PIL import Image
+from sqlalchemy import select
+
+from app.auth import hash_password
+from app.config import get_settings
+from app.db import Chunk, Document, Job, Service, SessionLocal, User, now
+from app.knowledge import tokens
+from app.main import app
+from app.model import run_one
+
+
+def identify(client, role="visitor", email=None):
+    identity = client.get("/api/auth/me").json()
+    client.headers["X-CSRF-Token"] = identity["csrf"]
+    if role != "visitor":
+        email = email or f"{uuid4()}@example.test"
+        if role == "seller":
+            with SessionLocal.begin() as db:
+                db.add(
+                    User(
+                        email=email,
+                        name="测试工作人员",
+                        password=hash_password("test-pass-12345"),
+                        role="seller",
+                    )
+                )
+        response = post(
+            client,
+            "/api/auth/login" if role == "seller" else "/api/auth/register",
+            {
+                "email": email,
+                "name": "测试账号",
+                "password": "test-pass-12345",
+            },
+        )
+        assert response.status_code == 200, response.text
+        identity = response.json()
+        client.headers["X-CSRF-Token"] = identity["csrf"]
+    return identity
+
+
+def post(client, path, body=None, key=None, **kwargs):
+    return client.post(path, json=body, headers={"Idempotency-Key": key or str(uuid4())}, **kwargs)
+
+
+def create(client, content="扫地机器人清洁后仍有异响", key=None):
+    response = post(client, "/api/services", {"content": content}, key)
+    assert response.status_code == 201, response.text
+    return response.json()
+
+
+def act(client, service, action, **kwargs):
+    return post(
+        client,
+        f"/api/services/{service['service_ref']}/actions",
+        {
+            "action": action,
+            "expected_version": service["version"],
+            **kwargs,
+        },
+    )
+
+
+def source():
+    with SessionLocal.begin() as db:
+        db.add(
+            Document(
+                id="official-manual",
+                title="官方测试说明书片段",
+                url="https://service.eufy.com/",
+                kind="manual",
+                sha256="a" * 64,
+            )
+        )
+        db.flush()
+        db.add(
+            Chunk(
+                id="official-manual:1",
+                document_id="official-manual",
+                page=1,
+                content="清洁滤网后，应等待滤网完全干燥，再重新安装滤网。",
+            )
+        )
+
+
+def test_real_health_and_legacy_routes_are_removed(client):
+    assert client.get("/api/health").json()["storage"] == "postgresql"
+    assert client.get("/api/health").json()["capabilities"]["ai"] is False
+    assert post(client, "/api/chat/send", {}).status_code == 404
+    assert post(client, "/api/action/confirm", {}).status_code == 404
+
+
+def test_multiple_services_survive_new_connection_and_have_no_fake_ai(client):
+    identify(client)
+    first = create(client)
+    second = create(client, "需要查阅污水箱的清洁说明")
+    assert first["service_ref"] != second["service_ref"]
+    assert all(m["role"] != "ai" for m in first["messages"])
+    engine = __import__("app.db", fromlist=["engine"]).engine
+    engine.dispose()
+    fresh = TestClient(app)
+    fresh.cookies.update(client.cookies)
+    rows = fresh.get("/api/services").json()
+    assert {r["service_ref"] for r in rows} == {first["service_ref"], second["service_ref"]}
+    assert fresh.get(f"/api/services/{first['service_ref']}").json()["messages"]
+
+
+def test_idempotency_replay_and_payload_conflict(client):
+    identify(client)
+    key = str(uuid4())
+    first = create(client, key=key)
+    assert create(client, key=key)["service_ref"] == first["service_ref"]
+    response = post(client, "/api/services", {"content": "different"}, key)
+    assert response.status_code == 409
+    assert len(client.get("/api/services").json()) == 1
+
+
+def test_auth_csrf_scope_role_and_explicit_guest_claim(client):
+    identify(client)
+    guest = create(client)
+    assert (
+        client.post(
+            "/api/services",
+            json={"content": "无校验请求"},
+            headers={"X-CSRF-Token": ""},
+        ).status_code
+        == 403
+    )
+    other = TestClient(app)
+    identify(other, "buyer")
+    ref = guest["service_ref"]
+    assert other.get(f"/api/services/{ref}").status_code == 404
+    assert other.get("/api/staff/services").status_code == 403
+    elevated = post(
+        other,
+        "/api/auth/register",
+        {
+            "email": "bad@example.test",
+            "password": "test-pass-12345",
+            "role": "seller",
+        },
+    )
+    assert elevated.status_code == 422
+    identify(client, "buyer")
+    assert client.get("/api/services").json() == []
+    assert post(client, "/api/account/claim").status_code == 200
+    assert client.get(f"/api/services/{ref}").status_code == 200
+    post(client, "/api/account/logout")
+    assert client.get(f"/api/services/{ref}").status_code == 401
+
+
+def test_takeover_versions_private_notes_and_lease_expiry(client):
+    identify(client)
+    service = create(client)
+    ref = service["service_ref"]
+    staff = TestClient(app)
+    identify(staff, "seller")
+    other = TestClient(app)
+    identify(other, "seller")
+    assert act(client, service, "takeover").status_code == 403
+    service = act(staff, service, "takeover").json()
+    assert act(other, service, "takeover").status_code == 409
+    service = act(staff, service, "note", text="PRIVATE_ONLY").json()
+    assert "PRIVATE_ONLY" in str(service)
+    assert "PRIVATE_ONLY" not in client.get(f"/api/services/{ref}").text
+    reply = {"content": "请确认滤网是否已干燥", "expected_version": service["version"]}
+    assert post(other, f"/api/services/{ref}/messages", reply).status_code == 409
+    sent = post(staff, f"/api/services/{ref}/messages", reply).json()
+    assert sent["messages"][-1]["role"] == "human"
+    assert post(staff, f"/api/services/{ref}/messages", reply).status_code == 409
+    with SessionLocal.begin() as db:
+        s = db.scalar(select(Service).where(Service.service_ref == ref))
+        s.lease_until = now() - timedelta(seconds=1)
+    assert (
+        post(
+            staff,
+            f"/api/services/{ref}/messages",
+            {
+                **reply,
+                "expected_version": sent["version"],
+            },
+        ).status_code
+        == 409
+    )
+
+
+def test_proposal_confirmation_cannot_fabricate_external_completion(client):
+    identify(client)
+    service = create(client)
+    staff = TestClient(app)
+    identify(staff, "seller")
+    service = act(staff, service, "takeover").json()
+    ref = service["service_ref"]
+    service = post(
+        staff,
+        f"/api/services/{ref}/proposals",
+        {
+            "expected_version": service["version"],
+            "kind": "repair",
+            "title": "核实后申请寄修",
+            "detail": "确认购买凭证和故障情况后，由工作人员联系外部维修系统。",
+        },
+    ).json()
+    assert act(client, service, "close").status_code == 409
+    task = service["tasks"][0]
+    service = act(client, service, "confirm", task_id=task["id"]).json()
+    assert service["tasks"][0]["status"] == "waiting_external"
+    assert "TKT-" not in str(service)
+    assert (
+        act(staff, service, "resolve_task", task_id=task["id"], text="随便填个回执").status_code
+        == 409
+    )
+    service = act(client, service, "cancel_task", task_id=task["id"]).json()
+    service = act(client, service, "close").json()
+    assert service["status"] == "closed"
+    assert (
+        post(
+            client,
+            f"/api/services/{ref}/messages",
+            {
+                "content": "closed",
+                "expected_version": service["version"],
+            },
+        ).status_code
+        == 409
+    )
+    assert act(client, service, "rate", rating=5).json()["rating"] == 5
+
+
+def test_real_upload_content_validation_and_download_authorization(client):
+    identify(client)
+    service = create(client)
+    path = f"/api/services/{service['service_ref']}/attachments"
+    bad = client.post(path, files={"file": ("x.png", b"not image", "image/png")})
+    assert bad.status_code == 415
+    content = io.BytesIO()
+    Image.new("RGB", (8, 8), "white").save(content, format="PNG")
+    data = content.getvalue()
+    broken = bytearray(data)
+    broken[-5] ^= 0xFF
+    assert (
+        client.post(path, files={"file": ("corrupt.png", bytes(broken), "image/png")}).status_code
+        == 415
+    )
+    upload_key = str(uuid4())
+    response = client.post(
+        path,
+        files={"file": ("evidence.png", data, "image/png")},
+        headers={"Idempotency-Key": upload_key},
+    )
+    assert response.status_code == 200, response.text
+    attachment = response.json()["attachments"][0]
+    assert client.get(attachment["url"]).content == data
+    other = TestClient(app)
+    identify(other)
+    assert other.get(attachment["url"]).status_code == 404
+    engine = __import__("app.db", fromlist=["engine"]).engine
+    engine.dispose()
+    assert client.get(attachment["url"]).content == data
+    closed = act(client, response.json(), "close")
+    assert closed.status_code == 200
+    replay = client.post(
+        path,
+        files={"file": ("evidence.png", data, "image/png")},
+        headers={"Idempotency-Key": upload_key},
+    )
+    assert replay.status_code == 200
+    assert len(replay.json()["attachments"]) == 1
+
+
+def test_real_retrieval_uses_indexed_text(client):
+    assert tokens("污⽔滤⽹") == tokens("污水滤网")
+    source()
+    response = client.get("/api/resources?q=滤网").json()
+    assert response["passages"][0]["page"] == 1
+    assert "干燥" in response["passages"][0]["content"]
+    assert client.get("/api/resources?q=不存在火星功能").json()["passages"] == []
+    identify(client)
+    service = create(client, "怎么清洁滤网？")
+    assert service["messages"][-1]["citations"][0]["sha256"] == "a" * 64
+
+
+def test_knowledge_gates_real_metrics_and_rollback(client):
+    source()
+    identify(client, "seller")
+    body = {
+        "title": "滤网清洁",
+        "answer": "清洁滤网之后，请等待完全干燥再重新安装。",
+        "conditions": "S1 Pro T2080 日常维护",
+        "source_ids": ["official-manual"],
+    }
+    item = post(client, "/api/staff/knowledge", body).json()
+    path = f"/api/staff/knowledge/{item['id']}"
+    assert (
+        post(
+            client,
+            path,
+            {
+                "action": "publish",
+                "expected_version": item["version"],
+                "reason": "跳过检查",
+            },
+        ).status_code
+        == 409
+    )
+    for action in ["review", "check", "publish"]:
+        response = post(
+            client,
+            path,
+            {
+                "action": action,
+                "expected_version": item["version"],
+                "reason": "已核实来源与适用条件",
+            },
+        )
+        assert response.status_code == 200, response.text
+        item = response.json()
+    assert client.get("/api/staff/metrics").json()["knowledge_published"] == 1
+    assert any(
+        p["id"] == item["id"] for p in client.get("/api/resources?q=滤网").json()["passages"]
+    )
+    post(
+        client,
+        path,
+        {
+            "action": "rollback",
+            "expected_version": item["version"],
+            "reason": "修订适用条件",
+        },
+    )
+    assert client.get("/api/staff/metrics").json()["knowledge_published"] == 0
+    assert all(
+        p["id"] != item["id"] for p in client.get("/api/resources?q=滤网").json()["passages"]
+    )
+
+
+def test_knowledge_privacy_pattern_blocks_publication(client):
+    source()
+    identify(client, "seller")
+    item = post(
+        client,
+        "/api/staff/knowledge",
+        {
+            "title": "含个人信息",
+            "answer": "联系私人邮箱 person@example.com 处理当前问题",
+            "conditions": "S1 Pro T2080",
+            "source_ids": ["official-manual"],
+        },
+    ).json()
+    path = f"/api/staff/knowledge/{item['id']}"
+    item = post(
+        client,
+        path,
+        {
+            "action": "review",
+            "expected_version": item["version"],
+            "reason": "检查隐私门禁",
+        },
+    ).json()
+    assert (
+        post(
+            client,
+            path,
+            {
+                "action": "check",
+                "expected_version": item["version"],
+                "reason": "检查隐私门禁",
+            },
+        ).status_code
+        == 409
+    )
+    item = client.get("/api/staff/knowledge").json()[0]
+    assert item["checks"]["privacy_pattern_check"] is False
+    assert item["state"] == "review"
+
+
+def test_pending_model_job_cannot_reply_after_handoff(client, monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "test-only")
+    monkeypatch.setattr(settings, "llm_model", "test-only")
+    monkeypatch.setattr(settings, "llm_base_url", "http://127.0.0.1:1")
+    monkeypatch.setattr(settings, "llm_timeout", 0.1)
+    identify(client)
+    service = create(client)
+    service = act(client, service, "handoff").json()
+    before = len(service["messages"])
+    assert asyncio.run(run_one())
+    after = client.get(f"/api/services/{service['service_ref']}").json()
+    assert len(after["messages"]) == before
+    with SessionLocal() as db:
+        assert db.scalar(select(Job)).state == "superseded"

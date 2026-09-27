@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-130fcb665ac6c3ffed78",
+  "fetched_at_utc": "2026-09-27T12:14:16.776153+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-do-I-receive-inconsistent-numbers-of-notifications-on-HomeKit-and-eufy-App",
+    "resolved_url": "https://service.eufy.com/article-description/Why-do-I-receive-inconsistent-numbers-of-notifications-on-HomeKit-and-eufy-App",
+    "content_type": "text/html",
+    "source_sha256": "ea4066d56a6bc834ebca8bd00fa098d5b96e65ccf2e20d0299b198db93780ee1",
+    "source_bytes": 289159,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10975",
+    "title": "Why do I receive inconsistent numbers of notifications on HomeKit and eufy App?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">HomeKit and eufy app use different algorithms to detect motion.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufy app on-device motion detection algorithm will detect motions (Human only or All motion) in your home continuously and notify you once the camera detects a motion. The notification quantities will differ due to different detection types.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">HomeKit uses its own algorithm to determine a valid event.</span></span></span></span></span></span></p>",
+    "content_text": "HomeKit and eufy app use different algorithms to detect motion.\nThe eufy app on-device motion detection algorithm will detect motions (Human only or All motion) in your home continuously and notify you once the camera detects a motion. The notification quantities will differ due to different detection types.\nHomeKit uses its own algorithm to determine a valid event.",
+    "view_count": 3809,
+    "like_count": 1,
+    "last_published_at": "2026-07-16 06:43:40",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

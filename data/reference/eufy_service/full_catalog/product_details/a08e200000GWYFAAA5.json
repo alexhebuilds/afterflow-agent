@@ -1,0 +1,64 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000GWYFAAA5",
+  "fetched_at_utc": "2026-09-27T12:11:22.964736+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000GWYFAAA5",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000GWYFAAA5",
+    "content_type": "text/html",
+    "source_sha256": "7bb1fb4cf6abc2ee7653f005438d7d65c3ab2b653055fcc9ac2b3757b6b7acbf",
+    "source_bytes": 254857,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "eufy FamiLock E32",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000bkjmZ&operationContext=CHATTER&contentId=05Te200000uy3Ky",
+    "id": "a08e200000GWYFAAA5"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      }
+    ],
+    "articles": [],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "Integrates seamlessly with Apple Home, Google Home, Alexa, and SmartThings. This allows for multiple unlocking options and easy integration with a range of smart home devices for automation.",
+        "property": "Smart Home Support",
+        "id": "a09e200000R8MDVAA3"
+      },
+      {
+        "value": "With 8 AA batteries, this smart lock runs for up to 8 months. Experience ultimate convenience and peace of mind with our long-lasting power solution. Battery life may vary depending on the frequency of use.",
+        "property": "8-Month Battery Life",
+        "id": "a09e200000R8MGjAAN"
+      },
+      {
+        "value": "The door lock's fingerprint recognition gets more precise every time, so you don't have to try again and again to get in.",
+        "property": "Self-Learning AI",
+        "id": "a09e200000R821uAAB"
+      },
+      {
+        "value": "No bridge required—you can control your Wi-Fi smart lock from anywhere via the eufy app. You can also use the app to control access, get real-time notifications, and view event history.",
+        "property": "Control from Anywhere with Built-In Wi-Fi",
+        "id": "a09e200000R8MQPAA3"
+      },
+      {
+        "value": "Compatible with most standard US and Canadian single‑cylinder deadbolts (not for round or non‑standard faceplates, or mortise locks). Easy DIY installation with no drilling needed for most doors. IP53 waterproof and suitable for use in ‑22℉ to 158℉ (‑30℃ to 70℃) temperatures.",
+        "property": "Easy Installation",
+        "id": "a09e200000R8MYTAA3"
+      }
+    ]
+  }
+}

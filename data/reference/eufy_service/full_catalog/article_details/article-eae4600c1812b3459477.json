@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-eae4600c1812b3459477",
+  "fetched_at_utc": "2026-09-27T12:35:34.273012+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-eufy-Smart-Lock-Touch-Wi-Fi-connect-to-HomeBase",
+    "resolved_url": "https://service.eufy.com/article-description/Can-eufy-Smart-Lock-Touch-Wi-Fi-connect-to-HomeBase",
+    "content_type": "text/html",
+    "source_sha256": "a9f1ed258d622e7da3e3ec362def9d77998f82f3b5f3c25ee42fd3b6025c70f1",
+    "source_bytes": 262051,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10879",
+    "title": "Can eufy Smart Lock Touch & Wi-Fi connect to HomeBase?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No, it can not. It connects to your Wi-Fi network directly.</span></span></span></span></span></span></span></span>",
+    "content_text": "No, it can not. It connects to your Wi-Fi network directly.",
+    "view_count": 6480,
+    "like_count": 2,
+    "last_published_at": "2021-11-08 08:18:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

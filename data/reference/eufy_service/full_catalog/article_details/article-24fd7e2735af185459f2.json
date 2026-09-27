@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-24fd7e2735af185459f2",
+  "fetched_at_utc": "2026-09-27T12:15:25.648497+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-many-cameras-and-sensors-can-one-HomeBase-3-support",
+    "resolved_url": "https://service.eufy.com/article-description/How-many-cameras-and-sensors-can-one-HomeBase-3-support",
+    "content_type": "text/html",
+    "source_sha256": "d7646af8048c065e0db9cc6bcbfd64dea153239d9ab18f5ce33d247a8a6b015c",
+    "source_bytes": 278773,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1332",
+    "title": "How many cameras and sensors can one HomeBase 3 support?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that one HomeBase 3 can connect to the following devices at the same time:</span></span></span></span></span></span></p>\n\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Up to 8 wired devices (A maximum of 4 wired devices that support the continuous recording function can enable 24/7 recording) or a combination of up to 16 battery-powered/wired devices.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Up to 34 sensors.</span></span></span></span></span></span></li></ol>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "Please note that one HomeBase 3 can connect to the following devices at the same time:\nUp to 8 wired devices (A maximum of 4 wired devices that support the continuous recording function can enable 24/7 recording) or a combination of up to 16 battery-powered/wired devices.\nUp to 34 sensors.\nIf you have any other questions, please don't hesitate to contact us for further assistance.",
+    "view_count": 9224,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

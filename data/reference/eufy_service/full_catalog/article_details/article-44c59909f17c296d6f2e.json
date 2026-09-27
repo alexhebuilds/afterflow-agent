@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-44c59909f17c296d6f2e",
+  "fetched_at_utc": "2026-09-27T12:18:23.774724+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Where-should-I-use-RoboVac-1617365033328",
+    "resolved_url": "https://service.eufy.com/article-description/Where-should-I-use-RoboVac-1617365033328",
+    "content_type": "text/html",
+    "source_sha256": "7eab5e70588039a4b8dbd0d4492c444ddf1f956f4403e71c2ec7dd2a9ddabf03",
+    "source_bytes": 296875,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2112",
+    "title": "Where should I use RoboVac?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. Use only indoors and on dry surfaces.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. For optimum performance. It is not recommended to use RoboVac on thick (total thickness over 26 mm /1.02 in) or plush carpets.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">3. Do not use it on very dark-colored floors.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">4. Do not leave trailing cables as RoboVac may become entangled in them.</span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">5. Do not use it on the carpets that have tassels, as the tassels may entangle RoboVac.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "1. Use only indoors and on dry surfaces.\n2. For optimum performance. It is not recommended to use RoboVac on thick (total thickness over 26 mm /1.02 in) or plush carpets.\n3. Do not use it on very dark-colored floors.\n4. Do not leave trailing cables as RoboVac may become entangled in them.\n5. Do not use it on the carpets that have tassels, as the tassels may entangle RoboVac.",
+    "view_count": 1213,
+    "like_count": 1,
+    "last_published_at": "2022-12-29 06:45:30",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-fd488ef7f15f0a3c0f43",
+  "fetched_at_utc": "2026-09-27T12:37:23.704651+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-much-noise-does-HomeVac-H11-make",
+    "resolved_url": "https://service.eufy.com/article-description/How-much-noise-does-HomeVac-H11-make",
+    "content_type": "text/html",
+    "source_sha256": "0a7856b244485bd3964c9e35957fd532d25ad7f85b891fc5cb4eceaa49472e93",
+    "source_bytes": 266578,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11378",
+    "title": "How much noise does HomeVac H11/H11 Pure make?",
+    "content_html": "<p style=\"line-height: 1.38;background-color: #ffffff;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It is about 71dB when fully charged.</span></span></span></span></span></span></span></p>",
+    "content_text": "It is about 71dB when fully charged.",
+    "view_count": 973,
+    "like_count": 1,
+    "last_published_at": "2022-04-08 06:31:28",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

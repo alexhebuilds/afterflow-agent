@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-821f9161588f3e3da900",
+  "fetched_at_utc": "2026-09-27T12:24:04.945780+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-can-I-remote-access-the-eufy-system-on-HomeKit",
+    "resolved_url": "https://service.eufy.com/article-description/How-can-I-remote-access-the-eufy-system-on-HomeKit",
+    "content_type": "text/html",
+    "source_sha256": "189a219a6c0846ab4c032650786232d76d0210370a6a030ede9dec38c13f2903",
+    "source_bytes": 288471,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10964",
+    "title": "How can I remote access the eufy system on HomeKit?",
+    "content_html": "<p><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Remote HomeKit access requires you to have a home hub set up on iPad, HomePod, or Apple TV. For how to set up a home hub, please learn more from the Apple support article </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.apple.com/en-us/HT207057\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">https://support.apple.com/en-us/HT207057</span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>",
+    "content_text": "Remote HomeKit access requires you to have a home hub set up on iPad, HomePod, or Apple TV. For how to set up a home hub, please learn more from the Apple support article https://support.apple.com/en-us/HT207057.",
+    "view_count": 9819,
+    "like_count": 1,
+    "last_published_at": "2026-07-16 06:39:28",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

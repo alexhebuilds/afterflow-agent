@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-599fa5a8dc521d3f491c",
+  "fetched_at_utc": "2026-09-27T12:20:21.907021+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-turn-on-my-eufy-Garage-Control-Cam-in-the-eufy-app",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-turn-on-my-eufy-Garage-Control-Cam-in-the-eufy-app",
+    "content_type": "text/html",
+    "source_sha256": "606510b98578052a70578937bca2fe8eb3c73a6815d40664b420d9f5320033c1",
+    "source_bytes": 260325,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3449",
+    "title": "How do I turn on my eufy Garage-Control Cam in the eufy app?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">You can turn on the eufy Garage-Control Cam in the eufy app by going to the Devices Tab Page &gt; Garage-Control Cam &gt; the &quot;…&quot; Icon &gt; Gear Icon &gt; Settings.</span></span></span></span></span></span></span></p>\n<p style=\"line-height: 1.38;text-align: center;\"><br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 347px;\"><span style=\"height: 204px;\"><img src=\"https://lh4.googleusercontent.com/m-ceINjwKjOC7A5XLQ1W9NiERkXhsQ7iAhroyDdi81V16-7Dirgi4EKPLBA2hWQ2xpftwlOQSySUqcdwByjfGUn81AbocF8rfDCj9b22sG6oo0TZK4QSj7H032OulD2dnvxXOfDwfCnGMMjtNN096xbO3azG90ZVipNSLOSbHOgwjusG20bZ65vFMQ463Q\" width=\"347\" height=\"204\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n<p><br><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions regarding the eufy Garage-Control Cam, </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">please contact </span></span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #3c4043;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "You can turn on the eufy Garage-Control Cam in the eufy app by going to the Devices Tab Page > Garage-Control Cam > the \"…\" Icon > Gear Icon > Settings.\nIf there are any other questions regarding the eufy Garage-Control Cam, please contact us for assistance.",
+    "view_count": 1247,
+    "like_count": 1,
+    "last_published_at": "2026-08-17 06:59:07",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

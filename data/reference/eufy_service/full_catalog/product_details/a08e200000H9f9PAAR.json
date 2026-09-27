@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "product_id": "a08e200000H9f9PAAR",
+  "fetched_at_utc": "2026-09-27T12:11:24.416738+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a08e200000H9f9PAAR",
+    "resolved_url": "https://service.eufy.com/product-description/a08e200000H9f9PAAR",
+    "content_type": "text/html",
+    "source_sha256": "c9066d3112b5338663ff1eed3402579ddfb61697ab47438b10886ee56cc42199",
+    "source_bytes": 253175,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Doorbell Chime2",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000JB0mX&operationContext=CHATTER&contentId=05Te200000SuY8Z",
+    "id": "a08e200000H9f9PAAR"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-601a54fd3679fcf33f2f",
+        "resource_type": "download",
+        "title": "【T8026】【Doorbell Chime】EU Declaration",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000035390/en_US/000035390.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-05-19 07:48:16",
+        "last_published_at": null,
+        "view_count": 116
+      }
+    ],
+    "articles": [],
+    "videos": [],
+    "notices": [],
+    "parameters": [
+      {
+        "value": "Comes with 10 different ringtones and adjustable volume; supports Do Not Disturb mode and scheduled ringing times.",
+        "property": "Multiple Ringtone Options",
+        "id": "a09e200000FbAfmAAF"
+      },
+      {
+        "value": "Equipped with dual-band Wi-Fi 6 for faster notifications and more reliable connections.",
+        "property": "Stable Connectivity",
+        "id": "a09e200000FbASwAAN"
+      },
+      {
+        "value": "Features Bluetooth network configuration; no QR code required—just press SYNC for quick pairing.",
+        "property": "Easy Setup",
+        "id": "a09e200000FbM5nAAF"
+      },
+      {
+        "value": "High-performance speaker outputs up to 80dB; connect over 8 doorbells and assign unique tones to each.",
+        "property": "Powerful Sound & Multi-Doorbell Support",
+        "id": "a09e200000FbGy4AAF"
+      }
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-da26b77becf8bcc17aa4",
+  "fetched_at_utc": "2026-09-27T12:33:58.604247+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-delete-your-EufyHome-account",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-delete-your-EufyHome-account",
+    "content_type": "text/html",
+    "source_sha256": "395bb2379b38c8d1b37287fa54fa7df39f4933253dc150d070ccc4ae16add032",
+    "source_bytes": 296438,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1202",
+    "title": "How to delete your eufy Clean account?",
+    "content_html": "<span style=\"font-size: 16px;\">Here are the instructions on how to delete your account/data:</span><br><br><span style=\"font-size: 16px;text-align: center;\">1. Click the top-left icon to open the side menu.</span><br><span style=\"font-size: 16px;\">2. Click &quot;View Account&quot; to enter the account settings.</span>\n<div style=\"text-align: center;\"> </div>\n\n<div style=\"text-align: center;\"><img alt=\"image.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0J1000000PQiz&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RDJM\" style=\"text-align: center;width: 200px;height: 431px;\"></img><img alt=\"image.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0J1000000PQiz&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RDJR\" style=\"width: 200px;height: 431px;\"></img></div>\n\n<div><br><span style=\"font-size: 16px;\">3. Click &quot;Delete Account&quot;<br>4. Please read the message carefully before clicking &quot;Delete&quot;.</span></div>\n\n<div style=\"text-align: center;\"><img alt=\"image.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0J1000000PQiz&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RDJW\" style=\"width: 200px;height: 431px;\"></img><img alt=\"image.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0J1000000PQiz&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RDJb\" style=\"width: 200px;height: 431px;\"></img></div>\n<br><span style=\"font-size: 16px;\">5. If you select &quot;Yes&quot;, then:</span>\n\n<ul><li><span style=\"font-size: 16px;\">Your account information will be deleted immediately. </span></li><li><span style=\"font-size: 16px;\">All devices which are connected to this account will be disconnected and reset. </span></li><li><span style=\"font-size: 16px;\">All devices&#39; information will be deleted from the server immediately. </span></li><li><span style=\"font-size: 16px;\">If subscribed to eufy&#39;s newsletter, you will be unsubscribed.</span></li></ul>\n<br><span style=\"font-size: 16px;\">6. After the account is deleted, you will not be able to reactivate, restore any data, or regain access. If you want to use eufy Clean again, you need to create a new account.</span>\n\n<div style=\"text-align: center;\"><img alt=\"image.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka0J1000000PQiz&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RDJg\" style=\"width: 214px;height: 464px;\"></img></div>\n<br> ",
+    "content_text": "Here are the instructions on how to delete your account/data:\n1. Click the top-left icon to open the side menu.\n2. Click \"View Account\" to enter the account settings.\n3. Click \"Delete Account\"\n4. Please read the message carefully before clicking \"Delete\".\n5. If you select \"Yes\", then:\nYour account information will be deleted immediately.\nAll devices which are connected to this account will be disconnected and reset.\nAll devices' information will be deleted from the server immediately.\nIf subscribed to eufy's newsletter, you will be unsubscribed.\n6. After the account is deleted, you will not be able to reactivate, restore any data, or regain access. If you want to use eufy Clean again, you need to create a new account.",
+    "view_count": 41861,
+    "like_count": 2,
+    "last_published_at": "2024-10-08 07:16:31",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

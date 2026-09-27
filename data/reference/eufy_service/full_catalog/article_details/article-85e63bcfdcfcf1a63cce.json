@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-85e63bcfdcfcf1a63cce",
+  "fetched_at_utc": "2026-09-27T12:24:22.747236+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufyCam-S3-Pro-does-not-emit-a-beeping-sound-when-the-SYNC-button-is-pressed",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufyCam-S3-Pro-does-not-emit-a-beeping-sound-when-the-SYNC-button-is-pressed",
+    "content_type": "text/html",
+    "source_sha256": "3a320cb11de3151f8f3e8f51ab746a613c24b763d4fb566ea5f7d6a15ea0b9bf",
+    "source_bytes": 279245,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1356",
+    "title": "What should I do if my eufyCam S3 Pro does not emit a beeping sound when the SYNC button is pressed?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If your eufyCam S3 Pro does not emit a beeping sound when the SYNC button is pressed, please try the following troubleshooting steps to solve the issue:</span></span></span></span></span></span></p>\n\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Press and hold the SYNC button for at least two seconds.</span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If the camera still does not emit a beeping sound after pressing and holding the SYNC button for at least two seconds, try charging the camera for 10 minutes and then try again.</span></span></span></span></span></span></li></ol>\n<br><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions regarding the eufyCam S3 Pro, please don&#39;t hesitate to contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span>",
+    "content_text": "If your eufyCam S3 Pro does not emit a beeping sound when the SYNC button is pressed, please try the following troubleshooting steps to solve the issue:\nPress and hold the SYNC button for at least two seconds.\nIf the camera still does not emit a beeping sound after pressing and holding the SYNC button for at least two seconds, try charging the camera for 10 minutes and then try again.\nIf you have any other questions regarding the eufyCam S3 Pro, please don't hesitate to contact us for further assistance.",
+    "view_count": 2839,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:31:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

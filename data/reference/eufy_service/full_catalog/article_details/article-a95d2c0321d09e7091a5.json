@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-a95d2c0321d09e7091a5",
+  "fetched_at_utc": "2026-09-27T12:27:47.986221+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-weight-range-of-this-scale-1618458382810",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-weight-range-of-this-scale-1618458382810",
+    "content_type": "text/html",
+    "source_sha256": "b9422dcac221bafe5dcbf12caf48c17fa2a2a6cddae48e8d7a494e4e8c1413b2",
+    "source_bytes": 273782,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11265",
+    "title": "What is the weight range of this scale?",
+    "content_html": "<span style=\"font-size: 16px;\">The weight range is from 11-397lbs / 5-180kg.</span>",
+    "content_text": "The weight range is from 11-397lbs / 5-180kg.",
+    "view_count": 2628,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 02:27:52",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

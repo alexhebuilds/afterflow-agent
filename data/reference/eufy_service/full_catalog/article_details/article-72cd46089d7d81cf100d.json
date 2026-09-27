@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-72cd46089d7d81cf100d",
+  "fetched_at_utc": "2026-09-27T12:22:47.506420+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-my-eufy-Smoke-Listener-fail-to-sound-an-alarm-when-there-is-smoke-in-the-house",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-my-eufy-Smoke-Listener-fail-to-sound-an-alarm-when-there-is-smoke-in-the-house",
+    "content_type": "text/html",
+    "source_sha256": "56cdb63c2bed340b79c0152a4b190fd15f577b977e4a1244c18269692c573d3b",
+    "source_bytes": 259227,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3076",
+    "title": "Why does my eufy Smoke Listener fail to sound an alarm when there is smoke in the house?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please note that while eufy Smoke Listener is capable of detecting audible alarm sound from smoke detectors, it is not designed to detect smoke.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Note: Please make sure that you already have a working smoke detector in your home that is capable of sounding an alarm when there is smoke.</span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any other questions, please don&#39;t hesitate to reach out to </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></p>",
+    "content_text": "Please note that while eufy Smoke Listener is capable of detecting audible alarm sound from smoke detectors, it is not designed to detect smoke.\nNote: Please make sure that you already have a working smoke detector in your home that is capable of sounding an alarm when there is smoke.\nIf you have any other questions, please don't hesitate to reach out to us for further assistance.",
+    "view_count": 3621,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:30:04",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

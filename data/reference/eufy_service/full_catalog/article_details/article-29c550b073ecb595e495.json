@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-29c550b073ecb595e495",
+  "fetched_at_utc": "2026-09-27T12:15:47.937892+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/About-Privacy-Zones",
+    "resolved_url": "https://service.eufy.com/article-description/About-Privacy-Zones",
+    "content_type": "text/html",
+    "source_sha256": "35e05900146adce017c0c90d7f5f911a355a2eb51cb24490f140a66d136a61c9",
+    "source_bytes": 286145,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3193",
+    "title": "About Privacy Zones",
+    "content_html": "<span style=\"font-size: 16px;\">1. You can add up to two privacy zones for one camera or doorbell.<br><br>2. The privacy zones will be black in color and square.<br><br>3. Please note that when you enable the privacy zones feature, activity in the privacy zones may not be avoided completely to be recorded.</span>",
+    "content_text": "1. You can add up to two privacy zones for one camera or doorbell.\n2. The privacy zones will be black in color and square.\n3. Please note that when you enable the privacy zones feature, activity in the privacy zones may not be avoided completely to be recorded.",
+    "view_count": 51,
+    "like_count": 1,
+    "last_published_at": "2023-02-08 01:35:02",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7d86b48acdec123e6c4b",
+  "fetched_at_utc": "2026-09-27T12:23:40.299645+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station",
+    "content_type": "text/html",
+    "source_sha256": "3f3d436f5dfb2ccbbd100ccc54c2691e0fcdd97df2838b684fef1c2d6fef812b",
+    "source_bytes": 285265,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1166",
+    "title": "What should I do if my 3-in-1 E20 robot vacuum stops working after leaving the base station?",
+    "content_html": "",
+    "content_text": "",
+    "view_count": 699,
+    "like_count": 1,
+    "last_published_at": "2025-04-30 06:55:44",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

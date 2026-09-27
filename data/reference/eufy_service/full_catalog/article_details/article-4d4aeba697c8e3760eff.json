@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4d4aeba697c8e3760eff",
+  "fetched_at_utc": "2026-09-27T12:19:11.971445+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-HomeVac-S11-come-with-wall-mount",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-HomeVac-S11-come-with-wall-mount",
+    "content_type": "text/html",
+    "source_sha256": "c7a968dafcabfc764df4a0a62b38aaf27f4483395f3b0166e44a42a685eaf45b",
+    "source_bytes": 267674,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11333",
+    "title": "Does the HomeVac S11 come with wall mount?",
+    "content_html": "Yes, the wall mount base is in the package box.",
+    "content_text": "Yes, the wall mount base is in the package box.",
+    "view_count": 1147,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:30:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

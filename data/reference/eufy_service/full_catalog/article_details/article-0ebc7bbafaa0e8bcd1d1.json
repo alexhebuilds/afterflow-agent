@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0ebc7bbafaa0e8bcd1d1",
+  "fetched_at_utc": "2026-09-27T12:13:54.448935+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-clean-long-carpet",
+    "resolved_url": "https://service.eufy.com/article-description/Can-HomeVac-S11-clean-long-carpet",
+    "content_type": "text/html",
+    "source_sha256": "5518444168bcffc1c8fcdb66abb7e7835d66e94f0650cf1912d5d0199a4c4c89",
+    "source_bytes": 268570,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11336",
+    "title": "Can HomeVac S11 clean long carpet?",
+    "content_html": "<span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: Arial;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. The vacuum cleaner is suitable for cleaning short-lengthed carpets. The resistance of long-lengthed carpets is too large. To protect the floor brush, it will stop rotating.</span></span></span></span></span></span></span>",
+    "content_text": "No. The vacuum cleaner is suitable for cleaning short-lengthed carpets. The resistance of long-lengthed carpets is too large. To protect the floor brush, it will stop rotating.",
+    "view_count": 1021,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 03:06:31",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

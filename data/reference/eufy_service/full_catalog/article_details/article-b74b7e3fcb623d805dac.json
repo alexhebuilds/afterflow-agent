@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-b74b7e3fcb623d805dac",
+  "fetched_at_utc": "2026-09-27T12:29:05.298533+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-add-a-cleaning-solution-into-the-water-tank-on-eufy-RoboVac-for-Hybrid-Model-only",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-add-a-cleaning-solution-into-the-water-tank-on-eufy-RoboVac-for-Hybrid-Model-only",
+    "content_type": "text/html",
+    "source_sha256": "cfd8f778f068b8609b1164f4119f43848985023027b1f732ca7a00d67453d3b6",
+    "source_bytes": 292525,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3030",
+    "title": "Can I add a cleaning solution into the water tank on eufy RoboVac? (for Hybrid Model only)?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\">Currently, we have these machines (RoboVac G10 Hybrid, G20 Hybrid, G30 Hybrid, L70 Hybrid, X8 Hybrid, L35 Hybrid, L35 Hybrid+, LR30 Hybrid, LR30 Hybrid+, G40 Hybrid, and G40 Hybrid+) that have the 2-in-1 Vacuum and Mop function (could install a water tank on the machine).<br><br>Apart from L70 Hybrid, L35 Hybrid, L35 Hybrid+, LR30 Hybrid, and LR30 Hybrid+, you can add eufy floor cleaner solution (<u><a href=\"https://us.eufylife.com/products/t2943101\" target=\"_blank\">US product link</a></u> /<u><a href=\"https://uk.eufylife.com/products/t2943101\" target=\"_blank\">UK product link</a></u>)to the water tank to mop the floor. Please <strong>avoid using a non-</strong><strong>eufy</strong><strong> floor cleaner solution. </strong></span></p>",
+    "content_text": "Currently, we have these machines (RoboVac G10 Hybrid, G20 Hybrid, G30 Hybrid, L70 Hybrid, X8 Hybrid, L35 Hybrid, L35 Hybrid+, LR30 Hybrid, LR30 Hybrid+, G40 Hybrid, and G40 Hybrid+) that have the 2-in-1 Vacuum and Mop function (could install a water tank on the machine).\nApart from L70 Hybrid, L35 Hybrid, L35 Hybrid+, LR30 Hybrid, and LR30 Hybrid+, you can add eufy floor cleaner solution (US product link /UK product link)to the water tank to mop the floor. Please avoid using a non-eufy floor cleaner solution.",
+    "view_count": 20670,
+    "like_count": 7,
+    "last_published_at": "2022-12-29 07:25:01",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

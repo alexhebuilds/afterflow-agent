@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-80c39b8ca01cdfda1429",
+  "fetched_at_utc": "2026-09-27T12:23:56.743757+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-is-the-waterproof-rating-for-the-E15-and-E18-Robot-Lawn-Mowers-What-is-the-noise-level-of-the-E15-and-E18-Robot-Lawn-Mowers-during-their-operation",
+    "resolved_url": "https://service.eufy.com/article-description/What-is-the-waterproof-rating-for-the-E15-and-E18-Robot-Lawn-Mowers-What-is-the-noise-level-of-the-E15-and-E18-Robot-Lawn-Mowers-during-their-operation",
+    "content_type": "text/html",
+    "source_sha256": "d3d4bfeb908a6c2008f9e4f36427542a96b15b523f79f77622bf245a971716bf",
+    "source_bytes": 271714,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "866",
+    "title": "What is the waterproof rating for the E15 and E18 Robot Lawn Mowers? What is the noise level of the E15 and E18 Robot Lawn Mowers during their operation?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The E15 and E18 Robot Lawn Mowers feature a waterproof rating of IPX6 and emit an operating noise level of 54 dB. Perfect for homeowners seeking convenience, the E15 and E18 Robot Lawn Mowers combine efficiency, durability, and quiet design to deliver a pristine lawn!</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the E15 or E18 Robot Lawn Mower, please contact</span></strong><a style=\"text-decoration: none;\" href=\"https://support.eufy.com/s/emailcontactus\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\"> us</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "The E15 and E18 Robot Lawn Mowers feature a waterproof rating of IPX6 and emit an operating noise level of 54 dB. Perfect for homeowners seeking convenience, the E15 and E18 Robot Lawn Mowers combine efficiency, durability, and quiet design to deliver a pristine lawn!\nIf you have any other questions about the E15 or E18 Robot Lawn Mower, please contact us for further assistance.",
+    "view_count": 1705,
+    "like_count": 1,
+    "last_published_at": "2025-04-08 08:32:49",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-d3c03b39626cf31bf23f",
+  "fetched_at_utc": "2026-09-27T12:31:27.576309+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Where-is-the-QR-code-of-Smart-Safe",
+    "resolved_url": "https://service.eufy.com/article-description/Where-is-the-QR-code-of-Smart-Safe",
+    "content_type": "text/html",
+    "source_sha256": "b501cd750cf8b66d7f6957cb8f3081fb8afbd940eaac28a4fe4dc725fac64c5d",
+    "source_bytes": 264280,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3605",
+    "title": "Where is the QR code of Smart Safe?",
+    "content_html": "<p style=\"line-height: 2.16;background-color: #ffffff;padding: 3.75pt 0pt 3.75pt 0pt;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The Smart Safe’s QR code can be found on the back of the device.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 2.16;background-color: rgb(255, 255, 255);padding: 3.75pt 0pt;text-align: center;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"><span style=\"border: none;\"><span style=\"display: inline-block;\"><span style=\"overflow: hidden;\"><span style=\"width: 339px;\"><span style=\"height: 270px;\"><img height=\"270\" src=\"https://lh3.googleusercontent.com/cVVGL0lwY2K5m3GW46xOnfPZJTSOM9Gzdzj6ipwsFwIyPhWOSFIKgMqMh9mD36hV8fsxfxufRLuB16cKV83XgPQCw6n5gfSSZBCHH4AvLF60X-52F46Kx2MuZJt5wNoJnODp2r5jQ3Isw63Wt6odtDQovu3lt7pSxHb-ZOdR5entAzUGY5WUPlX-gXptEQ\" width=\"339\"></img></span></span></span></span></span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.38;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there is any question about the Smart Safe, please contact</span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #434343;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for further assistance.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "The Smart Safe’s QR code can be found on the back of the device.\nIf there is any question about the Smart Safe, please contact us for further assistance.",
+    "view_count": 1371,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:03:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

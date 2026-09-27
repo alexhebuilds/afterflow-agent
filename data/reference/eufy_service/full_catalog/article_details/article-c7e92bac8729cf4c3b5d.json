@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-c7e92bac8729cf4c3b5d",
+  "fetched_at_utc": "2026-09-27T12:30:29.291302+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Do-I-need-to-use-a-SIM-card-with-the-4G-Starlight-Camera",
+    "resolved_url": "https://service.eufy.com/article-description/Do-I-need-to-use-a-SIM-card-with-the-4G-Starlight-Camera",
+    "content_type": "text/html",
+    "source_sha256": "6d45b60f27eac126fef7ba6722d7295d07998447f1e8b333bb4b19026124a675",
+    "source_bytes": 265863,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3983",
+    "title": "Do I need to use a SIM card with the 4G Starlight Camera?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes, a SIM card is needed to work with the 4G Starlight Camera. There should be an EIOT Club SIM card that comes with the camera (except the T8152 4G Starlight camera).<br><br>For the T8152 4G Starlight camera, please prepare </span></span></span><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">a </span></span></span><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">4G Nano SIM card </span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">of these frequency bands yourself: </span></span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/4G-Starlight-Camera-SIM-Card-Guide\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">4G Starlight Camera SIM Card Guide</span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions about the 4G Starlight Camera, </span></span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></p>",
+    "content_text": "Yes, a SIM card is needed to work with the 4G Starlight Camera. There should be an EIOT Club SIM card that comes with the camera (except the T8152 4G Starlight camera).\nFor the T8152 4G Starlight camera, please prepare a 4G Nano SIM card of these frequency bands yourself: 4G Starlight Camera SIM Card Guide.\nIf there are any other questions about the 4G Starlight Camera, please contact us for further assistance.",
+    "view_count": 8938,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:05",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

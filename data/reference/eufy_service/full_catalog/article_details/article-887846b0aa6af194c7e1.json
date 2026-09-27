@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-887846b0aa6af194c7e1",
+  "fetched_at_utc": "2026-09-27T12:24:34.699627+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-the-HomeBase-3-connect-to-the-Wi-Fi-without-an-Ethernet-cable",
+    "resolved_url": "https://service.eufy.com/article-description/Can-the-HomeBase-3-connect-to-the-Wi-Fi-without-an-Ethernet-cable",
+    "content_type": "text/html",
+    "source_sha256": "2c59e4583c274d8c9b727c8d1327922e3df66562d0071172e424718ba3f76543",
+    "source_bytes": 287254,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "2543",
+    "title": "Can the HomeBase 3 connect to the Wi-Fi without an Ethernet cable?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes, the HomeBase 3 can support wireless Wi-Fi Connection now. To make it, please check the following information:<br><br>- make sure the HomeBase is on the version v3.1.5.1 or above (HomeBase Settings&gt; General&gt; About Device&gt; Check for firmware update)<br><br>- Find the Wi-Fi Connection option (HomeBase Settings&gt; General&gt; About Device&gt;Connection&gt;Wi-Fi Setup)</span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;background-color: #ffffff;padding: 3.75pt 0pt 3.75pt 0pt;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions, please contact</span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Yes, the HomeBase 3 can support wireless Wi-Fi Connection now. To make it, please check the following information:\n- make sure the HomeBase is on the version v3.1.5.1 or above (HomeBase Settings> General> About Device> Check for firmware update)\n- Find the Wi-Fi Connection option (HomeBase Settings> General> About Device>Connection>Wi-Fi Setup)\nIf you have any further questions, please contact us for assistance.",
+    "view_count": 48456,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 10:05:39",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

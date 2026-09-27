@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-3ef4ba73834a4409affd",
+  "fetched_at_utc": "2026-09-27T12:17:55.579737+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-What-to-Do-If-Smart-Lock-Fails-to-Add-to-the-Matter-Certified-Ecosystem",
+    "resolved_url": "https://service.eufy.com/article-description/Smart-Lock-C34-E30-What-to-Do-If-Smart-Lock-Fails-to-Add-to-the-Matter-Certified-Ecosystem",
+    "content_type": "text/html",
+    "source_sha256": "3843b7110a978eb0b7d1cd499695a806827e8b99f934796fd579883abcf16800",
+    "source_bytes": 265668,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1581",
+    "title": "Smart Lock C34/E30: What to Do If Smart Lock Fails to Add to the Matter-Certified Ecosystem?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you&#39;re experiencing issues adding your Smart Lock C34/E30 to the Matter-certified ecosystem, please follow these troubleshooting steps to ensure proper setup:</span></p>\n<ol style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;\">Verify Matter Hub Setup</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Ensure that a Matter-certified hub has already been added to the third-party app you are using.</span></p>\n<ol start=\"2\" style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;\">Check Network Connection</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Make sure both the Smart Lock C34/E30 and the Matter hub are connected to the same local area network (LAN).</span></p>\n<ol start=\"3\" style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;\">Assign to the Correct Home</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Confirm that the Smart Lock is being added to the same Home as the Matter hub within the app.</span></p>\n<ol start=\"4\" style=\"margin-bottom: 0px;padding-inline-start: 48px;\"><li style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;font-weight: bold;\">\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;\">Confirm Device Compatibility</span></strong></p>\n</li></ol>\n<p style=\"line-height: 1.8;margin-top: 0pt;padding-left: 48px;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Use an iPhone or iPad running iOS/iPadOS 16.1 or later, as earlier versions do not support Matter integration.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions regarding the Smart Lock C34/E30, please don&#39;t hesitate to contact us for assistance.</span></strong></p>",
+    "content_text": "If you're experiencing issues adding your Smart Lock C34/E30 to the Matter-certified ecosystem, please follow these troubleshooting steps to ensure proper setup:\nVerify Matter Hub Setup\nEnsure that a Matter-certified hub has already been added to the third-party app you are using.\nCheck Network Connection\nMake sure both the Smart Lock C34/E30 and the Matter hub are connected to the same local area network (LAN).\nAssign to the Correct Home\nConfirm that the Smart Lock is being added to the same Home as the Matter hub within the app.\nConfirm Device Compatibility\nUse an iPhone or iPad running iOS/iPadOS 16.1 or later, as earlier versions do not support Matter integration.\nIf you have any other questions regarding the Smart Lock C34/E30, please don't hesitate to contact us for assistance.",
+    "view_count": 874,
+    "like_count": 1,
+    "last_published_at": "2025-10-10 07:57:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

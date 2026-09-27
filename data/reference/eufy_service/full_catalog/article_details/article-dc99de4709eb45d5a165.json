@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-dc99de4709eb45d5a165",
+  "fetched_at_utc": "2026-09-27T12:34:01.052509+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-the-Alexa-Google-Home-smart-speaker-to-announce-someone-s-approaching",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-the-Alexa-Google-Home-smart-speaker-to-announce-someone-s-approaching",
+    "content_type": "text/html",
+    "source_sha256": "bd6667e32cb6f18a17a25920e2bcee8c1c85895a8fe098bde8719bc941907546",
+    "source_bytes": 290101,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4422",
+    "title": "Can I use the Alexa smart speaker to announce someone's approaching?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">When pressed the doorbell, Alexa devices will sound and announced a voice “<strong>someone is at the doorbell</strong>”.</span></span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Learn how to set it up, please refer to </span></span></span></span></span></span></span><a href=\"https://service.eufy.com/article-description/Using-Amazon-Alexa-for-eufy-Devices\" target=\"_blank\" rel=\"noopener\">Using Amazon Alexa for eufy Devices</a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">.</span></span></span></span></span></span></span></span></p>",
+    "content_text": "When pressed the doorbell, Alexa devices will sound and announced a voice “someone is at the doorbell”.\nLearn how to set it up, please refer to Using Amazon Alexa for eufy Devices.",
+    "view_count": 4053,
+    "like_count": 1,
+    "last_published_at": "2026-08-14 03:57:45",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

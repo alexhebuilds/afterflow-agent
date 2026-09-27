@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7834541aeb2127e4e67d",
+  "fetched_at_utc": "2026-09-27T12:23:14.755160+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-do-I-need-to-wait-for-a-while-after-scanning-the-QR-code-on-eufy-C210-Smart-Lock",
+    "resolved_url": "https://service.eufy.com/article-description/Why-do-I-need-to-wait-for-a-while-after-scanning-the-QR-code-on-eufy-C210-Smart-Lock",
+    "content_type": "text/html",
+    "source_sha256": "82bbc99c64277fe6e0c9d480ffc868ac3a61d3f0189977342cf99f87604aa5cf",
+    "source_bytes": 261811,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3396",
+    "title": "Why do I need to wait for a while after scanning the QR code on eufy C210 Smart Lock?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The time it takes for the eufy app to process after you have scanned the QR code on your eufy C210 Smart Lock primarily depends on the signal strength of your WiFi network.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The reason behind it is the device’s serial number and Mac address are securely stored on eufy server, and the eufy app has to connect to eufy server in order to validate both the serial number and Mac address of your eufy C210 Smart Lock.</span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy C210 Smart Lock, please contact </span></span></span></span></span></span><a style=\"text-decoration: none;\" href=\"https://support.eufylife.com/s/contact-us\" target=\"_blank\" rel=\"noopener\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"-webkit-text-decoration-skip: none;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></span></a><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></p>",
+    "content_text": "The time it takes for the eufy app to process after you have scanned the QR code on your eufy C210 Smart Lock primarily depends on the signal strength of your WiFi network.\nThe reason behind it is the device’s serial number and Mac address are securely stored on eufy server, and the eufy app has to connect to eufy server in order to validate both the serial number and Mac address of your eufy C210 Smart Lock.\nIf you have any further questions regarding eufy C210 Smart Lock, please contact us for assistance.",
+    "view_count": 1114,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 02:04:19",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

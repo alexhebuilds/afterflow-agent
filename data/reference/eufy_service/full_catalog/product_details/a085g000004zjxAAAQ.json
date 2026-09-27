@@ -1,0 +1,3072 @@
+{
+  "schema_version": 2,
+  "product_id": "a085g000004zjxAAAQ",
+  "fetched_at_utc": "2026-09-27T12:08:40.645770+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/product-description/a085g000004zjxAAAQ",
+    "resolved_url": "https://service.eufy.com/product-description/a085g000004zjxAAAQ",
+    "content_type": "text/html",
+    "source_sha256": "65d374791e58a94bce9464c8ec30f364735f7494f1df3e2931fdf60569b2888e",
+    "source_bytes": 359734,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "detail_product": {
+    "name": "Smart Lock C210",
+    "picture1": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000CPz4r&operationContext=CHATTER&contentId=05T5g00000e7yey",
+    "id": "a085g000004zjxAAAQ"
+  },
+  "breadcrumb_path": {},
+  "support": {
+    "downloads": [
+      {
+        "resource_id": "download-60df35c05aac71a8d890",
+        "resource_type": "download",
+        "title": "Smart_Lock_E110/C210_QSG (T8502)",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000011256/en_US/000011256.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-02-05 06:05:43",
+        "last_published_at": null,
+        "view_count": 3155
+      },
+      {
+        "resource_id": "download-7fd421ec5b7f15deb527",
+        "resource_type": "download",
+        "title": "Anker eufy Audio_Video Recording Notice Sticker_EN",
+        "source_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000037004/en_US/000037004.pdf",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "created_at": "2026-07-28 06:23:35",
+        "last_published_at": null,
+        "view_count": 43
+      }
+    ],
+    "articles": [
+      {
+        "resource_id": "article-48edac0718a29c1157a2",
+        "resource_type": "article",
+        "article_id": "2674",
+        "title": "What happens if the eufy smart lock battery dies?",
+        "url_name": "What-happens-if-the-eufy-smart-lock-battery-dies",
+        "source_url": "https://service.eufy.com/article-description/What-happens-if-the-eufy-smart-lock-battery-dies",
+        "view_count": 28660,
+        "like_count": 6,
+        "last_published_at": "2023-08-07 03:25:56",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e495105c5ee3a20067fe",
+        "resource_type": "article",
+        "article_id": "2692",
+        "title": "How many passcodes and fingerprints can the eufy smart lock store?",
+        "url_name": "How-many-passcodes-and-fingerprints-can-the-eufy-smart-lock-store",
+        "source_url": "https://service.eufy.com/article-description/How-many-passcodes-and-fingerprints-can-the-eufy-smart-lock-store",
+        "view_count": 7427,
+        "like_count": 3,
+        "last_published_at": "2023-08-07 04:17:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6a08be905c07ded37131",
+        "resource_type": "article",
+        "article_id": "2683",
+        "title": "Where is the keyhole on eufy smart locks?",
+        "url_name": "Where-is-the-keyhole-on-eufy-smart-locks",
+        "source_url": "https://service.eufy.com/article-description/Where-is-the-keyhole-on-eufy-smart-locks",
+        "view_count": 12215,
+        "like_count": 2,
+        "last_published_at": "2023-08-07 04:15:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b11b916a54e9e274f044",
+        "resource_type": "article",
+        "article_id": "2672",
+        "title": "How to lock and unlock the door using passcode for eufy smart locks?",
+        "url_name": "How-to-lock-and-unlock-the-door-using-passcode-for-eufy-smart-locks",
+        "source_url": "https://service.eufy.com/article-description/How-to-lock-and-unlock-the-door-using-passcode-for-eufy-smart-locks",
+        "view_count": 50794,
+        "like_count": 32,
+        "last_published_at": "2023-08-07 04:03:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Passcode",
+            "category_label": "app > Eufy_Security_Passcode"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-154d72ced7915c97e732",
+        "resource_type": "article",
+        "article_id": "2669",
+        "title": "How to Charge eufy Smart Lock",
+        "url_name": "How-to-Charge-eufy-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-to-Charge-eufy-Smart-Lock",
+        "view_count": 83181,
+        "like_count": 8,
+        "last_published_at": "2023-08-07 03:24:52",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-14326baf59373fee76fa",
+        "resource_type": "article",
+        "article_id": "2436",
+        "title": "eufy Security / eufy Pet / eufy Baby Devices Go Offline",
+        "url_name": "eufy-Security-eufy-Pet-eufy-Care-Devices-Go-Offline",
+        "source_url": "https://service.eufy.com/article-description/eufy-Security-eufy-Pet-eufy-Care-Devices-Go-Offline",
+        "view_count": 8018,
+        "like_count": 1,
+        "last_published_at": "2023-05-08 03:28:43",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Security",
+            "category_label": "website > Internal_Security"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Connection",
+            "category_label": "app > Eufy_Care_Connection"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Connection",
+            "category_label": "app > Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-aa82088246685c17ebf1",
+        "resource_type": "article",
+        "article_id": "2424",
+        "title": "How to open specific router ports for eufy devices?",
+        "url_name": "How-to-open-specific-router-ports-for-eufy-devices",
+        "source_url": "https://service.eufy.com/article-description/How-to-open-specific-router-ports-for-eufy-devices",
+        "view_count": 26182,
+        "like_count": 1,
+        "last_published_at": "2026-06-24 08:57:38",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-62c488bbaded8ff5903a",
+        "resource_type": "article",
+        "article_id": "2404",
+        "title": "Update Firmware for eufy Devices via App",
+        "url_name": "Update-Firmware-for-eufy-Devices-via-App",
+        "source_url": "https://service.eufy.com/article-description/Update-Firmware-for-eufy-Devices-via-App",
+        "view_count": 142183,
+        "like_count": 1,
+        "last_published_at": "2026-06-24 09:37:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ffa6059b954a4602a9fa",
+        "resource_type": "article",
+        "article_id": "1050",
+        "title": "Failed to Scan the QR Code on the eufy Device",
+        "url_name": "Failed-to-Scan-the-QR-Code-on-the-eufy-Device",
+        "source_url": "https://service.eufy.com/article-description/Failed-to-Scan-the-QR-Code-on-the-eufy-Device",
+        "view_count": 39510,
+        "like_count": 1,
+        "last_published_at": "2026-07-08 06:31:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Eufy_Security_for_Business_PDT",
+            "category_label": "website > Eufy_External_Eufy_Security_for_Business_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1d234b0fe9253354bebf",
+        "resource_type": "article",
+        "article_id": "2435",
+        "title": "How to Check the Current App Version of eufy",
+        "url_name": "How-to-Check-the-Current-App-Version-of-eufy",
+        "source_url": "https://service.eufy.com/article-description/How-to-Check-the-Current-App-Version-of-eufy",
+        "view_count": 8394,
+        "like_count": 1,
+        "last_published_at": "2026-07-09 06:47:54",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9e2d999a438d4dc3a1cc",
+        "resource_type": "article",
+        "article_id": "1557",
+        "title": "Compatibility Between eufy Devices and Smart Home Devices",
+        "url_name": "Compatibility-Between-eufy-Devices-and-Smart-Home-Devices",
+        "source_url": "https://service.eufy.com/article-description/Compatibility-Between-eufy-Devices-and-Smart-Home-Devices",
+        "view_count": 68695,
+        "like_count": 1,
+        "last_published_at": "2026-07-10 08:55:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0c62cc42d6479a691f03",
+        "resource_type": "article",
+        "article_id": "1049",
+        "title": "Cross-Camera Tracking Function Compatibility",
+        "url_name": "Cross-Camera-Tracking-Function-Compatibility",
+        "source_url": "https://service.eufy.com/article-description/Cross-Camera-Tracking-Function-Compatibility",
+        "view_count": 41055,
+        "like_count": 1,
+        "last_published_at": "2026-07-15 02:24:16",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-68c0d237214c460daab4",
+        "resource_type": "article",
+        "article_id": "2438",
+        "title": "Cannot Play Videos in eufy App Via Cellular Data on iPhone",
+        "url_name": "Cannot-Play-Videos-in-eufy-App-Via-Cellular-Data-on-iPhone",
+        "source_url": "https://service.eufy.com/article-description/Cannot-Play-Videos-in-eufy-App-Via-Cellular-Data-on-iPhone",
+        "view_count": 7774,
+        "like_count": 1,
+        "last_published_at": "2026-07-15 08:49:44",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Recording",
+            "category_label": "app > Eufy_Security_Recording"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Streaming",
+            "category_label": "app > Eufy_Security_Streaming"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-ae4def1ecaae8be24edf",
+        "resource_type": "article",
+        "article_id": "1062",
+        "title": "The Differences Between \"Guest\" and \"Admin\" Access in eufy App",
+        "url_name": "The-Differences-Between-Guest-and-Admin-Access-in-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/The-Differences-Between-Guest-and-Admin-Access-in-eufy-App",
+        "view_count": 14906,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 09:54:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Sharing_related",
+            "category_label": "app > Eufy_Security_Sharing_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cfc9f9d59644d2c78736",
+        "resource_type": "article",
+        "article_id": "2573",
+        "title": "Monitoring Service Compatibility for eufy Device",
+        "url_name": "Monitoring-Service-Compatibility-for-eufy-Device",
+        "source_url": "https://service.eufy.com/article-description/Monitoring-Service-Compatibility-for-eufy-Device",
+        "view_count": 6217,
+        "like_count": 1,
+        "last_published_at": "2026-08-13 10:38:05",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Service_Guideline",
+            "category_label": "app > Eufy_Security_Service_Guideline"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Security",
+            "category_label": "website > Internal_Security"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Service_Introduction",
+            "category_label": "app > Eufy_Security_Service_Introduction"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-abf6c4227a94db45b60b",
+        "resource_type": "article",
+        "article_id": "2712",
+        "title": "Understanding the Need for Location Permissions in the eufy App for Smart Lock Installation",
+        "url_name": "Understanding-the-Need-for-Location-Permissions-in-the-eufy-App-for-Smart-Lock-Installation",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-Need-for-Location-Permissions-in-the-eufy-App-for-Smart-Lock-Installation",
+        "view_count": 3002,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 02:52:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-61cec61790921365d0cf",
+        "resource_type": "article",
+        "article_id": "3395",
+        "title": "Am I able to receive notifications from my eufy C210 Smart Lock?",
+        "url_name": "Am-I-able-to-receive-notifications-from-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/Am-I-able-to-receive-notifications-from-my-eufy-C210-Smart-Lock",
+        "view_count": 1273,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 04:22:31",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5dc3c3700c46499d89e7",
+        "resource_type": "article",
+        "article_id": "2708",
+        "title": "Scan the QR Code of the Smart Lock before installation",
+        "url_name": "Scan-the-QR-Code-of-the-Smart-Lock-Wi-Fi-before-installation",
+        "source_url": "https://service.eufy.com/article-description/Scan-the-QR-Code-of-the-Smart-Lock-Wi-Fi-before-installation",
+        "view_count": 3357,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:09:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3581b125128cab6e3253",
+        "resource_type": "article",
+        "article_id": "2686",
+        "title": "My eufy Smart Lock Discharges Quickly",
+        "url_name": "My-eufy-Smart-Lock-Discharges-Quickly",
+        "source_url": "https://service.eufy.com/article-description/My-eufy-Smart-Lock-Discharges-Quickly",
+        "view_count": 9406,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:18:14",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3673b82b483a327f9417",
+        "resource_type": "article",
+        "article_id": "3379",
+        "title": "Does eufy C210 Smart Lock support Amazon Alexa or Google Assistant?",
+        "url_name": "Does-eufy-C210-Smart-Lock-support-Amazon-Alexa-or-Google-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-support-Amazon-Alexa-or-Google-Assistant",
+        "view_count": 3134,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 06:22:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Smart_Intergrations",
+            "category_label": "app > Eufy_Security_Smart_Intergrations"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8c4fa4cc13eb1f58424b",
+        "resource_type": "article",
+        "article_id": "2688",
+        "title": "Understanding the Differences Between \"Share Management\" and \"Manage Access\" Functions",
+        "url_name": "Understanding-the-Differences-Between-Share-Management-and-Manage-Access-Functions",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-Differences-Between-Share-Management-and-Manage-Access-Functions",
+        "view_count": 9006,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 07:04:35",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Sharing_related",
+            "category_label": "app > Eufy_Security_Sharing_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4f95c3cf2c7c5bb50010",
+        "resource_type": "article",
+        "article_id": "1065",
+        "title": "Payments & Vouchers FAQ",
+        "url_name": "Payments-Vouchers-FAQ",
+        "source_url": "https://service.eufy.com/article-description/Payments-Vouchers-FAQ",
+        "view_count": 474,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 16:14:24",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Extemal_Before_you_buy",
+            "category_label": "website > Nebula_Extemal_Before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_External_Smart_Projector_PDT",
+            "category_label": "website > Nebula_External_Smart_Projector_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_FAQ",
+            "category_label": "website > Internal_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Nebula_Internal_GeneralKnowledge_4",
+            "category_label": "website > Nebula_Internal_GeneralKnowledge_4"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Anker_EN_Extemal_Policy_related",
+            "category_label": "website > Anker_EN_Extemal_Policy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b0b03d744a85f4459c71",
+        "resource_type": "article",
+        "article_id": "2450",
+        "title": "Notification Issues on eufy Security / eufy Care / eufy Pet Devices",
+        "url_name": "Notification-Issues-on-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "source_url": "https://service.eufy.com/article-description/Notification-Issues-on-eufy-Security-eufy-Care-eufy-Pet-Devices",
+        "view_count": 4212,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 09:02:30",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Notification",
+            "category_label": "app > Eufy_Security_Notification"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Notification",
+            "category_label": "app > Notification"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Care_Notification",
+            "category_label": "app > Eufy_Care_Notification"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-12051e9967d26fabc3b3",
+        "resource_type": "article",
+        "article_id": "1059",
+        "title": "How to Change the WiFi Channels on Your Router",
+        "url_name": "How-to-Change-the-WiFi-Channels-on-Your-Router",
+        "source_url": "https://service.eufy.com/article-description/How-to-Change-the-WiFi-Channels-on-Your-Router",
+        "view_count": 17129,
+        "like_count": 1,
+        "last_published_at": "2026-08-14 10:22:40",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6154e4fabee18be7f85c",
+        "resource_type": "article",
+        "article_id": "3385",
+        "title": "Why does the eufy app need to access my Android phone's location?",
+        "url_name": "Why-does-the-eufy-app-need-to-access-my-Android-phone-s-location",
+        "source_url": "https://service.eufy.com/article-description/Why-does-the-eufy-app-need-to-access-my-Android-phone-s-location",
+        "view_count": 1816,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:58:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5e8a21ead84851c212c2",
+        "resource_type": "article",
+        "article_id": "2570",
+        "title": "Unlock the Power of eufy: Ensuring Account Security",
+        "url_name": "Unlock-the-Power-of-eufy-Ensuring-Account-Security",
+        "source_url": "https://service.eufy.com/article-description/Unlock-the-Power-of-eufy-Ensuring-Account-Security",
+        "view_count": 6439,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:33:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Privacy_related",
+            "category_label": "app > Eufy_Security_Privacy_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-fc0070172d31ea7489a2",
+        "resource_type": "article",
+        "article_id": "2699",
+        "title": "A Guide to Accessing Lock&Unlock Events of the Smart Lock in the eufy App",
+        "url_name": "A-Guide-to-Accessing-Lock-Unlock-Events-of-the-Smart-Lock-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/A-Guide-to-Accessing-Lock-Unlock-Events-of-the-Smart-Lock-in-the-eufy-App",
+        "view_count": 4882,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 07:03:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Auto_lock",
+            "category_label": "app > Eufy_Security_Auto_lock"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-100e667d1f4c2509d4c8",
+        "resource_type": "article",
+        "article_id": "2336",
+        "title": "Understanding the eufy App's Login Password Protection Mechanism",
+        "url_name": "Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "source_url": "https://service.eufy.com/article-description/Understanding-the-eufy-App-s-Login-Password-Protection-Mechanism",
+        "view_count": 7241,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:51:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Account_related",
+            "category_label": "app > Eufy_Security_Account_related"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-d88c39de46401a311ffd",
+        "resource_type": "article",
+        "article_id": "1078",
+        "title": "Introducing eufy's Official Warranty Services Feature in the eufy App",
+        "url_name": "Introducing-eufy-s-Official-Warranty-Services-Feature-in-the-eufy-App",
+        "source_url": "https://service.eufy.com/article-description/Introducing-eufy-s-Official-Warranty-Services-Feature-in-the-eufy-App",
+        "view_count": 6842,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:53:13",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Security",
+            "category_label": "website > Internal_Security"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-580ade0f132b4228ea4f",
+        "resource_type": "article",
+        "article_id": "2444",
+        "title": "Can I downgrade the firmware on my eufy devices?",
+        "url_name": "Can-I-downgrade-the-firmware-on-my-eufy-devices",
+        "source_url": "https://service.eufy.com/article-description/Can-I-downgrade-the-firmware-on-my-eufy-devices",
+        "view_count": 5658,
+        "like_count": 1,
+        "last_published_at": "2026-08-17 06:54:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-efb092e03612f568901d",
+        "resource_type": "article",
+        "article_id": "3383",
+        "title": "How do I create a new passcode for my eufy C210 Smart Lock?",
+        "url_name": "How-do-I-create-a-new-passcode-for-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-create-a-new-passcode-for-my-eufy-C210-Smart-Lock",
+        "view_count": 2573,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:02:03",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a1f14c675f8161bc8282",
+        "resource_type": "article",
+        "article_id": "3381",
+        "title": "How does the One-Touch Locking function work?",
+        "url_name": "How-does-the-One-Touch-Locking-function-work",
+        "source_url": "https://service.eufy.com/article-description/How-does-the-One-Touch-Locking-function-work",
+        "view_count": 2654,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 01:42:44",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-2b5f8c083a5f1233fcdf",
+        "resource_type": "article",
+        "article_id": "3400",
+        "title": "Can I unlock and lock eufy C210 Smart Lock if I do not have the administrator access permission?",
+        "url_name": "Can-I-unlock-and-lock-eufy-C210-Smart-Lock-if-I-do-not-have-the-administrator-access-permission",
+        "source_url": "https://service.eufy.com/article-description/Can-I-unlock-and-lock-eufy-C210-Smart-Lock-if-I-do-not-have-the-administrator-access-permission",
+        "view_count": 836,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 01:44:41",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5e9c1dc390130fae4c55",
+        "resource_type": "article",
+        "article_id": "3393",
+        "title": "Does eufy C210 Smart Lock have a default passcode?",
+        "url_name": "Does-eufy-C210-Smart-Lock-have-a-default-passcode",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-have-a-default-passcode",
+        "view_count": 1344,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 01:44:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-32cf64b0b2b2318c13fa",
+        "resource_type": "article",
+        "article_id": "3390",
+        "title": "How do I view the events for my eufy C210 Smart Lock?",
+        "url_name": "How-do-I-view-the-events-for-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-view-the-events-for-my-eufy-C210-Smart-Lock",
+        "view_count": 1477,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 01:45:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b4587def7726374a042e",
+        "resource_type": "article",
+        "article_id": "3370",
+        "title": "What is the difference between \"Family & Guest\" and \"Manage Access\" features?",
+        "url_name": "What-is-the-difference-between-Family-Guest-and-Manage-Access-features",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-difference-between-Family-Guest-and-Manage-Access-features",
+        "view_count": 5452,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:01:29",
+        "data_categories": [
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5ed4cae00638d8a9eaf3",
+        "resource_type": "article",
+        "article_id": "3373",
+        "title": "Why is my eufy C210 Smart Lock showing offline?",
+        "url_name": "Why-is-my-eufy-C210-Smart-Lock-showing-offline",
+        "source_url": "https://service.eufy.com/article-description/Why-is-my-eufy-C210-Smart-Lock-showing-offline",
+        "view_count": 5124,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:02:39",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-25f9525ece71bbb5beb9",
+        "resource_type": "article",
+        "article_id": "3368",
+        "title": "How do I unlock and lock my eufy C210 Smart Lock using passcode?",
+        "url_name": "How-do-I-unlock-and-lock-my-eufy-C210-Smart-Lock-using-passcode",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-unlock-and-lock-my-eufy-C210-Smart-Lock-using-passcode",
+        "view_count": 7858,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:03:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e0abf16ce31cef15402a",
+        "resource_type": "article",
+        "article_id": "3386",
+        "title": "How do I ensure my eufy C210 Smart Lock is properly installed?",
+        "url_name": "How-do-I-ensure-my-eufy-C210-Smart-Lock-is-properly-installed",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-ensure-my-eufy-C210-Smart-Lock-is-properly-installed",
+        "view_count": 1783,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:03:44",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7834541aeb2127e4e67d",
+        "resource_type": "article",
+        "article_id": "3396",
+        "title": "Why do I need to wait for a while after scanning the QR code on eufy C210 Smart Lock?",
+        "url_name": "Why-do-I-need-to-wait-for-a-while-after-scanning-the-QR-code-on-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/Why-do-I-need-to-wait-for-a-while-after-scanning-the-QR-code-on-eufy-C210-Smart-Lock",
+        "view_count": 1114,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:04:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6ef02a389c6415e7dc6a",
+        "resource_type": "article",
+        "article_id": "3384",
+        "title": "What should I do if my eufy C210 Smart Lock cannot discover my WiFi network?",
+        "url_name": "What-should-I-do-if-my-eufy-C210-Smart-Lock-cannot-discover-my-WiFi-network",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-C210-Smart-Lock-cannot-discover-my-WiFi-network",
+        "view_count": 2135,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:05:19",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Manual_and_Download",
+            "category_label": "website > External_Manual_and_Download"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-36684976be1f529e6e2a",
+        "resource_type": "article",
+        "article_id": "3372",
+        "title": "How do I change my current passcode for my eufy C210 Smart Lock?",
+        "url_name": "How-do-I-change-my-current-passcode-for-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-change-my-current-passcode-for-my-eufy-C210-Smart-Lock",
+        "view_count": 5127,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:05:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Passcode",
+            "category_label": "app > Eufy_Security_Passcode"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-377ac4e989ab213e6cb6",
+        "resource_type": "article",
+        "article_id": "3367",
+        "title": "How do I troubleshoot issues connecting eufy C210 Smart Lock to WiFi?",
+        "url_name": "How-do-I-troubleshoot-issues-connecting-eufy-C210-Smart-Lock-to-WiFi",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-troubleshoot-issues-connecting-eufy-C210-Smart-Lock-to-WiFi",
+        "view_count": 8857,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:06:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9ac3d96b5b48942e771d",
+        "resource_type": "article",
+        "article_id": "3387",
+        "title": "What should I do if I cannot connect to my eufy C210 Smart Lock?",
+        "url_name": "What-should-I-do-if-I-cannot-connect-to-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-connect-to-my-eufy-C210-Smart-Lock",
+        "view_count": 1779,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:07:04",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-375fc19c529cbd4f1644",
+        "resource_type": "article",
+        "article_id": "3380",
+        "title": "Can I unlock eufy C210 Smart Lock by using Amazon Alexa or Google Assistant?",
+        "url_name": "Can-I-unlock-eufy-C210-Smart-Lock-by-using-Amazon-Alexa-or-Google-Assistant",
+        "source_url": "https://service.eufy.com/article-description/Can-I-unlock-eufy-C210-Smart-Lock-by-using-Amazon-Alexa-or-Google-Assistant",
+        "view_count": 3021,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 02:07:37",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c54437a17218bf679a11",
+        "resource_type": "article",
+        "article_id": "2707",
+        "title": "How can I make sure the installation of smart lock is done properly?",
+        "url_name": "How-can-I-make-sure-the-installation-of-smart-lock-is-done-properly",
+        "source_url": "https://service.eufy.com/article-description/How-can-I-make-sure-the-installation-of-smart-lock-is-done-properly",
+        "view_count": 3521,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 06:24:25",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-e2a424edff99af60a8d9",
+        "resource_type": "article",
+        "article_id": "2691",
+        "title": "Navigating Your Smart Lock's Passcode Function",
+        "url_name": "Navigating-Your-Smart-Lock-s-Passcode-Function",
+        "source_url": "https://service.eufy.com/article-description/Navigating-Your-Smart-Lock-s-Passcode-Function",
+        "view_count": 7904,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 06:41:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Passcode",
+            "category_label": "app > Eufy_Security_Passcode"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1861bbefef1842ede31f",
+        "resource_type": "article",
+        "article_id": "2682",
+        "title": "Understanding eufy Smart Lock Compatibility With eufy HomeBase",
+        "url_name": "Understanding-eufy-Smart-Lock-Compatibility-With-eufy-HomeBase",
+        "source_url": "https://service.eufy.com/article-description/Understanding-eufy-Smart-Lock-Compatibility-With-eufy-HomeBase",
+        "view_count": 12785,
+        "like_count": 1,
+        "last_published_at": "2026-08-18 06:42:11",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-dff17949eb4f9ecd9361",
+        "resource_type": "article",
+        "article_id": "982",
+        "title": "eufy Smart Lock: Auto-Lock Function Overview and Troubleshooting Guide",
+        "url_name": "eufy-Smart-Lock-Auto-Lock-Function-Overview-and-Troubleshooting-Guide",
+        "source_url": "https://service.eufy.com/article-description/eufy-Smart-Lock-Auto-Lock-Function-Overview-and-Troubleshooting-Guide",
+        "view_count": 9654,
+        "like_count": 1,
+        "last_published_at": "2026-08-24 09:28:46",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Product_inquiries",
+            "category_label": "app > Eufy_Security_Product_inquiries"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-363341185eb04b13db8d",
+        "resource_type": "article",
+        "article_id": "2670",
+        "title": "Differences Between All eufy Smart Locks",
+        "url_name": "Differences-Between-All-eufy-Smart-Locks",
+        "source_url": "https://service.eufy.com/article-description/Differences-Between-All-eufy-Smart-Locks",
+        "view_count": 72732,
+        "like_count": 1,
+        "last_published_at": "2024-12-23 12:04:49",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-60fb27b6df84e9fc873d",
+        "resource_type": "article",
+        "article_id": "2689",
+        "title": "Where is the QR code of smart locks?",
+        "url_name": "Where-is-the-QR-code-of-smart-locks",
+        "source_url": "https://service.eufy.com/article-description/Where-is-the-QR-code-of-smart-locks",
+        "view_count": 7996,
+        "like_count": 2,
+        "last_published_at": "2024-12-30 11:55:32",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4d578fd7ecf82962ceb6",
+        "resource_type": "article",
+        "article_id": "2675",
+        "title": "Compatibility and Requirements for eufy Smart Locks",
+        "url_name": "Compatibility-and-Requirements-for-eufy-Smart-Locks",
+        "source_url": "https://service.eufy.com/article-description/Compatibility-and-Requirements-for-eufy-Smart-Locks",
+        "view_count": 28410,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-45614290270f9909ee6f",
+        "resource_type": "article",
+        "article_id": "2681",
+        "title": "What should I do if I cannot unlock the smart lock with the right password or with the app?",
+        "url_name": "What-should-I-do-if-I-cannot-unlock-the-smart-lock-with-the-right-password-or-with-the-app",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-I-cannot-unlock-the-smart-lock-with-the-right-password-or-with-the-app",
+        "view_count": 13168,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Passcode",
+            "category_label": "app > Eufy_Security_Passcode"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_hardware_installation",
+            "category_label": "website > Internal_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4409c919f040e01300d8",
+        "resource_type": "article",
+        "article_id": "2685",
+        "title": "How Do I Calibrate My Smart Lock?",
+        "url_name": "How-to-Calibrate-eufy-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-to-Calibrate-eufy-Smart-Lock",
+        "view_count": 10547,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-bda5459a0e2644a21da0",
+        "resource_type": "article",
+        "article_id": "2680",
+        "title": "The Ability of eufy Smart Locks Waterproof",
+        "url_name": "The-Ability-of-eufy-Smart-Locks-Waterproof",
+        "source_url": "https://service.eufy.com/article-description/The-Ability-of-eufy-Smart-Locks-Waterproof",
+        "view_count": 14289,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f038ba9c0704d9592982",
+        "resource_type": "article",
+        "article_id": "2703",
+        "title": "How Does Scramble Passcode Work on eufy Smart Lock",
+        "url_name": "How-Does-Scramble-Passcode-Work-on-eufy-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-Does-Scramble-Passcode-Work-on-eufy-Smart-Lock",
+        "view_count": 3676,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:27:01",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-12ef84e911f067ffecf3",
+        "resource_type": "article",
+        "article_id": "2673",
+        "title": "How Does One-Touch Locking Work on eufy Smart Lock",
+        "url_name": "How-Does-One-Touch-Locking-Work-on-eufy-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-Does-One-Touch-Locking-Work-on-eufy-Smart-Lock",
+        "view_count": 32248,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-8ba89f83a19745038de3",
+        "resource_type": "article",
+        "article_id": "2690",
+        "title": "How to Enable/Disable eufy Smart Lock Sound",
+        "url_name": "How-to-Enable-Disable-eufy-Smart-Lock-Sound",
+        "source_url": "https://service.eufy.com/article-description/How-to-Enable-Disable-eufy-Smart-Lock-Sound",
+        "view_count": 7914,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a080bd4f0f513eece3ba",
+        "resource_type": "article",
+        "article_id": "2693",
+        "title": "How Does Wrong-Try Protection Work on eufy Smart Lock",
+        "url_name": "How-Does-Wrong-Try-Protection-Work-on-eufy-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-Does-Wrong-Try-Protection-Work-on-eufy-Smart-Lock",
+        "view_count": 7416,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:58",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f652f5c87c84f33899f9",
+        "resource_type": "article",
+        "article_id": "2709",
+        "title": "How to Check eufy Smart Lock Events",
+        "url_name": "How-to-Check-eufy-Smart-Lock-Events",
+        "source_url": "https://service.eufy.com/article-description/How-to-Check-eufy-Smart-Lock-Events",
+        "view_count": 3161,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:26:57",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6abb9da0b9c1fe2f244e",
+        "resource_type": "article",
+        "article_id": "2704",
+        "title": "Which eufy Smart Lock Supports WiFi Bridge?",
+        "url_name": "Which-eufy-Smart-Lock-Supports-WiFi-Bridge",
+        "source_url": "https://service.eufy.com/article-description/Which-eufy-Smart-Lock-Supports-WiFi-Bridge",
+        "view_count": 3625,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:55:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f0687ba079b3efc06fe1",
+        "resource_type": "article",
+        "article_id": "2678",
+        "title": "Troubleshooting Guide: When Your Smart Lock Fails to Connect to Your Phone's Bluetooth",
+        "url_name": "Troubleshooting-Guide-When-Your-Smart-Lock-Fails-to-Connect-to-Your-Phone-s-Bluetooth",
+        "source_url": "https://service.eufy.com/article-description/Troubleshooting-Guide-When-Your-Smart-Lock-Fails-to-Connect-to-Your-Phone-s-Bluetooth",
+        "view_count": 16171,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1498172a195a73ec4ac7",
+        "resource_type": "article",
+        "article_id": "2697",
+        "title": "Using the Correct QR Code to Set Up Your Smart Lock",
+        "url_name": "Using-the-Correct-QR-Code-to-Set-Up-Your-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/Using-the-Correct-QR-Code-to-Set-Up-Your-Smart-Lock",
+        "view_count": 5949,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 09:54:53",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-34f1a6ce1bbe867e1bb9",
+        "resource_type": "article",
+        "article_id": "2687",
+        "title": "My eufy Smart Lock Cannot Power On",
+        "url_name": "My-eufy-Smart-Lock-Cannot-Power-On",
+        "source_url": "https://service.eufy.com/article-description/My-eufy-Smart-Lock-Cannot-Power-On",
+        "view_count": 9238,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:06:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_troubleshooting",
+            "category_label": "website > Internal_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-85c7fe9319004e487cdd",
+        "resource_type": "article",
+        "article_id": "2684",
+        "title": "Can you put a eufy smart lock on any door type?",
+        "url_name": "Can-you-put-a-eufy-smart-lock-on-any-door-type",
+        "source_url": "https://service.eufy.com/article-description/Can-you-put-a-eufy-smart-lock-on-any-door-type",
+        "view_count": 10587,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:06:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_before_you_buy",
+            "category_label": "website > Internal_before_you_buy"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-50825d7e9707bb6cb23e",
+        "resource_type": "article",
+        "article_id": "2677",
+        "title": "How to Create a New Passcode on Smart Lock",
+        "url_name": "How-to-Create-a-New-Passcode-on-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-to-Create-a-New-Passcode-on-Smart-Lock",
+        "view_count": 21434,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:06:27",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Passcode",
+            "category_label": "app > Eufy_Security_Passcode"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a754049ffb01baaea795",
+        "resource_type": "article",
+        "article_id": "2828",
+        "title": "How to Change An Existing Passcode on Smart Lock",
+        "url_name": "How-to-Change-An-Existing-Passcode-on-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-to-Change-An-Existing-Passcode-on-Smart-Lock",
+        "view_count": 28015,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 05:37:22",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Internal_app_setup",
+            "category_label": "website > Internal_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Pro_Security_PDT",
+            "category_label": "website > Eufy_Internal_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Passcode",
+            "category_label": "app > Eufy_Security_Passcode"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b8b445ba5ddcf7dab834",
+        "resource_type": "article",
+        "article_id": "3398",
+        "title": "What is the purpose of the circle bump below the keypad on eufy C210 Smart Lock?",
+        "url_name": "What-is-the-purpose-of-the-circle-bump-below-the-keypad-on-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/What-is-the-purpose-of-the-circle-bump-below-the-keypad-on-eufy-C210-Smart-Lock",
+        "view_count": 988,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-c69056de72020559e69b",
+        "resource_type": "article",
+        "article_id": "3391",
+        "title": "How many sets of fingerprints and passcodes can eufy C210 Smart Lock store?",
+        "url_name": "How-many-sets-of-fingerprints-and-passcodes-can-eufy-C210-Smart-Lock-store",
+        "source_url": "https://service.eufy.com/article-description/How-many-sets-of-fingerprints-and-passcodes-can-eufy-C210-Smart-Lock-store",
+        "view_count": 1462,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-4d64f0deda65ef12219e",
+        "resource_type": "article",
+        "article_id": "3397",
+        "title": "Is eufy C210 Smart Lock resistant to Tesla ring hack?",
+        "url_name": "Is-eufy-C210-Smart-Lock-resistant-to-Tesla-ring-hack",
+        "source_url": "https://service.eufy.com/article-description/Is-eufy-C210-Smart-Lock-resistant-to-Tesla-ring-hack",
+        "view_count": 1027,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Smart_Intergrations",
+            "category_label": "app > Eufy_Security_Smart_Intergrations"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-3f3ea272fa417898aa26",
+        "resource_type": "article",
+        "article_id": "3392",
+        "title": "Will the access information on my eufy C210 Smart Lock be deleted when the batteries are depleted?",
+        "url_name": "Will-the-access-information-on-my-eufy-C210-Smart-Lock-be-deleted-when-the-batteries-are-depleted",
+        "source_url": "https://service.eufy.com/article-description/Will-the-access-information-on-my-eufy-C210-Smart-Lock-be-deleted-when-the-batteries-are-depleted",
+        "view_count": 1357,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:09",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-b93156c46bd94de1be3d",
+        "resource_type": "article",
+        "article_id": "3394",
+        "title": "Will eufy C210 Smart Lock be bricked if firmware fails to update via OTA?",
+        "url_name": "Will-eufy-C210-Smart-Lock-be-bricked-if-firmware-fails-to-update-via-OTA",
+        "source_url": "https://service.eufy.com/article-description/Will-eufy-C210-Smart-Lock-be-bricked-if-firmware-fails-to-update-via-OTA",
+        "view_count": 1302,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cb2dca9d3912259d6f5d",
+        "resource_type": "article",
+        "article_id": "3389",
+        "title": "What can I do if my door frame uses a deadbolt spacer instead of a strike plate?",
+        "url_name": "What-can-I-do-if-my-door-frame-uses-a-deadbolt-spacer-instead-of-a-strike-plate",
+        "source_url": "https://service.eufy.com/article-description/What-can-I-do-if-my-door-frame-uses-a-deadbolt-spacer-instead-of-a-strike-plate",
+        "view_count": 1539,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-5f829f9e9b41706a703e",
+        "resource_type": "article",
+        "article_id": "3399",
+        "title": "How does the Scramble Passcode function work?",
+        "url_name": "How-does-the-Scramble-Passcode-function-work",
+        "source_url": "https://service.eufy.com/article-description/How-does-the-Scramble-Passcode-function-work",
+        "view_count": 903,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-92558c434783e42c876a",
+        "resource_type": "article",
+        "article_id": "3388",
+        "title": "How does the Wrong-Try Protection function work?",
+        "url_name": "How-does-the-Wrong-Try-Protection-function-work",
+        "source_url": "https://service.eufy.com/article-description/How-does-the-Wrong-Try-Protection-function-work",
+        "view_count": 1692,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Function_related",
+            "category_label": "app > Eufy_Security_Function_related"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-6c95b7b73f16c436e85b",
+        "resource_type": "article",
+        "article_id": "3377",
+        "title": "Does eufy C210 Smart Lock support Apple HomeKit?",
+        "url_name": "Does-eufy-C210-Smart-Lock-support-Apple-HomeKit",
+        "source_url": "https://service.eufy.com/article-description/Does-eufy-C210-Smart-Lock-support-Apple-HomeKit",
+        "view_count": 3329,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Smart_Intergrations",
+            "category_label": "app > Eufy_Security_Smart_Intergrations"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-9eb06127e27d1bf4a69a",
+        "resource_type": "article",
+        "article_id": "3369",
+        "title": "What should I do if my eufy C210 Smart Lock stops working?",
+        "url_name": "What-should-I-do-if-my-eufy-C210-Smart-Lock-stops-working",
+        "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-eufy-C210-Smart-Lock-stops-working",
+        "view_count": 5790,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:08",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-cb54dc2b78efb611e997",
+        "resource_type": "article",
+        "article_id": "3375",
+        "title": "Can eufy C210 Smart Lock connect to eufy HomeBase?",
+        "url_name": "Can-eufy-C210-Smart-Lock-connect-to-eufy-HomeBase",
+        "source_url": "https://service.eufy.com/article-description/Can-eufy-C210-Smart-Lock-connect-to-eufy-HomeBase",
+        "view_count": 4025,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Get_Started",
+            "category_label": "app > Eufy_Security_Get_Started"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-a080dde530fce451fb90",
+        "resource_type": "article",
+        "article_id": "3382",
+        "title": "What type of door is compatible with eufy C210 Smart Lock?",
+        "url_name": "What-type-of-door-is-compatible-with-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/What-type-of-door-is-compatible-with-eufy-C210-Smart-Lock",
+        "view_count": 2596,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:05",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Installation",
+            "category_label": "app > Eufy_Security_Installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-0358720d4a0e4ecc710b",
+        "resource_type": "article",
+        "article_id": "3376",
+        "title": "Can I charge the batteries via the Micro USB port on my eufy C210 Smart Lock?",
+        "url_name": "Can-I-charge-the-batteries-via-the-Micro-USB-port-on-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/Can-I-charge-the-batteries-via-the-Micro-USB-port-on-my-eufy-C210-Smart-Lock",
+        "view_count": 3569,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-f816a68bcf1a4a75aa39",
+        "resource_type": "article",
+        "article_id": "3374",
+        "title": "How do I know when to change the batteries on my eufy C210 Smart Lock?",
+        "url_name": "How-do-I-know-when-to-change-the-batteries-on-my-eufy-C210-Smart-Lock",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-know-when-to-change-the-batteries-on-my-eufy-C210-Smart-Lock",
+        "view_count": 4537,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-7dca45c32eb8330aca74",
+        "resource_type": "article",
+        "article_id": "3371",
+        "title": "How long do the batteries on my eufy C210 Smart Lock last for?",
+        "url_name": "How-long-do-the-batteries-on-my-eufy-C210-Smart-Lock-last-for",
+        "source_url": "https://service.eufy.com/article-description/How-long-do-the-batteries-on-my-eufy-C210-Smart-Lock-last-for",
+        "view_count": 5417,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:07",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_before_you_buy",
+            "category_label": "website > External_before_you_buy"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Battery",
+            "category_label": "app > Eufy_Security_Battery"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1877fbda982a46b74a09",
+        "resource_type": "article",
+        "article_id": "3378",
+        "title": "How do I troubleshoot issues connecting eufy C210 Smart Lock to Bluetooth?",
+        "url_name": "How-do-I-troubleshoot-issues-connecting-eufy-C210-Smart-Lock-to-Bluetooth",
+        "source_url": "https://service.eufy.com/article-description/How-do-I-troubleshoot-issues-connecting-eufy-C210-Smart-Lock-to-Bluetooth",
+        "view_count": 3162,
+        "like_count": 1,
+        "last_published_at": "2025-04-07 10:05:06",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_app_setup",
+            "category_label": "website > External_app_setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Connection",
+            "category_label": "app > Eufy_Security_Connection"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_hardware_installation",
+            "category_label": "website > External_hardware_installation"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-1090b9e9eba719a3f27d",
+        "resource_type": "article",
+        "article_id": "1083",
+        "title": "Unable to View Video Streaming When Using Mobile Data on iOS Devices",
+        "url_name": "Unable-to-View-Video-Streaming-When-Using-Mobile-Data-on-iOS-Devices",
+        "source_url": "https://service.eufy.com/article-description/Unable-to-View-Video-Streaming-When-Using-Mobile-Data-on-iOS-Devices",
+        "view_count": 2429,
+        "like_count": 1,
+        "last_published_at": "2025-04-08 08:32:15",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Pro_Security_PDT",
+            "category_label": "website > Eufy_External_Pro_Security_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_troubleshooting",
+            "category_label": "website > External_troubleshooting"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Streaming",
+            "category_label": "app > Eufy_Security_Streaming"
+          }
+        ]
+      },
+      {
+        "resource_id": "article-40794500a2845c943a0f",
+        "resource_type": "article",
+        "article_id": "1045",
+        "title": "How to contact a Human Customer Service Representative?",
+        "url_name": "How-to-contact-a-Human-Customer-Service-Representative",
+        "source_url": "https://service.eufy.com/article-description/How-to-contact-a-Human-Customer-Service-Representative",
+        "view_count": 54383,
+        "like_count": 1,
+        "last_published_at": "2024-11-27 02:43:42",
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "External_FAQ",
+            "category_label": "website > External_FAQ"
+          },
+          {
+            "group_name": "app",
+            "category_name": "EufyHome_Others",
+            "category_label": "app > EufyHome_Others"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Others",
+            "category_label": "app > Eufy_Security_Others"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Security",
+            "category_label": "website > External_Security"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Appliances",
+            "category_label": "website > External_Appliances"
+          }
+        ]
+      }
+    ],
+    "videos": [
+      {
+        "resource_id": "video-fa7d1f634b0f53430c93",
+        "resource_type": "video",
+        "title": "eufy App Functions",
+        "url_name": "eufy-App-Functions",
+        "source_url": "https://service.eufy.com/article-description/eufy-App-Functions",
+        "video_url": "https://www.youtube.com/embed/8u780zR5NBg",
+        "thumbnail_url": "https://dz02g1kgtiysz.cloudfront.net/deals/files/220629_104247_n2.png",
+        "record_type": "Video",
+        "language": "en_US",
+        "manual_language": "en_US",
+        "view_count": 27000,
+        "like_count": 1,
+        "data_categories": [
+          {
+            "group_name": "website",
+            "category_name": "Eufy_Internal_Edge_PDT",
+            "category_label": "website > Eufy_Internal_Edge_PDT"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Eufy_External_Edge_PDT",
+            "category_label": "website > Eufy_External_Edge_PDT"
+          },
+          {
+            "group_name": "app",
+            "category_name": "Eufy_Security_Setup",
+            "category_label": "app > Eufy_Security_Setup"
+          },
+          {
+            "group_name": "website",
+            "category_name": "Internal_Video_Tutorial",
+            "category_label": "website > Internal_Video_Tutorial"
+          },
+          {
+            "group_name": "website",
+            "category_name": "External_Video_Tutorial",
+            "category_label": "website > External_Video_Tutorial"
+          }
+        ]
+      }
+    ],
+    "notices": [],
+    "parameters": []
+  }
+}

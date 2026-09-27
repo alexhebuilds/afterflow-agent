@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-5119e090c80757fec3c9",
+  "fetched_at_utc": "2026-09-27T12:19:36.020425+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Push-notifications-from-S100-Wall-Light-Cam-are-delayed",
+    "resolved_url": "https://service.eufy.com/article-description/Push-notifications-from-S100-Wall-Light-Cam-are-delayed",
+    "content_type": "text/html",
+    "source_sha256": "1af61b6587a001792bff7407c712c09cd5ecdcc338855f39181bba00244fb2d0",
+    "source_bytes": 275473,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3190",
+    "title": "Push notifications from S100 Wall Light Cam are delayed",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you are experiencing a delay when receiving push notifications from your S100 Wall Light Cam, please try the following troubleshooting steps to verify if the issue can be resolved:</span></span></span></span></span></span></span></p>\n \n\n<ul><li style=\"list-style-type: disc;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Please eliminate your WiFi or network connection being the root cause of the issue by checking whether push notifications from other apps on your phone are also delayed.</span></span></span></span></span></span></span></li><li style=\"list-style-type: disc;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It is recommended to move the router closer to your S100 Wall Light Cam in order for a stronger and stable WiFi connection.</span></span></span></span></span></span></span></li></ul>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "If you are experiencing a delay when receiving push notifications from your S100 Wall Light Cam, please try the following troubleshooting steps to verify if the issue can be resolved:\nPlease eliminate your WiFi or network connection being the root cause of the issue by checking whether push notifications from other apps on your phone are also delayed.\nIt is recommended to move the router closer to your S100 Wall Light Cam in order for a stronger and stable WiFi connection.\nIf you have any further questions, please contact us for assistance.",
+    "view_count": 673,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 18:05:48",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

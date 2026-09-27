@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-1be00341082e25c4e251",
+  "fetched_at_utc": "2026-09-27T12:14:50.580319+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-properly-pour-milk-from-a-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-without-spilling",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-properly-pour-milk-from-a-Wearable-Breast-Pump-S2-T600P-S2-Pro-T600P-T60A0-without-spilling",
+    "content_type": "text/html",
+    "source_sha256": "3c08b47003da4bf80e1cc723026fef669653bfbb4ab2feeabe19a7307506602e",
+    "source_bytes": 279520,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "122",
+    "title": "How to properly pour milk from a Wearable Breast Pump S2 (T600P)/S2 Pro (T600P+T60A0) without spilling?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Transferring Milk:</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">1. Pause or turn off the breast pump. Lean forward when taking out the pump to prevent leakage.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">2. Remove the container from the pump hub.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">3. Open the container lid.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">4. Pour out the milk:</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">  a. Tilt the container with the flange tunnel facing up and the pouring spout down.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">  b. Remove the diaphragm, and place the container upright on the table for 10 seconds to allow any trapped milk to flow back into it.</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">  c. Pour out the collected milk.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">Important: Do not remove any parts from the container before pouring out the milk to avoid leakage.</span><br><br><br></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span></strong><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></strong></a><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></strong></p>",
+    "content_text": "Transferring Milk:\n1. Pause or turn off the breast pump. Lean forward when taking out the pump to prevent leakage.\n2. Remove the container from the pump hub.\n3. Open the container lid.\n4. Pour out the milk:\na. Tilt the container with the flange tunnel facing up and the pouring spout down.\nb. Remove the diaphragm, and place the container upright on the table for 10 seconds to allow any trapped milk to flow back into it.\nc. Pour out the collected milk.\nImportant: Do not remove any parts from the container before pouring out the milk to avoid leakage.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 270,
+    "like_count": 1,
+    "last_published_at": "2026-05-09 06:37:58",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

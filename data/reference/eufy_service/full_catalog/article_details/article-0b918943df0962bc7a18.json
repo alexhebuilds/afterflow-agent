@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0b918943df0962bc7a18",
+  "fetched_at_utc": "2026-09-27T12:13:37.337685+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-E-error-code",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-I-do-if-Bottle-Washer-S1-T6600-S1-Pro-T6010-displays-the-E-error-code",
+    "content_type": "text/html",
+    "source_sha256": "2494418015cb833f8b8b12d8aa1f0cb5e33d335fcac878643da3b79ead49814d",
+    "source_bytes": 262509,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "39",
+    "title": "What should I do if Bottle Washer S1（T6600）/S1 Pro（T6010） displays the E error code?",
+    "content_html": "<p style=\"margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">An abnormal condition has been detected. Restart the device by reconnecting the power. If it still does not function properly, contact customer service.</span><br><br></p>\n<p style=\"margin-top: 0pt;\"> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions, please don&#39;t hesitate to contact </span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #1155cc;text-decoration: underline;text-decoration-skip-ink: none;\">eufy Support Engineers</span></a><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\"> for further assistance.</span></p>",
+    "content_text": "An abnormal condition has been detected. Restart the device by reconnecting the power. If it still does not function properly, contact customer service.\nIf you have any other questions, please don't hesitate to contact eufy Support Engineers for further assistance.",
+    "view_count": 216,
+    "like_count": 1,
+    "last_published_at": "2026-04-28 08:37:36",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

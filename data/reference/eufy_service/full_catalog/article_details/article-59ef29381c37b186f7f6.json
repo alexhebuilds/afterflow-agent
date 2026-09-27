@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-59ef29381c37b186f7f6",
+  "fetched_at_utc": "2026-09-27T12:20:22.929159+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-happens-when-the-storage-capacity-of-the-Video-Doorbell-Slim-becomes-full",
+    "resolved_url": "https://service.eufy.com/article-description/What-happens-when-the-storage-capacity-of-the-Video-Doorbell-Slim-becomes-full",
+    "content_type": "text/html",
+    "source_sha256": "0471cea2369ff2c65fc39525c9195aa0aae36bf9c01708d63918deef95d024ca",
+    "source_bytes": 283331,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11057",
+    "title": "What happens when the storage capacity of the Video Doorbell Slim becomes full?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">When the storage capacity of your eufy Video Doorbell Slim becomes full, new video recordings will automatically overwrite the oldest video recordings. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If there are any other questions regarding the Video Doorbell Slim, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for further assistance.</span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "When the storage capacity of your eufy Video Doorbell Slim becomes full, new video recordings will automatically overwrite the oldest video recordings.\nIf there are any other questions regarding the Video Doorbell Slim, please contact us for further assistance.",
+    "view_count": 3139,
+    "like_count": 1,
+    "last_published_at": "2025-04-07 09:39:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

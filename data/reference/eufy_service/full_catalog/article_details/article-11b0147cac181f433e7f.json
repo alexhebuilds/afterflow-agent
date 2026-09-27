@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-11b0147cac181f433e7f",
+  "fetched_at_utc": "2026-09-27T12:14:12.731897+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-upload-any-audio-file-to-use-as-a-quick-response-message-on-the-doorbell",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-upload-any-audio-file-to-use-as-a-quick-response-message-on-the-doorbell",
+    "content_type": "text/html",
+    "source_sha256": "ae99720f1cb4f9345fe46b8a30815bfc94c7be8ee45245076be3a1ca0c2506d5",
+    "source_bytes": 287506,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4425",
+    "title": "Can I upload any audio file to use as a quick response message on the doorbell?",
+    "content_html": "<p><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No.  Currently, the only supported Quick Response message is the one users manually record using the eufy app.</span></span></span></span></span></span></span></p>",
+    "content_text": "No. Currently, the only supported Quick Response message is the one users manually record using the eufy app.",
+    "view_count": 2736,
+    "like_count": 1,
+    "last_published_at": "2024-12-24 07:03:11",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

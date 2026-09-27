@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-7a04507a06765b6605c0",
+  "fetched_at_utc": "2026-09-27T12:23:21.854622+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-use-eufy-Pet-Dog-Camera-D605-outdoors",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-use-eufy-Pet-Dog-Camera-D605-outdoors",
+    "content_type": "text/html",
+    "source_sha256": "5870fd59f1a2e55ed4282a96a431ea2f739fc01a921081375edfaa2e49205db5",
+    "source_bytes": 259679,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "4177",
+    "title": "Can I use eufy Pet Camera D605 outdoors?",
+    "content_html": "<span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. It is not suitable to use eufy Dog Camera D605 outdoors.</span></span></span></span></span></span>",
+    "content_text": "No. It is not suitable to use eufy Dog Camera D605 outdoors.",
+    "view_count": 896,
+    "like_count": 1,
+    "last_published_at": "2022-05-24 02:37:34",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-15d84d60575e5e65ab3a",
+  "fetched_at_utc": "2026-09-27T12:14:28.216171+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-to-Restart-eufy-Smart-Safe-S10",
+    "resolved_url": "https://service.eufy.com/article-description/How-to-Restart-eufy-Smart-Safe-S10",
+    "content_type": "text/html",
+    "source_sha256": "ec157d73a88d0d41d826b26be7aea5e2151b87240865355d967044efc6e8ed7e",
+    "source_bytes": 259167,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3118",
+    "title": "How to Restart eufy Smart Safe S10",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Currently, eufy Smart Safe S10 does not have the option to restart the system. If you would like to restart your Smart Safe S10, please follow the steps below:</span></span></span></span></span></span></span></p>\n<p> </p>\n<ol><li style=\"list-style-type: decimal;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Launch the eufy app.</span></span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Select the Smart Safe Settings.</span></span></span></span></span></span></span></li><li style=\"list-style-type: decimal;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Select the Remove Device tab to remove the Smart Safe S10 from the app, and then set it up again as a new device.</span></span></span></span></span></span></span></li></ol>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have any further questions regarding eufy Smart Safe S10, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: underline;\"><span style=\"text-decoration-skip-ink: none;\">us</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>",
+    "content_text": "Currently, eufy Smart Safe S10 does not have the option to restart the system. If you would like to restart your Smart Safe S10, please follow the steps below:\nLaunch the eufy app.\nSelect the Smart Safe Settings.\nSelect the Remove Device tab to remove the Smart Safe S10 from the app, and then set it up again as a new device.\nIf you have any further questions regarding eufy Smart Safe S10, please contact us for assistance.",
+    "view_count": 1208,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 06:44:32",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

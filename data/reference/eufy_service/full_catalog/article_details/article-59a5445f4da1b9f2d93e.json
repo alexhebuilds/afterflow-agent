@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-59a5445f4da1b9f2d93e",
+  "fetched_at_utc": "2026-09-27T12:20:21.724216+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-do-I-wash-the-filter-of-HomeVac-S11",
+    "resolved_url": "https://service.eufy.com/article-description/How-do-I-wash-the-filter-of-HomeVac-S11",
+    "content_type": "text/html",
+    "source_sha256": "439dc47f5d90aa555acfad168135269605285d4cd695b0fede489cf056a88238",
+    "source_bytes": 267900,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11317",
+    "title": "How do I wash the filter of HomeVac S11?",
+    "content_html": "Rinse the filter and container with running water (room temperature) and let them completely air-dry. Do not expose them to direct sunlight or high temperatures.",
+    "content_text": "Rinse the filter and container with running water (room temperature) and let them completely air-dry. Do not expose them to direct sunlight or high temperatures.",
+    "view_count": 3621,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:31:01",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

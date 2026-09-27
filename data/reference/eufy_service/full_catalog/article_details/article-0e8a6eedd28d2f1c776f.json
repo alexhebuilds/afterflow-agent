@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0e8a6eedd28d2f1c776f",
+  "fetched_at_utc": "2026-09-27T12:13:52.270727+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-the-eufyCam-system-support-7x24-recording",
+    "resolved_url": "https://service.eufy.com/article-description/Does-the-eufyCam-system-support-7x24-recording",
+    "content_type": "text/html",
+    "source_sha256": "8577a7d8c8d4d936c2d6a0812326b4839f255ebf5af5130077d6a94db8c693b0",
+    "source_bytes": 292719,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11174",
+    "title": "Does the eufyCam system support 7x24 recording?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 18px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">No. </span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">The eufyCams are<b> powered by batteries</b>. eufyCam is designed to offer a good balance between battery life and event capturing.</span></span></span></span></span></span></span></p>\n<span style=\"font-size: 16px;\"> </span>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">For HomeBase and EufyCam series systems, with Motion Detection, Human Detection technologies built-in, the system can detect and capture the most important events and eliminate unnecessary alerts, such as passing cars and small animals. This can increase efficiency and reduce intrusive alerts. </span></span></span></span></span></span></span></p>\n<span style=\"font-size: 16px;\">  </span>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Note: </span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">1. HomeBase E and eufyCam E systems don&#39;t support smart detection technology.</span></span></span></span></span></span></span></p>\n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">2. Indoor Cam supports 7x24 continuous recording, but <b>eufyCam cannot support 7x24 recording</b>. </span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "No.\nThe eufyCams are powered by batteries. eufyCam is designed to offer a good balance between battery life and event capturing.\nFor HomeBase and EufyCam series systems, with Motion Detection, Human Detection technologies built-in, the system can detect and capture the most important events and eliminate unnecessary alerts, such as passing cars and small animals. This can increase efficiency and reduce intrusive alerts.\nNote:\n1. HomeBase E and eufyCam E systems don't support smart detection technology.\n2. Indoor Cam supports 7x24 continuous recording, but eufyCam cannot support 7x24 recording.",
+    "view_count": 28562,
+    "like_count": 5,
+    "last_published_at": "2021-11-04 09:05:29",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

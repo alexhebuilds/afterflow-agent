@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-4948f8d8f3aa19416481",
+  "fetched_at_utc": "2026-09-27T12:18:53.125268+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/How-often-does-the-water-fountain-s-filter-element-need-to-be-changed",
+    "resolved_url": "https://service.eufy.com/article-description/How-often-does-the-water-fountain-s-filter-element-need-to-be-changed",
+    "content_type": "text/html",
+    "source_sha256": "8aebc43ec6f0f65ac471b420191ef27b3257e7e170ee6af6ba43bbfaaeb73231",
+    "source_bytes": 262377,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "10798",
+    "title": "How often does the water fountain's filter element need to be changed?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">It is recommended to change it once </span></span></span><span style=\"font-weight: 700;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">every two months</span></span></span><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> to ensure the filtering effect. The price of </span></span></span></span></span></span></span><a href=\"https://www.amazon.com/Replacement-eufy-Fountain-Certified-Accessory/dp/B08LZGM28B/ref=pd_bxgy_img_2/144-9690306-3337946?_encoding=UTF8&amp;pd_rd_i=B08LZGM28B&amp;pd_rd_r=801d74fc-dee7-495c-b21b-d0a25850b16a&amp;pd_rd_w=xMu47&amp;pd_rd_wg=vpjSW&amp;pf_rd_p=fd3ebcd0-c1a2-44cf-aba2-bbf4810b3732&amp;pf_rd_r=5JQ4817CRMT0HYNPAZDP&amp;psc=1&amp;refRID=5JQ4817CRMT0HYNPAZDP\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">3-Pack filters</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> is less than $30.</span></span></span></span></span></span></span></span></p>\n \n\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><a href=\"https://support.eufylife.com/s/article/eufy-Petcare-Water-Fountain-FAQ\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Tell me more</span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">about eufy Petcare Water Fountain FAQ.</span></span></span></span></span></span></span></span></p>\n<br> ",
+    "content_text": "It is recommended to change it once every two months to ensure the filtering effect. The price of 3-Pack filters is less than $30.\nTell me more about eufy Petcare Water Fountain FAQ.",
+    "view_count": 1452,
+    "like_count": 1,
+    "last_published_at": "2021-11-04 09:13:18",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

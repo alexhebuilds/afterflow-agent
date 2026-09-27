@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-718127812c05853f0bec",
+  "fetched_at_utc": "2026-09-27T12:22:37.019969+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/What-should-customers-confirm-before-purchasing-to-ensure-optimal-performance",
+    "resolved_url": "https://service.eufy.com/article-description/What-should-customers-confirm-before-purchasing-to-ensure-optimal-performance",
+    "content_type": "text/html",
+    "source_sha256": "3ec9c0b7c2260bc39ffc9d96b0a06d5b680aac9c42054d07222f9d8848f1a001",
+    "source_bytes": 266568,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "274",
+    "title": "What should customers confirm before purchasing to ensure optimal performance?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">Before Purchasing</span></strong></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">Please confirm the following for optimal performance:</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">· Lawn Size: Under the max mapping area of 500 m² (0.12 ac / 5,382 sq ft).</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">· Slope Check: Under 32% (18 degrees).</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">· Grass Type: No dense Zoysia or St. Augustine grass. Grass height under 9 cm (3.5 in).</span></p>\n<p style=\"line-height: 1.8;margin-top: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #101828;\">· Terrain: Mostly flat with variations under 3 cm (1.2 in).</span></p>",
+    "content_text": "Before Purchasing\nPlease confirm the following for optimal performance:\n· Lawn Size: Under the max mapping area of 500 m² (0.12 ac / 5,382 sq ft).\n· Slope Check: Under 32% (18 degrees).\n· Grass Type: No dense Zoysia or St. Augustine grass. Grass height under 9 cm (3.5 in).\n· Terrain: Mostly flat with variations under 3 cm (1.2 in).",
+    "view_count": 112,
+    "like_count": 1,
+    "last_published_at": "2026-05-26 06:34:30",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

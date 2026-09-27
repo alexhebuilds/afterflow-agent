@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-22ce386dda2c7de5ad2e",
+  "fetched_at_utc": "2026-09-27T12:15:16.615421+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Why-does-my-RoboVac-vacuum-in-a-random-path-Bounce-Technology",
+    "resolved_url": "https://service.eufy.com/article-description/Why-does-my-RoboVac-vacuum-in-a-random-path-Bounce-Technology",
+    "content_type": "text/html",
+    "source_sha256": "cc155b69c49362546b525047d2830c184dfe283f3a7581affc070db21001e1be",
+    "source_bytes": 295251,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "6581",
+    "title": "Why does my RoboVac vacuum in a random path? (Bounce Technology)",
+    "content_html": "<span style=\"font-size: 16px;\"><a href=\"https://us.eufylife.com/collections/bounce-series\" style=\"text-decoration: none;\" target=\"_blank\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Bounce Series</span></span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> Models: RoboVac 11,11C,11S,11S PLUS,11S MAX,12,15C,15C MAX,15T,25C,30,30C ,30C MAX, etc. </span></span></span></span></span></span></span></span><br> \n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"background-color: #ffffff;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Those RoboVacs with bounce technology do not have a mapping function. It changes directions when it encounters obstacles and works in a back-and-forth, straight-line pattern. It will eventually cover the whole room but it takes some time. Although it takes some time, it cleans the floor smoothly and returns to the charging base automatically. No further hassle required.</span></span></span></span></span></span></span></span></p>\n<span style=\"font-size: 16px;\"><img alt=\"bounce.png\" src=\"https://ankertechnologycompanyltd.file.force.com/servlet/rtaImage?eid=ka05g000001ENWT&amp;feoid=00N5g000006VvPN&amp;refid=0EM5g000000RWOf\"></img></span>",
+    "content_text": "Bounce Series Models: RoboVac 11,11C,11S,11S PLUS,11S MAX,12,15C,15C MAX,15T,25C,30,30C ,30C MAX, etc.\nThose RoboVacs with bounce technology do not have a mapping function. It changes directions when it encounters obstacles and works in a back-and-forth, straight-line pattern. It will eventually cover the whole room but it takes some time. Although it takes some time, it cleans the floor smoothly and returns to the charging base automatically. No further hassle required.",
+    "view_count": 5976,
+    "like_count": 2,
+    "last_published_at": "2022-07-12 07:14:13",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

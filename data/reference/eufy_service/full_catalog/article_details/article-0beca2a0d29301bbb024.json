@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-0beca2a0d29301bbb024",
+  "fetched_at_utc": "2026-09-27T12:13:40.203605+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Can-I-turn-off-audio-for-streaming-on-eufy-app-for-privacy-purposes",
+    "resolved_url": "https://service.eufy.com/article-description/Can-I-turn-off-audio-for-streaming-on-eufy-app-for-privacy-purposes",
+    "content_type": "text/html",
+    "source_sha256": "bc37f100e768125b8a94066b31ec18dedf575c055e0535b5364af09342d1aa6c",
+    "source_bytes": 291562,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3911",
+    "title": "Can I turn off audio for streaming on eufy app for privacy purposes?",
+    "content_html": "<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 12pt;font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes.  Audio can be muted on eufy Outdoor Cam after the user launches eufy app and selects Camera Settings &gt; Audio Settings &gt; Audio Recording to disable audio recording when the camera records videos.</span></span></span></span></span></span></p>",
+    "content_text": "Yes. Audio can be muted on eufy Outdoor Cam after the user launches eufy app and selects Camera Settings > Audio Settings > Audio Recording to disable audio recording when the camera records videos.",
+    "view_count": 7257,
+    "like_count": 1,
+    "last_published_at": "2026-08-13 10:12:58",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

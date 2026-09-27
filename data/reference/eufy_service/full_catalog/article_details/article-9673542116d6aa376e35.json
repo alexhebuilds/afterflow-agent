@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-9673542116d6aa376e35",
+  "fetched_at_utc": "2026-09-27T12:25:52.124169+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Does-eufy-Garage-Control-Cam-support-RTSP-NAS",
+    "resolved_url": "https://service.eufy.com/article-description/Does-eufy-Garage-Control-Cam-support-RTSP-NAS",
+    "content_type": "text/html",
+    "source_sha256": "fff0c9392136a3fca90dbac6147909ff0d242b9b483563ab55aa88e70c923899",
+    "source_bytes": 261567,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "3406",
+    "title": "Does eufy Garage-Control Cam support RTSP/NAS?",
+    "content_html": "<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Yes. eufy Garage-Control Cam supports using RTSP (Real Time Streaming Protocol) and saving videos to NAS (Network Attached Storage). Please note using NAS requires you to configure proper surveillance software with the RTSP feature.</span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Once you have added your eufy Garage-Control Cam to the eufy app, please proceed to camera Settings &gt; General &gt; Storage &gt; NAS(RTSP) to start the process. You can also visit </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/article/Using-NAS-Storage-Step-by-Step\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">Using NAS Storage Step by Step</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> for detailed instructions. </span></span></span></span></span></span></span></p>\n<p> </p>\n<p style=\"line-height: 1.7999999999999998;\"><span style=\"font-size: 16px;\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">If you have further questions regarding NAS compatibility with eufy Garage-Control Cam, please contact </span></span></span></span></span></span><a href=\"https://support.eufylife.com/s/contact-us\" style=\"text-decoration: none;\" target=\"_blank\" rel=\"noopener noreferrer\"><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">us</span></span></span></span></span></span></a><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #1155cc;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\"> </span></span></span></span></span></span><span style=\"font-variant: normal;white-space: pre-wrap;\"><span style=\"font-family: &#39;Open Sans&#39;,sans-serif;\"><span style=\"color: #000000;\"><span style=\"font-weight: 400;\"><span style=\"font-style: normal;\"><span style=\"text-decoration: none;\">for assistance.</span></span></span></span></span></span></span></p>\n<p><br> </p>",
+    "content_text": "Yes. eufy Garage-Control Cam supports using RTSP (Real Time Streaming Protocol) and saving videos to NAS (Network Attached Storage). Please note using NAS requires you to configure proper surveillance software with the RTSP feature.\nOnce you have added your eufy Garage-Control Cam to the eufy app, please proceed to camera Settings > General > Storage > NAS(RTSP) to start the process. You can also visit Using NAS Storage Step by Step for detailed instructions.\nIf you have further questions regarding NAS compatibility with eufy Garage-Control Cam, please contact us for assistance.",
+    "view_count": 12420,
+    "like_count": 1,
+    "last_published_at": "2026-08-18 06:57:10",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

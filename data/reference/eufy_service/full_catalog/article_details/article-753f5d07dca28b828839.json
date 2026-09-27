@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-753f5d07dca28b828839",
+  "fetched_at_utc": "2026-09-27T12:22:59.576615+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Which-types-of-events-are-recorded-in-the-Daily-Report-feature-on-the-Smart-Display-E10",
+    "resolved_url": "https://service.eufy.com/article-description/Which-types-of-events-are-recorded-in-the-Daily-Report-feature-on-the-Smart-Display-E10",
+    "content_type": "text/html",
+    "source_sha256": "f265372c3dbbc0618611385ee9df3a8232bb078484cf75f82e132a3a91573c5a",
+    "source_bytes": 262056,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "1770",
+    "title": "Which types of events are recorded in the Daily Report feature on the Smart Display E10?",
+    "content_html": "<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">The Daily Report feature provides a detailed report of events captured by cameras when the Cross-Camera Tracking feature is enabled.</span></p>\n<p> </p>\n<p style=\"line-height: 1.8;margin-top: 0pt;margin-bottom: 0pt;\"><strong><span style=\"font-size: 12pt;font-family: &#39;Open Sans&#39;, sans-serif;color: #000000;\">If you have any other questions about the Smart Display E10, please don&#39;t hesitate to contact us for further assistance.</span></strong></p>",
+    "content_text": "The Daily Report feature provides a detailed report of events captured by cameras when the Cross-Camera Tracking feature is enabled.\nIf you have any other questions about the Smart Display E10, please don't hesitate to contact us for further assistance.",
+    "view_count": 689,
+    "like_count": 1,
+    "last_published_at": "2025-06-06 07:29:46",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}

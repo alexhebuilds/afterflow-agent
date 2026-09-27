@@ -1,0 +1,25 @@
+{
+  "schema_version": 2,
+  "resource_id": "article-e0047685602673409ca3",
+  "fetched_at_utc": "2026-09-27T12:34:24.859077+00:00",
+  "source": {
+    "requested_url": "https://service.eufy.com/article-description/Will-HomeVac-H11-stand-up-on-it-s-own",
+    "resolved_url": "https://service.eufy.com/article-description/Will-HomeVac-H11-stand-up-on-it-s-own",
+    "content_type": "text/html",
+    "source_sha256": "f195d13b46d73efbf1b3eb3ab7b7b3b07cb833c3cb0330613e7f0322802bba18",
+    "source_bytes": 260473,
+    "next_build_id": "1TbHg4N090egnLY4INjAp"
+  },
+  "article": {
+    "article_id": "11390",
+    "title": "Will HomeVac H11 stand up on it's own?",
+    "content_html": "The vacuum cleaner stand on the front cover. Place the vacuum cleaner on a flat surface.",
+    "content_text": "The vacuum cleaner stand on the front cover. Place the vacuum cleaner on a flat surface.",
+    "view_count": 805,
+    "like_count": 1,
+    "last_published_at": "2021-10-26 01:24:17",
+    "video_url": null,
+    "thumbnail_url": null,
+    "download_url": null
+  }
+}
