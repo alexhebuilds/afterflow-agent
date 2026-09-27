@@ -17,9 +17,10 @@
 
 ## 原型图册
 
-[查看或下载 TraceWeave UI 原型图册（PDF，共 5 页）](./docs/assets/TraceWeave-Prototype-Gallery.pdf)
+[查看或下载 TraceWeave UI 原型图册（PDF，共 23 页）](./docs/assets/TraceWeave-Prototype-Gallery.pdf)
 
-图册仅收录当前版本的服务首页、买家服务 Agent、卖家工作台及移动端界面，避免将旧版探索稿与当前方案混合展示。
+图册收录 `_shots` 目录中的全部图片：前 5 页为当前产品原型，后续页面为买家、卖家、
+运营端的补充状态及早期视觉探索，便于完整查看方案演进。
 
 ## 核心体验
 
