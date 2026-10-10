@@ -18,6 +18,7 @@ frontend/playwright-report/
 # Local configuration and runtime data
 .env
 .env.local
+比赛资源.md
 backend/var/
 backend/data/*
 !backend/data/.gitkeep
