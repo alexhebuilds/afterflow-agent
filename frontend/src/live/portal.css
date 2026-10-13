@@ -3154,9 +3154,10 @@ select { border-radius: 4px; }
   background: #fff;
 }
 .support-center-hero {
-  width: 100%;
+  width: min(1320px, 100%);
   height: 500px;
   min-height: 500px;
+  margin: 0 auto;
   display: block;
   position: relative;
   overflow: hidden;
@@ -3169,21 +3170,19 @@ select { border-radius: 4px; }
   min-height: 0;
   margin: 0;
   position: absolute;
-  inset: 0;
+  inset: 0 0 0 38%;
   z-index: 0;
   overflow: hidden;
   background: #f7f8f7;
 }
 .support-center-hero-media img {
-  width: 59%;
-  height: 84%;
-  margin-left: auto;
+  width: 100%;
+  height: 82%;
+  margin: 0;
   display: block;
   object-fit: contain;
   object-position: right top;
   filter: saturate(.88) contrast(.98);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 34%, rgba(0, 0, 0, .45) 44%, #000 58%);
-  mask-image: linear-gradient(90deg, transparent 0%, transparent 34%, rgba(0, 0, 0, .45) 44%, #000 58%);
 }
 .support-center-hero::after {
   content: "";
@@ -3195,18 +3194,18 @@ select { border-radius: 4px; }
   background: linear-gradient(
     90deg,
     #fff 0%,
-    #fff 33%,
-    rgba(255, 255, 255, .98) 41%,
-    rgba(255, 255, 255, .84) 49%,
-    rgba(255, 255, 255, .45) 58%,
-    rgba(255, 255, 255, .12) 68%,
-    rgba(255, 255, 255, 0) 78%
+    #fff 32%,
+    rgba(255, 255, 255, .98) 39%,
+    rgba(255, 255, 255, .86) 46%,
+    rgba(255, 255, 255, .52) 55%,
+    rgba(255, 255, 255, .15) 65%,
+    rgba(255, 255, 255, 0) 74%
   );
 }
 .support-center-hero-copy {
   width: min(850px, 65%);
   min-height: 500px;
-  padding: 36px 32px 118px max(76px, calc((100vw - 1440px) / 2 + 76px));
+  padding: 36px 32px 118px clamp(16px, calc(736px - 50vw), 76px);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -3466,6 +3465,7 @@ select { border-radius: 4px; }
     padding: 0 0 24px;
   }
   .support-center-hero {
+    width: 100%;
     height: 520px;
     min-height: 520px;
     display: block;
@@ -3473,6 +3473,7 @@ select { border-radius: 4px; }
   }
   .support-center-hero-media {
     min-height: 0;
+    inset: 0;
     aspect-ratio: auto;
   }
   .support-center-hero-media img {
@@ -3481,8 +3482,6 @@ select { border-radius: 4px; }
     margin: 205px 0 0;
     object-fit: cover;
     object-position: center 62%;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
   .support-center-hero::after {
     background: linear-gradient(
