@@ -110,7 +110,10 @@ onMounted(async () => {
   <div class="support-home-page">
     <section class="support-center-hero">
       <figure class="support-center-hero-media">
-        <img src="/support-hero-scene.png" alt="明亮客厅中的 eufy 扫地机器人">
+        <picture>
+          <source media="(max-width: 760px)" srcset="/support-hero-mobile.png">
+          <img src="/support-hero-banner.jpg" alt="明亮客厅中的 eufy 扫地机器人">
+        </picture>
       </figure>
       <div class="support-center-hero-copy">
         <div class="eyebrow">EUFY SUPPORT CENTER</div>

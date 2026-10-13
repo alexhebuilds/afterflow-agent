@@ -3170,23 +3170,28 @@ select { border-radius: 4px; }
   min-height: 0;
   margin: 0;
   position: absolute;
-  inset: 0 0 0 38%;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
   background: #f7f8f7;
 }
+.support-center-hero-media picture {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 .support-center-hero-media img {
   width: 100%;
-  height: 82%;
+  height: 100%;
   margin: 0;
   display: block;
-  object-fit: contain;
-  object-position: right top;
+  object-fit: cover;
+  object-position: center;
   filter: saturate(.88) contrast(.98);
 }
 .support-center-hero::after {
   content: "";
-  display: block;
+  display: none;
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -3484,6 +3489,7 @@ select { border-radius: 4px; }
     object-position: center 62%;
   }
   .support-center-hero::after {
+    display: block;
     background: linear-gradient(
       180deg,
       #fff 0%,
