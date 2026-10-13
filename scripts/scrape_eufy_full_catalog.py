@@ -7,11 +7,14 @@ import argparse
 import csv
 import hashlib
 import html
+import io
 import json
 import re
+import shutil
 import sys
 import threading
 import time
+import unicodedata
 import urllib.parse
 from collections.abc import Callable, Iterable
 from concurrent.futures import Future, ThreadPoolExecutor, as_completed
@@ -21,6 +24,7 @@ from pathlib import Path
 from typing import Any, ClassVar
 from xml.etree import ElementTree
 
+from PIL import Image, UnidentifiedImageError
 from scrape_eufy_service import (
     DEFAULT_SOURCE,
     flatten_catalog,
@@ -38,6 +42,13 @@ DEFAULT_ARTICLE_SITEMAP = (
     "https://service.eufy.com/server-sitemap-index-article.xml"
 )
 SCHEMA_VERSION = 2
+ALLOWED_IMAGE_HOSTS = {"support.eufy.com"}
+IMAGE_MEDIA_TYPES = {
+    "JPEG": ("image/jpeg", ".jpg"),
+    "PNG": ("image/png", ".png"),
+    "WEBP": ("image/webp", ".webp"),
+}
+MAX_PRODUCT_IMAGE_BYTES = 32 * 1024 * 1024
 
 
 class TextExtractor(HTMLParser):
@@ -121,6 +132,15 @@ def parse_args() -> argparse.Namespace:
         help="Fetch the body of every linked FAQ/article (default: disabled).",
     )
     parser.add_argument(
+        "--include-product-images",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help=(
+            "Download and verify official product images as catalog assets "
+            "(default: enabled)."
+        ),
+    )
+    parser.add_argument(
         "--article-scope",
         choices=("linked", "sitemap"),
         default="linked",
@@ -133,11 +153,28 @@ def parse_args() -> argparse.Namespace:
         help="Reuse valid per-item JSON files (default: enabled).",
     )
     parser.add_argument(
+        "--retain-source-cache",
+        action=argparse.BooleanOptionalAction,
+        default=False,
+        help=(
+            "Keep per-product and per-article source caches after aggregation "
+            "(default: disabled)."
+        ),
+    )
+    parser.add_argument(
         "--postprocess-only",
         action="store_true",
         help=(
             "Rebuild classification, reports, article export and checksums from "
             "existing files without making network requests."
+        ),
+    )
+    parser.add_argument(
+        "--product-images-only",
+        action="store_true",
+        help=(
+            "Refresh product image assets from the existing product profiles "
+            "without crawling product or article pages."
         ),
     )
     return parser.parse_args()
@@ -175,7 +212,7 @@ def write_csv(
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".tmp")
     with temporary.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=fields)
+        writer = csv.DictWriter(file, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     temporary.replace(path)
@@ -461,6 +498,180 @@ def fetch_with_metadata(
     return load_bytes(url, timeout)
 
 
+def normalize_product_image_url(raw_url: str) -> str:
+    url = "".join(
+        character
+        for character in raw_url.strip()
+        if unicodedata.category(character) != "Cf"
+    )
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != "https" or parsed.hostname not in ALLOWED_IMAGE_HOSTS:
+        raise ValueError(f"untrusted product image URL: {url}")
+    return parsed._replace(fragment="").geturl()
+
+
+def inspect_product_image(content: bytes) -> tuple[str, str, str, int, int]:
+    if not content or len(content) > MAX_PRODUCT_IMAGE_BYTES:
+        raise ValueError(f"invalid product image size: {len(content)} bytes")
+    try:
+        with Image.open(io.BytesIO(content)) as image:
+            image.verify()
+            image_format = str(image.format or "").upper()
+        with Image.open(io.BytesIO(content)) as image:
+            width, height = image.size
+    except (UnidentifiedImageError, OSError) as exc:
+        raise ValueError("product image cannot be decoded") from exc
+    if image_format not in IMAGE_MEDIA_TYPES:
+        raise ValueError(f"unsupported product image format: {image_format}")
+    if width <= 0 or height <= 0 or width * height > 64_000_000:
+        raise ValueError(f"invalid product image dimensions: {width}x{height}")
+    media_type, extension = IMAGE_MEDIA_TYPES[image_format]
+    return image_format, media_type, extension, width, height
+
+
+def product_image_requests(
+    profiles: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    requests: list[dict[str, Any]] = []
+    for profile in profiles:
+        for position, raw_url in enumerate(profile.get("image_urls") or [], start=1):
+            requests.append(
+                {
+                    "product_id": str(profile["product_id"]),
+                    "position": position,
+                    "source_url": normalize_product_image_url(str(raw_url)),
+                }
+            )
+    return requests
+
+
+def product_image_stem(product_id: str, position: int) -> str:
+    safe_id = re.sub(r"[^A-Za-z0-9_-]+", "-", product_id).strip("-")[:80]
+    if not safe_id:
+        safe_id = hashlib.sha256(product_id.encode("utf-8")).hexdigest()[:20]
+    identity = hashlib.sha256(product_id.encode("utf-8")).hexdigest()[:8]
+    return f"{safe_id}-{identity}-{position:02d}"
+
+
+def image_asset_metadata(
+    request: dict[str, Any],
+    path: Path,
+    output_dir: Path,
+    resolved_url: str,
+    content_type: str | None,
+) -> dict[str, Any]:
+    content = path.read_bytes()
+    _image_format, media_type, _extension, width, height = inspect_product_image(
+        content
+    )
+    return {
+        "product_id": str(request["product_id"]),
+        "position": int(request["position"]),
+        "source_url": str(request["source_url"]),
+        "resolved_url": resolved_url,
+        "source_content_type": content_type,
+        "relative_path": path.relative_to(output_dir).as_posix(),
+        "media_type": media_type,
+        "bytes": len(content),
+        "sha256": sha256_bytes(content),
+        "width": width,
+        "height": height,
+    }
+
+
+def fetch_product_image(
+    request: dict[str, Any],
+    output_dir: Path,
+    timeout: float,
+    limiter: RateLimiter,
+    resume: bool,
+) -> dict[str, Any]:
+    product_id = str(request["product_id"])
+    position = int(request["position"])
+    source_url = normalize_product_image_url(str(request["source_url"]))
+    request = {**request, "source_url": source_url}
+    image_dir = output_dir / "product_images"
+    image_dir.mkdir(parents=True, exist_ok=True)
+    stem = product_image_stem(product_id, position)
+
+    if resume:
+        for _media_type, extension in IMAGE_MEDIA_TYPES.values():
+            existing = image_dir / f"{stem}{extension}"
+            if not existing.is_file():
+                continue
+            try:
+                return image_asset_metadata(
+                    request,
+                    existing,
+                    output_dir,
+                    source_url,
+                    None,
+                )
+            except (OSError, ValueError):
+                existing.unlink(missing_ok=True)
+
+    content, resolved_url, content_type = fetch_with_metadata(
+        source_url,
+        timeout,
+        limiter,
+    )
+    resolved = urllib.parse.urlparse(resolved_url)
+    if resolved.scheme != "https" or resolved.hostname not in ALLOWED_IMAGE_HOSTS:
+        raise ValueError(f"untrusted resolved product image URL: {resolved_url}")
+    _image_format, _media_type, extension, _width, _height = inspect_product_image(
+        content
+    )
+    output_path = image_dir / f"{stem}{extension}"
+    temporary = output_path.with_suffix(output_path.suffix + ".part")
+    temporary.write_bytes(content)
+    temporary.replace(output_path)
+    for _other_media_type, other_extension in IMAGE_MEDIA_TYPES.values():
+        if other_extension != extension:
+            (image_dir / f"{stem}{other_extension}").unlink(missing_ok=True)
+    return image_asset_metadata(
+        request,
+        output_path,
+        output_dir,
+        resolved_url,
+        content_type,
+    )
+
+
+def attach_product_images(
+    profiles: list[dict[str, Any]],
+    image_assets: list[dict[str, Any]],
+) -> None:
+    assets_by_product: dict[str, list[dict[str, Any]]] = {}
+    for asset in image_assets:
+        assets_by_product.setdefault(str(asset["product_id"]), []).append(asset)
+    for profile in profiles:
+        assets = sorted(
+            assets_by_product.get(str(profile["product_id"]), []),
+            key=lambda item: int(item["position"]),
+        )
+        profile["images"] = assets
+        if assets:
+            availability = "published"
+        elif profile.get("image_urls"):
+            availability = "unavailable"
+        else:
+            availability = "not_published"
+        profile.setdefault("field_availability", {})["images"] = availability
+
+
+def product_image_assets(
+    profiles: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    return sorted(
+        (
+            asset
+            for profile in profiles
+            for asset in profile.get("images") or []
+        ),
+        key=lambda item: (str(item["product_id"]), int(item["position"])),
+    )
+
+
 def fetch_product_detail(
     product: dict[str, Any],
     detail_dir: Path,
@@ -618,6 +829,11 @@ def merge_resources(
         product_id = str(product["product_id"])
         detail = details_by_id.get(product_id)
         support = detail.get("support", {}) if detail else {}
+        spec_parameters = (
+            product.get("spec_parameters")
+            or support.get("parameters")
+            or None
+        )
         resource_ids: dict[str, list[str]] = {
             "downloads": [],
             "articles": [],
@@ -636,6 +852,8 @@ def merge_resources(
         profiles.append(
             {
                 **product,
+                "images": [],
+                "spec_parameters": spec_parameters,
                 "description": None,
                 "sn_instructions": None,
                 "box_contents": None,
@@ -656,14 +874,9 @@ def merge_resources(
                 ),
                 "field_availability": {
                     "basic_identity": "published",
-                    "images": (
-                        "published" if product.get("image_urls") else "not_published"
-                    ),
+                    "images": "not_published",
                     "specifications": (
-                        "published"
-                        if product.get("spec_parameters")
-                        or support.get("parameters")
-                        else "not_published"
+                        "published" if spec_parameters else "not_published"
                     ),
                     "sn_instructions": "not_published",
                     "box_contents": "not_published",
@@ -709,6 +922,11 @@ def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_ndjson(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as file:
+        return [json.loads(line) for line in file if line.strip()]
+
+
 def load_article_cache(
     output_dir: Path,
     resources: list[dict[str, Any]],
@@ -724,6 +942,31 @@ def load_article_cache(
             if isinstance(value, dict):
                 rows.append(value)
     return sorted(rows, key=lambda item: str(item["resource_id"]))
+
+
+def load_existing_articles(
+    output_dir: Path,
+    resources: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    article_ids = {
+        str(item["resource_id"])
+        for item in resources
+        if item.get("resource_type") == "article"
+    }
+    rows = load_article_cache(output_dir, resources)
+    if len(rows) == len(article_ids):
+        return rows
+    article_export_path = output_dir / "articles.ndjson"
+    if not article_export_path.is_file():
+        return rows
+    return sorted(
+        (
+            item
+            for item in load_ndjson(article_export_path)
+            if str(item.get("resource_id")) in article_ids
+        ),
+        key=lambda item: str(item["resource_id"]),
+    )
 
 
 def build_article_exports(
@@ -774,10 +1017,9 @@ def build_coverage_report(
         "category_path": lambda item: bool(item.get("category_path")),
         "source_product_url": lambda item: bool(item.get("source_product_url")),
         "detail_page_url": lambda item: bool(item.get("detail_page_url")),
-        "images": lambda item: bool(item.get("image_urls")),
-        "specifications": lambda item: (
-            item.get("field_availability", {}).get("specifications") == "published"
-        ),
+        "image_source_urls": lambda item: bool(item.get("image_urls")),
+        "images": lambda item: bool(item.get("images")),
+        "specifications": lambda item: bool(item.get("spec_parameters")),
         "description": lambda item: bool(item.get("description")),
         "sn_instructions": lambda item: bool(item.get("sn_instructions")),
         "box_contents": lambda item: bool(item.get("box_contents")),
@@ -963,6 +1205,16 @@ def write_readme(
     manifest: dict[str, Any],
 ) -> None:
     counts = manifest["counts"]
+    source_cache_retained = manifest["postprocessing"]["source_cache_retained"]
+    source_cache_line = (
+        "- `product_details/*.json`、`article_details/*.json`、"
+        "`cache_inventory.ndjson`：可选逐页来源缓存与本地 SHA 清单。"
+        if source_cache_retained
+        else (
+            "- 默认使用紧凑快照，不保留可由聚合数据或官网重新生成的逐页来源缓存；"
+            "需要断点缓存时使用 `--retain-source-cache`。"
+        )
+    )
     content = f"""# Eufy Support 全量产品档案快照
 
 > 来源：<https://service.eufy.com/>
@@ -976,6 +1228,9 @@ def write_readme(
 - sitemap 过期/孤儿产品 URL：{counts["stale_sitemap_product_urls"]}
 - 成功抓取产品详情：{counts["successful_product_details"]}
 - 产品详情失败：{counts["failed_product_details"]}
+- 本地产品图片：{counts["product_images"]}
+- 有本地图片的产品：{counts["products_with_images"]}
+- 产品图片抓取失败：{counts["failed_product_images"]}
 - 去重支持资源：{counts["unique_resources"]}
 - 产品与资料关联：{counts["product_resource_links"]}
 - 已抓取文章页：{counts["article_pages"]}
@@ -985,14 +1240,15 @@ def write_readme(
 
 ## 文件
 
-- `product_profiles.json` / `product_profiles.csv`：面向 Product Profile 的产品主表。
+- `product_profiles.json`：面向 Product Profile 的产品主表。
+- `product_images/`：已解码校验的官方产品原图。
+- `product_images_manifest.json`：图片来源、路径、尺寸、字节数与 SHA-256 清单。
 - `categories.json`：分类树扁平节点。
 - `resources.json`：去重后的手册、FAQ/文章、视频索引及关联产品。
 - `product_resource_links.csv`：产品与资料的多对多关系。
-- `product_details/*.json`：逐产品来源快照，支持断点续跑。
-- `articles.ndjson`、`article_details/*.json`：含知识类型、关联产品、正文和来源校验。
+- `articles.ndjson`：含知识类型、关联产品、正文和逐文章来源校验。
 - `coverage_report.json` / `coverage_report.md`：分类统计与字段覆盖率。
-- `cache_inventory.ndjson`：逐产品/文章缓存的本地 SHA 与来源页 SHA。
+{source_cache_line}
 - `sitemap_audit.json`：目录与 sitemap 差异，避免把空详情页算作有效产品。
 - `failures.json`：逐 URL 失败审计。
 - `manifest.json`、`SHA256SUMS`：采集参数、计数与产物 SHA-256。
@@ -1010,26 +1266,32 @@ FAQ、视频和少量参数。未公开的产品简介、SN 位置、包装盒�
 刷新索引：
 
 ```bash
-python3.12 scripts/scrape_eufy_full_catalog.py
+backend/.venv/bin/python scripts/scrape_eufy_full_catalog.py
 ```
 
 继续抓取所有有效产品关联的文章正文：
 
 ```bash
-python3.12 scripts/scrape_eufy_full_catalog.py --include-article-content
+backend/.venv/bin/python scripts/scrape_eufy_full_catalog.py --include-article-content
 ```
 
-仅使用现有缓存重建聚合数据和报告：
+仅校验本地图片并重试缺失图片：
 
 ```bash
-python3.12 scripts/scrape_eufy_full_catalog.py --postprocess-only
+backend/.venv/bin/python scripts/scrape_eufy_full_catalog.py --product-images-only
+```
+
+仅使用现有聚合数据重建知识分类、覆盖报告和校验文件：
+
+```bash
+backend/.venv/bin/python scripts/scrape_eufy_full_catalog.py --postprocess-only
 ```
 
 校验：
 
 ```bash
 (cd {path.parent.as_posix()} && shasum -a 256 -c SHA256SUMS)
-python3.12 scripts/validate_eufy_full_catalog.py
+backend/.venv/bin/python scripts/validate_eufy_full_catalog.py
 ```
 """
     path.write_text(content, encoding="utf-8")
@@ -1042,8 +1304,20 @@ def finalize_outputs(
     resources: list[dict[str, Any]],
     categories: list[dict[str, Any]],
     article_details: list[dict[str, Any]],
+    retain_source_cache: bool,
 ) -> None:
+    attach_product_images(profiles, product_image_assets(profiles))
     enriched_resources = [classify_resource(item) for item in resources]
+    image_assets = product_image_assets(profiles)
+    write_json(output_dir / "product_profiles.json", profiles)
+    write_json(
+        output_dir / "product_images_manifest.json",
+        {
+            "schema_version": SCHEMA_VERSION,
+            "asset_count": len(image_assets),
+            "assets": image_assets,
+        },
+    )
     write_json(output_dir / "resources.json", enriched_resources)
     write_ndjson(
         output_dir / "articles.ndjson",
@@ -1057,10 +1331,17 @@ def finalize_outputs(
     )
     write_json(output_dir / "coverage_report.json", report)
     write_coverage_markdown(output_dir / "coverage_report.md", report)
-    write_ndjson(
-        output_dir / "cache_inventory.ndjson",
-        build_cache_inventory(output_dir, profiles, article_details),
-    )
+    cache_inventory_path = output_dir / "cache_inventory.ndjson"
+    if retain_source_cache:
+        write_ndjson(
+            cache_inventory_path,
+            build_cache_inventory(output_dir, profiles, article_details),
+        )
+    else:
+        cache_inventory_path.unlink(missing_ok=True)
+        (output_dir / "product_profiles.csv").unlink(missing_ok=True)
+        shutil.rmtree(output_dir / "product_details", ignore_errors=True)
+        shutil.rmtree(output_dir / "article_details", ignore_errors=True)
 
     article_content = report["article_content"]
     manifest["counts"].update(
@@ -1071,14 +1352,23 @@ def finalize_outputs(
             "failed_article_pages": manifest["counts"].pop(
                 "failed_article_bodies", 0
             ),
+            "product_images": len(image_assets),
+            "products_with_images": sum(
+                bool(profile.get("images")) for profile in profiles
+            ),
+            "failed_product_images": manifest["counts"].get(
+                "failed_product_images", 0
+            ),
             "knowledge_type_counts": report["knowledge_type_counts"],
         }
     )
     manifest["postprocessing"] = {
         "knowledge_taxonomy": "traceweave-eufy-v1",
         "knowledge_type_provenance_values": ["source_metadata", "inferred"],
-        "cache_inventory_algorithm": "sha256",
+        "source_cache_retained": retain_source_cache,
     }
+    if retain_source_cache:
+        manifest["postprocessing"]["cache_inventory_algorithm"] = "sha256"
     write_json(output_dir / "manifest.json", manifest)
     write_readme(output_dir / "README.md", manifest)
 
@@ -1096,7 +1386,7 @@ def finalize_outputs(
     )
 
 
-def postprocess_existing(output_dir: Path) -> int:
+def postprocess_existing(output_dir: Path, retain_source_cache: bool) -> int:
     required = [
         "categories.json",
         "product_profiles.json",
@@ -1115,7 +1405,7 @@ def postprocess_existing(output_dir: Path) -> int:
         for item in load_json(output_dir / "resources.json")
     ]
     manifest = load_json(output_dir / "manifest.json")
-    article_details = load_article_cache(output_dir, resources)
+    article_details = load_existing_articles(output_dir, resources)
     finalize_outputs(
         output_dir,
         manifest,
@@ -1123,10 +1413,86 @@ def postprocess_existing(output_dir: Path) -> int:
         resources,
         categories,
         article_details,
+        retain_source_cache,
     )
     print(json.dumps(manifest["counts"], ensure_ascii=False, indent=2))
     print(f"postprocessed without network access: {output_dir}")
     return 0
+
+
+def refresh_product_images(
+    output_dir: Path,
+    workers: int,
+    request_interval: float,
+    timeout: float,
+    resume: bool,
+) -> int:
+    required = [
+        "categories.json",
+        "product_profiles.json",
+        "resources.json",
+        "manifest.json",
+    ]
+    missing = [name for name in required if not (output_dir / name).is_file()]
+    if missing:
+        raise FileNotFoundError(
+            "product image refresh input is incomplete: " + ", ".join(missing)
+        )
+    profiles = load_json(output_dir / "product_profiles.json")
+    resources = load_json(output_dir / "resources.json")
+    categories = load_json(output_dir / "categories.json")
+    manifest = load_json(output_dir / "manifest.json")
+    article_details = load_existing_articles(output_dir, resources)
+    limiter = RateLimiter(request_interval)
+    requests = product_image_requests(profiles)
+    image_worker = lambda item: fetch_product_image(
+        item,
+        output_dir,
+        timeout,
+        limiter,
+        resume,
+    )
+    image_assets, image_failures = crawl_items(
+        requests,
+        lambda item: f"{item['product_id']}:{item['position']}",
+        image_worker,
+        workers,
+        "product_image",
+    )
+    attach_product_images(profiles, image_assets)
+    previous_failures = load_json(output_dir / "failures.json")
+    failures = [
+        item
+        for item in previous_failures
+        if item.get("kind") != "product_image"
+    ] + image_failures
+    write_json(output_dir / "failures.json", failures)
+    manifest.setdefault("crawl_config", {})["include_product_images"] = True
+    manifest["counts"].update(
+        {
+            "requested_product_images": len(requests),
+            "product_images": len(image_assets),
+            "products_with_images": sum(
+                bool(profile.get("images")) for profile in profiles
+            ),
+            "failed_product_images": len(image_failures),
+        }
+    )
+    retain_source_cache = bool(
+        manifest.get("postprocessing", {}).get("source_cache_retained")
+    )
+    finalize_outputs(
+        output_dir,
+        manifest,
+        profiles,
+        resources,
+        categories,
+        article_details,
+        retain_source_cache,
+    )
+    print(json.dumps(manifest["counts"], ensure_ascii=False, indent=2))
+    print(f"product images refreshed: {output_dir}")
+    return 1 if image_failures else 0
 
 
 def main() -> int:
@@ -1135,7 +1501,15 @@ def main() -> int:
         raise ValueError("--workers must be between 1 and 12")
     output_dir: Path = args.output_dir
     if args.postprocess_only:
-        return postprocess_existing(output_dir)
+        return postprocess_existing(output_dir, args.retain_source_cache)
+    if args.product_images_only:
+        return refresh_product_images(
+            output_dir,
+            args.workers,
+            args.request_interval,
+            args.timeout,
+            args.resume,
+        )
     detail_dir = output_dir / "product_details"
     article_dir = output_dir / "article_details"
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -1199,42 +1573,30 @@ def main() -> int:
 
     resources, links, profiles = merge_resources(crawl_products, details)
     profiles.sort(key=lambda item: str(item["product_id"]))
+    image_requests = product_image_requests(profiles)
+    image_assets: list[dict[str, Any]] = []
+    image_failures: list[dict[str, Any]] = []
+    if args.include_product_images:
+        image_worker = lambda item: fetch_product_image(
+            item,
+            output_dir,
+            args.timeout,
+            limiter,
+            args.resume,
+        )
+        image_assets, image_failures = crawl_items(
+            image_requests,
+            lambda item: f"{item['product_id']}:{item['position']}",
+            image_worker,
+            args.workers,
+            "product_image",
+        )
+        failures.extend(image_failures)
+    else:
+        shutil.rmtree(output_dir / "product_images", ignore_errors=True)
+    attach_product_images(profiles, image_assets)
     write_json(output_dir / "categories.json", category_rows)
     write_json(output_dir / "product_profiles.json", profiles)
-    write_csv(
-        output_dir / "product_profiles.csv",
-        [
-            "product_id",
-            "product_name",
-            "model_number",
-            "brand",
-            "first_category",
-            "second_category",
-            "detail_page_url",
-            "detail_status",
-            "image_count",
-            "download_count",
-            "article_count",
-            "video_count",
-        ],
-        (
-            {
-                "product_id": item["product_id"],
-                "product_name": item["product_name"],
-                "model_number": item["model_number"],
-                "brand": item["brand"],
-                "first_category": item["first_category"],
-                "second_category": item["second_category"],
-                "detail_page_url": item["detail_page_url"],
-                "detail_status": item["detail_status"],
-                "image_count": len(item["image_urls"]),
-                "download_count": item["support_counts"]["downloads"],
-                "article_count": item["support_counts"]["articles"],
-                "video_count": item["support_counts"]["videos"],
-            }
-            for item in profiles
-        ),
-    )
     write_json(output_dir / "resources.json", resources)
     write_csv(
         output_dir / "product_resource_links.csv",
@@ -1293,7 +1655,7 @@ def main() -> int:
         failures.extend(article_failures)
         article_details.sort(key=lambda item: item["resource_id"])
     else:
-        article_details = load_article_cache(output_dir, resources)
+        article_details = load_existing_articles(output_dir, resources)
 
     write_json(output_dir / "failures.json", failures)
 
@@ -1304,7 +1666,9 @@ def main() -> int:
             "workers": args.workers,
             "request_interval_seconds": args.request_interval,
             "resume": args.resume,
+            "retain_source_cache": args.retain_source_cache,
             "max_products": args.max_products,
+            "include_product_images": args.include_product_images,
             "include_article_content": args.include_article_content,
             "article_scope": args.article_scope,
             "max_articles": args.max_articles,
@@ -1332,6 +1696,12 @@ def main() -> int:
             "requested_product_details": len(crawl_products),
             "successful_product_details": len(details),
             "failed_product_details": len(product_failures),
+            "requested_product_images": len(image_requests),
+            "product_images": len(image_assets),
+            "products_with_images": sum(
+                bool(profile.get("images")) for profile in profiles
+            ),
+            "failed_product_images": len(image_failures),
             "sitemap_product_urls": len(sitemap_rows),
             "stale_sitemap_product_urls": len(stale_ids),
             "catalog_ids_missing_from_sitemap": len(missing_from_sitemap),
@@ -1362,8 +1732,8 @@ def main() -> int:
                 "by the current public product payload."
             ),
             (
-                "Media binaries and PDF files are referenced by official URLs but are "
-                "not downloaded by this crawler."
+                "Official product images are stored and checksummed. PDF and video "
+                "binaries remain referenced by official URLs and are not downloaded."
             ),
             (
                 "Sitemap-only product URLs are audited but excluded from active "
@@ -1378,11 +1748,12 @@ def main() -> int:
         resources,
         category_rows,
         article_details,
+        args.retain_source_cache,
     )
 
     print(json.dumps(manifest["counts"], ensure_ascii=False, indent=2))
     print(f"output: {output_dir}")
-    return 1 if product_failures else 0
+    return 1 if product_failures or image_failures else 0
 
 
 if __name__ == "__main__":

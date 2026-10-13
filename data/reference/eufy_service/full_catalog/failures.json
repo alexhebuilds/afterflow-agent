@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "kind": "product_image",
+    "item_key": "a08e200000d06JuAAI:1",
+    "url": "https://support.eufy.com/",
+    "error_type": "ValueError",
+    "error": "untrusted resolved product image URL: https://service.eufy.com/"
+  },
+  {
+    "kind": "product_image",
+    "item_key": "a085g00000GjBSRAA3:1",
+    "url": "https://support.eufy.com/",
+    "error_type": "ValueError",
+    "error": "untrusted resolved product image URL: https://service.eufy.com/"
+  }
+]

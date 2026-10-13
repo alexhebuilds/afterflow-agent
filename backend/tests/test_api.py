@@ -1,5 +1,7 @@
 import asyncio
+import hashlib
 import io
+import json
 from datetime import timedelta
 from uuid import uuid4
 
@@ -217,6 +219,8 @@ def test_proposal_confirmation_cannot_fabricate_external_completion(client):
         == 409
     )
     service = act(client, service, "cancel_task", task_id=task["id"]).json()
+    assert act(client, service, "close").status_code == 409
+    service = act(staff, service, "release").json()
     service = act(client, service, "close").json()
     assert service["status"] == "closed"
     assert (
@@ -263,7 +267,18 @@ def test_real_upload_content_validation_and_download_authorization(client):
     engine = __import__("app.db", fromlist=["engine"]).engine
     engine.dispose()
     assert client.get(attachment["url"]).content == data
-    closed = act(client, response.json(), "close")
+    service = response.json()
+    stopped = post(
+        client,
+        f"/api/services/{service['service_ref']}/cancel-run",
+        {
+            "expected_version": service["version"],
+            "run_id": service["run"]["run_id"],
+            "expected_run_version": service["run"]["run_version"],
+        },
+    )
+    assert stopped.status_code == 200
+    closed = act(client, stopped.json(), "close")
     assert closed.status_code == 200
     replay = client.post(
         path,
@@ -272,6 +287,27 @@ def test_real_upload_content_validation_and_download_authorization(client):
     )
     assert replay.status_code == 200
     assert len(replay.json()["attachments"]) == 1
+
+
+def test_fault_video_upload_accepts_sniffed_mp4_and_rejects_fake_files(client):
+    identify(client)
+    service = create(client)
+    path = f"/api/v1/services/{service['service_ref']}/attachments"
+    fake = client.post(
+        path,
+        files={"file": ("fake.mp4", b"not a video", "video/mp4")},
+    )
+    assert fake.status_code == 415
+    data = b"\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2\x00\x00\x00\x08mdat"
+    response = client.post(
+        path,
+        files={"file": ("fault.mp4", data, "video/mp4")},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 200, response.text
+    attachment = response.json()["attachments"][0]
+    assert attachment["mime"] == "video/mp4"
+    assert client.get(attachment["url"]).content == data
 
 
 def test_real_retrieval_uses_indexed_text(client):
@@ -284,6 +320,99 @@ def test_real_retrieval_uses_indexed_text(client):
     identify(client)
     service = create(client, "怎么清洁滤网？")
     assert service["messages"][-1]["citations"][0]["sha256"] == "a" * 64
+
+
+def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monkeypatch):
+    profile_path = tmp_path / "products.json"
+    resource_path = tmp_path / "resources.json"
+    image_dir = tmp_path / "product_images"
+    image_dir.mkdir()
+    image_stream = io.BytesIO()
+    Image.new("RGB", (8, 8), "white").save(image_stream, format="PNG")
+    image_data = image_stream.getvalue()
+    image_path = image_dir / "official-product-id.png"
+    image_path.write_bytes(image_data)
+    profile_path.write_text(
+        json.dumps(
+            [
+                {
+                    "product_id": "official-product-id",
+                    "product_name": "Official Test Camera",
+                    "model_number": "T9999",
+                    "brand": "Eufy",
+                    "first_category": "Camera",
+                    "second_category": "Indoor",
+                    "category_path": ["Camera", "Indoor"],
+                    "image_urls": ["https://support.eufy.com/product.png"],
+                    "images": [
+                        {
+                            "product_id": "official-product-id",
+                            "position": 1,
+                            "relative_path": (
+                                "product_images/official-product-id.png"
+                            ),
+                            "media_type": "image/png",
+                            "bytes": len(image_data),
+                            "sha256": hashlib.sha256(image_data).hexdigest(),
+                            "width": 8,
+                            "height": 8,
+                        }
+                    ],
+                    "support_resource_ids": {
+                        "downloads": ["official-download"],
+                        "articles": [],
+                        "videos": [],
+                    },
+                    "support_counts": {"downloads": 1, "articles": 0, "videos": 0},
+                    "field_availability": {"images": "published"},
+                },
+                {
+                    "product_id": "no-local-image",
+                    "product_name": "No Image Product",
+                    "model_number": "T0000",
+                    "images": [],
+                },
+            ]
+        ),
+        encoding="utf-8",
+    )
+    resource_path.write_text(
+        json.dumps(
+            [
+                {
+                    "resource_id": "official-download",
+                    "resource_type": "download",
+                    "title": "Official Test Manual",
+                    "source_url": "https://service.eufy.com/manual.pdf",
+                    "product_ids": ["official-product-id"],
+                }
+            ]
+        ),
+        encoding="utf-8",
+    )
+    settings = get_settings()
+    monkeypatch.setattr(settings, "product_catalog_path", str(profile_path))
+    monkeypatch.setattr(settings, "product_resource_path", str(resource_path))
+    monkeypatch.setattr(settings, "product_asset_root", str(tmp_path))
+
+    listing = client.get("/api/products?q=T9999").json()
+    assert listing["total"] == 1
+    assert listing["products"][0]["image_url"].endswith(
+        "/products/official-product-id/image"
+    )
+    detail = client.get("/api/products/t9999").json()
+    assert detail["product_name"] == "Official Test Camera"
+    assert detail["resources"][0]["title"] == "Official Test Manual"
+    assert client.get("/api/products/not-a-product").status_code == 404
+
+    first = client.get("/api/products/T9999/image")
+    second = client.get("/api/products/official-product-id/image")
+    assert first.status_code == 200
+    assert first.headers["content-type"] == "image/png"
+    assert second.content == first.content
+    no_image = client.get("/api/products/T0000").json()
+    assert no_image["image_url"] is None
+    assert client.get("/api/products/T0000/image").status_code == 404
 
 
 def test_knowledge_gates_real_metrics_and_rollback(client):
@@ -390,7 +519,7 @@ def test_pending_model_job_cannot_reply_after_handoff(client, monkeypatch):
     service = create(client)
     service = act(client, service, "handoff").json()
     before = len(service["messages"])
-    assert asyncio.run(run_one())
+    assert asyncio.run(run_one()) is False
     after = client.get(f"/api/services/{service['service_ref']}").json()
     assert len(after["messages"]) == before
     with SessionLocal() as db:

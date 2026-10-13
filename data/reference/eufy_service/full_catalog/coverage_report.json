@@ -1,109 +1,114 @@
 {
   "schema_version": 2,
-  "product_count": 241,
+  "product_count": 242,
   "category_node_count": 41,
   "field_coverage": {
     "product_id": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "product_name": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "model_number": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "brand": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "first_category": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "second_category": {
-      "present": 114,
+      "present": 115,
       "missing": 127,
-      "coverage_percent": 47.3
+      "coverage_percent": 47.52
     },
     "category_path": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "source_product_url": {
-      "present": 241,
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "detail_page_url": {
-      "present": 241,
+      "present": 242,
+      "missing": 0,
+      "coverage_percent": 100.0
+    },
+    "image_source_urls": {
+      "present": 242,
       "missing": 0,
       "coverage_percent": 100.0
     },
     "images": {
-      "present": 241,
-      "missing": 0,
-      "coverage_percent": 100.0
+      "present": 240,
+      "missing": 2,
+      "coverage_percent": 99.17
     },
     "specifications": {
       "present": 49,
-      "missing": 192,
-      "coverage_percent": 20.33
+      "missing": 193,
+      "coverage_percent": 20.25
     },
     "description": {
       "present": 0,
-      "missing": 241,
+      "missing": 242,
       "coverage_percent": 0.0
     },
     "sn_instructions": {
       "present": 0,
-      "missing": 241,
+      "missing": 242,
       "coverage_percent": 0.0
     },
     "box_contents": {
       "present": 0,
-      "missing": 241,
+      "missing": 242,
       "coverage_percent": 0.0
     },
     "accessory_compatibility": {
       "present": 0,
-      "missing": 241,
+      "missing": 242,
       "coverage_percent": 0.0
     },
     "product_warranty_rules": {
       "present": 0,
-      "missing": 241,
+      "missing": 242,
       "coverage_percent": 0.0
     },
     "downloads": {
-      "present": 236,
-      "missing": 5,
-      "coverage_percent": 97.93
+      "present": 238,
+      "missing": 4,
+      "coverage_percent": 98.35
     },
     "articles": {
-      "present": 232,
-      "missing": 9,
-      "coverage_percent": 96.27
+      "present": 234,
+      "missing": 8,
+      "coverage_percent": 96.69
     },
     "videos": {
       "present": 180,
-      "missing": 61,
-      "coverage_percent": 74.69
+      "missing": 62,
+      "coverage_percent": 74.38
     }
   },
   "top_level_category_counts": {
     "Accessories": 1,
     "Alarm System": 7,
     "Baby Monitor": 9,
-    "Battery Camera": 36,
+    "Battery Camera": 37,
     "Bottle Washer": 2,
     "Brilliant Lights": 7,
     "HomeVac": 9,
@@ -125,40 +130,45 @@
     "WetVac": 1,
     "Wired Cam": 13
   },
-  "resource_count": 5456,
+  "resource_count": 5522,
   "resource_type_counts": {
-    "article": 3640,
-    "download": 1458,
-    "video": 358
+    "article": 3706,
+    "download": 1466,
+    "video": 350
   },
   "knowledge_type_counts": {
-    "app_guide": 774,
+    "app_guide": 778,
     "compliance": 229,
     "error_code": 88,
-    "faq": 51,
+    "faq": 109,
     "maintenance": 59,
-    "manual": 765,
-    "other_document": 241,
+    "manual": 771,
+    "other_document": 243,
     "policy": 25,
     "product_info": 636,
     "quick_start": 215,
-    "setup_guide": 737,
+    "setup_guide": 741,
     "troubleshooting": 1278,
-    "video": 358
+    "video": 350
   },
   "knowledge_type_provenance_counts": {
-    "inferred": 1523,
-    "source_metadata": 3933
+    "inferred": 1531,
+    "source_metadata": 3991
   },
   "article_content": {
-    "fetched_pages": 3640,
-    "nonempty_bodies": 3639,
-    "empty_bodies": 1,
+    "fetched_pages": 3706,
+    "nonempty_bodies": 3704,
+    "empty_bodies": 2,
     "empty_body_resources": [
       {
         "resource_id": "article-7d86b48acdec123e6c4b",
         "title": "What should I do if my 3-in-1 E20 robot vacuum stops working after leaving the base station?",
         "source_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station"
+      },
+      {
+        "resource_id": "article-f6a188f578fdbf2350e0",
+        "title": "Is Anker eufy SoloCam E50 compatible with the eufy solar panel?",
+        "source_url": "https://service.eufy.com/article-description/Is-Anker-eufy-SoloCam-E50-compatible-with-the-eufy-solar-panel"
       }
     ]
   },

@@ -3,7 +3,16 @@
 from datetime import UTC, datetime
 from uuid import uuid4
 
-from sqlalchemy import JSON, DateTime, ForeignKey, Integer, String, Text, create_engine
+from sqlalchemy import (
+    JSON,
+    DateTime,
+    ForeignKey,
+    Integer,
+    String,
+    Text,
+    UniqueConstraint,
+    create_engine,
+)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from app.config import get_settings
@@ -46,7 +55,7 @@ class Service(Base):
     service_ref: Mapped[str] = mapped_column(String(36), unique=True, default=uid)
     owner: Mapped[str] = mapped_column(String(36), index=True)
     title: Mapped[str] = mapped_column(String(120))
-    product: Mapped[str] = mapped_column(String(80), default="eufy S1 Pro · T2080")
+    product: Mapped[str] = mapped_column(String(80), default="待识别产品")
     status: Mapped[str] = mapped_column(String(30), default="open")
     next_action: Mapped[str] = mapped_column(Text, default="补充问题描述，或查看相关资料")
     version: Mapped[int] = mapped_column(Integer, default=1)
@@ -55,6 +64,11 @@ class Service(Base):
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     handoff: Mapped[bool] = mapped_column(default=False)
     summary: Mapped[dict] = mapped_column(JSON, default=dict)
+    agent_state: Mapped[dict] = mapped_column(JSON, default=dict)
+    evidence_version: Mapped[int] = mapped_column(Integer, default=0)
+    automation_outcome: Mapped[str | None] = mapped_column(String(30))
+    handoff_status: Mapped[str] = mapped_column(String(30), default="none")
+    conversation_status: Mapped[str] = mapped_column(String(30), default="open")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
 
@@ -78,6 +92,10 @@ class Job(Base):
     state: Mapped[str] = mapped_column(String(30), default="pending")
     lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     use_images: Mapped[bool] = mapped_column(default=False)
+    run_version: Mapped[int] = mapped_column(Integer, default=1)
+    cancel_version: Mapped[int] = mapped_column(Integer, default=0)
+    public_stage: Mapped[str] = mapped_column(String(40), default="accepted")
+    current_attempt_id: Mapped[str | None] = mapped_column(String(36))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -91,6 +109,8 @@ class Task(Base):
     status: Mapped[str] = mapped_column(String(30), default="awaiting_confirmation")
     resolution: Mapped[str] = mapped_column(Text, default="")
     version: Mapped[int] = mapped_column(Integer, default=1)
+    origin: Mapped[str] = mapped_column(String(20), default="staff")
+    state: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -113,6 +133,7 @@ class Event(Base):
     actor: Mapped[str] = mapped_column(String(36))
     detail: Mapped[str] = mapped_column(Text, default="")
     private: Mapped[bool] = mapped_column(default=False)
+    payload: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -131,6 +152,10 @@ class Document(Base):
     kind: Mapped[str] = mapped_column(String(30))
     language: Mapped[str] = mapped_column(String(40), default="")
     sha256: Mapped[str] = mapped_column(String(64), default="")
+    product_numbers: Mapped[list] = mapped_column(JSON, default=list)
+    visibility: Mapped[str] = mapped_column(String(30), default="public")
+    source_row: Mapped[int | None] = mapped_column(Integer)
+    dataset_sha256: Mapped[str] = mapped_column(String(64), default="")
 
 
 class Chunk(Base):
@@ -153,6 +178,168 @@ class Knowledge(Base):
     checks: Mapped[dict] = mapped_column(JSON, default=dict)
     history: Mapped[list] = mapped_column(JSON, default=list)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class SandboxOrder(Base):
+    __tablename__ = "sandbox_orders"
+    order_ref: Mapped[str] = mapped_column(String(64), primary_key=True)
+    shipping_address: Mapped[str | None] = mapped_column(Text)
+    source_rows: Mapped[list] = mapped_column(JSON, default=list)
+    data_classification: Mapped[str] = mapped_column(String(50))
+    dataset_sha256: Mapped[str] = mapped_column(String(64), index=True)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class SandboxOrderLine(Base):
+    __tablename__ = "sandbox_order_lines"
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    order_ref: Mapped[str] = mapped_column(ForeignKey("sandbox_orders.order_ref"), index=True)
+    source_row: Mapped[int] = mapped_column(Integer)
+    source_number: Mapped[str | None] = mapped_column(String(40))
+    sku: Mapped[str | None] = mapped_column(String(80))
+    product_description: Mapped[str | None] = mapped_column(Text)
+    quantity: Mapped[str | None] = mapped_column(String(40))
+    purchase_date: Mapped[str | None] = mapped_column(Text)
+    warranty_end_date: Mapped[str | None] = mapped_column(Text)
+    order_status: Mapped[str | None] = mapped_column(Text)
+    carrier: Mapped[str | None] = mapped_column(Text)
+    tracking_number: Mapped[str | None] = mapped_column(Text)
+    tracking_status: Mapped[str | None] = mapped_column(Text)
+    shipped_at: Mapped[str | None] = mapped_column(Text)
+    amount: Mapped[str | None] = mapped_column(String(80))
+
+
+class AuthorizedDealer(Base):
+    __tablename__ = "authorized_dealers"
+    __table_args__ = (
+        UniqueConstraint(
+            "country",
+            "casefold_name",
+            name="uq_authorized_dealers_country_casefold",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    country: Mapped[str] = mapped_column(String(20), index=True)
+    canonical_name: Mapped[str] = mapped_column(Text)
+    casefold_name: Mapped[str] = mapped_column(Text)
+    normalized_name: Mapped[str] = mapped_column(Text)
+    aliases: Mapped[list] = mapped_column(JSON, default=list)
+    source_rows: Mapped[list] = mapped_column(JSON, default=list)
+    match_policy: Mapped[str] = mapped_column(String(80))
+    dataset_sha256: Mapped[str] = mapped_column(String(64), index=True)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Evidence(Base):
+    __tablename__ = "service_evidence"
+    __table_args__ = (UniqueConstraint("session_id", "field", name="uq_service_evidence_field"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    field: Mapped[str] = mapped_column(String(60))
+    status: Mapped[str] = mapped_column(String(20), default="missing")
+    value: Mapped[dict] = mapped_column(JSON, default=dict)
+    sources: Mapped[list] = mapped_column(JSON, default=list)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+
+
+class RunAttempt(Base):
+    __tablename__ = "agent_run_attempts"
+    __table_args__ = (UniqueConstraint("run_id", "version", name="uq_run_attempt_version"),)
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    run_id: Mapped[str] = mapped_column(ForeignKey("model_jobs.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(30), default="pending")
+    counters: Mapped[dict] = mapped_column(JSON, default=dict)
+    checkpoint: Mapped[dict] = mapped_column(JSON, default=dict)
+    manifest: Mapped[dict] = mapped_column(JSON, default=dict)
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class Delegation(Base):
+    __tablename__ = "agent_delegations"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    attempt_id: Mapped[str] = mapped_column(ForeignKey("agent_run_attempts.id"), index=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id"))
+    role: Mapped[str] = mapped_column(String(20))
+    input_hash: Mapped[str] = mapped_column(String(64))
+    evidence_version: Mapped[int] = mapped_column(Integer)
+    controller_epoch: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(30), default="pending")
+    contract: Mapped[dict] = mapped_column(JSON)
+    result: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class OrderGrant(Base):
+    __tablename__ = "order_access_grants"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    owner: Mapped[str] = mapped_column(String(36))
+    order_ref: Mapped[str] = mapped_column(String(64))
+    purpose: Mapped[str] = mapped_column(String(40), default="after_sales")
+    proof_id: Mapped[str] = mapped_column(ForeignKey("attachments.id"))
+    verified_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    expires: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked: Mapped[bool] = mapped_column(default=False)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+
+
+class SOP(Base):
+    __tablename__ = "published_sops"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    product: Mapped[str] = mapped_column(String(80))
+    title: Mapped[str] = mapped_column(String(160))
+    symptoms: Mapped[list] = mapped_column(JSON)
+    steps: Mapped[list] = mapped_column(JSON)
+    source_ids: Mapped[list] = mapped_column(JSON)
+    source_hashes: Mapped[dict] = mapped_column(JSON)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    state: Mapped[str] = mapped_column(String(20), default="published")
+    published_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+
+
+class CaseProposal(Base):
+    __tablename__ = "case_proposals"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id"))
+    action_type: Mapped[str] = mapped_column(String(40))
+    snapshot: Mapped[dict] = mapped_column(JSON)
+    sha256: Mapped[str] = mapped_column(String(64))
+    evidence_version: Mapped[int] = mapped_column(Integer)
+    approval_status: Mapped[str] = mapped_column(String(30), default="not_required")
+    token_hash: Mapped[str] = mapped_column(String(64))
+    expires: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    consumed: Mapped[bool] = mapped_column(default=False)
+    invalidated: Mapped[bool] = mapped_column(default=False)
+
+
+class ServiceCase(Base):
+    __tablename__ = "service_cases"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    proposal_id: Mapped[str] = mapped_column(ForeignKey("case_proposals.id"), unique=True)
+    task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id"))
+    case_ref: Mapped[str] = mapped_column(String(60), unique=True)
+    entitlement_key: Mapped[str] = mapped_column(String(64), unique=True)
+    status: Mapped[str] = mapped_column(String(30), default="recorded")
+    integration_mode: Mapped[str] = mapped_column(String(20), default="assisted")
+    snapshot: Mapped[dict] = mapped_column(JSON)
+    result: Mapped[dict] = mapped_column(JSON, default=dict)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    reviewer: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class CaseOperation(Base):
+    __tablename__ = "case_operations"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    case_id: Mapped[str] = mapped_column(ForeignKey("service_cases.id"), unique=True)
+    status: Mapped[str] = mapped_column(String(30), default="recorded")
+    confirmation: Mapped[dict] = mapped_column(JSON)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 engine = create_engine(

@@ -10,6 +10,18 @@ from sqlalchemy.orm import Session
 
 from app.db import Chunk, Document, Knowledge
 
+PRODUCT_ALIASES = (
+    ("breast pump s1 pro", {"T8D04"}),
+    ("x10 pro", {"T2351"}),
+    ("omni e28", {"T2352"}),
+    ("e28", {"T2352"}),
+    ("omni e25", {"T2353"}),
+    ("e25", {"T2353"}),
+    ("omni c20", {"T2280"}),
+    ("c20", {"T2280"}),
+    ("s1 pro", {"T2080", "T8D04"}),
+)
+
 
 def tokens(value: str) -> list[str]:
     value = unicodedata.normalize("NFKC", value).lower()
@@ -19,22 +31,54 @@ def tokens(value: str) -> list[str]:
     return words
 
 
-def retrieve(db: Session, query: str, limit: int = 5) -> list[dict]:
+def product_numbers(value: str) -> set[str]:
+    normalized = unicodedata.normalize("NFKC", value).casefold()
+    explicit = {part.upper() for part in re.findall(r"\bT[A-Z0-9]{3,7}\b", normalized.upper())}
+    if explicit:
+        return explicit
+    if "s1 pro" in normalized and any(s in normalized for s in ("扫地", "robot", "robovac")):
+        return {"T2080"}
+    if "s1 pro" in normalized and any(s in normalized for s in ("吸奶", "breast", "pump")):
+        return {"T8D04"}
+    for alias, numbers in PRODUCT_ALIASES:
+        if alias in normalized:
+            return numbers
+    return set()
+
+
+def retrieve(db: Session, query: str, limit: int = 5, product: str = "") -> list[dict]:
+    requested_products = product_numbers(product)
     rows = [
         {
             "id": c.id,
             "document_id": d.id,
             "title": d.title,
-            "url": f"{d.url}#page={c.page}",
+            "url": (
+                f"{d.url}#row={c.page}" if d.kind == "competition_qa" else f"{d.url}#page={c.page}"
+            ),
             "page": c.page,
             "content": c.content,
             "sha256": d.sha256,
+            "product_numbers": d.product_numbers,
         }
-        for c, d in db.execute(select(Chunk, Document).join(Document))
+        for c, d in db.execute(
+            select(Chunk, Document).join(Document).where(Document.visibility == "public")
+        )
+        if not requested_products
+        or not d.product_numbers
+        or requested_products.intersection(d.product_numbers)
     ]
     for k in db.scalars(select(Knowledge).where(Knowledge.state == "published")):
         source = db.get(Document, k.source_ids[0])
-        if source:
+        if (
+            source
+            and source.visibility == "public"
+            and (
+                not requested_products
+                or not source.product_numbers
+                or requested_products.intersection(source.product_numbers)
+            )
+        ):
             rows.append(
                 {
                     "id": k.id,
@@ -44,6 +88,7 @@ def retrieve(db: Session, query: str, limit: int = 5) -> list[dict]:
                     "page": None,
                     "content": f"适用条件：{k.conditions}\n{k.answer}",
                     "sha256": source.sha256,
+                    "product_numbers": source.product_numbers,
                 }
             )
     if not rows:
@@ -77,6 +122,8 @@ def document_dto(db: Session, doc: Document) -> dict:
         "language": doc.language,
         "indexed": bool(indexed),
         "sha256": doc.sha256,
+        "product_numbers": doc.product_numbers,
+        "visibility": doc.visibility,
     }
 
 

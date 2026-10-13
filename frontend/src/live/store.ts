@@ -8,6 +8,9 @@ export class ApiError extends Error {
 }
 const pending = new Map<string, string>()
 let csrf = ''
+const configuredBase = import.meta.env.VITE_API_BASE || '/api/v1'
+export const apiUrl = (path: string) => `${configuredBase.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
+
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const form = body instanceof FormData
   const serialized = form ? body : body === undefined ? undefined : JSON.stringify(body)
@@ -16,7 +19,7 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   if (method !== 'GET' && !id) { id = crypto.randomUUID(); pending.set(signature, id) }
   let response: Response
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(apiUrl(path), {
       method, credentials: 'same-origin',
       headers: {
         ...(form ? {} : { 'Content-Type': 'application/json' }),

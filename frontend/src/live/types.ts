@@ -1,3 +1,5 @@
+import type { ActionCard, RunView } from '../../../docs/contracts/generated/typescript/agent'
+
 export interface Identity {
   role: 'visitor' | 'buyer' | 'seller'
   name: string
@@ -6,29 +8,53 @@ export interface Identity {
   csrf: string
   claim_available: boolean
 }
-export interface Capabilities { ai: boolean; vision: boolean; orders: boolean; video: boolean; speech: boolean }
+export interface Capabilities {
+  ai: boolean; vision: boolean; orders: boolean; orders_mode?: 'sandbox' | 'unavailable'
+  video: boolean; speech: boolean
+}
 export interface ServiceSummary {
   service_ref: string; title: string; product: string; status: string
   next_action: string; version: number; created_at: string; updated_at: string; handoff: boolean
 }
 export interface Passage {
   id: string; document_id: string; title: string; url: string; page: number | null
-  content: string; sha256: string
+  content: string; sha256: string; product_numbers: string[]
 }
 export interface ServiceDetail extends ServiceSummary {
   messages: { id: string; role: string; content: string; citations: Passage[]; created_at: string }[]
-  tasks: { id: string; kind: string; title: string; detail: string; status: string; resolution: string; version: number }[]
+  tasks: { id: string; kind: string; title: string; detail: string; status: string; resolution: string; version: number; origin: string }[]
   attachments: { id: string; name: string; mime: string; size: number; url: string; created_at: string }[]
   events: { id: number; kind: string; detail: string; created_at: string }[]
   rating: number | null
   can_reply: boolean
+  run: RunView | null
+  action_card: ActionCard | null
+  cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null }[]
+  case_status: string; approval_status: string
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
     assignee: string | null; assignee_id: string | null; lease_until: string | null; lease_active: boolean
+    evidence: { field: string; status: string; version: number; source_refs: string[] }[]
+    agent_tasks: { id: string; state: Record<string, unknown> }[]
+    run_attempts: { id: string; version: number; status: string; counters: Record<string, unknown> }[]
   }
 }
 export interface Document {
-  id: string; title: string; url: string; kind: string; language: string; indexed: boolean; sha256: string
+  id: string; title: string; url: string; kind: string; language: string; indexed: boolean
+  sha256: string; product_numbers: string[]; visibility: string
+}
+export interface ProductSummary {
+  product_id: string; product_name: string; model_number: string | null; brand: string | null
+  first_category: string | null; second_category: string | null; category_path: string[]
+  description: string | null; support_counts: Record<string, number>
+  field_availability: Record<string, string>; source_product_url: string | null
+  detail_page_url: string | null; image_url: string | null
+}
+export interface ProductDetail extends ProductSummary {
+  resources: Document[]
+}
+export interface ProductList {
+  products: ProductSummary[]; total: number; offset: number; limit: number
 }
 export interface Knowledge {
   id: string; title: string; answer: string; conditions: string; source_ids: string[]
@@ -46,6 +72,13 @@ export const labels: Record<string, string> = {
   published: '已发布', rejected: '已驳回', rolled_back: '已撤回',
   troubleshoot: '排障指导', repair: '寄修申请', exchange: '换货申请', return: '退货申请',
   warranty: '质保核实', dealer: '经销商协助',
+  accepted: '已接收', understanding: '正在理解问题', confirming_product: '正在确认产品',
+  searching_guidance: '正在查阅官方资料', checking_order: '正在查询订单',
+  checking_policy: '正在核验服务条件', preparing_next_step: '正在整理下一步',
+  finished: '本轮处理结束', pending: '待处理', running: '处理中', failed: '处理失败',
+  recorded: '已登记待办理', human_reviewing: '工作人员审核中', manual_review: '需要人工复核',
+  logistics: '物流查询', usage: '使用咨询', after_sales: '售后办理', policy: '政策咨询',
+  replenishment: '补发申请', replacement: '换货申请', refund: '退款诉求待审核',
 }
 export const label = (value: string) => labels[value] ?? value
 export const date = (value: string) => new Intl.DateTimeFormat('zh-CN', {

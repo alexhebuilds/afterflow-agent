@@ -24,7 +24,16 @@ from alembic.config import Config  # noqa: E402
 from sqlalchemy import text  # noqa: E402
 
 from app.auth import hash_password  # noqa: E402
-from app.db import Base, SessionLocal, User, engine  # noqa: E402
+from app.db import (  # noqa: E402
+    Base,
+    Chunk,
+    Document,
+    SandboxOrder,
+    SandboxOrderLine,
+    SessionLocal,
+    User,
+    engine,
+)
 from app.manage import ingest  # noqa: E402
 
 command.upgrade(Config(str(ROOT / "alembic.ini")), "head")
@@ -42,4 +51,24 @@ with SessionLocal.begin() as db:
     )
 
 ingest(catalog_only=not (ROOT / "var/knowledge/s1-pro-zh.pdf").exists())
+with SessionLocal.begin() as db:
+    db.add(Document(
+        id="e2e-official-fixture", title="隔离验收：滤网操作来源", kind="manual",
+        url="https://service.eufy.com/", sha256="a" * 64, product_numbers=["T2080"],
+    ))
+    db.add(SandboxOrder(
+        order_ref="E2E-ORDER-ONLY", data_classification="contract_fixture",
+        dataset_sha256="a" * 64,
+    ))
+    db.flush()
+    db.add(Chunk(
+        id="e2e-official-fixture:1", document_id="e2e-official-fixture", page=1,
+        content="清洁滤网后，应等待滤网完全干燥，再重新安装滤网。",
+    ))
+    db.add(SandboxOrderLine(
+        id="e2e-line-only", order_ref="E2E-ORDER-ONLY", source_row=2,
+        sku="T2080", product_description="隔离验收 S1 Pro 扫地机器人",
+        purchase_date="2026-01-01", warranty_end_date="2027-01-01",
+        tracking_number="E2E-PACKAGE-ONLY", tracking_status="in transit",
+    ))
 uvicorn.run("app.main:app", host="127.0.0.1", port=8002)

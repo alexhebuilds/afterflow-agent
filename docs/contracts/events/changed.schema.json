@@ -1,0 +1,129 @@
+{
+  "$defs": {
+    "ChangePayload": {
+      "properties": {
+        "state_version": {
+          "title": "State Version",
+          "type": "integer"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "run_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Version"
+        },
+        "run_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Status"
+        },
+        "public_stage": {
+          "anyOf": [
+            {
+              "enum": [
+                "accepted",
+                "understanding",
+                "confirming_product",
+                "searching_guidance",
+                "checking_order",
+                "checking_policy",
+                "preparing_next_step",
+                "waiting_user",
+                "waiting_human",
+                "finished"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Stage"
+        }
+      },
+      "required": [
+        "state_version",
+        "description"
+      ],
+      "title": "ChangePayload",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "title": "Event Id",
+      "type": "integer"
+    },
+    "session_ref": {
+      "title": "Session Ref",
+      "type": "string"
+    },
+    "event_type": {
+      "title": "Event Type",
+      "type": "string"
+    },
+    "audience": {
+      "enum": [
+        "buyer",
+        "staff"
+      ],
+      "title": "Audience",
+      "type": "string"
+    },
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "payload": {
+      "$ref": "#/$defs/ChangePayload"
+    }
+  },
+  "required": [
+    "event_id",
+    "session_ref",
+    "event_type",
+    "audience",
+    "created_at",
+    "payload"
+  ],
+  "title": "EventEnvelope",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

@@ -1,0 +1,605 @@
+"""Domain truth, policies and atomic commands independent of graph checkpoints."""
+
+import hashlib
+import hmac
+import json
+import re
+import secrets
+from datetime import date, timedelta
+from difflib import SequenceMatcher
+
+from fastapi import HTTPException
+from sqlalchemy import select
+
+from app.agent.schemas import RuleDecision
+from app.competition import normalize_dealer_name
+from app.db import (
+    SOP,
+    AuthorizedDealer,
+    CaseOperation,
+    CaseProposal,
+    Evidence,
+    Job,
+    OrderGrant,
+    RunAttempt,
+    SandboxOrder,
+    SandboxOrderLine,
+    ServiceCase,
+    Task,
+    now,
+    uid,
+)
+
+POLICY = "competition-after-sales.v1"
+POLICY_SHA = "08fe9dd3121cfdcec7f560c9e59c0e5bd7d867fce8fc7929484262dd6b94303c"
+TERMINAL = {"completed", "cancelled", "rejected"}
+PRODUCTS = {
+    "T2080": "eufy S1 Pro 扫地机器人 · T2080",
+    "T8D04": "eufy S1 Pro Breast Pump · T8D04",
+    "T2351": "eufy X10 Pro Omni · T2351",
+    "T2352": "eufy Omni E28 · T2352",
+    "T2353": "eufy Omni E25 · T2353",
+    "T2280": "eufy Omni C20 · T2280",
+}
+
+
+def sha(value) -> str:
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def confirmed_product(value: str) -> str | None:
+    upper = value.upper()
+    explicit = [pn for pn in PRODUCTS if re.search(rf"\b{pn}\b", upper)]
+    if len(explicit) == 1:
+        return explicit[0]
+    if len(explicit) > 1:
+        return None
+    lower = value.casefold()
+    if "s1 pro" in lower:
+        pump = any(s in lower for s in ("吸奶", "breast", "pump"))
+        robot = any(s in lower for s in ("扫地", "robot", "robovac", "omni"))
+        if pump != robot:
+            return "T8D04" if pump else "T2080"
+    for alias, pn in (("x10 pro", "T2351"), ("e28", "T2352"), ("e25", "T2353"), ("c20", "T2280")):
+        if alias in lower:
+            return pn
+    return None
+
+
+def facts(db, service) -> dict:
+    return {
+        e.field: e for e in db.scalars(select(Evidence).where(Evidence.session_id == service.id))
+    }
+
+
+def value(evidence: dict, field: str, verified: bool = False):
+    item = evidence.get(field)
+    if not item or item.status != "confirmed":
+        return None
+    if verified and not any(
+        s["kind"] in {"authorized_tool", "staff_verified"} for s in item.sources
+    ):
+        return None
+    return item.value.get("value")
+
+
+def put_fact(db, service, field, data, source_id, kind="user_confirmation", status="confirmed"):
+    old = db.scalar(
+        select(Evidence).where(Evidence.session_id == service.id, Evidence.field == field)
+    )
+    binding = {"id": source_id, "kind": kind, "at": now().isoformat()}
+    if old and old.status == status and old.value == {"value": data} and kind != "authorized_tool":
+        return old
+    if old and kind == "user_confirmation":
+        dependent = {
+            "order_ref": {"order_result", "line_id"},
+            "purchase_proof": {"verified_purchase"},
+            "country": {"verified_purchase"},
+            "seller": {"verified_purchase"},
+        }.get(field, set())
+        for e in facts(db, service).values():
+            if e.field in dependent:
+                e.status = "missing"
+                e.value = {}
+                e.version += 1
+    if not old:
+        old = Evidence(session_id=service.id, field=field)
+        db.add(old)
+        db.flush()
+    old.status = status
+    old.value = {"value": data} if status != "conflict" else {"value": None}
+    old.sources = [*old.sources, binding][-20:]
+    old.version += 1
+    service.evidence_version += 1
+    # A confirmation is bound to the exact evidence version. Any correction needs a new challenge.
+    for proposal in db.scalars(
+        select(CaseProposal).where(
+            CaseProposal.session_id == service.id,
+            CaseProposal.consumed.is_(False),
+        )
+    ):
+        proposal.invalidated = True
+    return old
+
+
+def invalidate_product(db, service, pn, source_id):
+    current = value(facts(db, service), "product")
+    if current and current != pn:
+        for e in facts(db, service).values():
+            if e.field in {
+                "line_id",
+                "order_result",
+                "warranty",
+                "diagnosis",
+                "verified_purchase",
+                "fault_evidence",
+                "sn",
+            }:
+                e.status = "missing"
+                e.value = {}
+                e.version += 1
+        for task in db.scalars(
+            select(Task).where(Task.session_id == service.id, Task.origin == "agent")
+        ):
+            if task.status not in TERMINAL:
+                task.state = {"action": task.state.get("action", "none"), "invalidated": True}
+                task.version += 1
+        service.agent_state = {**service.agent_state, "response": None, "product_corrected": True}
+    put_fact(db, service, "product", pn, source_id)
+    service.product = PRODUCTS[pn]
+
+
+def grant_for(db, service, order_ref):
+    return db.scalar(
+        select(OrderGrant)
+        .where(
+            OrderGrant.session_id == service.id,
+            OrderGrant.owner == service.owner,
+            OrderGrant.order_ref == order_ref,
+            OrderGrant.purpose == "after_sales",
+            OrderGrant.revoked.is_(False),
+            OrderGrant.expires > now(),
+        )
+        .order_by(OrderGrant.expires.desc())
+    )
+
+
+def lookup_order(db, service, grant_id, order_ref):
+    grant = db.get(OrderGrant, grant_id)
+    if (
+        not grant
+        or grant.session_id != service.id
+        or grant.owner != service.owner
+        or grant.order_ref != order_ref
+        or grant.revoked
+        or grant.expires <= now()
+        or grant.purpose != "after_sales"
+    ):
+        return {
+            "status": "verification_required",
+            "grant_id": grant_id,
+            "lines": [],
+            "observed_at": now().isoformat(),
+        }
+    order = db.get(SandboxOrder, order_ref)
+    if not order:
+        return {
+            "status": "not_found",
+            "grant_id": grant.id,
+            "lines": [],
+            "observed_at": now().isoformat(),
+        }
+    rows = db.scalars(
+        select(SandboxOrderLine)
+        .where(SandboxOrderLine.order_ref == order_ref)
+        .order_by(SandboxOrderLine.source_row)
+    )
+    return {
+        "status": "found",
+        "grant_id": grant.id,
+        "observed_at": now().isoformat(),
+        "lines": [
+            {
+                "line_id": line.id,
+                "sku": line.sku,
+                "product": line.product_description,
+                "purchase_date": line.purchase_date,
+                "warranty_end_date": line.warranty_end_date,
+                "package_id": line.tracking_number,
+                "tracking_status": line.tracking_status,
+                "delivery_status": delivery_status(line.tracking_status),
+                "dataset_sha256": order.dataset_sha256,
+                "source_row": line.source_row,
+            }
+            for line in rows
+        ],
+    }
+
+
+def delivery_status(raw):
+    if not raw:
+        return "unknown"
+    normalized = raw.strip().casefold()
+    if normalized in {"delivered", "已送达", "已签收", "签收"}:
+        return "delivered"
+    if normalized in {
+        "in transit",
+        "in_transit",
+        "shipped",
+        "out for delivery",
+        "not delivered",
+        "未送达",
+        "运输中",
+        "已发货",
+        "配送中",
+    }:
+        return "not_delivered"
+    return "unknown"
+
+
+def dealer_status(db, country, seller):
+    if not country or not seller:
+        return "unknown"
+    rows = db.scalars(
+        select(AuthorizedDealer).where(AuthorizedDealer.country == country.upper())
+    ).all()
+    normalized = " ".join(seller.casefold().split())
+    if any(normalized == row.casefold_name for row in rows):
+        return "authorized"
+    fuzzy_name = normalize_dealer_name(seller)
+    if any(
+        SequenceMatcher(
+            None,
+            fuzzy_name,
+            row.normalized_name or normalize_dealer_name(row.canonical_name),
+        ).ratio()
+        >= 0.55
+        for row in rows
+    ):
+        return "ambiguous"
+    # The provided directory contains no complete-coverage/effective-period declaration.
+    return "unknown"
+
+
+def warranty_status(line, business_date: date | None = None):
+    if not line:
+        return "unknown"
+    try:
+        end = date.fromisoformat(line["warranty_end_date"])
+        purchase = date.fromisoformat(line["purchase_date"])
+    except (TypeError, ValueError, KeyError):
+        return "unknown"
+    today = business_date or now().date()
+    if purchase > today or end < purchase:
+        return "unknown"
+    # Trusted source supplies explicit expiry; no inferred universal warranty period.
+    return "valid" if today <= end else "expired"
+
+
+def selected_line(evidence):
+    result = value(evidence, "order_result", verified=True) or {}
+    line_id = value(evidence, "line_id")
+    return next((line for line in result.get("lines", []) if line["line_id"] == line_id), None)
+
+
+def evaluate(db, service, task) -> RuleDecision:
+    evidence = facts(db, service)
+    action = task.state.get("action", "none")
+    refs = [e.id for e in evidence.values() if e.status == "confirmed"]
+
+    def decision(status, codes, missing=()):
+        return RuleDecision(
+            status=status,
+            action=action,
+            reason_codes=codes,
+            missing_fields=list(missing),
+            evidence_refs=refs,
+        )
+
+    if not value(evidence, "product"):
+        return decision("needs_input", ["PRODUCT_REQUIRED"], ["product"])
+    order_ref = value(evidence, "order_ref")
+    grant = grant_for(db, service, order_ref) if order_ref else None
+    purchase = value(evidence, "verified_purchase", verified=True)
+    if purchase:
+        from app.db import Document
+
+        source_id = purchase.get("policy_source_id")
+        source = db.get(Document, source_id) if source_id else None
+        if purchase.get("warranty_end_date") and (
+            not source
+            or source.visibility != "public"
+            or source.sha256 != purchase.get("policy_sha256")
+        ):
+            return decision("manual_review", ["WARRANTY_SOURCE_CHANGED"])
+        purchase = {
+            **purchase,
+            "dealer_status": dealer_status(db, purchase["country"], purchase["seller"]),
+        }
+    if not grant and not purchase:
+        return decision("needs_input", ["ORDER_ACCESS_REQUIRED"], ["order_access"])
+    order_result = value(evidence, "order_result", verified=True) or {}
+    if order_result.get("status") == "error":
+        return decision("manual_review", ["ORDER_LOOKUP_ERROR"])
+    if purchase:
+        if purchase["product"] != value(evidence, "product"):
+            return decision("manual_review", ["PRODUCT_ORDER_CONFLICT"])
+        if purchase["dealer_status"] != "authorized":
+            return decision("manual_review", ["DEALER_WARRANTY_REVIEW_REQUIRED"])
+        line = {
+            "sku": purchase["product"],
+            "purchase_date": purchase["purchase_date"],
+            "warranty_end_date": purchase["warranty_end_date"],
+            "package_id": None,
+            "delivery_status": "unknown",
+        }
+    elif order_result.get("status") != "found":
+        if order_result.get("status") == "not_found":
+            needed = [f for f in ("country", "seller", "purchase_proof") if not value(evidence, f)]
+            if needed:
+                return decision("needs_input", ["DEALER_EVIDENCE_REQUIRED"], needed)
+            return decision("manual_review", ["DEALER_WARRANTY_REVIEW_REQUIRED"])
+        return decision("needs_input", ["ORDER_QUERY_REQUIRED"], ["order_query"])
+    else:
+        line = selected_line(evidence)
+    if not line:
+        return decision("needs_input", ["ORDER_LINE_REQUIRED"], ["line_id"])
+    if line["sku"] and line["sku"] != value(evidence, "product"):
+        return decision("manual_review", ["PRODUCT_ORDER_CONFLICT"])
+    if action == "none":
+        return decision("eligible", ["READ_ONLY_VERIFIED"])
+    if action == "replenishment":
+        if not line["package_id"] or line["delivery_status"] == "unknown":
+            return decision("manual_review", ["LOGISTICS_UNKNOWN"])
+        if line["delivery_status"] == "delivered":
+            return decision("blocked", ["DELIVERED_NO_REPLENISHMENT"])
+        if value(evidence, "received") is not False:
+            return decision("needs_input", ["RECEIPT_CONFIRMATION_REQUIRED"], ["received"])
+    elif action == "replacement":
+        diagnostic = list(
+            db.scalars(
+                select(Task).where(
+                    Task.session_id == service.id,
+                    Task.origin == "agent",
+                    Task.kind == "troubleshoot",
+                )
+            )
+        )
+        if not any(
+            t.state.get("sop_exhausted")
+            and t.state.get("last_feedback") == "not_resolved"
+            and t.state.get("product") == value(evidence, "product")
+            and not t.state.get("invalidated")
+            and (sop := db.get(SOP, t.state.get("sop_id")))
+            and sop.state == "published"
+            and sop.version == t.state.get("sop_version")
+            and sop_valid(db, sop)
+            for t in diagnostic
+        ):
+            return decision("needs_input", ["PUBLISHED_SOP_REQUIRED"], ["diagnosis"])
+        warranty = warranty_status(line)
+        if warranty == "expired":
+            return decision("blocked", ["WARRANTY_EXPIRED"])
+        if warranty != "valid":
+            return decision("manual_review", ["WARRANTY_UNKNOWN"])
+    missing = []
+    required = ["address", "fault_evidence"]
+    if action in {"replacement", "refund"}:
+        required.append("sn")
+    for field in required:
+        if not value(evidence, field):
+            missing.append(field)
+    if missing:
+        return decision("needs_input", ["CASE_MATERIAL_REQUIRED"], missing)
+    if action == "refund":
+        return decision("manual_review", ["REFUND_POLICY_MISSING"])
+    return decision("eligible", ["CP-SHIP-01" if action == "replenishment" else "CP-FAULT-01"])
+
+
+def create_proposal(db, service, task):
+    decision = evaluate(db, service, task)
+    if decision.status != "eligible" and not (
+        decision.status == "manual_review" and decision.reason_codes == ["REFUND_POLICY_MISSING"]
+    ):
+        raise HTTPException(
+            409, {"code": decision.reason_codes[0], "message": "条件或材料尚未满足"}
+        )
+    active = db.scalar(
+        select(ServiceCase).where(
+            ServiceCase.session_id == service.id, ServiceCase.status.not_in(TERMINAL)
+        )
+    )
+    if active:
+        raise HTTPException(409, "已有办理登记，请继续处理当前服务单")
+    evidence = facts(db, service)
+    snapshot = {
+        "action_type": decision.action,
+        "product": value(evidence, "product"),
+        "order_ref": value(evidence, "order_ref"),
+        "line_id": value(evidence, "line_id"),
+        "purchase_proof": value(evidence, "purchase_proof"),
+        "fault_evidence": value(evidence, "fault_evidence"),
+        "address": value(evidence, "address"),
+        "sn": value(evidence, "sn"),
+        "evidence_refs": decision.evidence_refs,
+        "rule": decision.model_dump(),
+        "policy_sha256": POLICY_SHA,
+        "integration_mode": "assisted",
+        "summary": "退款诉求待人工审核"
+        if decision.action == "refund"
+        else "信息登记后由工作人员审核办理",
+    }
+    item = CaseProposal(
+        session_id=service.id,
+        task_id=task.id,
+        action_type=decision.action,
+        snapshot=snapshot,
+        sha256=sha(snapshot),
+        evidence_version=service.evidence_version,
+        token_hash=hashlib.sha256(secrets.token_bytes(32)).hexdigest(),
+        expires=now() + timedelta(minutes=15),
+    )
+    db.add(item)
+    db.flush()
+    task.status = "awaiting_confirmation"
+    task.version += 1
+    from app.db import Attachment
+
+    materials = [
+        attachment.name
+        for field in ("purchase_proof", "fault_evidence")
+        if (attachment := db.get(Attachment, snapshot[field]))
+    ]
+    return {
+        "id": item.id,
+        "hash": item.sha256,
+        "expires": item.expires.isoformat(),
+        "summary": snapshot["summary"],
+        "action": decision.action,
+        "review": {
+            "product": PRODUCTS[snapshot["product"]],
+            "order_ref": snapshot["order_ref"],
+            "line_id": snapshot["line_id"],
+            "address_summary": snapshot["address"]["summary"],
+            "sn_summary": f"***{snapshot['sn'][-4:]}" if snapshot["sn"] else None,
+            "materials": list(dict.fromkeys(materials)),
+            "integration_mode": "assisted",
+        },
+    }
+
+
+def commit_proposal(db, service, auth, body):
+    item = db.get(CaseProposal, body.proposal_id)
+    if not item or item.session_id != service.id:
+        raise HTTPException(404, "方案不存在")
+    if service.owner != auth.owner:
+        raise HTTPException(403, "只有服务发起人可以确认")
+    if (
+        service.handoff
+        or item.invalidated
+        or item.consumed
+        or item.expires <= now()
+        or item.evidence_version != service.evidence_version
+        or item.sha256 != body.proposal_hash
+        or sha(item.snapshot) != item.sha256
+        or item.approval_status not in {"not_required", "approved"}
+        or not hmac.compare_digest(
+            item.token_hash, hashlib.sha256(body.confirmation_token.encode()).hexdigest()
+        )
+    ):
+        raise HTTPException(409, "确认已失效，请重新核验并生成方案")
+    task = db.get(Task, item.task_id)
+    current = evaluate(db, service, task)
+    if current.status != "eligible" and current.reason_codes != ["REFUND_POLICY_MISSING"]:
+        raise HTTPException(409, "最新规则核验未通过")
+    entitlement = sha(
+        [
+            service.owner,
+            item.snapshot["order_ref"] or item.snapshot["purchase_proof"],
+            item.snapshot["line_id"] or item.snapshot["product"],
+        ]
+    )
+    if db.scalar(select(ServiceCase.id).where(ServiceCase.entitlement_key == entitlement)):
+        raise HTTPException(409, "该订单行已有权益登记，请联系工作人员处理原单")
+    item.consumed = True
+    case = ServiceCase(
+        session_id=service.id,
+        proposal_id=item.id,
+        task_id=task.id,
+        case_ref=f"LOCAL-CASE-{uid()[:12].upper()}",
+        entitlement_key=entitlement,
+        snapshot=item.snapshot,
+    )
+    db.add(case)
+    db.flush()
+    db.add(
+        CaseOperation(
+            case_id=case.id,
+            confirmation={
+                "owner": auth.owner,
+                "proposal_hash": item.sha256,
+                "at": now().isoformat(),
+            },
+        )
+    )
+    task.status = "waiting_external"
+    task.state = {**task.state, "case_id": case.id}
+    task.version += 1
+    request_handoff(db, service, "信息已登记，等待工作人员审核办理")
+    service.automation_outcome = "case_submitted"
+    return case
+
+
+def cancel_runs(db, service, state="superseded"):
+    for job in db.scalars(
+        select(Job).where(Job.session_id == service.id, Job.state.in_(["pending", "running"]))
+    ):
+        job.state = state
+        job.cancel_version += 1
+        job.public_stage = "waiting_human" if service.handoff else "finished"
+        if job.current_attempt_id:
+            attempt = db.get(RunAttempt, job.current_attempt_id)
+            if attempt:
+                attempt.status = "cancelled"
+                attempt.finished_at = now()
+
+
+def request_handoff(db, service, reason):
+    service.handoff = True
+    service.handoff_status = "queued"
+    service.controller_epoch += 1
+    service.status = "waiting_human"
+    service.conversation_status = "waiting_human"
+    service.next_action = reason
+    service.automation_outcome = "escalated"
+    service.agent_state = {**service.agent_state, "response": None, "handoff_reason": reason}
+    cancel_runs(db, service)
+
+
+def closure_allowed(db, service):
+    pending_task = db.scalar(
+        select(Task.id).where(Task.session_id == service.id, Task.status.not_in(TERMINAL))
+    )
+    pending_case = db.scalar(
+        select(ServiceCase.id).where(
+            ServiceCase.session_id == service.id, ServiceCase.status.not_in(TERMINAL)
+        )
+    )
+    unknown_op = db.scalar(
+        select(CaseOperation.id)
+        .join(ServiceCase)
+        .where(
+            ServiceCase.session_id == service.id,
+            CaseOperation.status.in_(["unknown", "running", "compensating"]),
+        )
+    )
+    running = db.scalar(
+        select(Job.id).where(Job.session_id == service.id, Job.state.in_(["pending", "running"]))
+    )
+    return not (pending_task or pending_case or unknown_op or running or service.handoff)
+
+
+def sop_valid(db, sop):
+    from app.db import Document
+
+    return (
+        bool(sop.source_ids)
+        and sop.state == "published"
+        and all(
+            (doc := db.get(Document, source_id))
+            and doc.visibility == "public"
+            and doc.sha256
+            and doc.sha256 == sop.source_hashes.get(source_id)
+            for source_id in sop.source_ids
+        )
+    )
+
+
+def find_sops(db, product, query):
+    return [
+        sop
+        for sop in db.scalars(select(SOP).where(SOP.product == product, SOP.state == "published"))
+        if sop_valid(db, sop) and any(term.casefold() in query.casefold() for term in sop.symptoms)
+    ]

@@ -16,7 +16,7 @@ export default defineConfig({
   webServer: [
     {
       command: '../backend/.venv/bin/python ../backend/tests/e2e_server.py',
-      url: 'http://127.0.0.1:8002/api/health',
+      url: 'http://127.0.0.1:8002/api/v1/health',
       reuseExistingServer: false,
       timeout: 60000,
     },

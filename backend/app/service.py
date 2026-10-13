@@ -7,7 +7,20 @@ from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
 from app.auth import is_seller
-from app.db import Attachment, Command, Event, Login, Message, Service, Task, User, now
+from app.db import (
+    Attachment,
+    Command,
+    Event,
+    Job,
+    Login,
+    Message,
+    RunAttempt,
+    Service,
+    ServiceCase,
+    Task,
+    User,
+    now,
+)
 
 
 def get_service(db: Session, ref: str, auth: Login, lock: bool = False) -> Service:
@@ -50,10 +63,18 @@ def event(
     kind: str,
     detail: str = "",
     private: bool = False,
+    payload: dict | None = None,
 ) -> None:
-    if service.status != "closed":
-        tasks = db.scalars(select(Task).where(Task.session_id == service.id)).all()
-        pending = [t for t in tasks if t.status not in {"completed", "cancelled"}]
+    if service.handoff and service.status != "closed":
+        service.status = "in_progress" if active_lease(service) else "waiting_human"
+    elif service.status != "closed":
+        tasks = db.scalars(
+            select(Task).where(
+                Task.session_id == service.id,
+                Task.origin == "staff",
+            )
+        ).all()
+        pending = [t for t in tasks if t.status not in {"completed", "rejected", "cancelled"}]
         if any(t.status == "awaiting_confirmation" for t in pending):
             service.status = "waiting_user"
             service.next_action = "查看并确认工作人员提出的处理方案"
@@ -68,6 +89,10 @@ def event(
             service.next_action = "确认问题是否解决，或继续补充情况"
     service.version += 1
     service.updated_at = now()
+    service.conversation_status = {
+        "in_progress": "open",
+        "open": "open",
+    }.get(service.status, service.status)
     db.add(
         Event(
             session_id=service.id,
@@ -75,6 +100,11 @@ def event(
             kind=kind,
             detail=detail,
             private=private,
+            payload={
+                "state_version": service.version,
+                "description": detail,
+                **(payload or {}),
+            },
         )
     )
 
@@ -122,6 +152,9 @@ def summary_dto(db: Session, service: Service) -> dict:
         "created_at": service.created_at,
         "updated_at": service.updated_at,
         "handoff": service.handoff,
+        "automation_outcome": service.automation_outcome,
+        "handoff_status": service.handoff_status,
+        "conversation_status": service.conversation_status,
     }
 
 
@@ -160,8 +193,13 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
                 "title": t.title,
                 "detail": t.detail,
                 "status": t.status,
-                "resolution": t.resolution,
+                "resolution": (
+                    t.resolution
+                    if staff or not t.resolution.isupper()
+                    else "已保存核验结果，可联系工作人员复核"
+                ),
                 "version": t.version,
+                "origin": t.origin,
             }
             for t in tasks
         ],
@@ -171,19 +209,65 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
                 "name": a.name,
                 "mime": a.mime,
                 "size": a.size,
-                "url": f"/api/services/{service.service_ref}/attachments/{a.id}",
+                "url": f"/api/v1/services/{service.service_ref}/attachments/{a.id}",
                 "created_at": a.created_at,
             }
             for a in attachments
         ],
         "events": [
-            {"id": e.id, "kind": e.kind, "detail": e.detail, "created_at": e.created_at}
+            {
+                "id": e.id,
+                "kind": e.kind,
+                "detail": (
+                    e.detail
+                    if staff or e.kind != "public_stage_changed"
+                    else PUBLIC_STAGE_LABELS.get(e.detail, "正在处理")
+                ),
+                "created_at": e.created_at,
+            }
             for e in events
         ],
         "rating": service.summary.get("rating"),
         "can_reply": can_reply(service, auth) if staff else service.status != "closed",
     }
+    job = db.scalar(select(Job).where(Job.session_id == service.id).order_by(Job.created_at.desc()))
+    result["run"] = (
+        {
+            "run_id": job.id,
+            "run_version": job.run_version,
+            "run_status": job.state,
+            "run_attempt_id": job.current_attempt_id if staff else None,
+            "public_stage": job.public_stage,
+        }
+        if job
+        else None
+    )
+    result["action_card"] = (
+        service.agent_state.get("action_card")
+        if not service.handoff and service.status != "closed"
+        else None
+    )
+    if result["action_card"]:
+        result["action_card"] = {k: v for k, v in result["action_card"].items() if k != "token"}
+    cases = list(db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id)))
+    result["cases"] = [
+        {
+            "id": c.id,
+            "case_ref": c.case_ref,
+            "status": c.status,
+            "version": c.version,
+            "integration_mode": c.integration_mode,
+            "action_type": c.snapshot["action_type"],
+            "summary": c.snapshot["summary"],
+            "latest_note": c.result.get("note"),
+        }
+        for c in cases
+    ]
+    result["case_status"] = cases[-1].status if cases else "none"
+    result["approval_status"] = "not_required"
     if staff:
+        from app.agent.domain import facts
+
         assignee = db.get(User, service.assignee) if service.assignee else None
         result["staff"] = {
             "summary": {k: v for k, v in service.summary.items() if k != "rating"},
@@ -191,8 +275,43 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
             "assignee_id": service.assignee,
             "lease_until": service.lease_until,
             "lease_active": active_lease(service),
+            "evidence": [
+                {
+                    "field": e.field,
+                    "status": e.status,
+                    "version": e.version,
+                    "source_refs": [s["id"] for s in e.sources],
+                }
+                for e in facts(db, service).values()
+            ],
+            "agent_tasks": [
+                {"id": t.id, "state": {k: v for k, v in t.state.items() if k != "knowledge"}}
+                for t in db.scalars(
+                    select(Task).where(Task.session_id == service.id, Task.origin == "agent")
+                )
+            ],
+            "run_attempts": [
+                {"id": a.id, "version": a.version, "status": a.status, "counters": a.counters}
+                for a in db.scalars(select(RunAttempt).where(RunAttempt.run_id == job.id))
+            ]
+            if job
+            else [],
         }
     return result
+
+
+PUBLIC_STAGE_LABELS = {
+    "accepted": "已接收",
+    "understanding": "正在理解问题",
+    "confirming_product": "正在确认产品",
+    "searching_guidance": "正在查阅官方资料",
+    "checking_order": "正在查询订单",
+    "checking_policy": "正在核验服务条件",
+    "preparing_next_step": "正在整理下一步",
+    "waiting_user": "等待补充信息",
+    "waiting_human": "等待工作人员",
+    "finished": "本轮处理结束",
+}
 
 
 def takeover(service: Service, auth: Login) -> None:
@@ -201,6 +320,7 @@ def takeover(service: Service, auth: Login) -> None:
     service.assignee = auth.user_id
     service.lease_until = now() + timedelta(minutes=10)
     service.handoff = True
+    service.handoff_status = "accepted"
     service.controller_epoch += 1
     service.status = "in_progress"
     service.next_action = "工作人员正在处理，可以继续补充信息"

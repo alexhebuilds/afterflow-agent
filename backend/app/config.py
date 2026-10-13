@@ -12,7 +12,15 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg:///traceweave"
     upload_dir: str = "var/uploads"
     knowledge_dir: str = "var/knowledge"
+    competition_data_dir: str = "var/competition/normalized"
     catalog_path: str = "data/reference/eufy_service/s1_pro.json"
+    product_catalog_path: str = (
+        "data/reference/eufy_service/full_catalog/product_profiles.json"
+    )
+    product_resource_path: str = (
+        "data/reference/eufy_service/full_catalog/resources.json"
+    )
+    product_asset_root: str = "data/reference/eufy_service/full_catalog"
     cookie_secure: bool = False
     session_days: int = 14
     llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"

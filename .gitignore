@@ -15,10 +15,22 @@ dist/
 frontend/test-results/
 frontend/playwright-report/
 
+# Local visual QA captures; keep only the three README assets versioned.
+_shots/*
+!_shots/frontend-home-desktop.png
+!_shots/frontend-service-desktop.png
+!_shots/frontend-workbench-desktop.png
+
 # Local configuration and runtime data
 .env
 .env.local
 比赛资源.md
+【黑客松智能服务赛道】工具资料包/
+/Supersoldier队预赛方案/
+~$*
+.~*
+var/competition/
+var/evaluation/
 backend/var/
 backend/data/*
 !backend/data/.gitkeep

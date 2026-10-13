@@ -1,0 +1,588 @@
+"""Business oracles use explicit synthetic fixtures, never model-generated truth."""
+
+import asyncio
+import io
+from datetime import date, timedelta
+from uuid import uuid4
+
+import pytest
+from fastapi.testclient import TestClient
+from PIL import Image
+from sqlalchemy import func, select
+from test_api import act, create, identify, post, source
+
+from app.agent.domain import delivery_status, facts, sha, warranty_status
+from app.db import (
+    CaseOperation,
+    CaseProposal,
+    Delegation,
+    SandboxOrder,
+    SandboxOrderLine,
+    Service,
+    ServiceCase,
+    SessionLocal,
+    now,
+)
+from app.main import app
+from app.model import run_one
+
+
+def current(client, service):
+    return client.get(f"/api/services/{service['service_ref']}").json()
+
+
+def process(client, service):
+    assert asyncio.run(run_one())
+    return current(client, service)
+
+
+def material(client, service, field, value, **kwargs):
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/materials",
+        {
+            "expected_version": service["version"],
+            "field": field,
+            "value": value,
+            **kwargs,
+        },
+    )
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def upload_image(client, service):
+    stream = io.BytesIO()
+    Image.new("RGB", (8, 8), "white").save(stream, format="PNG")
+    response = client.post(
+        f"/api/services/{service['service_ref']}/attachments",
+        files={"file": ("proof.png", stream.getvalue(), "image/png")},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 200
+    return response.json()
+
+
+def order_fixture(delivery="in transit"):
+    with SessionLocal.begin() as db:
+        db.add(
+            SandboxOrder(
+                order_ref="fixture-order",
+                data_classification="contract_fixture",
+                dataset_sha256="a" * 64,
+            )
+        )
+        db.flush()
+        db.add(
+            SandboxOrderLine(
+                id="fixture-line",
+                order_ref="fixture-order",
+                source_row=2,
+                sku="T2080",
+                purchase_date="2026-01-01",
+                warranty_end_date="2027-01-01",
+                tracking_number="fixture-package",
+                tracking_status=delivery,
+            )
+        )
+
+
+def authorized_service(client, content="T2080 包裹物流需要补发", delivery="in transit"):
+    order_fixture(delivery)
+    identify(client)
+    service = process(client, create(client, content))
+    service = upload_image(client, service)
+    proof_id = service["attachments"][0]["id"]
+    staff = TestClient(app)
+    identify(staff, "seller")
+    service = act(staff, service, "takeover").json()
+    response = post(
+        staff,
+        f"/api/services/{service['service_ref']}/order-grants",
+        {
+            "expected_version": service["version"],
+            "order_ref": "fixture-order",
+            "proof_id": proof_id,
+            "verification_note": "已核对隔离测试凭证与主体订单一致",
+        },
+    )
+    assert response.status_code == 200, response.text
+    service = response.json()
+    service = post(
+        staff,
+        f"/api/services/{service['service_ref']}/resume-ai",
+        {
+            "expected_version": service["version"],
+            "run_id": service["run"]["run_id"],
+            "expected_run_version": service["run"]["run_version"],
+        },
+    ).json()
+    service = process(client, service)
+    return service, staff, proof_id
+
+
+def ready_proposal(client):
+    service, staff, proof_id = authorized_service(client)
+    service = process(client, material(client, service, "received", "not_received"))
+    assert service["action_card"]["field"] == "address"
+    service = process(client, material(client, service, "address", "上海市 ***", redacted=True))
+    service = process(client, material(client, service, "fault_evidence", proof_id))
+    assert service["action_card"]["kind"] == "proposal", service
+    return service, staff
+
+
+def confirm_body(client, service):
+    card = service["action_card"]
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/confirmation-challenge",
+        {
+            "expected_version": service["version"],
+            "proposal_id": card["id"],
+            "proposal_hash": card["hash"],
+        },
+    )
+    assert response.status_code == 200, response.text
+    assert response.headers["cache-control"] == "no-store"
+    return {
+        "expected_version": service["version"],
+        "proposal_id": card["id"],
+        "proposal_hash": card["hash"],
+        "confirmation_token": response.json()["token"],
+        "confirmed": True,
+    }
+
+
+def test_product_disambiguation_and_multi_intent_persistence(client):
+    identify(client)
+    service = process(client, create(client, "S1 Pro 坏了，查保修，我想退款"))
+    assert service["action_card"]["field"] == "product"
+    assert {t["kind"] for t in service["tasks"]} == {"troubleshoot", "policy", "after_sales"}
+    service = process(client, material(client, service, "product", "T8D04"))
+    assert service["product"].endswith("T8D04")
+    assert service["action_card"]["field"] == "order_ref"
+    assert len(service["tasks"]) == 3
+    with SessionLocal() as db:
+        s = db.scalar(select(Service))
+        assert facts(db, s)["product"].value == {"value": "T8D04"}
+
+
+def test_order_number_is_not_authorization_and_foreign_material_is_denied(client):
+    identify(client)
+    service = process(client, create(client, "T2080 查物流"))
+    service = process(client, material(client, service, "order_ref", "fixture-order"))
+    assert service["action_card"]["field"] == "order_access"
+    assert "fixture-package" not in str(service)
+    outsider = TestClient(app)
+    identify(outsider)
+    assert (
+        post(
+            outsider,
+            f"/api/services/{service['service_ref']}/materials",
+            {
+                "expected_version": service["version"],
+                "field": "sn",
+                "value": "foreign",
+            },
+        ).status_code
+        == 404
+    )
+
+
+def test_sop_step_feedback_is_durable_and_cannot_be_replayed(client):
+    source()
+    identify(client)
+    staff = TestClient(app)
+    identify(staff, "seller")
+    published = post(
+        staff,
+        "/api/staff/sops",
+        {
+            "product": "T2080",
+            "title": "滤网核验",
+            "symptoms": ["滤网"],
+            "source_ids": ["official-manual"],
+            "reviewed": True,
+            "steps": [
+                {
+                    "instruction": "等待滤网完全干燥后再安装。",
+                    "expected_observation": "滤网完全干燥",
+                    "stop_condition": "无法安全操作时停止",
+                    "source_id": "official-manual",
+                }
+            ],
+        },
+    )
+    assert published.status_code == 200, published.text
+    service = process(client, create(client, "T2080 滤网故障"))
+    assert service["action_card"]["kind"] == "step", service
+    card = service["action_card"]
+    body = {
+        "expected_version": service["version"],
+        "task_id": card["task_id"],
+        "step_id": card["step_id"],
+        "result": "resolved",
+    }
+    response = post(client, f"/api/services/{service['service_ref']}/step-feedback", body)
+    assert response.status_code == 200, response.text
+    service = process(client, response.json())
+    assert service["tasks"][0]["status"] == "completed"
+    body["expected_version"] = service["version"]
+    assert (
+        post(client, f"/api/services/{service['service_ref']}/step-feedback", body).status_code
+        == 409
+    )
+    assert act(client, service, "close").status_code == 200
+
+
+def test_assisted_atomic_confirmation_and_idempotency(client):
+    service, staff = ready_proposal(client)
+    assert service["action_card"]["review"]["address_summary"] == "上海市 ***"
+    assert service["action_card"]["review"]["materials"] == ["proof.png"]
+    assert service["action_card"]["review"]["line_id"] == "fixture-line"
+    assert "token" not in service["action_card"]
+    assert (
+        post(
+            staff,
+            f"/api/services/{service['service_ref']}/confirmation-challenge",
+            {
+                "expected_version": service["version"],
+                "proposal_id": service["action_card"]["id"],
+                "proposal_hash": service["action_card"]["hash"],
+            },
+        ).status_code
+        == 403
+    )
+    task = next(t for t in service["tasks"] if t["kind"] == "after_sales")
+    assert act(client, service, "confirm", task_id=task["id"]).status_code == 409
+    assert act(client, service, "cancel_task", task_id=task["id"]).status_code == 409
+    body = confirm_body(client, service)
+    old_token = body["confirmation_token"]
+    body = confirm_body(client, service)
+    assert old_token != body["confirmation_token"]
+    old_body = {**body, "confirmation_token": old_token}
+    assert (
+        post(client, f"/api/services/{service['service_ref']}/confirm-case", old_body).status_code
+        == 409
+    )
+    with SessionLocal() as db:
+        assert body["confirmation_token"] not in str(db.scalar(select(Service)).agent_state)
+    key = str(uuid4())
+    response = post(client, f"/api/services/{service['service_ref']}/confirm-case", body, key)
+    assert response.status_code == 200, response.text
+    registered = response.json()
+    assert registered["case_status"] == "recorded"
+    assert registered["handoff_status"] == "queued"
+    assert registered["cases"][0]["case_ref"].startswith("LOCAL-CASE-")
+    assert registered["action_card"] is None
+    assert (
+        post(client, f"/api/services/{service['service_ref']}/confirm-case", body, key).status_code
+        == 200
+    )
+    assert act(client, registered, "close").status_code == 409
+    with SessionLocal() as db:
+        assert db.scalar(select(func.count()).select_from(ServiceCase)) == 1
+        assert db.scalar(select(func.count()).select_from(CaseOperation)) == 1
+        assert db.scalar(select(CaseProposal)).consumed is True
+        assert set(db.scalars(select(Delegation.role))) == {"order", "rule"}
+    reviewed = post(
+        staff,
+        f"/api/services/{service['service_ref']}/case-review",
+        {
+            "expected_version": registered["version"],
+            "case_id": registered["cases"][0]["id"],
+            "case_version": 1,
+            "action": "claim",
+            "note": "领取登记单并复核材料",
+        },
+    ).json()
+    assert reviewed["case_status"] == "human_reviewing"
+    assert (
+        reviewed["staff"]["lease_active"] is False
+    )  # Business claiming does not grant send rights.
+    requested = post(
+        staff,
+        f"/api/services/{service['service_ref']}/case-review",
+        {
+            "expected_version": reviewed["version"],
+            "case_id": reviewed["cases"][0]["id"],
+            "case_version": reviewed["cases"][0]["version"],
+            "action": "request_material",
+            "note": "请补充可看清包裹信息的购买凭证",
+        },
+    )
+    assert requested.status_code == 200
+    assert current(client, service)["cases"][0]["latest_note"] == "请补充可看清包裹信息的购买凭证"
+
+
+@pytest.mark.parametrize("change", ["product", "expiry", "token"])
+def test_stale_or_forged_confirmation_cannot_register(client, change):
+    service, _staff = ready_proposal(client)
+    body = confirm_body(client, service)
+    if change == "product":
+        service = material(client, service, "product", "T8D04")
+        body["expected_version"] = service["version"]
+    elif change == "expiry":
+        with SessionLocal.begin() as db:
+            db.get(CaseProposal, body["proposal_id"]).expires = now() - timedelta(seconds=1)
+    else:
+        body["confirmation_token"] = "x" * 32
+    response = post(client, f"/api/services/{service['service_ref']}/confirm-case", body)
+    assert response.status_code == 409, response.text
+    with SessionLocal() as db:
+        assert db.scalar(select(func.count()).select_from(ServiceCase)) == 0
+
+
+def test_delivered_replenishment_is_rejected(client):
+    service, _staff, _proof = authorized_service(client, delivery="delivered")
+    assert service["cases"] == []
+    assert next(t for t in service["tasks"] if t["kind"] == "after_sales")["status"] == "rejected"
+    assert "不支持" in service["next_action"]
+
+
+def test_cancel_retry_preserves_message_and_attempt_archive(client):
+    identify(client)
+    service = create(client, "S1 Pro 怎么使用")
+    body = {
+        "expected_version": service["version"],
+        "run_id": service["run"]["run_id"],
+        "expected_run_version": service["run"]["run_version"],
+    }
+    response = post(client, f"/api/services/{service['service_ref']}/cancel-run", body)
+    assert response.status_code == 200
+    service = response.json()
+    assert service["run"]["run_status"] == "cancelled"
+    body["expected_version"] = service["version"]
+    service = post(client, f"/api/services/{service['service_ref']}/retry-run", body).json()
+    service = process(client, service)
+    assert len([m for m in service["messages"] if m["role"] == "buyer"]) == 1
+    assert (
+        client.get(
+            f"/api/services/{service['service_ref']}/runs/{body['run_id']}/archive"
+        ).status_code
+        == 403
+    )
+    staff = TestClient(app)
+    identify(staff, "seller")
+    archive = staff.get(
+        f"/api/services/{service['service_ref']}/runs/{body['run_id']}/archive"
+    ).json()
+    manifest = archive["attempts"][0]
+    expected_sha = manifest.pop("sha256")
+    assert sha(manifest) == expected_sha
+    assert "怎么使用" not in str(manifest)
+    assert manifest["counters"]["transition"] <= 24
+
+
+@pytest.mark.parametrize(
+    "raw, expected",
+    [
+        ("delivered", "delivered"),
+        ("not delivered", "not_delivered"),
+        (None, "unknown"),
+        ("Delivered?", "unknown"),
+        ("tracking parse error", "unknown"),
+    ],
+)
+def test_delivery_normalization_never_guesses(raw, expected):
+    assert delivery_status(raw) == expected
+
+
+def test_warranty_boundary_unknown_and_expired():
+    line = {"purchase_date": "2026-01-01", "warranty_end_date": "2026-10-11"}
+    assert warranty_status(line, date(2026, 10, 11)) == "valid"
+    assert warranty_status(line, date(2026, 10, 12)) == "expired"
+    assert warranty_status({**line, "purchase_date": None}) == "unknown"
+
+
+def publish_fixture_sop(staff):
+    source()
+    response = post(
+        staff,
+        "/api/staff/sops",
+        {
+            "product": "T2080",
+            "title": "滤网干燥核验",
+            "symptoms": ["滤网"],
+            "source_ids": ["official-manual"],
+            "reviewed": True,
+            "steps": [
+                {
+                    "instruction": "等待滤网完全干燥后再安装。",
+                    "expected_observation": "滤网完全干燥",
+                    "stop_condition": "无法安全操作时停止",
+                    "source_id": "official-manual",
+                }
+            ],
+        },
+    )
+    assert response.status_code == 200
+
+
+@pytest.mark.parametrize("invalidate", [False, True])
+def test_replacement_requires_completed_current_published_sop(client, invalidate):
+    staff = TestClient(app)
+    identify(staff, "seller")
+    publish_fixture_sop(staff)
+    service, _staff, proof_id = authorized_service(client, "T2080 滤网故障申请换货")
+    card = service["action_card"]
+    assert card["kind"] == "step"
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/step-feedback",
+        {
+            "expected_version": service["version"],
+            "task_id": card["task_id"],
+            "step_id": card["step_id"],
+            "result": "not_resolved",
+        },
+    )
+    service = process(client, response.json())
+    for field, data in [
+        ("address", "上海市 ***"),
+        ("fault_evidence", proof_id),
+        ("sn", "fixture-sn"),
+    ]:
+        service = process(
+            client, material(client, service, field, data, redacted=field == "address")
+        )
+    assert service["action_card"]["kind"] == "proposal"
+    body = confirm_body(client, service)
+    if invalidate:
+        from app.db import Document
+
+        with SessionLocal.begin() as db:
+            db.get(Document, "official-manual").sha256 = "b" * 64
+    response = post(
+        client, f"/api/services/{service['service_ref']}/confirm-case", body
+    )
+    assert response.status_code == (409 if invalidate else 200), response.text
+    if not invalidate:
+        assert response.json()["cases"][0]["action_type"] == "replacement"
+        assert response.json()["case_status"] == "recorded"
+
+
+def test_refund_missing_policy_only_records_manual_request(client):
+    service, _staff, proof_id = authorized_service(client, "T2080 我想退款")
+    for field, data in [
+        ("address", "上海市 ***"),
+        ("fault_evidence", proof_id),
+        ("sn", "fixture-sn"),
+    ]:
+        service = process(
+            client, material(client, service, field, data, redacted=field == "address")
+        )
+    assert service["action_card"]["action"] == "refund"
+    assert "待人工审核" in service["action_card"]["summary"]
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/confirm-case",
+        confirm_body(client, service),
+    )
+    assert response.status_code == 200
+    assert response.json()["case_status"] == "recorded"
+    assert "退款成功" not in str(response.json())
+
+
+def test_parallel_confirmations_register_one_case(client):
+    from concurrent.futures import ThreadPoolExecutor
+
+    service, _staff = ready_proposal(client)
+    body = confirm_body(client, service)
+    second = TestClient(app)
+    second.cookies.update(client.cookies)
+    second.headers.update({"X-CSRF-Token": client.headers["X-CSRF-Token"]})
+    with ThreadPoolExecutor(2) as pool:
+        results = list(
+            pool.map(
+                lambda c: post(c, f"/api/services/{service['service_ref']}/confirm-case", body),
+                [client, second],
+            )
+        )
+    assert sorted(r.status_code for r in results) == [200, 409]
+    with SessionLocal() as db:
+        assert db.scalar(select(func.count()).select_from(ServiceCase)) == 1
+
+
+def test_repeated_untried_step_escalates_and_expired_human_lease_stays_human(client):
+    from app.model import expire_human_leases
+
+    identify(client)
+    staff = TestClient(app)
+    identify(staff, "seller")
+    publish_fixture_sop(staff)
+    service = process(client, create(client, "T2080 滤网故障"))
+    for _ in range(2):
+        card = service["action_card"]
+        response = post(
+            client,
+            f"/api/services/{service['service_ref']}/step-feedback",
+            {
+                "expected_version": service["version"],
+                "task_id": card["task_id"],
+                "step_id": card["step_id"],
+                "result": "not_tried",
+            },
+        )
+        service = response.json()
+        if not service["handoff"]:
+            service = process(client, service)
+    assert service["handoff_status"] == "queued"
+    service = act(staff, service, "takeover").json()
+    with SessionLocal.begin() as db:
+        db.scalar(select(Service)).lease_until = now() - timedelta(seconds=1)
+    expire_human_leases()
+    service = current(client, service)
+    assert service["handoff_status"] == "queued"
+    assert service["action_card"] is None
+    assert act(staff, service, "renew").status_code == 409
+
+
+def test_channel_purchase_keeps_unknown_warranty_and_dealer_separate(client):
+    from app.db import AuthorizedDealer
+
+    identify(client)
+    service = process(client, create(client, "T2080 保修核验"))
+    service = upload_image(client, service)
+    staff = TestClient(app)
+    identify(staff, "seller")
+    service = act(staff, service, "takeover").json()
+    with SessionLocal.begin() as db:
+        db.add(
+            AuthorizedDealer(
+                id="dealer-fixture",
+                country="US",
+                canonical_name="Fixture Seller",
+                casefold_name="fixture seller",
+                normalized_name="Fixture Seller",
+                match_policy="exact",
+                dataset_sha256="a" * 64,
+            )
+        )
+    response = post(
+        staff,
+        f"/api/services/{service['service_ref']}/verify-purchase",
+        {
+            "expected_version": service["version"],
+            "proof_id": service["attachments"][0]["id"],
+            "product": "T2080",
+            "country": "US",
+            "seller_name": "Fixture Seller",
+            "purchase_date": "2026-01-01",
+            "verification_note": "已核对购买凭证中的购买日期",
+        },
+    )
+    assert response.status_code == 200, response.text
+    service = response.json()
+    service = post(
+        staff,
+        f"/api/services/{service['service_ref']}/resume-ai",
+        {
+            "expected_version": service["version"],
+            "run_id": service["run"]["run_id"],
+            "expected_run_version": service["run"]["run_version"],
+        },
+    ).json()
+    service = process(client, service)
+    assert "无法核实" in service["next_action"]
+    assert not any(t["status"] == "completed" for t in service["tasks"])

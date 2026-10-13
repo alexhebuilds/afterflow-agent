@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "collected_at_utc": "2026-09-25T16:53:38.014299+00:00",
+  "collected_at_utc": "2026-10-12T13:15:25.396467+00:00",
   "identity_guard": {
     "accepted_product_id": "a085g00000GjKGLAA3",
     "accepted_model_number": "T2080",
@@ -18,10 +18,10 @@
   },
   "source": {
     "canonical_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
-    "requested_url": "/tmp/eufy-detail-e9ab4f78.html",
-    "resolved_url": "file:///private/tmp/eufy-detail-e9ab4f78.html",
-    "source_sha256": "b5d5f02720f263baa6afc8c4d7cf9906d508f3ad86dba43c04e07b49dee1f341",
-    "next_build_id": "1TbHg4N090egnLY4INjAp",
+    "requested_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
+    "resolved_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
+    "source_sha256": "5f8e7011109a41269b421a02d3a1a22e5f9ac6438337eafac911bf64e912f4fd",
+    "next_build_id": "umQ59aWVN0mTnxvMFteZf",
     "counts": {
       "downloads": 21,
       "notices": 0,
@@ -55,168 +55,168 @@
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000028122/en_US/000028122.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-07-21 10:46:53",
-        "view_count": 1
+        "created_at": "2025-07-21 02:46:53",
+        "view_count": 617
       },
       {
         "title": "eufy S1 Pro User Guide (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000017982/en_US/000017982.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2026-03-05 15:08:43",
-        "view_count": 1
+        "created_at": "2026-03-05 07:08:43",
+        "view_count": 18709
       },
       {
         "title": "eufy S1 Pro دليل المستخدم (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024009/en_US/000024009.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-10 01:23:11",
-        "view_count": 1
+        "created_at": "2025-01-09 17:23:11",
+        "view_count": 625
       },
       {
         "title": "eufy S1 Pro 取扱説明書 (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000019001/en_US/000019001.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-10 01:33:49",
-        "view_count": 1
+        "created_at": "2025-01-09 17:33:49",
+        "view_count": 13754
       },
       {
         "title": "eufy S1 Pro Guide de l'utilisateur (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024007/en_US/000024007.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-10 01:50:05",
-        "view_count": 1
+        "created_at": "2025-01-09 17:50:05",
+        "view_count": 1156
       },
       {
         "title": "eufy S1 Pro 用户指南 (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018994/en_US/000018994.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-13 19:36:21",
-        "view_count": 1
+        "created_at": "2025-01-13 11:36:21",
+        "view_count": 1599
       },
       {
         "title": "eufy S1 Pro Guía del Usuario (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000024066/en_US/000024066.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-09 13:19:11",
-        "view_count": 1
+        "created_at": "2025-01-09 05:19:11",
+        "view_count": 940
       },
       {
         "title": "eufy S1 Pro Benutzerhandbuch (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018260/en_US/000018260.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-13 19:26:30",
-        "view_count": 1
+        "created_at": "2025-01-13 11:26:30",
+        "view_count": 4577
       },
       {
         "title": "eufy S1 Pro Käyttöopas (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000018901/en_US/000018901.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-01-13 19:31:12",
-        "view_count": 1
+        "created_at": "2025-01-13 11:31:12",
+        "view_count": 968
       },
       {
         "title": "S1 Pro Quick Start Guide",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000019031/en_US/000019031.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2024-10-23 17:18:02",
-        "view_count": 1
+        "created_at": "2024-10-23 09:18:02",
+        "view_count": 2151
       },
       {
         "title": "eufy S1 Pro Ghidul utilizatorului (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027730/en_US/000027730.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-26 18:52:19",
-        "view_count": 1
+        "created_at": "2025-06-26 10:52:19",
+        "view_count": 2
       },
       {
         "title": "eufy S1 Pro Brukerhåndbok (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027793/en_US/000027793.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:30:09",
-        "view_count": 1
+        "created_at": "2025-06-27 03:30:09",
+        "view_count": 628
       },
       {
         "title": "eufy S1 Pro Brugervejledning (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027791/en_US/000027791.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:28:41",
-        "view_count": 1
+        "created_at": "2025-06-27 03:28:41",
+        "view_count": 607
       },
       {
         "title": "eufy S1 Pro Упутство за кориснике (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027798/en_US/000027798.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:40:37",
-        "view_count": 1
+        "created_at": "2025-06-27 03:40:37",
+        "view_count": 559
       },
       {
         "title": "eufy S1 Pro Användarhandledning (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027794/en_US/000027794.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:30:25",
-        "view_count": 1
+        "created_at": "2025-06-27 03:30:25",
+        "view_count": 534
       },
       {
         "title": "eufy S1 Pro Korisnički vodič (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027795/en_US/000027795.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:35:39",
-        "view_count": 1
+        "created_at": "2025-06-27 03:35:39",
+        "view_count": 569
       },
       {
         "title": "eufy S1 Pro Uživatelská Příručka (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027796/en_US/000027796.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:37:48",
-        "view_count": 1
+        "created_at": "2025-06-27 03:37:48",
+        "view_count": 579
       },
       {
         "title": "eufy S1 Pro Používateľská príručka (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027801/en_US/000027801.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:45:22",
-        "view_count": 1
+        "created_at": "2025-06-27 03:45:22",
+        "view_count": 499
       },
       {
         "title": "eufy S1 Pro Udhëzuesi i përdoruesit (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027799/en_US/000027799.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:42:04",
-        "view_count": 1
+        "created_at": "2025-06-27 03:42:04",
+        "view_count": 551
       },
       {
         "title": "eufy S1 Pro Navodila uporabnika (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027797/en_US/000027797.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:40:05",
-        "view_count": 1
+        "created_at": "2025-06-27 03:40:05",
+        "view_count": 503
       },
       {
         "title": "eufy S1 Pro Przewodnik Użytkownika (T2080)",
         "download_url": "https://salesforce-knowledge-download.s3.us-west-2.amazonaws.com/000027792/en_US/000027792.pdf",
         "language": "en_US",
         "manual_language": "en_US",
-        "created_at": "2025-06-27 11:28:15",
-        "view_count": 1
+        "created_at": "2025-06-27 03:28:15",
+        "view_count": 568
       }
     ],
     "notices": [],
@@ -226,9 +226,9 @@
         "title": "Was ist die Eco-Clean Ozone™-Funktion des S1 Pro?",
         "url_name": "Was-ist-die-Eco-Clean-Ozone-Funktion-des-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/Was-ist-die-Eco-Clean-Ozone-Funktion-des-S1-Pro",
-        "view_count": 972,
+        "view_count": 1109,
         "like_count": 1,
-        "last_published_at": "2024-04-29 15:38:35",
+        "last_published_at": "2024-04-29 07:38:35",
         "data_categories": [
           {
             "group_name": "website",
@@ -262,9 +262,9 @@
         "title": "How do I pair the S1 robot with the base station?",
         "url_name": "How-do-I-pair-the-S1-robot-with-the-base-station",
         "article_url": "https://service.eufy.com/article-description/How-do-I-pair-the-S1-robot-with-the-base-station",
-        "view_count": 2559,
+        "view_count": 2732,
         "like_count": 1,
-        "last_published_at": "2025-07-29 15:14:59",
+        "last_published_at": "2025-07-29 07:14:59",
         "data_categories": [
           {
             "group_name": "website",
@@ -288,9 +288,9 @@
         "title": "What should I do if my S1 Pro robot triggers the EB1J error code?",
         "url_name": "What-should-I-do-if-my-S1-Pro-robot-triggers-the-EB1J-error-code",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-robot-triggers-the-EB1J-error-code",
-        "view_count": 1701,
+        "view_count": 1969,
         "like_count": 1,
-        "last_published_at": "2025-07-22 14:58:24",
+        "last_published_at": "2025-07-22 06:58:24",
         "data_categories": [
           {
             "group_name": "website",
@@ -314,9 +314,9 @@
         "title": "🤝How Your eufy Warranty Service Works",
         "url_name": "How-Your-eufy-Warranty-Service-Works",
         "article_url": "https://service.eufy.com/article-description/How-Your-eufy-Warranty-Service-Works",
-        "view_count": 33435,
+        "view_count": 45472,
         "like_count": 1,
-        "last_published_at": "2025-11-07 12:15:33",
+        "last_published_at": "2025-11-07 04:15:33",
         "data_categories": [
           {
             "group_name": "app",
@@ -340,9 +340,9 @@
         "title": "What should I do if my RoboVac does not start cleaning at the scheduled time in the app or start cleaning during normal time?",
         "url_name": "What-should-I-do-if-my-S1-Pro-does-not-start-cleaning-at-the-scheduled-time",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-start-cleaning-at-the-scheduled-time",
-        "view_count": 6266,
+        "view_count": 7513,
         "like_count": 1,
-        "last_published_at": "2025-11-13 11:32:01",
+        "last_published_at": "2025-11-13 03:32:01",
         "data_categories": [
           {
             "group_name": "website",
@@ -376,9 +376,9 @@
         "title": "eufy App - Account Region Migration FAQ",
         "url_name": "FAQ-for-Account-Region-Migration-in-the-Eufy-Clean-Life-App",
         "article_url": "https://service.eufy.com/article-description/FAQ-for-Account-Region-Migration-in-the-Eufy-Clean-Life-App",
-        "view_count": 2534,
+        "view_count": 8332,
         "like_count": 1,
-        "last_published_at": "2026-01-05 19:18:24",
+        "last_published_at": "2026-01-05 11:18:24",
         "data_categories": [
           {
             "group_name": "website",
@@ -407,9 +407,9 @@
         "title": "Clean to eufy App Migration Guide - FAQ",
         "url_name": "Clean-to-eufy-App-Migration-Guide---FAQ",
         "article_url": "https://service.eufy.com/article-description/Clean-to-eufy-App-Migration-Guide---FAQ",
-        "view_count": 7612,
+        "view_count": 8045,
         "like_count": 22,
-        "last_published_at": "2026-01-14 10:26:35",
+        "last_published_at": "2026-01-14 02:26:35",
         "data_categories": [
           {
             "group_name": "website",
@@ -428,9 +428,9 @@
         "title": "eufy Repair Application Instructions",
         "url_name": "eufy-Repair-Application-Instructions",
         "article_url": "https://service.eufy.com/article-description/eufy-Repair-Application-Instructions",
-        "view_count": 8238,
+        "view_count": 8912,
         "like_count": 4,
-        "last_published_at": "2026-01-16 10:40:52",
+        "last_published_at": "2026-01-16 02:40:52",
         "data_categories": [
           {
             "group_name": "website",
@@ -449,9 +449,9 @@
         "title": "What is the difference between S1 pro and S2?",
         "url_name": "What-is-the-difference-between-S1-pro-and-S2",
         "article_url": "https://service.eufy.com/article-description/What-is-the-difference-between-S1-pro-and-S2",
-        "view_count": 7546,
+        "view_count": 7973,
         "like_count": 1,
-        "last_published_at": "2026-01-06 09:19:47",
+        "last_published_at": "2026-01-06 01:19:47",
         "data_categories": [
           {
             "group_name": "app",
@@ -470,9 +470,9 @@
         "title": "Can't find devices?",
         "url_name": "Can-t-find-devices",
         "article_url": "https://service.eufy.com/article-description/Can-t-find-devices",
-        "view_count": 271,
+        "view_count": 27962,
         "like_count": 1,
-        "last_published_at": "2026-08-14 16:14:49",
+        "last_published_at": "2026-08-14 08:14:49",
         "data_categories": [
           {
             "group_name": "website",
@@ -496,9 +496,9 @@
         "title": "How to Find Your Product’s Serial Number (SN) and Product Number (PN)",
         "url_name": "How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
         "article_url": "https://service.eufy.com/article-description/How-to-Find-Your-Product-s-Serial-Number-SN-and-Product-Number-PN",
-        "view_count": 259,
+        "view_count": 7360,
         "like_count": 1,
-        "last_published_at": "2026-08-17 20:01:21",
+        "last_published_at": "2026-08-17 12:01:21",
         "data_categories": [
           {
             "group_name": "app",
@@ -517,9 +517,9 @@
         "title": "eufy App Beta Test Install & Rollback & Feedback FAQ",
         "url_name": "eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
         "article_url": "https://service.eufy.com/article-description/eufy-App-Beta-Test-Install-Rollback-Feedback-FAQ",
-        "view_count": 214,
+        "view_count": 14937,
         "like_count": 1,
-        "last_published_at": "2026-08-17 20:33:50",
+        "last_published_at": "2026-08-17 12:33:50",
         "data_categories": [
           {
             "group_name": "website",
@@ -578,9 +578,9 @@
         "title": "Was kann ich tun, wenn aus meinem S1 Pro Schmutzwasser austritt und beim Bodenwischen Schmutz herunterfällt?",
         "url_name": "Was-kann-ich-tun-wenn-aus-meinem-S1-Pro-Schmutzwasser-austritt-und-beim-Bodenwischen-Schmutz-herunterfällt",
         "article_url": "https://service.eufy.com/article-description/Was-kann-ich-tun-wenn-aus-meinem-S1-Pro-Schmutzwasser-austritt-und-beim-Bodenwischen-Schmutz-herunterf%C3%A4llt",
-        "view_count": 650,
+        "view_count": 823,
         "like_count": 1,
-        "last_published_at": "2024-08-26 14:00:27",
+        "last_published_at": "2024-08-26 06:00:27",
         "data_categories": [
           {
             "group_name": "app",
@@ -614,9 +614,9 @@
         "title": "Wie ist die Reinigungsleistung des S1 Pro in großen Häusern?",
         "url_name": "Wie-ist-die-Reinigungsleistung-des-S1-Pro-in-großen-Häusern",
         "article_url": "https://service.eufy.com/article-description/Wie-ist-die-Reinigungsleistung-des-S1-Pro-in-gro%C3%9Fen-H%C3%A4usern",
-        "view_count": 594,
+        "view_count": 681,
         "like_count": 1,
-        "last_published_at": "2024-08-28 18:25:45",
+        "last_published_at": "2024-08-28 10:25:45",
         "data_categories": [
           {
             "group_name": "app",
@@ -640,9 +640,9 @@
         "title": "Welcome to the eufy Family! Your New S1 Pro is Ready to Serve",
         "url_name": "Welcome-to-the-eufy-Family-Your-New-S1-Pro-is-Ready-to-Serve",
         "article_url": "https://service.eufy.com/article-description/Welcome-to-the-eufy-Family-Your-New-S1-Pro-is-Ready-to-Serve",
-        "view_count": 8705,
+        "view_count": 20564,
         "like_count": 3,
-        "last_published_at": "2025-04-07 18:24:27",
+        "last_published_at": "2025-04-07 10:24:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -676,9 +676,9 @@
         "title": "What should I do if my S1 Pro robot vacuum cannot power on or loses connection with the base station?",
         "url_name": "What-should-I-do-if-my-S1-Pro-robot-vacuum-cannot-power-on-or-loses-connection-with-the-base-station",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-robot-vacuum-cannot-power-on-or-loses-connection-with-the-base-station",
-        "view_count": 2517,
+        "view_count": 3089,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:40",
+        "last_published_at": "2025-04-08 08:32:40",
         "data_categories": [
           {
             "group_name": "website",
@@ -702,9 +702,9 @@
         "title": "What should I do if my S1 Pro triggers an audible \"E77: Robot not detected, task paused. Please place the robot back in the base station\" error?",
         "url_name": "What-should-I-do-if-my-S1-Pro-triggers-an-audible-E77-Robot-not-detected-task-paused-Please-place-the-robot-back-in-the-base-station-error",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-triggers-an-audible-E77-Robot-not-detected-task-paused-Please-place-the-robot-back-in-the-base-station-error",
-        "view_count": 1190,
+        "view_count": 1450,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:40",
+        "last_published_at": "2025-04-08 08:32:40",
         "data_categories": [
           {
             "group_name": "website",
@@ -728,9 +728,9 @@
         "title": "What should I do if my S1 Pro's Uniclean™ Station triggers an \"EB02: Base station voltage abnormality\" error?",
         "url_name": "What-should-I-do-if-my-S1-Pro-s-Uniclean-Station-triggers-an-EB02-Base-station-voltage-abnormality-error",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-s-Uniclean-Station-triggers-an-EB02-Base-station-voltage-abnormality-error",
-        "view_count": 1232,
+        "view_count": 1636,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:14",
+        "last_published_at": "2025-04-08 08:32:14",
         "data_categories": [
           {
             "group_name": "website",
@@ -754,9 +754,9 @@
         "title": "What should I do if my S1 Pro cannot correctly detect carpets?",
         "url_name": "What-should-I-do-if-my-S1-Pro-cannot-correctly-detect-carpets",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-cannot-correctly-detect-carpets",
-        "view_count": 1735,
+        "view_count": 2217,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:14",
+        "last_published_at": "2025-04-08 08:32:14",
         "data_categories": [
           {
             "group_name": "website",
@@ -780,9 +780,9 @@
         "title": "Why does the S1 Pro take a long time to dry its roller brush?",
         "url_name": "Why-does-the-S1-Pro-take-a-long-time-to-dry-its-roller-brush",
         "article_url": "https://service.eufy.com/article-description/Why-does-the-S1-Pro-take-a-long-time-to-dry-its-roller-brush",
-        "view_count": 1502,
+        "view_count": 1946,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:14",
+        "last_published_at": "2025-04-08 08:32:14",
         "data_categories": [
           {
             "group_name": "website",
@@ -806,9 +806,9 @@
         "title": "What should I do if my S1 Pro robot vacuum travels too far from the base of cabinets or fails to navigate under furniture?",
         "url_name": "What-should-I-do-if-my-S1-Pro-robot-vacuum-travels-too-far-from-the-base-of-cabinets-or-fails-to-navigate-under-furniture",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-robot-vacuum-travels-too-far-from-the-base-of-cabinets-or-fails-to-navigate-under-furniture",
-        "view_count": 1558,
+        "view_count": 1896,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:14",
+        "last_published_at": "2025-04-08 08:32:14",
         "data_categories": [
           {
             "group_name": "website",
@@ -832,9 +832,9 @@
         "title": "Navigating Multi-Level Cleaning with the S1 Series (S1 and S1 Pro)",
         "url_name": "Navigating-Multi-Level-Cleaning-with-the-S1-Series-S1-and-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/Navigating-Multi-Level-Cleaning-with-the-S1-Series-S1-and-S1-Pro",
-        "view_count": 11006,
+        "view_count": 15841,
         "like_count": 3,
-        "last_published_at": "2025-04-08 16:32:11",
+        "last_published_at": "2025-04-08 08:32:11",
         "data_categories": [
           {
             "group_name": "website",
@@ -868,9 +868,9 @@
         "title": "Introducing the Real-Time Self-Cleaning Capability of S1 Series (S1 and S1 Pro)",
         "url_name": "Introducing-the-Real-Time-Self-Cleaning-Capability-of-S1-Series-S1-and-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/Introducing-the-Real-Time-Self-Cleaning-Capability-of-S1-Series-S1-and-S1-Pro",
-        "view_count": 1217,
+        "view_count": 1804,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:11",
+        "last_published_at": "2025-04-08 08:32:11",
         "data_categories": [
           {
             "group_name": "website",
@@ -904,9 +904,9 @@
         "title": "S1 Pro Common Voice Errors and Basic Troubleshooting Guide",
         "url_name": "S1-Pro-Common-Voice-Errors-and-Basic-Troubleshooting-Guide",
         "article_url": "https://service.eufy.com/article-description/S1-Pro-Common-Voice-Errors-and-Basic-Troubleshooting-Guide",
-        "view_count": 17142,
+        "view_count": 21951,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:12",
+        "last_published_at": "2025-04-08 08:32:12",
         "data_categories": [
           {
             "group_name": "website",
@@ -940,9 +940,9 @@
         "title": "Does the S1 Series (S1 and S1 Pro) support the Self-Emptying function?",
         "url_name": "Does-the-S1-Series-S1-and-S1-Pro-support-the-Self-Emptying-function",
         "article_url": "https://service.eufy.com/article-description/Does-the-S1-Series-S1-and-S1-Pro-support-the-Self-Emptying-function",
-        "view_count": 1060,
+        "view_count": 1569,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:12",
+        "last_published_at": "2025-04-08 08:32:12",
         "data_categories": [
           {
             "group_name": "website",
@@ -976,9 +976,9 @@
         "title": "S1 Series (S1 and S1 Pro) Mop-Drying Function FAQ",
         "url_name": "S1-Series-S1-and-S1-Pro-Mop-Drying-Function-FAQ",
         "article_url": "https://service.eufy.com/article-description/S1-Series-S1-and-S1-Pro-Mop-Drying-Function-FAQ",
-        "view_count": 6769,
+        "view_count": 8214,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:12",
+        "last_published_at": "2025-04-08 08:32:12",
         "data_categories": [
           {
             "group_name": "website",
@@ -1012,9 +1012,9 @@
         "title": "What should I do if my S1 Series (S1 and S1 Pro) cannot clean efficiently?",
         "url_name": "What-should-I-do-if-my-S1-Series-S1-and-S1-Pro-cannot-clean-efficiently",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Series-S1-and-S1-Pro-cannot-clean-efficiently",
-        "view_count": 982,
+        "view_count": 1384,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:12",
+        "last_published_at": "2025-04-08 08:32:12",
         "data_categories": [
           {
             "group_name": "website",
@@ -1048,9 +1048,9 @@
         "title": "The S1 Series (S1 and S1 Pro) Cleaning Solution Information",
         "url_name": "The-S1-Series-S1-and-S1-Pro-Cleaning-Solution-Information",
         "article_url": "https://service.eufy.com/article-description/The-S1-Series-S1-and-S1-Pro-Cleaning-Solution-Information",
-        "view_count": 8204,
+        "view_count": 11201,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:11",
+        "last_published_at": "2025-04-08 08:32:11",
         "data_categories": [
           {
             "group_name": "website",
@@ -1084,9 +1084,9 @@
         "title": "How often do I need to replace the dust bag in the Uniclean™ Station?",
         "url_name": "How-often-do-I-need-to-replace-the-dust-bag-in-the-Uniclean-Station",
         "article_url": "https://service.eufy.com/article-description/How-often-do-I-need-to-replace-the-dust-bag-in-the-Uniclean-Station",
-        "view_count": 8686,
+        "view_count": 11129,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:12",
+        "last_published_at": "2025-04-08 08:32:12",
         "data_categories": [
           {
             "group_name": "website",
@@ -1120,9 +1120,9 @@
         "title": "What is the clearance height of furniture for the S1 Series (S1 and S1 Pro) to clean under furniture?",
         "url_name": "What-is-the-clearance-height-of-furniture-for-the-S1-Series-S1-and-S1-Pro-to-clean-under-furniture",
         "article_url": "https://service.eufy.com/article-description/What-is-the-clearance-height-of-furniture-for-the-S1-Series-S1-and-S1-Pro-to-clean-under-furniture",
-        "view_count": 9069,
+        "view_count": 10302,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:11",
+        "last_published_at": "2025-04-08 08:32:11",
         "data_categories": [
           {
             "group_name": "website",
@@ -1151,9 +1151,9 @@
         "title": "Does the S1 Series (S1 and S1 Pro) recognize carpets?",
         "url_name": "Does-the-S1-Series-S1-and-S1-Pro-recognize-carpets",
         "article_url": "https://service.eufy.com/article-description/Does-the-S1-Series-S1-and-S1-Pro-recognize-carpets",
-        "view_count": 2128,
+        "view_count": 2880,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:32:11",
+        "last_published_at": "2025-04-08 08:32:11",
         "data_categories": [
           {
             "group_name": "website",
@@ -1187,9 +1187,9 @@
         "title": "What should I do if my S1 Pro does not charge on the base station?",
         "url_name": "What-should-I-do-if-my-S1-Pro-does-not-charge-on-the-base-station",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-charge-on-the-base-station",
-        "view_count": 2375,
+        "view_count": 3130,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:30",
+        "last_published_at": "2025-04-08 08:30:30",
         "data_categories": [
           {
             "group_name": "website",
@@ -1223,9 +1223,9 @@
         "title": "What should I do if my S1 Pro does not return to the base station?",
         "url_name": "What-should-I-do-if-my-S1-Pro-does-not-return-to-the-base-station",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-return-to-the-base-station",
-        "view_count": 3695,
+        "view_count": 5018,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:31",
+        "last_published_at": "2025-04-08 08:30:31",
         "data_categories": [
           {
             "group_name": "website",
@@ -1259,9 +1259,9 @@
         "title": "The S1 Pro Base Station Troubleshooting FAQ",
         "url_name": "The-S1-Pro-Base-Station-Troubleshooting-FAQ",
         "article_url": "https://service.eufy.com/article-description/The-S1-Pro-Base-Station-Troubleshooting-FAQ",
-        "view_count": 5892,
+        "view_count": 8007,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:30",
+        "last_published_at": "2025-04-08 08:30:30",
         "data_categories": [
           {
             "group_name": "website",
@@ -1295,9 +1295,9 @@
         "title": "What should I do if my S1 Pro cannot charge?",
         "url_name": "What-should-I-do-if-my-S1-Pro-cannot-charge",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-cannot-charge",
-        "view_count": 2265,
+        "view_count": 2971,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:30",
+        "last_published_at": "2025-04-08 08:30:30",
         "data_categories": [
           {
             "group_name": "website",
@@ -1336,9 +1336,9 @@
         "title": "What should I do if my S1 Pro's Eco-Clean Ozone™ function is not working properly?",
         "url_name": "What-should-I-do-if-my-S1-Pro-s-Eco-Clean-Ozone-function-is-not-working-properly",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-s-Eco-Clean-Ozone-function-is-not-working-properly",
-        "view_count": 1849,
+        "view_count": 2629,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:30",
+        "last_published_at": "2025-04-08 08:30:30",
         "data_categories": [
           {
             "group_name": "website",
@@ -1372,9 +1372,9 @@
         "title": "What should I do if my S1 Pro triggers error code EB14?",
         "url_name": "What-should-I-do-if-my-S1-Pro-triggers-error-code-EB14",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-triggers-error-code-EB14",
-        "view_count": 6303,
+        "view_count": 8772,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1408,9 +1408,9 @@
         "title": "What should I do if my S1 Pro does not dispense water in Mopping mode?",
         "url_name": "What-should-I-do-if-my-S1-Pro-does-not-dispense-water-in-Mopping-mode",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-dispense-water-in-Mopping-mode",
-        "view_count": 2215,
+        "view_count": 3148,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:29",
+        "last_published_at": "2025-04-08 08:30:29",
         "data_categories": [
           {
             "group_name": "website",
@@ -1444,9 +1444,9 @@
         "title": "How high of a threshold can the S1 Pro cross?",
         "url_name": "How-high-of-a-threshold-can-the-S1-Pro-cross",
         "article_url": "https://service.eufy.com/article-description/How-high-of-a-threshold-can-the-S1-Pro-cross",
-        "view_count": 6731,
+        "view_count": 8325,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:26",
+        "last_published_at": "2025-04-08 08:30:26",
         "data_categories": [
           {
             "group_name": "website",
@@ -1480,9 +1480,9 @@
         "title": "Why did my S1 Pro clean the roller mop even though I chose only a vacuuming task?",
         "url_name": "Why-did-my-S1-Pro-clean-the-roller-mop-even-though-I-chose-only-a-vacuuming-task",
         "article_url": "https://service.eufy.com/article-description/Why-did-my-S1-Pro-clean-the-roller-mop-even-though-I-chose-only-a-vacuuming-task",
-        "view_count": 1844,
+        "view_count": 2270,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:29",
+        "last_published_at": "2025-04-08 08:30:29",
         "data_categories": [
           {
             "group_name": "website",
@@ -1516,9 +1516,9 @@
         "title": "What should I do if my robot is not cleaning areas under furniture?",
         "url_name": "What-should-I-do-if-my-robot-is-not-cleaning-areas-under-furniture",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-robot-is-not-cleaning-areas-under-furniture",
-        "view_count": 4071,
+        "view_count": 5870,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1552,9 +1552,9 @@
         "title": "What should I do if my S1 Pro is not mopping an area that previously had carpets?",
         "url_name": "What-should-I-do-if-my-S1-Pro-is-not-mopping-an-area-that-previously-had-carpets",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-is-not-mopping-an-area-that-previously-had-carpets",
-        "view_count": 734,
+        "view_count": 1068,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:30",
+        "last_published_at": "2025-04-08 08:30:30",
         "data_categories": [
           {
             "group_name": "website",
@@ -1588,9 +1588,9 @@
         "title": "General troubleshooting suggestions for Wi-Fi connection issues of the S1 Pro",
         "url_name": "General-troubleshooting-suggestions-for-Wi-Fi-connection-issues-of-the-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/General-troubleshooting-suggestions-for-Wi-Fi-connection-issues-of-the-S1-Pro",
-        "view_count": 2933,
+        "view_count": 3602,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1624,9 +1624,9 @@
         "title": "What should I do if my S1 Pro is unable to exit the station or gets stuck inside the station?",
         "url_name": "What-should-I-do-if-my-S1-Pro-is-unable-to-exit-the-station-or-gets-stuck-inside-the-station",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-is-unable-to-exit-the-station-or-gets-stuck-inside-the-station",
-        "view_count": 1688,
+        "view_count": 2213,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:29",
+        "last_published_at": "2025-04-08 08:30:29",
         "data_categories": [
           {
             "group_name": "website",
@@ -1660,9 +1660,9 @@
         "title": "What should I do if my S1 Pro triggers error code EB03?",
         "url_name": "What-should-I-do-if-my-S1-Pro-triggers-error-code-B03",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-triggers-error-code-B03",
-        "view_count": 4718,
+        "view_count": 7081,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:26",
+        "last_published_at": "2025-04-08 08:30:26",
         "data_categories": [
           {
             "group_name": "website",
@@ -1696,9 +1696,9 @@
         "title": "What should I do if my S1 Pro does not update the map after cleaning in a new area?",
         "url_name": "What-should-I-do-if-my-S1-Pro-does-not-update-the-map-after-cleaning-in-a-new-area",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-update-the-map-after-cleaning-in-a-new-area",
-        "view_count": 2199,
+        "view_count": 3001,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:28",
+        "last_published_at": "2025-04-08 08:30:28",
         "data_categories": [
           {
             "group_name": "website",
@@ -1732,9 +1732,9 @@
         "title": "What should I do if my S1 Pro triggers an \"E1: Rolling brush\" error?",
         "url_name": "What-should-I-do-if-my-S1-Pro-triggers-an-E1-Rolling-brush-error",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-triggers-an-E1-Rolling-brush-error",
-        "view_count": 3521,
+        "view_count": 4380,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:28",
+        "last_published_at": "2025-04-08 08:30:28",
         "data_categories": [
           {
             "group_name": "website",
@@ -1768,9 +1768,9 @@
         "title": "How do I prevent my S1 Pro from running into furniture with black or metal legs?",
         "url_name": "How-do-I-prevent-my-S1-Pro-from-running-into-furniture-with-black-or-metal-legs",
         "article_url": "https://service.eufy.com/article-description/How-do-I-prevent-my-S1-Pro-from-running-into-furniture-with-black-or-metal-legs",
-        "view_count": 1111,
+        "view_count": 1499,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:28",
+        "last_published_at": "2025-04-08 08:30:28",
         "data_categories": [
           {
             "group_name": "website",
@@ -1804,9 +1804,9 @@
         "title": "How do I use eufy cleaning solution with my S1 Pro?",
         "url_name": "How-do-I-use-eufy-cleaning-solution-with-my-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/How-do-I-use-eufy-cleaning-solution-with-my-S1-Pro",
-        "view_count": 11280,
+        "view_count": 14987,
         "like_count": 2,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1840,9 +1840,9 @@
         "title": "How is the cleaning performance of the S1 Pro in large houses?",
         "url_name": "How-is-the-cleaning-performance-of-the-S1-Pro-in-large-houses",
         "article_url": "https://service.eufy.com/article-description/How-is-the-cleaning-performance-of-the-S1-Pro-in-large-houses",
-        "view_count": 2487,
+        "view_count": 2892,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1871,9 +1871,9 @@
         "title": "What should I do if my S1 Pro's roller mop is not clean after washing?",
         "url_name": "What-should-I-do-if-my-S1-Pro-s-roller-mop-is-not-clean-after-washing",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-s-roller-mop-is-not-clean-after-washing",
-        "view_count": 2118,
+        "view_count": 2572,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1907,9 +1907,9 @@
         "title": "How do I empty the four water tanks of my S1 Pro before I return the robot vacuum cleaner?",
         "url_name": "How-do-I-empty-the-four-water-tanks-of-my-S1-Pro-before-I-return-the-robot-vacuum-cleaner",
         "article_url": "https://service.eufy.com/article-description/How-do-I-empty-the-four-water-tanks-of-my-S1-Pro-before-I-return-the-robot-vacuum-cleaner",
-        "view_count": 4862,
+        "view_count": 7062,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:27",
+        "last_published_at": "2025-04-08 08:30:27",
         "data_categories": [
           {
             "group_name": "website",
@@ -1943,9 +1943,9 @@
         "title": "What should I do if my S1 Pro shows offline in the eufy Clean app?",
         "url_name": "What-should-I-do-if-my-S1-Pro-shows-offline-in-the-eufy-Clean-app",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-shows-offline-in-the-eufy-Clean-app",
-        "view_count": 4508,
+        "view_count": 5667,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -1979,9 +1979,9 @@
         "title": "What should I do if my S1 Pro does not clean a specific area?",
         "url_name": "What-should-I-do-if-my-S1-Pro-does-not-clean-a-specific-area",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-does-not-clean-a-specific-area",
-        "view_count": 1427,
+        "view_count": 2231,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -2015,9 +2015,9 @@
         "title": "What should I do if my S1 Pro starts by itself at night?",
         "url_name": "What-should-I-do-if-my-S1-Pro-starts-by-itself-at-night",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-starts-by-itself-at-night",
-        "view_count": 3097,
+        "view_count": 4444,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -2051,9 +2051,9 @@
         "title": "What should I do if my S1 Pro keeps moving backward?",
         "url_name": "What-should-I-do-if-my-S1-Pro-keeps-moving-backward",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-keeps-moving-backward",
-        "view_count": 2079,
+        "view_count": 3030,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -2087,9 +2087,9 @@
         "title": "What should I do if my S1 Pro keeps bumping into furniture or walls?",
         "url_name": "What-should-I-do-if-my-S1-Pro-keeps-bumping-into-furniture-or-walls",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-keeps-bumping-into-furniture-or-walls",
-        "view_count": 1331,
+        "view_count": 1818,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -2123,9 +2123,9 @@
         "title": "What information does eufy need to resolve a technical issue with my S1 Pro?",
         "url_name": "What-information-does-eufy-need-to-resolve-a-technical-issue-with-my-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/What-information-does-eufy-need-to-resolve-a-technical-issue-with-my-S1-Pro",
-        "view_count": 10395,
+        "view_count": 14570,
         "like_count": 2,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -2159,9 +2159,9 @@
         "title": "What should I do if my S1 Pro emits an unpleasant odor when it is working?",
         "url_name": "What-should-I-do-if-my-S1-Pro-emits-an-unpleasant-odor-when-it-is-working",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-emits-an-unpleasant-odor-when-it-is-working",
-        "view_count": 2858,
+        "view_count": 3505,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2195,9 +2195,9 @@
         "title": "What should I do if there are water stains on the floor after my S1 Pro finishes mopping？",
         "url_name": "What-should-I-do-if-there-are-water-stains-on-the-floor-after-my-S1-Pro-finishes-mopping",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-there-are-water-stains-on-the-floor-after-my-S1-Pro-finishes-mopping",
-        "view_count": 3196,
+        "view_count": 4657,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2231,9 +2231,9 @@
         "title": "What should I do if my S1 Pro's suction becomes weak?",
         "url_name": "What-should-I-do-if-my-S1-Pro-s-suction-becomes-weak",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-s-suction-becomes-weak",
-        "view_count": 1344,
+        "view_count": 1713,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2267,9 +2267,9 @@
         "title": "What should I do if my S1 Pro leaks water and drops debris when mopping the floor?",
         "url_name": "What-should-I-do-if-my-S1-Pro-leaks-dirty-water-and-drops-debris-when-mopping-the-floor",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-leaks-dirty-water-and-drops-debris-when-mopping-the-floor",
-        "view_count": 4846,
+        "view_count": 7047,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:17",
+        "last_published_at": "2025-04-08 08:30:17",
         "data_categories": [
           {
             "group_name": "website",
@@ -2303,9 +2303,9 @@
         "title": "Mapping Instructions and Tips for the S1 Pro",
         "url_name": "Mapping-Instructions-and-Tips-for-the-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/Mapping-Instructions-and-Tips-for-the-S1-Pro",
-        "view_count": 17107,
+        "view_count": 24354,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:17",
+        "last_published_at": "2025-04-08 08:30:17",
         "data_categories": [
           {
             "group_name": "website",
@@ -2339,9 +2339,9 @@
         "title": "What should I do if my S1 Pro emits a noisy sound?",
         "url_name": "What-should-I-do-if-my-S1-Pro-emits-a-noisy-sound",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-emits-a-noisy-sound",
-        "view_count": 2361,
+        "view_count": 3198,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2375,9 +2375,9 @@
         "title": "How do I pair eufy S1 Pro robot vacuum cleaner with the base station?",
         "url_name": "How-do-I-pair-eufy-S1-Pro-robot-vacuum-cleaner-with-the-base-station",
         "article_url": "https://service.eufy.com/article-description/How-do-I-pair-eufy-S1-Pro-robot-vacuum-cleaner-with-the-base-station",
-        "view_count": 10831,
+        "view_count": 13690,
         "like_count": 2,
-        "last_published_at": "2025-04-08 16:30:17",
+        "last_published_at": "2025-04-08 08:30:17",
         "data_categories": [
           {
             "group_name": "website",
@@ -2411,9 +2411,9 @@
         "title": "What should I do if my S1 Pro returns to the base station to recharge before a cleaning session is completed?",
         "url_name": "What-should-I-do-if-my-S1-Pro-returns-to-the-base-station-to-recharge-before-a-cleaning-session-is-completed",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-returns-to-the-base-station-to-recharge-before-a-cleaning-session-is-completed",
-        "view_count": 1659,
+        "view_count": 2165,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2447,9 +2447,9 @@
         "title": "What should I do if my S1 Pro robot emits a squeaking noise?",
         "url_name": "What-should-I-do-if-my-S1-Pro-robot-emits-a-squeaking-noise",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-robot-emits-a-squeaking-noise",
-        "view_count": 2691,
+        "view_count": 4352,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:17",
+        "last_published_at": "2025-04-08 08:30:17",
         "data_categories": [
           {
             "group_name": "website",
@@ -2483,9 +2483,9 @@
         "title": "Can the S1 Pro clean my entire house？",
         "url_name": "Can-the-S1-Pro-clean-my-entire-house",
         "article_url": "https://service.eufy.com/article-description/Can-the-S1-Pro-clean-my-entire-house",
-        "view_count": 2593,
+        "view_count": 3427,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2519,9 +2519,9 @@
         "title": "The S1 Pro Firmware Update FAQ",
         "url_name": "The-S1-Pro-Firmware-Update-FAQ",
         "article_url": "https://service.eufy.com/article-description/The-S1-Pro-Firmware-Update-FAQ",
-        "view_count": 5609,
+        "view_count": 7836,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:17",
+        "last_published_at": "2025-04-08 08:30:17",
         "data_categories": [
           {
             "group_name": "website",
@@ -2555,9 +2555,9 @@
         "title": "The Dimensions and Weight of the S1 Pro and Uniclean™ Station",
         "url_name": "The-Dimensions-and-Weight-of-the-S1-Pro-and-Uniclean-Station",
         "article_url": "https://service.eufy.com/article-description/The-Dimensions-and-Weight-of-the-S1-Pro-and-Uniclean-Station",
-        "view_count": 14460,
+        "view_count": 17181,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:08",
+        "last_published_at": "2025-04-08 08:30:08",
         "data_categories": [
           {
             "group_name": "website",
@@ -2591,9 +2591,9 @@
         "title": "The S1 Pro's Quick Mapping Feature FAQ",
         "url_name": "The-S1-Pro-s-Quick-Mapping-Feature-FAQ",
         "article_url": "https://service.eufy.com/article-description/The-S1-Pro-s-Quick-Mapping-Feature-FAQ",
-        "view_count": 2833,
+        "view_count": 4050,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2637,9 +2637,9 @@
         "title": "Why is the filter tray of the S1 Pro Uniclean™ Station dirty? How do I clean the filter tray?",
         "url_name": "Why-is-the-filter-tray-of-the-S1-Pro-Uniclean-Station-dirty-How-do-I-clean-the-filter-tray",
         "article_url": "https://service.eufy.com/article-description/Why-is-the-filter-tray-of-the-S1-Pro-Uniclean-Station-dirty-How-do-I-clean-the-filter-tray",
-        "view_count": 1244,
+        "view_count": 1686,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2673,9 +2673,9 @@
         "title": "How often should I clean or replace the accessories for my S1 Pro?",
         "url_name": "How-often-should-I-clean-or-replace-the-accessories-for-my-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/How-often-should-I-clean-or-replace-the-accessories-for-my-S1-Pro",
-        "view_count": 3369,
+        "view_count": 5746,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2709,9 +2709,9 @@
         "title": "How to Properly Clean and Maintain the S1 Pro's Accessories",
         "url_name": "How-to-Properly-Clean-and-Maintain-the-S1-Pro-s-Accessories",
         "article_url": "https://service.eufy.com/article-description/How-to-Properly-Clean-and-Maintain-the-S1-Pro-s-Accessories",
-        "view_count": 4929,
+        "view_count": 6327,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2745,9 +2745,9 @@
         "title": "Is it safe to use the S1 Pro's ozone feature?",
         "url_name": "Is-it-safe-to-use-the-S1-Pro-s-ozone-feature",
         "article_url": "https://service.eufy.com/article-description/Is-it-safe-to-use-the-S1-Pro-s-ozone-feature",
-        "view_count": 1562,
+        "view_count": 2564,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2781,9 +2781,9 @@
         "title": "How small of an obstacle can the S1 Pro identify?",
         "url_name": "How-small-of-an-obstacle-can-the-S1-Pro-identify",
         "article_url": "https://service.eufy.com/article-description/How-small-of-an-obstacle-can-the-S1-Pro-identify",
-        "view_count": 939,
+        "view_count": 1303,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2817,9 +2817,9 @@
         "title": "What is the Eco-Clean Ozone™ function of the S1 Pro?",
         "url_name": "What-is-the-Eco-Clean-Ozone-function-of-the-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/What-is-the-Eco-Clean-Ozone-function-of-the-S1-Pro",
-        "view_count": 2499,
+        "view_count": 3932,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2853,9 +2853,9 @@
         "title": "Introducing the Self-Cleaning and Self-Drying Functions of the S1 Pro",
         "url_name": "Introducing-the-Self-Cleaning-and-Self-Drying-Functions-of-the-S1-Pro",
         "article_url": "https://service.eufy.com/article-description/Introducing-the-Self-Cleaning-and-Self-Drying-Functions-of-the-S1-Pro",
-        "view_count": 4376,
+        "view_count": 5377,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:16",
+        "last_published_at": "2025-04-08 08:30:16",
         "data_categories": [
           {
             "group_name": "website",
@@ -2889,9 +2889,9 @@
         "title": "What should I do if my S1 Pro leaks debris during the dust collection process?",
         "url_name": "What-should-I-do-if-my-S1-Pro-leaks-debris-during-the-dust-collection-process",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-leaks-debris-during-the-dust-collection-process",
-        "view_count": 1965,
+        "view_count": 2506,
         "like_count": 1,
-        "last_published_at": "2025-04-08 16:30:09",
+        "last_published_at": "2025-04-08 08:30:09",
         "data_categories": [
           {
             "group_name": "website",
@@ -2925,9 +2925,9 @@
         "title": "What should I do if my S1 Pro cannot connect to WiFi?",
         "url_name": "What-should-I-do-if-my-S1-Pro-cannot-connect-to-WiFi",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-cannot-connect-to-WiFi",
-        "view_count": 3617,
+        "view_count": 4909,
         "like_count": 1,
-        "last_published_at": "2025-05-19 11:57:21",
+        "last_published_at": "2025-05-19 03:57:21",
         "data_categories": [
           {
             "group_name": "website",
@@ -2961,9 +2961,9 @@
         "title": "What should I do if my S1 Pro robot triggers an audible EB1L or EB1K error?",
         "url_name": "What-should-I-do-if-my-S1-Pro-robot-triggers-an-audible-EB1L-or-EB1K-error",
         "article_url": "https://service.eufy.com/article-description/What-should-I-do-if-my-S1-Pro-robot-triggers-an-audible-EB1L-or-EB1K-error",
-        "view_count": 3311,
+        "view_count": 3502,
         "like_count": 1,
-        "last_published_at": "2025-06-03 17:56:15",
+        "last_published_at": "2025-06-03 09:56:15",
         "data_categories": [
           {
             "group_name": "website",
@@ -2992,7 +2992,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 3201,
         "like_count": 1,
         "data_categories": [
           {
@@ -3030,7 +3030,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 4746,
         "like_count": 1,
         "data_categories": [
           {
@@ -3068,7 +3068,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 3055,
         "like_count": 1,
         "data_categories": [
           {
@@ -3106,7 +3106,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 2598,
         "like_count": 1,
         "data_categories": [
           {
@@ -3144,7 +3144,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 4090,
         "like_count": 1,
         "data_categories": [
           {
@@ -3182,7 +3182,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 2641,
         "like_count": 1,
         "data_categories": [
           {
@@ -3220,7 +3220,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 1569,
         "like_count": 1,
         "data_categories": [
           {
@@ -3258,7 +3258,7 @@
         "record_type": "Video",
         "language": "en_US",
         "manual_language": "en_US",
-        "view_count": 1,
+        "view_count": 1603,
         "like_count": 1,
         "data_categories": [
           {

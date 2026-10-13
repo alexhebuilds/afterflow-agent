@@ -1,8 +1,11 @@
+/// <reference types="node" />
+
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-async function createService(page: Page, content: string) {
-  await page.goto('/')
+async function createService(page: Page, content: string, product = '') {
+  await page.goto('/support/start')
+  if (product) await page.getByLabel('产品', { exact: true }).selectOption(product)
   await page.getByLabel('设备遇到了什么情况？').fill(content)
   await page.getByRole('button', { name: '开始处理', exact: true }).click()
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
@@ -17,20 +20,25 @@ async function login(page: Page, email: string, password: string) {
 }
 
 test('real guest services persist across reload, stay isolated, and attach real files', async ({ page, browser }) => {
-  const ref = await createService(page, '验收：滤网清洁后仍有异响')
+  const ref = await createService(
+    page,
+    '验收：S1 Pro 清洁后无法重新连接',
+    'eufy S1 Pro Robot Vacuum · T2080',
+  )
+  await expect(page.getByText('eufy S1 Pro 扫地机器人 · T2080 / 服务记录')).toBeVisible()
   await expect(page.getByText(/AI 回复暂不可用/)).toBeVisible()
-  await page.getByLabel('补充问题或反馈结果').fill('已试过重新安装滤网，问题依旧')
+  await page.getByLabel('补充问题或反馈结果').fill('已试过重新绑定，问题依旧')
   await page.getByRole('button', { name: '发送', exact: true }).click()
-  await expect(page.locator('.messages')).toContainText('已试过重新安装滤网，问题依旧')
+  await expect(page.locator('.messages')).toContainText('已试过重新绑定，问题依旧')
   await page.reload()
-  await expect(page.locator('.messages')).toContainText('已试过重新安装滤网，问题依旧')
+  await expect(page.locator('.messages')).toContainText('已试过重新绑定，问题依旧')
   await page.locator('input[type=file]').setInputFiles({
-    name: 'evidence.png', mimeType: 'image/png',
-    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC', 'base64'),
+    name: 'fault.mp4', mimeType: 'video/mp4',
+    buffer: Buffer.from('\u0000\u0000\u0000\u0018ftypisom\u0000\u0000\u0002\u0000isomiso2\u0000\u0000\u0000\bmdat', 'binary'),
   })
   await page.getByRole('button', { name: /材料 1/ }).click()
-  await expect(page.getByRole('link', { name: /evidence.png/ })).toBeVisible()
-  const download = await page.getByRole('link', { name: /evidence.png/ }).getAttribute('href')
+  await expect(page.getByRole('link', { name: /fault.mp4/ })).toBeVisible()
+  const download = await page.getByRole('link', { name: /fault.mp4/ }).getAttribute('href')
   expect((await page.request.get(download!)).status()).toBe(200)
   await createService(page, '验收：另一项独立的问题')
   await page.goto('/support/services')
@@ -45,7 +53,6 @@ test('real guest services persist across reload, stay isolated, and attach real 
 
 test('real worker takeover, reply via SSE, buyer confirmation, closure and rating', async ({ page, browser }) => {
   const ref = await createService(page, '验收：需要工作人员指导清洁')
-  await page.getByRole('button', { name: '请求工作人员协助' }).click()
   await expect(page.locator('.next-action')).toContainText('等待工作人员接手')
   const context = await browser.newContext()
   const staff = await context.newPage()
@@ -69,7 +76,9 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await expect(staff.getByLabel('排障结果说明')).toBeVisible()
   await staff.getByLabel('排障结果说明').fill('买家确认重新安装后运行恢复，排障完成')
   await staff.getByRole('button', { name: '记录完成' }).click()
-  await expect(page.locator('.task-card')).toContainText('排障完成')
+  await expect(page.locator('.task-stack .task-card')).toContainText('排障完成')
+  await staff.getByRole('button', { name: '交回队列', exact: true }).click()
+  await expect(page.getByText('已进入人工服务流程')).toHaveCount(0)
   await page.getByRole('button', { name: '确认问题已解决' }).click()
   await expect(page.locator('.next-action')).toContainText('服务已结束')
   await page.getByRole('button', { name: '5 分' }).click()
@@ -79,7 +88,7 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await context.close()
 })
 
-test('register and explicitly bind guest services; orders do not claim verification', async ({ page }) => {
+test('register and bind guest services; orders use a protected flow without claiming verification', async ({ page }) => {
   const ref = await createService(page, '验收：绑定访客服务到买家账号')
   await page.goto('/login')
   await page.getByRole('button', { name: '注册', exact: true }).click()
@@ -92,7 +101,7 @@ test('register and explicitly bind guest services; orders do not claim verificat
   await page.goto(`/support/services/${ref}`)
   await expect(page.locator('h1')).toHaveText('验收：绑定访客服务到买家账号')
   await page.goto('/support/orders')
-  await expect(page.getByRole('heading', { name: '订单查询暂不可用' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '在同一项服务中完成核验' })).toBeVisible()
   await expect(page.getByText('归属验证已通过')).toHaveCount(0)
   await page.goto('/agent')
   await expect(page).toHaveURL(/\/login\?redirect=/)
@@ -104,17 +113,43 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   page.on('pageerror', e => errors.push(e.message))
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 950 })
-    for (const path of ['/', '/support/services', '/support/search', '/support/products', '/support/manuals', '/support/orders', '/support/contact', '/login']) {
+    for (const path of ['/', '/support/start', '/support/services', '/support/search', '/support/products', '/support/products/t2080', '/support/manuals', '/support/orders', '/support/contact', '/login']) {
       await page.goto(path)
       await expect(page.locator('.site-header')).toBeVisible()
       await expect(page.locator('#content h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+      if (path === '/support/search') {
+        await expect(page.locator('.help-results-layout')).toBeVisible()
+        const searchPanel = await page.locator('.help-search-panel').boundingBox()
+        const searchResults = await page.locator('.help-results-layout').boundingBox()
+        expect(searchPanel!.y).toBeLessThan(searchResults!.y)
+      }
     }
     await page.goto('/')
     const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
     expect(audit.violations.map(v => ({ id: v.id, targets: v.nodes.map(n => n.target) }))).toEqual([])
     await page.screenshot({ path: `test-results/home-${width}.png`, fullPage: true })
   }
+  await page.setViewportSize({ width: 1440, height: 950 })
+  await page.goto('/')
+  await expect(page.getByRole('heading', { name: 'eufy 产品支持中心' })).toBeVisible()
+  await page.getByLabel('搜索产品、问题或关键词').fill('S1 Pro 充不上电')
+  await page.getByRole('button', { name: '搜索', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/search\?q=/)
+  await expect(page.getByLabel('搜索产品资料')).toHaveValue('S1 Pro 充不上电')
+  await page.goto('/prototype')
+  await expect(page).toHaveURL('/')
+  await expect(page.locator('.site-header')).toBeVisible()
+  const catalogProductId = 'a085g000000MKDGAA4'
+  await page.goto(`/support/products/${catalogProductId}`)
+  await expect(page).toHaveURL(`/support/products/${catalogProductId}`)
+  await expect(page.getByRole('heading', { name: 'Outdoor Cam Pro (Solo OutdoorCam C24)' })).toBeVisible()
+  await expect(page.getByText(/型号 T8441/)).toBeVisible()
+  const productImage = page.locator('.product-record-media img')
+  await expect(productImage).toBeVisible()
+  const productImageUrl = await productImage.getAttribute('src')
+  expect((await page.request.get(productImageUrl!)).status()).toBe(200)
+  expect(await productImage.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await login(page, 'worker@e2e.test', 'e2e-only-password')
   await expect(page).toHaveURL(/\/agent$/)
   await page.goto('/operations')
@@ -131,4 +166,77 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   await page.getByRole('button', { name: '服务分析', exact: true }).click()
   await expect(page.locator('.metric-grid')).toContainText('累计服务')
   expect(errors).toEqual([])
+})
+
+test('published SOP issues one step, persists feedback and closes resolved task', async ({ page, browser }) => {
+  const context = await browser.newContext()
+  const staff = await context.newPage()
+  await login(staff, 'worker@e2e.test', 'e2e-only-password')
+  await expect(staff).toHaveURL(/\/agent$/)
+  await staff.goto('/operations')
+  await staff.getByRole('button', { name: '排障流程', exact: true }).click()
+  await staff.getByLabel('流程名称').fill('隔离验收滤网排障')
+  await staff.getByLabel('适用故障关键词').fill('滤网')
+  await staff.getByLabel('核验的官方来源').selectOption('e2e-official-fixture')
+  await staff.getByLabel('操作说明').fill('等待滤网完全干燥后再安装。')
+  await staff.getByLabel('预期观察').fill('滤网完全干燥')
+  await staff.getByLabel('停止条件').fill('无法安全操作时停止')
+  await staff.getByLabel('已逐步核实来源、适用范围及安全条件').check()
+  await staff.getByRole('button', { name: '确认审核并发布' }).click()
+  await expect(staff.locator('.knowledge-row')).toContainText('隔离验收滤网排障')
+  await createService(page, 'T2080 滤网故障')
+  await expect(page.getByRole('heading', { name: '当前排障步骤' })).toBeVisible()
+  await page.getByRole('button', { name: '已恢复', exact: true }).click()
+  await expect(page.locator('.task-stack')).toContainText('买家明确反馈排障后恢复')
+  await expect(page.locator('.run-progress')).toContainText('需要你处理')
+  await page.reload()
+  await expect(page.locator('.task-stack')).toContainText('买家明确反馈排障后恢复')
+  await page.getByRole('button', { name: '确认问题已解决' }).click()
+  await expect(page.locator('.next-action')).toContainText('服务已结束')
+  await context.close()
+})
+
+test('authorized replenishment confirms materials and creates assisted human registration', async ({ page, browser }) => {
+  const ref = await createService(page, 'T2080 包裹物流需要补发')
+  await expect(page.getByRole('heading', { name: '补充当前所需信息' })).toBeVisible()
+  await page.locator('input[type=file]').setInputFiles({
+    name: 'purchase-proof.png', mimeType: 'image/png',
+    buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC', 'base64'),
+  })
+  await expect(page.getByRole('button', { name: /材料 1/ })).toBeVisible()
+  const context = await browser.newContext()
+  const staff = await context.newPage()
+  await login(staff, 'worker@e2e.test', 'e2e-only-password')
+  await expect(staff).toHaveURL(/\/agent$/)
+  await staff.goto(`/agent?service=${ref}`)
+  await staff.getByRole('button', { name: '接管服务', exact: true }).click()
+  await staff.getByLabel('核验订单编号').fill('E2E-ORDER-ONLY')
+  await staff.getByLabel('归属核验凭证').selectOption({ label: 'purchase-proof.png' })
+  await staff.getByLabel('核验与办理说明').fill('已核对隔离夹具的订单与主体归属')
+  await staff.getByRole('button', { name: '确认归属并签发查询授权' }).click()
+  await expect(staff.locator('.staff-inspector')).toContainText('order_ref')
+  await staff.getByRole('button', { name: '明确交还 AI 继续' }).click()
+  await expect(page.getByRole('button', { name: '尚未收到', exact: true })).toBeVisible()
+  await page.getByRole('button', { name: '尚未收到', exact: true }).click()
+  await expect(page.locator('.next-action')).toContainText('脱敏摘要')
+  await page.getByLabel('当前所需信息', { exact: true }).fill('上海市 ***')
+  await page.getByRole('button', { name: '确认并继续', exact: true }).click()
+  await expect(page.locator('.next-action')).toContainText('相关照片')
+  await page.getByLabel('当前所需信息', { exact: true }).selectOption({ label: 'purchase-proof.png' })
+  await page.getByRole('button', { name: '确认并继续', exact: true }).click()
+  await expect(page.getByRole('button', { name: '确认登记信息' })).toBeVisible()
+  await expect(page.locator('.proposal-review')).toContainText('E2E-ORDER-ONLY')
+  await expect(page.locator('.proposal-review')).toContainText('上海市 ***')
+  await expect(page.locator('.proposal-review')).toContainText('purchase-proof.png')
+  await page.getByRole('button', { name: '确认登记信息' }).click()
+  await expect(page.locator('.service-panel')).toContainText('LOCAL-CASE-')
+  await expect(page.locator('.service-panel')).toContainText('已登记待办理')
+  await expect(page.locator('.next-action')).toContainText('信息已登记')
+  await staff.reload()
+  await staff.getByRole('button', { name: '领取办理任务' }).click()
+  await expect(page.locator('.service-panel')).toContainText('工作人员审核中')
+  await staff.getByLabel('核验与办理说明').fill('请补充包裹信息的购买凭证')
+  await staff.getByRole('button', { name: '要求补充材料' }).click()
+  await expect(page.getByText('工作人员办理反馈：请补充包裹信息的购买凭证', { exact: true })).toBeVisible()
+  await context.close()
 })

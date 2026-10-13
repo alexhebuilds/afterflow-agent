@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import argparse
-import csv
 import hashlib
 import json
 import mimetypes
@@ -102,8 +101,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--download-target-image",
         action=argparse.BooleanOptionalAction,
-        default=True,
-        help="Download the target product's primary image (default: enabled).",
+        default=False,
+        help="Download the target product's primary image (default: disabled).",
     )
     parser.add_argument("--timeout", type=float, default=120, help="HTTP timeout in seconds.")
     return parser.parse_args()
@@ -350,30 +349,6 @@ def write_json(path: Path, value: Any) -> None:
     )
 
 
-def write_catalog_csv(path: Path, products: list[dict[str, Any]]) -> None:
-    fields = [
-        "product_id",
-        "product_name",
-        "model_number",
-        "brand",
-        "first_category",
-        "second_category",
-        "category_path",
-        "source_product_url",
-        "detail_page_url",
-        "image_urls",
-        "spec_parameters",
-    ]
-    with path.open("w", encoding="utf-8", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=fields)
-        writer.writeheader()
-        for product in products:
-            row = dict(product)
-            for field in ("category_path", "image_urls", "spec_parameters"):
-                row[field] = json.dumps(row[field], ensure_ascii=False, separators=(",", ":"))
-            writer.writerow(row)
-
-
 def download_target_image(
     image_url: str,
     output_dir: Path,
@@ -446,9 +421,8 @@ def main() -> int:
     }
 
     catalog_json_path = output_dir / "products.json"
-    catalog_csv_path = output_dir / "products.csv"
     write_json(catalog_json_path, catalog_payload)
-    write_catalog_csv(catalog_csv_path, products)
+    (output_dir / "products.csv").unlink(missing_ok=True)
 
     detail_metadata: dict[str, Any] | None = None
     if not args.skip_target_details:
@@ -514,8 +488,12 @@ def main() -> int:
             "content_type": image_content_type,
             "sha256": image_sha256,
         }
+    else:
+        for image_path in output_dir.glob("s1_pro.*"):
+            if image_path.suffix.lower() != ".json":
+                image_path.unlink()
 
-    generated_paths = [catalog_json_path, catalog_csv_path]
+    generated_paths = [catalog_json_path]
     target_json_path = output_dir / "s1_pro.json"
     if target_json_path.exists() and not args.skip_target_details:
         generated_paths.append(target_json_path)

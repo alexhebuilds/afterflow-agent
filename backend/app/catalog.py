@@ -1,0 +1,217 @@
+"""Read-only access to the aggregated public product catalog."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import unicodedata
+import urllib.parse
+from functools import lru_cache
+from pathlib import Path
+from typing import Any
+
+from app.config import get_settings
+
+ROOT = Path(__file__).resolve().parents[2]
+IMAGE_MEDIA_TYPES = {"image/jpeg", "image/png", "image/webp"}
+SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+
+
+class CatalogUnavailable(RuntimeError):
+    pass
+
+
+class ProductImageUnavailable(RuntimeError):
+    pass
+
+
+def _resolved(value: str) -> Path:
+    path = Path(value)
+    return path if path.is_absolute() else ROOT / path
+
+
+@lru_cache(maxsize=8)
+def _load_rows(path_value: str, modified_ns: int) -> tuple[dict[str, Any], ...]:
+    del modified_ns
+    value = json.loads(Path(path_value).read_text(encoding="utf-8"))
+    if not isinstance(value, list) or not all(isinstance(item, dict) for item in value):
+        raise CatalogUnavailable(f"产品目录格式无效：{path_value}")
+    return tuple(value)
+
+
+def _rows(path: Path) -> tuple[dict[str, Any], ...]:
+    try:
+        return _load_rows(str(path), path.stat().st_mtime_ns)
+    except (OSError, json.JSONDecodeError) as exc:
+        raise CatalogUnavailable(f"无法读取产品目录：{path.name}") from exc
+
+
+def product_profiles() -> tuple[dict[str, Any], ...]:
+    return _rows(_resolved(get_settings().product_catalog_path))
+
+
+def product_resources() -> dict[str, dict[str, Any]]:
+    return {
+        str(item["resource_id"]): item
+        for item in _rows(_resolved(get_settings().product_resource_path))
+        if item.get("resource_id")
+    }
+
+
+def find_product(identifier: str) -> dict[str, Any] | None:
+    key = unicodedata.normalize("NFKC", identifier).strip().casefold()
+    if not key:
+        return None
+    for product in product_profiles():
+        if key in {
+            str(product.get("product_id") or "").casefold(),
+            str(product.get("model_number") or "").casefold(),
+        }:
+            return product
+    return None
+
+
+def product_dto(product: dict[str, Any], include_resources: bool = False) -> dict[str, Any]:
+    product_id = str(product["product_id"])
+    try:
+        _product_image_asset(product)
+        image_url = (
+            f"/api/v1/products/{urllib.parse.quote(product_id, safe='')}/image"
+        )
+    except ProductImageUnavailable:
+        image_url = None
+    dto = {
+        "product_id": product_id,
+        "product_name": product.get("product_name"),
+        "model_number": product.get("model_number"),
+        "brand": product.get("brand"),
+        "first_category": product.get("first_category"),
+        "second_category": product.get("second_category"),
+        "category_path": product.get("category_path") or [],
+        "description": product.get("description"),
+        "support_counts": product.get("support_counts") or {},
+        "field_availability": product.get("field_availability") or {},
+        "source_product_url": product.get("source_product_url"),
+        "detail_page_url": product.get("detail_page_url"),
+        "image_url": image_url,
+    }
+    if include_resources:
+        by_id = product_resources()
+        resource_ids = product.get("support_resource_ids") or {}
+        ordered_ids = [
+            *resource_ids.get("downloads", []),
+            *resource_ids.get("articles", []),
+        ]
+        dto["resources"] = [
+            resource_dto(by_id[item_id])
+            for item_id in ordered_ids
+            if item_id in by_id
+        ]
+    return dto
+
+
+def resource_dto(resource: dict[str, Any]) -> dict[str, Any]:
+    resource_type = str(resource.get("resource_type") or "article")
+    return {
+        "id": resource.get("resource_id"),
+        "title": resource.get("title") or "未命名官方资料",
+        "url": resource.get("source_url"),
+        "kind": "manual" if resource_type == "download" else resource_type,
+        "language": resource.get("manual_language") or resource.get("language") or "",
+        "indexed": resource_type == "article",
+        "sha256": "",
+        "product_numbers": [],
+        "visibility": "public",
+    }
+
+
+def search_products(query: str, category: str, offset: int, limit: int) -> dict[str, Any]:
+    normalized_query = unicodedata.normalize("NFKC", query).strip().casefold()
+    normalized_category = unicodedata.normalize("NFKC", category).strip().casefold()
+    matches = []
+    for product in product_profiles():
+        categories = product.get("category_path") or []
+        haystack = " ".join(
+            str(value or "")
+            for value in (
+                product.get("product_name"),
+                product.get("model_number"),
+                product.get("brand"),
+                *categories,
+            )
+        ).casefold()
+        if normalized_query and normalized_query not in haystack:
+            continue
+        if normalized_category and normalized_category not in {
+            str(item).casefold() for item in categories
+        }:
+            continue
+        matches.append(product)
+    matches.sort(
+        key=lambda item: (
+            str(item.get("first_category") or ""),
+            str(item.get("product_name") or ""),
+            str(item.get("model_number") or ""),
+        )
+    )
+    return {
+        "products": [
+            product_dto(product) for product in matches[offset : offset + limit]
+        ],
+        "total": len(matches),
+        "offset": offset,
+        "limit": limit,
+    }
+
+
+def _product_image_asset(product: dict[str, Any]) -> tuple[Path, str, str]:
+    root = _resolved(get_settings().product_asset_root).resolve()
+    image_root = (root / "product_images").resolve()
+    for asset in product.get("images") or []:
+        if not isinstance(asset, dict):
+            continue
+        relative_path = str(asset.get("relative_path") or "")
+        media_type = str(asset.get("media_type") or "")
+        expected_sha = str(asset.get("sha256") or "")
+        expected_bytes = asset.get("bytes")
+        if (
+            not relative_path
+            or media_type not in IMAGE_MEDIA_TYPES
+            or not SHA256_PATTERN.fullmatch(expected_sha)
+            or not isinstance(expected_bytes, int)
+        ):
+            continue
+        path = (root / relative_path).resolve()
+        try:
+            path.relative_to(image_root)
+        except ValueError:
+            continue
+        try:
+            if path.is_file() and path.stat().st_size == expected_bytes:
+                return path, media_type, expected_sha
+        except OSError:
+            continue
+    raise ProductImageUnavailable("该产品没有已入库的本地图片")
+
+
+@lru_cache(maxsize=512)
+def _verified_sha256(path_value: str, modified_ns: int, expected_sha: str) -> bool:
+    del modified_ns
+    digest = hashlib.sha256()
+    with Path(path_value).open("rb") as file:
+        while chunk := file.read(1024 * 1024):
+            digest.update(chunk)
+    return digest.hexdigest() == expected_sha
+
+
+def product_image(product: dict[str, Any]) -> tuple[Path, str]:
+    path, media_type, expected_sha = _product_image_asset(product)
+    try:
+        modified_ns = path.stat().st_mtime_ns
+        verified = _verified_sha256(str(path), modified_ns, expected_sha)
+    except OSError as exc:
+        raise ProductImageUnavailable("本地产品图片不可读") from exc
+    if not verified:
+        raise ProductImageUnavailable("本地产品图片校验失败")
+    return path, media_type

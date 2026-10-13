@@ -1,25 +1,35 @@
 # Eufy 服务页产品数据
 
-本目录是对 [Eufy Support Center](https://service.eufy.com/?ref=naviMenu#GCS_SE_008)
+本目录是对 [Eufy Support Center](https://service.eufy.com/?ref=navimenu_9_1_copy)
 公开产品目录的结构化快照，用于项目中的产品识别、页面展示和知识接入。
 
 ## 数据范围
 
-- `full_catalog/`：241 个有效产品、全部产品详情及其关联知识正文的全量快照，
+- `full_catalog/`：242 个有效产品、全部产品详情及其关联知识正文的全量快照，
   是 TraceWeave 产品档案与知识接入的主数据集。
 - `products.json`：产品分类和产品目录，保留嵌套分类路径、型号、详情页和图片 URL。
-- `products.csv`：与 JSON 产品列表等价的扁平表，便于检索和人工检查。
 - `s1_pro.json`：`eufy S1 Pro` 扫地机器人详情及关联手册、支持文章和视频索引。
-- `s1_pro.jpg`：S1 Pro 官方主图的可选本地快照，联网刷新时默认生成。
 - `manifest.json`：采集时间、源页面 SHA-256、文件大小和文件 SHA-256。
 - `SHA256SUMS`：可直接校验的产物哈希。
 
-`full_catalog/` 当前包含 24 个一级分类、41 个分类节点、241 个产品、5,456 个
-去重支持资源和 22,569 条产品—资料关联。3,640 个关联文章页面均已抓取，其中
-3,639 篇正文非空，1 篇官网源数据正文为空。每条资源保留官网来源 URL、来源页
+`full_catalog/` 当前包含 24 个一级分类、41 个分类节点、242 个产品、5,522 个
+去重支持资源和 22,660 条产品—资料关联。3,706 个关联文章页面均已抓取，其中
+3,704 篇正文非空，2 篇官网源数据正文为空。每条资源保留官网来源 URL、来源页
 SHA-256、关联产品和知识类型分类依据。
 
-根目录的 `products.*` 与 `s1_pro.*` 是轻量兼容快照。S1 Pro 详情包含 21 份下载
+产品图片作为快照正式资产存放在 `full_catalog/product_images/`，共 245 张，
+覆盖 240/242 个产品。`product_images_manifest.json` 与每条 Product Profile
+均记录来源 URL、相对路径、MIME、字节数、尺寸和 SHA-256。剩余 2 个产品的官网
+图片字段实际指向支持站首页，已标记 `unavailable` 并保留在 `failures.json`；
+前端显示明确无图状态，不使用生成图或相似产品图补位。
+
+全量目录默认采用紧凑快照，不保留可从聚合数据或官网重新生成的逐产品、逐文章
+中间缓存，也不保留与 JSON 等价的 CSV 副本。
+
+产品档案还包含官网公开的规格参数：49 个产品共 233 条
+`spec_parameters`。未公开规格的产品保留为 `null`，不进行推断补全。
+
+根目录的 `products.json` 与 `s1_pro.json` 是轻量兼容快照。S1 Pro 详情包含 21 份下载
 资料、81 条支持文章和 8 个视频；源页面的 `parameters` 当前为空。
 
 ## S1 Pro 消歧
@@ -54,10 +64,16 @@ make refresh-eufy-data
 make refresh-eufy-full-data
 ```
 
-若网络采集已完成，只基于本地缓存重建知识分类、覆盖报告和校验文件：
+若网络采集已完成，只基于聚合数据重建知识分类、覆盖报告和校验文件：
 
 ```bash
 make postprocess-eufy-full-data
+```
+
+仅校验本地图片并重试缺失图片：
+
+```bash
+backend/.venv/bin/python scripts/scrape_eufy_full_catalog.py --product-images-only
 ```
 
 仅导出匹配产品时可使用 `--product`，例如：
@@ -80,7 +96,6 @@ DOM 层级。官方页面结构或字段变化时会快速失败，不会静默�
 - 分类和缺失字段口径读取 `full_catalog/coverage_report.json`，不得把
   `not_published` 字段补成猜测值。
 - S1 Pro 轻量页面仍可读取 `s1_pro.json` 的 `product` 与 `support`。
-- 若目录中有 `s1_pro.jpg`，图片展示可优先使用本地文件；否则读取 `image_urls`。
 - 完整一致性检查执行 `make test-eufy-data`。
 - 轻量快照哈希校验执行
   `(cd data/reference/eufy_service && shasum -a 256 -c SHA256SUMS)`。

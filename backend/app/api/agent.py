@@ -1,0 +1,479 @@
+"""Typed buyer commands and staff operations for the bounded service graph."""
+
+import hashlib
+import secrets
+from datetime import date, timedelta
+
+from fastapi import APIRouter, HTTPException, Request, Response
+from sqlalchemy import select
+
+from app.agent.domain import (
+    PRODUCTS,
+    TERMINAL,
+    cancel_runs,
+    commit_proposal,
+    dealer_status,
+    facts,
+    grant_for,
+    invalidate_product,
+    lookup_order,
+    put_fact,
+    request_handoff,
+    sha,
+    value,
+)
+from app.agent.schemas import (
+    CaseConfirmation,
+    CaseReview,
+    ConfirmationChallenge,
+    GrantInput,
+    MaterialInput,
+    PurchaseVerification,
+    RunControl,
+    SOPPublish,
+    StepFeedback,
+)
+from app.agent.views import ChallengeView
+from app.auth import DB, Auth, seller
+from app.db import (
+    SOP,
+    Attachment,
+    CaseProposal,
+    Document,
+    Job,
+    OrderGrant,
+    RunAttempt,
+    ServiceCase,
+    Task,
+    now,
+)
+from app.model import enqueue
+from app.service import (
+    check_version,
+    command,
+    detail_dto,
+    event,
+    get_service,
+    message,
+    owner_only,
+    record_command,
+    require_controller,
+)
+
+router = APIRouter()
+
+
+def begin(ref, body, request, db, auth, buyer=True):
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if buyer:
+        owner_only(service, auth)
+    else:
+        seller(auth, db)
+    if not previous:
+        check_version(service, body.expected_version)
+    return service, key, fingerprint, previous
+
+
+def finish(db, service, auth, key, fingerprint, kind, detail):
+    event(db, service, auth.owner, kind, detail)
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return detail_dto(db, service, auth)
+
+
+@router.post("/services/{ref}/materials")
+def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    data = body.value
+    source_id = f"command:{key}"
+    if body.field == "product":
+        if data not in PRODUCTS:
+            raise HTTPException(422, "请从确认的产品型号中选择")
+        invalidate_product(db, service, data, source_id)
+    elif body.field == "received":
+        if data not in {"received", "not_received"}:
+            raise HTTPException(422, "请明确反馈是否收到")
+        put_fact(db, service, body.field, data == "received", source_id)
+    elif body.field == "address":
+        if not body.redacted or "***" not in data:
+            raise HTTPException(422, "请使用带 *** 的脱敏地址摘要")
+        put_fact(
+            db,
+            service,
+            body.field,
+            {"address_ref": source_id, "version": 1, "summary": data},
+            source_id,
+        )
+    elif body.field in {"purchase_proof", "fault_evidence"}:
+        item = db.get(Attachment, data)
+        if not item or item.session_id != service.id:
+            raise HTTPException(404, "材料不存在")
+        if body.field == "fault_evidence" and not item.mime.startswith("image/"):
+            raise HTTPException(422, "请选择相关图片作为举证材料")
+        put_fact(db, service, body.field, item.id, item.id)
+    elif body.field == "line_id":
+        order_ref = value(facts(db, service), "order_ref")
+        grant = grant_for(db, service, order_ref)
+        if not grant:
+            raise HTTPException(409, "请先核验订单归属")
+        result = lookup_order(db, service, grant.id, order_ref)
+        if data not in {line["line_id"] for line in result["lines"]}:
+            raise HTTPException(404, "当前授权范围中没有此订单行")
+        put_fact(db, service, body.field, data, source_id)
+    else:
+        put_fact(
+            db, service, body.field, data.upper() if body.field == "country" else data, source_id
+        )
+    counts = service.agent_state.get("question_counts", {})
+    counts.pop(body.field, None)
+    service.agent_state = {**service.agent_state, "question_counts": counts, "action_card": None}
+    msg = message(
+        db,
+        service,
+        "buyer",
+        f"已提交{body.field}信息" if body.field != "product" else f"确认型号 {data}",
+    )
+    enqueue(db, service, msg)
+    return finish(db, service, auth, key, fingerprint, "material_confirmed", "已保存确认信息")
+
+
+@router.post("/services/{ref}/step-feedback")
+def feedback(ref: str, body: StepFeedback, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    task = db.get(Task, body.task_id)
+    if not task or task.session_id != service.id or task.origin != "agent":
+        raise HTTPException(404, "排障任务不存在")
+    if task.state.get("issued_step_id") != body.step_id or task.status in TERMINAL:
+        raise HTTPException(409, "该步骤已变化，请查看当前步骤")
+    sop = db.get(SOP, task.state["sop_id"])
+    from app.agent.domain import sop_valid
+
+    if not sop or not sop_valid(db, sop) or sop.version != task.state["sop_version"]:
+        raise HTTPException(409, "排障来源已变化，需重新核验")
+    state = {**task.state, "last_feedback": body.result}
+    if body.result == "resolved":
+        task.status = "completed"
+        task.resolution = "买家明确反馈排障后恢复"
+        state["issued_step_id"] = None
+        service.automation_outcome = "resolved"
+    elif body.result == "not_resolved":
+        state["tried_step_ids"] = [*state.get("tried_step_ids", []), body.step_id]
+        state["step_index"] = state.get("step_index", 0) + 1
+        state["sop_exhausted"] = state["step_index"] >= min(5, len(sop.steps))
+        state["issued_step_id"] = None
+    elif body.result == "unsafe":
+        request_handoff(db, service, "请停止当前操作，等待工作人员处理")
+    elif body.result == "not_tried":
+        state["not_tried_count"] = state.get("not_tried_count", 0) + 1
+        if state["not_tried_count"] >= 2:
+            request_handoff(db, service, "当前步骤仍未能执行，等待工作人员协助")
+    task.state = state
+    task.version += 1
+    put_fact(
+        db, service, "diagnosis", {"task_id": task.id, "feedback": body.result}, f"command:{key}"
+    )
+    msg = message(
+        db,
+        service,
+        "buyer",
+        {
+            "resolved": "完成步骤后已恢复",
+            "not_resolved": "完成步骤后仍未恢复",
+            "not_tried": "尚未尝试该步骤",
+            "unsafe": "此步骤无法安全执行",
+        }[body.result],
+    )
+    enqueue(db, service, msg)
+    return finish(db, service, auth, key, fingerprint, "step_feedback", "已记录步骤反馈")
+
+
+@router.post("/services/{ref}/order-grants")
+def grant(ref: str, body: GrantInput, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
+    if previous:
+        return detail_dto(db, service, auth)
+    require_controller(service, auth)
+    proof = db.get(Attachment, body.proof_id)
+    if not proof or proof.session_id != service.id:
+        raise HTTPException(404, "用于归属核验的凭证不存在")
+    for existing in db.scalars(select(OrderGrant).where(OrderGrant.session_id == service.id)):
+        existing.revoked = True
+        existing.version += 1
+    db.add(
+        OrderGrant(
+            session_id=service.id,
+            owner=service.owner,
+            order_ref=body.order_ref,
+            proof_id=proof.id,
+            verified_by=auth.user_id,
+            expires=now() + timedelta(hours=1),
+        )
+    )
+    put_fact(db, service, "order_ref", body.order_ref, proof.id, kind="staff_verified")
+    put_fact(db, service, "purchase_proof", proof.id, proof.id, kind="staff_verified")
+    return finish(
+        db, service, auth, key, fingerprint, "order_access_granted", "工作人员已核验订单用途授权"
+    )
+
+
+@router.post("/services/{ref}/revoke-order-access")
+def revoke(ref: str, body: RunControl, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    for grant in db.scalars(select(OrderGrant).where(OrderGrant.session_id == service.id)):
+        grant.revoked = True
+        grant.version += 1
+    for e in facts(db, service).values():
+        if e.field in {"order_result", "line_id"}:
+            e.status = "missing"
+            e.value = {}
+            e.version += 1
+    service.evidence_version += 1
+    cancel_runs(db, service)
+    service.agent_state = {**service.agent_state, "action_card": None}
+    return finish(db, service, auth, key, fingerprint, "order_access_revoked", "已撤回订单查询授权")
+
+
+@router.post("/services/{ref}/verify-purchase")
+def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
+    if previous:
+        return detail_dto(db, service, auth)
+    require_controller(service, auth)
+    proof = db.get(Attachment, body.proof_id)
+    if not proof or proof.session_id != service.id or body.product not in PRODUCTS:
+        raise HTTPException(422, "凭证或产品无效")
+    try:
+        purchased = date.fromisoformat(body.purchase_date)
+        expiry = date.fromisoformat(body.warranty_end_date) if body.warranty_end_date else None
+        if purchased > now().date() or (expiry and expiry < purchased):
+            raise ValueError()
+    except ValueError:
+        raise HTTPException(422, "购买和保修日期需要有效的 ISO 日期") from None
+    policy_source = db.get(Document, body.policy_source_id) if body.policy_source_id else None
+    if expiry and (
+        not policy_source
+        or not policy_source.sha256
+        or policy_source.visibility != "public"
+        or body.product not in policy_source.product_numbers
+    ):
+        raise HTTPException(422, "保修截止日期必须绑定核验过的产品政策来源")
+    payload = {
+        "product": body.product,
+        "country": body.country.upper(),
+        "seller": body.seller_name,
+        "dealer_status": dealer_status(db, body.country, body.seller_name),
+        "purchase_date": body.purchase_date,
+        "warranty_end_date": body.warranty_end_date,
+        "policy_source_id": body.policy_source_id,
+        "policy_sha256": policy_source.sha256 if policy_source else None,
+        "verification_note": body.verification_note,
+    }
+    invalidate_product(db, service, body.product, proof.id)
+    put_fact(db, service, "purchase_proof", proof.id, proof.id, kind="staff_verified")
+    put_fact(db, service, "verified_purchase", payload, proof.id, kind="staff_verified")
+    return finish(
+        db, service, auth, key, fingerprint, "purchase_verified", "已分别核验渠道与购买日期"
+    )
+
+
+@router.post("/services/{ref}/confirmation-challenge", response_model=ChallengeView)
+def challenge(
+    ref: str, body: ConfirmationChallenge, response: Response, db: DB, auth: Auth
+):
+    service = get_service(db, ref, auth, lock=True)
+    owner_only(service, auth)
+    check_version(service, body.expected_version)
+    item = db.get(CaseProposal, body.proposal_id)
+    if not item or item.session_id != service.id:
+        raise HTTPException(404, "方案不存在")
+    if (
+        service.handoff
+        or item.invalidated
+        or item.consumed
+        or item.expires <= now()
+        or item.evidence_version != service.evidence_version
+        or item.sha256 != body.proposal_hash
+        or sha(item.snapshot) != item.sha256
+        or item.approval_status not in {"not_required", "approved"}
+    ):
+        raise HTTPException(409, "方案已变化，请重新核验")
+    token = secrets.token_urlsafe(32)
+    item.token_hash = hashlib.sha256(token.encode()).hexdigest()
+    db.commit()
+    response.headers["Cache-Control"] = "no-store"
+    return {"token": token, "expires": item.expires.isoformat()}
+
+
+@router.post("/services/{ref}/confirm-case")
+def confirm(ref: str, body: CaseConfirmation, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    commit_proposal(db, service, auth, body)
+    service.agent_state = {**service.agent_state, "action_card": None}
+    return finish(
+        db, service, auth, key, fingerprint, "case_recorded", "信息已登记，等待工作人员审核办理"
+    )
+
+
+@router.post("/services/{ref}/cancel-run")
+@router.post("/services/{ref}/retry-run")
+@router.post("/services/{ref}/resume-ai")
+def control(ref: str, body: RunControl, request: Request, db: DB, auth: Auth):
+    operation = request.url.path.rsplit("/", 1)[-1]
+    service, key, fingerprint, previous = begin(
+        ref, body, request, db, auth, buyer=operation != "resume-ai"
+    )
+    if previous:
+        return detail_dto(db, service, auth)
+    job = db.get(Job, body.run_id)
+    if not job or job.session_id != service.id:
+        raise HTTPException(404, "运行不存在")
+    if job.run_version != body.expected_run_version:
+        raise HTTPException(409, "运行已更新")
+    if operation == "cancel-run":
+        if job.state not in {"pending", "running"}:
+            raise HTTPException(409, "当前运行已结束")
+        cancel_runs(db, service, state="cancelled")
+        service.next_action = "本轮处理已停止，信息仍保留"
+        service.agent_state = {**service.agent_state, "action_card": None}
+    elif operation == "retry-run":
+        if service.handoff or job.state not in {"failed", "cancelled"}:
+            raise HTTPException(409, "当前状态无法重试")
+        latest = db.scalar(
+            select(Job.id)
+            .where(Job.session_id == service.id)
+            .order_by(Job.created_at.desc())
+            .limit(1)
+        )
+        if latest != job.id:
+            raise HTTPException(409, "请重试最新一轮处理")
+        job.state = "pending"
+        job.controller_epoch = service.controller_epoch
+        job.public_stage = "accepted"
+    else:
+        require_controller(service, auth)
+        service.handoff = False
+        service.handoff_status = "released"
+        service.assignee = None
+        service.lease_until = None
+        service.controller_epoch += 1
+        # A new domain resume event creates a new logical input, never sends an old draft.
+        msg = message(db, service, "buyer", "继续当前服务")
+        enqueue(db, service, msg)
+    return finish(
+        db, service, auth, key, fingerprint, operation.replace("-", "_"), service.next_action
+    )
+
+
+@router.get("/services/{ref}/runs/{run_id}/archive")
+def archive(ref: str, run_id: str, db: DB, auth: Auth):
+    seller(auth, db)
+    service = get_service(db, ref, auth)
+    job = db.get(Job, run_id)
+    if not job or job.session_id != service.id:
+        raise HTTPException(404)
+    attempts = list(
+        db.scalars(
+            select(RunAttempt).where(RunAttempt.run_id == run_id).order_by(RunAttempt.version)
+        )
+    )
+    return {
+        "mode": "recorded_replay",
+        "read_only": True,
+        "attempts": [a.manifest for a in attempts if a.manifest],
+    }
+
+
+@router.post("/services/{ref}/case-review")
+def case_review(ref: str, body: CaseReview, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
+    if previous:
+        return detail_dto(db, service, auth)
+    case = db.get(ServiceCase, body.case_id)
+    if not case or case.session_id != service.id:
+        raise HTTPException(404, "登记单不存在")
+    if case.version != body.case_version or case.status in TERMINAL:
+        raise HTTPException(409, "登记单已更新")
+    if body.action == "claim":
+        if case.reviewer and case.reviewer != auth.user_id:
+            raise HTTPException(409, "办理任务已由其他工作人员领取")
+        case.reviewer = auth.user_id
+        case.status = "human_reviewing"
+    else:
+        if case.reviewer != auth.user_id:
+            raise HTTPException(409, "请先领取办理任务")
+        if body.action == "release":
+            case.reviewer = None
+            case.status = "recorded"
+        elif body.action == "reject":
+            case.status = "rejected"
+            task = db.get(Task, case.task_id)
+            task.status = "rejected"
+            task.resolution = body.note
+            task.version += 1
+        else:
+            case.status = "manual_review"
+    case.result = {
+        **case.result,
+        "last_action": body.action,
+        "note": body.note,
+        "actor": auth.user_id,
+        "at": now().isoformat(),
+    }
+    case.version += 1
+    return finish(db, service, auth, key, fingerprint, "case_review", "工作人员已更新办理审核结果")
+
+
+@router.post("/staff/sops")
+def publish_sop(body: SOPPublish, db: DB, auth: Auth):
+    seller(auth, db)
+    if body.product not in PRODUCTS:
+        raise HTTPException(422, "产品型号不在当前支持范围")
+    sources = [db.get(Document, source_id) for source_id in body.source_ids]
+    if any(
+        not d
+        or not d.sha256
+        or d.visibility != "public"
+        or (d.product_numbers and body.product not in d.product_numbers)
+        for d in sources
+    ):
+        raise HTTPException(422, "来源缺失、不可见或产品不匹配")
+    if any(step.source_id not in body.source_ids for step in body.steps):
+        raise HTTPException(422, "每个步骤必须引用本次核验的来源")
+    item = SOP(
+        product=body.product,
+        title=body.title,
+        symptoms=body.symptoms,
+        steps=[s.model_dump() for s in body.steps],
+        source_ids=body.source_ids,
+        source_hashes={d.id: d.sha256 for d in sources},
+        published_by=auth.user_id,
+    )
+    db.add(item)
+    db.commit()
+    return {"id": item.id, "version": item.version, "state": item.state}
+
+
+@router.get("/staff/sops")
+def list_sops(db: DB, auth: Auth):
+    seller(auth, db)
+    return [
+        {
+            "id": s.id,
+            "product": s.product,
+            "title": s.title,
+            "version": s.version,
+            "steps": s.steps,
+            "source_ids": s.source_ids,
+            "state": s.state,
+        }
+        for s in db.scalars(select(SOP))
+    ]

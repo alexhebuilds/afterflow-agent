@@ -12,8 +12,15 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from PIL import Image, UnidentifiedImageError
+
 DEFAULT_ROOT = Path("data/reference/eufy_service/full_catalog")
 SHA256_PATTERN = re.compile(r"^[0-9a-f]{64}$")
+IMAGE_MEDIA_TYPES = {
+    "JPEG": "image/jpeg",
+    "PNG": "image/png",
+    "WEBP": "image/webp",
+}
 
 
 def parse_args() -> argparse.Namespace:
@@ -101,15 +108,81 @@ def validate_cache_inventory(
             errors.append(f"invalid source SHA-256: {relative_path}")
 
 
+def validate_product_images(
+    root: Path,
+    profiles: list[dict[str, Any]],
+    image_manifest: dict[str, Any],
+    errors: list[str],
+) -> list[dict[str, Any]]:
+    profile_assets = [
+        asset
+        for profile in profiles
+        for asset in profile.get("images") or []
+    ]
+    manifest_assets = image_manifest.get("assets")
+    if not isinstance(manifest_assets, list):
+        errors.append("product image manifest assets is not a list")
+        return []
+    if image_manifest.get("asset_count") != len(manifest_assets):
+        errors.append("product image manifest asset_count differs from assets")
+    if profile_assets != manifest_assets:
+        errors.append("product profile images differ from product image manifest")
+
+    product_ids = {str(profile["product_id"]) for profile in profiles}
+    relative_paths = [
+        str(asset.get("relative_path") or "") for asset in manifest_assets
+    ]
+    duplicates = duplicate_values(relative_paths)
+    if duplicates:
+        errors.append(f"duplicate product image paths: {sorted(duplicates)[:5]}")
+
+    root_resolved = root.resolve()
+    for asset in manifest_assets:
+        product_id = str(asset.get("product_id") or "")
+        relative_path = str(asset.get("relative_path") or "")
+        if product_id not in product_ids:
+            errors.append(f"product image references unknown product: {product_id}")
+        path = (root / relative_path).resolve()
+        try:
+            path.relative_to(root_resolved / "product_images")
+        except ValueError:
+            errors.append(f"product image path escapes asset directory: {relative_path}")
+            continue
+        if not path.is_file():
+            errors.append(f"product image is missing: {relative_path}")
+            continue
+        expected_sha = str(asset.get("sha256") or "")
+        if not SHA256_PATTERN.fullmatch(expected_sha):
+            errors.append(f"invalid product image SHA-256: {relative_path}")
+        elif file_sha256(path) != expected_sha:
+            errors.append(f"product image checksum mismatch: {relative_path}")
+        if path.stat().st_size != asset.get("bytes"):
+            errors.append(f"product image byte count mismatch: {relative_path}")
+        try:
+            with Image.open(path) as image:
+                image.verify()
+                image_format = str(image.format or "").upper()
+            with Image.open(path) as image:
+                dimensions = image.size
+        except (UnidentifiedImageError, OSError):
+            errors.append(f"product image cannot be decoded: {relative_path}")
+            continue
+        if IMAGE_MEDIA_TYPES.get(image_format) != asset.get("media_type"):
+            errors.append(f"product image media type mismatch: {relative_path}")
+        if list(dimensions) != [asset.get("width"), asset.get("height")]:
+            errors.append(f"product image dimensions mismatch: {relative_path}")
+    return manifest_assets
+
+
 def validate(root: Path) -> dict[str, int]:
     required = [
         "SHA256SUMS",
         "articles.ndjson",
-        "cache_inventory.ndjson",
         "categories.json",
         "coverage_report.json",
         "failures.json",
         "manifest.json",
+        "product_images_manifest.json",
         "product_profiles.json",
         "product_resource_links.csv",
         "resources.json",
@@ -124,11 +197,37 @@ def validate(root: Path) -> dict[str, int]:
     counts = manifest["counts"]
     categories = load_json(root / "categories.json")
     profiles = load_json(root / "product_profiles.json")
+    image_manifest = load_json(root / "product_images_manifest.json")
     resources = load_json(root / "resources.json")
     articles = load_ndjson(root / "articles.ndjson")
-    inventory = load_ndjson(root / "cache_inventory.ndjson")
     failures = load_json(root / "failures.json")
     sitemap = load_json(root / "sitemap_audit.json")
+    image_assets = validate_product_images(
+        root,
+        profiles,
+        image_manifest,
+        errors,
+    )
+    source_cache_retained = bool(
+        manifest.get("postprocessing", {}).get("source_cache_retained")
+    )
+    inventory_path = root / "cache_inventory.ndjson"
+    inventory: list[dict[str, Any]] = []
+    if source_cache_retained:
+        if inventory_path.is_file():
+            inventory = load_ndjson(inventory_path)
+        else:
+            errors.append("source cache is retained but cache inventory is missing")
+    else:
+        redundant_paths = [
+            inventory_path,
+            root / "product_profiles.csv",
+            root / "product_details",
+            root / "article_details",
+        ]
+        for path in redundant_paths:
+            if path.exists():
+                errors.append(f"compact snapshot contains redundant path: {path.name}")
     with (root / "product_resource_links.csv").open(
         encoding="utf-8", newline=""
     ) as file:
@@ -250,6 +349,10 @@ def validate(root: Path) -> dict[str, int]:
     expected_counts = {
         "category_nodes": len(categories),
         "catalog_products": len(profiles),
+        "product_images": len(image_assets),
+        "products_with_images": sum(
+            bool(profile.get("images")) for profile in profiles
+        ),
         "unique_resources": len(resources),
         "downloads": type_counts.get("download", 0),
         "articles": type_counts.get("article", 0),
@@ -264,9 +367,12 @@ def validate(root: Path) -> dict[str, int]:
             errors.append(f"manifest count mismatch: {key}: {counts.get(key)} != {actual}")
     if counts.get("knowledge_type_counts") != dict(sorted(knowledge_counts.items())):
         errors.append("manifest knowledge_type_counts differ from resources.json")
-    if counts.get("failed_product_details") + counts.get(
-        "failed_article_pages"
-    ) != len(failures):
+    if (
+        counts.get("failed_product_details", 0)
+        + counts.get("failed_product_images", 0)
+        + counts.get("failed_article_pages", 0)
+        != len(failures)
+    ):
         errors.append("failure counts differ from failures.json")
     if counts.get("sitemap_product_urls") != len(sitemap["sitemap_product_urls"]):
         errors.append("sitemap URL count differs from sitemap_audit.json")
@@ -275,13 +381,14 @@ def validate(root: Path) -> dict[str, int]:
     ):
         errors.append("stale sitemap count differs from sitemap_audit.json")
 
-    expected_inventory_count = len(profiles) + len(articles)
-    if len(inventory) != expected_inventory_count:
-        errors.append(
-            f"cache inventory count mismatch: {len(inventory)} "
-            f"!= {expected_inventory_count}"
-        )
-    validate_cache_inventory(root, inventory, errors)
+    if source_cache_retained:
+        expected_inventory_count = len(profiles) + len(articles)
+        if len(inventory) != expected_inventory_count:
+            errors.append(
+                f"cache inventory count mismatch: {len(inventory)} "
+                f"!= {expected_inventory_count}"
+            )
+        validate_cache_inventory(root, inventory, errors)
     checksum_files = validate_checksums(root, errors)
 
     if errors:
@@ -290,6 +397,7 @@ def validate(root: Path) -> dict[str, int]:
         )
     return {
         "products": len(profiles),
+        "product_images": len(image_assets),
         "resources": len(resources),
         "links": len(actual_links),
         "article_pages": len(articles),

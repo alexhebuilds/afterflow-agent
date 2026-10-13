@@ -1,0 +1,2234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Strict": {
+      "additionalProperties": false,
+      "properties": {},
+      "title": "Strict",
+      "type": "object"
+    },
+    "IntentCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "intent": {
+          "enum": [
+            "troubleshoot",
+            "usage",
+            "logistics",
+            "after_sales",
+            "policy",
+            "complaint",
+            "human_request",
+            "unknown"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "action": {
+          "default": "none",
+          "enum": [
+            "none",
+            "replenishment",
+            "replacement",
+            "refund"
+          ],
+          "title": "Action",
+          "type": "string"
+        }
+      },
+      "required": [
+        "intent"
+      ],
+      "title": "IntentCandidate",
+      "type": "object"
+    },
+    "Understanding": {
+      "additionalProperties": false,
+      "properties": {
+        "intents": {
+          "items": {
+            "$ref": "#/$defs/IntentCandidate"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Intents",
+          "type": "array"
+        },
+        "product_candidate": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Candidate"
+        },
+        "symptom": {
+          "default": "",
+          "maxLength": 2000,
+          "title": "Symptom",
+          "type": "string"
+        },
+        "order_ref": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Order Ref"
+        },
+        "country": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Country"
+        },
+        "seller": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seller"
+        },
+        "sn": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sn"
+        },
+        "safety": {
+          "default": false,
+          "title": "Safety",
+          "type": "boolean"
+        },
+        "human_requested": {
+          "default": false,
+          "title": "Human Requested",
+          "type": "boolean"
+        },
+        "locale": {
+          "default": "zh-CN",
+          "enum": [
+            "zh-CN",
+            "en"
+          ],
+          "title": "Locale",
+          "type": "string"
+        },
+        "observations": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Observations",
+          "type": "array"
+        }
+      },
+      "required": [
+        "intents"
+      ],
+      "title": "Understanding",
+      "type": "object"
+    },
+    "OrderInput": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_role": {
+          "const": "order",
+          "default": "order",
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "grant_id": {
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "order_ref": {
+          "title": "Order Ref",
+          "type": "string"
+        },
+        "line_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Line Id"
+        }
+      },
+      "required": [
+        "grant_id",
+        "order_ref"
+      ],
+      "title": "OrderInput",
+      "type": "object"
+    },
+    "KnowledgeInput": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_role": {
+          "const": "knowledge",
+          "default": "knowledge",
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "query": {
+          "maxLength": 2000,
+          "title": "Query",
+          "type": "string"
+        },
+        "tried_step_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tried Step Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product",
+        "query"
+      ],
+      "title": "KnowledgeInput",
+      "type": "object"
+    },
+    "RuleInput": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_role": {
+          "const": "rule",
+          "default": "rule",
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "none",
+            "replenishment",
+            "replacement",
+            "refund"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "action",
+        "task_id"
+      ],
+      "title": "RuleInput",
+      "type": "object"
+    },
+    "AgentDelegation": {
+      "additionalProperties": false,
+      "properties": {
+        "delegation_id": {
+          "title": "Delegation Id",
+          "type": "string"
+        },
+        "session_id": {
+          "title": "Session Id",
+          "type": "string"
+        },
+        "parent_run_id": {
+          "title": "Parent Run Id",
+          "type": "string"
+        },
+        "service_task_id": {
+          "title": "Service Task Id",
+          "type": "string"
+        },
+        "agent_version": {
+          "default": "bounded-agents.v1",
+          "title": "Agent Version",
+          "type": "string"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "input_evidence_version": {
+          "title": "Input Evidence Version",
+          "type": "integer"
+        },
+        "expected_task_version": {
+          "title": "Expected Task Version",
+          "type": "integer"
+        },
+        "controller_version": {
+          "title": "Controller Version",
+          "type": "integer"
+        },
+        "parent_lease_epoch": {
+          "title": "Parent Lease Epoch",
+          "type": "string"
+        },
+        "task_input": {
+          "discriminator": {
+            "mapping": {
+              "knowledge": "#/$defs/KnowledgeInput",
+              "order": "#/$defs/OrderInput",
+              "rule": "#/$defs/RuleInput"
+            },
+            "propertyName": "agent_role"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/OrderInput"
+            },
+            {
+              "$ref": "#/$defs/KnowledgeInput"
+            },
+            {
+              "$ref": "#/$defs/RuleInput"
+            }
+          ],
+          "title": "Task Input"
+        },
+        "dependency_result_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Dependency Result Refs",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "allowed_tool_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Allowed Tool Ids",
+          "type": "array"
+        },
+        "budget_ref": {
+          "title": "Budget Ref",
+          "type": "string"
+        },
+        "deadline_at": {
+          "title": "Deadline At",
+          "type": "string"
+        },
+        "checkpoint_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Checkpoint Ref"
+        }
+      },
+      "required": [
+        "delegation_id",
+        "session_id",
+        "parent_run_id",
+        "service_task_id",
+        "input_hash",
+        "input_evidence_version",
+        "expected_task_version",
+        "controller_version",
+        "parent_lease_epoch",
+        "task_input",
+        "allowed_tool_ids",
+        "budget_ref",
+        "deadline_at"
+      ],
+      "title": "AgentDelegation",
+      "type": "object"
+    },
+    "OrderResult": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_role": {
+          "const": "order",
+          "default": "order",
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "found",
+            "not_found",
+            "error",
+            "verification_required"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "grant_id": {
+          "title": "Grant Id",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Lines",
+          "type": "array"
+        },
+        "observed_at": {
+          "title": "Observed At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "grant_id",
+        "observed_at"
+      ],
+      "title": "OrderResult",
+      "type": "object"
+    },
+    "KnowledgeResult": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_role": {
+          "const": "knowledge",
+          "default": "knowledge",
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "supported",
+            "no_answer",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "sources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Sources",
+          "type": "array"
+        },
+        "sop_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sop Id"
+        },
+        "step_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step Index"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "product"
+      ],
+      "title": "KnowledgeResult",
+      "type": "object"
+    },
+    "RuleDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "agent_role": {
+          "const": "rule",
+          "default": "rule",
+          "title": "Agent Role",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "eligible",
+            "blocked",
+            "needs_input",
+            "manual_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "none",
+            "replenishment",
+            "replacement",
+            "refund"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "policy_version": {
+          "default": "competition-after-sales.v1",
+          "title": "Policy Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "action",
+        "reason_codes"
+      ],
+      "title": "RuleDecision",
+      "type": "object"
+    },
+    "AgentResult": {
+      "additionalProperties": false,
+      "properties": {
+        "result_id": {
+          "title": "Result Id",
+          "type": "string"
+        },
+        "version": {
+          "default": 1,
+          "title": "Version",
+          "type": "integer"
+        },
+        "delegation_id": {
+          "title": "Delegation Id",
+          "type": "string"
+        },
+        "attempt_id": {
+          "title": "Attempt Id",
+          "type": "string"
+        },
+        "parent_run_id": {
+          "title": "Parent Run Id",
+          "type": "string"
+        },
+        "input_hash": {
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "input_evidence_version": {
+          "title": "Input Evidence Version",
+          "type": "integer"
+        },
+        "status": {
+          "enum": [
+            "completed",
+            "needs_input",
+            "conflict",
+            "failed",
+            "cancelled"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "result": {
+          "discriminator": {
+            "mapping": {
+              "knowledge": "#/$defs/KnowledgeResult",
+              "order": "#/$defs/OrderResult",
+              "rule": "#/$defs/RuleDecision"
+            },
+            "propertyName": "agent_role"
+          },
+          "oneOf": [
+            {
+              "$ref": "#/$defs/OrderResult"
+            },
+            {
+              "$ref": "#/$defs/KnowledgeResult"
+            },
+            {
+              "$ref": "#/$defs/RuleDecision"
+            }
+          ],
+          "title": "Result"
+        },
+        "tool_run_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Tool Run Refs",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "result_id",
+        "delegation_id",
+        "attempt_id",
+        "parent_run_id",
+        "input_hash",
+        "input_evidence_version",
+        "status",
+        "result"
+      ],
+      "title": "AgentResult",
+      "type": "object"
+    },
+    "ExpertPlan": {
+      "additionalProperties": false,
+      "properties": {
+        "tool_id": {
+          "enum": [
+            "lookup_order",
+            "lookup_logistics",
+            "retrieve_knowledge",
+            "evaluate_case_eligibility",
+            "check_warranty",
+            "validate_dealer"
+          ],
+          "title": "Tool Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool_id"
+      ],
+      "title": "ExpertPlan",
+      "type": "object"
+    },
+    "KnowledgeSelection": {
+      "additionalProperties": false,
+      "properties": {
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 5,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "sop_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sop Id"
+        }
+      },
+      "required": [
+        "source_ids"
+      ],
+      "title": "KnowledgeSelection",
+      "type": "object"
+    },
+    "ResponseState": {
+      "additionalProperties": false,
+      "properties": {
+        "content": {
+          "maxLength": 16000,
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "response_type": {
+          "enum": [
+            "text",
+            "clarification",
+            "troubleshoot_guide",
+            "action_confirm",
+            "escalation"
+          ],
+          "title": "Response Type",
+          "type": "string"
+        },
+        "locale": {
+          "default": "zh-CN",
+          "enum": [
+            "zh-CN",
+            "en"
+          ],
+          "title": "Locale",
+          "type": "string"
+        },
+        "question_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question Id"
+        },
+        "next_action": {
+          "enum": [
+            "none",
+            "reply",
+            "provide_evidence",
+            "follow_step",
+            "review_proposal",
+            "wait_human",
+            "open_source"
+          ],
+          "title": "Next Action",
+          "type": "string"
+        },
+        "next_action_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Next Action Ref"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "claim_evidence_bindings": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Claim Evidence Bindings",
+          "type": "array"
+        },
+        "commitment_level": {
+          "default": "informational",
+          "enum": [
+            "informational",
+            "candidate",
+            "confirmed_fact",
+            "recorded",
+            "externally_verified"
+          ],
+          "title": "Commitment Level",
+          "type": "string"
+        },
+        "action_card_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action Card Ref"
+        },
+        "public_stage": {
+          "enum": [
+            "accepted",
+            "understanding",
+            "confirming_product",
+            "searching_guidance",
+            "checking_order",
+            "checking_policy",
+            "preparing_next_step",
+            "waiting_user",
+            "waiting_human",
+            "finished"
+          ],
+          "title": "Public Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "content",
+        "response_type",
+        "next_action",
+        "public_stage"
+      ],
+      "title": "ResponseState",
+      "type": "object"
+    },
+    "MaterialInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "field": {
+          "enum": [
+            "product",
+            "order_ref",
+            "line_id",
+            "received",
+            "country",
+            "seller",
+            "sn",
+            "address",
+            "purchase_proof",
+            "fault_evidence"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "redacted": {
+          "default": false,
+          "title": "Redacted",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected_version",
+        "field",
+        "value"
+      ],
+      "title": "MaterialInput",
+      "type": "object"
+    },
+    "StepFeedback": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "task_id": {
+          "title": "Task Id",
+          "type": "string"
+        },
+        "step_id": {
+          "title": "Step Id",
+          "type": "string"
+        },
+        "result": {
+          "enum": [
+            "resolved",
+            "not_resolved",
+            "not_tried",
+            "unsafe"
+          ],
+          "title": "Result",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "task_id",
+        "step_id",
+        "result"
+      ],
+      "title": "StepFeedback",
+      "type": "object"
+    },
+    "GrantInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "order_ref": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Order Ref",
+          "type": "string"
+        },
+        "proof_id": {
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "verification_note": {
+          "maxLength": 1000,
+          "minLength": 5,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "order_ref",
+        "proof_id",
+        "verification_note"
+      ],
+      "title": "GrantInput",
+      "type": "object"
+    },
+    "CaseConfirmation": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "proposal_hash": {
+          "title": "Proposal Hash",
+          "type": "string"
+        },
+        "confirmation_token": {
+          "maxLength": 200,
+          "minLength": 20,
+          "title": "Confirmation Token",
+          "type": "string"
+        },
+        "confirmed": {
+          "const": true,
+          "title": "Confirmed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected_version",
+        "proposal_id",
+        "proposal_hash",
+        "confirmation_token",
+        "confirmed"
+      ],
+      "title": "CaseConfirmation",
+      "type": "object"
+    },
+    "ConfirmationChallenge": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "proposal_id": {
+          "title": "Proposal Id",
+          "type": "string"
+        },
+        "proposal_hash": {
+          "title": "Proposal Hash",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "proposal_id",
+        "proposal_hash"
+      ],
+      "title": "ConfirmationChallenge",
+      "type": "object"
+    },
+    "RunControl": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "expected_run_version": {
+          "minimum": 1,
+          "title": "Expected Run Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_version",
+        "run_id",
+        "expected_run_version"
+      ],
+      "title": "RunControl",
+      "type": "object"
+    },
+    "CaseReview": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "case_version": {
+          "minimum": 1,
+          "title": "Case Version",
+          "type": "integer"
+        },
+        "action": {
+          "enum": [
+            "claim",
+            "request_material",
+            "reject",
+            "release"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 2000,
+          "minLength": 5,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "case_id",
+        "case_version",
+        "action",
+        "note"
+      ],
+      "title": "CaseReview",
+      "type": "object"
+    },
+    "SOPStep": {
+      "additionalProperties": false,
+      "properties": {
+        "instruction": {
+          "maxLength": 1500,
+          "minLength": 5,
+          "title": "Instruction",
+          "type": "string"
+        },
+        "expected_observation": {
+          "maxLength": 800,
+          "minLength": 2,
+          "title": "Expected Observation",
+          "type": "string"
+        },
+        "stop_condition": {
+          "maxLength": 800,
+          "minLength": 2,
+          "title": "Stop Condition",
+          "type": "string"
+        },
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        }
+      },
+      "required": [
+        "instruction",
+        "expected_observation",
+        "stop_condition",
+        "source_id"
+      ],
+      "title": "SOPStep",
+      "type": "object"
+    },
+    "SOPPublish": {
+      "additionalProperties": false,
+      "properties": {
+        "product": {
+          "maxLength": 80,
+          "minLength": 4,
+          "title": "Product",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 160,
+          "minLength": 2,
+          "title": "Title",
+          "type": "string"
+        },
+        "symptoms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Symptoms",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "$ref": "#/$defs/SOPStep"
+          },
+          "maxItems": 5,
+          "minItems": 1,
+          "title": "Steps",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "reviewed": {
+          "const": true,
+          "title": "Reviewed",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "product",
+        "title",
+        "symptoms",
+        "steps",
+        "source_ids",
+        "reviewed"
+      ],
+      "title": "SOPPublish",
+      "type": "object"
+    },
+    "PurchaseVerification": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "proof_id": {
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "country": {
+          "maxLength": 20,
+          "minLength": 2,
+          "title": "Country",
+          "type": "string"
+        },
+        "seller_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Seller Name",
+          "type": "string"
+        },
+        "purchase_date": {
+          "title": "Purchase Date",
+          "type": "string"
+        },
+        "warranty_end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warranty End Date"
+        },
+        "policy_source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy Source Id"
+        },
+        "verification_note": {
+          "maxLength": 1000,
+          "minLength": 5,
+          "title": "Verification Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "proof_id",
+        "product",
+        "country",
+        "seller_name",
+        "purchase_date",
+        "verification_note"
+      ],
+      "title": "PurchaseVerification",
+      "type": "object"
+    },
+    "RunView": {
+      "properties": {
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "run_version": {
+          "title": "Run Version",
+          "type": "integer"
+        },
+        "run_attempt_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Run Attempt Id"
+        },
+        "run_status": {
+          "enum": [
+            "pending",
+            "running",
+            "completed",
+            "failed",
+            "cancelled",
+            "superseded"
+          ],
+          "title": "Run Status",
+          "type": "string"
+        },
+        "public_stage": {
+          "enum": [
+            "accepted",
+            "understanding",
+            "confirming_product",
+            "searching_guidance",
+            "checking_order",
+            "checking_policy",
+            "preparing_next_step",
+            "waiting_user",
+            "waiting_human",
+            "finished"
+          ],
+          "title": "Public Stage",
+          "type": "string"
+        }
+      },
+      "required": [
+        "run_id",
+        "run_version",
+        "run_attempt_id",
+        "run_status",
+        "public_stage"
+      ],
+      "title": "RunView",
+      "type": "object"
+    },
+    "TaskView": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "resolution": {
+          "title": "Resolution",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "origin": {
+          "title": "Origin",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "title",
+        "detail",
+        "status",
+        "resolution",
+        "version",
+        "origin"
+      ],
+      "title": "TaskView",
+      "type": "object"
+    },
+    "MessageView": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "role": {
+          "enum": [
+            "buyer",
+            "ai",
+            "human",
+            "system"
+          ],
+          "title": "Role",
+          "type": "string"
+        },
+        "content": {
+          "title": "Content",
+          "type": "string"
+        },
+        "citations": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Citations",
+          "type": "array"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "content",
+        "citations",
+        "created_at"
+      ],
+      "title": "MessageView",
+      "type": "object"
+    },
+    "AttachmentView": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "mime": {
+          "title": "Mime",
+          "type": "string"
+        },
+        "size": {
+          "title": "Size",
+          "type": "integer"
+        },
+        "url": {
+          "title": "Url",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "mime",
+        "size",
+        "url",
+        "created_at"
+      ],
+      "title": "AttachmentView",
+      "type": "object"
+    },
+    "EventView": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "integer"
+        },
+        "kind": {
+          "title": "Kind",
+          "type": "string"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "detail",
+        "created_at"
+      ],
+      "title": "EventView",
+      "type": "object"
+    },
+    "ProposalReview": {
+      "properties": {
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "order_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Order Ref"
+        },
+        "line_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Line Id"
+        },
+        "address_summary": {
+          "title": "Address Summary",
+          "type": "string"
+        },
+        "sn_summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Sn Summary"
+        },
+        "materials": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Materials",
+          "type": "array"
+        },
+        "integration_mode": {
+          "const": "assisted",
+          "title": "Integration Mode",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product",
+        "order_ref",
+        "line_id",
+        "address_summary",
+        "sn_summary",
+        "materials",
+        "integration_mode"
+      ],
+      "title": "ProposalReview",
+      "type": "object"
+    },
+    "ChallengeView": {
+      "properties": {
+        "token": {
+          "title": "Token",
+          "type": "string"
+        },
+        "expires": {
+          "title": "Expires",
+          "type": "string"
+        }
+      },
+      "required": [
+        "token",
+        "expires"
+      ],
+      "title": "ChallengeView",
+      "type": "object"
+    },
+    "ActionOption": {
+      "properties": {
+        "value": {
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "package": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "ActionOption",
+      "type": "object"
+    },
+    "ActionCard": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "field",
+            "step",
+            "proposal"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/ActionOption"
+          },
+          "title": "Options",
+          "type": "array"
+        },
+        "task_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Task Id"
+        },
+        "step_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Step Id"
+        },
+        "instruction": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Instruction"
+        },
+        "expected_observation": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expected Observation"
+        },
+        "stop_condition": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stop Condition"
+        },
+        "hash": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hash"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Summary"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "expires": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Expires"
+        },
+        "review": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProposalReview"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "id",
+        "kind"
+      ],
+      "title": "ActionCard",
+      "type": "object"
+    },
+    "CaseView": {
+      "properties": {
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "case_ref": {
+          "title": "Case Ref",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "integration_mode": {
+          "const": "assisted",
+          "title": "Integration Mode",
+          "type": "string"
+        },
+        "action_type": {
+          "title": "Action Type",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "latest_note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latest Note"
+        }
+      },
+      "required": [
+        "id",
+        "case_ref",
+        "status",
+        "version",
+        "integration_mode",
+        "action_type",
+        "summary"
+      ],
+      "title": "CaseView",
+      "type": "object"
+    },
+    "ServiceSummaryView": {
+      "properties": {
+        "service_ref": {
+          "title": "Service Ref",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "next_action": {
+          "title": "Next Action",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "handoff": {
+          "title": "Handoff",
+          "type": "boolean"
+        },
+        "automation_outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Automation Outcome"
+        },
+        "handoff_status": {
+          "title": "Handoff Status",
+          "type": "string"
+        },
+        "conversation_status": {
+          "title": "Conversation Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "service_ref",
+        "title",
+        "product",
+        "status",
+        "next_action",
+        "version",
+        "created_at",
+        "updated_at",
+        "handoff",
+        "automation_outcome",
+        "handoff_status",
+        "conversation_status"
+      ],
+      "title": "ServiceSummaryView",
+      "type": "object"
+    },
+    "ServiceView": {
+      "properties": {
+        "service_ref": {
+          "title": "Service Ref",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "next_action": {
+          "title": "Next Action",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "handoff": {
+          "title": "Handoff",
+          "type": "boolean"
+        },
+        "automation_outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Automation Outcome"
+        },
+        "handoff_status": {
+          "title": "Handoff Status",
+          "type": "string"
+        },
+        "conversation_status": {
+          "title": "Conversation Status",
+          "type": "string"
+        },
+        "messages": {
+          "items": {
+            "$ref": "#/$defs/MessageView"
+          },
+          "title": "Messages",
+          "type": "array"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/TaskView"
+          },
+          "title": "Tasks",
+          "type": "array"
+        },
+        "attachments": {
+          "items": {
+            "$ref": "#/$defs/AttachmentView"
+          },
+          "title": "Attachments",
+          "type": "array"
+        },
+        "events": {
+          "items": {
+            "$ref": "#/$defs/EventView"
+          },
+          "title": "Events",
+          "type": "array"
+        },
+        "rating": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Rating"
+        },
+        "can_reply": {
+          "title": "Can Reply",
+          "type": "boolean"
+        },
+        "run": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/RunView"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "action_card": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ActionCard"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cases": {
+          "items": {
+            "$ref": "#/$defs/CaseView"
+          },
+          "title": "Cases",
+          "type": "array"
+        },
+        "case_status": {
+          "title": "Case Status",
+          "type": "string"
+        },
+        "approval_status": {
+          "title": "Approval Status",
+          "type": "string"
+        },
+        "staff": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Staff"
+        }
+      },
+      "required": [
+        "service_ref",
+        "title",
+        "product",
+        "status",
+        "next_action",
+        "version",
+        "created_at",
+        "updated_at",
+        "handoff",
+        "automation_outcome",
+        "handoff_status",
+        "conversation_status",
+        "messages",
+        "tasks",
+        "attachments",
+        "events",
+        "rating",
+        "can_reply",
+        "run",
+        "action_card",
+        "cases",
+        "case_status",
+        "approval_status"
+      ],
+      "title": "ServiceView",
+      "type": "object"
+    },
+    "ChangePayload": {
+      "properties": {
+        "state_version": {
+          "title": "State Version",
+          "type": "integer"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "run_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Id"
+        },
+        "run_version": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Version"
+        },
+        "run_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Run Status"
+        },
+        "public_stage": {
+          "anyOf": [
+            {
+              "enum": [
+                "accepted",
+                "understanding",
+                "confirming_product",
+                "searching_guidance",
+                "checking_order",
+                "checking_policy",
+                "preparing_next_step",
+                "waiting_user",
+                "waiting_human",
+                "finished"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Public Stage"
+        }
+      },
+      "required": [
+        "state_version",
+        "description"
+      ],
+      "title": "ChangePayload",
+      "type": "object"
+    },
+    "EventEnvelope": {
+      "properties": {
+        "schema_version": {
+          "const": "1.0",
+          "default": "1.0",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "event_id": {
+          "title": "Event Id",
+          "type": "integer"
+        },
+        "session_ref": {
+          "title": "Session Ref",
+          "type": "string"
+        },
+        "event_type": {
+          "title": "Event Type",
+          "type": "string"
+        },
+        "audience": {
+          "enum": [
+            "buyer",
+            "staff"
+          ],
+          "title": "Audience",
+          "type": "string"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "payload": {
+          "$ref": "#/$defs/ChangePayload"
+        }
+      },
+      "required": [
+        "event_id",
+        "session_ref",
+        "event_type",
+        "audience",
+        "created_at",
+        "payload"
+      ],
+      "title": "EventEnvelope",
+      "type": "object"
+    },
+    "Problem": {
+      "properties": {
+        "type": {
+          "default": "about:blank",
+          "title": "Type",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "integer"
+        },
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "instance": {
+          "title": "Instance",
+          "type": "string"
+        },
+        "code": {
+          "title": "Code",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "status",
+        "detail",
+        "instance",
+        "code"
+      ],
+      "title": "Problem",
+      "type": "object"
+    }
+  },
+  "title": "AgentContract",
+  "type": "object"
+}

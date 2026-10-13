@@ -2,41 +2,43 @@
 
 ## 摘要
 
-- 有效产品：241
+- 有效产品：242
 - 分类节点：41
-- 去重资源：5456
-- 已抓取文章页：3640
-- 非空文章正文：3639
-- 官网空正文：1
+- 去重资源：5522
+- 已抓取文章页：3706
+- 非空文章正文：3704
+- 官网空正文：2
 
 ## 官网空正文记录
 
 - `article-7d86b48acdec123e6c4b`：[What should I do if my 3-in-1 E20 robot vacuum stops working after leaving the base station?](https://service.eufy.com/article-description/What-should-I-do-if-my-3-in-1-E20-robot-vacuum-stops-working-after-leaving-the-base-station)
+- `article-f6a188f578fdbf2350e0`：[Is Anker eufy SoloCam E50 compatible with the eufy solar panel?](https://service.eufy.com/article-description/Is-Anker-eufy-SoloCam-E50-compatible-with-the-eufy-solar-panel)
 
 
 ## 产品字段覆盖
 
 | 字段 | 有值 | 缺失 | 覆盖率 |
 | --- | ---: | ---: | ---: |
-| `product_id` | 241 | 0 | 100.00% |
-| `product_name` | 241 | 0 | 100.00% |
-| `model_number` | 241 | 0 | 100.00% |
-| `brand` | 241 | 0 | 100.00% |
-| `first_category` | 241 | 0 | 100.00% |
-| `second_category` | 114 | 127 | 47.30% |
-| `category_path` | 241 | 0 | 100.00% |
-| `source_product_url` | 241 | 0 | 100.00% |
-| `detail_page_url` | 241 | 0 | 100.00% |
-| `images` | 241 | 0 | 100.00% |
-| `specifications` | 49 | 192 | 20.33% |
-| `description` | 0 | 241 | 0.00% |
-| `sn_instructions` | 0 | 241 | 0.00% |
-| `box_contents` | 0 | 241 | 0.00% |
-| `accessory_compatibility` | 0 | 241 | 0.00% |
-| `product_warranty_rules` | 0 | 241 | 0.00% |
-| `downloads` | 236 | 5 | 97.93% |
-| `articles` | 232 | 9 | 96.27% |
-| `videos` | 180 | 61 | 74.69% |
+| `product_id` | 242 | 0 | 100.00% |
+| `product_name` | 242 | 0 | 100.00% |
+| `model_number` | 242 | 0 | 100.00% |
+| `brand` | 242 | 0 | 100.00% |
+| `first_category` | 242 | 0 | 100.00% |
+| `second_category` | 115 | 127 | 47.52% |
+| `category_path` | 242 | 0 | 100.00% |
+| `source_product_url` | 242 | 0 | 100.00% |
+| `detail_page_url` | 242 | 0 | 100.00% |
+| `image_source_urls` | 242 | 0 | 100.00% |
+| `images` | 240 | 2 | 99.17% |
+| `specifications` | 49 | 193 | 20.25% |
+| `description` | 0 | 242 | 0.00% |
+| `sn_instructions` | 0 | 242 | 0.00% |
+| `box_contents` | 0 | 242 | 0.00% |
+| `accessory_compatibility` | 0 | 242 | 0.00% |
+| `product_warranty_rules` | 0 | 242 | 0.00% |
+| `downloads` | 238 | 4 | 98.35% |
+| `articles` | 234 | 8 | 96.69% |
+| `videos` | 180 | 62 | 74.38% |
 
 ## 知识类型
 
@@ -45,19 +47,19 @@
 
 | 知识类型 | 资源数 |
 | --- | ---: |
-| `app_guide` | 774 |
+| `app_guide` | 778 |
 | `compliance` | 229 |
 | `error_code` | 88 |
-| `faq` | 51 |
+| `faq` | 109 |
 | `maintenance` | 59 |
-| `manual` | 765 |
-| `other_document` | 241 |
+| `manual` | 771 |
+| `other_document` | 243 |
 | `policy` | 25 |
 | `product_info` | 636 |
 | `quick_start` | 215 |
-| `setup_guide` | 737 |
+| `setup_guide` | 741 |
 | `troubleshooting` | 1278 |
-| `video` | 358 |
+| `video` | 350 |
 
 ## 一级品类
 
@@ -66,7 +68,7 @@
 | Accessories | 1 |
 | Alarm System | 7 |
 | Baby Monitor | 9 |
-| Battery Camera | 36 |
+| Battery Camera | 37 |
 | Bottle Washer | 2 |
 | Brilliant Lights | 7 |
 | HomeVac | 9 |

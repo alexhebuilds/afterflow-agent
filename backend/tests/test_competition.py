@@ -1,0 +1,215 @@
+import hashlib
+import json
+
+from fastapi.testclient import TestClient
+from sqlalchemy import func, select
+from test_api import identify, post
+
+from app.competition import import_dataset, normalize_dealer_name
+from app.db import (
+    AuthorizedDealer,
+    Chunk,
+    Document,
+    SandboxOrder,
+    SandboxOrderLine,
+    SessionLocal,
+)
+from app.knowledge import retrieve
+from app.main import app
+
+
+def test_normalize_dealer_name_preserves_unicode_letters() -> None:
+    assert (
+        normalize_dealer_name("شركة حلول نون للتسويق الإلكتروني")
+        == "شركة حلول نون للتسويق الإلكتروني"
+    )
+    assert normalize_dealer_name("Media Markt TV-HiFi-Elektro") == "media markt tv hifi elektro"
+
+
+def write_dataset(folder):
+    source_sha = "a" * 64
+    assets = {
+        "tickets.jsonl": [],
+        "orders.jsonl": [
+            {
+                "order_ref": "Anker001",
+                "source_rows": [2, 3],
+                "shipping_address": "Virtual address",
+                "data_classification": "synthetic_business_fixture",
+                "line_items": [
+                    {
+                        "line_id": "Anker001-r2",
+                        "source_row": 2,
+                        "source_number": "1",
+                        "sku": "T2080",
+                        "product_description": "Robot",
+                        "quantity": "1",
+                        "purchase_date": "2026-01-01",
+                        "warranty_end_date": "2027-01-01",
+                        "order_status": "shipped",
+                        "carrier": "carrier",
+                        "tracking_number": "tracking-1",
+                        "tracking_status": "delivered",
+                        "shipped_at": "2026-01-02",
+                        "amount": "100",
+                    },
+                    {
+                        "line_id": "Anker001-r3",
+                        "source_row": 3,
+                        "source_number": "2",
+                        "sku": "KIT-1",
+                        "product_description": "Kit",
+                        "quantity": "1",
+                        "purchase_date": None,
+                        "warranty_end_date": "2027-01-01",
+                        "order_status": "shipped",
+                        "carrier": None,
+                        "tracking_number": None,
+                        "tracking_status": None,
+                        "shipped_at": "2026-01-03",
+                        "amount": "20",
+                    },
+                ],
+            }
+        ],
+        "knowledge.jsonl": [
+            {
+                "knowledge_id": "knowledge-visible",
+                "source_sheet": "eufy Robovacs Q&A",
+                "source_row": 2,
+                "title": "Visible filter guidance",
+                "content": "Wait until the filter is fully dry.",
+                "product_numbers": ["T2080"],
+                "runtime_eligible": True,
+            },
+            {
+                "knowledge_id": "knowledge-invisible",
+                "source_sheet": "eufy Breast Pump Q&A",
+                "source_row": 2,
+                "title": "Invisible internal guidance",
+                "content": "Internal content must not be indexed.",
+                "product_numbers": ["T8D04"],
+                "runtime_eligible": False,
+            },
+        ],
+        "dealers.jsonl": [
+            {
+                "dealer_id": "dealer-us-best-buy",
+                "country": "US",
+                "canonical_name": "Best Buy",
+                "casefold_name": "best buy",
+                "normalized_name": "best buy",
+                "aliases": [],
+                "source_rows": [2],
+                "match_policy": "country_exact_then_casefold_name",
+            }
+        ],
+    }
+    files = []
+    for name, records in assets.items():
+        path = folder / name
+        payload = "".join(
+            json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n" for record in records
+        )
+        path.write_text(payload, encoding="utf-8")
+        files.append(
+            {
+                "path": name,
+                "records": len(records),
+                "bytes": len(payload.encode()),
+                "sha256": hashlib.sha256(payload.encode()).hexdigest(),
+            }
+        )
+    manifest = {
+        "schema_version": 1,
+        "source": {"sha256": source_sha},
+        "counts": {
+            "orders": 1,
+            "order_lines": 2,
+            "knowledge": 2,
+            "runtime_knowledge": 1,
+            "dealers": 1,
+        },
+        "files": files,
+    }
+    (folder / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+
+
+def test_import_and_read_only_integration_boundaries(client, tmp_path):
+    write_dataset(tmp_path)
+    with SessionLocal.begin() as db:
+        report = import_dataset(db, tmp_path)
+    assert report == {
+        "source_sha256": "a" * 64,
+        "orders": 1,
+        "order_lines": 2,
+        "dealers": 1,
+        "knowledge_indexed": 1,
+        "knowledge_excluded": 1,
+        "tickets_imported": 0,
+        "attachments_imported": 0,
+        "mode": "read_only_competition_sandbox",
+    }
+
+    with SessionLocal() as db:
+        assert db.scalar(select(func.count()).select_from(SandboxOrder)) == 1
+        assert db.scalar(select(func.count()).select_from(SandboxOrderLine)) == 2
+        assert db.scalar(select(func.count()).select_from(AuthorizedDealer)) == 1
+        assert db.scalar(select(func.count()).select_from(Document)) == 1
+        assert db.scalar(select(func.count()).select_from(Chunk)) == 1
+        assert db.get(Document, "knowledge-invisible") is None
+        passages = retrieve(db, "filter fully dry", product="eufy S1 Pro T2080")
+        assert passages[0]["id"] == "knowledge-visible:1"
+        assert retrieve(db, "filter fully dry", product="Breast Pump S1 Pro T8D04") == []
+
+    identify(client, "buyer")
+    assert client.get("/api/integrations/orders?order_ref=Anker001").status_code == 403
+    service = post(
+        client,
+        "/api/services",
+        {
+            "content": "The S1 Pro breast pump will not reconnect",
+            "product": "eufy S1 Pro Breast Pump · T8D04",
+        },
+    )
+    assert service.status_code == 201
+    assert service.json()["product"] == "eufy S1 Pro Breast Pump · T8D04"
+
+    staff = TestClient(app)
+    identify(staff, "seller")
+    health = staff.get("/api/health").json()
+    assert health["capabilities"]["orders"] is True
+    assert health["capabilities"]["orders_mode"] == "sandbox"
+
+    response = staff.get("/api/integrations/orders?order_ref=Anker001")
+    assert response.status_code == 200
+    result = response.json()
+    assert result["mode"] == "sandbox"
+    assert result["order"]["shipping_address"] == "Virtual address"
+    assert len(result["order"]["line_items"]) == 2
+    assert result["can_execute_business_action"] is False
+
+    exact = staff.get(
+        "/api/integrations/dealers",
+        params={"country": "us", "seller_name": "best buy"},
+    ).json()
+    assert exact["status"] == "authorized"
+    candidate = staff.get(
+        "/api/integrations/dealers",
+        params={"country": "US", "seller_name": "Best Bu"},
+    ).json()
+    assert candidate["status"] == "ambiguous"
+    assert candidate["dealer"] is None
+
+
+def test_import_rejects_modified_normalized_asset(tmp_path):
+    write_dataset(tmp_path)
+    with (tmp_path / "dealers.jsonl").open("a", encoding="utf-8") as handle:
+        handle.write("{}\n")
+    with SessionLocal.begin() as db:
+        try:
+            import_dataset(db, tmp_path)
+        except ValueError as exc:
+            assert "SHA-256 mismatch" in str(exc)
+        else:
+            raise AssertionError("Modified normalized asset was accepted")

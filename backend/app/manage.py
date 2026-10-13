@@ -12,6 +12,7 @@ from pypdf import PdfReader
 from sqlalchemy import delete, select
 
 from app.auth import hash_password
+from app.competition import import_dataset
 from app.config import get_settings
 from app.db import Chunk, Document, SessionLocal, User
 
@@ -45,8 +46,11 @@ def ingest(catalog_only: bool = False) -> None:
                         url=url,
                         kind=kind,
                         language=item.get("manual_language", item.get("language", "")),
+                        product_numbers=["T2080"],
                     )
                     db.add(old)
+                elif "T2080" not in old.product_numbers:
+                    old.product_numbers = [*old.product_numbers, "T2080"]
     if catalog_only:
         print("官方资料目录已导入")
         return
@@ -100,6 +104,15 @@ def ingest(catalog_only: bool = False) -> None:
         )
 
 
+def import_competition(path_value: str | None = None) -> None:
+    path = Path(path_value or get_settings().competition_data_dir)
+    if not path.is_absolute():
+        path = ROOT / path
+    with SessionLocal.begin() as db:
+        report = import_dataset(db, path)
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -107,9 +120,13 @@ def main() -> None:
     staff.add_argument("--email", required=True)
     staff.add_argument("--name", required=True)
     sub.add_parser("ingest").add_argument("--catalog-only", action="store_true")
+    competition = sub.add_parser("import-competition")
+    competition.add_argument("--path")
     args = parser.parse_args()
     if args.command == "ingest":
         ingest(args.catalog_only)
+    elif args.command == "import-competition":
+        import_competition(args.path)
     else:
         password = getpass.getpass("工作人员密码（至少 10 位）: ")
         if len(password) < 10 or password != getpass.getpass("再次输入密码: "):

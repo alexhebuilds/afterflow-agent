@@ -44,10 +44,15 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
             if mode == "lease_reclaimed":
                 with SessionLocal.begin() as db:
                     db.scalar(select(Job)).lease_until = now() + timedelta(seconds=240)
-            answer = {
-                "answer": "等待滤网完全干燥后再安装。",
-                "source_ids": ["invented" if mode == "bad_citation" else "official-manual:1"],
-            }
+            prompt = received[-1]["messages"][0]["content"]
+            if '"intents"' in prompt:
+                answer = {"intents": [{"intent": "usage"}], "symptom": "清洁滤网"}
+            elif '"tool_id"' in prompt:
+                answer = {"tool_id": "retrieve_knowledge"}
+            else:
+                answer = {
+                    "source_ids": ["invented" if mode == "bad_citation" else "official-manual:1"],
+                }
             body = json.dumps({"choices": [{"message": {"content": json.dumps(answer)}}]}).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
@@ -61,13 +66,13 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
     monkeypatch.setattr(settings, "llm_base_url", f"http://127.0.0.1:{server.server_port}/v1")
     try:
         identify(client)
-        service = create(client, "清洁滤网以后怎么处理？")
+        service = create(client, "T2080 清洁滤网以后怎么处理？")
         assert asyncio.run(run_one())
         actual = client.get(f"/api/services/{service['service_ref']}").json()
         assert received[0]["model"] == "local-protocol-test"
-        assert "official-manual:1" in received[0]["messages"][0]["content"]
-        assert received[0]["messages"][-1]["content"] == "清洁滤网以后怎么处理？"
+        assert "T2080 清洁滤网以后怎么处理？" in received[0]["messages"][-1]["content"]
         if mode == "answer":
+            assert len(received) == 3
             assert actual["messages"][-1]["role"] == "ai"
             assert actual["messages"][-1]["citations"][0]["id"] == "official-manual:1"
         elif mode == "bad_citation":
@@ -134,6 +139,8 @@ def backend_process(tmp_path):
 def test_process_restart_restores_identity_service_messages_and_sse_cursor(client, tmp_path):
     identify(client)
     service = create(client)
+    asyncio.run(run_one())
+    service = client.get(f"/api/services/{service['service_ref']}").json()
     ref = service["service_ref"]
     cursor = max(e["id"] for e in service["events"])
     for _restart in range(2):
@@ -149,6 +156,8 @@ def test_process_restart_restores_identity_service_messages_and_sse_cursor(clien
             )
             assert response.status_code == 200
             service = response.json()
+            asyncio.run(run_one())
+            service = client.get(f"/api/services/{ref}").json()
             with http.stream(
                 "GET",
                 f"/api/services/{ref}/events",
@@ -163,3 +172,32 @@ def test_process_restart_restores_identity_service_messages_and_sse_cursor(clien
                         break
                 else:
                     pytest.fail("No persisted event replayed")
+
+
+def test_background_graph_and_rapid_messages_keep_http_responsive(client, tmp_path):
+    identify(client)
+    with backend_process(tmp_path) as http:
+        http.cookies.update(dict(client.cookies.items()))
+        http.headers["X-CSRF-Token"] = client.headers["X-CSRF-Token"]
+        for index in range(8):
+            response = post(
+                http,
+                "/api/services",
+                {
+                    "content": "T8D04 无法重新连接",
+                    "product": "eufy S1 Pro Breast Pump · T8D04",
+                },
+            )
+            assert response.status_code == 201
+            service = response.json()
+            response = post(
+                http,
+                f"/api/services/{service['service_ref']}/messages",
+                {
+                    "content": f"已尝试重新连接 {index}",
+                    "expected_version": service["version"],
+                },
+            )
+            # A stage-version race is a bounded conflict, never a stalled request.
+            assert response.status_code in {200, 409}
+            assert http.get("/api/health").status_code == 200

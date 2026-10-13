@@ -1,20 +1,20 @@
 {
   "schema_version": 1,
-  "collected_at_utc": "2026-09-25T16:53:38.014299+00:00",
+  "collected_at_utc": "2026-10-12T13:15:25.396467+00:00",
   "catalog_source": {
     "canonical_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
-    "requested_url": "/tmp/eufy-service-full.html",
-    "resolved_url": "file:///private/tmp/eufy-service-full.html",
-    "source_sha256": "20a7306d53cee03e32d7d7a06c276401509fa0a99bd91c1df46b660da9314c9e",
-    "next_build_id": "1TbHg4N090egnLY4INjAp",
+    "requested_url": "https://service.eufy.com/?ref=navimenu_9_1_copy",
+    "resolved_url": "https://service.eufy.com/?ref=navimenu_9_1_copy",
+    "source_sha256": "57d19319a4aa7660443b8b768430246ae544e598a4b606c39ced6ebd75d71e50",
+    "next_build_id": "umQ59aWVN0mTnxvMFteZf",
     "locale": "us"
   },
   "target_detail_source": {
     "canonical_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
-    "requested_url": "/tmp/eufy-detail-e9ab4f78.html",
-    "resolved_url": "file:///private/tmp/eufy-detail-e9ab4f78.html",
-    "source_sha256": "b5d5f02720f263baa6afc8c4d7cf9906d508f3ad86dba43c04e07b49dee1f341",
-    "next_build_id": "1TbHg4N090egnLY4INjAp",
+    "requested_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
+    "resolved_url": "https://service.eufy.com/product-description/a085g00000GjKGLAA3",
+    "source_sha256": "5f8e7011109a41269b421a02d3a1a22e5f9ac6438337eafac911bf64e912f4fd",
+    "next_build_id": "umQ59aWVN0mTnxvMFteZf",
     "counts": {
       "downloads": 21,
       "notices": 0,
@@ -23,32 +23,17 @@
       "parameters": 0
     }
   },
-  "target_image": {
-    "path": "s1_pro.jpg",
-    "source_url": "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g00000NKbN8&operationContext=CHATTER&contentId=05T5g00001JFw2E",
-    "content_type": "image/jpeg",
-    "sha256": "1a92f71a580ed90d71fc3a6673def1656a730e731f104e93b598271ecc2ebf47"
-  },
+  "target_image": null,
   "generated_files": [
     {
       "path": "products.json",
-      "bytes": 193333,
-      "sha256": "6ace7cfad39f64075a4b5488e4a4e2b6cd8f69365810f9a1615d7df6bcb160f4"
-    },
-    {
-      "path": "products.csv",
-      "bytes": 103320,
-      "sha256": "89e1c8dd21535df84b490ae54285f8ddcaebccf5b25fe156e619951f8091dc1a"
+      "bytes": 194101,
+      "sha256": "f6939c23907c0e3fe7982ce8331dd784c573653c3c7c625493d23e65b846a9b8"
     },
     {
       "path": "s1_pro.json",
-      "bytes": 131244,
-      "sha256": "73f0abe91645df4c564a03058cd79595b0074ec471008ad1022d3eed7c69c67c"
-    },
-    {
-      "path": "s1_pro.jpg",
-      "bytes": 1197812,
-      "sha256": "1a92f71a580ed90d71fc3a6673def1656a730e731f104e93b598271ecc2ebf47"
+      "bytes": 131380,
+      "sha256": "9c41bdb772a72a4d3d981c051b2b0c3438ee6b8322c161ea26ad27c583f596a2"
     }
   ]
 }

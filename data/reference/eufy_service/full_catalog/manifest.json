@@ -1,12 +1,14 @@
 {
   "schema_version": 2,
-  "collected_at_utc": "2026-09-27T12:33:27.929117+00:00",
+  "collected_at_utc": "2026-10-12T15:41:42.345903+00:00",
   "crawl_config": {
-    "workers": 10,
-    "request_interval_seconds": 0.12,
+    "workers": 4,
+    "request_interval_seconds": 0.2,
     "resume": true,
+    "retain_source_cache": false,
     "max_products": null,
-    "include_article_content": true,
+    "include_product_images": true,
+    "include_article_content": false,
     "article_scope": "linked",
     "max_articles": null
   },
@@ -15,55 +17,59 @@
       "requested_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
       "resolved_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
       "content_type": "text/html",
-      "source_sha256": "1076d39b25c7c85bb8c7dd2f234f74209e439dd118d2876c116a88d04118cca6",
-      "next_build_id": "1TbHg4N090egnLY4INjAp"
+      "source_sha256": "5c3c7432fba47f6351c659b105e8a9d4984271c6070a90ccda00097770b8967f",
+      "next_build_id": "umQ59aWVN0mTnxvMFteZf"
     },
     "product_sitemap": {
       "requested_url": "https://service.eufy.com/server-sitemap-index-product.xml",
       "resolved_url": "https://service.eufy.com/server-sitemap-index-product.xml",
       "content_type": "text/xml",
-      "source_sha256": "ad835d70aea8bad247ff153c031c22a932d6df111f4fa8f4a6397fb2386354c5"
+      "source_sha256": "7f41d8b45118b2908aad712f2c1189dd62ebefba8cfe089a123d4a57a1caa219"
     },
     "article_sitemap": null
   },
   "counts": {
     "top_level_categories": 24,
     "category_nodes": 41,
-    "catalog_products": 241,
-    "requested_product_details": 241,
-    "successful_product_details": 241,
+    "catalog_products": 242,
+    "requested_product_details": 242,
+    "successful_product_details": 242,
     "failed_product_details": 0,
-    "sitemap_product_urls": 261,
+    "requested_product_images": 247,
+    "product_images": 245,
+    "products_with_images": 240,
+    "failed_product_images": 2,
+    "sitemap_product_urls": 262,
     "stale_sitemap_product_urls": 20,
     "catalog_ids_missing_from_sitemap": 0,
-    "unique_resources": 5456,
-    "downloads": 1458,
-    "articles": 3640,
-    "videos": 358,
-    "product_resource_links": 22569,
-    "article_bodies": 3639,
-    "article_pages": 3640,
-    "empty_article_bodies": 1,
+    "unique_resources": 5522,
+    "downloads": 1466,
+    "articles": 3706,
+    "videos": 350,
+    "product_resource_links": 22660,
+    "article_pages": 3706,
+    "article_bodies": 3704,
+    "empty_article_bodies": 2,
     "failed_article_pages": 0,
     "knowledge_type_counts": {
-      "app_guide": 774,
+      "app_guide": 778,
       "compliance": 229,
       "error_code": 88,
-      "faq": 51,
+      "faq": 109,
       "maintenance": 59,
-      "manual": 765,
-      "other_document": 241,
+      "manual": 771,
+      "other_document": 243,
       "policy": 25,
       "product_info": 636,
       "quick_start": 215,
-      "setup_guide": 737,
+      "setup_guide": 741,
       "troubleshooting": 1278,
-      "video": 358
+      "video": 350
     }
   },
   "limitations": [
     "Product descriptions, serial-number instructions, box contents, accessory compatibility and per-model warranty rules are not exposed by the current public product payload.",
-    "Media binaries and PDF files are referenced by official URLs but are not downloaded by this crawler.",
+    "Official product images are stored and checksummed. PDF and video binaries remain referenced by official URLs and are not downloaded.",
     "Sitemap-only product URLs are audited but excluded from active profiles when the catalog no longer lists them."
   ],
   "postprocessing": {
@@ -72,6 +78,6 @@
       "source_metadata",
       "inferred"
     ],
-    "cache_inventory_algorithm": "sha256"
+    "source_cache_retained": false
   }
 }

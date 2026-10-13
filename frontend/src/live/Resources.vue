@@ -1,55 +1,260 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
-import { ArrowRight, ArrowUpRight, BookOpen, Search, ShieldCheck } from '@lucide/vue'
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  Circle,
+  FileText,
+  Headphones,
+  ImageOff,
+  MessageSquarePlus,
+  Package,
+  PackageCheck,
+  Search,
+  ShieldCheck,
+} from '@lucide/vue'
 import { api, usePortal } from './store'
-import type { Document, Passage } from './types'
+import type {
+  Document,
+  Passage,
+  ProductDetail,
+  ProductList,
+  ProductSummary,
+} from './types'
+
 const route = useRoute()
 const portal = usePortal()
 const query = ref('')
 const documents = ref<Document[]>([])
 const passages = ref<Passage[]>([])
+const products = ref<ProductSummary[]>([])
+const product = ref<ProductDetail>()
+const productTotal = ref(0)
+const productOffset = ref(0)
+const failedImages = ref<string[]>([])
 const busy = ref(false)
 const error = ref('')
 const language = ref('all')
 const kind = ref('')
 const section = computed(() => route.path.split('/')[2] ?? 'search')
-const filtered = computed(() => documents.value.filter(d => language.value === 'all' || d.language.startsWith(language.value)))
+const productIdentifier = computed(() =>
+  typeof route.params.product_id === 'string' ? route.params.product_id : '',
+)
+const visibleDocuments = computed(() => documents.value.filter(document =>
+  document.kind !== 'video'
+  && (language.value === 'all' || document.language.startsWith(language.value))))
+const manuals = computed(() => visibleDocuments.value.filter(document => document.kind === 'manual'))
+const articles = computed(() => visibleDocuments.value.filter(document => document.kind !== 'manual'))
+const displayDocuments = computed(() => visibleDocuments.value.slice(0, productIdentifier.value ? 8 : 10))
+const catalogPage = computed(() => Math.floor(productOffset.value / 24) + 1)
+const catalogPages = computed(() => Math.max(1, Math.ceil(productTotal.value / 24)))
+const typeLabel = (value: string) => ({ manual: '说明书', article: '支持文章' })[value] ?? '官方资料'
+const categoryLabel = (item: ProductSummary) =>
+  item.second_category || item.first_category || '产品支持'
+const imageAvailable = (item: ProductSummary) =>
+  Boolean(item.image_url && !failedImages.value.includes(item.product_id))
+const markImageUnavailable = (item: ProductSummary) => {
+  if (!failedImages.value.includes(item.product_id)) {
+    failedImages.value = [...failedImages.value, item.product_id]
+  }
+}
+const productIssue = computed(() => {
+  if (!product.value) return '我的设备遇到了问题'
+  const model = product.value.model_number ? ` ${product.value.model_number}` : ''
+  return `我的 ${product.value.product_name}${model} 遇到了问题`
+})
+
 let generation = 0
 async function search() {
-  const current = ++generation; busy.value = true; error.value = ''
+  const current = ++generation
+  busy.value = true
+  error.value = ''
   try {
-    const data = await api<{ documents: Document[]; passages: Passage[] }>(`/resources?q=${encodeURIComponent(query.value)}&kind=${encodeURIComponent(kind.value)}`)
+    if (!['search', 'manuals', 'products'].includes(section.value)) return
+    if (section.value === 'products' && productIdentifier.value) {
+      const data = await api<ProductDetail>(
+        `/products/${encodeURIComponent(productIdentifier.value)}`,
+      )
+      if (current !== generation) return
+      product.value = data
+      products.value = [data]
+      documents.value = data.resources
+      passages.value = []
+      return
+    }
+
+    const productRequest = section.value === 'manuals'
+      ? Promise.resolve<ProductList>({ products: [], total: 0, offset: 0, limit: 0 })
+      : api<ProductList>(
+          `/products?q=${encodeURIComponent(query.value)}&offset=${section.value === 'products' ? productOffset.value : 0}&limit=${section.value === 'products' ? 24 : 6}`,
+        )
+    const resourceRequest = section.value === 'products'
+      ? Promise.resolve<{ documents: Document[]; passages: Passage[] }>({ documents: [], passages: [] })
+      : api<{ documents: Document[]; passages: Passage[] }>(
+          `/resources?q=${encodeURIComponent(query.value)}&kind=${encodeURIComponent(kind.value)}`,
+        )
+    const [productData, resourceData] = await Promise.all([productRequest, resourceRequest])
     if (current !== generation) return
-    documents.value = data.documents; passages.value = data.passages
-  } catch (e) { error.value = (e as Error).message }
-  finally { if (current === generation) busy.value = false }
+    product.value = undefined
+    products.value = productData.products
+    productTotal.value = productData.total
+    documents.value = resourceData.documents
+    passages.value = resourceData.passages
+  } catch (e) {
+    error.value = (e as Error).message
+  } finally {
+    if (current === generation) busy.value = false
+  }
 }
-watch(() => route.path, () => { query.value = ''; kind.value = section.value === 'manuals' ? 'manual' : ''; void search() }, { immediate: true })
+
+async function submitSearch() {
+  productOffset.value = 0
+  await search()
+}
+
+async function changeCatalogPage(direction: -1 | 1) {
+  const next = productOffset.value + direction * 24
+  if (next < 0 || next >= productTotal.value) return
+  productOffset.value = next
+  await search()
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+
+watch(
+  () => [route.path, route.params.product_id, route.query.q],
+  () => {
+    query.value = typeof route.query.q === 'string' ? route.query.q.slice(0, 500) : ''
+    kind.value = section.value === 'manuals' ? 'manual' : ''
+    productOffset.value = 0
+    void search()
+  },
+  { immediate: true },
+)
 </script>
+
 <template>
-  <div class="page resources-page">
-    <nav class="subnav" aria-label="自助服务导航"><RouterLink to="/support/search">支持搜索</RouterLink><RouterLink to="/support/products">产品支持</RouterLink><RouterLink to="/support/manuals">说明书</RouterLink><RouterLink to="/support/orders">订单与质保</RouterLink><RouterLink to="/support/contact">联系支持</RouterLink></nav>
+  <div class="page resources-page" :class="`resource-page-${section}`">
     <template v-if="section === 'orders'">
-      <div class="resource-title"><div class="eyebrow">ORDER & WARRANTY</div><h1>订单与质保</h1><p>核实购买信息后，才能判断对应的售后服务资格。</p></div>
-      <div class="panel unavailable"><ShieldCheck :size="34" :stroke-width="1.4" /><h2>订单查询暂不可用</h2><p>当前尚未接入商家的订单与质保系统，无法验证订单归属、查询物流或确认质保资格。</p><p>你可以在服务中上传购买凭证，由工作人员进一步核实。</p><RouterLink :to="portal.identity?.role === 'visitor' ? '/login' : '/'" class="button primary">{{ portal.identity?.role === 'visitor' ? '登录买家账号' : '发起服务并补充凭证' }}<ArrowRight :size="16" /></RouterLink><a class="text-link" href="https://service.eufy.com/" target="_blank" rel="noopener noreferrer">前往 eufy 官方支持 <ArrowUpRight :size="16" /></a></div>
+      <div class="resource-breadcrumb"><RouterLink to="/support/products/t2080">S1 Pro 产品支持</RouterLink><span>/</span><span>订单与质保</span></div>
+      <div class="order-page-heading"><div><h1>订单与质保核验</h1><p>先验证订单归属，再查看购买渠道、质保状态与可办理路径。</p></div><span class="badge waiting_human"><Circle :size="10" /> 尚未验证归属</span></div>
+      <div class="order-page-grid">
+        <section class="panel order-verification">
+          <div class="order-icon"><PackageCheck :size="25" /></div>
+          <h2>在同一项服务中完成核验</h2>
+          <p>订单详情不会在授权前展示。发起服务后上传脱敏购买凭证，工作人员核实归属，再由系统继续判断下一步。</p>
+          <ol>
+            <li><span>1</span><div><strong>建立服务</strong><small>保留问题描述和产品型号</small></div></li>
+            <li><span>2</span><div><strong>提交脱敏凭证</strong><small>订单号、邮箱或购买截图均可</small></div></li>
+            <li><span>3</span><div><strong>核验后继续办理</strong><small>结果和授权范围会写入服务轨迹</small></div></li>
+          </ol>
+          <p v-if="portal.capabilities?.orders_mode === 'sandbox'" class="inline-note">当前连接隔离订单数据，仅用于验证查询、授权和状态流转；不代表品牌生产订单系统。</p>
+          <RouterLink :to="{ path: '/support/start', query: { issue: '请帮我核验 S1 Pro T2080 的订单归属、购买渠道和质保状态' } }" class="button primary">开始验证归属 <ArrowRight :size="16" /></RouterLink>
+        </section>
+        <aside class="order-side">
+          <section class="panel"><ShieldCheck :size="22" /><h2>隐私与授权</h2><p>仅在当前服务内保存脱敏材料。查询授权可撤回，工作人员内部备注不会显示给买家。</p></section>
+          <section class="panel"><h2>建议准备</h2><ul><li>订单号或购买邮箱</li><li>购买凭证截图（可选）</li><li>设备型号 T2080</li></ul></section>
+        </aside>
+      </div>
     </template>
+
     <template v-else-if="section === 'contact'">
-      <div class="resource-title"><div class="eyebrow">CONTACT SUPPORT</div><h1>让问题接着往下处理</h1><p>已有服务里继续沟通，工作人员可以看到此前的描述和材料。</p></div>
-      <div class="contact-grid"><article class="panel"><h2>继续已有服务</h2><p>打开服务详情，点击“请求工作人员协助”。无需重新描述。</p><RouterLink to="/support/services" class="button primary">我的服务 <ArrowRight :size="16" /></RouterLink></article><article class="panel"><h2>第一次联系我们</h2><p>先描述问题，创建一项服务，再按需补充图片或凭证。</p><RouterLink to="/" class="button">开始一项服务 <ArrowRight :size="16" /></RouterLink></article></div>
-      <div class="banner"><p>真人视频暂未接入。你仍可通过文字与附件完整说明情况。</p><a class="text-link" href="https://service.eufy.com/" target="_blank" rel="noopener noreferrer">eufy 官方支持 <ArrowUpRight :size="15" /></a></div>
+      <section class="contact-heading"><div class="eyebrow">CONTACT SUPPORT</div><h1>让问题接着往下处理</h1><p>人工接力会继承已有描述、材料和处理步骤，不需要重新说明。</p></section>
+      <div class="contact-action-grid">
+        <article class="contact-action primary-contact"><Headphones :size="25" /><div><h2>继续已有服务</h2><p>打开服务详情并请求工作人员协助，状态与回复会实时同步。</p></div><RouterLink to="/support/services" class="button primary">查看我的服务 <ArrowRight :size="16" /></RouterLink></article>
+        <article class="contact-action"><MessageSquarePlus :size="25" /><div><h2>第一次联系我们</h2><p>先描述问题建立服务，再按需要补充图片、PDF 或购买凭证。</p></div><RouterLink to="/support/start" class="button">开始一项服务 <ArrowRight :size="16" /></RouterLink></article>
+      </div>
+      <div class="official-support"><div><ShieldCheck :size="21" /><span><strong>品牌官方支持</strong><small>需要使用品牌官方渠道时，可前往 eufy 支持中心。</small></span></div><a class="text-link" href="https://service.eufy.com/" target="_blank" rel="noopener noreferrer">打开 eufy 官方支持 <ArrowUpRight :size="15" /></a></div>
     </template>
-    <template v-else>
-      <div class="resource-title"><div class="eyebrow">OFFICIAL PRODUCT RESOURCES</div><h1>{{ section === 'products' ? 'eufy S1 Pro' : section === 'manuals' ? '说明书与使用指南' : '查找问题的答案' }}</h1><p>{{ section === 'products' ? 'T2080 · RoboVac 扫地机器人。查阅对应型号的官方资料。' : '搜索说明书正文与官方支持目录，查看原始出处。' }}</p></div>
-      <form class="resource-search" @submit.prevent="search"><Search :size="22" /><label class="sr-only" for="resource-query">搜索产品资料</label><input id="resource-query" v-model="query" placeholder="输入现象或关键词，例如：清洁、污水箱、滤网" maxlength="500"><button class="button primary" :disabled="busy">搜索</button></form>
-      <div class="filters"><label>资料类型<select v-model="kind" @change="search"><option value="">全部资料</option><option value="manual">说明书</option><option value="article">支持文章</option><option value="video">视频</option></select></label><label>语言<select v-model="language"><option value="all">全部语言</option><option value="zh">中文</option><option value="en">英语</option></select></label><span class="quiet">原文链接来自 eufy 官方支持目录</span></div>
-      <p v-if="error" class="error" role="alert">{{ error }}</p><p v-if="busy" class="empty" role="status">正在检索资料…</p>
-      <template v-else>
-        <section v-if="passages.length" class="passages"><h2>说明书中的相关内容</h2><article v-for="p in passages" :key="p.id" class="passage"><div class="eyebrow">原文摘录 · 第 {{ p.page }} 页</div><p>{{ p.content }}</p><a :href="p.url" target="_blank" rel="noopener noreferrer" class="text-link">{{ p.title }} <ArrowUpRight :size="15" /></a></article></section>
-        <div class="section-heading"><h2>官方资料</h2><span class="quiet">{{ filtered.length }} 份</span></div>
-        <div v-if="!filtered.length && !passages.length && !error" class="empty bordered"><BookOpen :size="30" /><h3>没有找到匹配资料</h3><p>试试更短的关键词，或在服务中描述问题。</p></div>
-        <div class="document-list"><a v-for="doc in filtered" :key="doc.id" :href="doc.url" target="_blank" rel="noopener noreferrer" class="document-row"><BookOpen :size="21" :stroke-width="1.4" /><div><h3>{{ doc.title }}</h3><small>{{ { manual: '说明书', article: '支持文章', video: '视频' }[doc.kind] }} · {{ doc.language || '原文语言' }}{{ doc.indexed ? ' · 支持正文检索' : '' }}</small></div><ArrowUpRight :size="17" /></a></div>
+
+    <template v-else-if="section === 'products' && productIdentifier">
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <p v-else-if="busy" class="empty" role="status">正在读取产品档案…</p>
+      <template v-else-if="product">
+        <div class="resource-breadcrumb"><RouterLink to="/support/search">帮助资料</RouterLink><span>/</span><RouterLink to="/support/products">产品目录</RouterLink><span>/</span><span>{{ product.product_name }}</span></div>
+        <section class="product-record">
+          <div class="product-record-media">
+            <img v-if="imageAvailable(product)" :src="product.image_url!" :alt="`${product.product_name}${product.model_number ? ` ${product.model_number}` : ''} 产品图`" @error="markImageUnavailable(product)">
+            <div v-else class="product-image-placeholder"><ImageOff :size="28" /><span>暂无产品图</span></div>
+          </div>
+          <div class="product-record-copy">
+            <div class="product-tags"><span>{{ categoryLabel(product) }}</span><span>{{ product.model_number ? `型号 ${product.model_number}` : '型号未公开' }}{{ product.brand ? ` · ${product.brand}` : '' }}</span></div>
+            <h1>{{ product.product_name }}</h1>
+            <p>{{ product.description || '查看该产品适用的官方说明书与支持文章，发起服务时会自动携带产品型号和当前问题。' }}</p>
+            <small>支持资料 {{ visibleDocuments.length }} 篇 · 说明书 {{ manuals.length }} · 支持文章 {{ articles.length }}</small>
+            <div class="button-row"><RouterLink :to="{ path: '/support/start', query: { issue: productIssue } }" class="button primary"><MessageSquarePlus :size="16" />设备遇到问题</RouterLink><a v-if="product.source_product_url" :href="product.source_product_url" target="_blank" rel="noopener noreferrer" class="button"><BookOpen :size="16" />官方产品页</a></div>
+          </div>
+        </section>
+        <nav class="product-tabs" aria-label="产品资料分类"><span class="active">概览</span><RouterLink :to="{ path: '/support/manuals', query: { q: product.model_number || product.product_name } }">说明书</RouterLink><RouterLink :to="{ path: '/support/search', query: { q: product.model_number || product.product_name } }">支持文章</RouterLink></nav>
+        <div class="product-detail-grid">
+          <section class="product-documents">
+            <header><h2>说明书与支持文章</h2><span>按语言与版本分别标注</span></header>
+            <a v-for="document in displayDocuments" :key="document.id" :href="document.url" target="_blank" rel="noopener noreferrer" class="product-document-row">
+              <div><h3>{{ document.title }}</h3><small>{{ typeLabel(document.kind) }} · {{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : '' }}</small></div><span>打开资料 <ArrowUpRight :size="14" /></span>
+            </a>
+            <div v-if="!visibleDocuments.length" class="empty">当前没有可展示的官方资料。</div>
+          </section>
+          <aside class="product-order-card">
+            <h2>订单与质保</h2>
+            <span class="badge"><Circle :size="10" /> 未验证归属</span>
+            <p>验证购买归属后，才会展示国家、商家、渠道授权与质保结果；查询异常不会显示为“没有订单”。</p>
+            <RouterLink to="/support/orders" class="button primary">开始验证归属</RouterLink>
+          </aside>
+        </div>
       </template>
+    </template>
+
+    <template v-else-if="section === 'products'">
+      <section class="catalog-heading">
+        <div><div class="eyebrow">PRODUCT CATALOG</div><h1>产品支持目录</h1><p>按产品名称、型号或品类查找官方资料。</p></div>
+        <form class="resource-search catalog-search" @submit.prevent="submitSearch"><Search :size="19" /><label class="sr-only" for="catalog-query">搜索产品</label><input id="catalog-query" v-model="query" placeholder="搜索产品或型号" maxlength="200"><button class="button primary" :disabled="busy">搜索</button></form>
+      </section>
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <p v-if="busy" class="empty" role="status">正在读取产品目录…</p>
+      <template v-else>
+        <div class="catalog-result-meta"><span>共 {{ productTotal }} 个产品</span><span v-if="productTotal">第 {{ catalogPage }} / {{ catalogPages }} 页</span></div>
+        <div v-if="products.length" class="product-catalog-grid">
+          <RouterLink v-for="item in products" :key="item.product_id" :to="`/support/products/${item.product_id}`" class="product-catalog-card">
+            <div class="product-catalog-media"><img v-if="imageAvailable(item)" :src="item.image_url!" :alt="`${item.product_name} 产品图`" loading="lazy" @error="markImageUnavailable(item)"><div v-else class="product-image-placeholder"><Package :size="28" /><span>暂无产品图</span></div></div>
+            <div><span>{{ categoryLabel(item) }}</span><h2>{{ item.product_name }}</h2><p>{{ item.model_number || '型号未公开' }}</p></div>
+            <ArrowRight :size="17" />
+          </RouterLink>
+        </div>
+        <div v-else class="empty bordered"><Package :size="30" /><h2>没有找到匹配产品</h2><p>请尝试输入完整型号或更短的产品名称。</p></div>
+        <nav v-if="catalogPages > 1" class="catalog-pagination" aria-label="产品目录分页"><button class="button" :disabled="productOffset === 0" @click="changeCatalogPage(-1)">上一页</button><span>{{ catalogPage }} / {{ catalogPages }}</span><button class="button" :disabled="productOffset + 24 >= productTotal" @click="changeCatalogPage(1)">下一页</button></nav>
+      </template>
+    </template>
+
+    <template v-else>
+      <section class="help-search-panel">
+        <h1>{{ section === 'manuals' ? '说明书与使用指南' : '帮助资料' }}</h1>
+        <p>搜索产品、说明书与支持文章；结果会标注版本与语言，资料原文语言与界面语言相互独立。</p>
+        <form class="resource-search" @submit.prevent="submitSearch"><Search :size="20" /><label class="sr-only" for="resource-query">搜索产品资料</label><input id="resource-query" v-model="query" placeholder="输入现象或关键词，例如：S1 Pro 充不上电" maxlength="500"><button class="button primary" :disabled="busy">搜索</button></form>
+        <div class="filters"><span>筛选</span><label>类型<select v-model="kind" @change="submitSearch"><option value="">全部</option><option value="manual">说明书</option><option value="article">支持文章</option></select></label><label>语言<select v-model="language"><option value="all">全部语言</option><option value="zh">简体中文</option><option value="en">English</option></select></label></div>
+      </section>
+      <p v-if="error" class="error" role="alert">{{ error }}</p>
+      <p v-if="busy" class="empty" role="status">正在检索资料…</p>
+      <div v-else class="help-results-layout">
+        <main class="help-results">
+          <section v-if="section !== 'manuals'" class="product-results">
+            <h2>产品（{{ productTotal }}）</h2>
+            <div v-if="products.length" class="help-product-list">
+              <RouterLink v-for="item in products" :key="item.product_id" :to="`/support/products/${item.product_id}`" class="help-product-row"><img v-if="imageAvailable(item)" :src="item.image_url!" :alt="`${item.product_name} 产品图`" loading="lazy" @error="markImageUnavailable(item)"><div v-else class="product-image-placeholder"><Package :size="24" /><span>暂无产品图</span></div><div><h3>{{ item.product_name }}</h3><p>品类：{{ categoryLabel(item) }} · 型号 {{ item.model_number || '未公开' }}</p><span>设备遇到问题　查阅资料</span></div><ArrowRight :size="17" /></RouterLink>
+            </div>
+          </section>
+          <section v-if="passages.length" class="passages"><h2>说明书中的相关内容（{{ passages.length }}）</h2><article v-for="passage in passages" :key="passage.id" class="passage"><div class="eyebrow">原文摘录{{ passage.page ? ` · 第 ${passage.page} 页` : '' }}</div><p>{{ passage.content }}</p><a :href="passage.url" target="_blank" rel="noopener noreferrer" class="text-link">{{ passage.title }} <ArrowUpRight :size="15" /></a></article></section>
+          <section class="resource-results">
+            <h2>{{ section === 'manuals' ? '说明书' : '支持文章与说明书' }}（{{ visibleDocuments.length }}）</h2>
+            <div v-if="!visibleDocuments.length && !passages.length && !error" class="empty bordered"><BookOpen :size="30" /><h3>没有找到匹配资料</h3><p>试试更短的关键词，或直接描述设备问题。</p></div>
+            <div class="document-list"><a v-for="document in displayDocuments" :key="document.id" :href="document.url" target="_blank" rel="noopener noreferrer" class="document-row"><span class="document-kind">{{ typeLabel(document.kind) }}</span><div><h3>{{ document.title }}</h3><p v-if="document.indexed">可检索官方原文，打开后核对适用版本与操作条件。</p><small>{{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : ' · 外部链接' }}</small></div><span class="document-open">打开资料 <ArrowUpRight :size="14" /></span></a></div>
+          </section>
+        </main>
+        <aside class="help-side">
+          <section><h2>没找到答案？</h2><p>可以用当前搜索内容直接发起服务，不必重新描述问题。</p><RouterLink :to="{ path: '/support/start', query: { issue: query || '我没有在帮助资料中找到答案' } }" class="button primary"><MessageSquarePlus :size="15" />携带当前搜索发起服务</RouterLink><RouterLink to="/support/contact" class="button">联系支持</RouterLink></section>
+          <section><h2>热门资料</h2><RouterLink :to="{ path: '/support/search', query: { q: '日常保养' } }"><FileText :size="15" />扫地机器人日常保养清单</RouterLink><RouterLink to="/support/orders"><FileText :size="15" />订单质保核验需要准备什么</RouterLink><RouterLink :to="{ path: '/support/search', query: { q: '耗材更换' } }"><FileText :size="15" />配件更换与耗材说明</RouterLink></section>
+        </aside>
+      </div>
     </template>
   </div>
 </template>

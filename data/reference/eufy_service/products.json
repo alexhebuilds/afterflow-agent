@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "collected_at_utc": "2026-09-25T16:53:38.014299+00:00",
+  "collected_at_utc": "2026-10-12T13:15:25.396467+00:00",
   "source": {
     "canonical_url": "https://service.eufy.com/?ref=naviMenu#GCS_SE_008",
-    "requested_url": "/tmp/eufy-service-full.html",
-    "resolved_url": "file:///private/tmp/eufy-service-full.html",
-    "source_sha256": "20a7306d53cee03e32d7d7a06c276401509fa0a99bd91c1df46b660da9314c9e",
-    "next_build_id": "1TbHg4N090egnLY4INjAp",
+    "requested_url": "https://service.eufy.com/?ref=navimenu_9_1_copy",
+    "resolved_url": "https://service.eufy.com/?ref=navimenu_9_1_copy",
+    "source_sha256": "57d19319a4aa7660443b8b768430246ae544e598a4b606c39ced6ebd75d71e50",
+    "next_build_id": "umQ59aWVN0mTnxvMFteZf",
     "locale": "us"
   },
   "filters": {
@@ -15,8 +15,8 @@
   "counts": {
     "top_level_categories": 24,
     "category_nodes": 41,
-    "all_products": 241,
-    "exported_products": 241
+    "all_products": 242,
+    "exported_products": 242
   },
   "categories": [
     {
@@ -51,7 +51,7 @@
       ],
       "parent_category": "Battery Camera",
       "image_url": "https://support.eufy.com/resource/ProductCategory/ProductCategory/SoloCam.jpg",
-      "direct_product_count": 11,
+      "direct_product_count": 12,
       "subcategory_count": 0
     },
     {
@@ -903,6 +903,24 @@
       "spec_parameters": null
     },
     {
+      "product_id": "a08e200000d06JuAAI",
+      "product_name": "SoloCam E50",
+      "model_number": "T8180",
+      "brand": "Eufy",
+      "first_category": "Battery Camera",
+      "second_category": "SoloCam",
+      "category_path": [
+        "Battery Camera",
+        "SoloCam"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000d06JuAAI",
+      "detail_page_url": "https://service.eufy.com/product-description/a08e200000d06JuAAI",
+      "image_urls": [
+        "https://support.eufy.com/"
+      ],
+      "spec_parameters": null
+    },
+    {
       "product_id": "a08e200000SPgQaAAL",
       "product_name": "eufy LocalSecure System",
       "model_number": "E8170",
@@ -1150,7 +1168,7 @@
       "source_product_url": "https://support.eufy.com/s/product-description?recordId=a08e200000YKUhVAAX",
       "detail_page_url": "https://service.eufy.com/product-description/a08e200000YKUhVAAX",
       "image_urls": [
-        "https://support.eufy.com/"
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=068e200000gDIDb&operationContext=CHATTER&contentId=05Te2000012Acpv"
       ],
       "spec_parameters": null
     },
@@ -1965,24 +1983,6 @@
       "spec_parameters": null
     },
     {
-      "product_id": "a085g000000Nm4ZAAS",
-      "product_name": "RoboVac 15T",
-      "model_number": "T2115",
-      "brand": "Eufy",
-      "first_category": "RoboVac",
-      "second_category": "Bounce Series",
-      "category_path": [
-        "RoboVac",
-        "Bounce Series"
-      ],
-      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4ZAAS",
-      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4ZAAS",
-      "image_urls": [
-        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3i&operationContext=CHATTER&contentId=05T5g0000006NO9"
-      ],
-      "spec_parameters": null
-    },
-    {
       "product_id": "a085g000000Nm4YAAS",
       "product_name": "RoboVac 25C Max",
       "model_number": "T2132",
@@ -2231,6 +2231,24 @@
       "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4aAAC",
       "image_urls": [
         "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3a&operationContext=CHATTER&contentId=05T5g0000006NOO"
+      ],
+      "spec_parameters": null
+    },
+    {
+      "product_id": "a085g000000Nm4ZAAS",
+      "product_name": "RoboVac 15T",
+      "model_number": "T2115",
+      "brand": "Eufy",
+      "first_category": "RoboVac",
+      "second_category": "Bounce Series",
+      "category_path": [
+        "RoboVac",
+        "Bounce Series"
+      ],
+      "source_product_url": "https://support.eufy.com/s/product-description?recordId=a085g000000Nm4ZAAS",
+      "detail_page_url": "https://service.eufy.com/product-description/a085g000000Nm4ZAAS",
+      "image_urls": [
+        "https://support.eufy.com/sfc/servlet.shepherd/version/renditionDownload?rendition=ORIGINAL_Jpg&versionId=0685g0000008z3i&operationContext=CHATTER&contentId=05T5g0000006NO9"
       ],
       "spec_parameters": null
     },

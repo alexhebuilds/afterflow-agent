@@ -20,6 +20,7 @@ class Credentials(Input):
 
 class NewService(Input):
     content: str = Field(min_length=2, max_length=8000)
+    product: str = Field(default="", max_length=80)
 
 
 class Send(Input):

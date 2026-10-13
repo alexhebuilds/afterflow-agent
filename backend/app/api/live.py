@@ -1,8 +1,12 @@
 import asyncio
 import hashlib
 import io
+import json
+import re
+import unicodedata
 from collections import defaultdict, deque
 from datetime import timedelta
+from difflib import SequenceMatcher
 from pathlib import Path
 from time import monotonic
 from typing import Annotated
@@ -15,6 +19,7 @@ from pypdf.errors import PdfReadError
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
+from app.agent.domain import cancel_runs, closure_allowed, request_handoff
 from app.auth import (
     COOKIE,
     DB,
@@ -27,6 +32,15 @@ from app.auth import (
     issue_login,
     seller,
 )
+from app.catalog import (
+    CatalogUnavailable,
+    ProductImageUnavailable,
+    find_product,
+    product_dto,
+    product_image,
+    search_products,
+)
+from app.competition import normalize_dealer_name
 from app.config import get_settings
 from app.contracts import (
     Action,
@@ -39,11 +53,14 @@ from app.contracts import (
 )
 from app.db import (
     Attachment,
+    AuthorizedDealer,
     Document,
     Event,
     Knowledge,
     Login,
     Message,
+    SandboxOrder,
+    SandboxOrderLine,
     Service,
     SessionLocal,
     Task,
@@ -74,6 +91,7 @@ attempts: dict[str, deque] = defaultdict(deque)
 def health(db: DB):
     db.execute(select(1))
     settings = get_settings()
+    sandbox_orders = db.scalar(select(func.count()).select_from(SandboxOrder)) or 0
     return {
         "status": "ok",
         "service": settings.app_name,
@@ -81,7 +99,8 @@ def health(db: DB):
         "capabilities": {
             "ai": bool(settings.llm_api_key and settings.llm_model),
             "vision": bool(settings.llm_api_key and settings.llm_model and settings.llm_vision),
-            "orders": False,
+            "orders": bool(sandbox_orders),
+            "orders_mode": "sandbox" if sandbox_orders else "unavailable",
             "video": False,
             "speech": False,
         },
@@ -172,7 +191,12 @@ def create_service(body: NewService, request: Request, db: DB, auth: Auth):
     key, fingerprint, previous = command(db, auth, request, body.model_dump())
     if previous:
         return detail_dto(db, get_service(db, previous.service_ref, auth), auth)
-    service = Service(owner=auth.owner, title=body.content[:60], summary={})
+    service = Service(
+        owner=auth.owner,
+        title=body.content[:60],
+        product=body.product or "待识别产品",
+        summary={},
+    )
     db.add(service)
     db.flush()
     msg = message(db, service, "buyer", body.content)
@@ -205,6 +229,8 @@ def send_message(ref: str, body: Send, request: Request, db: DB, auth: Auth):
         if body.use_images and not get_settings().llm_vision:
             raise HTTPException(409, "当前未启用图片理解")
         enqueue(db, service, msg, body.use_images)
+        if re.search(r"人工|工作人员|投诉|冒烟|起火|触电|smoke|electric shock", body.content, re.I):
+            request_handoff(db, service, "等待工作人员接手；问题和材料已保留")
     event(db, service, auth.owner, "message", "工作人员已回复" if staff else "已补充信息")
     record_command(db, key, fingerprint, service)
     db.commit()
@@ -250,6 +276,7 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
             raise HTTPException(422, "请填写处理说明")
         if action == "takeover":
             takeover(service, auth)
+            cancel_runs(db, service)
         elif action == "renew":
             service.lease_until = now() + timedelta(minutes=10)
         elif action in {"release", "transfer"}:
@@ -260,6 +287,27 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
             service.lease_until = now() + timedelta(minutes=10) if target else None
             service.controller_epoch += 1
             service.handoff = True
+            service.handoff_status = "queued"
+            if action == "release" and not db.scalar(
+                select(Task.id)
+                .where(
+                    Task.session_id == service.id,
+                    Task.status.not_in(["completed", "rejected", "cancelled"]),
+                )
+                .limit(1)
+            ):
+                from app.db import ServiceCase
+
+                if not db.scalar(
+                    select(ServiceCase.id)
+                    .where(
+                        ServiceCase.session_id == service.id,
+                        ServiceCase.status.not_in(["completed", "rejected", "cancelled"]),
+                    )
+                    .limit(1)
+                ):
+                    service.handoff = False
+                    service.handoff_status = "released"
             service.status = "waiting_human"
             service.next_action = "等待工作人员处理，可继续补充信息"
         elif action == "summary":
@@ -269,14 +317,12 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
     elif action in {"handoff", "cancel_handoff", "close", "confirm", "cancel_task"}:
         owner_only(service, auth)
         if action == "handoff":
-            service.handoff = True
-            service.controller_epoch += 1
-            service.status = "waiting_human"
-            service.next_action = "等待工作人员接手；你的问题和材料已保留"
+            request_handoff(db, service, "等待工作人员接手；你的问题和材料已保留")
         elif action == "cancel_handoff":
             if service.assignee:
                 raise HTTPException(409, "工作人员已接手，请在沟通记录中联系")
             service.handoff = False
+            service.handoff_status = "cancelled"
             service.status = "open"
             service.next_action = "继续描述问题或查阅官方资料"
         elif action == "close":
@@ -284,11 +330,11 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
                 select(Task.id)
                 .where(
                     Task.session_id == service.id,
-                    Task.status.not_in(["completed", "cancelled"]),
+                    Task.status.not_in(["completed", "rejected", "cancelled"]),
                 )
                 .limit(1)
             )
-            if pending:
+            if pending or not closure_allowed(db, service):
                 raise HTTPException(409, "仍有未完成方案，请先完成或取消")
             service.status = "closed"
             service.controller_epoch += 1
@@ -299,6 +345,8 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         task = db.get(Task, body.task_id)
         if not task or task.session_id != service.id:
             raise HTTPException(404, "方案不存在")
+        if task.origin == "agent" and action in {"confirm", "cancel_task"}:
+            raise HTTPException(409, "请通过当前动作卡确认或停止处理")
         if action == "confirm":
             if task.status != "awaiting_confirmation":
                 raise HTTPException(409, "方案状态已变化")
@@ -374,6 +422,14 @@ async def upload(
             if reader.is_encrypted or not reader.pages:
                 raise ValueError()
             mime = "application/pdf"
+        elif (
+            len(data) > 16
+            and data[4:8] == b"ftyp"
+            and any(box in data for box in (b"moov", b"mdat"))
+        ):
+            mime = "video/mp4"
+        elif data.startswith(b"\x1a\x45\xdf\xa3") and b"webm" in data[:4096].lower():
+            mime = "video/webm"
         else:
             with Image.open(io.BytesIO(data)) as img:
                 if img.width * img.height > 25_000_000:
@@ -390,7 +446,9 @@ async def upload(
         UnidentifiedImageError,
         Image.DecompressionBombError,
     ) as exc:
-        raise HTTPException(415, "支持有效的 JPG、PNG、WebP 图片或非加密 PDF") from exc
+        raise HTTPException(
+            415, "支持有效的 JPG、PNG、WebP、MP4、WebM 或非加密 PDF"
+        ) from exc
     sha = hashlib.sha256(data).hexdigest()
     key, fingerprint, previous = command(db, auth, request, {"sha": sha, "name": file.filename})
     service = get_service(db, ref, auth, lock=True)
@@ -401,9 +459,7 @@ async def upload(
         raise HTTPException(409, "服务已结束")
     if (
         db.scalar(
-            select(func.count())
-            .select_from(Attachment)
-            .where(Attachment.session_id == service.id)
+            select(func.count()).select_from(Attachment).where(Attachment.session_id == service.id)
         )
         >= 12
     ):
@@ -477,7 +533,31 @@ async def stream(ref: str, request: Request, db: DB, auth: Auth):
                 rows = stream_db.scalars(query.order_by(Event.id).limit(100)).all()
                 for row in rows:
                     cursor = row.id
-                    yield f"id: {cursor}\nevent: changed\ndata: {{}}\n\n"
+                    staff = is_seller(login, stream_db)
+                    from app.service import PUBLIC_STAGE_LABELS
+
+                    payload = {
+                        "schema_version": "1.0",
+                        "event_id": cursor,
+                        "session_ref": ref,
+                        "event_type": row.kind,
+                        "audience": "staff" if staff else "buyer",
+                        "created_at": row.created_at.isoformat(),
+                        "payload": {
+                            "state_version": row.payload.get("state_version", 0),
+                            "description": (
+                                PUBLIC_STAGE_LABELS.get(row.detail, "正在处理")
+                                if row.kind == "public_stage_changed" and not staff
+                                else row.detail
+                            ),
+                            **{
+                                k: v
+                                for k, v in row.payload.items()
+                                if k in {"run_id", "run_version", "run_status", "public_stage"}
+                            },
+                        },
+                    }
+                    yield f"id: {cursor}\nevent: changed\ndata: {json.dumps(payload)}\n\n"
             yield ": heartbeat\n\n"
             await asyncio.sleep(2)
 
@@ -524,6 +604,154 @@ def resources(db: DB, q: str = Query(default="", max_length=500), kind: str = ""
     }
 
 
+@router.get("/products")
+def products(
+    q: str = Query(default="", max_length=200),
+    category: str = Query(default="", max_length=100),
+    offset: int = Query(default=0, ge=0),
+    limit: int = Query(default=24, ge=1, le=100),
+):
+    try:
+        return search_products(q, category, offset, limit)
+    except CatalogUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
+@router.get("/products/{identifier}/image")
+def read_product_image(identifier: str):
+    product = find_product(identifier)
+    if not product:
+        raise HTTPException(404, "产品不存在")
+    try:
+        path, media_type = product_image(product)
+    except ProductImageUnavailable as exc:
+        raise HTTPException(404, str(exc)) from exc
+    except CatalogUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+    return FileResponse(
+        path,
+        media_type=media_type,
+        headers={"Cache-Control": "public, max-age=86400, immutable"},
+    )
+
+
+@router.get("/products/{identifier}")
+def read_product(identifier: str):
+    try:
+        product = find_product(identifier)
+        if not product:
+            raise HTTPException(404, "产品不存在")
+        return product_dto(product, include_resources=True)
+    except CatalogUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
+@router.get("/integrations/orders")
+def order_lookup(
+    db: DB,
+    auth: Auth,
+    order_ref: str = Query(min_length=1, max_length=64),
+):
+    seller(auth, db)
+    order = db.get(SandboxOrder, order_ref)
+    if not order:
+        raise HTTPException(404, "比赛沙箱中未找到该订单")
+    lines = db.scalars(
+        select(SandboxOrderLine)
+        .where(SandboxOrderLine.order_ref == order.order_ref)
+        .order_by(SandboxOrderLine.source_row)
+    )
+    return {
+        "mode": "sandbox",
+        "status": "found",
+        "order": {
+            "order_ref": order.order_ref,
+            "shipping_address": order.shipping_address,
+            "data_classification": order.data_classification,
+            "line_items": [
+                {
+                    "line_id": line.id,
+                    "sku": line.sku,
+                    "product_description": line.product_description,
+                    "quantity": line.quantity,
+                    "purchase_date": line.purchase_date,
+                    "warranty_end_date": line.warranty_end_date,
+                    "order_status": line.order_status,
+                    "carrier": line.carrier,
+                    "tracking_number": line.tracking_number,
+                    "tracking_status": line.tracking_status,
+                    "shipped_at": line.shipped_at,
+                    "amount": line.amount,
+                }
+                for line in lines
+            ],
+        },
+        "can_execute_business_action": False,
+        "notice": "比赛虚拟数据，只能用于查询演示；退换货、退款和物流办理仍需转人工。",
+    }
+
+
+@router.get("/integrations/dealers")
+def dealer_lookup(
+    db: DB,
+    auth: Auth,
+    country: str = Query(min_length=2, max_length=20),
+    seller_name: str = Query(min_length=1, max_length=200),
+):
+    seller(auth, db)
+    country = country.strip().upper()
+    casefold_name = " ".join(unicodedata.normalize("NFKC", seller_name).split()).casefold()
+    rows = db.scalars(
+        select(AuthorizedDealer)
+        .where(AuthorizedDealer.country == country)
+        .order_by(AuthorizedDealer.canonical_name)
+    ).all()
+    exact = next((row for row in rows if row.casefold_name == casefold_name), None)
+    if exact:
+        return {
+            "status": "authorized",
+            "match_type": "country_and_name_exact",
+            "dealer": {
+                "id": exact.id,
+                "country": exact.country,
+                "name": exact.canonical_name,
+            },
+            "candidates": [],
+        }
+
+    normalized = normalize_dealer_name(seller_name)
+    candidates = sorted(
+        (
+            (
+                SequenceMatcher(
+                    None,
+                    normalized,
+                    row.normalized_name or normalize_dealer_name(row.canonical_name),
+                ).ratio(),
+                row,
+            )
+            for row in rows
+        ),
+        key=lambda item: item[0],
+        reverse=True,
+    )
+    candidates = [item for item in candidates[:5] if item[0] >= 0.55]
+    return {
+        "status": "ambiguous" if candidates else "not_found",
+        "match_type": "fuzzy_candidates_require_review" if candidates else "none",
+        "dealer": None,
+        "candidates": [
+            {
+                "id": row.id,
+                "country": row.country,
+                "name": row.canonical_name,
+                "similarity": round(score, 4),
+            }
+            for score, row in candidates
+        ],
+    }
+
+
 @router.get("/integrations/{name}")
 def integration(name: str, auth: Auth):
     raise HTTPException(
@@ -532,7 +760,6 @@ def integration(name: str, auth: Auth):
             "code": "INTEGRATION_NOT_CONFIGURED",
             "message": {
                 "orders": "订单与质保系统尚未接入，暂不能验证归属或查询订单",
-                "video": "真人视频服务尚未接入",
             }.get(name, "此服务尚未接入"),
         },
     )
