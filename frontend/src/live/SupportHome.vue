@@ -5,10 +5,10 @@ import {
   ArrowRight,
   Baby,
   BookOpen,
-  BotMessageSquare,
   Box,
   Broom,
   Cctv,
+  CirclePlay,
   FileText,
   Headphones,
   Leaf,
@@ -36,10 +36,10 @@ const popularSearches = [
 ]
 
 const supportSections = [
-  { title: '产品', description: '按品类与型号查找', to: '/support/products', icon: Box },
-  { title: '支持文章', description: '搜索故障与操作解答', to: '/support/search', icon: FileText },
-  { title: '说明书', description: '核对语言与版本', to: '/support/manuals', icon: BookOpen },
-  { title: '智能服务', description: '描述问题继续处理', to: '/support/start', icon: BotMessageSquare },
+  { title: '产品', to: '/support/products', icon: Box },
+  { title: '支持文章', to: '/support/search', icon: FileText },
+  { title: '说明书', to: '/support/manuals', icon: BookOpen },
+  { title: '视频', to: { path: '/support/search', query: { q: '视频' } }, icon: CirclePlay },
 ]
 
 const categories = [
@@ -73,10 +73,12 @@ function markImageUnavailable(product?: ProductSummary) {
   }
 }
 
-function supportDescription(product: ProductSummary) {
-  const counts = product.support_counts
-  const total = Object.values(counts).reduce((sum, count) => sum + Number(count || 0), 0)
-  return total ? `${total} 项官方支持资料` : '查看产品支持资料'
+function featuredTagline(product: ProductSummary) {
+  if (product.product_name.includes('S1 Pro')) return '新一代地面清洁体验'
+  if (product.product_name.includes('X10 Pro Omni')) return '一体式免手清洁'
+  if (product.product_name.includes('Omni C20')) return '紧凑机身，强劲清洁'
+  if (product.product_name.includes('E20')) return '一机多用，灵活清洁'
+  return '为日常清洁提供可靠支持'
 }
 
 onMounted(async () => {
@@ -107,12 +109,15 @@ onMounted(async () => {
 <template>
   <div class="support-home-page">
     <section class="support-center-hero">
+      <figure class="support-center-hero-media">
+        <img src="/support-hero-scene.png" alt="明亮客厅中的 eufy 扫地机器人">
+      </figure>
       <div class="support-center-hero-copy">
         <div class="eyebrow">EUFY SUPPORT CENTER</div>
-        <h1>eufy 产品支持中心</h1>
-        <p>查找产品、说明书和官方解答，让每个智能家居问题都有清晰的下一步。</p>
+        <h1 aria-label="eufy 产品支持中心"><span>eufy 产品</span><br><span>支持中心</span></h1>
+        <p>查找答案、说明书和分步指南，解决每一个 eufy 产品问题。</p>
         <form class="support-center-search" role="search" @submit.prevent="search">
-          <Search :size="20" />
+          <Search :size="22" />
           <label class="sr-only" for="support-home-query">搜索产品、问题或关键词</label>
           <input id="support-home-query" v-model="query" placeholder="搜索产品、问题或关键词" maxlength="500">
           <button class="button primary">搜索</button>
@@ -122,43 +127,40 @@ onMounted(async () => {
           <RouterLink v-for="item in popularSearches" :key="item.title" :to="{ path: '/support/search', query: { q: item.query } }">{{ item.title }}</RouterLink>
         </div>
       </div>
-      <figure class="support-center-hero-media">
-        <img src="/support-hero-scene.png" alt="明亮客厅中的 eufy 扫地机器人">
-      </figure>
     </section>
 
-    <nav class="support-center-sections" aria-label="支持中心分类">
-      <RouterLink v-for="item in supportSections" :key="item.title" :to="item.to">
-        <component :is="item.icon" :size="23" />
-        <span><strong>{{ item.title }}</strong><small>{{ item.description }}</small></span>
-        <ArrowRight :size="17" />
-      </RouterLink>
-    </nav>
-
-    <section class="home-product-finder" aria-labelledby="find-product-title">
-      <header>
-        <div><h2 id="find-product-title">查找你的产品</h2><p>选择产品品类开始查找。</p></div>
-        <RouterLink to="/support/products" class="text-link">查看全部产品 <ArrowRight :size="15" /></RouterLink>
-      </header>
-      <div class="home-category-grid">
-        <RouterLink
-          v-for="item in categories"
-          :key="item.key"
-          :to="{ path: '/support/products', query: { q: item.query } }"
-          class="home-category-item"
-        >
-          <span class="home-category-media">
-            <img
-              v-if="imageAvailable(categoryProducts[item.key])"
-              :src="categoryProducts[item.key]!.image_url!"
-              :alt="`${item.title}产品图`"
-              @error="markImageUnavailable(categoryProducts[item.key])"
-            >
-            <component v-else :is="item.icon" :size="31" />
-          </span>
+    <section class="support-discovery-panel">
+      <nav class="support-center-sections" aria-label="支持中心分类">
+        <RouterLink v-for="item in supportSections" :key="item.title" :to="item.to">
+          <component :is="item.icon" :size="22" />
           <strong>{{ item.title }}</strong>
         </RouterLink>
-      </div>
+      </nav>
+
+      <section class="home-product-finder" aria-labelledby="find-product-title">
+        <header>
+          <div><h2 id="find-product-title">查找你的产品</h2><p>选择产品品类开始查找。</p></div>
+        </header>
+        <div class="home-category-grid">
+          <RouterLink
+            v-for="item in categories"
+            :key="item.key"
+            :to="{ path: '/support/products', query: { q: item.query } }"
+            class="home-category-item"
+          >
+            <span class="home-category-media">
+              <img
+                v-if="imageAvailable(categoryProducts[item.key])"
+                :src="categoryProducts[item.key]!.image_url!"
+                :alt="`${item.title}产品图`"
+                @error="markImageUnavailable(categoryProducts[item.key])"
+              >
+              <component v-else :is="item.icon" :size="31" />
+            </span>
+            <strong>{{ item.title }}</strong>
+          </RouterLink>
+        </div>
+      </section>
     </section>
 
     <section class="home-featured-products" aria-labelledby="featured-products-title">
@@ -184,8 +186,8 @@ onMounted(async () => {
           </span>
           <span class="home-featured-copy">
             <strong>{{ product.product_name }}</strong>
-            <small>{{ product.model_number || '型号未公开' }} · {{ supportDescription(product) }}</small>
-            <span>查看支持 <ArrowRight :size="14" /></span>
+            <small>{{ featuredTagline(product) }}</small>
+            <span>查看 {{ product.product_name }} 支持 <ArrowRight :size="14" /></span>
           </span>
         </RouterLink>
       </div>
@@ -196,7 +198,7 @@ onMounted(async () => {
     <section class="support-promise-band">
       <div class="support-promise-copy">
         <Leaf :size="35" />
-        <span><strong>更清晰、更可靠的智能家居支持</strong><p>产品资料、服务进度和人工接力始终保留在同一条服务轨迹中。</p></span>
+        <span><strong>让重要的家，更洁净、更安心</strong><p>从产品资料到人工接力，我们始终陪你把问题处理到底。</p></span>
       </div>
       <div class="support-promise-points">
         <span><Headphones :size="22" />可靠接力</span>
