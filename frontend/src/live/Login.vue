@@ -10,6 +10,7 @@ const mode = ref<'login' | 'register'>('login')
 const email = ref('')
 const password = ref('')
 const name = ref('')
+const agreed = ref(false)
 const error = ref('')
 const busy = ref(false)
 async function submit() {
@@ -47,9 +48,11 @@ async function submit() {
       <label>邮箱<input v-model="email" type="email" required autocomplete="username" maxlength="254" placeholder="name@example.com"></label>
       <label>密码<input v-model="password" type="password" required minlength="10" maxlength="128" :autocomplete="mode === 'login' ? 'current-password' : 'new-password'" placeholder="至少 10 位"></label>
       <p class="form-hint">{{ mode === 'register' ? '密码至少 10 位。邮箱用于登录和恢复服务记录。' : '工作人员账号由项目管理员开通。' }}</p>
+      <label v-if="mode === 'register'" class="check-label"><input v-model="agreed" type="checkbox" required>我已阅读并同意 <RouterLink to="/legal/terms">服务条款</RouterLink> 和 <RouterLink to="/legal/privacy">隐私说明</RouterLink></label>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
-      <button class="button primary full" :disabled="busy">{{ busy ? '正在提交…' : mode === 'login' ? '登录' : '创建账号' }}<ArrowRight :size="17" /></button>
-      <RouterLink to="/" class="text-link">返回产品支持首页</RouterLink>
+      <button class="button primary full" :disabled="busy || (mode === 'register' && !agreed)">{{ busy ? '正在提交…' : mode === 'login' ? '登录' : '创建账号' }}<ArrowRight :size="17" /></button>
+      <RouterLink v-if="mode === 'login'" to="/support/contact#preferences" class="text-link">无法登录？联系支持</RouterLink>
+      <RouterLink to="/" class="text-link">返回服务首页</RouterLink>
     </form>
   </div>
 </template>

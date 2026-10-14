@@ -154,7 +154,8 @@ Worker 使用独立服务凭据，只能在指定任务范围内读取数据、�
 | `POST /sessions/{sid}/attachments/{id}/download-grants` | 用途 | 短时、绑定对象的下载授权；每次验归属 |
 | `DELETE /sessions/{sid}/attachments/{id}` | 版本 | 删除/撤销申请；影响当前证据则使方案失效 |
 | `POST /sessions/{sid}/media/transcriptions` | 音频 `attachment_id/locale` | `202 operation_id`；转写只形成可编辑草稿，不自动发送 |
-| `POST /messages/{message_id}/speech-renders` | 语音与速率偏好 | `202 media_id`；只渲染当前主体可见的已确认文本 |
+| `POST /messages/{message_id}/speech-renders` | 当前实现无客户端文本输入；目标可扩展受控语音与速率偏好 | 当前同步返回 `200 media_id/url/status=ready/source=api_tts`；只渲染当前主体可见的 `ai/human/system` 已落库文本 |
+| `GET /speech-renders/{media_id}` | 无 | 每次校验媒体关联消息及服务归属，返回缓存 WAV；`private, no-store`，不暴露供应方临时 URL |
 | `POST /messages/{message_id}/avatar-renders` | 已批准形象与语言配置 | `202 media_id`；不改变消息或业务状态 |
 | `POST /sessions/{sid}/live-video-sessions` | `handoff_id/consent_version` | `201 video_session_id/status`；仅人工接管已受理且用户已同意 |
 | `POST /live-video-sessions/{video_id}/join-tokens` | 目标设备、媒体能力 | 当前主体和角色的短时单次加入凭据，不返回 TURN 长期密钥 |
@@ -173,6 +174,12 @@ Worker 使用独立服务凭据，只能在指定任务范围内读取数据、�
 | `POST /cases/{cid}/confirmation-challenges` | `proposal_id/proposal_version/proposal_hash` | 仅在审批通过或无需审批时签发当前所有者的 `confirmation_id/token/expires_at`；旧 challenge 失效 |
 | `POST /cases/{cid}/confirmations` | `proposal_id/proposal_version/confirmation_token/proposal_hash` | `202 operation_id/case_status=recorded`，绑定当前所有者 |
 | `POST /cases/{cid}/cancellations` | `reason` | `202 operation_id`；已提交时等待外部取消结果 |
+
+当前 TTS 适配器使用 `model/provider/voice/text` 内容哈希复用音频，用
+`message_id + audio_key` 生成授权媒体 ID；磁盘 sidecar 只保存消息、会话和音频缓存引用。
+供应方返回的临时 URL 仅由后端拉取并校验 WAV，浏览器不接触模型密钥。未配置返回
+`SPEECH_NOT_CONFIGURED`，供应方或网络异常返回 `SPEECH_PROVIDER_UNAVAILABLE`；前端可明确
+回退浏览器朗读，但不能把回退标为云端 TTS。缓存清理与保留期任务仍须在数据生命周期阶段补齐。
 | `GET /cases/{cid}/history` | 游标 | 用户可见的状态变更和来源说明 |
 
 确认 token 只通过当前用户的 challenge 响应交付，不进入 SSE、审计、日志或 URL。买家页面临时保留到确认/过期，刷新后重新申请，不从只存摘要的数据库“找回”明文。审批未通过时签发或消费确认返回 `409 approval_required`。订单验证与最终确认的要求见[L3 设计](./L3业务闭环与外部系统集成设计.md)。

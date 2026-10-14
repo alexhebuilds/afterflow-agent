@@ -591,6 +591,143 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/messages/{message_id}/speech-renders:
+    post:
+      summary: Create Speech Render
+      operationId: create_speech_render_api_v1_messages__message_id__speech_renders_post
+      parameters:
+      - name: message_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Message Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SpeechRenderView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/speech-renders/{media_id}:
+    get:
+      summary: Read Speech Render
+      operationId: read_speech_render_api_v1_speech_renders__media_id__get
+      parameters:
+      - name: media_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Media Id
+      responses:
+        '200':
+          description: Authenticated WAV speech render
+          content:
+            audio/wav:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/actions:
     post:
       summary: Service Action
@@ -1751,6 +1888,16 @@ paths:
     get:
       summary: Metrics
       operationId: metrics_api_v1_staff_metrics_get
+      parameters:
+      - name: days
+        in: query
+        required: false
+        schema:
+          type: integer
+          maximum: 365
+          minimum: 1
+          default: 30
+          title: Days
       responses:
         '200':
           description: Successful Response
@@ -2354,6 +2501,86 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/satisfaction:
+    post:
+      summary: Satisfaction
+      operationId: satisfaction_api_v1_services__ref__satisfaction_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SatisfactionInput'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/resume-ai:
     post:
       summary: Control
@@ -2661,6 +2888,67 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/staff/runs/{run_id}/archive:
+    get:
+      summary: Staff Archive
+      operationId: staff_archive_api_v1_staff_runs__run_id__archive_get
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Run Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/case-review:
     post:
       summary: Case Review
@@ -2690,6 +2978,178 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/CaseReview'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/cases/{case_id}/submit:
+    post:
+      summary: Submit External Case
+      operationId: submit_external_case_api_v1_services__ref__cases__case_id__submit_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExternalCaseSubmit'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/cases/{case_id}/sync:
+    post:
+      summary: Sync External Case
+      operationId: sync_external_case_api_v1_services__ref__cases__case_id__sync_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExternalCaseSync'
       responses:
         '200':
           description: Successful Response
@@ -2860,6 +3320,290 @@ paths:
         required: true
         schema:
           type: string
+  /api/v1/staff/sops/{sop_id}/review:
+    post:
+      summary: Review Sop
+      operationId: review_sop_api_v1_staff_sops__sop_id__review_post
+      parameters:
+      - name: sop_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Sop Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GovernanceReview'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/staff/rule-packages:
+    get:
+      summary: List Rule Packages
+      operationId: list_rule_packages_api_v1_staff_rule_packages_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+    post:
+      summary: Create Rule Package
+      operationId: create_rule_package_api_v1_staff_rule_packages_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RulePackageCreate'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+  /api/v1/staff/rule-packages/{package_id}/review:
+    post:
+      summary: Review Rule Package
+      operationId: review_rule_package_api_v1_staff_rule_packages__package_id__review_post
+      parameters:
+      - name: package_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Package Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GovernanceReview'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
 components:
   schemas:
     Action:
@@ -2937,6 +3681,7 @@ components:
           - field
           - step
           - proposal
+          - satisfaction
           title: Kind
         field:
           anyOf:
@@ -3005,7 +3750,9 @@ components:
     ActionOption:
       properties:
         value:
-          type: string
+          anyOf:
+          - type: string
+          - type: integer
           title: Value
         label:
           type: string
@@ -3141,7 +3888,9 @@ components:
           title: Version
         integration_mode:
           type: string
-          const: assisted
+          enum:
+          - assisted
+          - external
           title: Integration Mode
         action_type:
           type: string
@@ -3242,6 +3991,70 @@ components:
       - detail
       - created_at
       title: EventView
+    ExternalCaseSubmit:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        case_id:
+          type: string
+          title: Case Id
+        case_version:
+          type: integer
+          minimum: 1.0
+          title: Case Version
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - case_id
+      - case_version
+      title: ExternalCaseSubmit
+    ExternalCaseSync:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        case_id:
+          type: string
+          title: Case Id
+        case_version:
+          type: integer
+          minimum: 1.0
+          title: Case Version
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - case_id
+      - case_version
+      title: ExternalCaseSync
+    GovernanceReview:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        decision:
+          type: string
+          enum:
+          - approve
+          - reject
+          title: Decision
+        note:
+          type: string
+          maxLength: 2000
+          minLength: 5
+          title: Note
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - decision
+      - note
+      title: GovernanceReview
     GrantInput:
       properties:
         expected_version:
@@ -3570,6 +4383,98 @@ components:
       - purchase_date
       - verification_note
       title: PurchaseVerification
+    RuleActionConfig:
+      properties:
+        enabled:
+          type: boolean
+          title: Enabled
+          default: true
+        required_fields:
+          items:
+            type: string
+          type: array
+          maxItems: 20
+          title: Required Fields
+        manual_review:
+          type: boolean
+          title: Manual Review
+          default: false
+        manual_review_reason:
+          type: string
+          maxLength: 80
+          minLength: 3
+          pattern: ^[A-Z][A-Z0-9_]*$
+          title: Manual Review Reason
+          default: CONFIGURED_MANUAL_REVIEW
+        blocked_reason:
+          type: string
+          maxLength: 80
+          minLength: 3
+          pattern: ^[A-Z][A-Z0-9_]*$
+          title: Blocked Reason
+          default: ACTION_DISABLED_BY_POLICY
+      additionalProperties: false
+      type: object
+      title: RuleActionConfig
+    RulePackageCreate:
+      properties:
+        name:
+          type: string
+          maxLength: 100
+          minLength: 2
+          title: Name
+        version:
+          type: string
+          maxLength: 40
+          minLength: 1
+          title: Version
+        products:
+          items:
+            type: string
+          type: array
+          maxItems: 100
+          title: Products
+        countries:
+          items:
+            type: string
+          type: array
+          maxItems: 100
+          title: Countries
+        channels:
+          items:
+            type: string
+          type: array
+          maxItems: 100
+          title: Channels
+        effective_from:
+          type: string
+          format: date-time
+          title: Effective From
+        effective_to:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Effective To
+        rules:
+          additionalProperties:
+            $ref: '#/components/schemas/RuleActionConfig'
+          propertyNames:
+            enum:
+            - none
+            - replenishment
+            - replacement
+            - refund
+          type: object
+          minProperties: 1
+          title: Rules
+      additionalProperties: false
+      type: object
+      required:
+      - name
+      - version
+      - rules
+      title: RulePackageCreate
     RunControl:
       properties:
         expected_version:
@@ -3635,6 +4540,35 @@ components:
       - run_status
       - public_stage
       title: RunView
+    SOPCondition:
+      properties:
+        field:
+          type: string
+          maxLength: 60
+          minLength: 1
+          title: Field
+        operator:
+          type: string
+          enum:
+          - exists
+          - eq
+          - in
+          title: Operator
+        value:
+          anyOf:
+          - type: string
+          - items:
+              type: string
+            type: array
+          - type: boolean
+          - type: 'null'
+          title: Value
+      additionalProperties: false
+      type: object
+      required:
+      - field
+      - operator
+      title: SOPCondition
     SOPPublish:
       properties:
         product:
@@ -3668,10 +4602,28 @@ components:
           maxItems: 10
           minItems: 1
           title: Source Ids
-        reviewed:
-          type: boolean
-          const: true
-          title: Reviewed
+        countries:
+          items:
+            type: string
+          type: array
+          maxItems: 30
+          title: Countries
+        channels:
+          items:
+            type: string
+          type: array
+          maxItems: 30
+          title: Channels
+        effective_from:
+          type: string
+          format: date-time
+          title: Effective From
+        effective_to:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Effective To
       additionalProperties: false
       type: object
       required:
@@ -3680,7 +4632,6 @@ components:
       - symptoms
       - steps
       - source_ids
-      - reviewed
       title: SOPPublish
     SOPStep:
       properties:
@@ -3702,6 +4653,28 @@ components:
         source_id:
           type: string
           title: Source Id
+        preconditions:
+          items:
+            $ref: '#/components/schemas/SOPCondition'
+          type: array
+          maxItems: 10
+          title: Preconditions
+        next_by_result:
+          additionalProperties:
+            anyOf:
+            - type: integer
+            - type: string
+              enum:
+              - complete
+              - handoff
+          propertyNames:
+            enum:
+            - resolved
+            - not_resolved
+            - not_tried
+            - unsafe
+          type: object
+          title: Next By Result
       additionalProperties: false
       type: object
       required:
@@ -3710,6 +4683,31 @@ components:
       - stop_condition
       - source_id
       title: SOPStep
+    SatisfactionInput:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        score:
+          type: integer
+          maximum: 5.0
+          minimum: 1.0
+          title: Score
+        nps_score:
+          type: string
+          enum:
+          - promoter
+          - passive
+          - detractor
+          title: Nps Score
+          default: passive
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - score
+      title: SatisfactionInput
     Send:
       properties:
         content:
@@ -3866,6 +4864,10 @@ components:
           anyOf:
           - $ref: '#/components/schemas/ActionCard'
           - type: 'null'
+        emotion_tone:
+          type: string
+          title: Emotion Tone
+          default: neutral
         cases:
           items:
             $ref: '#/components/schemas/CaseView'
@@ -3909,6 +4911,39 @@ components:
       - case_status
       - approval_status
       title: ServiceView
+    SpeechRenderView:
+      properties:
+        media_id:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+          title: Media Id
+        url:
+          type: string
+          title: Url
+        status:
+          type: string
+          const: ready
+          title: Status
+        source:
+          type: string
+          const: api_tts
+          title: Source
+        format:
+          type: string
+          const: wav
+          title: Format
+        cached:
+          type: boolean
+          title: Cached
+      type: object
+      required:
+      - media_id
+      - url
+      - status
+      - source
+      - format
+      - cached
+      title: SpeechRenderView
     StepFeedback:
       properties:
         expected_version:

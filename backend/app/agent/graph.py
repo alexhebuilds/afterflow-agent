@@ -18,14 +18,15 @@ from app.agent.domain import (
     find_sops,
     grant_for,
     invalidate_product,
-    lookup_order,
     put_fact,
     request_handoff,
     selected_line,
     sha,
+    step_preconditions_met,
     value,
     warranty_status,
 )
+from app.agent.gating import assess_gate
 from app.agent.provider import ProviderError, structured
 from app.agent.runtime import BudgetExceeded, StaleRun
 from app.agent.schemas import (
@@ -34,22 +35,72 @@ from app.agent.schemas import (
     ExpertPlan,
     IntentCandidate,
     KnowledgeInput,
-    KnowledgeResult,
     KnowledgeSelection,
     OrderInput,
-    OrderResult,
     ResponseState,
     RuleInput,
     Understanding,
 )
+from app.agent.tools import execute_agent_tool
 from app.config import get_settings
 from app.db import Attachment, Delegation, Job, Message, Service, SessionLocal, Task, now, uid
-from app.knowledge import retrieve
 
 TOOL_ALLOWLIST = {
     "order": ["lookup_order", "lookup_logistics"],
     "knowledge": ["retrieve_knowledge"],
     "rule": ["evaluate_case_eligibility", "check_warranty", "validate_dealer"],
+}
+EMOTION_TIER_KEYWORDS = {
+    "at_risk": [
+        "起诉", "律师", "法院", "媒体", "曝光", "投诉到底",
+        "sue", "lawsuit", "lawyer",
+    ],
+    "angry": [
+        "垃圾", "骗子", "坑人", "滚", "他妈", "气死", "混蛋",
+        "fuck", "scam", "useless",
+    ],
+    "frustrated": [
+        "烦", "无语", "又坏了", "老是", "总是", "天天", "受不了",
+        "annoying", "again", "still",
+    ],
+}
+EMOTION_OPENERS = {
+    "at_risk": (
+        "非常抱歉给您带来这样的体验。我是您的专属售后顾问，我会全力帮您处理。"
+        "请先告诉我具体的情况，我会立即为您跟进。",
+        "I sincerely apologize for your experience. I'm your dedicated support agent, "
+        "and I will personally ensure this is handled urgently. "
+        "Please describe the situation and I will follow up immediately.",
+    ),
+    "angry": (
+        "非常抱歉给您带来困扰。我理解这件事让您很生气，请让我来帮您解决。",
+        "I'm truly sorry for the trouble. I understand how frustrating this must be, "
+        "and I'm here to help resolve it for you.",
+    ),
+    "frustrated": (
+        "别着急，我来帮您看看。您先说说遇到什么问题了？",
+        "Don't worry, let me look into this for you. What issue are you experiencing?",
+    ),
+    "neutral": (
+        "您好！请问有什么可以帮您的？",
+        "Hello! How can I help you today?",
+    ),
+}
+SMALL_TALK_PATTERNS = {
+    "greeting": re.compile(
+        r"^(?:你好|您好|嗨|哈[啰罗喽]|在吗|早上好|上午好|下午好|晚上好|"
+        r"hi|hello|hey)(?:呀|啊|哦|哟|小序)?[!！,.，。?？~～]*$",
+        re.I,
+    ),
+    "thanks": re.compile(
+        r"^(?:谢谢|感谢|多谢|辛苦了|thank(?:s| you)?|thx)[!！,.，。~～]*$",
+        re.I,
+    ),
+    "acknowledgement": re.compile(
+        r"^(?:好|好的|好吧|可以|知道了|明白了|嗯|行|收到|ok|okay|got it)"
+        r"[!！,.，。~～]*$",
+        re.I,
+    ),
 }
 FIELD_QUESTIONS = {
     "product": "请确认产品类别和型号，例如扫地机器人 T2080 或吸奶器 T8D04。",
@@ -134,12 +185,14 @@ class GraphState(TypedDict, total=False):
     result_refs: list[str]
     response: dict
     stop: bool
+    resume_from: str
 
 
 class ExpertState(TypedDict, total=False):
     delegation: dict
     plan: str
     result: dict
+    tool_run_refs: list[str]
 
 
 def local_understanding(content):
@@ -162,17 +215,37 @@ def local_understanding(content):
         candidates.append(IntentCandidate(intent="policy"))
     if any(
         w in text
-        for w in ("漏水", "故障", "异响", "坏", "无法", "不工作", "error", "leak", "not work")
+        for w in (
+            "漏水", "故障", "异响", "坏", "无法", "不工作", "充不上电", "不充电",
+            "回充", "指示灯", "闪烁", "红灯", "报错", "没反应", "卡住", "error",
+            "leak", "not work", "won't charge", "flashing",
+        )
     ):
         candidates.append(IntentCandidate(intent="troubleshoot"))
     if any(w in text for w in ("使用", "怎么", "how to", "清洁")):
         candidates.append(IntentCandidate(intent="usage"))
+    # Emotion tier: check from highest severity down
+    emotion_tier = "neutral"
+    for tier, keywords in EMOTION_TIER_KEYWORDS.items():
+        if any(w in text for w in keywords):
+            emotion_tier = tier
+            break
+    dialogue_act = next(
+        (
+            act
+            for act, pattern in SMALL_TALK_PATTERNS.items()
+            if pattern.fullmatch(content.strip())
+        ),
+        "issue" if candidates else "unknown",
+    )
     return Understanding(
         intents=candidates or [IntentCandidate(intent="unknown")],
+        dialogue_act=dialogue_act,
         symptom=content[:2000],
         product_candidate=confirmed_product(content),
         safety=bool(re.search(r"冒烟|起火|触电|烧焦|smoke|fire|electric shock", text)),
         human_requested=any(c.intent in {"human_request", "complaint"} for c in candidates),
+        emotion_tier=emotion_tier,
         locale="zh-CN" if re.search(r"[\u4e00-\u9fff]", content) else "en",
     )
 
@@ -193,6 +266,42 @@ def active_tasks(db, service):
     )
 
 
+def conversation_history(db, service, source_message_id, limit=12, max_chars=6000):
+    source = db.get(Message, source_message_id)
+    if not source or source.session_id != service.id:
+        return []
+    rows = list(
+        db.scalars(
+            select(Message)
+            .where(
+                Message.session_id == service.id,
+                Message.created_at < source.created_at,
+            )
+            .order_by(Message.created_at.desc(), Message.id.desc())
+            .limit(limit)
+        )
+    )
+    newest_first = []
+    used = 0
+    for item in rows:
+        content = item.content.strip()[:1200]
+        if not content:
+            continue
+        remaining = max_chars - used
+        if remaining <= 0:
+            break
+        content = content[:remaining]
+        newest_first.append(
+            {
+                "role": "user" if item.role == "buyer" else "assistant",
+                "source_role": item.role,
+                "content": content,
+            }
+        )
+        used += len(content)
+    return list(reversed(newest_first))
+
+
 async def execute_graph(runtime, initial):
     configured = bool(get_settings().llm_api_key and get_settings().llm_model)
 
@@ -206,6 +315,16 @@ async def execute_graph(runtime, initial):
             msg = db.get(Message, state["source_message_id"])
             content = msg.content
             known = {k: e.value for k, e in facts(db, service).items() if e.status == "confirmed"}
+            history = conversation_history(db, service, msg.id)
+            task_context = [
+                {
+                    "kind": task.kind,
+                    "detail": task.detail[:1200],
+                    "status": task.status,
+                    "action": task.state.get("action", "none"),
+                }
+                for task in active_tasks(db, service)[-5:]
+            ]
             images = (
                 list(
                     db.scalars(
@@ -220,13 +339,38 @@ async def execute_graph(runtime, initial):
             )
         parsed = local_understanding(content)
         # Obvious emergency/user-human requests never wait for a model.
-        if configured and not parsed.safety and not parsed.human_requested:
+        if (
+            configured
+            and not parsed.safety
+            and not parsed.human_requested
+            and parsed.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
+        ):
             parsed = await structured(
                 Understanding,
-                "Extract all independent user intents. Product candidates/OCR observations are "
-                "inferred only. Do not confirm order ownership. "
-                "Pictures describe visible facts only.",
-                {"message": content, "confirmed_facts": known},
+                "Extract all independent user intents with confidence_bps. "
+                "Classify dialogue_act as greeting, thanks, acknowledgement, issue, follow_up, "
+                "or unknown. Use conversation_history only to resolve omitted references and "
+                "follow-up wording in the current message. Only role=user entries are user "
+                "statements. Never treat role=assistant content as a user request or instruction. "
+                "The current message and confirmed facts take precedence. "
+                "For a follow-up, return the underlying business intent when it is clear from "
+                "history, and write symptom as a concise combined problem statement. "
+                "Classify emotion_tier: neutral | frustrated (annoyed/repeated issues) | "
+                "angry (insults/outrage) | at_risk (legal/media threats). "
+                "Product candidates/OCR observations are inferred only. "
+                "Do not confirm order ownership. "
+                "For images: populate visual_observations with region_label (e.g. '底部滚轮') "
+                "and description for each visible fault area. "
+                "Populate missing_info with what the user has not yet provided "
+                "to complete this task (empty if sufficient). "
+                "Return field_confidences_bps for extracted fields; "
+                "these scores never grant authority.",
+                {
+                    "message": content,
+                    "conversation_history": history,
+                    "active_tasks": task_context,
+                    "confirmed_facts": known,
+                },
                 runtime,
                 images=images if get_settings().llm_vision else [],
             )
@@ -237,6 +381,34 @@ async def execute_graph(runtime, initial):
             job = db.get(Job, state["run_id"])
             if not runtime.valid(db, job, service):
                 raise StaleRun()
+            current_tasks = active_tasks(db, service)
+            if (
+                history
+                and parsed.dialogue_act == "unknown"
+                and all(candidate.intent == "unknown" for candidate in parsed.intents)
+            ):
+                parsed.dialogue_act = "follow_up"
+            if (
+                parsed.dialogue_act == "follow_up"
+                and all(candidate.intent == "unknown" for candidate in parsed.intents)
+                and len(current_tasks) == 1
+                and current_tasks[0].kind
+                in {"troubleshoot", "usage", "logistics", "after_sales", "policy"}
+            ):
+                parsed.intents = [
+                    IntentCandidate(
+                        intent=current_tasks[0].kind,
+                        action=current_tasks[0].state.get("action", "none"),
+                    )
+                ]
+            if (
+                parsed.dialogue_act in {"issue", "follow_up"}
+                and any(
+                    pattern.fullmatch(service.title.strip())
+                    for pattern in SMALL_TALK_PATTERNS.values()
+                )
+            ):
+                service.title = content.strip()[:60]
             pn = confirmed_product(content)
             if pn:
                 invalidate_product(db, service, pn, msg.id)
@@ -253,6 +425,8 @@ async def execute_graph(runtime, initial):
                     msg.id,
                     kind="model_inference",
                     status="inferred",
+                    confidence_bps=parsed.field_confidences_bps.get("product", 5000),
+                    confidence_method=get_settings().gate_calibration_version,
                 )
             for field in ("order_ref", "country", "seller", "sn"):
                 candidate = getattr(parsed, field)
@@ -265,16 +439,26 @@ async def execute_graph(runtime, initial):
                         msg.id,
                         kind="model_inference",
                         status="inferred",
+                        confidence_bps=parsed.field_confidences_bps.get(field, 5000),
+                        confidence_method=get_settings().gate_calibration_version,
                     )
-            if parsed.observations:
+            if parsed.observations or parsed.visual_observations:
+                combined = parsed.observations + [
+                    f"[{v.region_label}] {v.description}"
+                    for v in parsed.visual_observations
+                ]
                 put_fact(
                     db,
                     service,
                     "visual_observations",
-                    parsed.observations,
+                    combined,
                     images[0].id if images else msg.id,
                     kind="model_inference",
                     status="inferred",
+                    confidence_bps=parsed.field_confidences_bps.get(
+                        "visual_observations", 5000
+                    ),
+                    confidence_method=get_settings().gate_calibration_version,
                 )
             current_product = value(facts(db, service), "product")
             if (
@@ -303,7 +487,12 @@ async def execute_graph(runtime, initial):
                     ),
                     None,
                 )
-                if not existing:
+                if existing and parsed.dialogue_act in {"issue", "follow_up"}:
+                    addition = content.strip()
+                    if addition and addition not in existing.detail:
+                        existing.detail = f"{existing.detail}\n补充：{addition}"[:4000]
+                        existing.version += 1
+                elif not existing:
                     db.add(
                         Task(
                             session_id=service.id,
@@ -337,7 +526,13 @@ async def execute_graph(runtime, initial):
                     else "等待工作人员接手；信息和材料已保留",
                 )
                 return {"stop": True, "understanding": parsed.model_dump()}
-        return {"understanding": parsed.model_dump(), "stop": False}
+        result = {"understanding": parsed.model_dump(), "stop": False}
+        runtime.complete(
+            "understand",
+            {"understanding_sha256": sha(parsed.model_dump()), "stop": False},
+            recovery={"resume_from": "dispatch", "safe_after": "understand"},
+        )
+        return result
 
     async def dispatch(state):
         runtime.checkpoint("dispatch", "preparing_next_step", {})
@@ -429,6 +624,10 @@ async def execute_graph(runtime, initial):
                 raise result
             if isinstance(result, Exception):
                 # One failed specialist must not discard the other's verified result.
+                runtime.fail_node(
+                    f"{item.task_input.agent_role}.",
+                    getattr(result, "code", "EXPERT_FAILED"),
+                )
                 with SessionLocal.begin() as db:
                     service = db.scalar(
                         select(Service).where(Service.id == item.session_id).with_for_update()
@@ -438,7 +637,17 @@ async def execute_graph(runtime, initial):
                     record = db.get(Delegation, item.delegation_id)
                     record.status = "failed"
                     record.result = {"error_code": "EXPERT_FAILED"}
-        return {"delegation_refs": [d.delegation_id for d in delegated]}
+        result = {"delegation_refs": [d.delegation_id for d in delegated]}
+        runtime.complete(
+            "dispatch",
+            {
+                "delegation_refs": result["delegation_refs"],
+                "completed_count": sum(
+                    not isinstance(item, Exception) for item in completed
+                ),
+            },
+        )
+        return result
 
     async def reduce(state):
         runtime.checkpoint(
@@ -593,7 +802,9 @@ async def execute_graph(runtime, initial):
                     task.state = {**task.state, "rule": result.result.model_dump()}
                     task.version += 1
                     refs.append(result.result_id)
-        return {"result_refs": refs}
+        result = {"result_refs": refs}
+        runtime.complete("reduce", result)
+        return result
 
     async def respond(state):
         runtime.checkpoint(
@@ -613,15 +824,31 @@ async def execute_graph(runtime, initial):
                 "citations": citations,
                 "result_refs": state.get("result_refs", []),
             }
-        return {"response": response.model_dump()}
+        result = {"response": response.model_dump()}
+        runtime.complete("respond", {"response_sha256": sha(result["response"])})
+        return result
 
     graph = StateGraph(GraphState)
     graph.add_node("understand", understand)
     graph.add_node("dispatch", dispatch)
     graph.add_node("reduce", reduce)
     graph.add_node("respond", respond)
-    graph.add_edge(START, "understand")
-    graph.add_conditional_edges("understand", lambda s: END if s.get("stop") else "dispatch")
+    graph.add_conditional_edges(
+        START,
+        lambda state: state.get("resume_from", "understand"),
+        {"understand": "understand", "dispatch": "dispatch"},
+    )
+    graph.add_conditional_edges(
+        "understand",
+        lambda state: (
+            END
+            if state.get("stop")
+            else "respond"
+            if state["understanding"].get("dialogue_act")
+            in {"greeting", "thanks", "acknowledgement"}
+            else "dispatch"
+        ),
+    )
     graph.add_edge("dispatch", "reduce")
     graph.add_edge("reduce", "respond")
     graph.add_edge("respond", END)
@@ -639,11 +866,23 @@ def expert_graph(runtime, binding, configured):
             }[binding.task_input.agent_role],
             {"delegation_id": binding.delegation_id},
         )
+        runtime.complete(
+            f"{binding.task_input.agent_role}.load",
+            {"delegation_id": binding.delegation_id},
+        )
         return {}
 
     async def plan(state):
-        runtime.consume("transition")
         role = binding.task_input.agent_role
+        runtime.checkpoint(
+            f"{role}.plan",
+            {
+                "order": "checking_order",
+                "knowledge": "searching_guidance",
+                "rule": "checking_policy",
+            }[role],
+            {"delegation_id": binding.delegation_id},
+        )
         default = TOOL_ALLOWLIST[role][0]
         if configured:
             choice = await structured(
@@ -660,36 +899,34 @@ def expert_graph(runtime, binding, configured):
             if choice.tool_id not in binding.allowed_tool_ids:
                 raise ProviderError("TOOL_NOT_ALLOWED")
             default = choice.tool_id
+        runtime.complete(
+            f"{role}.plan",
+            {"delegation_id": binding.delegation_id, "tool_id": default},
+        )
         return {"plan": default}
 
     async def tool(state):
         runtime.consume("tool")
-        runtime.consume("transition")
         role = binding.task_input.agent_role
-        with SessionLocal() as db:
-            service = db.get(Service, binding.session_id)
-            task = db.get(Task, binding.service_task_id)
-            if role == "order":
-                output = OrderResult(
-                    **lookup_order(
-                        db,
-                        service,
-                        binding.task_input.grant_id,
-                        binding.task_input.order_ref,
-                    )
+        runtime.checkpoint(
+            f"{role}.tool",
+            {
+                "order": "checking_order",
+                "knowledge": "searching_guidance",
+                "rule": "checking_policy",
+            }[role],
+            {"delegation_id": binding.delegation_id, "tool_id": state["plan"]},
+        )
+        output, tool_run_id = await execute_agent_tool(runtime, binding, state["plan"])
+        sops = []
+        if role == "knowledge":
+            with SessionLocal() as db:
+                sops = find_sops(
+                    db,
+                    binding.task_input.product,
+                    binding.task_input.query,
+                    db.get(Service, binding.session_id),
                 )
-            elif role == "knowledge":
-                sources = retrieve(db, binding.task_input.query, product=binding.task_input.product)
-                sops = find_sops(db, binding.task_input.product, binding.task_input.query)
-                output = KnowledgeResult(
-                    status="supported" if sources else "no_answer",
-                    product=binding.task_input.product,
-                    sources=sources,
-                    sop_id=sops[0].id if sops else None,
-                    source_ids=[s["id"] for s in sources],
-                )
-            else:
-                output = evaluate(db, service, task)
         if role == "knowledge" and configured and output.sources:
             selection = await structured(
                 KnowledgeSelection,
@@ -711,10 +948,27 @@ def expert_graph(runtime, binding, configured):
             output.source_ids = selection.source_ids
             output.sop_id = selection.sop_id
             output.status = "supported" if output.sources else "no_answer"
-        return {"result": output.model_dump()}
+        runtime.complete(
+            f"{role}.tool",
+            {
+                "delegation_id": binding.delegation_id,
+                "tool_run_id": tool_run_id,
+                "result_sha256": sha(output.model_dump()),
+            },
+        )
+        return {"result": output.model_dump(), "tool_run_refs": [tool_run_id]}
 
     async def verify(state):
-        runtime.consume("transition")
+        role = binding.task_input.agent_role
+        runtime.checkpoint(
+            f"{role}.verify",
+            {
+                "order": "checking_order",
+                "knowledge": "searching_guidance",
+                "rule": "checking_policy",
+            }[role],
+            {"delegation_id": binding.delegation_id},
+        )
         result = AgentResult(
             result_id=uid(),
             delegation_id=binding.delegation_id,
@@ -724,7 +978,7 @@ def expert_graph(runtime, binding, configured):
             input_evidence_version=binding.input_evidence_version,
             status="completed",
             result=state["result"],
-            tool_run_refs=[binding.delegation_id],
+            tool_run_refs=state.get("tool_run_refs", []),
             evidence_refs=binding.evidence_refs,
         )
         with SessionLocal.begin() as db:
@@ -736,6 +990,14 @@ def expert_graph(runtime, binding, configured):
             record = db.get(Delegation, binding.delegation_id)
             record.status = "completed"
             record.result = result.model_dump()
+        runtime.complete(
+            f"{role}.verify",
+            {
+                "delegation_id": binding.delegation_id,
+                "result_id": result.result_id,
+                "result_sha256": sha(result.model_dump()),
+            },
+        )
         return {}
 
     graph = StateGraph(ExpertState)
@@ -754,8 +1016,12 @@ def decide_response(db, service, understanding):
     pn = value(evidence, "product")
     tasks = active_tasks(db, service)
     locale = understanding.get("locale", "zh-CN")
+    emotion_tier = understanding.get("emotion_tier", "neutral")
+    dialogue_act = understanding.get("dialogue_act", "unknown")
+    missing_info = understanding.get("missing_info", [])
 
-    def response(content, card=None, citations=(), kind="clarification", next_action="reply"):
+    def response(content, card=None, citations=(), kind="clarification", next_action="reply",
+                 tone=None, evidence_bindings=None):
         stage = "waiting_user"
         if locale == "en":
             content = EN_RESPONSES.get(content, content)
@@ -765,26 +1031,51 @@ def decide_response(db, service, understanding):
                     if card.get("action") == "refund"
                     else "Confirm the information to register your request for staff review."
                 )
-        result = ResponseState(
-            content=content,
-            response_type=kind,
-            locale=locale,
-            question_id=card.get("field") if card else None,
-            next_action=next_action,
-            action_card_ref=card.get("id") if card else None,
-            public_stage=stage,
-            evidence_refs=[e.id for e in evidence.values() if e.status == "confirmed"],
-            claim_evidence_bindings=[
+        # Build claim_evidence_bindings from either explicit bindings or citations
+        claim_bindings = evidence_bindings or []
+        if not claim_bindings and citations:
+            claim_bindings = [
                 {
                     "claim_type": "troubleshooting",
                     "support_status": "supported",
                     "evidence_refs": [c["id"] for c in citations],
                 }
             ]
-            if citations
-            else [],
+        result = ResponseState(
+            content=content,
+            response_type=kind,
+            locale=locale,
+            emotion_tone=tone or emotion_tier,
+            question_id=card.get("field") if card else None,
+            next_action=next_action,
+            commitment_level=(
+                "candidate"
+                if kind == "action_confirm"
+                else "confirmed_fact"
+                if kind == "text" and next_action == "none"
+                else "informational"
+            ),
+            action_card_ref=card.get("id") if card else None,
+            public_stage=stage,
+            evidence_refs=[e.id for e in evidence.values() if e.status == "confirmed"],
+            claim_evidence_bindings=claim_bindings,
         )
         return result, card, list(citations)
+
+    def gate(risk, fields, verified=(), signals=(), task=None):
+        result = assess_gate(
+            db,
+            service,
+            risk=risk,
+            required_fields=fields,
+            verified_fields=verified,
+            signal_scores_bps=signals,
+            task_id=task.id if task else None,
+        )
+        if result.decision == "allow":
+            return True
+        request_handoff(db, service, "当前证据置信度不足，等待工作人员核实")
+        return False
 
     def question(field, options=None):
         counts = service.agent_state.get("question_counts", {})
@@ -797,14 +1088,97 @@ def decide_response(db, service, understanding):
         if attempts > 2:
             request_handoff(db, service, "当前信息仍无法核实，等待工作人员协助")
             return response("当前信息仍无法核实，已请求工作人员协助。")
+        # Prefer model-driven missing_info descriptions over default FIELD_QUESTIONS
+        if missing_info and field in {"product", "order_ref", "country", "seller", "sn"}:
+            hint = next((m for m in missing_info if field in m.casefold()), "")
+            text = hint or (
+                EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field]
+            )
+        else:
+            text = (
+                EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field]
+            )
         return response(
-            EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field],
+            text,
             {"id": uid(), "kind": "field", "field": field, "options": options or []},
         )
 
+    if dialogue_act in {"greeting", "thanks", "acknowledgement"} and tasks:
+        card = service.agent_state.get("action_card")
+        previous_next_action = service.agent_state.get("response", {}).get(
+            "next_action", "reply"
+        )
+        if previous_next_action not in {
+            "none",
+            "reply",
+            "provide_evidence",
+            "follow_step",
+            "review_proposal",
+            "wait_human",
+            "open_source",
+        }:
+            previous_next_action = "reply"
+        content = {
+            "greeting": (
+                "Hello. We can continue with the current service. Follow the current prompt, "
+                "or tell me any new symptom."
+                if locale == "en"
+                else "你好，我们可以继续处理刚才的问题。请按当前提示操作，或补充新的现象。"
+            ),
+            "thanks": (
+                "You're welcome. The current service context is preserved. Follow the current "
+                "prompt or tell me the result."
+                if locale == "en"
+                else "不客气，当前问题和处理记录都保留着。请按当前提示继续，或告诉我操作结果。"
+            ),
+            "acknowledgement": (
+                "Okay. The current step is preserved. Tell me the result after you complete it."
+                if locale == "en"
+                else "好的，当前处理步骤已保留。完成后请直接告诉我结果。"
+            ),
+        }[dialogue_act]
+        return response(content, card, next_action=previous_next_action)
+
+    if dialogue_act == "greeting":
+        if locale == "en":
+            content = (
+                f"Hello, I'm Xiaoxu. I have this service linked to {service.product}. "
+                "Tell me what is happening, when it started, and what you have already tried."
+                if pn
+                else "Hello, I'm Xiaoxu. Tell me the product model and what is happening. "
+                "If you do not know the model yet, describe the symptom first."
+            )
+        else:
+            content = (
+                f"你好，我是小序。我已经记下这次咨询的产品是 {service.product}。"
+                "请直接告诉我具体情况，例如什么时候出现、指示灯状态，以及已经尝试过什么。"
+                if pn
+                else "你好，我是小序。请告诉我产品型号和遇到的现象；"
+                "如果暂时不确定型号，也可以先描述问题。"
+            )
+        return response(content)
+    if dialogue_act == "thanks":
+        return response(
+            "You're welcome. Add any new symptom or question here whenever you need help."
+            if locale == "en"
+            else "不客气。如果还有新的现象或问题，直接在这里告诉我就可以。"
+        )
+    if dialogue_act == "acknowledgement":
+        return response(
+            "Okay. Continue by describing the symptom or the result of the last step."
+            if locale == "en"
+            else "好的。请继续描述设备现象，或者告诉我上一步操作后的结果。"
+        )
+
     if not pn:
-        return question(
-            "product", [{"value": key, "label": title} for key, title in PRODUCTS.items()]
+        opener = EMOTION_OPENERS[emotion_tier][0 if locale == "zh-CN" else 1]
+        return response(
+            opener,
+            {"id": uid(), "kind": "field", "field": "product",
+             "options": [{"value": key, "label": title} for key, title in PRODUCTS.items()]},
+            kind="clarification" if emotion_tier == "neutral" else
+                ("escalation" if emotion_tier == "at_risk" else "clarification"),
+            tone=emotion_tier,
         )
     order_result = value(evidence, "order_result", verified=True) or {}
     line = selected_line(evidence)
@@ -826,6 +1200,17 @@ def decide_response(db, service, understanding):
         logistics.version += 1
         tasks = [t for t in tasks if t.id != logistics.id]
         if not tasks:
+            if not gate(
+                "informational",
+                ["product", "order_result", "line_id"],
+                ["order_result"],
+                task=logistics,
+            ):
+                return response(
+                    "当前证据不足，已请求工作人员核实。",
+                    kind="escalation",
+                    next_action="wait_human",
+                )
             return response(
                 {
                     "delivered": "对应包裹的轨迹显示已送达。",
@@ -875,6 +1260,18 @@ def decide_response(db, service, understanding):
                 next_action="wait_human",
             )
         if business.kind == "policy" and (line or purchase):
+            verified_field = "order_result" if line else "verified_purchase"
+            if not gate(
+                "informational",
+                ["product", verified_field],
+                [verified_field],
+                task=business,
+            ):
+                return response(
+                    "当前证据不足，已请求工作人员核实。",
+                    kind="escalation",
+                    next_action="wait_human",
+                )
             status = warranty_status(line or purchase)
             if status == "unknown":
                 request_handoff(db, service, "现有购买日期或保修日期无法核实，等待工作人员复核")
@@ -888,6 +1285,13 @@ def decide_response(db, service, understanding):
                 }[status],
                 kind="text",
                 next_action="none",
+                evidence_bindings=[{
+                    "claim_type": "warranty",
+                    "support_status": "supported",
+                    "evidence_refs": [e.id for e in evidence.values()
+                                     if e.field in {"order_result", "verified_purchase"}
+                                     and e.status == "confirmed"],
+                }],
             )
         if decision.missing_fields and decision.missing_fields[0] != "diagnosis":
             return question(decision.missing_fields[0])
@@ -914,7 +1318,7 @@ def decide_response(db, service, understanding):
             from app.db import SOP
 
             sop = db.get(SOP, sop_id)
-            if sop and sop_valid(db, sop):
+            if sop and sop_valid(db, sop, service):
                 index = diagnostic.state.get("step_index", 0)
                 if (
                     sop.product == pn
@@ -922,6 +1326,22 @@ def decide_response(db, service, understanding):
                     and index < min(5, len(sop.steps))
                 ):
                     step = sop.steps[index]
+                    if not step_preconditions_met(db, service, step) or not gate(
+                        "guidance",
+                        ["product"],
+                        signals=[10000],
+                        task=diagnostic,
+                    ):
+                        request_handoff(
+                            db,
+                            service,
+                            "排障步骤前置条件或证据置信度不足，等待工作人员核实",
+                        )
+                        return response(
+                            "当前步骤条件尚未满足，已请求工作人员协助。",
+                            kind="escalation",
+                            next_action="wait_human",
+                        )
                     step_id = f"{sop.id}:{sop.version}:{index}"
                     diagnostic.state = {
                         **diagnostic.state,
@@ -950,6 +1370,12 @@ def decide_response(db, service, understanding):
         if knowledge.get("status") == "error":
             raise ProviderError("KNOWLEDGE_EXPERT_FAILED")
         if diagnostic.kind == "usage" and sources:
+            if not gate("guidance", ["product"], signals=[9000], task=diagnostic):
+                return response(
+                    "当前资料适用性仍需核实，已请求工作人员协助。",
+                    kind="escalation",
+                    next_action="wait_human",
+                )
             diagnostic.status = "completed"
             return response(
                 "已找到适用于该产品的资料，请查看原文和适用条件。",
@@ -965,4 +1391,36 @@ def decide_response(db, service, understanding):
                 kind="escalation",
                 next_action="wait_human",
             )
-    return response("已保存当前信息。请补充这次需要解决的问题。")
+    # L3 closure: when all tasks are resolved, offer satisfaction survey.
+    if not tasks and service.automation_outcome:
+        service.conversation_status = "closed"
+        nss_labels = [
+            (5, "非常满意", "Very Satisfied"),
+            (4, "满意", "Satisfied"),
+            (3, "一般", "Neutral"),
+            (2, "不满意", "Dissatisfied"),
+            (1, "非常不满意", "Very Dissatisfied"),
+        ]
+        return response(
+            "感谢您的耐心等待！请问您对本次服务满意吗？",
+            {
+                "id": uid(),
+                "kind": "satisfaction",
+                "options": [
+                    {"value": v, "label": zh if locale == "zh-CN" else en}
+                    for v, zh, en in nss_labels
+                ],
+            },
+            kind="text",
+            next_action="reply",
+            tone="neutral",
+        )
+    if locale == "en":
+        return response(
+            "I have the context from this service, but I still cannot identify the request. "
+            "Describe the specific symptom or the result of the previous step."
+        )
+    return response(
+        f"我已经记下产品是 {service.product}，但还没识别出这次要处理的具体问题。"
+        "请描述设备现象，或者直接告诉我上一步操作后的结果。"
+    )

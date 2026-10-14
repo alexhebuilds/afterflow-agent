@@ -41,6 +41,7 @@ export const usePortal = defineStore('portal', () => {
   const identity = ref<Identity>()
   const capabilities = ref<Capabilities>()
   const services = ref<ServiceSummary[]>([])
+  const returnServiceRef = ref(sessionStorage.getItem('traceweave:return-service') ?? '')
   const notice = ref('')
   const error = ref('')
   const ready = ref(false)
@@ -51,6 +52,14 @@ export const usePortal = defineStore('portal', () => {
     notice.value = text
     clearTimeout(timer)
     timer = setTimeout(() => { notice.value = '' }, 7000)
+  }
+  function rememberService(ref: string) {
+    returnServiceRef.value = ref
+    sessionStorage.setItem('traceweave:return-service', ref)
+  }
+  function clearReturnService() {
+    returnServiceRef.value = ''
+    sessionStorage.removeItem('traceweave:return-service')
   }
   async function refreshIdentity() {
     identity.value = await api<Identity>('/auth/me')
@@ -88,6 +97,6 @@ export const usePortal = defineStore('portal', () => {
     await loadServices()
     notify('访客期间的服务已绑定到当前账号')
   }
-  return { identity, capabilities, services, notice, error, ready, boot, loadServices,
-    refreshIdentity, authenticate, logout, claim, notify }
+  return { identity, capabilities, services, returnServiceRef, notice, error, ready, boot, loadServices,
+    refreshIdentity, authenticate, logout, claim, rememberService, clearReturnService, notify }
 })

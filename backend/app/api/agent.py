@@ -7,6 +7,7 @@ from datetime import date, timedelta
 from fastapi import APIRouter, HTTPException, Request, Response
 from sqlalchemy import select
 
+from app.agent.audit import append_decision_event, verify_chain
 from app.agent.domain import (
     PRODUCTS,
     TERMINAL,
@@ -16,7 +17,6 @@ from app.agent.domain import (
     facts,
     grant_for,
     invalidate_product,
-    lookup_order,
     put_fact,
     request_handoff,
     sha,
@@ -26,25 +26,39 @@ from app.agent.schemas import (
     CaseConfirmation,
     CaseReview,
     ConfirmationChallenge,
+    ExternalCaseSubmit,
+    ExternalCaseSync,
+    GovernanceReview,
     GrantInput,
     MaterialInput,
     PurchaseVerification,
+    RulePackageCreate,
     RunControl,
+    SatisfactionInput,
     SOPPublish,
     StepFeedback,
 )
+from app.agent.tools import ToolExecutionError, execute_case_tool
 from app.agent.views import ChallengeView
 from app.auth import DB, Auth, seller
 from app.db import (
     SOP,
     Attachment,
+    CaseOperation,
     CaseProposal,
+    DecisionEvent,
     Document,
+    GateDecision,
     Job,
+    NodeExecution,
     OrderGrant,
+    RulePackage,
+    RuleRun,
     RunAttempt,
+    Service,
     ServiceCase,
     Task,
+    ToolRun,
     now,
 )
 from app.model import enqueue
@@ -119,7 +133,9 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
         grant = grant_for(db, service, order_ref)
         if not grant:
             raise HTTPException(409, "请先核验订单归属")
-        result = lookup_order(db, service, grant.id, order_ref)
+        result = value(facts(db, service), "order_result", verified=True) or {}
+        if result.get("status") != "found":
+            raise HTTPException(409, "请先完成当前授权范围内的订单查询")
         if data not in {line["line_id"] for line in result["lines"]}:
             raise HTTPException(404, "当前授权范围中没有此订单行")
         put_fact(db, service, body.field, data, source_id)
@@ -153,9 +169,12 @@ def feedback(ref: str, body: StepFeedback, request: Request, db: DB, auth: Auth)
     sop = db.get(SOP, task.state["sop_id"])
     from app.agent.domain import sop_valid
 
-    if not sop or not sop_valid(db, sop) or sop.version != task.state["sop_version"]:
+    if not sop or not sop_valid(db, sop, service) or sop.version != task.state["sop_version"]:
         raise HTTPException(409, "排障来源已变化，需重新核验")
     state = {**task.state, "last_feedback": body.result}
+    index = state.get("step_index", 0)
+    step = sop.steps[index]
+    configured_next = step.get("next_by_result", {}).get(body.result)
     if body.result == "resolved":
         task.status = "completed"
         task.resolution = "买家明确反馈排障后恢复"
@@ -172,6 +191,16 @@ def feedback(ref: str, body: StepFeedback, request: Request, db: DB, auth: Auth)
         state["not_tried_count"] = state.get("not_tried_count", 0) + 1
         if state["not_tried_count"] >= 2:
             request_handoff(db, service, "当前步骤仍未能执行，等待工作人员协助")
+    if isinstance(configured_next, int) and body.result not in {"resolved", "unsafe"}:
+        state["step_index"] = configured_next
+        state["sop_exhausted"] = False
+        state["issued_step_id"] = None
+    elif configured_next == "complete":
+        task.status = "completed"
+        task.resolution = "已按已审核 SOP 的结果分支结束"
+        state["issued_step_id"] = None
+    elif configured_next == "handoff":
+        request_handoff(db, service, "已按排障规则转交工作人员继续处理")
     task.state = state
     task.version += 1
     put_fact(
@@ -233,8 +262,17 @@ def revoke(ref: str, body: RunControl, request: Request, db: DB, auth: Auth):
         if e.field in {"order_result", "line_id"}:
             e.status = "missing"
             e.value = {}
+            e.confidence_bps = 0
+            e.confidence_method = "authorization_revoked.v1"
             e.version += 1
     service.evidence_version += 1
+    append_decision_event(
+        db,
+        service.id,
+        "sensitive_access_revoked",
+        {"fields": ["order_result", "line_id"], "actor": auth.owner},
+        actor=auth.owner,
+    )
     cancel_runs(db, service)
     service.agent_state = {**service.agent_state, "action_card": None}
     return finish(db, service, auth, key, fingerprint, "order_access_revoked", "已撤回订单查询授权")
@@ -264,11 +302,12 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
         or body.product not in policy_source.product_numbers
     ):
         raise HTTPException(422, "保修截止日期必须绑定核验过的产品政策来源")
+    channel_status = dealer_status(db, body.country, body.seller_name)
     payload = {
         "product": body.product,
         "country": body.country.upper(),
         "seller": body.seller_name,
-        "dealer_status": dealer_status(db, body.country, body.seller_name),
+        "dealer_status": channel_status,
         "purchase_date": body.purchase_date,
         "warranty_end_date": body.warranty_end_date,
         "policy_source_id": body.policy_source_id,
@@ -276,6 +315,12 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
         "verification_note": body.verification_note,
     }
     invalidate_product(db, service, body.product, proof.id)
+    service.agent_state = {
+        **service.agent_state,
+        "purchase_channel": (
+            "authorized_dealer" if channel_status == "authorized" else "unverified"
+        ),
+    }
     put_fact(db, service, "purchase_proof", proof.id, proof.id, kind="staff_verified")
     put_fact(db, service, "verified_purchase", payload, proof.id, kind="staff_verified")
     return finish(
@@ -320,6 +365,23 @@ def confirm(ref: str, body: CaseConfirmation, request: Request, db: DB, auth: Au
     service.agent_state = {**service.agent_state, "action_card": None}
     return finish(
         db, service, auth, key, fingerprint, "case_recorded", "信息已登记，等待工作人员审核办理"
+    )
+
+
+@router.post("/services/{ref}/satisfaction")
+def satisfaction(ref: str, body: SatisfactionInput, request: Request, db: DB, auth: Auth):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    service.summary = {**service.summary, "rating": body.score, "nps": body.nps_score}
+    service.conversation_status = "closed"
+    service.status = "closed"
+    service.next_action = "服务已结束，记录可随时查询"
+    service.agent_state = {**service.agent_state, "action_card": None, "response": None}
+    return finish(
+        db, service, auth, key, fingerprint,
+        "satisfaction_recorded",
+        f"感谢您的评分！您的 {'好评' if body.score >= 4 else '反馈'} 帮助我们持续改进。",
     )
 
 
@@ -385,11 +447,129 @@ def archive(ref: str, run_id: str, db: DB, auth: Auth):
             select(RunAttempt).where(RunAttempt.run_id == run_id).order_by(RunAttempt.version)
         )
     )
+    attempt_ids = [attempt.id for attempt in attempts]
+    nodes = list(
+        db.scalars(
+            select(NodeExecution)
+            .where(NodeExecution.attempt_id.in_(attempt_ids))
+            .order_by(NodeExecution.attempt_id, NodeExecution.sequence)
+        )
+    )
+    tool_runs = list(
+        db.scalars(
+            select(ToolRun)
+            .where(ToolRun.session_id == service.id)
+            .where(
+                (ToolRun.attempt_id.in_(attempt_ids))
+                | ((ToolRun.attempt_id.is_(None)) & (ToolRun.case_id.is_not(None)))
+            )
+            .order_by(ToolRun.started_at)
+        )
+    )
+    rules = list(
+        db.scalars(
+            select(RuleRun)
+            .where(RuleRun.session_id == service.id)
+            .order_by(RuleRun.created_at)
+        )
+    )
+    gates = list(
+        db.scalars(
+            select(GateDecision)
+            .where(GateDecision.session_id == service.id)
+            .order_by(GateDecision.created_at)
+        )
+    )
+    audit = list(
+        db.scalars(
+            select(DecisionEvent)
+            .where(DecisionEvent.session_id == service.id)
+            .order_by(DecisionEvent.id)
+        )
+    )
     return {
-        "mode": "recorded_replay",
+        "service_ref": service.service_ref,
+        "service_title": service.title,
+        "run_id": run_id,
+        "mode": "verified_recorded_replay",
         "read_only": True,
         "attempts": [a.manifest for a in attempts if a.manifest],
+        "nodes": [
+            {
+                "attempt_id": node.attempt_id,
+                "sequence": node.sequence,
+                "node": node.node,
+                "stage": node.stage,
+                "status": node.status,
+                "state_ref": node.state_ref,
+                "state_sha256": node.state_sha256,
+                "error_code": node.error_code,
+                "started_at": node.started_at,
+                "finished_at": node.finished_at,
+            }
+            for node in nodes
+        ],
+        "tool_runs": [
+            {
+                "id": run.id,
+                "attempt_id": run.attempt_id,
+                "delegation_id": run.delegation_id,
+                "tool_id": run.tool_id,
+                "status": run.status,
+                "input_hash": run.input_hash,
+                "input_summary": run.input_summary,
+                "output_hash": run.output_hash,
+                "output_payload": run.output_payload,
+                "error_code": run.error_code,
+                "attempts": run.attempts,
+                "duration_ms": run.duration_ms,
+            }
+            for run in tool_runs
+        ],
+        "rule_runs": [
+            {
+                "id": run.id,
+                "task_id": run.task_id,
+                "rule_package_id": run.rule_package_id,
+                "policy_version": run.policy_version,
+                "input_hash": run.input_hash,
+                "output": run.output,
+                "output_hash": run.output_hash,
+            }
+            for run in rules
+        ],
+        "gate_decisions": [
+            {
+                "id": gate.id,
+                "task_id": gate.task_id,
+                "risk": gate.risk,
+                "score_bps": gate.score_bps,
+                "threshold_bps": gate.threshold_bps,
+                "decision": gate.decision,
+                "reason_codes": gate.reason_codes,
+                "evidence_refs": gate.evidence_refs,
+                "calibration_version": gate.calibration_version,
+            }
+            for gate in gates
+        ],
+        "audit_chain": {
+            "events": len(audit),
+            "head": audit[-1].event_hash if audit else None,
+            "verified": verify_chain(audit),
+        },
     }
+
+
+@router.get("/staff/runs/{run_id}/archive")
+def staff_archive(run_id: str, db: DB, auth: Auth):
+    seller(auth, db)
+    job = db.get(Job, run_id)
+    if not job:
+        raise HTTPException(404, "运行记录不存在")
+    service = db.get(Service, job.session_id)
+    if not service:
+        raise HTTPException(404, "关联服务不存在")
+    return archive(service.service_ref, run_id, db, auth)
 
 
 @router.post("/services/{ref}/case-review")
@@ -432,6 +612,145 @@ def case_review(ref: str, body: CaseReview, request: Request, db: DB, auth: Auth
     return finish(db, service, auth, key, fingerprint, "case_review", "工作人员已更新办理审核结果")
 
 
+async def execute_external_case(
+    ref,
+    case_id,
+    body,
+    request,
+    db,
+    auth,
+    tool_id,
+):
+    seller(auth, db)
+    service = get_service(db, ref, auth)
+    check_version(service, body.expected_version)
+    case = db.get(ServiceCase, case_id)
+    if (
+        not case
+        or case.id != body.case_id
+        or case.session_id != service.id
+        or case.version != body.case_version
+    ):
+        raise HTTPException(409, "登记单已更新")
+    if case.reviewer != auth.user_id:
+        raise HTTPException(409, "请先领取办理任务")
+    if tool_id == "submit_case" and (
+        case.integration_mode != "assisted"
+        or case.status not in {"human_reviewing", "manual_review"}
+    ):
+        raise HTTPException(409, "当前登记单不能重复提交外部办理")
+    if tool_id == "sync_case" and (
+        case.integration_mode != "external" or case.status not in {"accepted", "in_progress"}
+    ):
+        raise HTTPException(409, "当前登记单没有可同步的外部办理状态")
+    try:
+        payload, tool_run_id = await execute_case_tool(
+            service.id,
+            case.id,
+            tool_id,
+            actor=auth.user_id,
+        )
+    except ToolExecutionError as exc:
+        raise HTTPException(
+            503,
+            {"code": exc.code, "message": "外部办理系统暂不可用，登记单未标记为已受理"},
+        ) from exc
+
+    db.rollback()
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if previous:
+        return detail_dto(db, service, auth)
+    check_version(service, body.expected_version)
+    case = db.get(ServiceCase, case_id)
+    if not case or case.version != body.case_version or case.reviewer != auth.user_id:
+        raise HTTPException(409, "登记单状态已变化，请重新同步")
+    external_status = payload["status"]
+    case.integration_mode = "external"
+    case.status = external_status
+    case.result = {
+        **case.result,
+        "external_case_ref": payload["external_case_ref"],
+        "provider_status": external_status,
+        "provider_event_id": payload.get("provider_event_id"),
+        "verified_at": payload.get("verified_at"),
+        "tool_run_id": tool_run_id,
+        "at": now().isoformat(),
+    }
+    case.version += 1
+    operation = db.scalar(select(CaseOperation).where(CaseOperation.case_id == case.id))
+    if operation:
+        operation.status = external_status
+        operation.confirmation = {
+            **operation.confirmation,
+            "external_case_ref": payload["external_case_ref"],
+            "provider_event_id": payload.get("provider_event_id"),
+            "verified_at": payload.get("verified_at"),
+        }
+    task = db.get(Task, case.task_id)
+    if external_status == "completed":
+        task.status = "completed"
+        task.resolution = "外部系统完成事件已核验"
+        task.version += 1
+        service.automation_outcome = "externally_verified"
+    elif external_status == "rejected":
+        task.status = "rejected"
+        task.resolution = "外部系统已拒绝办理"
+        task.version += 1
+    else:
+        task.status = "waiting_external"
+        service.automation_outcome = "externally_accepted"
+    return finish(
+        db,
+        service,
+        auth,
+        key,
+        fingerprint,
+        f"external_case_{tool_id}",
+        "外部办理状态已核验",
+    )
+
+
+@router.post("/services/{ref}/cases/{case_id}/submit")
+async def submit_external_case(
+    ref: str,
+    case_id: str,
+    body: ExternalCaseSubmit,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    return await execute_external_case(
+        ref,
+        case_id,
+        body,
+        request,
+        db,
+        auth,
+        "submit_case",
+    )
+
+
+@router.post("/services/{ref}/cases/{case_id}/sync")
+async def sync_external_case(
+    ref: str,
+    case_id: str,
+    body: ExternalCaseSync,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    return await execute_external_case(
+        ref,
+        case_id,
+        body,
+        request,
+        db,
+        auth,
+        "sync_case",
+    )
+
+
 @router.post("/staff/sops")
 def publish_sop(body: SOPPublish, db: DB, auth: Auth):
     seller(auth, db)
@@ -448,16 +767,45 @@ def publish_sop(body: SOPPublish, db: DB, auth: Auth):
         raise HTTPException(422, "来源缺失、不可见或产品不匹配")
     if any(step.source_id not in body.source_ids for step in body.steps):
         raise HTTPException(422, "每个步骤必须引用本次核验的来源")
+    if body.effective_to and body.effective_to <= body.effective_from:
+        raise HTTPException(422, "SOP 失效时间必须晚于生效时间")
+    for index, step in enumerate(body.steps):
+        for target in step.next_by_result.values():
+            if isinstance(target, int) and not (index < target < len(body.steps)):
+                raise HTTPException(422, "SOP 结果分支只能前进到后续有效步骤")
     item = SOP(
         product=body.product,
         title=body.title,
         symptoms=body.symptoms,
-        steps=[s.model_dump() for s in body.steps],
+        steps=[s.model_dump(mode="json") for s in body.steps],
         source_ids=body.source_ids,
         source_hashes={d.id: d.sha256 for d in sources},
+        countries=[country.upper() for country in body.countries],
+        channels=body.channels,
+        effective_from=body.effective_from,
+        effective_to=body.effective_to,
+        state="draft",
         published_by=auth.user_id,
     )
     db.add(item)
+    db.commit()
+    return {"id": item.id, "version": item.version, "state": item.state}
+
+
+@router.post("/staff/sops/{sop_id}/review")
+def review_sop(sop_id: str, body: GovernanceReview, db: DB, auth: Auth):
+    seller(auth, db)
+    item = db.get(SOP, sop_id)
+    if not item:
+        raise HTTPException(404, "SOP 不存在")
+    if item.version != body.expected_version or item.state != "draft":
+        raise HTTPException(409, "SOP 已更新或不在待审核状态")
+    if item.published_by == auth.user_id:
+        raise HTTPException(409, "SOP 创建人与审核人必须不同")
+    item.reviewed_by = auth.user_id
+    item.state = "published" if body.decision == "approve" else "rejected"
+    item.published_at = now() if body.decision == "approve" else None
+    item.version += 1
     db.commit()
     return {"id": item.id, "version": item.version, "state": item.state}
 
@@ -474,6 +822,94 @@ def list_sops(db: DB, auth: Auth):
             "steps": s.steps,
             "source_ids": s.source_ids,
             "state": s.state,
+            "countries": s.countries,
+            "channels": s.channels,
+            "effective_from": s.effective_from,
+            "effective_to": s.effective_to,
+            "created_by": s.published_by,
+            "reviewed_by": s.reviewed_by,
         }
         for s in db.scalars(select(SOP))
+    ]
+
+
+@router.post("/staff/rule-packages")
+def create_rule_package(body: RulePackageCreate, db: DB, auth: Auth):
+    seller(auth, db)
+    if body.effective_to and body.effective_to <= body.effective_from:
+        raise HTTPException(422, "规则失效时间必须晚于生效时间")
+    if any(product not in PRODUCTS for product in body.products):
+        raise HTTPException(422, "规则包含不受支持的产品型号")
+    payload = body.model_dump(mode="json")
+    item = RulePackage(
+        name=body.name,
+        version=body.version,
+        products=body.products,
+        countries=[country.upper() for country in body.countries],
+        channels=body.channels,
+        rules=payload["rules"],
+        sha256=sha(payload),
+        state="draft",
+        effective_from=body.effective_from,
+        effective_to=body.effective_to,
+        created_by=auth.user_id,
+    )
+    db.add(item)
+    db.commit()
+    return {
+        "id": item.id,
+        "name": item.name,
+        "version": item.version,
+        "sha256": item.sha256,
+        "state": item.state,
+    }
+
+
+@router.post("/staff/rule-packages/{package_id}/review")
+def review_rule_package(
+    package_id: str,
+    body: GovernanceReview,
+    db: DB,
+    auth: Auth,
+):
+    seller(auth, db)
+    item = db.get(RulePackage, package_id)
+    if not item:
+        raise HTTPException(404, "规则包不存在")
+    if item.state != "draft" or body.expected_version != 1:
+        raise HTTPException(409, "规则包已更新或不在待审核状态")
+    if item.created_by == auth.user_id:
+        raise HTTPException(409, "规则包创建人与审核人必须不同")
+    item.reviewed_by = auth.user_id
+    item.state = "published" if body.decision == "approve" else "rejected"
+    item.published_at = now() if body.decision == "approve" else None
+    db.commit()
+    return {
+        "id": item.id,
+        "name": item.name,
+        "version": item.version,
+        "sha256": item.sha256,
+        "state": item.state,
+    }
+
+
+@router.get("/staff/rule-packages")
+def list_rule_packages(db: DB, auth: Auth):
+    seller(auth, db)
+    return [
+        {
+            "id": item.id,
+            "name": item.name,
+            "version": item.version,
+            "sha256": item.sha256,
+            "state": item.state,
+            "products": item.products,
+            "countries": item.countries,
+            "channels": item.channels,
+            "effective_from": item.effective_from,
+            "effective_to": item.effective_to,
+            "created_by": item.created_by,
+            "reviewed_by": item.reviewed_by,
+        }
+        for item in db.scalars(select(RulePackage).order_by(RulePackage.name, RulePackage.version))
     ]

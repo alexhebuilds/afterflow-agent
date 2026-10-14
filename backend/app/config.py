@@ -1,6 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -27,7 +28,44 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
     llm_vision: bool = False
-    llm_timeout: float = 45
+    llm_timeout: float = Field(default=45, gt=0, le=300)
+    llm_max_attempts: int = Field(default=3, ge=1, le=5)
+    llm_retry_base_seconds: float = Field(default=0.2, ge=0, le=10)
+    tts_enabled: bool = False
+    tts_api_url: str = (
+        "https://ai-router-cn-pub.anker-in.com/"
+        "openai_passthrough/services/audio/tts/SpeechSynthesizer"
+    )
+    tts_api_key: str = ""
+    tts_model: str = "hackathon/v_model/qwen-audio-3.0-tts-flash"
+    tts_provider: str = "dashscope_audio"
+    tts_voice: str = "longanhuan_v3.6"
+    tts_timeout: float = Field(default=30, gt=0, le=120)
+    tts_cache_dir: str = "var/speech"
+    tts_max_characters: int = Field(default=4000, ge=100, le=10000)
+    asr_enabled: bool = False
+    asr_api_url: str = (
+        "https://ai-router-cn-pub.anker-in.com/"
+        "openai_passthrough/services/aigc/multimodal-generation/generate"
+    )
+    asr_api_key: str = ""
+    asr_model: str = "hackathon/v_model/qwen-audio-3.0-asr-flash"
+    asr_provider: str = "dashscope_audio"
+    asr_timeout: float = Field(default=30, gt=0, le=120)
+    order_integration_mode: Literal["sandbox", "external", "disabled"] = "sandbox"
+    order_api_base_url: str = ""
+    order_api_token: str = ""
+    case_api_base_url: str = ""
+    case_api_token: str = ""
+    tool_timeout: float = Field(default=10, gt=0, le=300)
+    tool_max_attempts: int = Field(default=3, ge=1, le=10)
+    tool_retry_base_seconds: float = Field(default=0.1, ge=0, le=10)
+    tool_circuit_failure_threshold: int = Field(default=5, ge=1, le=100)
+    tool_circuit_window_seconds: int = Field(default=60, ge=1, le=3600)
+    gate_informational_threshold_bps: int = Field(default=7000, ge=0, le=10000)
+    gate_guidance_threshold_bps: int = Field(default=8500, ge=0, le=10000)
+    gate_transactional_threshold_bps: int = Field(default=9000, ge=0, le=10000)
+    gate_calibration_version: str = "evidence-reliability.v1"
 
     model_config = SettingsConfigDict(
         env_file=".env",
@@ -35,9 +73,48 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    @model_validator(mode="after")
+    def validate_gate_thresholds(self):
+        if not (
+            self.gate_informational_threshold_bps
+            <= self.gate_guidance_threshold_bps
+            <= self.gate_transactional_threshold_bps
+        ):
+            raise ValueError("gate thresholds must increase with business risk")
+        return self
+
     @property
     def allowed_origins(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def effective_tts_api_key(self) -> str:
+        return self.tts_api_key or self.llm_api_key
+
+    @property
+    def effective_asr_api_key(self) -> str:
+        return self.asr_api_key or self.llm_api_key
+
+    @property
+    def tts_configured(self) -> bool:
+        return bool(
+            self.tts_enabled
+            and self.tts_api_url
+            and self.effective_tts_api_key
+            and self.tts_model
+            and self.tts_provider
+            and self.tts_voice
+        )
+
+    @property
+    def asr_configured(self) -> bool:
+        return bool(
+            self.asr_enabled
+            and self.asr_api_url
+            and self.effective_asr_api_key
+            and self.asr_model
+            and self.asr_provider
+        )
 
 
 @lru_cache

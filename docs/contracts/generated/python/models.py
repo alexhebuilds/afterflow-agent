@@ -44,6 +44,23 @@ class IntentCandidate(BaseModel):
     )
     intent: Intent = Field(..., title='Intent')
     action: Action | None = Field('none', title='Action')
+    confidence_bps: conint(ge=0, le=10000) | None = Field(5000, title='Confidence Bps')
+
+
+class VisualObservation(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    region_label: constr(max_length=80) | None = Field('', title='Region Label')
+    description: constr(min_length=2, max_length=800) = Field(..., title='Description')
+    confidence_bps: conint(ge=0, le=10000) | None = Field(5000, title='Confidence Bps')
+
+
+class EmotionTier(StrEnum):
+    neutral = 'neutral'
+    frustrated = 'frustrated'
+    angry = 'angry'
+    at_risk = 'at_risk'
 
 
 class Locale(StrEnum):
@@ -68,8 +85,16 @@ class Understanding(BaseModel):
     sn: constr(max_length=100) | None = Field(None, title='Sn')
     safety: bool | None = Field(False, title='Safety')
     human_requested: bool | None = Field(False, title='Human Requested')
+    emotion_tier: EmotionTier | None = Field('neutral', title='Emotion Tier')
     locale: Locale | None = Field('zh-CN', title='Locale')
     observations: List[str] | None = Field(None, max_length=12, title='Observations')
+    visual_observations: List[VisualObservation] | None = Field(
+        None, max_length=6, title='Visual Observations'
+    )
+    missing_info: List[str] | None = Field(None, max_length=8, title='Missing Info')
+    field_confidences_bps: Dict[str, conint(ge=0, le=10000)] | None = Field(
+        None, title='Field Confidences Bps'
+    )
 
 
 class OrderInput(BaseModel):
@@ -128,6 +153,28 @@ class AgentDelegation(BaseModel):
     checkpoint_ref: str | None = Field(None, title='Checkpoint Ref')
 
 
+class DeliveryStatus(StrEnum):
+    delivered = 'delivered'
+    not_delivered = 'not_delivered'
+    unknown = 'unknown'
+
+
+class OrderLine(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    line_id: str = Field(..., title='Line Id')
+    sku: str | None = Field(None, title='Sku')
+    product: str | None = Field(None, title='Product')
+    purchase_date: str | None = Field(None, title='Purchase Date')
+    warranty_end_date: str | None = Field(None, title='Warranty End Date')
+    package_id: str | None = Field(None, title='Package Id')
+    tracking_status: str | None = Field(None, title='Tracking Status')
+    delivery_status: DeliveryStatus = Field(..., title='Delivery Status')
+    dataset_sha256: str | None = Field('', title='Dataset Sha256')
+    source_row: int | None = Field(None, title='Source Row')
+
+
 class Status(StrEnum):
     found = 'found'
     not_found = 'not_found'
@@ -142,7 +189,7 @@ class OrderResult(BaseModel):
     agent_role: Literal['order'] = Field('order', title='Agent Role')
     status: Status = Field(..., title='Status')
     grant_id: str = Field(..., title='Grant Id')
-    lines: List[Dict[str, Any]] | None = Field(None, title='Lines')
+    lines: List[OrderLine] | None = Field(None, title='Lines')
     observed_at: str = Field(..., title='Observed At')
 
 
@@ -185,6 +232,34 @@ class RuleDecision(BaseModel):
     policy_version: str | None = Field(
         'competition-after-sales.v1', title='Policy Version'
     )
+    rule_package_id: str | None = Field(None, title='Rule Package Id')
+
+
+class Risk(StrEnum):
+    informational = 'informational'
+    guidance = 'guidance'
+    transactional = 'transactional'
+    safety = 'safety'
+
+
+class Decision(StrEnum):
+    allow = 'allow'
+    clarify = 'clarify'
+    handoff = 'handoff'
+    block = 'block'
+
+
+class GateResult(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    risk: Risk = Field(..., title='Risk')
+    score_bps: conint(ge=0, le=10000) = Field(..., title='Score Bps')
+    threshold_bps: conint(ge=0, le=10000) = Field(..., title='Threshold Bps')
+    decision: Decision = Field(..., title='Decision')
+    reason_codes: List[str] | None = Field(None, title='Reason Codes')
+    evidence_refs: List[str] | None = Field(None, title='Evidence Refs')
+    calibration_version: str = Field(..., title='Calibration Version')
 
 
 class Status3(StrEnum):
@@ -246,6 +321,13 @@ class ResponseType(StrEnum):
     escalation = 'escalation'
 
 
+class EmotionTone(StrEnum):
+    neutral = 'neutral'
+    frustrated = 'frustrated'
+    angry = 'angry'
+    at_risk = 'at_risk'
+
+
 class NextAction(StrEnum):
     none = 'none'
     reply = 'reply'
@@ -284,6 +366,7 @@ class ResponseState(BaseModel):
     content: constr(min_length=1, max_length=16000) = Field(..., title='Content')
     response_type: ResponseType = Field(..., title='Response Type')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    emotion_tone: EmotionTone | None = Field('neutral', title='Emotion Tone')
     question_id: str | None = Field(None, title='Question Id')
     next_action: NextAction = Field(..., title='Next Action')
     next_action_ref: str | None = Field(None, title='Next Action Ref')
@@ -399,6 +482,26 @@ class CaseReview(BaseModel):
     note: constr(min_length=5, max_length=2000) = Field(..., title='Note')
 
 
+class Operator(StrEnum):
+    exists = 'exists'
+    eq = 'eq'
+    in_ = 'in'
+
+
+class SOPCondition(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    field: constr(min_length=1, max_length=60) = Field(..., title='Field')
+    operator: Operator = Field(..., title='Operator')
+    value: str | List[str] | bool | None = Field(None, title='Value')
+
+
+class NextByResult(StrEnum):
+    complete = 'complete'
+    handoff = 'handoff'
+
+
 class SOPStep(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -411,6 +514,12 @@ class SOPStep(BaseModel):
         ..., title='Stop Condition'
     )
     source_id: str = Field(..., title='Source Id')
+    preconditions: List[SOPCondition] | None = Field(
+        None, max_length=10, title='Preconditions'
+    )
+    next_by_result: Dict[str, int | NextByResult] | None = Field(
+        None, title='Next By Result'
+    )
 
 
 class SOPPublish(BaseModel):
@@ -422,7 +531,94 @@ class SOPPublish(BaseModel):
     symptoms: List[str] = Field(..., max_length=10, min_length=1, title='Symptoms')
     steps: List[SOPStep] = Field(..., max_length=5, min_length=1, title='Steps')
     source_ids: List[str] = Field(..., max_length=10, min_length=1, title='Source Ids')
-    reviewed: Literal[True] = Field(..., title='Reviewed')
+    countries: List[str] | None = Field(None, max_length=30, title='Countries')
+    channels: List[str] | None = Field(None, max_length=30, title='Channels')
+    effective_from: AwareDatetime | None = Field(None, title='Effective From')
+    effective_to: AwareDatetime | None = Field(None, title='Effective To')
+
+
+class Decision1(StrEnum):
+    approve = 'approve'
+    reject = 'reject'
+
+
+class GovernanceReview(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    decision: Decision1 = Field(..., title='Decision')
+    note: constr(min_length=5, max_length=2000) = Field(..., title='Note')
+
+
+class RuleActionConfig(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    enabled: bool | None = Field(True, title='Enabled')
+    required_fields: List[str] | None = Field(
+        None, max_length=20, title='Required Fields'
+    )
+    manual_review: bool | None = Field(False, title='Manual Review')
+    manual_review_reason: (
+        constr(pattern=r'^[A-Z][A-Z0-9_]*$', min_length=3, max_length=80) | None
+    ) = Field('CONFIGURED_MANUAL_REVIEW', title='Manual Review Reason')
+    blocked_reason: (
+        constr(pattern=r'^[A-Z][A-Z0-9_]*$', min_length=3, max_length=80) | None
+    ) = Field('ACTION_DISABLED_BY_POLICY', title='Blocked Reason')
+
+
+class RulePackageCreate(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    name: constr(min_length=2, max_length=100) = Field(..., title='Name')
+    version: constr(min_length=1, max_length=40) = Field(..., title='Version')
+    products: List[str] | None = Field(None, max_length=100, title='Products')
+    countries: List[str] | None = Field(None, max_length=100, title='Countries')
+    channels: List[str] | None = Field(None, max_length=100, title='Channels')
+    effective_from: AwareDatetime | None = Field(None, title='Effective From')
+    effective_to: AwareDatetime | None = Field(None, title='Effective To')
+    rules: Dict[str, RuleActionConfig] = Field(..., title='Rules')
+
+
+class ExternalCaseSubmit(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    case_id: str = Field(..., title='Case Id')
+    case_version: conint(ge=1) = Field(..., title='Case Version')
+
+
+class ExternalCaseSync(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    case_id: str = Field(..., title='Case Id')
+    case_version: conint(ge=1) = Field(..., title='Case Version')
+
+
+class Status4(StrEnum):
+    accepted = 'accepted'
+    in_progress = 'in_progress'
+    completed = 'completed'
+    rejected = 'rejected'
+
+
+class ExternalCaseResult(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    external_case_ref: constr(min_length=1, max_length=120) = Field(
+        ..., title='External Case Ref'
+    )
+    status: Status4 = Field(..., title='Status')
+    provider_event_id: constr(max_length=160) | None = Field(
+        None, title='Provider Event Id'
+    )
+    verified_at: AwareDatetime | None = Field(None, title='Verified At')
 
 
 class PurchaseVerification(BaseModel):
@@ -440,6 +636,21 @@ class PurchaseVerification(BaseModel):
     verification_note: constr(min_length=5, max_length=1000) = Field(
         ..., title='Verification Note'
     )
+
+
+class NpsScore(StrEnum):
+    promoter = 'promoter'
+    passive = 'passive'
+    detractor = 'detractor'
+
+
+class SatisfactionInput(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    score: conint(ge=1, le=5) = Field(..., title='Score')
+    nps_score: NpsScore | None = Field('passive', title='Nps Score')
 
 
 class RunStatus(StrEnum):
@@ -517,7 +728,7 @@ class ChallengeView(BaseModel):
 
 
 class ActionOption(BaseModel):
-    value: str = Field(..., title='Value')
+    value: str | int = Field(..., title='Value')
     label: str = Field(..., title='Label')
     package: str | None = Field(None, title='Package')
 
@@ -526,6 +737,7 @@ class Kind(StrEnum):
     field = 'field'
     step = 'step'
     proposal = 'proposal'
+    satisfaction = 'satisfaction'
 
 
 class ActionCard(BaseModel):
@@ -545,12 +757,17 @@ class ActionCard(BaseModel):
     review: ProposalReview | None = None
 
 
+class IntegrationMode(StrEnum):
+    assisted = 'assisted'
+    external = 'external'
+
+
 class CaseView(BaseModel):
     id: str = Field(..., title='Id')
     case_ref: str = Field(..., title='Case Ref')
     status: str = Field(..., title='Status')
     version: int = Field(..., title='Version')
-    integration_mode: Literal['assisted'] = Field(..., title='Integration Mode')
+    integration_mode: IntegrationMode = Field(..., title='Integration Mode')
     action_type: str = Field(..., title='Action Type')
     summary: str = Field(..., title='Summary')
     latest_note: str | None = Field(None, title='Latest Note')
@@ -592,6 +809,7 @@ class ServiceView(BaseModel):
     can_reply: bool = Field(..., title='Can Reply')
     run: RunView | None = None
     action_card: ActionCard | None = None
+    emotion_tone: str | None = Field('neutral', title='Emotion Tone')
     cases: List[CaseView] = Field(..., title='Cases')
     case_status: str = Field(..., title='Case Status')
     approval_status: str = Field(..., title='Approval Status')

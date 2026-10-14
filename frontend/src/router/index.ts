@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../live/Home.vue'
-import SupportHome from '../live/SupportHome.vue'
 import { usePortal } from '../live/store'
 
 export const router = createRouter({
@@ -10,16 +9,16 @@ export const router = createRouter({
     {
       path: '/',
       name: 'buyer',
-      component: SupportHome,
-      meta: { title: '产品支持中心' },
+      component: Home,
+      meta: { title: '服务首页' },
     },
     {
       path: '/buyer',
-      redirect: '/support/start',
+      redirect: '/',
     },
     {
       path: '/ai-support',
-      redirect: '/support/start',
+      redirect: '/',
     },
     {
       path: '/agent',
@@ -33,7 +32,25 @@ export const router = createRouter({
       component: () => import('../live/Operations.vue'),
       meta: { seller: true, title: '知识与分析' },
     },
+    {
+      path: '/operations/runs/:run_id',
+      name: 'run-archive',
+      component: () => import('../live/RunArchive.vue'),
+      meta: { seller: true, title: '运行归档' },
+    },
     { path: '/login', component: () => import('../live/Login.vue'), meta: { title: '登录' } },
+    {
+      path: '/legal/privacy',
+      name: 'privacy',
+      component: () => import('../live/Legal.vue'),
+      meta: { title: '隐私说明' },
+    },
+    {
+      path: '/legal/terms',
+      name: 'terms',
+      component: () => import('../live/Legal.vue'),
+      meta: { title: '服务条款' },
+    },
     { path: '/support/start', component: Home, meta: { title: '开始服务' } },
     { path: '/support/services', component: Home, meta: { title: '我的服务' } },
     {

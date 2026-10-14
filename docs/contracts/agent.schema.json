@@ -34,12 +34,48 @@
           ],
           "title": "Action",
           "type": "string"
+        },
+        "confidence_bps": {
+          "default": 5000,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
         }
       },
       "required": [
         "intent"
       ],
       "title": "IntentCandidate",
+      "type": "object"
+    },
+    "VisualObservation": {
+      "additionalProperties": false,
+      "properties": {
+        "region_label": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Region Label",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 800,
+          "minLength": 2,
+          "title": "Description",
+          "type": "string"
+        },
+        "confidence_bps": {
+          "default": 5000,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "description"
+      ],
+      "title": "VisualObservation",
       "type": "object"
     },
     "Understanding": {
@@ -135,6 +171,17 @@
           "title": "Human Requested",
           "type": "boolean"
         },
+        "emotion_tier": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "frustrated",
+            "angry",
+            "at_risk"
+          ],
+          "title": "Emotion Tier",
+          "type": "string"
+        },
         "locale": {
           "default": "zh-CN",
           "enum": [
@@ -151,6 +198,31 @@
           "maxItems": 12,
           "title": "Observations",
           "type": "array"
+        },
+        "visual_observations": {
+          "items": {
+            "$ref": "#/$defs/VisualObservation"
+          },
+          "maxItems": 6,
+          "title": "Visual Observations",
+          "type": "array"
+        },
+        "missing_info": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Missing Info",
+          "type": "array"
+        },
+        "field_confidences_bps": {
+          "additionalProperties": {
+            "maximum": 10000,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "title": "Field Confidences Bps",
+          "type": "object"
         }
       },
       "required": [
@@ -386,6 +458,119 @@
       "title": "AgentDelegation",
       "type": "object"
     },
+    "OrderLine": {
+      "additionalProperties": false,
+      "properties": {
+        "line_id": {
+          "title": "Line Id",
+          "type": "string"
+        },
+        "sku": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sku"
+        },
+        "product": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product"
+        },
+        "purchase_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchase Date"
+        },
+        "warranty_end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warranty End Date"
+        },
+        "package_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Package Id"
+        },
+        "tracking_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tracking Status"
+        },
+        "delivery_status": {
+          "enum": [
+            "delivered",
+            "not_delivered",
+            "unknown"
+          ],
+          "title": "Delivery Status",
+          "type": "string"
+        },
+        "dataset_sha256": {
+          "default": "",
+          "title": "Dataset Sha256",
+          "type": "string"
+        },
+        "source_row": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Row"
+        }
+      },
+      "required": [
+        "line_id",
+        "delivery_status"
+      ],
+      "title": "OrderLine",
+      "type": "object"
+    },
     "OrderResult": {
       "additionalProperties": false,
       "properties": {
@@ -411,8 +596,7 @@
         },
         "lines": {
           "items": {
-            "additionalProperties": true,
-            "type": "object"
+            "$ref": "#/$defs/OrderLine"
           },
           "title": "Lines",
           "type": "array"
@@ -553,6 +737,18 @@
           "default": "competition-after-sales.v1",
           "title": "Policy Version",
           "type": "string"
+        },
+        "rule_package_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rule Package Id"
         }
       },
       "required": [
@@ -561,6 +757,70 @@
         "reason_codes"
       ],
       "title": "RuleDecision",
+      "type": "object"
+    },
+    "GateResult": {
+      "additionalProperties": false,
+      "properties": {
+        "risk": {
+          "enum": [
+            "informational",
+            "guidance",
+            "transactional",
+            "safety"
+          ],
+          "title": "Risk",
+          "type": "string"
+        },
+        "score_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Score Bps",
+          "type": "integer"
+        },
+        "threshold_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Threshold Bps",
+          "type": "integer"
+        },
+        "decision": {
+          "enum": [
+            "allow",
+            "clarify",
+            "handoff",
+            "block"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "calibration_version": {
+          "title": "Calibration Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "risk",
+        "score_bps",
+        "threshold_bps",
+        "decision",
+        "calibration_version"
+      ],
+      "title": "GateResult",
       "type": "object"
     },
     "AgentResult": {
@@ -735,6 +995,17 @@
             "en"
           ],
           "title": "Locale",
+          "type": "string"
+        },
+        "emotion_tone": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "frustrated",
+            "angry",
+            "at_risk"
+          ],
+          "title": "Emotion Tone",
           "type": "string"
         },
         "question_id": {
@@ -1086,6 +1357,53 @@
       "title": "CaseReview",
       "type": "object"
     },
+    "SOPCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "operator": {
+          "enum": [
+            "exists",
+            "eq",
+            "in"
+          ],
+          "title": "Operator",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "field",
+        "operator"
+      ],
+      "title": "SOPCondition",
+      "type": "object"
+    },
     "SOPStep": {
       "additionalProperties": false,
       "properties": {
@@ -1110,6 +1428,40 @@
         "source_id": {
           "title": "Source Id",
           "type": "string"
+        },
+        "preconditions": {
+          "items": {
+            "$ref": "#/$defs/SOPCondition"
+          },
+          "maxItems": 10,
+          "title": "Preconditions",
+          "type": "array"
+        },
+        "next_by_result": {
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "enum": [
+                  "complete",
+                  "handoff"
+                ],
+                "type": "string"
+              }
+            ]
+          },
+          "propertyNames": {
+            "enum": [
+              "resolved",
+              "not_resolved",
+              "not_tried",
+              "unsafe"
+            ]
+          },
+          "title": "Next By Result",
+          "type": "object"
         }
       },
       "required": [
@@ -1163,10 +1515,39 @@
           "title": "Source Ids",
           "type": "array"
         },
-        "reviewed": {
-          "const": true,
-          "title": "Reviewed",
-          "type": "boolean"
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Countries",
+          "type": "array"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 30,
+          "title": "Channels",
+          "type": "array"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To"
         }
       },
       "required": [
@@ -1174,10 +1555,268 @@
         "title",
         "symptoms",
         "steps",
-        "source_ids",
-        "reviewed"
+        "source_ids"
       ],
       "title": "SOPPublish",
+      "type": "object"
+    },
+    "GovernanceReview": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "reject"
+          ],
+          "title": "Decision",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 2000,
+          "minLength": 5,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "decision",
+        "note"
+      ],
+      "title": "GovernanceReview",
+      "type": "object"
+    },
+    "RuleActionConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "default": true,
+          "title": "Enabled",
+          "type": "boolean"
+        },
+        "required_fields": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Required Fields",
+          "type": "array"
+        },
+        "manual_review": {
+          "default": false,
+          "title": "Manual Review",
+          "type": "boolean"
+        },
+        "manual_review_reason": {
+          "default": "CONFIGURED_MANUAL_REVIEW",
+          "maxLength": 80,
+          "minLength": 3,
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "title": "Manual Review Reason",
+          "type": "string"
+        },
+        "blocked_reason": {
+          "default": "ACTION_DISABLED_BY_POLICY",
+          "maxLength": 80,
+          "minLength": 3,
+          "pattern": "^[A-Z][A-Z0-9_]*$",
+          "title": "Blocked Reason",
+          "type": "string"
+        }
+      },
+      "title": "RuleActionConfig",
+      "type": "object"
+    },
+    "RulePackageCreate": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "maxLength": 100,
+          "minLength": 2,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Version",
+          "type": "string"
+        },
+        "products": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Products",
+          "type": "array"
+        },
+        "countries": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Countries",
+          "type": "array"
+        },
+        "channels": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 100,
+          "title": "Channels",
+          "type": "array"
+        },
+        "effective_from": {
+          "format": "date-time",
+          "title": "Effective From",
+          "type": "string"
+        },
+        "effective_to": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Effective To"
+        },
+        "rules": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RuleActionConfig"
+          },
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "none",
+              "replenishment",
+              "replacement",
+              "refund"
+            ]
+          },
+          "title": "Rules",
+          "type": "object"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "rules"
+      ],
+      "title": "RulePackageCreate",
+      "type": "object"
+    },
+    "ExternalCaseSubmit": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "case_version": {
+          "minimum": 1,
+          "title": "Case Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_version",
+        "case_id",
+        "case_version"
+      ],
+      "title": "ExternalCaseSubmit",
+      "type": "object"
+    },
+    "ExternalCaseSync": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "case_version": {
+          "minimum": 1,
+          "title": "Case Version",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expected_version",
+        "case_id",
+        "case_version"
+      ],
+      "title": "ExternalCaseSync",
+      "type": "object"
+    },
+    "ExternalCaseResult": {
+      "additionalProperties": false,
+      "properties": {
+        "external_case_ref": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "External Case Ref",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "accepted",
+            "in_progress",
+            "completed",
+            "rejected"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "provider_event_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Provider Event Id"
+        },
+        "verified_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verified At"
+        }
+      },
+      "required": [
+        "external_case_ref",
+        "status"
+      ],
+      "title": "ExternalCaseResult",
       "type": "object"
     },
     "PurchaseVerification": {
@@ -1253,6 +1892,38 @@
         "verification_note"
       ],
       "title": "PurchaseVerification",
+      "type": "object"
+    },
+    "SatisfactionInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "score": {
+          "maximum": 5,
+          "minimum": 1,
+          "title": "Score",
+          "type": "integer"
+        },
+        "nps_score": {
+          "default": "passive",
+          "enum": [
+            "promoter",
+            "passive",
+            "detractor"
+          ],
+          "title": "Nps Score",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "score"
+      ],
+      "title": "SatisfactionInput",
       "type": "object"
     },
     "RunView": {
@@ -1564,8 +2235,15 @@
     "ActionOption": {
       "properties": {
         "value": {
-          "title": "Value",
-          "type": "string"
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "integer"
+            }
+          ],
+          "title": "Value"
         },
         "label": {
           "title": "Label",
@@ -1601,7 +2279,8 @@
           "enum": [
             "field",
             "step",
-            "proposal"
+            "proposal",
+            "satisfaction"
           ],
           "title": "Kind",
           "type": "string"
@@ -1771,7 +2450,10 @@
           "type": "integer"
         },
         "integration_mode": {
-          "const": "assisted",
+          "enum": [
+            "assisted",
+            "external"
+          ],
           "title": "Integration Mode",
           "type": "string"
         },
@@ -2006,6 +2688,11 @@
               "type": "null"
             }
           ]
+        },
+        "emotion_tone": {
+          "default": "neutral",
+          "title": "Emotion Tone",
+          "type": "string"
         },
         "cases": {
           "items": {

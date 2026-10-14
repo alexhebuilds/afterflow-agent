@@ -1,8 +1,11 @@
 """Versioned, strict internal contracts. Models suggest; domain services decide."""
 
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
+
+ConfidenceBps = Annotated[int, Field(ge=0, le=10000)]
 
 Intent = Literal[
     "troubleshoot",
@@ -12,6 +15,15 @@ Intent = Literal[
     "policy",
     "complaint",
     "human_request",
+    "unknown",
+]
+EmotionTier = Literal["neutral", "frustrated", "angry", "at_risk"]
+DialogueAct = Literal[
+    "greeting",
+    "thanks",
+    "acknowledgement",
+    "issue",
+    "follow_up",
     "unknown",
 ]
 PublicStage = Literal[
@@ -35,10 +47,18 @@ class Strict(BaseModel):
 class IntentCandidate(Strict):
     intent: Intent
     action: Literal["none", "replenishment", "replacement", "refund"] = "none"
+    confidence_bps: ConfidenceBps = 5000
+
+
+class VisualObservation(Strict):
+    region_label: str = Field(default="", max_length=80)
+    description: str = Field(min_length=2, max_length=800)
+    confidence_bps: ConfidenceBps = 5000
 
 
 class Understanding(Strict):
     intents: list[IntentCandidate] = Field(min_length=1, max_length=8)
+    dialogue_act: DialogueAct = "unknown"
     product_candidate: str | None = Field(default=None, max_length=80)
     symptom: str = Field(default="", max_length=2000)
     order_ref: str | None = Field(default=None, max_length=64)
@@ -47,8 +67,12 @@ class Understanding(Strict):
     sn: str | None = Field(default=None, max_length=100)
     safety: bool = False
     human_requested: bool = False
+    emotion_tier: EmotionTier = "neutral"
     locale: Literal["zh-CN", "en"] = "zh-CN"
     observations: list[str] = Field(default_factory=list, max_length=12)
+    visual_observations: list[VisualObservation] = Field(default_factory=list, max_length=6)
+    missing_info: list[str] = Field(default_factory=list, max_length=8)
+    field_confidences_bps: dict[str, ConfidenceBps] = Field(default_factory=dict)
 
 
 class OrderInput(Strict):
@@ -94,11 +118,24 @@ class AgentDelegation(Strict):
     checkpoint_ref: str | None = None
 
 
+class OrderLine(Strict):
+    line_id: str
+    sku: str | None = None
+    product: str | None = None
+    purchase_date: str | None = None
+    warranty_end_date: str | None = None
+    package_id: str | None = None
+    tracking_status: str | None = None
+    delivery_status: Literal["delivered", "not_delivered", "unknown"]
+    dataset_sha256: str = ""
+    source_row: int | None = None
+
+
 class OrderResult(Strict):
     agent_role: Literal["order"] = "order"
     status: Literal["found", "not_found", "error", "verification_required"]
     grant_id: str
-    lines: list[dict] = Field(default_factory=list)
+    lines: list[OrderLine] = Field(default_factory=list)
     observed_at: str
 
 
@@ -120,6 +157,17 @@ class RuleDecision(Strict):
     missing_fields: list[str] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
     policy_version: str = "competition-after-sales.v1"
+    rule_package_id: str | None = None
+
+
+class GateResult(Strict):
+    risk: Literal["informational", "guidance", "transactional", "safety"]
+    score_bps: int = Field(ge=0, le=10000)
+    threshold_bps: int = Field(ge=0, le=10000)
+    decision: Literal["allow", "clarify", "handoff", "block"]
+    reason_codes: list[str] = Field(default_factory=list)
+    evidence_refs: list[str] = Field(default_factory=list)
+    calibration_version: str
 
 
 Result = Annotated[OrderResult | KnowledgeResult | RuleDecision, Field(discriminator="agent_role")]
@@ -165,6 +213,7 @@ class ResponseState(Strict):
         "escalation",
     ]
     locale: Literal["zh-CN", "en"] = "zh-CN"
+    emotion_tone: EmotionTier = "neutral"
     question_id: str | None = None
     next_action: Literal[
         "none",
@@ -250,11 +299,22 @@ class CaseReview(Strict):
     note: str = Field(min_length=5, max_length=2000)
 
 
+class SOPCondition(Strict):
+    field: str = Field(min_length=1, max_length=60)
+    operator: Literal["exists", "eq", "in"]
+    value: str | list[str] | bool | None = None
+
+
 class SOPStep(Strict):
     instruction: str = Field(min_length=5, max_length=1500)
     expected_observation: str = Field(min_length=2, max_length=800)
     stop_condition: str = Field(min_length=2, max_length=800)
     source_id: str
+    preconditions: list[SOPCondition] = Field(default_factory=list, max_length=10)
+    next_by_result: dict[
+        Literal["resolved", "not_resolved", "not_tried", "unsafe"],
+        int | Literal["complete", "handoff"],
+    ] = Field(default_factory=dict)
 
 
 class SOPPublish(Strict):
@@ -263,7 +323,67 @@ class SOPPublish(Strict):
     symptoms: list[str] = Field(min_length=1, max_length=10)
     steps: list[SOPStep] = Field(min_length=1, max_length=5)
     source_ids: list[str] = Field(min_length=1, max_length=10)
-    reviewed: Literal[True]
+    countries: list[str] = Field(default_factory=list, max_length=30)
+    channels: list[str] = Field(default_factory=list, max_length=30)
+    effective_from: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    effective_to: datetime | None = None
+
+
+class GovernanceReview(Strict):
+    expected_version: int = Field(ge=1)
+    decision: Literal["approve", "reject"]
+    note: str = Field(min_length=5, max_length=2000)
+
+
+class RuleActionConfig(Strict):
+    enabled: bool = True
+    required_fields: list[str] = Field(default_factory=list, max_length=20)
+    manual_review: bool = False
+    manual_review_reason: str = Field(
+        default="CONFIGURED_MANUAL_REVIEW",
+        min_length=3,
+        max_length=80,
+        pattern=r"^[A-Z][A-Z0-9_]*$",
+    )
+    blocked_reason: str = Field(
+        default="ACTION_DISABLED_BY_POLICY",
+        min_length=3,
+        max_length=80,
+        pattern=r"^[A-Z][A-Z0-9_]*$",
+    )
+
+
+class RulePackageCreate(Strict):
+    name: str = Field(min_length=2, max_length=100)
+    version: str = Field(min_length=1, max_length=40)
+    products: list[str] = Field(default_factory=list, max_length=100)
+    countries: list[str] = Field(default_factory=list, max_length=100)
+    channels: list[str] = Field(default_factory=list, max_length=100)
+    effective_from: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    effective_to: datetime | None = None
+    rules: dict[
+        Literal["none", "replenishment", "replacement", "refund"],
+        RuleActionConfig,
+    ] = Field(min_length=1)
+
+
+class ExternalCaseSubmit(Strict):
+    expected_version: int = Field(ge=1)
+    case_id: str
+    case_version: int = Field(ge=1)
+
+
+class ExternalCaseSync(Strict):
+    expected_version: int = Field(ge=1)
+    case_id: str
+    case_version: int = Field(ge=1)
+
+
+class ExternalCaseResult(Strict):
+    external_case_ref: str = Field(min_length=1, max_length=120)
+    status: Literal["accepted", "in_progress", "completed", "rejected"]
+    provider_event_id: str | None = Field(default=None, max_length=160)
+    verified_at: datetime | None = None
 
 
 class PurchaseVerification(Strict):
@@ -276,3 +396,9 @@ class PurchaseVerification(Strict):
     warranty_end_date: str | None = None
     policy_source_id: str | None = None
     verification_note: str = Field(min_length=5, max_length=1000)
+
+
+class SatisfactionInput(Strict):
+    expected_version: int = Field(ge=1)
+    score: int = Field(ge=1, le=5)
+    nps_score: Literal["promoter", "passive", "detractor"] = "passive"

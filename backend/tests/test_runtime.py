@@ -18,8 +18,10 @@ import pytest
 from sqlalchemy import select
 from test_api import act, create, identify, post, source
 
+from app.agent.graph import conversation_history
+from app.agent.schemas import IntentCandidate, Understanding
 from app.config import get_settings
-from app.db import Job, SessionLocal, now
+from app.db import Job, Message, Service, SessionLocal, now
 from app.model import run_one
 
 
@@ -84,6 +86,91 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
         server.shutdown()
         server.server_close()
         thread.join(timeout=3)
+
+
+def test_understanding_receives_bounded_multiturn_history(client, monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "history-test")
+    monkeypatch.setattr(settings, "llm_model", "history-test")
+    received = []
+
+    async def fake_structured(schema, _instruction, data, _runtime, images=()):
+        assert schema is Understanding
+        assert not images
+        received.append(data)
+        return Understanding(
+            intents=[IntentCandidate(intent="unknown")],
+            dialogue_act="follow_up",
+            symptom=data["message"],
+        )
+
+    monkeypatch.setattr("app.agent.graph.structured", fake_structured)
+    identify(client)
+    service = create(client, "你好")
+    assert asyncio.run(run_one())
+    service = client.get(f"/api/services/{service['service_ref']}").json()
+    assert "你好，我是小序" in service["messages"][-1]["content"]
+
+    sent = post(
+        client,
+        f"/api/services/{service['service_ref']}/messages",
+        {
+            "content": "还是刚才那个情况",
+            "expected_version": service["version"],
+            "use_images": False,
+        },
+    )
+    assert sent.status_code == 200, sent.text
+    assert asyncio.run(run_one())
+
+    assert len(received) == 1
+    assert received[0]["message"] == "还是刚才那个情况"
+    assert received[0]["conversation_history"][0] == {
+        "role": "user",
+        "source_role": "buyer",
+        "content": "你好",
+    }
+    assert received[0]["conversation_history"][1]["role"] == "assistant"
+    assert received[0]["conversation_history"][1]["source_role"] == "ai"
+    assert "你好，我是小序" in received[0]["conversation_history"][1]["content"]
+    assert all(
+        item["content"] != "还是刚才那个情况"
+        for item in received[0]["conversation_history"]
+    )
+
+
+def test_conversation_history_budget_prefers_most_recent_messages():
+    with SessionLocal.begin() as db:
+        service = Service(owner="history-owner", title="history")
+        db.add(service)
+        db.flush()
+        for index in range(15):
+            db.add(
+                Message(
+                    session_id=service.id,
+                    role="buyer" if index % 2 == 0 else "ai",
+                    content=f"{index:02d}-" + ("x" * 700),
+                )
+            )
+        source = Message(session_id=service.id, role="buyer", content="current")
+        db.add(source)
+        db.flush()
+        db.add(Message(session_id=service.id, role="buyer", content="future"))
+        db.flush()
+        history = conversation_history(
+            db,
+            service,
+            source.id,
+            limit=12,
+            max_chars=1800,
+        )
+
+    assert sum(len(item["content"]) for item in history) == 1800
+    assert history[0]["content"].startswith("12-")
+    assert history[-1]["content"].startswith("14-")
+    assert history[-1]["role"] == "user"
+    assert all(item["content"] != "current" for item in history)
+    assert all(item["content"] != "future" for item in history)
 
 
 @contextmanager

@@ -1,23 +1,48 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Inbox, RefreshCw, Search } from '@lucide/vue'
+import { ChevronLeft, Inbox, RefreshCw, Search } from '@lucide/vue'
 import ServicePanel from './ServicePanel.vue'
 import { api } from './store'
-import { date, label, type ServiceSummary } from './types'
+import { label, type ServiceSummary } from './types'
 const route = useRoute()
 const router = useRouter()
 const services = ref<ServiceSummary[]>([])
 const query = ref('')
 const filter = ref('active')
+const sort = ref('priority')
 const error = ref('')
 const loading = ref(true)
 const selected = computed(() => typeof route.query.service === 'string' ? route.query.service : '')
-const activeCount = computed(() => services.value.filter(s => s.status !== 'closed').length)
-const handoffCount = computed(() => services.value.filter(s => s.handoff && s.status !== 'closed').length)
-const visible = computed(() => services.value.filter(s =>
-  (filter.value === 'all' || (filter.value === 'waiting' ? s.handoff && s.status !== 'closed' : s.status !== 'closed'))
-  && s.title.toLowerCase().includes(query.value.toLowerCase())))
+const handoffCount = computed(() => services.value.filter(s =>
+  s.status !== 'closed' && ['queued', 'requested'].includes(s.handoff_status)).length)
+const ownedCount = computed(() => services.value.filter(s =>
+  s.status !== 'closed' && s.handoff_status === 'active').length)
+const visible = computed(() => {
+  const term = query.value.trim().toLocaleLowerCase()
+  const priority = (service: ServiceSummary) => {
+    if (['queued', 'requested'].includes(service.handoff_status)) return 0
+    if (service.status === 'waiting_user') return 1
+    if (service.status === 'waiting_external') return 2
+    if (service.status === 'closed') return 4
+    return 3
+  }
+  return services.value.filter(service => {
+    const matchesFilter = filter.value === 'all'
+      || (filter.value === 'active' && ['queued', 'requested'].includes(service.handoff_status))
+      || (filter.value === 'owned' && service.handoff_status === 'active')
+    const haystack = `${service.title} ${service.product} ${service.service_ref}`.toLocaleLowerCase()
+    return matchesFilter && (!term || haystack.includes(term))
+  }).sort((left, right) => sort.value === 'priority'
+    ? priority(left) - priority(right) || Date.parse(left.updated_at) - Date.parse(right.updated_at)
+    : Date.parse(right.updated_at) - Date.parse(left.updated_at))
+})
+function elapsed(value: string) {
+  const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(value)) / 60000))
+  if (minutes < 1) return '刚刚更新'
+  if (minutes < 60) return `${minutes} 分钟前更新`
+  return `${Math.floor(minutes / 60)} 小时前更新`
+}
 let timer: ReturnType<typeof setInterval>
 async function load() {
   try { services.value = await api<ServiceSummary[]>('/staff/services'); error.value = '' }
@@ -29,15 +54,16 @@ onBeforeUnmount(() => clearInterval(timer))
 </script>
 <template>
   <div class="workbench-grid">
-    <aside class="queue">
-      <div class="queue-header"><div><h1>服务队列</h1><small>待接管 {{ handoffCount }}</small></div><button class="icon-button" aria-label="刷新队列" @click="load"><RefreshCw :size="16" /></button></div>
+    <aside class="queue" :class="{ 'has-selection': selected }">
+      <div class="queue-header"><div><h1>服务队列</h1><small>待接管 {{ handoffCount }} · 我处理中 {{ ownedCount }}</small></div><button class="icon-button" aria-label="刷新队列" @click="load"><RefreshCw :size="16" /></button></div>
       <label class="search-input"><Search :size="16" /><input v-model="query" aria-label="搜索服务队列" placeholder="搜索服务号 / 关键词"></label>
-      <div class="tabs"><button v-for="f in [{ id: 'active', title: `待接管 ${activeCount}` }, { id: 'waiting', title: `已接管 ${handoffCount}` }, { id: 'all', title: `全部 ${services.length}` }]" :key="f.id" :class="{ active: filter === f.id }" @click="filter = f.id">{{ f.title }}</button></div>
+      <div class="queue-controls"><div class="tabs"><button v-for="f in [{ id: 'active', title: `待接管 ${handoffCount}` }, { id: 'owned', title: `我处理中 ${ownedCount}` }, { id: 'all', title: `全部 ${services.length}` }]" :key="f.id" :class="{ active: filter === f.id }" @click="filter = f.id">{{ f.title }}</button></div><label><span class="sr-only">队列排序</span><select v-model="sort"><option value="priority">风险与等待优先</option><option value="newest">最近更新</option></select></label></div>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-if="loading" class="empty">正在读取队列…</p>
       <div v-else-if="!visible.length" class="empty"><Inbox :size="28" /><p>当前没有待显示的服务</p></div>
-      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ date(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span></button>
+      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ elapsed(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.handoff_status !== 'none'" class="queue-handoff">{{ label(s.handoff_status) }}</span></button>
     </aside>
+    <div v-if="selected" class="mobile-service-back"><button class="text-link" @click="router.replace({ query: {} })"><ChevronLeft :size="15" />返回服务队列</button></div>
     <ServicePanel v-if="selected" :service-ref="selected" staff @changed="load" />
     <div v-else class="empty choose-service"><Inbox :size="42" :stroke-width="1" /><h2>选择一项服务，了解完整上下文</h2><p>问题进度、沟通记录和处理摘要将显示在这里。</p></div>
   </div>

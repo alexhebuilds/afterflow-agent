@@ -3,21 +3,25 @@ import json
 from datetime import timedelta
 
 from fastapi import HTTPException, Request
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.auth import is_seller
 from app.db import (
     Attachment,
     Command,
+    DecisionEvent,
     Event,
+    GateDecision,
     Job,
     Login,
     Message,
+    RuleRun,
     RunAttempt,
     Service,
     ServiceCase,
     Task,
+    ToolRun,
     User,
     now,
 )
@@ -247,6 +251,8 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
         if not service.handoff and service.status != "closed"
         else None
     )
+    response = service.agent_state.get("response") or {}
+    result["emotion_tone"] = response.get("emotion_tone", "neutral")
     if result["action_card"]:
         result["action_card"] = {k: v for k, v in result["action_card"].items() if k != "token"}
     cases = list(db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id)))
@@ -280,6 +286,8 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
                     "field": e.field,
                     "status": e.status,
                     "version": e.version,
+                    "confidence_bps": e.confidence_bps,
+                    "confidence_method": e.confidence_method,
                     "source_refs": [s["id"] for s in e.sources],
                 }
                 for e in facts(db, service).values()
@@ -296,6 +304,68 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
             ]
             if job
             else [],
+            "gate_decisions": [
+                {
+                    "id": gate.id,
+                    "risk": gate.risk,
+                    "score_bps": gate.score_bps,
+                    "threshold_bps": gate.threshold_bps,
+                    "decision": gate.decision,
+                    "reason_codes": gate.reason_codes,
+                    "created_at": gate.created_at,
+                }
+                for gate in db.scalars(
+                    select(GateDecision)
+                    .where(GateDecision.session_id == service.id)
+                    .order_by(GateDecision.created_at.desc())
+                    .limit(10)
+                )
+            ],
+            "tool_runs": [
+                {
+                    "id": run.id,
+                    "tool_id": run.tool_id,
+                    "status": run.status,
+                    "error_code": run.error_code,
+                    "attempts": run.attempts,
+                    "duration_ms": run.duration_ms,
+                }
+                for run in db.scalars(
+                    select(ToolRun)
+                    .where(ToolRun.session_id == service.id)
+                    .order_by(ToolRun.started_at.desc())
+                    .limit(10)
+                )
+            ],
+            "rule_runs": [
+                {
+                    "id": run.id,
+                    "policy_version": run.policy_version,
+                    "status": run.output["status"],
+                    "reason_codes": run.output["reason_codes"],
+                    "created_at": run.created_at,
+                }
+                for run in db.scalars(
+                    select(RuleRun)
+                    .where(RuleRun.session_id == service.id)
+                    .order_by(RuleRun.created_at.desc())
+                    .limit(10)
+                )
+            ],
+            "audit": {
+                "events": db.scalar(
+                    select(func.count())
+                    .select_from(DecisionEvent)
+                    .where(DecisionEvent.session_id == service.id)
+                )
+                or 0,
+                "head": db.scalar(
+                    select(DecisionEvent.event_hash)
+                    .where(DecisionEvent.session_id == service.id)
+                    .order_by(DecisionEvent.id.desc())
+                    .limit(1)
+                ),
+            },
         }
     return result
 

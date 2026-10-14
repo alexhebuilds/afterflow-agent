@@ -5,6 +5,7 @@ from uuid import uuid4
 
 from sqlalchemy import (
     JSON,
+    CheckConstraint,
     DateTime,
     ForeignKey,
     Integer,
@@ -233,13 +234,21 @@ class AuthorizedDealer(Base):
 
 class Evidence(Base):
     __tablename__ = "service_evidence"
-    __table_args__ = (UniqueConstraint("session_id", "field", name="uq_service_evidence_field"),)
+    __table_args__ = (
+        UniqueConstraint("session_id", "field", name="uq_service_evidence_field"),
+        CheckConstraint(
+            "confidence_bps >= 0 AND confidence_bps <= 10000",
+            name="ck_service_evidence_confidence_bps",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     field: Mapped[str] = mapped_column(String(60))
     status: Mapped[str] = mapped_column(String(20), default="missing")
     value: Mapped[dict] = mapped_column(JSON, default=dict)
     sources: Mapped[list] = mapped_column(JSON, default=list)
+    confidence_bps: Mapped[int] = mapped_column(Integer, default=0)
+    confidence_method: Mapped[str] = mapped_column(String(40), default="unscored")
     version: Mapped[int] = mapped_column(Integer, default=1)
 
 
@@ -252,6 +261,8 @@ class RunAttempt(Base):
     status: Mapped[str] = mapped_column(String(30), default="pending")
     counters: Mapped[dict] = mapped_column(JSON, default=dict)
     checkpoint: Mapped[dict] = mapped_column(JSON, default=dict)
+    recovery: Mapped[dict] = mapped_column(JSON, default=dict)
+    error_code: Mapped[str | None] = mapped_column(String(80))
     manifest: Mapped[dict] = mapped_column(JSON, default=dict)
     started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -270,6 +281,104 @@ class Delegation(Base):
     status: Mapped[str] = mapped_column(String(30), default="pending")
     contract: Mapped[dict] = mapped_column(JSON)
     result: Mapped[dict] = mapped_column(JSON, default=dict)
+
+
+class NodeExecution(Base):
+    __tablename__ = "agent_node_executions"
+    __table_args__ = (
+        UniqueConstraint("attempt_id", "sequence", name="uq_node_execution_sequence"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    attempt_id: Mapped[str] = mapped_column(ForeignKey("agent_run_attempts.id"), index=True)
+    sequence: Mapped[int] = mapped_column(Integer)
+    node: Mapped[str] = mapped_column(String(80))
+    stage: Mapped[str] = mapped_column(String(40))
+    status: Mapped[str] = mapped_column(String(30))
+    state_ref: Mapped[dict] = mapped_column(JSON, default=dict)
+    state_sha256: Mapped[str] = mapped_column(String(64))
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ToolRun(Base):
+    __tablename__ = "tool_runs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    attempt_id: Mapped[str | None] = mapped_column(
+        ForeignKey("agent_run_attempts.id"), index=True
+    )
+    delegation_id: Mapped[str | None] = mapped_column(
+        ForeignKey("agent_delegations.id"), index=True
+    )
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    case_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    tool_id: Mapped[str] = mapped_column(String(80), index=True)
+    status: Mapped[str] = mapped_column(String(30))
+    input_hash: Mapped[str] = mapped_column(String(64))
+    input_summary: Mapped[dict] = mapped_column(JSON, default=dict)
+    output_hash: Mapped[str] = mapped_column(String(64), default="")
+    output_payload: Mapped[dict] = mapped_column(JSON, default=dict)
+    error_code: Mapped[str | None] = mapped_column(String(80))
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    idempotency_key: Mapped[str] = mapped_column(String(160), unique=True)
+    deadline_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_ms: Mapped[int | None] = mapped_column(Integer)
+
+
+class GateDecision(Base):
+    __tablename__ = "gate_decisions"
+    __table_args__ = (
+        CheckConstraint(
+            "score_bps >= 0 AND score_bps <= 10000",
+            name="ck_gate_decisions_score_bps",
+        ),
+        CheckConstraint(
+            "threshold_bps >= 0 AND threshold_bps <= 10000",
+            name="ck_gate_decisions_threshold_bps",
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    task_id: Mapped[str | None] = mapped_column(ForeignKey("service_tasks.id"))
+    risk: Mapped[str] = mapped_column(String(30))
+    score_bps: Mapped[int] = mapped_column(Integer)
+    threshold_bps: Mapped[int] = mapped_column(Integer)
+    decision: Mapped[str] = mapped_column(String(30))
+    reason_codes: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_refs: Mapped[list] = mapped_column(JSON, default=list)
+    calibration_version: Mapped[str] = mapped_column(String(60))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class RuleRun(Base):
+    __tablename__ = "rule_runs"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id"), index=True)
+    rule_package_id: Mapped[str | None] = mapped_column(ForeignKey("rule_packages.id"))
+    policy_version: Mapped[str] = mapped_column(String(80))
+    input_hash: Mapped[str] = mapped_column(String(64))
+    output: Mapped[dict] = mapped_column(JSON)
+    output_hash: Mapped[str] = mapped_column(String(64))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class DecisionEvent(Base):
+    __tablename__ = "decision_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    run_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    attempt_id: Mapped[str | None] = mapped_column(String(36), index=True)
+    delegation_id: Mapped[str | None] = mapped_column(String(36))
+    event_type: Mapped[str] = mapped_column(String(60), index=True)
+    actor: Mapped[str] = mapped_column(String(60))
+    payload: Mapped[dict] = mapped_column(JSON)
+    payload_sha256: Mapped[str] = mapped_column(String(64))
+    previous_hash: Mapped[str] = mapped_column(String(64))
+    event_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class OrderGrant(Base):
@@ -295,9 +404,36 @@ class SOP(Base):
     steps: Mapped[list] = mapped_column(JSON)
     source_ids: Mapped[list] = mapped_column(JSON)
     source_hashes: Mapped[dict] = mapped_column(JSON)
+    countries: Mapped[list] = mapped_column(JSON, default=list)
+    channels: Mapped[list] = mapped_column(JSON, default=list)
+    effective_from: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    effective_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     version: Mapped[int] = mapped_column(Integer, default=1)
-    state: Mapped[str] = mapped_column(String(20), default="published")
+    state: Mapped[str] = mapped_column(String(20), default="draft")
     published_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class RulePackage(Base):
+    __tablename__ = "rule_packages"
+    __table_args__ = (
+        UniqueConstraint("name", "version", name="uq_rule_package_name_version"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    name: Mapped[str] = mapped_column(String(100))
+    version: Mapped[str] = mapped_column(String(40))
+    products: Mapped[list] = mapped_column(JSON, default=list)
+    countries: Mapped[list] = mapped_column(JSON, default=list)
+    channels: Mapped[list] = mapped_column(JSON, default=list)
+    rules: Mapped[dict] = mapped_column(JSON)
+    sha256: Mapped[str] = mapped_column(String(64))
+    state: Mapped[str] = mapped_column(String(20), default="draft")
+    effective_from: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    effective_to: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class CaseProposal(Base):

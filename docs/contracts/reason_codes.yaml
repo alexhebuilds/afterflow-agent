@@ -4,10 +4,43 @@ codes:
 - code: ACCESS_DENIED
   audience: staff
   deprecated: false
+- code: ACTION_DISABLED_BY_POLICY
+  audience: staff
+  deprecated: false
 - code: AUTH_REQUIRED
   audience: staff
   deprecated: false
+- code: CASE_COMPLETION_UNVERIFIED
+  audience: staff
+  deprecated: false
+- code: CASE_HTTP_
+  audience: staff
+  deprecated: false
+- code: CASE_INTEGRATION_NOT_CONFIGURED
+  audience: staff
+  deprecated: false
 - code: CASE_MATERIAL_REQUIRED
+  audience: staff
+  deprecated: false
+- code: CASE_NOT_FOUND
+  audience: staff
+  deprecated: false
+- code: CASE_PREMATURE_COMPLETION
+  audience: staff
+  deprecated: false
+- code: CASE_SCHEMA_INVALID
+  audience: staff
+  deprecated: false
+- code: CASE_TRANSPORT_ERROR
+  audience: staff
+  deprecated: false
+- code: CONFIDENCE_BELOW_THRESHOLD
+  audience: staff
+  deprecated: false
+- code: CONFIGURED_MANUAL_REVIEW
+  audience: staff
+  deprecated: false
+- code: CONFLICT_
   audience: staff
   deprecated: false
 - code: CP-FAULT-01
@@ -28,6 +61,12 @@ codes:
 - code: EXPERT_FAILED
   audience: staff
   deprecated: false
+- code: EXTERNAL_CASE_NOT_SUBMITTED
+  audience: staff
+  deprecated: false
+- code: GATE_REJECTED
+  audience: staff
+  deprecated: false
 - code: INTEGRATION_NOT_CONFIGURED
   audience: staff
   deprecated: false
@@ -43,10 +82,19 @@ codes:
 - code: LOGISTICS_UNKNOWN
   audience: staff
   deprecated: false
+- code: MISSING_
+  audience: staff
+  deprecated: false
 - code: NOT_FOUND
   audience: staff
   deprecated: false
 - code: ORDER_ACCESS_REQUIRED
+  audience: staff
+  deprecated: false
+- code: ORDER_HTTP_
+  audience: staff
+  deprecated: false
+- code: ORDER_INTEGRATION_NOT_CONFIGURED
   audience: staff
   deprecated: false
 - code: ORDER_LINE_REQUIRED
@@ -56,6 +104,12 @@ codes:
   audience: staff
   deprecated: false
 - code: ORDER_QUERY_REQUIRED
+  audience: staff
+  deprecated: false
+- code: ORDER_SCHEMA_INVALID
+  audience: staff
+  deprecated: false
+- code: ORDER_TRANSPORT_ERROR
   audience: staff
   deprecated: false
 - code: PRODUCT_ORDER_CONFLICT
@@ -79,19 +133,43 @@ codes:
 - code: REFUND_POLICY_MISSING
   audience: staff
   deprecated: false
+- code: SAFETY_HUMAN_REQUIRED
+  audience: staff
+  deprecated: false
 - code: SCHEMA_INVALID
   audience: staff
   deprecated: false
 - code: STATE_CONFLICT
   audience: staff
   deprecated: false
+- code: TOOL_CIRCUIT_OPEN
+  audience: staff
+  deprecated: false
+- code: TOOL_DEADLINE_EXCEEDED
+  audience: staff
+  deprecated: false
+- code: TOOL_INTERNAL_ERROR
+  audience: staff
+  deprecated: false
 - code: TOOL_NOT_ALLOWED
+  audience: staff
+  deprecated: false
+- code: TOOL_ROLE_MISMATCH
+  audience: staff
+  deprecated: false
+- code: UNCONFIRMED_
+  audience: staff
+  deprecated: false
+- code: UNKNOWN_AGENT_ROLE
   audience: staff
   deprecated: false
 - code: UNPUBLISHED_SOP
   audience: staff
   deprecated: false
 - code: UNSUPPORTED_CITATION
+  audience: staff
+  deprecated: false
+- code: UNVERIFIED_
   audience: staff
   deprecated: false
 - code: WARRANTY_EXPIRED
@@ -101,5 +179,8 @@ codes:
   audience: staff
   deprecated: false
 - code: WARRANTY_UNKNOWN
+  audience: staff
+  deprecated: false
+- code: ^[A-Z][A-Z0-9_]*$
   audience: staff
   deprecated: false

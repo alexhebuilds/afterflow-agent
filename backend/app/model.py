@@ -91,15 +91,30 @@ async def run_one() -> bool:
         ):
             job.state = "superseded"
             return True
+        recovery = {}
         if job.current_attempt_id:
             old = db.get(RunAttempt, job.current_attempt_id)
+            if (
+                old
+                and old.recovery.get("resume_from") == "dispatch"
+                and old.recovery.get("input_version") == service.evidence_version
+                and old.recovery.get("graph_version") == "bounded-agents.v2"
+                and service.agent_state.get("understanding")
+            ):
+                recovery = old.recovery
             if old and old.status == "running":
                 old.status = "superseded"
                 old.finished_at = now()
             job.run_version += 1
         job.state = "running"
         job.lease_until = now() + timedelta(seconds=180)
-        attempt = RunAttempt(id=uid(), run_id=job.id, version=job.run_version, status="running")
+        attempt = RunAttempt(
+            id=uid(),
+            run_id=job.id,
+            version=job.run_version,
+            status="running",
+            recovery=recovery,
+        )
         db.add(attempt)
         job.current_attempt_id = attempt.id
         runtime = Runtime(
@@ -116,6 +131,14 @@ async def run_one() -> bool:
             "attempt_id": attempt.id,
             "source_message_id": job.message_id,
         }
+        if recovery:
+            initial.update(
+                {
+                    "resume_from": "dispatch",
+                    "understanding": service.agent_state["understanding"],
+                    "stop": False,
+                }
+            )
         event(
             db,
             service,
@@ -133,9 +156,20 @@ async def run_one() -> bool:
     except StaleRun:
         archive_stopped(runtime)
         return True
-    except (ProviderError, BudgetExceeded):
+    except Exception as exc:
         failed = True
-        log.warning("Graph attempt failed: %s", runtime.attempt_id)
+        error_code = (
+            "PROVIDER_ERROR"
+            if isinstance(exc, ProviderError)
+            else "BUDGET_EXCEEDED"
+            if isinstance(exc, BudgetExceeded)
+            else f"UNHANDLED_{type(exc).__name__.upper()}"
+        )
+        runtime.fail(error_code)
+        if isinstance(exc, (ProviderError, BudgetExceeded)):
+            log.warning("Graph attempt failed: %s (%s)", runtime.attempt_id, error_code)
+        else:
+            log.exception("Graph attempt failed: %s (%s)", runtime.attempt_id, error_code)
     with SessionLocal.begin() as db:
         service = db.scalar(
             select(Service).where(Service.id == initial["session_id"]).with_for_update()

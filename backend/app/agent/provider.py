@@ -1,5 +1,6 @@
 """A single provider boundary with schema validation and bounded repair."""
 
+import asyncio
 import base64
 import json
 from pathlib import Path
@@ -15,7 +16,8 @@ class ProviderError(RuntimeError):
 
 async def structured(schema, instruction, data, runtime, images=()):
     settings = get_settings()
-    for attempt in range(2):
+    attempts = max(1, settings.llm_max_attempts)
+    for attempt in range(attempts):
         runtime.consume("model")
         parts = [{"type": "text", "text": json.dumps(data, ensure_ascii=False)}]
         for item in images:
@@ -60,6 +62,12 @@ async def structured(schema, instruction, data, runtime, images=()):
                 return result
         except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
             runtime.guard()
-            if isinstance(exc, httpx.HTTPError) or attempt:
+            retryable_http = isinstance(exc, httpx.TransportError) or (
+                isinstance(exc, httpx.HTTPStatusError)
+                and (exc.response.status_code == 429 or exc.response.status_code >= 500)
+            )
+            schema_error = isinstance(exc, (KeyError, ValueError, TypeError))
+            if attempt >= attempts - 1 or not (retryable_http or schema_error):
                 raise ProviderError("PROVIDER_OR_SCHEMA_ERROR") from None
+            await asyncio.sleep(settings.llm_retry_base_seconds * (2**attempt))
     raise ProviderError("SCHEMA_INVALID")

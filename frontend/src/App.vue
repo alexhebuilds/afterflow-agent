@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import {
   ArrowUpRight,
@@ -13,13 +13,15 @@ import {
   Search,
   Workflow,
 } from '@lucide/vue'
+import { useSpeech } from './live/speech'
 import { usePortal } from './live/store'
 const portal = usePortal()
+const speech = useSpeech()
 const route = useRoute()
 const router = useRouter()
 const workbench = computed(() => route.path.startsWith('/agent') || route.path.startsWith('/operations'))
 const immersive = computed(() => /^\/support\/services\/[^/]+$/.test(route.path))
-const landing = computed(() => route.path === '/')
+watch(() => route.fullPath, () => speech.stop())
 async function logout() {
   try { await portal.logout(); await router.push('/') }
   catch (e) { portal.notify((e as Error).message) }
@@ -41,14 +43,14 @@ async function logout() {
         <RouterLink to="/support/products/t2080">产品档案</RouterLink>
       </template>
       <template v-else>
-        <RouterLink to="/" exact-active-class="selected">产品首页</RouterLink>
+        <RouterLink to="/" exact-active-class="selected">服务首页</RouterLink>
         <RouterLink to="/support/start">开始服务</RouterLink>
         <RouterLink to="/support/services">我的服务</RouterLink>
         <RouterLink to="/support/search">帮助资料</RouterLink>
       </template>
     </nav>
     <div class="identity">
-      <span v-if="!workbench" class="language"><Languages :size="14" /> 中文 / EN</span>
+      <RouterLink v-if="!workbench" to="/support/contact#preferences" class="language"><Languages :size="14" /> 地区与语言</RouterLink>
       <RouterLink v-if="portal.identity?.role === 'seller' && !workbench" to="/agent" class="text-link">工作人员端 <ArrowUpRight :size="14" /></RouterLink>
       <RouterLink v-if="portal.identity?.role === 'visitor'" to="/login" class="guest-avatar" aria-label="登录或注册"><CircleUserRound :size="24" /></RouterLink>
       <RouterLink v-if="portal.identity?.role === 'visitor'" to="/login" class="button small">登录 / 注册</RouterLink>
@@ -66,9 +68,9 @@ async function logout() {
     <div v-else-if="!portal.ready" class="empty page" role="status">正在连接服务…</div>
     <RouterView v-else />
   </main>
-  <footer v-if="!workbench && !immersive" class="site-footer"><span>TraceWeave 迹序 · AI Support</span><RouterLink to="/support/contact">隐私政策</RouterLink><RouterLink to="/support/orders">服务条款</RouterLink><RouterLink to="/support/search">语言与地区</RouterLink></footer>
-  <nav v-if="!workbench && !immersive && !landing" class="mobile-nav" aria-label="移动端主导航">
-    <RouterLink to="/"><House :size="20" /><span>产品首页</span></RouterLink>
+  <footer v-if="!workbench && !immersive" class="site-footer"><span>TraceWeave 迹序 · AI Support</span><RouterLink to="/legal/privacy">隐私说明</RouterLink><RouterLink to="/legal/terms">服务条款</RouterLink><RouterLink to="/support/contact#preferences">语言与地区</RouterLink></footer>
+  <nav v-if="!workbench && !immersive" class="mobile-nav" aria-label="移动端主导航">
+    <RouterLink to="/"><House :size="20" /><span>服务首页</span></RouterLink>
     <RouterLink to="/support/start"><MessageSquarePlus :size="20" /><span>开始服务</span></RouterLink>
     <RouterLink to="/support/services"><ClipboardList :size="20" /><span>我的服务</span></RouterLink>
     <RouterLink to="/support/search"><BookOpen :size="20" /><span>帮助资料</span></RouterLink>

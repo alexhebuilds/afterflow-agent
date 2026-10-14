@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "character": "xiaoxu",
+  "resolution": "1280x720",
+  "frame_rate": 24,
+  "media": [
+    {
+      "state": "idle",
+      "file": "xiaoxu-idle.mp4",
+      "duration_seconds": 6.08,
+      "loop": true,
+      "sha256": "993c9caa6465e14ea8a4513a198fec2598b784646eb88b4924a43a5a5853e876"
+    },
+    {
+      "state": "listening",
+      "file": "xiaoxu-listening.mp4",
+      "duration_seconds": 5.09,
+      "loop": true,
+      "sha256": "be3d2e39846af9bd2dfaadbc3275ec2862c6ac9d3b2ddf435bf01b31a8127fde"
+    },
+    {
+      "state": "thinking",
+      "file": "xiaoxu-thinking.mp4",
+      "duration_seconds": 6.04,
+      "loop": true,
+      "sha256": "5925e829622dee031c5e8fc5c3bcd718c5426de1c10de150dfd32ed235385815"
+    },
+    {
+      "state": "speaking",
+      "file": "xiaoxu-speaking.mp4",
+      "duration_seconds": 6.08,
+      "loop": true,
+      "sha256": "3407a607ee20a2b8b1fd9a57dcf488a7c9ac243f68184b8530d590f0db5ca6cb"
+    },
+    {
+      "state": "comforting",
+      "file": "xiaoxu-comforting.mp4",
+      "duration_seconds": 5.09,
+      "loop": true,
+      "sha256": "f1e9c7969b0f6919a01d314123525b18dde7d2c61f9f85587b36e53370a7c287"
+    },
+    {
+      "state": "success",
+      "file": "xiaoxu-success.mp4",
+      "duration_seconds": 4.04,
+      "loop": false,
+      "sha256": "d8d2eb807a3d10467345b0fb5f401dd8920161a6743fdd92ae4a70ed757feb2c"
+    },
+    {
+      "state": "welcome",
+      "file": "xiaoxu-welcome.mp4",
+      "duration_seconds": 6.08,
+      "loop": false,
+      "transcript": "您好，很高兴为您服务，请问有什么可以帮您？",
+      "sha256": "e5a818d8a2c003f0f165eb385438403800171ae8ad5f815d08afa4735ccb3883"
+    }
+  ],
+  "poster": {
+    "file": "xiaoxu-poster.jpg",
+    "sha256": "c98a3110eed44b4b0d577f19027c518019b474289ff9858f49a6309c424c8acc"
+  },
+  "welcome_audio": {
+    "file": "xiaoxu-welcome.mp3",
+    "sha256": "b82ccc0e487ac0cc814b0e4f38f95813327527a0814257d98fc4f1aa865d147e"
+  }
+}

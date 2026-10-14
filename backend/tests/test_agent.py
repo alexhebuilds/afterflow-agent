@@ -167,6 +167,63 @@ def test_product_disambiguation_and_multi_intent_persistence(client):
         assert facts(db, s)["product"].value == {"value": "T8D04"}
 
 
+def test_greeting_and_multiturn_problem_context_are_preserved(client):
+    identify(client)
+    service = process(client, create(client, "你好"))
+    assert service["tasks"] == []
+    assert service["action_card"] is None
+    assert "你好，我是小序" in service["messages"][-1]["content"]
+
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/messages",
+        {
+            "content": "T2080 充不上电，指示灯一直闪红灯",
+            "expected_version": service["version"],
+            "use_images": False,
+        },
+    )
+    assert response.status_code == 200, response.text
+    service = process(client, response.json())
+
+    buyer_messages = [item for item in service["messages"] if item["role"] == "buyer"]
+    assert [item["content"] for item in buyer_messages] == [
+        "你好",
+        "T2080 充不上电，指示灯一直闪红灯",
+    ]
+    diagnostic = next(item for item in service["tasks"] if item["kind"] == "troubleshoot")
+    assert "充不上电" in diagnostic["detail"]
+    assert "指示灯一直闪红灯" in diagnostic["detail"]
+    assert service["title"] == "T2080 充不上电，指示灯一直闪红灯"
+
+
+def test_small_talk_preserves_current_action_without_reasking(client):
+    identify(client)
+    service = process(client, create(client, "S1 Pro 坏了"))
+    assert service["action_card"]["field"] == "product"
+    card_id = service["action_card"]["id"]
+    task_detail = service["tasks"][0]["detail"]
+
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/messages",
+        {
+            "content": "好的",
+            "expected_version": service["version"],
+            "use_images": False,
+        },
+    )
+    assert response.status_code == 200, response.text
+    service = process(client, response.json())
+
+    assert service["action_card"]["id"] == card_id
+    assert service["tasks"][0]["detail"] == task_detail
+    assert "当前处理步骤已保留" in service["messages"][-1]["content"]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service))
+        assert stored.agent_state.get("question_counts", {}) == {}
+
+
 def test_order_number_is_not_authorization_and_foreign_material_is_denied(client):
     identify(client)
     service = process(client, create(client, "T2080 查物流"))
@@ -190,30 +247,11 @@ def test_order_number_is_not_authorization_and_foreign_material_is_denied(client
 
 
 def test_sop_step_feedback_is_durable_and_cannot_be_replayed(client):
-    source()
     identify(client)
     staff = TestClient(app)
     identify(staff, "seller")
-    published = post(
-        staff,
-        "/api/staff/sops",
-        {
-            "product": "T2080",
-            "title": "滤网核验",
-            "symptoms": ["滤网"],
-            "source_ids": ["official-manual"],
-            "reviewed": True,
-            "steps": [
-                {
-                    "instruction": "等待滤网完全干燥后再安装。",
-                    "expected_observation": "滤网完全干燥",
-                    "stop_condition": "无法安全操作时停止",
-                    "source_id": "official-manual",
-                }
-            ],
-        },
-    )
-    assert published.status_code == 200, published.text
+    published = publish_fixture_sop(staff)
+    assert published["state"] == "published"
     service = process(client, create(client, "T2080 滤网故障"))
     assert service["action_card"]["kind"] == "step", service
     card = service["action_card"]
@@ -405,7 +443,6 @@ def publish_fixture_sop(staff):
             "title": "滤网干燥核验",
             "symptoms": ["滤网"],
             "source_ids": ["official-manual"],
-            "reviewed": True,
             "steps": [
                 {
                     "instruction": "等待滤网完全干燥后再安装。",
@@ -417,6 +454,33 @@ def publish_fixture_sop(staff):
         },
     )
     assert response.status_code == 200
+    draft = response.json()
+    assert draft["state"] == "draft"
+    assert (
+        post(
+            staff,
+            f"/api/staff/sops/{draft['id']}/review",
+            {
+                "expected_version": draft["version"],
+                "decision": "approve",
+                "note": "创建人与审核人不能相同",
+            },
+        ).status_code
+        == 409
+    )
+    reviewer = TestClient(app)
+    identify(reviewer, "seller")
+    response = post(
+        reviewer,
+        f"/api/staff/sops/{draft['id']}/review",
+        {
+            "expected_version": draft["version"],
+            "decision": "approve",
+            "note": "已复核来源、步骤和安全停止条件",
+        },
+    )
+    assert response.status_code == 200, response.text
+    return response.json()
 
 
 @pytest.mark.parametrize("invalidate", [False, True])

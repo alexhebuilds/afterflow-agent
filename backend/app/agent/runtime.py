@@ -1,9 +1,10 @@
-"""Harness leases, shared counters, public stages and immutable attempt history."""
+"""Harness leases, shared counters, durable node history and attempt manifests."""
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 
+from app.agent.audit import append_decision_event
 from app.agent.domain import POLICY, POLICY_SHA, sha
-from app.db import Event, Job, RunAttempt, Service, SessionLocal, now
+from app.db import Event, Job, NodeExecution, RunAttempt, Service, SessionLocal, now
 
 
 class StaleRun(RuntimeError):
@@ -77,6 +78,24 @@ class Runtime:
                 raise StaleRun()
             attempt = db.get(RunAttempt, self.attempt_id)
             attempt.checkpoint = {"node": node, "state": state, "at": now().isoformat()}
+            sequence = (
+                db.scalar(
+                    select(func.max(NodeExecution.sequence)).where(
+                        NodeExecution.attempt_id == self.attempt_id
+                    )
+                )
+                or 0
+            ) + 1
+            execution = NodeExecution(
+                attempt_id=self.attempt_id,
+                sequence=sequence,
+                node=node,
+                stage=stage,
+                status="running",
+                state_ref=state,
+                state_sha256=sha(state),
+            )
+            db.add(execution)
             job.public_stage = stage
             service.version += 1
             db.add(
@@ -93,6 +112,125 @@ class Runtime:
                     },
                 )
             )
+            append_decision_event(
+                db,
+                service.id,
+                "node_started",
+                {
+                    "node_execution_id": execution.id,
+                    "node": node,
+                    "stage": stage,
+                    "state_sha256": execution.state_sha256,
+                },
+                run_id=job.id,
+                attempt_id=self.attempt_id,
+            )
+
+    def complete(self, node, state=None, *, recovery=None):
+        state = state or {}
+        with SessionLocal.begin() as db:
+            service, job = self.lock(db)
+            if not self.valid(db, job, service):
+                raise StaleRun()
+            execution = db.scalar(
+                select(NodeExecution)
+                .where(
+                    NodeExecution.attempt_id == self.attempt_id,
+                    NodeExecution.node == node,
+                    NodeExecution.status == "running",
+                )
+                .order_by(NodeExecution.sequence.desc())
+                .limit(1)
+            )
+            if execution:
+                execution.status = "completed"
+                execution.finished_at = now()
+                execution.state_ref = state
+                execution.state_sha256 = sha(state)
+            attempt = db.get(RunAttempt, self.attempt_id)
+            if recovery:
+                attempt.recovery = {
+                    **recovery,
+                    "input_version": self.input_version,
+                    "graph_version": "bounded-agents.v2",
+                }
+            append_decision_event(
+                db,
+                service.id,
+                "node_completed",
+                {
+                    "node_execution_id": execution.id if execution else None,
+                    "node": node,
+                    "state_sha256": sha(state),
+                    "recovery": recovery or {},
+                },
+                run_id=job.id,
+                attempt_id=self.attempt_id,
+            )
+
+    def fail(self, error_code):
+        with SessionLocal.begin() as db:
+            service, job = self.lock(db)
+            attempt = db.get(RunAttempt, self.attempt_id)
+            if not attempt:
+                return
+            execution = db.scalar(
+                select(NodeExecution)
+                .where(
+                    NodeExecution.attempt_id == self.attempt_id,
+                    NodeExecution.status == "running",
+                )
+                .order_by(NodeExecution.sequence.desc())
+                .limit(1)
+            )
+            if execution:
+                execution.status = "failed"
+                execution.error_code = error_code
+                execution.finished_at = now()
+            attempt.error_code = error_code
+            append_decision_event(
+                db,
+                service.id,
+                "attempt_failed",
+                {
+                    "node": execution.node if execution else None,
+                    "error_code": error_code,
+                },
+                run_id=job.id,
+                attempt_id=self.attempt_id,
+            )
+
+    def fail_node(self, node_prefix, error_code):
+        with SessionLocal.begin() as db:
+            service, job = self.lock(db)
+            if not self.valid(db, job, service):
+                raise StaleRun()
+            execution = db.scalar(
+                select(NodeExecution)
+                .where(
+                    NodeExecution.attempt_id == self.attempt_id,
+                    NodeExecution.node.like(f"{node_prefix}%"),
+                    NodeExecution.status == "running",
+                )
+                .order_by(NodeExecution.sequence.desc())
+                .limit(1)
+            )
+            if execution:
+                execution.status = "failed"
+                execution.error_code = error_code
+                execution.finished_at = now()
+            append_decision_event(
+                db,
+                service.id,
+                "node_failed",
+                {
+                    "node_execution_id": execution.id if execution else None,
+                    "node": execution.node if execution else node_prefix,
+                    "error_code": error_code,
+                },
+                run_id=job.id,
+                attempt_id=self.attempt_id,
+            )
 
     def lock(self, db):
         """Every writer locks service before run, matching all command transactions."""
@@ -106,10 +244,11 @@ class Runtime:
         from pathlib import Path
 
         from app.config import get_settings
-        from app.db import SOP, Document
+        from app.db import SOP, DecisionEvent, Document, RulePackage, ToolRun
 
         settings = get_settings()
         attempt = db.get(RunAttempt, self.attempt_id)
+        job = db.get(Job, self.job_id)
         data_versions = sorted({s for s in db.scalars(select(Document.dataset_sha256)) if s})
         code = Path(__file__).parents[1]
         code_digest = sha(
@@ -119,19 +258,31 @@ class Runtime:
             }
         )
         manifest = {
-            "schema_version": "1.0",
-            "mode": "recorded_replay",
+            "schema_version": "2.0",
+            "mode": "verified_recorded_replay",
             "redaction": "metadata_only_no_customer_content",
             "run_id": self.job_id,
             "attempt_id": self.attempt_id,
             "status": status,
+            "error_code": attempt.error_code,
             "counters": attempt.counters,
-            "graph_version": "bounded-agents.v1",
-            "state_schema": "agent-state.v1",
+            "recovery": attempt.recovery,
+            "graph_version": "bounded-agents.v2",
+            "state_schema": "agent-state.v2",
             "prompt_versions": ["understand.v1", "expert-plan.v1", "knowledge-select.v1"],
             "model": settings.llm_model or "unconfigured",
             "policy_version": POLICY,
             "policy_sha256": POLICY_SHA,
+            "rule_packages_sha256": sha(
+                [
+                    [p.id, p.name, p.version, p.sha256, p.effective_from.isoformat()]
+                    for p in db.scalars(
+                        select(RulePackage)
+                        .where(RulePackage.state == "published")
+                        .order_by(RulePackage.name, RulePackage.version)
+                    )
+                ]
+            ),
             "dataset_sha256": data_versions,
             "code_sha256": code_digest,
             "sop_sha256": sha(
@@ -143,14 +294,39 @@ class Runtime:
                 ]
             ),
             "index": "product-filtered-lexical.v1",
+            "node_execution_count": db.scalar(
+                select(func.count())
+                .select_from(NodeExecution)
+                .where(NodeExecution.attempt_id == self.attempt_id)
+            )
+            or 0,
+            "tool_run_count": db.scalar(
+                select(func.count())
+                .select_from(ToolRun)
+                .where(ToolRun.attempt_id == self.attempt_id)
+            )
+            or 0,
+            "audit_chain_head": db.scalar(
+                select(DecisionEvent.event_hash)
+                .where(DecisionEvent.session_id == job.session_id)
+                .order_by(DecisionEvent.id.desc())
+                .limit(1)
+            ),
             "environment_sha256": sha(
                 {
                     "app_env": settings.app_env,
                     "vision": settings.llm_vision,
                     "model": settings.llm_model or "unconfigured",
+                    "order_mode": settings.order_integration_mode,
+                    "order_configured": bool(settings.order_api_base_url),
+                    "case_configured": bool(settings.case_api_base_url),
+                    "gate_calibration_version": settings.gate_calibration_version,
                 }
             ),
-            "adapter": "assisted.v1",
+            "adapter": {
+                "order": settings.order_integration_mode,
+                "case": "external" if settings.case_api_base_url else "assisted",
+            },
             "finished_at": now().isoformat(),
         }
         return {**manifest, "sha256": sha(manifest)}

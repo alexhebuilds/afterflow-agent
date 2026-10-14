@@ -29,6 +29,21 @@ class Send(Input):
     use_images: bool = False
 
 
+class SpeechRenderView(BaseModel):
+    media_id: str = Field(pattern=r"^[0-9a-f]{64}$")
+    url: str
+    status: Literal["ready"]
+    source: Literal["api_tts"]
+    format: Literal["wav"]
+    cached: bool
+
+
+class TranscriptionView(BaseModel):
+    draft_id: str = Field(pattern=r"^[0-9a-f]{32}$")
+    text: str = Field(min_length=1, max_length=8000)
+    status: Literal["ready"]
+
+
 class Action(Input):
     action: Literal[
         "handoff",

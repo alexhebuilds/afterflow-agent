@@ -41,14 +41,20 @@ with engine.begin() as connection:
     tables = ", ".join(f'"{t.name}"' for t in Base.metadata.sorted_tables)
     connection.execute(text(f"TRUNCATE {tables} RESTART IDENTITY CASCADE"))
 with SessionLocal.begin() as db:
-    db.add(
+    db.add_all([
         User(
             email="worker@e2e.test",
             name="验收工作人员",
             role="seller",
             password=hash_password("e2e-only-password"),
-        )
-    )
+        ),
+        User(
+            email="reviewer@e2e.test",
+            name="验收审核员",
+            role="seller",
+            password=hash_password("e2e-reviewer-password"),
+        ),
+    ])
 
 ingest(catalog_only=not (ROOT / "var/knowledge/s1-pro-zh.pdf").exists())
 with SessionLocal.begin() as db:

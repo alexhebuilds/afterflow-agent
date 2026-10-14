@@ -67,14 +67,14 @@ class ChallengeView(BaseModel):
 
 
 class ActionOption(BaseModel):
-    value: str
+    value: str | int
     label: str
     package: str | None = None
 
 
 class ActionCard(BaseModel):
     id: str
-    kind: Literal["field", "step", "proposal"]
+    kind: Literal["field", "step", "proposal", "satisfaction"]
     field: str | None = None
     options: list[ActionOption] = Field(default_factory=list)
     task_id: str | None = None
@@ -94,7 +94,7 @@ class CaseView(BaseModel):
     case_ref: str
     status: str
     version: int
-    integration_mode: Literal["assisted"]
+    integration_mode: Literal["assisted", "external"]
     action_type: str
     summary: str
     latest_note: str | None = None
@@ -124,6 +124,7 @@ class ServiceView(ServiceSummaryView):
     can_reply: bool
     run: RunView | None
     action_card: ActionCard | None
+    emotion_tone: str = "neutral"
     cases: list[CaseView]
     case_status: str
     approval_status: str

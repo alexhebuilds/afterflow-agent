@@ -9,12 +9,16 @@ export interface Identity {
   claim_available: boolean
 }
 export interface Capabilities {
-  ai: boolean; vision: boolean; orders: boolean; orders_mode?: 'sandbox' | 'unavailable'
-  video: boolean; speech: boolean
+  ai: boolean; vision: boolean; orders: boolean; orders_mode?: 'external' | 'sandbox' | 'unavailable'
+  cases?: boolean; cases_mode?: 'external' | 'assisted'
+  video: boolean; speech: boolean; speech_mode?: 'api' | 'browser_fallback'
+  digital_human?: boolean; digital_human_mode?: 'lightweight_speech'
+  asr?: boolean; asr_mode?: 'api' | 'unavailable'
 }
 export interface ServiceSummary {
   service_ref: string; title: string; product: string; status: string
   next_action: string; version: number; created_at: string; updated_at: string; handoff: boolean
+  handoff_status: string
 }
 export interface Passage {
   id: string; document_id: string; title: string; url: string; page: number | null
@@ -29,14 +33,24 @@ export interface ServiceDetail extends ServiceSummary {
   can_reply: boolean
   run: RunView | null
   action_card: ActionCard | null
+  emotion_tone: string
+  handoff_status: string
   cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null }[]
   case_status: string; approval_status: string
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
     assignee: string | null; assignee_id: string | null; lease_until: string | null; lease_active: boolean
-    evidence: { field: string; status: string; version: number; source_refs: string[] }[]
+    evidence: { field: string; status: string; version: number; confidence_bps: number;
+      confidence_method: string; source_refs: string[] }[]
     agent_tasks: { id: string; state: Record<string, unknown> }[]
     run_attempts: { id: string; version: number; status: string; counters: Record<string, unknown> }[]
+    gate_decisions: { id: string; risk: string; score_bps: number; threshold_bps: number;
+      decision: string; reason_codes: string[]; created_at: string }[]
+    tool_runs: { id: string; tool_id: string; status: string; error_code?: string | null;
+      attempts: number; duration_ms?: number | null }[]
+    rule_runs: { id: string; policy_version: string; status: string; reason_codes: string[];
+      created_at: string }[]
+    audit: { events: number; head: string | null }
   }
 }
 export interface Document {
@@ -64,6 +78,8 @@ export interface Knowledge {
 export interface Metrics {
   services: number; by_status: Record<string, number>; messages: number; knowledge_published: number
   ratings_count: number; rating_average: number | null; measured_at: string; scope: string
+  gates?: { total: number; by_decision: Record<string, number>; allow_rate: number | null }
+  tools?: { total: number; by_status: Record<string, number>; average_duration_ms: number | null }
 }
 export const labels: Record<string, string> = {
   open: '待继续', in_progress: '处理中', waiting_user: '需要你处理', waiting_human: '等待工作人员',
@@ -77,6 +93,9 @@ export const labels: Record<string, string> = {
   checking_policy: '正在核验服务条件', preparing_next_step: '正在整理下一步',
   finished: '本轮处理结束', pending: '待处理', running: '处理中', failed: '处理失败',
   recorded: '已登记待办理', human_reviewing: '工作人员审核中', manual_review: '需要人工复核',
+  external: '外部系统', assisted: '人工辅助',
+  none: '未转人工', requested: '已请求人工', queued: '排队中', active: '工作人员处理中',
+  released: '已交回队列',
   logistics: '物流查询', usage: '使用咨询', after_sales: '售后办理', policy: '政策咨询',
   replenishment: '补发申请', replacement: '换货申请', refund: '退款诉求待审核',
 }

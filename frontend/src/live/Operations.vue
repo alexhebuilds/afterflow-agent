@@ -1,31 +1,55 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { BookOpen, ChevronLeft, Download, Filter, Plus, RefreshCw, Search } from '@lucide/vue'
-import { api } from './store'
+import { ArrowDown, ArrowUp, BookOpen, ChevronLeft, ChevronRight, Download, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue'
+import { api, usePortal } from './store'
 import { date, label, type Document, type Knowledge, type Metrics } from './types'
 const route = useRoute()
 const router = useRouter()
+const portal = usePortal()
 const metrics = ref<Metrics>()
 const items = ref<Knowledge[]>([])
 const sources = ref<Document[]>([])
 const error = ref('')
 const busy = ref(false)
-const tab = ref(typeof route.query.view === 'string' && route.query.view === 'analytics' ? 'metrics' : 'knowledge')
+const metricRange = ref(30)
+const tab = ref(route.query.view === 'analytics'
+  ? 'metrics'
+  : route.query.view === 'sops' ? 'sops' : 'knowledge')
 const knowledgeFilter = ref('all')
+const knowledgeProduct = ref('all')
 const knowledgeQuery = ref('')
+const knowledgePage = ref(1)
+const knowledgePageSize = 20
 const selected = ref<Knowledge>()
 const reason = ref('')
 const creating = ref(false)
 const form = ref({ title: '', answer: '', conditions: '', source_ids: [] as string[] })
-const sops = ref<{ id: string; product: string; title: string; version: number; state: string }[]>([])
-const sopForm = ref({ product: 'T2080', title: '', symptom: '', source_id: '', reviewed: false,
-  steps: [{ instruction: '', expected_observation: '', stop_condition: '' }] })
+const sops = ref<{ id: string; product: string; title: string; version: number; state: string;
+  created_by: string; reviewed_by: string | null }[]>([])
+const rulePackages = ref<{ id: string; name: string; version: string; state: string;
+  sha256: string; created_by: string; reviewed_by: string | null }[]>([])
+const localNow = new Date()
+const today = new Date(localNow.getTime() - localNow.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
+const isoDate = (value: string) => value ? new Date(value).toISOString() : null
+const sopForm = ref({ product: 'T2080', title: '', symptom: '', source_id: '',
+  countries: '', channels: '', effective_from: today, effective_to: '',
+  steps: [{ instruction: '', expected_observation: '', stop_condition: '', next_not_resolved: 'next' }] })
+const ruleForm = ref({ name: '', version: '', product: 'T2080', action: 'replenishment',
+  enabled: true, manual_review: true, required_fields: '', reason: 'ACTION_DISABLED_BY_POLICY',
+  countries: '', channels: '', effective_from: today, effective_to: '' })
 const filteredItems = computed(() => {
   const term = knowledgeQuery.value.trim().toLocaleLowerCase()
   return items.value.filter(item =>
     (knowledgeFilter.value === 'all' || item.state === knowledgeFilter.value)
+    && (knowledgeProduct.value === 'all'
+      || `${item.title} ${item.conditions}`.toLocaleLowerCase().includes(knowledgeProduct.value.toLocaleLowerCase()))
     && (!term || `${item.title} ${item.conditions}`.toLocaleLowerCase().includes(term)))
+})
+const knowledgePages = computed(() => Math.max(1, Math.ceil(filteredItems.value.length / knowledgePageSize)))
+const pagedItems = computed(() => {
+  const start = (knowledgePage.value - 1) * knowledgePageSize
+  return filteredItems.value.slice(start, start + knowledgePageSize)
 })
 const draftCount = computed(() => items.value.filter(item => item.state === 'draft').length)
 const reviewCount = computed(() => items.value.filter(item => ['review', 'checked'].includes(item.state)).length)
@@ -44,20 +68,47 @@ watch(() => route.query.view, value => {
 async function load() {
   error.value = ''
   try {
-    metrics.value = await api<Metrics>('/staff/metrics')
+    metrics.value = await api<Metrics>(`/staff/metrics?days=${metricRange.value}`)
     items.value = await api<Knowledge[]>('/staff/knowledge')
     sources.value = (await api<{ documents: Document[] }>('/resources')).documents
     sops.value = await api('/staff/sops')
+    rulePackages.value = await api('/staff/rule-packages')
     if (selected.value) selected.value = items.value.find(k => k.id === selected.value!.id)
   } catch (e) { error.value = (e as Error).message }
 }
 onMounted(load)
+watch([knowledgeFilter, knowledgeProduct, knowledgeQuery], () => { knowledgePage.value = 1 })
+async function setMetricRange(days: number) {
+  metricRange.value = days
+  metrics.value = await api<Metrics>(`/staff/metrics?days=${days}`)
+}
+function exportMetrics() {
+  if (!metrics.value) return
+  const rows = [
+    ['指标', '值'],
+    ['统计范围', metrics.value.scope],
+    ['累计服务', metrics.value.services],
+    ['沟通消息', metrics.value.messages],
+    ['已发布知识', metrics.value.knowledge_published],
+    ['有效评价', metrics.value.ratings_count],
+    ['服务评分', metrics.value.rating_average ?? ''],
+    ['门控放行率', metrics.value.gates?.allow_rate ?? ''],
+    ['工具调用', metrics.value.tools?.total ?? 0],
+  ]
+  const csv = rows.map(row => row.map(value => `"${String(value).replaceAll('"', '""')}"`).join(',')).join('\n')
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' }))
+  link.download = `traceweave-metrics-${metricRange.value}d.csv`
+  link.click()
+  URL.revokeObjectURL(link.href)
+}
 async function create() {
   busy.value = true; error.value = ''
   try {
-    selected.value = await api<Knowledge>('/staff/knowledge', 'POST', form.value)
+    const created = await api<Knowledge>('/staff/knowledge', 'POST', form.value)
     creating.value = false; form.value = { title: '', answer: '', conditions: '', source_ids: [] }
     await load()
+    selected.value = items.value.find(item => item.id === created.id) ?? created
   } catch (e) { error.value = (e as Error).message }
   finally { busy.value = false }
 }
@@ -86,10 +137,81 @@ async function publishSop() {
   try {
     await api('/staff/sops', 'POST', {
       product: sopForm.value.product, title: sopForm.value.title, symptoms: [sopForm.value.symptom],
-      source_ids: [sopForm.value.source_id], reviewed: sopForm.value.reviewed,
-      steps: sopForm.value.steps.map(step => ({ ...step, source_id: sopForm.value.source_id })),
+      source_ids: [sopForm.value.source_id],
+      countries: sopForm.value.countries.split(',').map(value => value.trim()).filter(Boolean),
+      channels: sopForm.value.channels.split(',').map(value => value.trim()).filter(Boolean),
+      effective_from: isoDate(sopForm.value.effective_from),
+      effective_to: isoDate(sopForm.value.effective_to),
+      steps: sopForm.value.steps.map((step, index) => ({
+        instruction: step.instruction,
+        expected_observation: step.expected_observation,
+        stop_condition: step.stop_condition,
+        source_id: sopForm.value.source_id,
+        next_by_result: {
+          not_resolved: step.next_not_resolved === 'next' && index + 1 < sopForm.value.steps.length
+            ? index + 1
+            : step.next_not_resolved === 'complete' ? 'complete' : 'handoff',
+        },
+      })),
     })
-    sopForm.value.title = ''; sopForm.value.reviewed = false
+    sopForm.value.title = ''
+    await load()
+  } catch (e) { error.value = (e as Error).message }
+  finally { busy.value = false }
+}
+function moveStep(index: number, direction: -1 | 1) {
+  const next = index + direction
+  if (next < 0 || next >= sopForm.value.steps.length) return
+  const steps = [...sopForm.value.steps]
+  ;[steps[index], steps[next]] = [steps[next], steps[index]]
+  sopForm.value.steps = steps
+}
+function removeStep(index: number) {
+  if (sopForm.value.steps.length === 1) return
+  sopForm.value.steps.splice(index, 1)
+}
+async function reviewSop(item: typeof sops.value[number], decision: 'approve' | 'reject') {
+  busy.value = true; error.value = ''
+  try {
+    await api(`/staff/sops/${item.id}/review`, 'POST', {
+      expected_version: item.version, decision,
+      note: decision === 'approve' ? '已复核来源、步骤分支和安全停止条件' : '审核未通过，退回修订',
+    })
+    await load()
+  } catch (e) { error.value = (e as Error).message }
+  finally { busy.value = false }
+}
+async function createRulePackage() {
+  busy.value = true; error.value = ''
+  try {
+    await api('/staff/rule-packages', 'POST', {
+      name: ruleForm.value.name, version: ruleForm.value.version,
+      products: [ruleForm.value.product],
+      countries: ruleForm.value.countries.split(',').map(value => value.trim()).filter(Boolean),
+      channels: ruleForm.value.channels.split(',').map(value => value.trim()).filter(Boolean),
+      effective_from: isoDate(ruleForm.value.effective_from),
+      effective_to: isoDate(ruleForm.value.effective_to),
+      rules: { [ruleForm.value.action]: {
+        enabled: ruleForm.value.enabled,
+        manual_review: ruleForm.value.manual_review,
+        manual_review_reason: ruleForm.value.manual_review ? 'REQUIRES_HUMAN_REVIEW' : null,
+        required_fields: ruleForm.value.required_fields.split(',').map(v => v.trim()).filter(Boolean),
+        blocked_reason: ruleForm.value.reason,
+      } },
+    })
+    ruleForm.value.name = ''; ruleForm.value.version = ''
+    await load()
+  } catch (e) { error.value = (e as Error).message }
+  finally { busy.value = false }
+}
+async function reviewRulePackage(item: typeof rulePackages.value[number],
+  decision: 'approve' | 'reject') {
+  busy.value = true; error.value = ''
+  try {
+    await api(`/staff/rule-packages/${item.id}/review`, 'POST', {
+      expected_version: 1, decision,
+      note: decision === 'approve' ? '已复核规则范围、原因码和生效条件' : '规则审核未通过',
+    })
     await load()
   } catch (e) { error.value = (e as Error).message }
   finally { busy.value = false }
@@ -98,9 +220,9 @@ async function publishSop() {
 <template>
   <div class="page operations-page" :class="`operations-${tab}`">
     <header class="operations-heading">
-      <div><h1>{{ tab === 'metrics' ? '服务分析' : tab === 'sops' ? '排障流程管理' : '知识管理与数据分析' }}</h1><p>{{ tab === 'metrics' && metrics ? `${metrics.scope} · 数据来自已登记服务，缺失数据不参与计算。` : tab === 'sops' ? '只有经过来源核验和人工审核的流程，才会发给买家执行。' : '知识候选流程：草稿 → 脱敏检查 → 审核 → 评测 → 发布；未通过审核不会直接入库。' }}</p></div>
+      <div><h1>{{ tab === 'metrics' ? '服务分析' : tab === 'sops' ? '排障流程管理' : '知识管理与数据分析' }}</h1><p>{{ tab === 'metrics' && metrics ? `${metrics.scope} · 数据来自已登记服务，缺失数据不参与计算。` : tab === 'sops' ? '只有经过来源核验和人工审核的流程，才会发给买家执行。' : '知识候选流程：草稿 → 人工审核 → 来源与隐私检查 → 发布；未通过检查不会入库。' }}</p></div>
       <div class="operations-actions">
-        <button v-if="tab === 'metrics'" class="button small"><Download :size="14" /> 导出</button>
+        <button v-if="tab === 'metrics'" class="button small" @click="exportMetrics"><Download :size="14" /> 导出</button>
         <button v-else-if="tab === 'knowledge'" class="button primary small" aria-label="新建" @click="creating = true; selected = undefined"><Plus :size="15" /> 新建知识候选</button>
         <button class="icon-button" aria-label="刷新" title="刷新" @click="load"><RefreshCw :size="16" /></button>
       </div>
@@ -113,12 +235,14 @@ async function publishSop() {
     <p v-if="error" class="error" role="alert">{{ error }}</p>
 
     <template v-if="tab === 'metrics' && metrics">
-      <div class="analytics-controls"><div class="analytics-range"><button>近 7 天</button><button class="active">近 30 天</button></div><span>{{ date(metrics.measured_at) }} 更新</span></div>
+      <div class="analytics-controls"><div class="analytics-range"><button :class="{ active: metricRange === 7 }" @click="setMetricRange(7)">近 7 天</button><button :class="{ active: metricRange === 30 }" @click="setMetricRange(30)">近 30 天</button></div><span>{{ date(metrics.measured_at) }} 更新</span></div>
       <div class="metric-grid">
         <article><span>累计服务</span><strong>{{ metrics.services }}</strong><small>当前统计范围内的真实服务记录</small></article>
         <article><span>沟通消息</span><strong>{{ metrics.messages }}</strong><small>买家、助手与工作人员消息总量</small></article>
         <article><span>已发布知识</span><strong>{{ metrics.knowledge_published }}</strong><small>通过审核并处于发布状态</small></article>
         <article><span>服务评分</span><strong>{{ metrics.rating_average ?? '—' }}</strong><small>{{ metrics.ratings_count }} 份有效评价</small></article>
+        <article><span>门控放行率</span><strong>{{ metrics.gates?.allow_rate == null ? '—' : `${Math.round(metrics.gates.allow_rate * 100)}%` }}</strong><small>{{ metrics.gates?.total ?? 0 }} 次风险门控决策</small></article>
+        <article><span>工具执行</span><strong>{{ metrics.tools?.by_status.completed ?? 0 }}</strong><small>{{ metrics.tools?.total ?? 0 }} 次调用 · 平均 {{ metrics.tools?.average_duration_ms ?? 0 }} ms</small></article>
       </div>
       <div class="analytics-grid">
         <section class="analytics-panel status-chart-panel">
@@ -143,18 +267,40 @@ async function publishSop() {
         <section class="sop-list">
           <header><div><h2>已发布排障流程</h2><p>助手一次只发出一个可验证步骤。</p></div><span>{{ sops.length }} 条</span></header>
           <p v-if="!sops.length" class="empty">核验官方来源后发布流程，助手才会发出对应步骤。</p>
-          <article v-for="item in sops" :key="item.id" class="knowledge-row"><div><h3>{{ item.title }}</h3><small>{{ item.product }} · v{{ item.version }}</small></div><span class="badge">{{ label(item.state) }}</span></article>
+          <article v-for="item in sops" :key="item.id" class="knowledge-row"><div><h3>{{ item.title }}</h3><small>{{ item.product }} · v{{ item.version }}</small></div><span class="badge">{{ label(item.state) }}</span><div v-if="item.state === 'draft' && item.created_by !== portal.identity?.user_id" class="button-row"><button class="button small" :disabled="busy" @click="reviewSop(item, 'approve')">审核发布</button><button class="text-link" :disabled="busy" @click="reviewSop(item, 'reject')">驳回</button></div></article>
         </section>
         <form class="knowledge-editor sop-editor" @submit.prevent="publishSop">
-          <h2>发布有来源的排障流程</h2>
+          <h2>创建有来源的流程草稿</h2>
           <label>适用产品型号<select v-model="sopForm.product"><option value="T2080">T2080 · S1 Pro RoboVac</option></select></label>
           <label>流程名称<input v-model="sopForm.title" required minlength="2" maxlength="160"></label>
           <label>适用故障关键词<input v-model="sopForm.symptom" required maxlength="100"></label>
           <label>核验的官方来源<select v-model="sopForm.source_id" required><option value="" disabled>选择有正文和 SHA 的来源</option><option v-for="item in sources.filter(s => s.indexed && s.sha256 && (!s.product_numbers.length || s.product_numbers.includes(sopForm.product)))" :key="item.id" :value="item.id">{{ item.title }}</option></select></label>
-          <fieldset v-for="(step, index) in sopForm.steps" :key="index"><legend>步骤 {{ index + 1 }}</legend><label>操作说明<textarea v-model="step.instruction" required minlength="5" maxlength="1500" rows="2" /></label><label>预期观察<input v-model="step.expected_observation" required minlength="2" maxlength="800"></label><label>停止条件<input v-model="step.stop_condition" required minlength="2" maxlength="800"></label></fieldset>
-          <button v-if="sopForm.steps.length < 5" type="button" class="text-link" @click="sopForm.steps.push({ instruction: '', expected_observation: '', stop_condition: '' })">添加下一步骤</button>
-          <label class="check-label"><input v-model="sopForm.reviewed" type="checkbox" required> 已逐步核实来源、适用范围及安全条件</label>
-          <button class="button primary" :disabled="busy || !sopForm.reviewed">确认审核并发布</button>
+          <div class="governance-grid"><label>适用国家代码<input v-model="sopForm.countries" placeholder="CN, US；留空表示不限"></label><label>适用渠道<input v-model="sopForm.channels" placeholder="web；留空表示不限"></label><label>生效时间<input v-model="sopForm.effective_from" type="datetime-local" required></label><label>失效时间<input v-model="sopForm.effective_to" type="datetime-local"></label></div>
+          <fieldset v-for="(step, index) in sopForm.steps" :key="index"><legend>步骤 {{ index + 1 }}</legend><div class="step-actions"><button type="button" class="icon-button" :disabled="index === 0" :aria-label="`上移步骤 ${index + 1}`" @click="moveStep(index, -1)"><ArrowUp :size="14" /></button><button type="button" class="icon-button" :disabled="index === sopForm.steps.length - 1" :aria-label="`下移步骤 ${index + 1}`" @click="moveStep(index, 1)"><ArrowDown :size="14" /></button><button type="button" class="icon-button danger" :disabled="sopForm.steps.length === 1" :aria-label="`删除步骤 ${index + 1}`" @click="removeStep(index)"><Trash2 :size="14" /></button></div><label>操作说明<textarea v-model="step.instruction" required minlength="5" maxlength="1500" rows="2" /></label><label>预期观察<input v-model="step.expected_observation" required minlength="2" maxlength="800"></label><label>停止条件<input v-model="step.stop_condition" required minlength="2" maxlength="800"></label><label>仍未恢复时<select v-model="step.next_not_resolved"><option value="next">进入下一步；若无下一步则转人工</option><option value="handoff">立即转人工</option><option value="complete">按分支结束流程</option></select></label></fieldset>
+          <button v-if="sopForm.steps.length < 5" type="button" class="text-link" @click="sopForm.steps.push({ instruction: '', expected_observation: '', stop_condition: '', next_not_resolved: 'next' })">添加下一步骤</button>
+          <p class="form-hint">提交后由另一名工作人员复核来源、分支和停止条件；创建人不能自行发布。</p>
+          <button class="button primary" :disabled="busy">提交审核草稿</button>
+        </form>
+      </div>
+      <div class="sop-layout">
+        <section class="sop-list">
+          <header><div><h2>版本化售后规则包</h2><p>按产品和动作管理，发布同样要求独立审核。</p></div><span>{{ rulePackages.length }} 个</span></header>
+          <p v-if="!rulePackages.length" class="empty">尚未创建规则包，系统继续使用代码内保守规则。</p>
+          <article v-for="item in rulePackages" :key="item.id" class="knowledge-row"><div><h3>{{ item.name }}</h3><small>{{ item.version }} · {{ item.sha256.slice(0, 12) }}</small></div><span class="badge">{{ label(item.state) }}</span><div v-if="item.state === 'draft' && item.created_by !== portal.identity?.user_id" class="button-row"><button class="button small" :disabled="busy" @click="reviewRulePackage(item, 'approve')">审核发布</button><button class="text-link" :disabled="busy" @click="reviewRulePackage(item, 'reject')">驳回</button></div></article>
+        </section>
+        <form class="knowledge-editor sop-editor" @submit.prevent="createRulePackage">
+          <h2>创建规则包草稿</h2>
+          <label>规则包名称<input v-model="ruleForm.name" required minlength="2" maxlength="100"></label>
+          <label>版本<input v-model="ruleForm.version" required maxlength="40" placeholder="例如 2026.10.13"></label>
+          <label>适用产品<select v-model="ruleForm.product"><option value="T2080">T2080 · S1 Pro RoboVac</option></select></label>
+          <label>办理动作<select v-model="ruleForm.action"><option value="replenishment">补发</option><option value="replacement">换货</option><option value="refund">退款</option></select></label>
+          <label class="check-label"><input v-model="ruleForm.enabled" type="checkbox"> 允许该动作进入资格核验</label>
+          <label class="check-label"><input v-model="ruleForm.manual_review" type="checkbox"> 命中后仍需人工复核</label>
+          <label>额外必填字段<input v-model="ruleForm.required_fields" placeholder="用英文逗号分隔"></label>
+          <label>禁用原因码<input v-model="ruleForm.reason" required pattern="[A-Z][A-Z0-9_]*"></label>
+          <div class="governance-grid"><label>适用国家代码<input v-model="ruleForm.countries" placeholder="CN, US；留空表示不限"></label><label>适用渠道<input v-model="ruleForm.channels" placeholder="web；留空表示不限"></label><label>生效时间<input v-model="ruleForm.effective_from" type="datetime-local" required></label><label>失效时间<input v-model="ruleForm.effective_to" type="datetime-local"></label></div>
+          <p class="form-hint">草稿不会立即生效，需由另一名工作人员审核发布。</p>
+          <button class="button primary" :disabled="busy">提交规则草稿</button>
         </form>
       </div>
     </template>
@@ -170,14 +316,14 @@ async function publishSop() {
         <div class="knowledge-filter-tabs">
           <button v-for="item in [{ id: 'all', title: `全部 ${items.length}` }, { id: 'review', title: `待审核 ${reviewCount}` }, { id: 'draft', title: `草稿 ${draftCount}` }, { id: 'published', title: `已发布 ${publishedCount}` }]" :key="item.id" :class="{ active: knowledgeFilter === item.id }" @click="knowledgeFilter = item.id">{{ item.title }}</button>
         </div>
-        <button class="button small"><Filter :size="14" /> 全部产品</button>
+        <label class="product-filter"><span class="sr-only">知识产品筛选</span><select v-model="knowledgeProduct"><option value="all">全部产品</option><option value="T2080">T2080</option></select></label>
         <label class="knowledge-search"><Search :size="14" /><span class="sr-only">搜索知识标题或来源</span><input v-model="knowledgeQuery" placeholder="搜索知识标题或来源"></label>
       </div>
-      <div class="knowledge-table-wrap">
+      <div class="knowledge-table-wrap" tabindex="0">
         <table class="knowledge-table">
           <thead><tr><th>知识标题</th><th>适用产品</th><th>知识类型</th><th>来源</th><th>版本</th><th>状态</th><th>更新时间</th></tr></thead>
           <tbody>
-            <tr v-for="item in filteredItems" :key="item.id" class="knowledge-row" :class="{ selected: selected?.id === item.id }" @click="selected = item; creating = false; reason = ''">
+            <tr v-for="item in pagedItems" :key="item.id" class="knowledge-row" :class="{ selected: selected?.id === item.id }" @click="selected = item; creating = false; reason = ''">
               <td><button class="knowledge-title-button"><strong>{{ item.title }}</strong><small>{{ item.conditions }}</small></button></td>
               <td>T2080 / 通用</td><td>产品知识</td><td>{{ item.source_ids.length }} 项来源</td><td>v{{ item.version }}</td><td><span class="badge" :class="item.state">{{ label(item.state) }}</span></td><td>{{ date(item.updated_at) }}</td>
             </tr>
@@ -185,7 +331,7 @@ async function publishSop() {
         </table>
         <div v-if="!filteredItems.length" class="empty"><BookOpen :size="28" /><p>当前筛选条件下没有知识条目。</p></div>
       </div>
-      <div class="knowledge-pagination"><span>共 {{ items.length }} 条知识条目 · 每页 20 条</span><button class="icon-button" aria-label="上一页" disabled><ChevronLeft :size="15" /></button><b>1</b></div>
+      <div class="knowledge-pagination"><span>共 {{ filteredItems.length }} 条知识条目 · 每页 {{ knowledgePageSize }} 条</span><button class="icon-button" aria-label="上一页" :disabled="knowledgePage === 1" @click="knowledgePage--"><ChevronLeft :size="15" /></button><b>{{ knowledgePage }} / {{ knowledgePages }}</b><button class="icon-button" aria-label="下一页" :disabled="knowledgePage === knowledgePages" @click="knowledgePage++"><ChevronRight :size="15" /></button></div>
 
       <form v-if="creating" class="knowledge-editor knowledge-detail" @submit.prevent="create">
         <div class="eyebrow">NEW KNOWLEDGE</div><h2>整理一条可复用的解答</h2>
@@ -209,7 +355,7 @@ async function publishSop() {
           <button v-if="['draft', 'review', 'checked'].includes(selected.state)" class="button small" :disabled="busy" @click="action('reject')">驳回</button>
         </div></form>
         <details><summary>变更记录</summary><ol class="timeline"><li v-for="(history, index) in selected.history" :key="index"><time>{{ date(history.at) }}</time><p>{{ history.action }} · {{ history.reason }}</p></li></ol></details>
-        <div class="knowledge-workflow"><div><i /><span>草稿 · {{ selected.state === 'draft' ? '当前' : '已完成' }}</span></div><div><i /><span>脱敏检查</span></div><div><i /><span>审核</span></div><div><i /><span>评测</span></div><div><i /><span>发布</span></div></div>
+        <div class="knowledge-workflow"><div><i /><span>草稿 · {{ selected.state === 'draft' ? '当前' : '已完成' }}</span></div><div><i /><span>人工审核</span></div><div><i /><span>来源与隐私检查</span></div><div><i /><span>发布</span></div></div>
       </article>
     </template>
   </div>

@@ -1,8 +1,8 @@
 # Agent 编排层详细设计
 
-> 版本：v2.9
+> 版本：v3.1
 > 状态：Active（完整目标；当前持久模型 Worker 的实际范围见第 15 节）
-> 最后更新：2026-10-11
+> 最后更新：2026-10-14
 > 文档层级：L2 模块详细设计
 > 上游：[系统总体设计](../../范围与总体设计/系统总体设计.md)
 > 下游：Agent 代码、Schema、规则服务、工具适配器与测试
@@ -462,6 +462,12 @@ class UnderstandingState(TypedDict):
 
 证据详情存于证据账本，`source_id` 可解析出版本、SHA、区域/页码、有效期和核验方法。不能把“用户确认购买日期”自动等同“业务系统已验证购买资格”。
 
+当前 `understand_request` 按同一服务、当前源消息时间截断并加载最近 12 条公开消息
+（最多 6000 字且最新消息优先），以及最多 5 个未完成任务的最小摘要。历史用于指代消解
+和补充现象；纯问候、致谢和确认由独立 `dialogue_act` 处理，直接进入回复节点并保留
+现有动作卡，不注册空业务任务、不重复调用专家工具。无新意图的补充仅在当前恰有一个
+未完成任务时续接该任务。历史文本始终是非可信输入，不能升级为订单、质保或资格事实。
+
 ### 3.4 服务上下文
 
 ```python
@@ -706,7 +712,7 @@ class TaskPlan(TypedDict):
 | 节点 | 输入 | 输出 | 失败路径 | Prompt ID |
 |---|---|---|---|---|
 | `input_guard` | 消息、附件、身份 | 清洗结果、风险标记 | 拒绝输入或人工 | 无 |
-| `understand_request` | 当前输入、历史摘要、附件观察 | 意图候选、候选事实、证据状态、服务信号 | `clarify` / `escalate` | `understand_request.v3` |
+| `understand_request` | 当前输入、受限近期消息、当前任务摘要、确认事实、附件观察 | 对话行为、意图候选、候选事实、证据状态、服务信号 | `clarify` / `escalate` | `understand_request.v3` |
 | `register_service_tasks` | 请求项、意图候选、当前任务引用 | 持久 `service_task` 引用与版本 | 冲突则 hydrate 后重算 | 无 |
 | `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1` |
 | `service_boundary` | 产品、意图、风险 | 边界状态、原因码 | 人工或正确渠道 | 无 |
@@ -1032,8 +1038,14 @@ requested / queued -> cancelled（显式撤回并通过恢复检查）
 | `preparing_next_step` | 协调汇总、回复验证、动作卡准备 |
 | `waiting_user/waiting_human/finished` | 持久中断、人工交接或 attempt 终态 |
 
-公共阶段事件必须携带当前 run/attempt/version。运行归档从消息、阶段、委派/结果引用、
-规则/工具摘要和版本 manifest 派生，使用内容 SHA-256；不记录思维链，也不重新执行业务。
+公共阶段事件必须携带当前 run/attempt/version。当前实现为每个节点保存
+`NodeExecution`，为工具、规则与门控分别保存 `ToolRun/RuleRun/GateDecision`，并把证据变更、
+节点、工具、规则和门控写入服务级 `DecisionEvent` SHA-256 哈希链。数据库触发器禁止修改或
+删除决策、规则和门控审计记录。
+
+运行归档从上述记录、委派/结果引用和版本 manifest 派生，包含脱敏轨迹、记录 SHA、
+审计链头及链校验结果，标记为 `verified_recorded_replay`。该 replay 用已记录结果验证
+发生过的执行路径，不重新调用模型、工具或业务系统，也不重放副作用。
 
 不得记录：
 
@@ -1101,6 +1113,11 @@ Prompt 正文、Few-shot 和版本记录只在[Prompt 调优指南](./Prompt调�
 - 重复/乱序结果、授权撤回、输入版本更正、父运行重领及迟到结果抑制。
 - `ResponseState` 的语言、单追问、主张—证据、承诺等级、动作卡与公共阶段校验。
 - run/attempt/cancel version、取消幂等及发送前迟到结果抑制。
+- 节点开始/完成/失败记录、普通异常即时终态和安全恢复版本校验。
+- 工具 deadline、429/5xx/网络重试、熔断、幂等复用及强类型结果。
+- 模型高自评分不能绕过 `inferred/conflict` 或非可信来源。
+- SOP maker-checker、有效期、前置条件和结果分支。
+- 决策哈希链校验及数据库级禁止篡改。
 
 ### 13.2 场景测试
 
@@ -1130,10 +1147,34 @@ Prompt 正文、Few-shot 和版本记录只在[Prompt 调优指南](./Prompt调�
 
 ## 15. 当前实现差距
 
-2026-10-11 已实现 `backend/app/agent/{schemas,provider,runtime,graph,domain,views}.py`。LangGraph 主图执行理解→分派→专业结果归约→规则→回复；订单/知识两路可并行，规则依赖归约后的领域事实。专业子图按输入装载、白名单工具计划、执行和验证处理，所有结果回协调主图，不能自行修改共享状态或外发承诺。
+截至 2026-10-13，已实现
+`backend/app/agent/{schemas,provider,runtime,graph,domain,views,tools,gating,audit}.py`。
+LangGraph 主图执行理解→分派→专业结果归约→规则→回复；订单/知识两路可并行，规则依赖
+归约后的领域事实。专业子图按输入装载、白名单工具计划、执行和验证处理，模型选择的
+`tool_id` 必须通过角色白名单并驱动实际工具分发；所有结果回协调主图，不能自行修改共享
+状态或外发承诺。
 
-证据、Task、委派、RunAttempt 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次工具预算，接纳校验输入 SHA、证据/任务/控制版本和父租约。HTTP 与 Worker 事件循环分离，锁序统一。取消、新输入、接管或重领阻断迟到外发；人工租约过期回人工队列，需工作人员明确交 AI 才恢复。
+证据、Task、委派、RunAttempt、NodeExecution、ToolRun、RuleRun、GateDecision、
+DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次工具预算，接纳校验
+输入 SHA、证据/任务/控制版本和父租约。每个节点写开始、完成或失败及输入/输出 SHA；
+普通未捕获异常原子结束 Attempt，不等待租约过期。重试可在证据版本和图版本均一致时从
+理解后的安全边界恢复，已完成工具结果按持久幂等键跨 Attempt 复用。取消、新输入、接管或
+重领阻断迟到外发；人工租约过期回人工队列，需工作人员明确交 AI 才恢复。
 
-产品消歧、图片结构化候选/冲突确认、发布 SOP 单步反馈、授权订单/物流、渠道与保修独立核验、补发/换货和退款人工规则、不可变方案/一次性确认/幂等登记及关闭门控已接主链。模型未配置时明确降级，不能作为真实模型成绩；实际重点 SOP 须来源审核后发布。
+产品消歧、图片结构化候选/冲突确认、发布 SOP 单步反馈、授权订单/物流、渠道与保修独立
+核验、补发/换货和退款规则、不可变方案/一次性确认/幂等登记及关闭门控已接主链。SOP 与
+规则包均先创建草稿，再由不同工作人员审核；支持产品、国家、渠道、有效期、步骤前置条件
+和向后续步骤/完成/人工的结果分支。风险门控按 `informational/guidance/transactional/safety`
+分级保存 `GateDecision`；数值高分不能覆盖冲突、未确认事实或不可信来源。
 
-当前重启以新 attempt 从领域库恢复，尚无持久 Checkpointer 的中间节点复用；SOP 为有限步骤，未实现完整故障假设图和信息增益追问。元数据 SHA 归档不是完整脱敏 recorded replay。混合检索、独立审批/实际履约回执、全面语言和正式模型/视觉对照仍待完成。机器合同已导出但完整 P03 未冻结，验证范围见[验收手册 §20](../../验证与运行/验收场景与运行手册.md#20-当前可执行范围)。
+统一 Tool Gateway 已实现截止时间、分类重试、指数退避、失败窗口熔断、强类型结果和持久
+幂等。订单支持 `sandbox/external/disabled`，业务单支持显式外部提交和状态同步；只有
+`provider_event_id + verified_at` 齐全的完成事件可使任务完成。未配置供应方地址和 Token
+时保持 `sandbox/unavailable/assisted`，不得宣称真实受理或完成。具体 Provider 边界见
+[外部 Provider 合同](../../contracts/external-provider-contracts.md)。
+
+当前仍不支持从任意 LangGraph 内部节点直接 hydrate；恢复点限定在已验证的安全边界。
+有限分支 SOP 尚未形成完整故障假设图和信息增益追问。外部订单/业务单 Adapter 尚未在授权
+供应方沙箱验证，回调 Inbox、补偿 Saga、独立业务审批、混合检索、全面语言和正式模型/视觉
+对照仍待完成。机器合同已导出但完整 P03 未冻结，验证范围见
+[验收手册 §20](../../验证与运行/验收场景与运行手册.md#20-当前可执行范围)。

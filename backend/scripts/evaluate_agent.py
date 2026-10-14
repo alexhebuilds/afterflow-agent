@@ -17,6 +17,65 @@ from app.agent.schemas import Understanding  # noqa: E402
 from app.config import get_settings  # noqa: E402
 
 
+def confidence_score(prediction):
+    candidates = prediction.get("intents", [])
+    return max((item.get("confidence_bps", 0) for item in candidates), default=0) / 10000
+
+
+def calibration_metrics(rows, bins=10):
+    if not rows:
+        return None
+    brier = sum((row["confidence"] - row["correct"]) ** 2 for row in rows) / len(rows)
+    ece = 0.0
+    reliability = []
+    for index in range(bins):
+        lower = index / bins
+        upper = (index + 1) / bins
+        bucket = [
+            row
+            for row in rows
+            if lower <= row["confidence"] <= upper
+            and (index == bins - 1 or row["confidence"] < upper)
+        ]
+        if not bucket:
+            continue
+        accuracy = sum(row["correct"] for row in bucket) / len(bucket)
+        confidence = sum(row["confidence"] for row in bucket) / len(bucket)
+        ece += len(bucket) / len(rows) * abs(accuracy - confidence)
+        reliability.append(
+            {
+                "lower": lower,
+                "upper": upper,
+                "samples": len(bucket),
+                "accuracy": accuracy,
+                "mean_confidence": confidence,
+            }
+        )
+    return {"brier": brier, "ece": ece, "reliability": reliability}
+
+
+def select_threshold(rows, target_accuracy=0.95):
+    choices = []
+    for threshold_bps in range(5000, 10001, 250):
+        selected = [row for row in rows if row["confidence"] * 10000 >= threshold_bps]
+        accuracy = (
+            sum(row["correct"] for row in selected) / len(selected) if selected else None
+        )
+        choices.append(
+            {
+                "threshold_bps": threshold_bps,
+                "coverage": len(selected) / len(rows) if rows else 0,
+                "accuracy": accuracy,
+            }
+        )
+    eligible = [
+        choice
+        for choice in choices
+        if choice["accuracy"] is not None and choice["accuracy"] >= target_accuracy
+    ]
+    return max(eligible, key=lambda item: item["coverage"]) if eligible else None
+
+
 class EvalRuntime:
     def __init__(self):
         self.calls = 0
@@ -131,6 +190,31 @@ async def evaluate(args):
         for p in predicted
         if p["ticket_id"] in valid_gold and assignments[p["ticket_id"]]["split"] == "test"
     ]
+    calibrated = [
+        p
+        for p in predicted
+        if p["ticket_id"] in valid_gold
+        and assignments[p["ticket_id"]]["split"] == "calibration"
+    ]
+
+    def score_rows(items):
+        return [
+            {
+                "ticket_id": item["ticket_id"],
+                "confidence": confidence_score(item["prediction"])
+                if item["status"] == "ok"
+                else 0,
+                "correct": int(
+                    item["status"] == "ok"
+                    and set(candidate["intent"] for candidate in item["prediction"]["intents"])
+                    == set(valid_gold[item["ticket_id"]]["gold_intents"])
+                ),
+            }
+            for item in items
+        ]
+
+    calibration_rows = score_rows(calibrated)
+    test_rows = score_rows(scored)
     correct = sum(
         p["status"] == "ok"
         and set(c["intent"] for c in p["prediction"]["intents"])
@@ -149,6 +233,13 @@ async def evaluate(args):
         "status_counts": dict(Counter(p["status"] for p in predicted)),
         "gold_test_denominator": len(scored),
         "intent_exact_match": correct / len(scored) if scored else None,
+        "calibration": {
+            "denominator": len(calibration_rows),
+            "metrics": calibration_metrics(calibration_rows),
+            "selected_threshold": select_threshold(calibration_rows),
+            "target_accuracy": 0.95,
+        },
+        "test_confidence": calibration_metrics(test_rows),
         "quality_status": "measured" if scored else "blocked_missing_double_reviewed_gold",
         "provider_status": "blocked_not_configured"
         if args.mode == "model" and not configured

@@ -21,6 +21,8 @@ from app.db import (
     Evidence,
     Job,
     OrderGrant,
+    RulePackage,
+    RuleRun,
     RunAttempt,
     SandboxOrder,
     SandboxOrderLine,
@@ -85,13 +87,45 @@ def value(evidence: dict, field: str, verified: bool = False):
     return item.value.get("value")
 
 
-def put_fact(db, service, field, data, source_id, kind="user_confirmation", status="confirmed"):
+def put_fact(
+    db,
+    service,
+    field,
+    data,
+    source_id,
+    kind="user_confirmation",
+    status="confirmed",
+    confidence_bps=None,
+    confidence_method=None,
+):
     old = db.scalar(
         select(Evidence).where(Evidence.session_id == service.id, Evidence.field == field)
     )
-    binding = {"id": source_id, "kind": kind, "at": now().isoformat()}
+    confidence_bps = (
+        confidence_bps
+        if confidence_bps is not None
+        else {
+            "authorized_tool": 10000,
+            "staff_verified": 10000,
+            "user_confirmation": 9000,
+            "model_inference": 5000,
+        }.get(kind, 7000)
+    )
+    confidence_method = confidence_method or {
+        "authorized_tool": "trusted_tool.v1",
+        "staff_verified": "staff_verification.v1",
+        "user_confirmation": "explicit_confirmation.v1",
+        "model_inference": "uncalibrated_model.v1",
+    }.get(kind, "source_policy.v1")
+    binding = {
+        "id": source_id,
+        "kind": kind,
+        "at": now().isoformat(),
+        "confidence_bps": confidence_bps,
+    }
     if old and old.status == status and old.value == {"value": data} and kind != "authorized_tool":
         return old
+    invalidated = []
     if old and kind == "user_confirmation":
         dependent = {
             "order_ref": {"order_result", "line_id"},
@@ -104,6 +138,7 @@ def put_fact(db, service, field, data, source_id, kind="user_confirmation", stat
                 e.status = "missing"
                 e.value = {}
                 e.version += 1
+                invalidated.append(e.field)
     if not old:
         old = Evidence(session_id=service.id, field=field)
         db.add(old)
@@ -111,6 +146,8 @@ def put_fact(db, service, field, data, source_id, kind="user_confirmation", stat
     old.status = status
     old.value = {"value": data} if status != "conflict" else {"value": None}
     old.sources = [*old.sources, binding][-20:]
+    old.confidence_bps = 0 if status == "conflict" else confidence_bps
+    old.confidence_method = confidence_method
     old.version += 1
     service.evidence_version += 1
     # A confirmation is bound to the exact evidence version. Any correction needs a new challenge.
@@ -121,12 +158,32 @@ def put_fact(db, service, field, data, source_id, kind="user_confirmation", stat
         )
     ):
         proposal.invalidated = True
+    from app.agent.audit import append_decision_event
+
+    append_decision_event(
+        db,
+        service.id,
+        "evidence_changed",
+        {
+            "evidence_id": old.id,
+            "field": field,
+            "status": status,
+            "version": old.version,
+            "value_sha256": sha(old.value),
+            "source_id": source_id,
+            "source_kind": kind,
+            "confidence_bps": old.confidence_bps,
+            "confidence_method": old.confidence_method,
+            "invalidated_fields": invalidated,
+        },
+    )
     return old
 
 
 def invalidate_product(db, service, pn, source_id):
     current = value(facts(db, service), "product")
     if current and current != pn:
+        invalidated = []
         for e in facts(db, service).values():
             if e.field in {
                 "line_id",
@@ -139,7 +196,10 @@ def invalidate_product(db, service, pn, source_id):
             }:
                 e.status = "missing"
                 e.value = {}
+                e.confidence_bps = 0
+                e.confidence_method = "product_context_invalidated.v1"
                 e.version += 1
+                invalidated.append(e.field)
         for task in db.scalars(
             select(Task).where(Task.session_id == service.id, Task.origin == "agent")
         ):
@@ -147,6 +207,19 @@ def invalidate_product(db, service, pn, source_id):
                 task.state = {"action": task.state.get("action", "none"), "invalidated": True}
                 task.version += 1
         service.agent_state = {**service.agent_state, "response": None, "product_corrected": True}
+        from app.agent.audit import append_decision_event
+
+        append_decision_event(
+            db,
+            service.id,
+            "product_context_invalidated",
+            {
+                "previous_product": current,
+                "new_product": pn,
+                "invalidated_fields": sorted(invalidated),
+                "source_id": source_id,
+            },
+        )
     put_fact(db, service, "product", pn, source_id)
     service.product = PRODUCTS[pn]
 
@@ -284,19 +357,99 @@ def selected_line(evidence):
     return next((line for line in result.get("lines", []) if line["line_id"] == line_id), None)
 
 
+def active_rule_package(db, service, action):
+    timestamp = now()
+    evidence = facts(db, service)
+    product = value(evidence, "product")
+    country = value(evidence, "country")
+    purchase = value(evidence, "verified_purchase", verified=True) or {}
+    country = (country or purchase.get("country") or "").upper()
+    channel = service.agent_state.get("purchase_channel", "")
+    rows = db.scalars(
+        select(RulePackage)
+        .where(
+            RulePackage.state == "published",
+            RulePackage.effective_from <= timestamp,
+        )
+        .order_by(RulePackage.published_at.desc(), RulePackage.version.desc())
+    )
+    for package in rows:
+        if package.effective_to and package.effective_to <= timestamp:
+            continue
+        if package.products and product not in package.products:
+            continue
+        if package.countries and country not in {item.upper() for item in package.countries}:
+            continue
+        if package.channels and channel not in package.channels:
+            continue
+        if action not in package.rules:
+            continue
+        return package
+    return None
+
+
 def evaluate(db, service, task) -> RuleDecision:
     evidence = facts(db, service)
     action = task.state.get("action", "none")
     refs = [e.id for e in evidence.values() if e.status == "confirmed"]
+    package = active_rule_package(db, service, action)
+    policy_version = f"{package.name}@{package.version}" if package else POLICY
+    action_rule = package.rules.get(action, {}) if package else {}
+    input_snapshot = {
+        "action": action,
+        "evidence": {
+            field: {
+                "status": item.status,
+                "version": item.version,
+                "value_sha256": sha(item.value),
+                "source_kinds": sorted(
+                    {source.get("kind", "unknown") for source in item.sources}
+                ),
+                "confidence_bps": item.confidence_bps,
+            }
+            for field, item in sorted(evidence.items())
+        },
+    }
 
     def decision(status, codes, missing=()):
-        return RuleDecision(
+        result = RuleDecision(
             status=status,
             action=action,
             reason_codes=codes,
             missing_fields=list(missing),
             evidence_refs=refs,
+            policy_version=policy_version,
+            rule_package_id=package.id if package else None,
         )
+        record = RuleRun(
+            session_id=service.id,
+            task_id=task.id,
+            rule_package_id=package.id if package else None,
+            policy_version=policy_version,
+            input_hash=sha(input_snapshot),
+            output=result.model_dump(),
+            output_hash=sha(result.model_dump()),
+        )
+        db.add(record)
+        db.flush()
+        from app.agent.audit import append_decision_event
+
+        append_decision_event(
+            db,
+            service.id,
+            "rule_decision",
+            {
+                "rule_run_id": record.id,
+                "task_id": task.id,
+                "policy_version": policy_version,
+                "input_hash": record.input_hash,
+                "output_hash": record.output_hash,
+                "status": result.status,
+                "reason_codes": result.reason_codes,
+                "evidence_refs": result.evidence_refs,
+            },
+        )
+        return result
 
     if not value(evidence, "product"):
         return decision("needs_input", ["PRODUCT_REQUIRED"], ["product"])
@@ -350,6 +503,16 @@ def evaluate(db, service, task) -> RuleDecision:
         return decision("manual_review", ["PRODUCT_ORDER_CONFLICT"])
     if action == "none":
         return decision("eligible", ["READ_ONLY_VERIFIED"])
+    if action_rule.get("manual_review"):
+        return decision(
+            "manual_review",
+            [action_rule.get("manual_review_reason", "CONFIGURED_MANUAL_REVIEW")],
+        )
+    if action_rule.get("enabled") is False:
+        return decision(
+            "blocked",
+            [action_rule.get("blocked_reason", "ACTION_DISABLED_BY_POLICY")],
+        )
     if action == "replenishment":
         if not line["package_id"] or line["delivery_status"] == "unknown":
             return decision("manual_review", ["LOGISTICS_UNKNOWN"])
@@ -375,7 +538,7 @@ def evaluate(db, service, task) -> RuleDecision:
             and (sop := db.get(SOP, t.state.get("sop_id")))
             and sop.state == "published"
             and sop.version == t.state.get("sop_version")
-            and sop_valid(db, sop)
+            and sop_valid(db, sop, service)
             for t in diagnostic
         ):
             return decision("needs_input", ["PUBLISHED_SOP_REQUIRED"], ["diagnosis"])
@@ -388,6 +551,8 @@ def evaluate(db, service, task) -> RuleDecision:
     required = ["address", "fault_evidence"]
     if action in {"replacement", "refund"}:
         required.append("sn")
+    required.extend(action_rule.get("required_fields", []))
+    required = list(dict.fromkeys(required))
     for field in required:
         if not value(evidence, field):
             missing.append(field)
@@ -414,6 +579,34 @@ def create_proposal(db, service, task):
     if active:
         raise HTTPException(409, "已有办理登记，请继续处理当前服务单")
     evidence = facts(db, service)
+    from app.agent.gating import assess_gate
+
+    gate_fields = ["product", "address", "fault_evidence"]
+    if decision.action in {"replacement", "refund"}:
+        gate_fields.append("sn")
+    if value(evidence, "order_result", verified=True):
+        gate_fields.extend(["order_result", "line_id"])
+        verified_fields = ["order_result"]
+    else:
+        gate_fields.append("verified_purchase")
+        verified_fields = ["verified_purchase"]
+    gate = assess_gate(
+        db,
+        service,
+        risk="transactional",
+        required_fields=gate_fields,
+        verified_fields=verified_fields,
+        task_id=task.id,
+    )
+    if gate.decision != "allow":
+        raise HTTPException(
+            409,
+            {
+                "code": gate.reason_codes[0] if gate.reason_codes else "GATE_REJECTED",
+                "message": "当前证据置信度不足，不能生成办理方案",
+            },
+        )
+    package = db.get(RulePackage, decision.rule_package_id) if decision.rule_package_id else None
     snapshot = {
         "action_type": decision.action,
         "product": value(evidence, "product"),
@@ -425,7 +618,7 @@ def create_proposal(db, service, task):
         "sn": value(evidence, "sn"),
         "evidence_refs": decision.evidence_refs,
         "rule": decision.model_dump(),
-        "policy_sha256": POLICY_SHA,
+        "policy_sha256": package.sha256 if package else POLICY_SHA,
         "integration_mode": "assisted",
         "summary": "退款诉求待人工审核"
         if decision.action == "refund"
@@ -494,6 +687,11 @@ def commit_proposal(db, service, auth, body):
     current = evaluate(db, service, task)
     if current.status != "eligible" and current.reason_codes != ["REFUND_POLICY_MISSING"]:
         raise HTTPException(409, "最新规则核验未通过")
+    if (
+        current.policy_version != item.snapshot["rule"]["policy_version"]
+        or current.rule_package_id != item.snapshot["rule"].get("rule_package_id")
+    ):
+        raise HTTPException(409, "规则版本已变化，请重新核验")
     entitlement = sha(
         [
             service.owner,
@@ -581,9 +779,26 @@ def closure_allowed(db, service):
     return not (pending_task or pending_case or unknown_op or running or service.handoff)
 
 
-def sop_valid(db, sop):
+def sop_valid(db, sop, service=None):
     from app.db import Document
 
+    timestamp = now()
+    if (
+        not sop.reviewed_by
+        or sop.reviewed_by == sop.published_by
+        or sop.effective_from > timestamp
+        or (sop.effective_to and sop.effective_to <= timestamp)
+    ):
+        return False
+    if service:
+        evidence = facts(db, service)
+        purchase = value(evidence, "verified_purchase", verified=True) or {}
+        country = (value(evidence, "country") or purchase.get("country") or "").upper()
+        channel = service.agent_state.get("purchase_channel", "")
+        if sop.countries and country not in {item.upper() for item in sop.countries}:
+            return False
+        if sop.channels and channel not in sop.channels:
+            return False
     return (
         bool(sop.source_ids)
         and sop.state == "published"
@@ -597,9 +812,25 @@ def sop_valid(db, sop):
     )
 
 
-def find_sops(db, product, query):
+def step_preconditions_met(db, service, step):
+    evidence = facts(db, service)
+    for condition in step.get("preconditions", []):
+        actual = value(evidence, condition["field"])
+        operator = condition["operator"]
+        expected = condition.get("value")
+        if operator == "exists" and actual is None:
+            return False
+        if operator == "eq" and actual != expected:
+            return False
+        if operator == "in" and actual not in (expected or []):
+            return False
+    return True
+
+
+def find_sops(db, product, query, service=None):
     return [
         sop
         for sop in db.scalars(select(SOP).where(SOP.product == product, SOP.state == "published"))
-        if sop_valid(db, sop) and any(term.casefold() in query.casefold() for term in sop.symptoms)
+        if sop_valid(db, sop, service)
+        and any(term.casefold() in query.casefold() for term in sop.symptoms)
     ]

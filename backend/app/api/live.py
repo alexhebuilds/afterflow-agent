@@ -50,12 +50,15 @@ from app.contracts import (
     NewService,
     Proposal,
     Send,
+    SpeechRenderView,
+    TranscriptionView,
 )
 from app.db import (
     Attachment,
     AuthorizedDealer,
     Document,
     Event,
+    GateDecision,
     Knowledge,
     Login,
     Message,
@@ -64,6 +67,7 @@ from app.db import (
     Service,
     SessionLocal,
     Task,
+    ToolRun,
     User,
     now,
 )
@@ -82,6 +86,8 @@ from app.service import (
     summary_dto,
     takeover,
 )
+from app.speech import SpeechError, cached_render, render_message
+from app.asr import TranscriptionError, transcribe
 
 router = APIRouter()
 attempts: dict[str, deque] = defaultdict(deque)
@@ -92,6 +98,9 @@ def health(db: DB):
     db.execute(select(1))
     settings = get_settings()
     sandbox_orders = db.scalar(select(func.count()).select_from(SandboxOrder)) or 0
+    external_orders = bool(
+        settings.order_integration_mode == "external" and settings.order_api_base_url
+    )
     return {
         "status": "ok",
         "service": settings.app_name,
@@ -99,10 +108,23 @@ def health(db: DB):
         "capabilities": {
             "ai": bool(settings.llm_api_key and settings.llm_model),
             "vision": bool(settings.llm_api_key and settings.llm_model and settings.llm_vision),
-            "orders": bool(sandbox_orders),
-            "orders_mode": "sandbox" if sandbox_orders else "unavailable",
+            "orders": external_orders or bool(sandbox_orders),
+            "orders_mode": (
+                "external"
+                if external_orders
+                else "sandbox"
+                if sandbox_orders and settings.order_integration_mode == "sandbox"
+                else "unavailable"
+            ),
+            "cases": bool(settings.case_api_base_url),
+            "cases_mode": "external" if settings.case_api_base_url else "assisted",
             "video": False,
-            "speech": False,
+            "speech": settings.tts_configured,
+            "speech_mode": "api" if settings.tts_configured else "browser_fallback",
+            "digital_human": True,
+            "digital_human_mode": "lightweight_speech",
+            "asr": settings.asr_configured,
+            "asr_mode": "api" if settings.asr_configured else "unavailable",
         },
     }
 
@@ -235,6 +257,81 @@ def send_message(ref: str, body: Send, request: Request, db: DB, auth: Auth):
     record_command(db, key, fingerprint, service)
     db.commit()
     return detail_dto(db, service, auth)
+
+
+@router.post("/messages/{message_id}/speech-renders", response_model=SpeechRenderView)
+def create_speech_render(message_id: str, db: DB, auth: Auth):
+    item = db.get(Message, message_id)
+    service = db.get(Service, item.session_id) if item else None
+    if not item or not service:
+        raise HTTPException(404, "消息不存在或当前账号无权访问")
+    get_service(db, service.service_ref, auth)
+    try:
+        return render_message(item)
+    except SpeechError as exc:
+        status = 409 if exc.code == "SPEECH_SOURCE_NOT_ALLOWED" else 422
+        if exc.code in {
+            "SPEECH_NOT_CONFIGURED",
+            "SPEECH_PROVIDER_UNAVAILABLE",
+            "SPEECH_PROVIDER_INVALID_RESPONSE",
+            "SPEECH_AUDIO_TOO_LARGE",
+        }:
+            status = 503
+        raise HTTPException(status, {"code": exc.code, "message": exc.message}) from exc
+
+
+@router.get(
+    "/speech-renders/{media_id}",
+    response_class=FileResponse,
+    responses={
+        200: {
+            "description": "Authenticated WAV speech render",
+            "content": {"audio/wav": {"schema": {"type": "string", "format": "binary"}}},
+        }
+    },
+)
+def read_speech_render(media_id: str, db: DB, auth: Auth):
+    cached = cached_render(media_id)
+    if not cached:
+        raise HTTPException(404, "语音文件不存在")
+    metadata, path = cached
+    item = db.get(Message, metadata["message_id"])
+    service = db.get(Service, item.session_id) if item else None
+    if (
+        not item
+        or not service
+        or item.session_id != metadata["session_id"]
+        or item.role not in {"ai", "human", "system"}
+    ):
+        raise HTTPException(404, "语音文件不存在")
+    get_service(db, service.service_ref, auth)
+    return FileResponse(
+        path,
+        media_type="audio/wav",
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+        },
+    )
+
+
+@router.post("/transcriptions", response_model=TranscriptionView)
+def create_transcription(
+    file: Annotated[UploadFile, File(description="录音文件，支持 webm/wav/mp4/ogg/mpeg，≤10 MB")],
+    auth: Auth,
+):
+    settings = get_settings()
+    if not settings.asr_configured:
+        raise HTTPException(503, {"code": "ASR_NOT_CONFIGURED", "message": "云端语音识别服务尚未配置"})
+    try:
+        audio_bytes = file.file.read()
+    except Exception as exc:
+        raise HTTPException(422, {"code": "ASR_AUDIO_READ_FAILED", "message": "无法读取录音文件"}) from exc
+    try:
+        return transcribe(audio_bytes, file.content_type or "audio/webm")
+    except TranscriptionError as exc:
+        status = 503 if exc.code in {"ASR_PROVIDER_UNAVAILABLE", "ASR_NOT_CONFIGURED"} else 422
+        raise HTTPException(status, {"code": exc.code, "message": exc.message}) from exc
 
 
 @router.post("/services/{ref}/actions")
@@ -856,19 +953,71 @@ def knowledge_change(item_id: str, body: KnowledgeAction, db: DB, auth: Auth):
 
 
 @router.get("/staff/metrics")
-def metrics(db: DB, auth: Auth):
+def metrics(db: DB, auth: Auth, days: int = Query(default=30, ge=1, le=365)):
     seller(auth, db)
-    statuses = dict(db.execute(select(Service.status, func.count()).group_by(Service.status)).all())
-    ratings = [s.summary["rating"] for s in db.scalars(select(Service)) if s.summary.get("rating")]
+    cutoff = now() - timedelta(days=days)
+    statuses = dict(
+        db.execute(
+            select(Service.status, func.count())
+            .where(Service.updated_at >= cutoff)
+            .group_by(Service.status)
+        ).all()
+    )
+    ratings = [
+        service.summary["rating"]
+        for service in db.scalars(select(Service).where(Service.updated_at >= cutoff))
+        if service.summary.get("rating")
+    ]
+    gate_statuses = dict(
+        db.execute(
+            select(GateDecision.decision, func.count())
+            .where(GateDecision.created_at >= cutoff)
+            .group_by(GateDecision.decision)
+        ).all()
+    )
+    tool_statuses = dict(
+        db.execute(
+            select(ToolRun.status, func.count())
+            .where(ToolRun.started_at >= cutoff)
+            .group_by(ToolRun.status)
+        ).all()
+    )
+    tool_latency = db.scalar(
+        select(func.avg(ToolRun.duration_ms)).where(
+            ToolRun.duration_ms.is_not(None),
+            ToolRun.started_at >= cutoff,
+        )
+    )
     return {
         "services": sum(statuses.values()),
         "by_status": statuses,
-        "messages": db.scalar(select(func.count()).select_from(Message)),
+        "messages": db.scalar(
+            select(func.count()).select_from(Message).where(Message.created_at >= cutoff)
+        ),
         "knowledge_published": db.scalar(
-            select(func.count()).select_from(Knowledge).where(Knowledge.state == "published"),
+            select(func.count()).select_from(Knowledge).where(
+                Knowledge.state == "published",
+                Knowledge.updated_at >= cutoff,
+            ),
         ),
         "ratings_count": len(ratings),
         "rating_average": round(sum(ratings) / len(ratings), 2) if ratings else None,
+        "gates": {
+            "total": sum(gate_statuses.values()),
+            "by_decision": gate_statuses,
+            "allow_rate": (
+                gate_statuses.get("allow", 0) / sum(gate_statuses.values())
+                if gate_statuses
+                else None
+            ),
+        },
+        "tools": {
+            "total": sum(tool_statuses.values()),
+            "by_status": tool_statuses,
+            "average_duration_ms": round(float(tool_latency), 2)
+            if tool_latency is not None
+            else None,
+        },
         "measured_at": now(),
-        "scope": "当前数据库全部服务",
+        "scope": f"最近 {days} 天更新的服务",
     }

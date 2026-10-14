@@ -1,10 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   FileText,
   Headphones,
@@ -16,6 +19,7 @@ import {
   ShieldCheck,
 } from '@lucide/vue'
 import { api, usePortal } from './store'
+import { label } from './types'
 import type {
   Document,
   Passage,
@@ -25,6 +29,7 @@ import type {
 } from './types'
 
 const route = useRoute()
+const router = useRouter()
 const portal = usePortal()
 const query = ref('')
 const documents = ref<Document[]>([])
@@ -38,19 +43,37 @@ const busy = ref(false)
 const error = ref('')
 const language = ref('all')
 const kind = ref('')
+const resourcePage = ref(1)
+const contactRegion = ref<'cn' | 'global'>('cn')
+const contactLanguage = ref<'zh-CN' | 'en'>('zh-CN')
+const recentSearches = ref<string[]>(JSON.parse(localStorage.getItem('traceweave:recent-searches') || '[]'))
+const resourcePageSize = 10
 const section = computed(() => route.path.split('/')[2] ?? 'search')
 const productIdentifier = computed(() =>
   typeof route.params.product_id === 'string' ? route.params.product_id : '',
 )
 const visibleDocuments = computed(() => documents.value.filter(document =>
-  document.kind !== 'video'
-  && (language.value === 'all' || document.language.startsWith(language.value))))
+  language.value === 'all' || document.language.startsWith(language.value)))
 const manuals = computed(() => visibleDocuments.value.filter(document => document.kind === 'manual'))
 const articles = computed(() => visibleDocuments.value.filter(document => document.kind !== 'manual'))
-const displayDocuments = computed(() => visibleDocuments.value.slice(0, productIdentifier.value ? 8 : 10))
+const resourcePages = computed(() => Math.max(1, Math.ceil(visibleDocuments.value.length / resourcePageSize)))
+const displayDocuments = computed(() => {
+  if (productIdentifier.value) return visibleDocuments.value.slice(0, 8)
+  const start = (resourcePage.value - 1) * resourcePageSize
+  return visibleDocuments.value.slice(start, start + resourcePageSize)
+})
+const suggestions = computed(() => {
+  const term = query.value.trim().toLocaleLowerCase()
+  if (term.length < 2) return []
+  return [...products.value.map(item => item.product_name), ...documents.value.map(item => item.title)]
+    .filter((value, index, values) => value.toLocaleLowerCase().includes(term) && values.indexOf(value) === index)
+    .slice(0, 6)
+})
+const orderServices = computed(() => portal.services.filter(service =>
+  /订单|质保|物流|补发|换货|退款/.test(`${service.title} ${service.next_action}`)).slice(0, 5))
 const catalogPage = computed(() => Math.floor(productOffset.value / 24) + 1)
 const catalogPages = computed(() => Math.max(1, Math.ceil(productTotal.value / 24)))
-const typeLabel = (value: string) => ({ manual: '说明书', article: '支持文章' })[value] ?? '官方资料'
+const typeLabel = (value: string) => ({ manual: '说明书', article: '支持文章', video: '故障视频' })[value] ?? '官方资料'
 const categoryLabel = (item: ProductSummary) =>
   item.second_category || item.first_category || '产品支持'
 const imageAvailable = (item: ProductSummary) =>
@@ -72,6 +95,10 @@ async function search() {
   busy.value = true
   error.value = ''
   try {
+    if (['orders', 'contact'].includes(section.value)) {
+      await portal.loadServices()
+      return
+    }
     if (!['search', 'manuals', 'products'].includes(section.value)) return
     if (section.value === 'products' && productIdentifier.value) {
       const data = await api<ProductDetail>(
@@ -111,7 +138,20 @@ async function search() {
 
 async function submitSearch() {
   productOffset.value = 0
-  await search()
+  resourcePage.value = 1
+  const value = query.value.trim()
+  if (value) {
+    recentSearches.value = [value, ...recentSearches.value.filter(item => item !== value)].slice(0, 5)
+    localStorage.setItem('traceweave:recent-searches', JSON.stringify(recentSearches.value))
+  }
+  const nextQuery = {
+    ...(value ? { q: value } : {}),
+    ...(kind.value && section.value !== 'manuals' ? { kind: kind.value } : {}),
+    ...(language.value !== 'all' ? { lang: language.value } : {}),
+  }
+  const current = JSON.stringify(route.query)
+  if (current === JSON.stringify(nextQuery)) await search()
+  else await router.replace({ path: route.path, query: nextQuery })
 }
 
 async function changeCatalogPage(direction: -1 | 1) {
@@ -123,11 +163,15 @@ async function changeCatalogPage(direction: -1 | 1) {
 }
 
 watch(
-  () => [route.path, route.params.product_id, route.query.q],
+  () => [route.path, route.params.product_id, route.query.q, route.query.kind, route.query.lang],
   () => {
     query.value = typeof route.query.q === 'string' ? route.query.q.slice(0, 500) : ''
-    kind.value = section.value === 'manuals' ? 'manual' : ''
+    kind.value = section.value === 'manuals'
+      ? 'manual'
+      : typeof route.query.kind === 'string' ? route.query.kind : ''
+    language.value = typeof route.query.lang === 'string' ? route.query.lang : 'all'
     productOffset.value = 0
+    resourcePage.value = 1
     void search()
   },
   { immediate: true },
@@ -136,9 +180,10 @@ watch(
 
 <template>
   <div class="page resources-page" :class="`resource-page-${section}`">
+    <RouterLink v-if="portal.returnServiceRef && !['orders', 'contact'].includes(section)" :to="`/support/services/${portal.returnServiceRef}`" class="resource-return" @click="portal.clearReturnService()"><ArrowLeft :size="15" />返回本次服务</RouterLink>
     <template v-if="section === 'orders'">
       <div class="resource-breadcrumb"><RouterLink to="/support/products/t2080">S1 Pro 产品支持</RouterLink><span>/</span><span>订单与质保</span></div>
-      <div class="order-page-heading"><div><h1>订单与质保核验</h1><p>先验证订单归属，再查看购买渠道、质保状态与可办理路径。</p></div><span class="badge waiting_human"><Circle :size="10" /> 尚未验证归属</span></div>
+      <div class="order-page-heading"><div><h1>订单与质保核验</h1><p>先验证订单归属，再查看购买渠道、质保状态与可办理路径。</p></div><span class="badge"><Circle :size="10" /> 按服务单独核验</span></div>
       <div class="order-page-grid">
         <section class="panel order-verification">
           <div class="order-icon"><PackageCheck :size="25" /></div>
@@ -157,13 +202,30 @@ watch(
           <section class="panel"><h2>建议准备</h2><ul><li>订单号或购买邮箱</li><li>购买凭证截图（可选）</li><li>设备型号 T2080</li></ul></section>
         </aside>
       </div>
+      <section class="order-service-list" aria-labelledby="order-service-title">
+        <header><div><h2 id="order-service-title">继续已有核验</h2><p>订单、质保和办理结果只在对应服务内展示。</p></div><RouterLink to="/support/services" class="text-link">全部服务 <ArrowRight :size="15" /></RouterLink></header>
+        <div v-if="orderServices.length" class="order-service-rows">
+          <RouterLink v-for="item in orderServices" :key="item.service_ref" :to="`/support/services/${item.service_ref}`">
+            <span><strong>{{ item.title }}</strong><small>{{ item.product }} · {{ item.next_action }}</small></span>
+            <span class="badge" :class="item.status">{{ label(item.status) }}</span>
+            <ArrowRight :size="16" />
+          </RouterLink>
+        </div>
+        <p v-else class="empty">当前没有可继续的订单或质保核验服务。</p>
+      </section>
     </template>
 
     <template v-else-if="section === 'contact'">
       <section class="contact-heading"><div class="eyebrow">CONTACT SUPPORT</div><h1>让问题接着往下处理</h1><p>人工接力会继承已有描述、材料和处理步骤，不需要重新说明。</p></section>
+      <div id="preferences" class="contact-preferences">
+        <label>地区<select v-model="contactRegion"><option value="cn">中国大陆</option><option value="global">其他地区</option></select></label>
+        <label>沟通语言<select v-model="contactLanguage"><option value="zh-CN">简体中文</option><option value="en">English</option></select></label>
+      </div>
       <div class="contact-action-grid">
-        <article class="contact-action primary-contact"><Headphones :size="25" /><div><h2>继续已有服务</h2><p>打开服务详情并请求工作人员协助，状态与回复会实时同步。</p></div><RouterLink to="/support/services" class="button primary">查看我的服务 <ArrowRight :size="16" /></RouterLink></article>
+        <article class="contact-action primary-contact"><Headphones :size="25" /><div><h2>站内人工接力</h2><p>打开已有服务请求工作人员协助；描述、材料、已尝试步骤和回复会继续保留。</p><small>可随时提交，接入状态以服务详情为准</small></div><RouterLink to="/support/services" class="button primary">查看我的服务 <ArrowRight :size="16" /></RouterLink></article>
         <article class="contact-action"><MessageSquarePlus :size="25" /><div><h2>第一次联系我们</h2><p>先描述问题建立服务，再按需要补充图片、PDF 或购买凭证。</p></div><RouterLink to="/support/start" class="button">开始一项服务 <ArrowRight :size="16" /></RouterLink></article>
+        <article v-if="contactRegion === 'cn'" class="contact-action"><Headphones :size="25" /><div><h2>官方客服热线</h2><p><a href="tel:+864000550036">+86 400 0550 036</a></p><small>周一至周五 09:00–17:30；节假日安排以官方页面为准</small></div><a class="button" href="tel:+864000550036">拨打电话</a></article>
+        <article class="contact-action"><BookOpen :size="25" /><div><h2>官方邮件与在线支持</h2><p v-if="contactRegion === 'cn'"><a href="mailto:ced-cn@anker.com">ced-cn@anker.com</a></p><p v-else>不同地区的邮箱、热线和在线服务时间不同，请在官方页面选择所在地区。</p><small>{{ contactLanguage === 'zh-CN' ? '提交前请移除不必要的个人信息。' : 'Remove unnecessary personal data before submitting.' }}</small></div><a class="button" href="https://service.eufy.com/" target="_blank" rel="noopener noreferrer">打开官方联系页 <ArrowUpRight :size="15" /></a></article>
       </div>
       <div class="official-support"><div><ShieldCheck :size="21" /><span><strong>品牌官方支持</strong><small>需要使用品牌官方渠道时，可前往 eufy 支持中心。</small></span></div><a class="text-link" href="https://service.eufy.com/" target="_blank" rel="noopener noreferrer">打开 eufy 官方支持 <ArrowUpRight :size="15" /></a></div>
     </template>
@@ -230,8 +292,9 @@ watch(
       <section class="help-search-panel">
         <h1>{{ section === 'manuals' ? '说明书与使用指南' : '帮助资料' }}</h1>
         <p>搜索产品、说明书与支持文章；结果会标注版本与语言，资料原文语言与界面语言相互独立。</p>
-        <form class="resource-search" @submit.prevent="submitSearch"><Search :size="20" /><label class="sr-only" for="resource-query">搜索产品资料</label><input id="resource-query" v-model="query" placeholder="输入现象或关键词，例如：S1 Pro 充不上电" maxlength="500"><button class="button primary" :disabled="busy">搜索</button></form>
-        <div class="filters"><span>筛选</span><label>类型<select v-model="kind" @change="submitSearch"><option value="">全部</option><option value="manual">说明书</option><option value="article">支持文章</option></select></label><label>语言<select v-model="language"><option value="all">全部语言</option><option value="zh">简体中文</option><option value="en">English</option></select></label></div>
+        <form class="resource-search" @submit.prevent="submitSearch"><Search :size="20" /><label class="sr-only" for="resource-query">搜索产品资料</label><input id="resource-query" v-model="query" list="resource-suggestions" placeholder="输入现象或关键词，例如：S1 Pro 充不上电" maxlength="500"><datalist id="resource-suggestions"><option v-for="item in suggestions" :key="item" :value="item" /></datalist><button class="button primary" :disabled="busy">搜索</button></form>
+        <div v-if="recentSearches.length" class="recent-searches"><span>最近搜索</span><button v-for="item in recentSearches" :key="item" type="button" @click="query = item; submitSearch()">{{ item }}</button></div>
+        <div class="filters"><span>筛选</span><label>类型<select v-model="kind" @change="submitSearch"><option value="">全部</option><option value="manual">说明书</option><option value="article">支持文章</option><option value="video">故障视频</option></select></label><label>语言<select v-model="language" @change="submitSearch"><option value="all">全部语言</option><option value="zh">简体中文</option><option value="en">English</option></select></label></div>
       </section>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-if="busy" class="empty" role="status">正在检索资料…</p>
@@ -248,6 +311,7 @@ watch(
             <h2>{{ section === 'manuals' ? '说明书' : '支持文章与说明书' }}（{{ visibleDocuments.length }}）</h2>
             <div v-if="!visibleDocuments.length && !passages.length && !error" class="empty bordered"><BookOpen :size="30" /><h3>没有找到匹配资料</h3><p>试试更短的关键词，或直接描述设备问题。</p></div>
             <div class="document-list"><a v-for="document in displayDocuments" :key="document.id" :href="document.url" target="_blank" rel="noopener noreferrer" class="document-row"><span class="document-kind">{{ typeLabel(document.kind) }}</span><div><h3>{{ document.title }}</h3><p v-if="document.indexed">可检索官方原文，打开后核对适用版本与操作条件。</p><small>{{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : ' · 外部链接' }}</small></div><span class="document-open">打开资料 <ArrowUpRight :size="14" /></span></a></div>
+            <nav v-if="resourcePages > 1" class="resource-pagination" aria-label="资料结果分页"><button class="icon-button" :disabled="resourcePage === 1" aria-label="上一页资料" @click="resourcePage--"><ChevronLeft :size="16" /></button><span>{{ resourcePage }} / {{ resourcePages }}</span><button class="icon-button" :disabled="resourcePage === resourcePages" aria-label="下一页资料" @click="resourcePage++"><ChevronRight :size="16" /></button></nav>
           </section>
         </main>
         <aside class="help-side">
