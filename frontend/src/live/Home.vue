@@ -33,8 +33,7 @@ const voice = useVoice()
 const route = useRoute()
 const router = useRouter()
 const draft = ref('')
-const defaultProductId = 'a085g00000GjKGLAA3'
-const productId = ref(defaultProductId)
+const productId = ref('')
 const busy = ref(false)
 const loading = ref(true)
 const error = ref('')
@@ -125,7 +124,7 @@ async function load() {
 onMounted(() => {
   productId.value = typeof route.query.product_id === 'string'
     ? route.query.product_id.slice(0, 160)
-    : defaultProductId
+    : ''
   if (typeof route.query.issue === 'string') draft.value = route.query.issue.slice(0, 8000)
   else draft.value = sessionStorage.getItem(draftKey)?.slice(0, 8000) ?? ''
   void load()
@@ -147,10 +146,15 @@ async function create(): Promise<boolean> {
   if (voiceDraft) voice.confirm()
   busy.value = true; error.value = ''
   try {
+    // Selecting a file only prepares a local preview. Product identification is
+    // part of the explicitly started workflow and must never run before this click.
+    if (pendingFiles.value.length && identifyState.value !== 'done') {
+      await runIdentify(draft.value.trim())
+    }
     submitStage.value = 'creating'
     let service = await api<ServiceDetail>('/services', 'POST', {
       content,
-      product_id: selectedProductId.value || productId.value,
+      product_id: selectedProductId.value || productId.value || null,
       defer_analysis: true,
     })
     const attachmentRefs: string[] = []
@@ -268,7 +272,9 @@ async function runIdentify(supplement = '') {
   }
 }
 async function reidentify() {
-  await runIdentify(identifySupplement.value.trim())
+  await runIdentify(
+    [draft.value.trim(), identifySupplement.value.trim()].filter(Boolean).join('\n'),
+  )
 }
 async function chooseFiles(event: Event) {
   const input = event.target as HTMLInputElement
@@ -287,6 +293,7 @@ async function chooseFiles(event: Event) {
   }
   preparingFiles.value = true
   identifySeq++
+  identifyState.value = 'idle'
   stagedUploads.value = []
   identifyResult.value = null
   selectedProductId.value = ''
@@ -308,19 +315,16 @@ async function chooseFiles(event: Event) {
   pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
   pendingFiles.value = prepared
   pendingPreviewUrls.value = prepared.map(file => URL.createObjectURL(file))
-  void runIdentify()
 }
 function removePending(index: number) {
   URL.revokeObjectURL(pendingPreviewUrls.value[index])
   pendingFiles.value.splice(index, 1)
   pendingPreviewUrls.value.splice(index, 1)
-  if (stagedUploads.value.length) stagedUploads.value.splice(index, 1)
-  if (!pendingFiles.value.length) {
-    identifyState.value = 'idle'; identifyResult.value = null; stagedUploads.value = []; selectedProductId.value = ''
-    identifySeq++
-  } else {
-    void runIdentify(identifySupplement.value.trim())
-  }
+  identifySeq++
+  identifyState.value = 'idle'
+  identifyResult.value = null
+  stagedUploads.value = []
+  selectedProductId.value = ''
 }
 function toggleVoice() {
   if (voice.isRecording) { voice.stopRecording(); return }

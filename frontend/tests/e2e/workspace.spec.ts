@@ -385,7 +385,9 @@ test('new service uploads evidence before starting first-turn analysis', async (
   page.on('request', request => {
     if (request.method() !== 'POST') return
     const path = new URL(request.url()).pathname
-    if (/\/products\/identify$/.test(path)) requestOrder.push('identify')
+    if (/\/products\/identify$/.test(path)) {
+      requestOrder.push('identify')
+    }
     else if (/\/api\/v1\/services$/.test(path)) requestOrder.push('create')
     else if (/\/attachments\/staged$/.test(path)) requestOrder.push('promote')
     else if (/\/attachments$/.test(path)) requestOrder.push('upload')
@@ -395,7 +397,7 @@ test('new service uploads evidence before starting first-turn analysis', async (
     }
   })
   await page.goto('/support/start')
-  await page.getByLabel('设备遇到了什么情况？').fill('图中产品外壳破损，请帮我核实')
+  await page.getByLabel('设备遇到了什么情况？').fill('T6010 图中产品外壳破损，请帮我核实')
   await page.locator('.issue-upload input[type=file]').setInputFiles({
     name: 'damage.png',
     mimeType: 'image/png',
@@ -406,9 +408,12 @@ test('new service uploads evidence before starting first-turn analysis', async (
   })
   const start = page.getByRole('button', { name: '开始处理', exact: true })
   await expect(start).toBeEnabled({ timeout: 20_000 })
+  expect(requestOrder).toEqual([])
+  await expect(page.getByText('正在根据图片识别产品…')).toHaveCount(0)
   await start.click()
-  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/, { timeout: 25_000 })
   await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
+  await expect(page.getByText('eufy Bottle Washer S1 Pro · T6010 / 服务记录')).toBeVisible()
   expect(requestOrder.slice(0, 4)).toEqual(['identify', 'create', 'promote', 'start'])
   expect(startPayload.message_id).toBeTruthy()
   expect(startPayload.attachment_refs).toHaveLength(1)

@@ -39,9 +39,18 @@ def _prepared_image(item, settings) -> dict:
     }
 
 
-async def structured(schema, instruction, data, runtime, images=()):
+async def structured(schema, instruction, data, runtime, images=(), *, profile="default"):
     settings = get_settings()
-    attempts = max(1, settings.llm_max_attempts)
+    if profile == "understanding":
+        model = settings.llm_understand_model or settings.llm_model
+        timeout = settings.llm_understand_timeout
+        attempts = max(1, settings.llm_understand_max_attempts)
+        max_tokens = settings.llm_understand_max_tokens
+    else:
+        model = settings.llm_model
+        timeout = settings.llm_timeout
+        attempts = max(1, settings.llm_max_attempts)
+        max_tokens = 1800
     prepared_images = [_prepared_image(item, settings) for item in images]
     for attempt in range(attempts):
         runtime.consume("model")
@@ -58,14 +67,14 @@ async def structured(schema, instruction, data, runtime, images=()):
             + instruction
         )
         try:
-            async with httpx.AsyncClient(timeout=settings.llm_timeout) as client:
+            async with httpx.AsyncClient(timeout=timeout, trust_env=False) as client:
                 response = await client.post(
                     f"{settings.llm_base_url.rstrip('/')}/chat/completions",
                     headers={"Authorization": f"Bearer {settings.llm_api_key}"},
                     json={
-                        "model": settings.llm_model,
+                        "model": model,
                         "temperature": 0,
-                        "max_tokens": 1800,
+                        "max_tokens": max_tokens,
                         "response_format": {"type": "json_object"},
                         "messages": [
                             {"role": "system", "content": prompt},

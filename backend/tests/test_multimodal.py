@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import io
 import json
@@ -11,10 +12,17 @@ from pydantic import ValidationError
 from sqlalchemy import select
 
 from app.agent.parts import assess_part_evidence
+from app.agent.provider import ProviderError
 from app.agent.schemas import VisualEvidence, VisualRegion
 from app.config import get_settings
-from app.db import Job, SessionLocal
+from app.db import Job, Service, SessionLocal
 from app.media import VisualInput, ffmpeg_executable, prepare_visual_inputs
+from app.model import run_one
+from app.product_identify import (
+    IdentifyCandidate,
+    ProductIdentification,
+    _merged_candidates,
+)
 from app.visual_catalog import retrieve_visual_product_candidates
 
 
@@ -97,6 +105,88 @@ def test_first_turn_waits_for_uploads_and_binds_selected_attachments(
         },
     )
     assert rejected.status_code == 422
+
+
+def test_understanding_provider_failure_falls_back_for_angry_image_turn(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates", lambda _images: []
+    )
+    calls = []
+
+    async def fail_understanding(
+        _schema, _instruction, _data, _runtime, images=(), **kwargs
+    ):
+        calls.append((list(images), kwargs))
+        raise ProviderError("PROVIDER_OR_SCHEMA_ERROR")
+
+    monkeypatch.setattr("app.agent.graph.structured", fail_understanding)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "T2080 你们产品怎么这么垃圾", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "angry.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+
+    assert asyncio.run(run_one())
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    assert actual["run"]["run_status"] == "completed"
+    assert calls and len(calls[0][0]) == 1
+    assert calls[0][1]["profile"] == "understanding"
+    with SessionLocal() as db:
+        service = db.scalar(
+            select(Service).where(Service.service_ref == created["service_ref"])
+        )
+        assert service
+        assert service.agent_state["emotion"]["assessment"]["level"] == "enraged"
+        assert (
+            service.agent_state["service_context"]["understanding_source"]
+            == "deterministic_fallback"
+        )
+
+
+def test_explicit_text_model_outranks_conflicting_visual_match():
+    bottle_washer_id = "a08e2000008jEi9AAE"
+    parsed = ProductIdentification(
+        candidates=[
+            IdentifyCandidate(
+                product_id=bottle_washer_id,
+                name="",
+                model="",
+                category="",
+                confidence_bps=9950,
+            )
+        ]
+    )
+
+    candidates = _merged_candidates(
+        parsed,
+        {bottle_washer_id: 9999},
+        "文字说明：我的设备型号是 T2080，无法充电",
+    )
+
+    assert candidates[0].model == "T2080"
+    assert candidates[0].confidence_bps == 10000
+    assert candidates[0].confidence_bps - candidates[1].confidence_bps >= 400
 
 
 def test_short_video_is_sampled_with_source_timestamps(tmp_path, monkeypatch):

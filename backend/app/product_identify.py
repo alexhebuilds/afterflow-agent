@@ -49,7 +49,9 @@ _IDENTIFY_PROMPT = (
     "observed_text = text visibly printed on the device (model numbers like T2080, names). "
     "ranking = pick ONLY from the candidate list provided, ordered by visual match, "
     "each product_id at most once. "
-    "Empty ranking if the images show no eufy product. Supplement text is a user hint."
+    "Empty ranking if the images show no eufy product. User text has higher priority than "
+    "visual similarity: never rank an image candidate above an explicitly stated model or "
+    "product type. Use the image only to supplement details or resolve text ambiguity."
 )
 
 
@@ -248,9 +250,10 @@ def _merged_candidates(
         else:
             hit = merged[product_id]
             merged[product_id] = hit.model_copy(update={"confidence_bps": OCR_MATCH_BPS})
-    # A user-supplied model number in the supplement box is the most decisive
-    # evidence: the user can read the box even when the photo cannot.
-    for model, product_id in _model_number_hits(extra_text).items():
+    # A user-supplied model number is the most decisive evidence: text outranks
+    # OCR, visual-model ranking and local image similarity.
+    text_matches = _model_number_hits(extra_text)
+    for model, product_id in text_matches.items():
         if product_id in merged:
             hit = merged[product_id]
             merged[product_id] = hit.model_copy(
@@ -266,6 +269,23 @@ def _merged_candidates(
                 model=model,
                 category=str(entry.get("first_category") or ""),
                 confidence_bps=SUPPLEMENT_MATCH_BPS,
+            )
+    # One explicit model number is decisive even when an unrelated image is a
+    # near-duplicate catalog match. Keep a full auto-confirm margin over every
+    # conflicting visual candidate; multiple typed models remain a choice.
+    explicit_product_ids = {product_id for product_id in text_matches.values() if product_id}
+    if len(explicit_product_ids) == 1:
+        explicit_product_id = next(iter(explicit_product_ids))
+        for product_id, candidate in list(merged.items()):
+            if product_id == explicit_product_id:
+                continue
+            merged[product_id] = candidate.model_copy(
+                update={
+                    "confidence_bps": min(
+                        candidate.confidence_bps,
+                        SUPPLEMENT_MATCH_BPS - AUTO_CONFIRM_MARGIN_BPS,
+                    )
+                }
             )
     ranked = sorted(
         merged.values(),

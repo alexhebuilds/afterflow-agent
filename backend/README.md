@@ -53,9 +53,12 @@ LLM_MODEL=
 LLM_VISION=false
 LLM_MAX_ATTEMPTS=3
 LLM_RETRY_BASE_SECONDS=0.2
+LLM_UNDERSTAND_MODEL=hackathon/v_model/nova-pro
+LLM_UNDERSTAND_TIMEOUT=12
+LLM_UNDERSTAND_MAX_ATTEMPTS=1
 ```
 
-填入实际密钥和该账号可用的模型名。接口需支持 Chat Completions 的 JSON 输出；视觉模型另设 `LLM_VISION=true`。新前端图片和视频按 `Message.attachment_refs` 绑定本轮消息；缺引用且 `use_images=true` 的新请求，以及缺引用的旧视觉作业，仍可回退读取本服务最新两项视觉材料。首页使用“建单暂缓 -> 上传 -> 启动分析”，避免首轮先于附件执行。PDF 保存供人工查看。
+填入实际密钥和该账号可用的模型名。接口需支持 Chat Completions 的 JSON 输出；视觉模型另设 `LLM_VISION=true`。理解节点单独使用低延迟的 `LLM_UNDERSTAND_MODEL`，只调用一次；12 秒内超时或返回非法 Schema 时立即使用确定性意图、故障、情绪和安全规则继续本轮，不让 Provider 异常使整单失败。新前端图片和视频按 `Message.attachment_refs` 绑定本轮消息；缺引用且 `use_images=true` 的新请求，以及缺引用的旧视觉作业，仍可回退读取本服务最新两项视觉材料。首页使用“建单暂缓 -> 上传 -> 启动分析”，避免首轮先于附件执行。PDF 保存供人工查看。
 
 视频由 `imageio-ffmpeg` 自带的 FFmpeg 校验，单段最长 60 秒，在 20 秒处理预算内均匀抽取最多 6 帧；帧证据保留源附件、帧序号和毫秒时间戳。公开产品图库只生成 `rank_score` 候选，不能自动确认型号。`config/part_manifests.json` 当前仅提供部件识别词表，不是官方装箱清单；缺件只有在 `official_bom`、预期部件及全部要求视角同时成立时才可标记为确认，否则定向补拍并进入人工复核。真实 VLM 质量仍以独立金标验收为准。
 

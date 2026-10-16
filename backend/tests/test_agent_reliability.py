@@ -554,3 +554,67 @@ def test_provider_retries_retryable_http_errors(monkeypatch):
         server.shutdown()
         server.server_close()
         thread.join(timeout=3)
+
+
+def test_understanding_profile_uses_fast_model_and_single_attempt(monkeypatch):
+    requests = []
+
+    class Provider(BaseHTTPRequestHandler):
+        def log_message(self, *_args):
+            pass
+
+        def do_POST(self):  # noqa: N802
+            length = int(self.headers["Content-Length"])
+            requests.append(json.loads(self.rfile.read(length)))
+            content = json.dumps({"tool_id": "retrieve_knowledge"})
+            body = json.dumps(
+                {"choices": [{"message": {"content": content}}], "usage": {}}
+            ).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    class Runtime:
+        def consume(self, _kind):
+            pass
+
+        def guard(self):
+            pass
+
+        def provider_usage(self, _usage):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "test-token")
+    monkeypatch.setattr(settings, "llm_model", "slow-general-model")
+    monkeypatch.setattr(settings, "llm_understand_model", "fast-understanding-model")
+    monkeypatch.setattr(settings, "llm_understand_max_attempts", 1)
+    monkeypatch.setattr(settings, "llm_understand_max_tokens", 900)
+    monkeypatch.setattr(
+        settings,
+        "llm_base_url",
+        f"http://127.0.0.1:{server.server_port}/v1",
+    )
+    try:
+        result = asyncio.run(
+            structured(
+                ExpertPlan,
+                "Select a tool.",
+                {"allowed_tool_ids": ["retrieve_knowledge"]},
+                Runtime(),
+                profile="understanding",
+            )
+        )
+        assert result.tool_id == "retrieve_knowledge"
+        assert len(requests) == 1
+        assert requests[0]["model"] == "fast-understanding-model"
+        assert requests[0]["max_tokens"] == 900
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)

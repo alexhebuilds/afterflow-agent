@@ -64,6 +64,7 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
     settings = get_settings()
     monkeypatch.setattr(settings, "llm_api_key", "local-protocol-test")
     monkeypatch.setattr(settings, "llm_model", "local-protocol-test")
+    monkeypatch.setattr(settings, "llm_understand_model", "local-protocol-test")
     received = []
 
     class Provider(BaseHTTPRequestHandler):
@@ -127,7 +128,9 @@ def test_understanding_receives_bounded_multiturn_history(client, monkeypatch):
     monkeypatch.setattr(settings, "llm_model", "history-test")
     received = []
 
-    async def fake_structured(schema, _instruction, data, _runtime, images=()):
+    async def fake_structured(
+        schema, _instruction, data, _runtime, images=(), **_kwargs
+    ):
         assert schema is Understanding
         assert not images
         received.append(data)
