@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import io
 import json
+import tempfile
 import unicodedata
 from collections import defaultdict, deque
 from datetime import timedelta
@@ -10,7 +11,16 @@ from pathlib import Path
 from time import monotonic
 from typing import Annotated
 
-from fastapi import APIRouter, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi import (
+    APIRouter,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.responses import FileResponse, StreamingResponse
 from PIL import Image, UnidentifiedImageError
 from pypdf import PdfReader
@@ -81,6 +91,7 @@ from app.media import (
     video_backend_available,
 )
 from app.model import enqueue
+from app.product_identify import identify_products
 from app.service import (
     check_version,
     command,
@@ -857,6 +868,53 @@ def resources(db: DB, q: str = Query(default="", max_length=500), kind: str = ""
         "documents": [document_dto(db, d) for d in docs],
         "passages": retrieve(db, q) if q else [],
     }
+
+
+@router.post("/products/identify")
+async def identify_product(
+    auth: Auth,
+    files: Annotated[list[UploadFile], File()],
+    extra_text: Annotated[str, Form()] = "",
+):
+    if not files:
+        raise HTTPException(422, "请提供至少一张图片")
+    if len(files) > 4:
+        raise HTTPException(422, "每次最多识别 4 张图片")
+    temp_paths: list[Path] = []
+    try:
+        for upload in files:
+            data = await upload.read(MAX_ATTACHMENT_BYTES + 1)
+            await upload.close()
+            if not data or len(data) > MAX_ATTACHMENT_BYTES:
+                raise HTTPException(
+                    413, f"请选择不超过 {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB 的附件"
+                )
+            try:
+                with Image.open(io.BytesIO(data)) as img:
+                    if img.width * img.height > 25_000_000:
+                        raise ValueError()
+                    mime = Image.MIME.get(img.format, "")
+                    img.verify()
+                if mime not in {"image/jpeg", "image/png", "image/webp"}:
+                    raise ValueError()
+            except (
+                ValueError,
+                SyntaxError,
+                OSError,
+                UnidentifiedImageError,
+                Image.DecompressionBombError,
+            ) as exc:
+                raise HTTPException(415, "支持有效的 JPG、PNG 或 WebP 图片") from exc
+            suffix = Path(upload.filename or "").suffix.lower()
+            if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
+                suffix = ""
+            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
+                tmp.write(data)
+                temp_paths.append(Path(tmp.name))
+        return await identify_products(temp_paths, extra_text)
+    finally:
+        for path in temp_paths:
+            path.unlink(missing_ok=True)
 
 
 @router.get("/products")

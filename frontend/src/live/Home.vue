@@ -25,7 +25,7 @@ import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, usePortal } from './store'
-import { date, label, type ServiceDetail } from './types'
+import { date, label, type ProductIdentification, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const portal = usePortal()
 const speech = useSpeech()
@@ -45,6 +45,11 @@ const servicePageSize = 10
 const serviceQuery = ref('')
 const pendingFiles = ref<File[]>([])
 const pendingPreviewUrls = ref<string[]>([])
+const identifyState = ref<'idle' | 'running' | 'done' | 'failed'>('idle')
+const identifyResult = ref<ProductIdentification | null>(null)
+const identifySupplement = ref('')
+const selectedProductId = ref('')
+let identifySeq = 0
 const composerFocused = ref(false)
 const draftKey = 'traceweave:new-service-draft'
 const list = computed(() => route.path === '/support/services')
@@ -132,7 +137,7 @@ async function create(): Promise<boolean> {
   try {
     let service = await api<ServiceDetail>('/services', 'POST', {
       content,
-      product_id: productId.value,
+      product_id: selectedProductId.value || productId.value,
       defer_analysis: true,
     })
     const attachmentRefs: string[] = []
@@ -191,6 +196,33 @@ function focusIssue() {
   input?.focus()
   input?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
+async function runIdentify(supplement = '') {
+  if (!pendingFiles.value.length) {
+    identifyState.value = 'idle'; identifyResult.value = null; selectedProductId.value = ''
+    return
+  }
+  const seq = ++identifySeq
+  identifyState.value = 'running'; identifyResult.value = null; selectedProductId.value = ''
+  try {
+    const form = new FormData()
+    for (const file of pendingFiles.value) form.append('files', file)
+    form.append('extra_text', supplement)
+    const result = await api<ProductIdentification>('/products/identify', 'POST', form)
+    if (seq !== identifySeq) return
+    identifyResult.value = result
+    identifyState.value = 'done'
+    selectedProductId.value = result.status === 'auto' && result.candidates.length
+      ? result.candidates[0].product_id
+      : ''
+  }
+  catch {
+    if (seq !== identifySeq) return
+    identifyState.value = 'failed'
+  }
+}
+async function reidentify() {
+  await runIdentify(identifySupplement.value.trim())
+}
 async function chooseFiles(event: Event) {
   const input = event.target as HTMLInputElement
   const allowed = new Set(['image/jpeg', 'image/png', 'image/webp'])
@@ -219,11 +251,16 @@ async function chooseFiles(event: Event) {
   pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
   pendingFiles.value = prepared
   pendingPreviewUrls.value = prepared.map(file => URL.createObjectURL(file))
+  void runIdentify()
 }
 function removePending(index: number) {
   URL.revokeObjectURL(pendingPreviewUrls.value[index])
   pendingFiles.value.splice(index, 1)
   pendingPreviewUrls.value.splice(index, 1)
+  if (!pendingFiles.value.length) {
+    identifyState.value = 'idle'; identifyResult.value = null; selectedProductId.value = ''
+    identifySeq++
+  }
 }
 function toggleVoice() {
   if (voice.isRecording) { voice.stopRecording(); return }
@@ -264,6 +301,39 @@ onBeforeUnmount(() => voice.cancel())
               <button type="button" :aria-label="`移除 ${file.name}`" @click="removePending(index)"><X :size="14" /></button>
               <figcaption>{{ file.name }}</figcaption>
             </figure>
+          </div>
+          <div v-if="identifyState !== 'idle'" class="identify-panel">
+            <p v-if="identifyState === 'running'" class="identify-status" role="status"><PackageSearch :size="14" /> 正在根据图片识别产品…</p>
+            <p v-else-if="identifyState === 'failed'" class="identify-status" role="status"><CircleAlert :size="14" /> 图片识别暂不可用，可补充型号信息后重试。</p>
+            <template v-else-if="identifyResult">
+              <p class="identify-status" role="status">
+                <PackageSearch :size="14" />
+                {{ identifyResult.status === 'auto' ? '已识别产品（可点击更换）：' : '请选择你的产品：' }}
+              </p>
+              <div v-if="identifyResult.candidates.length" class="identify-cards">
+                <button
+                  v-for="candidate in identifyResult.candidates"
+                  :key="candidate.product_id"
+                  type="button"
+                  class="identify-card"
+                  :class="{ selected: candidate.product_id === selectedProductId }"
+                  @click="selectedProductId = candidate.product_id === selectedProductId ? '' : candidate.product_id"
+                >
+                  <img :src="`/api/v1/products/${candidate.product_id}/image`" :alt="candidate.name" loading="lazy">
+                  <span class="identify-card-body">
+                    <strong>{{ candidate.name }}</strong>
+                    <small>{{ candidate.model }}{{ candidate.category ? ` · ${candidate.category}` : '' }}</small>
+                    <em>匹配度 {{ Math.round(candidate.confidence_bps / 100) }}%</em>
+                  </span>
+                  <Check v-if="candidate.product_id === selectedProductId" :size="16" class="identify-check" />
+                </button>
+              </div>
+              <p v-else class="identify-status">未能从图片中识别出产品，请在下方补充型号信息。</p>
+              <div class="identify-supplement">
+                <input v-model="identifySupplement" maxlength="200" placeholder="补充型号或其他信息，如 T8140、eufyCam 2 Pro" @keydown.enter.prevent="reidentify">
+                <button type="button" class="button small" :disabled="!identifySupplement.trim()" @click="reidentify">重新识别</button>
+              </div>
+            </template>
           </div>
           <div class="issue-actions">
             <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || portal.identity?.role === 'seller'" @change="chooseFiles"></label>

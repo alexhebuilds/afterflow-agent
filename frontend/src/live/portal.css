@@ -1003,6 +1003,24 @@ p { color: var(--tw-secondary); }
   background: var(--tw-subtle);
 }
 .issue-previews > span { border: 1px solid var(--tw-border-strong); color: var(--tw-secondary); }
+.identify-panel { margin-top: 12px; padding: 12px; border: 1px solid var(--tw-border-strong); border-radius: 8px; background: var(--tw-subtle); }
+.identify-status { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 10px; color: var(--tw-secondary); font-size: 12px; }
+.identify-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.identify-card {
+  display: flex; align-items: center; gap: 10px; padding: 8px; text-align: left;
+  border: 1px solid var(--tw-border-strong); border-radius: 8px; background: var(--tw-surface);
+  cursor: pointer; position: relative;
+}
+.identify-card:hover { border-color: var(--tw-brand); }
+.identify-card.selected { border-color: var(--tw-brand); box-shadow: 0 0 0 1px var(--tw-brand); }
+.identify-card img { width: 56px; height: 56px; border-radius: 6px; object-fit: contain; background: #f6f7f9; flex: none; }
+.identify-card-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.identify-card-body strong { font-size: 13px; color: var(--tw-text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.identify-card-body small { font-size: 11px; color: var(--tw-tertiary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.identify-card-body em { font-size: 11px; font-style: normal; color: var(--tw-brand); }
+.identify-check { position: absolute; top: 6px; right: 6px; color: var(--tw-brand); }
+.identify-supplement { margin-top: 10px; display: flex; gap: 8px; }
+.identify-supplement input { flex: 1; min-width: 0; min-height: 36px; padding: 6px 10px; border: 1px solid var(--tw-border-strong); border-radius: 5px; font-size: 13px; background: var(--tw-surface); color: var(--tw-text); }
 .issue-actions { margin-top: 14px; display: flex; align-items: center; gap: 8px; }
 .issue-actions .button { margin-left: auto; min-width: 104px; min-height: 42px; }
 .issue-upload,
