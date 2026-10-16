@@ -18,7 +18,7 @@
 ## Comparison history
 
 - Screenshot finding: the older action-form selector had higher specificity, so the intended three-column rule did not win; the arrow flowed into an implicit second row and the input stayed at the far right.
-- Fix applied: the supplemental-information selector now outranks the generic action-form rule and enforces a compact three-column grid on desktop and mobile.
+- Fix applied: the supplemental-information selector now outranks the generic action-form rule; the label and input stay compact on the left while the submit arrow occupies the far-right edge.
 - Post-fix visual comparison: blocked by missing authenticated buyer session.
 
 final result: blocked

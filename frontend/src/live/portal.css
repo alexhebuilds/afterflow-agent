@@ -5570,7 +5570,7 @@ select { border-radius: 4px; }
   width: 100%;
   margin-top: 7px;
   display: grid !important;
-  grid-template-columns: max-content minmax(180px, 280px) 30px !important;
+  grid-template-columns: max-content minmax(180px, 280px) minmax(30px, 1fr) !important;
   justify-content: start !important;
   align-items: center !important;
   gap: 6px !important;
