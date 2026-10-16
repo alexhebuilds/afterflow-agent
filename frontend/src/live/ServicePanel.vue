@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Package, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, apiUrl, ApiError, usePortal } from './store'
-import { date, label, type ServiceDetail } from './types'
+import { date, label, type ProductSummary, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const props = defineProps<{ serviceRef: string; staff?: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -46,6 +46,8 @@ const proposal = ref({ kind: 'troubleshoot', title: '', detail: '' })
 const transferTo = ref('')
 const members = ref<{ id: string; name: string }[]>([])
 const materialValue = ref('')
+const productChoices = ref<Record<string, ProductSummary | null>>({})
+const failedProductImages = ref<string[]>([])
 const orderRef = ref('')
 const proofId = ref('')
 const reviewNote = ref('')
@@ -134,6 +136,52 @@ let needsRefresh = false
 let messageBaselineReady = false
 let pendingAutoSpeech: ServiceDetail['messages'][number] | undefined
 const knownMessageIds = new Set<string>()
+const productChoiceRequests = new Map<string, Promise<ProductSummary | null>>()
+
+function productChoice(value: string | number) {
+  return productChoices.value[String(value)]
+}
+
+function productChoiceCategory(value: string | number) {
+  const choice = productChoice(value)
+  return choice?.second_category || choice?.first_category || '产品支持'
+}
+
+function productChoiceImageAvailable(value: string | number) {
+  const choice = productChoice(value)
+  return Boolean(choice?.image_url && !failedProductImages.value.includes(String(value)))
+}
+
+function markProductChoiceImageUnavailable(value: string | number) {
+  const key = String(value)
+  if (!failedProductImages.value.includes(key)) {
+    failedProductImages.value = [...failedProductImages.value, key]
+  }
+}
+
+function requestProductChoice(value: string | number) {
+  const key = String(value)
+  const existing = productChoiceRequests.get(key)
+  if (existing) return existing
+  const request = api<ProductSummary>(`/products/${encodeURIComponent(key)}`)
+    .catch(() => {
+      productChoiceRequests.delete(key)
+      return null
+    })
+  productChoiceRequests.set(key, request)
+  return request
+}
+
+async function hydrateProductChoices(value: ServiceDetail, current: number) {
+  const card = value.action_card
+  if (card?.kind !== 'field' || card.field !== 'product' || !card.options?.length) return
+  const entries = await Promise.all(card.options.map(async option => [
+    String(option.value),
+    await requestProductChoice(option.value),
+  ] as const))
+  if (current !== generation || service.value?.service_ref !== value.service_ref) return
+  productChoices.value = { ...productChoices.value, ...Object.fromEntries(entries) }
+}
 
 function speakNewReply(
   message: ServiceDetail['messages'][number],
@@ -167,6 +215,7 @@ function acceptService(value: ServiceDetail, current: number) {
   value.messages.forEach(message => knownMessageIds.add(message.id))
   messageBaselineReady = true
   service.value = value
+  void hydrateProductChoices(value, current)
   const latestReply = newReplies.at(-1)
   if (latestReply) speakNewReply(latestReply, current)
 }
@@ -210,6 +259,7 @@ watch(() => props.serviceRef, async () => {
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
+  productChoices.value = {}; failedProductImages.value = []
   firstTurnFailed.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
@@ -684,6 +734,37 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       </article>
       <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card" :class="`action-${service.action_card.kind}`">
         <template v-if="service.action_card.kind === 'field'">
+          <template v-if="service.action_card.field === 'product' && service.action_card.options?.length">
+            <h3>请选择与你设备一致的产品</h3>
+            <p>我们根据图片和问题描述找到了以下候选。确认产品后，会继续分析故障。</p>
+            <div class="identify-cards product-choice-cards" role="group" aria-label="产品候选">
+              <button
+                v-for="option in service.action_card.options"
+                :key="option.value"
+                type="button"
+                class="identify-card product-choice-card"
+                :aria-label="`选择产品：${option.label}`"
+                :disabled="busy"
+                @click="submitMaterial(String(option.value))"
+              >
+                <img
+                  v-if="productChoiceImageAvailable(option.value)"
+                  :src="productChoice(option.value)!.image_url!"
+                  :alt="`${productChoice(option.value)?.product_name || option.label} 产品图`"
+                  loading="lazy"
+                  @error="markProductChoiceImageUnavailable(option.value)"
+                >
+                <span v-else class="product-choice-placeholder" aria-hidden="true"><Package :size="26" /></span>
+                <span class="identify-card-body">
+                  <strong>{{ productChoice(option.value)?.product_name || option.label }}</strong>
+                  <small>型号 {{ productChoice(option.value)?.model_number || option.value }}</small>
+                  <small>{{ productChoiceCategory(option.value) }}</small>
+                  <em>确认这是我的设备</em>
+                </span>
+              </button>
+            </div>
+          </template>
+          <template v-else>
           <h3>补充当前所需信息</h3>
           <div v-if="service.action_card.options?.length" class="button-row">
             <button v-for="option in service.action_card.options" :key="option.value" class="button small" :disabled="busy" @click="submitMaterial(String(option.value))">{{ option.label }}</button>
@@ -698,6 +779,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             <input v-else :id="`material-${serviceRef}`" v-model="materialValue" required maxlength="400" :placeholder="service.action_card.field === 'address' ? '例如：上海市 ***，或已保存地址引用' : '填写当前确认信息'">
             <button class="button primary small" :disabled="busy">确认并继续</button>
           </form>
+          </template>
         </template>
         <template v-else-if="service.action_card.kind === 'step'">
           <h3>当前排障步骤</h3><p>{{ service.action_card.instruction }}</p>

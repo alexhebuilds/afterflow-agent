@@ -379,6 +379,23 @@ test('real guest services persist across reload, stay isolated, and attach real 
   await outsider.close()
 })
 
+test('ambiguous product candidates render as catalog cards and continue after selection', async ({ page }) => {
+  await createService(page, 'S1 Pro 坏了，查保修，我想退款')
+
+  await expect(page.getByRole('heading', { name: '请选择与你设备一致的产品' }))
+    .toBeVisible({ timeout: 20_000 })
+  const choices = page.locator('.product-choice-card')
+  await expect.poll(() => choices.count()).toBeGreaterThanOrEqual(2)
+  const s1Pro = choices.filter({ hasText: 'T2080' })
+  await expect(s1Pro).toContainText('eufy S1 Pro')
+  await expect(s1Pro).toContainText('确认这是我的设备')
+  await expect(s1Pro.locator('img')).toBeVisible()
+
+  await s1Pro.click()
+  await expect(page.getByText('eufy S1 Pro · T2080 / 服务记录')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '请选择与你设备一致的产品' })).toHaveCount(0)
+})
+
 test('new service navigates before uploading and starting first-turn image analysis', async ({ page }) => {
   const requests: { kind: string; pagePath: string }[] = []
   let createPayload: { defer_analysis?: boolean } = {}
