@@ -29,6 +29,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.agent.behavior_contract import PublicServiceStandards, public_service_standards
 from app.agent.domain import cancel_runs, closure_allowed, put_fact, request_handoff
+from app.agent.views import StaffServiceSummaryView
 from app.asr import TranscriptionError, transcribe
 from app.auth import (
     COOKIE,
@@ -1029,7 +1030,7 @@ async def stream(ref: str, request: Request, db: DB, auth: Auth):
     )
 
 
-@router.get("/staff/services")
+@router.get("/staff/services", response_model=list[StaffServiceSummaryView])
 def queue(db: DB, auth: Auth):
     seller(auth, db)
     services = list(
@@ -1039,7 +1040,7 @@ def queue(db: DB, auth: Auth):
     )
     replies = latest_public_replies(db, services)
     return [
-        staff_summary_dto(db, service, replies.get(service.id))
+        staff_summary_dto(db, service, auth, replies.get(service.id))
         for service in services
     ]
 

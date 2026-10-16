@@ -1,4 +1,8 @@
-import type { ActionCard, RunView } from '../../../docs/contracts/generated/typescript/agent'
+import type {
+  ActionCard,
+  RunView,
+  StaffServiceSummaryView,
+} from '../../../docs/contracts/generated/typescript/agent'
 
 export interface Identity {
   role: 'visitor' | 'buyer' | 'seller'
@@ -29,6 +33,7 @@ export interface ServiceSummary {
     queue_priority: number; turn: number; effective_turn: number; adjustment_lag_turns: 0
   }
 }
+export type StaffServiceSummary = StaffServiceSummaryView
 export interface Passage {
   id: string; document_id: string; title: string; url: string | null; page: number | null
   content: string; sha256: string; product_numbers: string[]; kind?: string

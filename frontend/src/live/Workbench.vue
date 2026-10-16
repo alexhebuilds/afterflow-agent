@@ -4,10 +4,10 @@ import { useRoute, useRouter } from 'vue-router'
 import { ChevronLeft, Inbox, RefreshCw, Search } from '@lucide/vue'
 import ServicePanel from './ServicePanel.vue'
 import { api } from './store'
-import { label, type ServiceSummary } from './types'
+import { label, type StaffServiceSummary } from './types'
 const route = useRoute()
 const router = useRouter()
-const services = ref<ServiceSummary[]>([])
+const services = ref<StaffServiceSummary[]>([])
 const query = ref('')
 const filter = ref('active')
 const sort = ref('priority')
@@ -15,9 +15,15 @@ const error = ref('')
 const loading = ref(true)
 const selected = computed(() => typeof route.query.service === 'string' ? route.query.service : '')
 const handoffCount = computed(() => services.value.filter(s =>
-  s.status !== 'closed' && ['queued', 'requested'].includes(s.handoff_status)).length)
+  s.queue_status === 'waiting').length)
 const ownedCount = computed(() => services.value.filter(s =>
-  s.status !== 'closed' && s.handoff_status === 'active').length)
+  s.owned_by_me).length)
+const queueStatusLabel = {
+  waiting: '待接管',
+  owned_by_me: '我处理中',
+  owned_by_other: '他人处理中',
+  inactive: '',
+}
 const emotionLabel: Record<string, string> = {
   dissatisfied: '不满',
   enraged: '暴怒',
@@ -31,8 +37,8 @@ const visible = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
   return services.value.filter(service => {
     const matchesFilter = filter.value === 'all'
-      || (filter.value === 'active' && ['queued', 'requested'].includes(service.handoff_status))
-      || (filter.value === 'owned' && service.handoff_status === 'active')
+      || (filter.value === 'active' && service.queue_status === 'waiting')
+      || (filter.value === 'owned' && service.owned_by_me)
     const haystack = `${service.title} ${service.product} ${service.service_ref}`.toLocaleLowerCase()
     return matchesFilter && (!term || haystack.includes(term))
   }).sort((left, right) => sort.value === 'priority'
@@ -48,7 +54,7 @@ function elapsed(value: string) {
 }
 let timer: ReturnType<typeof setInterval>
 async function load() {
-  try { services.value = await api<ServiceSummary[]>('/staff/services'); error.value = '' }
+  try { services.value = await api<StaffServiceSummary[]>('/staff/services'); error.value = '' }
   catch (e) { error.value = (e as Error).message }
   finally { loading.value = false }
 }
@@ -64,7 +70,7 @@ onBeforeUnmount(() => clearInterval(timer))
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-if="loading" class="empty">正在读取队列…</p>
       <div v-else-if="!visible.length" class="empty"><Inbox :size="28" /><p>当前没有待显示的服务</p></div>
-      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ elapsed(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.emotion && s.emotion.level !== 'neutral'" class="badge emotion" :class="{ frustrated: s.emotion.level === 'dissatisfied', angry: s.emotion.level === 'enraged', at_risk: s.emotion.level === 'complaint_risk' }">{{ emotionLabel[s.emotion.level] }}</span><span v-if="s.emotion && urgencyLabel[s.emotion.urgency]" class="badge urgency">{{ urgencyLabel[s.emotion.urgency] }}</span><span v-if="s.handoff_status !== 'none'" class="queue-handoff">{{ label(s.handoff_status) }}</span></button>
+      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ elapsed(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.emotion && s.emotion.level !== 'neutral'" class="badge emotion" :class="{ frustrated: s.emotion.level === 'dissatisfied', angry: s.emotion.level === 'enraged', at_risk: s.emotion.level === 'complaint_risk' }">{{ emotionLabel[s.emotion.level] }}</span><span v-if="s.emotion && urgencyLabel[s.emotion.urgency]" class="badge urgency">{{ urgencyLabel[s.emotion.urgency] }}</span><span v-if="s.queue_status !== 'inactive'" class="queue-handoff">{{ queueStatusLabel[s.queue_status] }}</span></button>
     </aside>
     <div v-if="selected" class="mobile-service-back"><button class="text-link" @click="router.replace({ query: {} })"><ChevronLeft :size="15" />返回服务队列</button></div>
     <ServicePanel v-if="selected" :service-ref="selected" staff @changed="load" />

@@ -5172,6 +5172,24 @@
         },
         "emotion": {
           "$ref": "#/$defs/EmotionView"
+        },
+        "owned_by_me": {
+          "title": "Owned By Me",
+          "type": "boolean"
+        },
+        "lease_active": {
+          "title": "Lease Active",
+          "type": "boolean"
+        },
+        "queue_status": {
+          "enum": [
+            "waiting",
+            "owned_by_me",
+            "owned_by_other",
+            "inactive"
+          ],
+          "title": "Queue Status",
+          "type": "string"
         }
       },
       "required": [
@@ -5187,7 +5205,10 @@
         "automation_outcome",
         "handoff_status",
         "conversation_status",
-        "emotion"
+        "emotion",
+        "owned_by_me",
+        "lease_active",
+        "queue_status"
       ],
       "title": "StaffServiceSummaryView",
       "type": "object"

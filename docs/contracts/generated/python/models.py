@@ -1584,6 +1584,13 @@ class EmotionView(BaseModel):
     adjustment_lag_turns: Literal[0] = Field(0, title='Adjustment Lag Turns')
 
 
+class QueueStatus(StrEnum):
+    waiting = 'waiting'
+    owned_by_me = 'owned_by_me'
+    owned_by_other = 'owned_by_other'
+    inactive = 'inactive'
+
+
 class StaffServiceSummaryView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
@@ -1599,6 +1606,9 @@ class StaffServiceSummaryView(BaseModel):
     handoff_status: str = Field(..., title='Handoff Status')
     conversation_status: str = Field(..., title='Conversation Status')
     emotion: EmotionView
+    owned_by_me: bool = Field(..., title='Owned By Me')
+    lease_active: bool = Field(..., title='Lease Active')
+    queue_status: QueueStatus = Field(..., title='Queue Status')
 
 
 class CareItemView(BaseModel):
