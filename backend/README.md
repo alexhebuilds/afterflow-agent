@@ -26,6 +26,21 @@ make import-competition-data
 
 第一条命令校验 Excel、还原订单合并单元格并生成带 SHA 的私有 JSONL；第二条命令迁移数据库后导入 872 条买家可见 Q&A、由同批标题派生的 872 条 `query_examples`、1,042 条 PN 桥、16 个虚拟订单和 329 个经销商。3 条 `Consumer Invisible` 知识、63 条历史客诉和 10 个附件不会进入运行库。问题理解辅助只在产品已解析后检索同 PN Top-K，不包含答案正文或业务 Action。字段与边界见[赛事数据接入与系统适配](../docs/专项设计与开发指南/05-知识与数据/赛事数据接入与系统适配.md)。
 
+官网公开正文通过冻结快照导入：
+
+```bash
+make test-eufy-data
+make import-official-knowledge
+```
+
+第二条命令再次校验 `articles.ndjson`、`product_profiles.json`、manifest 及
+`SHA256SUMS`，把 3,704 篇非空正文按产品 ID/PN、知识类型、发布时间和来源 SHA
+写入 `documents/chunks`，并重建 published 向量索引。文档 ID 包含官网
+`resource_id + source_sha256`；来源更新后旧版本转为 `archived`。官网内部及官网与
+赛事 Q&A 之间的完全重复正文保留审计，但以 `duplicate_shadow` 排除回答检索。
+只做数据库导入验证时可运行
+`.venv/bin/python -m app.manage import-official-knowledge --skip-vector-sync`。
+
 API 文档：`http://127.0.0.1:8000/docs`；健康与能力配置：`/api/health`。`capabilities.ai=true` 仅表示模型已配置，实际请求失败仍显示系统错误，不代表已完成云端验证。
 
 ## 账号与权限

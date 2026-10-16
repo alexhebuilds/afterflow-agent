@@ -93,6 +93,11 @@ DOM 层级。官方页面结构或字段变化时会快速失败，不会静默�
 - 产品与文档关联读取 `full_catalog/product_resource_links.csv`。
 - RAG 入库读取 `full_catalog/articles.ndjson`，其中已包含正文、关联产品、
   `knowledge_type` 及分类证据；PDF 和视频二进制仍只保留官方 URL。
+- 正式运行导入执行 `make import-official-knowledge`。导入器校验冻结文件 SHA 和
+  manifest 计数，按 `resource_id + source_sha256` 保留来源版本，并把当前正文写入
+  `documents/chunks`；默认同时重建 published 向量索引。
+- 官网正文属于 `official` 层，赛事 Q&A 属于 `competition` 层。仅对 NFKC、大小写和
+  空白归一化后完全相同的正文自动去重；重复项保留审计但不参与回答检索。
 - 分类和缺失字段口径读取 `full_catalog/coverage_report.json`，不得把
   `not_published` 字段补成猜测值。
 - S1 Pro 轻量页面仍可读取 `s1_pro.json` 的 `product` 与 `support`。

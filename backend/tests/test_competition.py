@@ -18,6 +18,7 @@ from app.db import (
 )
 from app.knowledge import retrieve, retrieve_with_diagnostics
 from app.main import app
+from app.official_knowledge import content_fingerprint
 
 
 def test_normalize_dealer_name_preserves_unicode_letters() -> None:
@@ -183,6 +184,7 @@ def test_import_and_read_only_integration_boundaries(client, tmp_path, monkeypat
         "dealers": 1,
         "knowledge_indexed": 1,
         "knowledge_excluded": 1,
+        "knowledge_duplicate_shadowed": 0,
         "query_examples_indexed": 1,
         "query_index_version": "query-examples.test.v1",
         "error_codes_indexed": 0,
@@ -281,6 +283,51 @@ def test_import_is_idempotent_for_query_examples(tmp_path):
     with SessionLocal() as db:
         assert db.scalar(select(func.count()).select_from(QueryExample)) == 1
         assert db.scalar(select(func.count()).select_from(QueryExampleProduct)) == 1
+
+
+def test_import_shadows_answer_duplicate_but_keeps_understanding_example(tmp_path):
+    write_dataset(tmp_path)
+    title = "Visible filter guidance"
+    content = "Wait until the filter is fully dry."
+    with SessionLocal.begin() as db:
+        db.add(
+            Document(
+                id="official-filter-guidance",
+                title=title,
+                url="https://service.eufy.com/article-description/filter-guidance",
+                kind="official_article",
+                source_layer="official",
+                source_record_id="article-filter-guidance",
+                language="en",
+                sha256="b" * 64,
+                content_sha256=content_fingerprint(title, content),
+                knowledge_type="maintenance",
+                product_ids=["product-t2080"],
+                product_numbers=["T2080"],
+                product_category="robovac",
+                visibility="public",
+                dataset_sha256="c" * 64,
+            )
+        )
+        db.flush()
+        db.add(
+            Chunk(
+                id="official-filter-guidance:1",
+                document_id="official-filter-guidance",
+                page=1,
+                content=f"{title}\n{content}",
+            )
+        )
+        report = import_dataset(db, tmp_path)
+
+    assert report["knowledge_duplicate_shadowed"] == 1
+    with SessionLocal() as db:
+        competition = db.get(Document, "knowledge-visible")
+        assert competition.visibility == "duplicate_shadow"
+        assert db.get(QueryExample, "query-example-visible") is not None
+        passages = retrieve(db, "filter fully dry", product="T2080")
+        assert passages[0]["document_id"] == "official-filter-guidance"
+        assert all(item["document_id"] != "knowledge-visible" for item in passages)
 
 
 def test_import_rejects_query_example_for_invisible_source(tmp_path):

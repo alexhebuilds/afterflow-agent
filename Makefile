@@ -2,6 +2,7 @@ PYTHON := python3.12
 VENV := backend/.venv
 
 .PHONY: setup migrate ingest prepare-competition-data import-competition-data \
+	import-official-knowledge \
 	backend frontend test test-ui check \
 	refresh-eufy-data refresh-eufy-full-data postprocess-eufy-full-data \
 	refresh-eufy-product-images validate-eufy-full-data test-eufy-data \
@@ -26,6 +27,9 @@ prepare-competition-data:
 
 import-competition-data: migrate prepare-competition-data
 	cd backend && .venv/bin/python -m app.manage import-competition
+
+import-official-knowledge: migrate
+	cd backend && .venv/bin/python -m app.manage import-official-knowledge
 
 frontend:
 	npm --prefix frontend run dev

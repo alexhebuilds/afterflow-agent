@@ -21,11 +21,12 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.db import Chunk, Document
+from app.db import Chunk, Document, SessionLocal
 from app.knowledge import product_numbers as resolve_product_numbers
 
 BACKEND_ROOT = Path(__file__).resolve().parents[1]
 EMBEDDING_DIM = 1024
+VECTOR_SYNC_WRITE_BATCH = 512
 CollectionRole = Literal["published", "candidate", "archive"]
 COLLECTION_NAMES: dict[CollectionRole, str] = {
     "published": "knowledge_published",
@@ -112,9 +113,14 @@ def _to_metadata(document: Document, chunk: Chunk) -> dict:
         "title": document.title,
         "url": document.url,
         "kind": document.kind,
+        "source_layer": document.source_layer,
+        "knowledge_type": document.knowledge_type or "",
+        "dataset_sha256": document.dataset_sha256 or "",
         "language": document.language or "",
         "sha256": document.sha256 or "",
+        "content_sha256": document.content_sha256 or "",
         "product_category": document.product_category or "",
+        "product_ids": ",".join(sorted(document.product_ids or [])),
         "product_numbers": ",".join(sorted(document.product_numbers or [])),
         "visibility": document.visibility,
     }
@@ -124,6 +130,8 @@ def _row_url(metadata: dict) -> str:
     """与 knowledge.py 保持一致的可定位链接。"""
     if metadata.get("kind") == "competition_qa":
         return f"{metadata['url']}#row={metadata.get('page')}"
+    if metadata.get("kind") == "official_article":
+        return str(metadata["url"])
     return f"{metadata['url']}#page={metadata.get('page')}"
 
 
@@ -164,18 +172,49 @@ def upsert_document(db: Session, document_id: str, role: CollectionRole = "publi
     return len(chunks)
 
 
-def sync_all(db: Session) -> dict:
+def sync_all() -> dict:
     """全量重建 published 集合：清空后按 PG 重写，并同步清理 candidate/archive 孤儿。
 
     换嵌入模型或数据集版本变更后执行；旧的 512 维等异构向量会被整体替换。
+    数据库快照先物化并关闭会话，避免 GPU 编码期间持有长事务。
     """
+    with SessionLocal() as db:
+        document_ids = sorted(
+            db.scalars(select(Document.id).where(Document.visibility == "public"))
+        )
+        rows = [
+            {
+                "id": chunk.id,
+                "content": chunk.content,
+                "metadata": _to_metadata(document, chunk),
+            }
+            for chunk, document in db.execute(
+                select(Chunk, Document)
+                .join(Document)
+                .where(Document.visibility == "public")
+                .order_by(Chunk.id)
+            )
+        ]
+
+    encoded_batches = []
+    for offset in range(0, len(rows), VECTOR_SYNC_WRITE_BATCH):
+        batch = rows[offset : offset + VECTOR_SYNC_WRITE_BATCH]
+        encoded_batches.append(
+            {
+                "ids": [item["id"] for item in batch],
+                "embeddings": _encode([item["content"] for item in batch]),
+                "documents": [item["content"] for item in batch],
+                "metadatas": [item["metadata"] for item in batch],
+            }
+        )
+
     clear("published")
-    document_ids = sorted(db.scalars(select(Document.id)))
-    total = 0
-    for document_id in document_ids:
-        total += upsert_document(db, document_id, role="published")
+    collection = get_collection("published")
+    for batch in encoded_batches:
+        collection.upsert(**batch)
 
     stale_removed = 0
+    document_id_set = set(document_ids)
     for role in ("candidate", "archive"):
         collection = get_collection(role)  # type: ignore[arg-type]
         if collection.count() == 0:
@@ -184,12 +223,18 @@ def sync_all(db: Session) -> dict:
         stale = {
             chunk_id
             for chunk_id, metadata in zip(stored["ids"], stored["metadatas"], strict=True)
-            if metadata.get("document_id") not in set(document_ids)
+            if metadata.get("document_id") not in document_id_set
         }
         if stale:
             collection.delete(ids=list(stale))
             stale_removed += len(stale)
-    return {"documents": len(document_ids), "chunks_indexed": total, "stale_removed": stale_removed}
+    return {
+        "documents": len(document_ids),
+        "chunks_indexed": len(rows),
+        "write_batches": (len(rows) + VECTOR_SYNC_WRITE_BATCH - 1)
+        // VECTOR_SYNC_WRITE_BATCH,
+        "stale_removed": stale_removed,
+    }
 
 
 # ---------------- 删 ----------------
@@ -221,13 +266,14 @@ def query(text: str, limit: int = 5, product: str = "", category: str = "") -> l
     """
     requested = resolve_product_numbers(product)
     category_key = category.strip().casefold()
-    n_results = limit * 3 if (requested or category_key) else limit
+    n_results = limit * 6
     result = get_collection("published").query(
         query_embeddings=_encode([text]),
         n_results=max(n_results, 1),
         include=["metadatas", "documents", "distances"],
     )
     rows = []
+    seen_documents: set[str] = set()
     for chunk_id, metadata, content, distance in zip(
         result["ids"][0],
         result["metadatas"][0],
@@ -241,16 +287,30 @@ def query(text: str, limit: int = 5, product: str = "", category: str = "") -> l
             continue
         if category_key and stored_category and stored_category != category_key:
             continue
+        document_id = str(metadata["document_id"])
+        if document_id in seen_documents:
+            continue
+        seen_documents.add(document_id)
         rows.append(
             {
                 "id": chunk_id,
-                "document_id": metadata["document_id"],
+                "document_id": document_id,
                 "title": metadata.get("title", ""),
+                "kind": metadata.get("kind", ""),
+                "source_layer": metadata.get("source_layer", ""),
+                "knowledge_type": metadata.get("knowledge_type", ""),
+                "dataset_sha256": metadata.get("dataset_sha256", ""),
                 "url": _row_url(metadata),
                 "page": metadata.get("page"),
                 "content": content,
                 "sha256": metadata.get("sha256", ""),
+                "content_sha256": metadata.get("content_sha256", ""),
                 "product_category": metadata.get("product_category", ""),
+                "product_ids": [
+                    value
+                    for value in metadata.get("product_ids", "").split(",")
+                    if value
+                ],
                 "product_numbers": sorted(stored_products),
                 "score": round(1.0 - distance, 4),
             }

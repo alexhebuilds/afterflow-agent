@@ -26,6 +26,20 @@ RETRIEVAL_INDEX_VERSION = "published-content.local-hybrid.v1"
 RETRIEVAL_MODE = "bm25+local_feature_hashing+rrf+deterministic_rerank"
 VECTOR_KIND = "local_feature_hashing_not_learned_embedding"
 SUPPORT_THRESHOLD_BPS = 1200
+SOURCE_LAYER_PRIORITY = {
+    "official": 0,
+    "reviewed": 1,
+    "legacy": 2,
+    "competition": 3,
+}
+
+
+def citation_url(document: Document, page: int | None) -> str:
+    if document.kind == "competition_qa":
+        return f"{document.url}#row={page}"
+    if document.kind == "official_article":
+        return document.url
+    return f"{document.url}#page={page}"
 
 
 def product_numbers(value: str) -> set[str]:
@@ -58,13 +72,17 @@ def retrieve_with_diagnostics(
             "document_id": d.id,
             "title": d.title,
             "kind": d.kind,
-            "url": (
-                f"{d.url}#row={c.page}" if d.kind == "competition_qa" else f"{d.url}#page={c.page}"
-            ),
+            "source_layer": d.source_layer,
+            "knowledge_type": d.knowledge_type,
+            "dataset_sha256": d.dataset_sha256,
+            "url": citation_url(d, c.page),
             "page": c.page,
             "content": c.content,
             "sha256": d.sha256,
+            "content_sha256": d.content_sha256,
+            "product_ids": d.product_ids,
             "product_numbers": d.product_numbers,
+            "_dedupe_key": f"document:{d.id}",
         }
         for c, d in db.execute(
             select(Chunk, Document).join(Document).where(Document.visibility == "public")
@@ -91,11 +109,17 @@ def retrieve_with_diagnostics(
                     "document_id": source.id,
                     "title": k.title,
                     "kind": source.kind,
+                    "source_layer": "reviewed",
+                    "knowledge_type": source.knowledge_type,
+                    "dataset_sha256": source.dataset_sha256,
                     "url": source.url,
                     "page": None,
                     "content": f"适用条件：{k.conditions}\n{k.answer}",
                     "sha256": source.sha256,
+                    "content_sha256": source.content_sha256,
+                    "product_ids": source.product_ids,
                     "product_numbers": source.product_numbers,
+                    "_dedupe_key": f"knowledge:{k.id}",
                 }
             )
     if not rows:
@@ -108,6 +132,7 @@ def retrieve_with_diagnostics(
             "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
             "candidate_count": 0,
             "rejected_unsupported": 0,
+            "deduplicated_candidates": 0,
         }
     by_id = {row["id"]: row for row in rows}
     scored = []
@@ -142,12 +167,30 @@ def retrieve_with_diagnostics(
                 "supported" if support_bps >= SUPPORT_THRESHOLD_BPS else "insufficient"
             ),
         }
-        scored.append((rerank_score, source_id, enriched))
-    ranked = [row for _, _, row in sorted(scored, key=lambda item: (-item[0], item[1]))]
-    supported_candidates = [
+        layer_priority = SOURCE_LAYER_PRIORITY.get(row["source_layer"], 99)
+        scored.append((rerank_score, layer_priority, source_id, enriched))
+    ranked = [
+        row
+        for _, _, _, row in sorted(
+            scored,
+            key=lambda item: (-item[0], item[1], item[2]),
+        )
+    ]
+    supported_before_deduplication = [
         row for row in ranked if row["support_bps"] >= SUPPORT_THRESHOLD_BPS
     ]
-    supported = supported_candidates[:limit]
+    supported_candidates = []
+    seen_documents: set[str] = set()
+    for row in supported_before_deduplication:
+        dedupe_key = str(row["_dedupe_key"])
+        if dedupe_key in seen_documents:
+            continue
+        seen_documents.add(dedupe_key)
+        supported_candidates.append(row)
+    supported = [
+        {key: value for key, value in row.items() if key != "_dedupe_key"}
+        for row in supported_candidates[:limit]
+    ]
     return {
         "found": bool(supported),
         "sources": supported,
@@ -156,7 +199,10 @@ def retrieve_with_diagnostics(
         "index_version": RETRIEVAL_INDEX_VERSION,
         "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
         "candidate_count": len(ranked),
-        "rejected_unsupported": len(ranked) - len(supported_candidates),
+        "rejected_unsupported": len(ranked) - len(supported_before_deduplication),
+        "deduplicated_candidates": (
+            len(supported_before_deduplication) - len(supported_candidates)
+        ),
     }
 
 
@@ -192,11 +238,23 @@ def document_dto(db: Session, doc: Document) -> dict:
         "title": doc.title,
         "url": doc.url,
         "kind": doc.kind,
+        "source_layer": doc.source_layer,
+        "source_record_id": doc.source_record_id,
         "language": doc.language,
         "indexed": bool(indexed),
         "sha256": doc.sha256,
+        "content_sha256": doc.content_sha256,
+        "dataset_sha256": doc.dataset_sha256,
+        "knowledge_type": doc.knowledge_type,
+        "product_ids": doc.product_ids,
         "product_numbers": doc.product_numbers,
         "visibility": doc.visibility,
+        "source_published_at": (
+            doc.source_published_at.isoformat() if doc.source_published_at else None
+        ),
+        "source_fetched_at": (
+            doc.source_fetched_at.isoformat() if doc.source_fetched_at else None
+        ),
     }
 
 

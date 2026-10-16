@@ -23,6 +23,13 @@ from app.db import (
     SandboxOrder,
     SandboxOrderLine,
 )
+from app.official_knowledge import (
+    COMPETITION_LAYER,
+    DUPLICATE_VISIBILITY,
+    OFFICIAL_LAYER,
+    PUBLIC_VISIBILITY,
+    content_fingerprint,
+)
 
 EXPECTED_FILES = {
     "tickets.jsonl",
@@ -194,6 +201,15 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
     expected = manifest["counts"]
     order_line_count = sum(len(order.get("line_items", [])) for order in orders)
     runtime_knowledge = [item for item in knowledge if item.get("runtime_eligible") is True]
+    official_hashes = set(
+        db.scalars(
+            select(Document.content_sha256).where(
+                Document.source_layer == OFFICIAL_LAYER,
+                Document.visibility == PUBLIC_VISIBILITY,
+                Document.content_sha256 != "",
+            )
+        )
+    )
     if (
         len(orders) != expected.get("orders")
         or order_line_count != expected.get("order_lines")
@@ -323,20 +339,31 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
 
     chunks = []
     error_codes: dict[str, dict[str, Any]] = {}
+    duplicate_knowledge = 0
     for item in runtime_knowledge:
         document_id = item["knowledge_id"]
         sheet = quote(item["source_sheet"], safe="")
+        fingerprint = content_fingerprint(item["title"], item["content"])
+        visibility = (
+            DUPLICATE_VISIBILITY if fingerprint in official_hashes else PUBLIC_VISIBILITY
+        )
+        duplicate_knowledge += int(visibility == DUPLICATE_VISIBILITY)
         db.add(
             Document(
                 id=document_id,
                 title=item["title"],
                 url=f"competition://{source_sha}/{sheet}",
                 kind="competition_qa",
+                source_layer=COMPETITION_LAYER,
+                source_record_id=document_id,
                 language="en",
                 sha256=source_sha,
+                content_sha256=fingerprint,
+                knowledge_type="qa",
+                product_ids=[],
                 product_numbers=item["product_numbers"],
                 product_category=category_from_path(item["category_path"]),
-                visibility="public",
+                visibility=visibility,
                 source_row=item["source_row"],
                 dataset_sha256=source_sha,
             )
@@ -417,6 +444,7 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
         "dealers": len(dealers),
         "knowledge_indexed": len(runtime_knowledge),
         "knowledge_excluded": len(knowledge) - len(runtime_knowledge),
+        "knowledge_duplicate_shadowed": duplicate_knowledge,
         "query_examples_indexed": len(query_examples),
         "query_index_version": next(iter(query_index_versions)),
         "error_codes_indexed": len(error_codes),
