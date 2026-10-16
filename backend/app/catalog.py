@@ -136,11 +136,61 @@ def resource_dto(resource: dict[str, Any]) -> dict[str, Any]:
         "url": resource.get("source_url"),
         "kind": "manual" if resource_type == "download" else resource_type,
         "language": resource.get("manual_language") or resource.get("language") or "",
-        "indexed": resource_type == "article",
+        "indexed": False,
         "sha256": "",
         "product_numbers": [],
         "visibility": "public",
     }
+
+
+def search_catalog_resources(
+    query: str,
+    kind: str = "",
+    limit: int = 200,
+) -> list[dict[str, Any]]:
+    normalized_query = unicodedata.normalize("NFKC", query).strip().casefold()
+    normalized_kind = unicodedata.normalize("NFKC", kind).strip().casefold()
+    linked_resource_ids: set[str] = set()
+    if normalized_query:
+        for product in product_profiles():
+            categories = product.get("category_path") or []
+            product_text = " ".join(
+                str(value or "")
+                for value in (
+                    product.get("product_name"),
+                    product.get("model_number"),
+                    product.get("brand"),
+                    *categories,
+                )
+            ).casefold()
+            if normalized_query not in product_text:
+                continue
+            resource_ids = product.get("support_resource_ids") or {}
+            linked_resource_ids.update(
+                str(resource_id)
+                for resource_type in ("downloads", "articles", "videos")
+                for resource_id in resource_ids.get(resource_type, [])
+            )
+
+    ranked = []
+    for resource_id, resource in product_resources().items():
+        dto = resource_dto(resource)
+        if normalized_kind and dto["kind"].casefold() != normalized_kind:
+            continue
+        title_match = normalized_query in str(dto["title"]).casefold()
+        if normalized_query and not title_match and resource_id not in linked_resource_ids:
+            continue
+        view_count = resource.get("view_count")
+        ranked.append(
+            (
+                0 if title_match else 1,
+                -(view_count if isinstance(view_count, int) else 0),
+                str(dto["title"]).casefold(),
+                dto,
+            )
+        )
+    ranked.sort(key=lambda item: item[:3])
+    return [item[3] for item in ranked[:limit]]
 
 
 def search_products(query: str, category: str, offset: int, limit: int) -> dict[str, Any]:

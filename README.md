@@ -147,10 +147,11 @@ Agent 每轮持续执行：
 数据支持断点续跑、离线重建和 SHA-256 完整性校验。官网未公开的序列号位置、包装清单、
 配件兼容关系和逐型号质保规则保持缺失，不进行推测填充。
 
-`articles.ndjson` 中 3,704 篇非空正文通过 `make import-official-knowledge` 校验后写入
-`documents/chunks`，按官网产品 ID/PN、知识类型、发布时间、来源页 SHA 和快照 SHA
-追踪。官网正文为 `official` 权威层，赛事 Q&A 为 `competition` 补充层；完全重复内容
-仅保留官网版本参与回答检索，旧官网来源版本保留为 `archived`。
+比赛主链只用 872 条可见赛事 Q&A 作为客服回答知识。`product_profiles.json`、
+`resources.json` 和 `product_images/` 继续独立服务产品识别、产品详情、图片及官方
+资料链接，不因正文未进入 RAG 而下线。`articles.ndjson` 中 3,704 篇非空正文保留为
+冻结快照；`make import-official-knowledge` 仅用于后续离线评测或受控扩展，不是比赛
+默认初始化步骤。
 
 - [数据说明](data/reference/eufy_service/full_catalog/README.md)
 - [覆盖报告](data/reference/eufy_service/full_catalog/coverage_report.md)
@@ -189,8 +190,6 @@ make migrate
 make ingest
 # 资料包存在时，可选：标准化并导入只读比赛沙箱
 make import-competition-data
-# 校验并导入官网正文，同时重建 published 向量索引
-make import-official-knowledge
 ```
 
 分别启动：

@@ -26,14 +26,17 @@ make import-competition-data
 
 第一条命令校验 Excel、还原订单合并单元格并生成带 SHA 的私有 JSONL；第二条命令迁移数据库后导入 872 条买家可见 Q&A、由同批标题派生的 872 条 `query_examples`、1,042 条 PN 桥、16 个虚拟订单和 329 个经销商。3 条 `Consumer Invisible` 知识、63 条历史客诉和 10 个附件不会进入运行库。问题理解辅助只在产品已解析后检索同 PN Top-K，不包含答案正文或业务 Action。字段与边界见[赛事数据接入与系统适配](../docs/专项设计与开发指南/05-知识与数据/赛事数据接入与系统适配.md)。
 
-官网公开正文通过冻结快照导入：
+比赛默认客服 RAG 到此为止，只使用上述 872 条可见赛事 Q&A。产品详情仍直接读取
+官网产品档案、图片和资料目录，文章与手册链接可展示，但不会因此标记为已索引正文。
+
+官网公开正文导入是后续离线评测或受控扩展能力，不属于比赛默认初始化：
 
 ```bash
 make test-eufy-data
 make import-official-knowledge
 ```
 
-第二条命令再次校验 `articles.ndjson`、`product_profiles.json`、manifest 及
+第二条命令会再次校验 `articles.ndjson`、`product_profiles.json`、manifest 及
 `SHA256SUMS`，把 3,704 篇非空正文按产品 ID/PN、知识类型、发布时间和来源 SHA
 写入 `documents/chunks`，并重建 published 向量索引。文档 ID 包含官网
 `resource_id + source_sha256`；来源更新后旧版本转为 `archived`。官网内部及官网与

@@ -472,10 +472,10 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
                     ],
                     "support_resource_ids": {
                         "downloads": ["official-download"],
-                        "articles": [],
+                        "articles": ["official-article"],
                         "videos": [],
                     },
-                    "support_counts": {"downloads": 1, "articles": 0, "videos": 0},
+                    "support_counts": {"downloads": 1, "articles": 1, "videos": 0},
                     "field_availability": {"images": "published"},
                 },
                 {
@@ -497,6 +497,13 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
                     "title": "Official Test Manual",
                     "source_url": "https://service.eufy.com/manual.pdf",
                     "product_ids": ["official-product-id"],
+                },
+                {
+                    "resource_id": "official-article",
+                    "resource_type": "article",
+                    "title": "Official Test Article",
+                    "source_url": "https://service.eufy.com/article-description/test",
+                    "product_ids": ["official-product-id"],
                 }
             ]
         ),
@@ -515,6 +522,18 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
     detail = client.get("/api/products/t9999").json()
     assert detail["product_name"] == "Official Test Camera"
     assert detail["resources"][0]["title"] == "Official Test Manual"
+    assert detail["resources"][1]["title"] == "Official Test Article"
+    assert detail["resources"][1]["indexed"] is False
+    resource_search = client.get("/api/resources?q=T9999").json()
+    assert {item["title"] for item in resource_search["resources"]} == {
+        "Official Test Manual",
+        "Official Test Article",
+    }
+    assert all(item["indexed"] is False for item in resource_search["resources"])
+    article_search = client.get("/api/resources?q=Official&kind=article").json()
+    assert [item["title"] for item in article_search["resources"]] == [
+        "Official Test Article"
+    ]
     assert client.get("/api/products/not-a-product").status_code == 404
 
     first = client.get("/api/products/T9999/image")
