@@ -148,6 +148,7 @@ class ServiceView(ServiceSummaryView):
     run: RunView | None
     action_card: ActionCard | None
     emotion_tone: str = "neutral"
+    digital_human_state: Literal["idle", "comforting"] = "idle"
     cases: list[CaseView]
     case_status: str
     approval_status: str

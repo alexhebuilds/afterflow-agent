@@ -5,9 +5,11 @@ from uuid import uuid4
 
 from sqlalchemy import (
     JSON,
+    Boolean,
     CheckConstraint,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -82,6 +84,7 @@ class Message(Base):
     content: Mapped[str] = mapped_column(Text)
     citations: Mapped[list] = mapped_column(JSON, default=list)
     attachment_refs: Mapped[list] = mapped_column(JSON, default=list)
+    input_context: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
@@ -166,6 +169,63 @@ class Chunk(Base):
     document_id: Mapped[str] = mapped_column(ForeignKey("documents.id"), index=True)
     page: Mapped[int] = mapped_column(Integer)
     content: Mapped[str] = mapped_column(Text)
+
+
+class QueryExample(Base):
+    __tablename__ = "query_examples"
+    __table_args__ = (
+        CheckConstraint(
+            "route_hint IN ('usage', 'troubleshoot', 'other')",
+            name="ck_query_examples_route_hint",
+        ),
+        CheckConstraint(
+            "visibility = 'public'",
+            name="ck_query_examples_public",
+        ),
+        CheckConstraint(
+            "usage_scope = 'understanding_support'",
+            name="ck_query_examples_usage_scope",
+        ),
+        Index(
+            "ix_query_examples_dataset_active_route",
+            "dataset_sha256",
+            "active",
+            "route_hint",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(100), primary_key=True)
+    source_knowledge_id: Mapped[str] = mapped_column(
+        ForeignKey("documents.id"),
+        unique=True,
+    )
+    query_text: Mapped[str] = mapped_column(Text)
+    domain: Mapped[str] = mapped_column(String(40))
+    route_hint: Mapped[str] = mapped_column(String(20))
+    hint_method: Mapped[str] = mapped_column(String(40))
+    hint_version: Mapped[str] = mapped_column(String(80))
+    visibility: Mapped[str] = mapped_column(String(30), default="public")
+    source_sha256: Mapped[str] = mapped_column(String(64))
+    dataset_sha256: Mapped[str] = mapped_column(String(64))
+    query_index_version: Mapped[str] = mapped_column(String(100))
+    usage_scope: Mapped[str] = mapped_column(String(40))
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    source_row: Mapped[int] = mapped_column(Integer)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class QueryExampleProduct(Base):
+    __tablename__ = "query_example_products"
+
+    query_example_id: Mapped[str] = mapped_column(
+        ForeignKey("query_examples.id", ondelete="CASCADE"),
+        primary_key=True,
+    )
+    product_number: Mapped[str] = mapped_column(
+        String(80),
+        primary_key=True,
+        index=True,
+    )
 
 
 class Knowledge(Base):
@@ -305,9 +365,7 @@ class NodeExecution(Base):
 class ToolRun(Base):
     __tablename__ = "tool_runs"
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
-    attempt_id: Mapped[str | None] = mapped_column(
-        ForeignKey("agent_run_attempts.id"), index=True
-    )
+    attempt_id: Mapped[str | None] = mapped_column(ForeignKey("agent_run_attempts.id"), index=True)
     delegation_id: Mapped[str | None] = mapped_column(
         ForeignKey("agent_delegations.id"), index=True
     )
@@ -418,9 +476,7 @@ class SOP(Base):
 
 class RulePackage(Base):
     __tablename__ = "rule_packages"
-    __table_args__ = (
-        UniqueConstraint("name", "version", name="uq_rule_package_name_version"),
-    )
+    __table_args__ = (UniqueConstraint("name", "version", name="uq_rule_package_name_version"),)
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     name: Mapped[str] = mapped_column(String(100))
     version: Mapped[str] = mapped_column(String(40))

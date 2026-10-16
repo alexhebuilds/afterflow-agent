@@ -2274,6 +2274,11 @@
           "title": "Status",
           "type": "string"
         },
+        "found": {
+          "default": false,
+          "title": "Found",
+          "type": "boolean"
+        },
         "product": {
           "title": "Product",
           "type": "string"
@@ -4631,6 +4636,15 @@
         "emotion_tone": {
           "default": "neutral",
           "title": "Emotion Tone",
+          "type": "string"
+        },
+        "digital_human_state": {
+          "default": "idle",
+          "enum": [
+            "idle",
+            "comforting"
+          ],
+          "title": "Digital Human State",
           "type": "string"
         },
         "cases": {

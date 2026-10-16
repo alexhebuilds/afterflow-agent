@@ -890,6 +890,138 @@ paths:
           type: string
           minLength: 8
           maxLength: 100
+  /api/v1/content-images/generations:
+    post:
+      summary: Create Content Image
+      operationId: create_content_image_api_v1_content_images_generations_post
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContentImageInput'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentImageView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+  /api/v1/content-images/{content_id}:
+    get:
+      summary: Read Content Image
+      operationId: read_content_image_api_v1_content_images__content_id__get
+      parameters:
+      - name: content_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Content Id
+      responses:
+        '200':
+          description: Successful Response
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/actions:
     post:
       summary: Service Action
@@ -4209,6 +4341,88 @@ components:
       - proposal_id
       - proposal_hash
       title: ConfirmationChallenge
+    ContentImageInput:
+      properties:
+        prompt:
+          type: string
+          maxLength: 2000
+          minLength: 5
+          title: Prompt
+        purpose:
+          type: string
+          enum:
+          - help_document
+          - demo_asset
+          - promotional_visual
+          title: Purpose
+        size:
+          type: string
+          enum:
+          - 1K
+          - 2K
+          title: Size
+          default: 2K
+        input_image:
+          anyOf:
+          - type: string
+            maxLength: 14000000
+          - type: 'null'
+          title: Input Image
+      additionalProperties: false
+      type: object
+      required:
+      - prompt
+      - purpose
+      title: ContentImageInput
+    ContentImageView:
+      properties:
+        content_id:
+          type: string
+          pattern: ^[0-9a-f]{64}$
+          title: Content Id
+        url:
+          type: string
+          title: Url
+        mime:
+          type: string
+          enum:
+          - image/jpeg
+          - image/png
+          - image/webp
+          title: Mime
+        purpose:
+          type: string
+          enum:
+          - help_document
+          - demo_asset
+          - promotional_visual
+          title: Purpose
+        classification:
+          type: string
+          const: non_evidence
+          title: Classification
+        evidence_eligible:
+          type: boolean
+          const: false
+          title: Evidence Eligible
+        decision_eligible:
+          type: boolean
+          const: false
+          title: Decision Eligible
+        model:
+          type: string
+          title: Model
+      type: object
+      required:
+      - content_id
+      - url
+      - mime
+      - purpose
+      - classification
+      - evidence_eligible
+      - decision_eligible
+      - model
+      title: ContentImageView
     Credentials:
       properties:
         email:
@@ -4497,6 +4711,10 @@ components:
           type: boolean
           title: Defer Analysis
           default: false
+        voice_context:
+          anyOf:
+          - $ref: '#/components/schemas/VoiceAcousticContext'
+          - type: 'null'
       additionalProperties: false
       type: object
       required:
@@ -5049,6 +5267,10 @@ components:
           type: array
           maxItems: 8
           title: Attachment Refs
+        voice_context:
+          anyOf:
+          - $ref: '#/components/schemas/VoiceAcousticContext'
+          - type: 'null'
       additionalProperties: false
       type: object
       required:
@@ -5194,6 +5416,13 @@ components:
           type: string
           title: Emotion Tone
           default: neutral
+        digital_human_state:
+          type: string
+          enum:
+          - idle
+          - comforting
+          title: Digital Human State
+          default: idle
         cases:
           items:
             $ref: '#/components/schemas/CaseView'
@@ -5393,12 +5622,100 @@ components:
           type: string
           const: ready
           title: Status
+        voice_acoustic:
+          $ref: '#/components/schemas/VoiceAcousticContext'
       type: object
       required:
       - draft_id
       - text
       - status
+      - voice_acoustic
       title: TranscriptionView
+    VoiceAcousticContext:
+      properties:
+        schema_version:
+          type: string
+          const: voice-acoustic.v1
+          title: Schema Version
+        quality:
+          type: string
+          enum:
+          - good
+          - limited
+          - unavailable
+          title: Quality
+        source:
+          type: string
+          const: server_audio_aggregate
+          title: Source
+        duration_ms:
+          anyOf:
+          - type: integer
+            maximum: 120000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Duration Ms
+        mean_rms_bps:
+          anyOf:
+          - type: integer
+            maximum: 10000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Mean Rms Bps
+        peak_bps:
+          anyOf:
+          - type: integer
+            maximum: 10000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Peak Bps
+        silence_ratio_bps:
+          anyOf:
+          - type: integer
+            maximum: 10000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Silence Ratio Bps
+        speech_rate_cps_bps:
+          anyOf:
+          - type: integer
+            maximum: 50000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Speech Rate Cps Bps
+        pitch_median_hz:
+          anyOf:
+          - type: number
+            maximum: 600.0
+            minimum: 40.0
+          - type: 'null'
+          title: Pitch Median Hz
+        pitch_variation_bps:
+          anyOf:
+          - type: integer
+            maximum: 20000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Pitch Variation Bps
+        arousal_bps:
+          anyOf:
+          - type: integer
+            maximum: 10000.0
+            minimum: 0.0
+          - type: 'null'
+          title: Arousal Bps
+        decision_eligible:
+          type: boolean
+          const: false
+          title: Decision Eligible
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - schema_version
+      - quality
+      - source
+      title: VoiceAcousticContext
   securitySchemes:
     sessionCookie:
       type: apiKey

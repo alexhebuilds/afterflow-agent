@@ -1,15 +1,14 @@
 """Real lexical retrieval over ingested text; metadata-only links are never evidence."""
 
-import hashlib
-import math
 import re
 import unicodedata
-from collections import Counter
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import Chunk, Document, Knowledge
+from app.local_retrieval import rank_local_hybrid
+from app.local_retrieval import tokens as tokens
 
 PRODUCT_ALIASES = (
     ("breast pump s1 pro", {"T8D04"}),
@@ -27,16 +26,7 @@ PRODUCT_ALIASES = (
 RETRIEVAL_INDEX_VERSION = "published-content.local-hybrid.v1"
 RETRIEVAL_MODE = "bm25+local_feature_hashing+rrf+deterministic_rerank"
 VECTOR_KIND = "local_feature_hashing_not_learned_embedding"
-RRF_K = 60
 SUPPORT_THRESHOLD_BPS = 1200
-
-
-def tokens(value: str) -> list[str]:
-    value = unicodedata.normalize("NFKC", value).lower()
-    words = re.findall(r"[a-z0-9]+", value)
-    for run in re.findall(r"[\u4e00-\u9fff]+", value):
-        words.extend(run[i : i + 2] for i in range(max(1, len(run) - 1)))
-    return words
 
 
 def product_numbers(value: str) -> set[str]:
@@ -54,25 +44,6 @@ def product_numbers(value: str) -> set[str]:
         if alias in normalized:
             return numbers
     return set()
-
-
-def _hashing_vector(value: str, dimensions: int = 256) -> Counter:
-    vector = Counter()
-    for term in tokens(value):
-        digest = hashlib.blake2b(term.encode(), digest_size=8).digest()
-        feature = int.from_bytes(digest, "big") % dimensions
-        vector[feature] += 1.0
-    return vector
-
-
-def _cosine(left: Counter, right: Counter) -> float:
-    if not left or not right:
-        return 0.0
-    numerator = sum(value * right.get(key, 0.0) for key, value in left.items())
-    denominator = math.sqrt(sum(value * value for value in left.values())) * math.sqrt(
-        sum(value * value for value in right.values())
-    )
-    return numerator / denominator if denominator else 0.0
 
 
 def retrieve_with_diagnostics(
@@ -127,6 +98,7 @@ def retrieve_with_diagnostics(
             )
     if not rows:
         return {
+            "found": False,
             "sources": [],
             "retrieval_mode": RETRIEVAL_MODE,
             "vector_kind": VECTOR_KIND,
@@ -135,96 +107,54 @@ def retrieve_with_diagnostics(
             "candidate_count": 0,
             "rejected_unsupported": 0,
         }
-    terms = set(tokens(query))
-    counts = [Counter(tokens(r["content"])) for r in rows]
-    average = max(1.0, sum(sum(c.values()) for c in counts) / len(counts))
-    frequencies = {t: sum(t in c for c in counts) for t in terms}
-    bm25_scores = {}
-    for row, count in zip(rows, counts, strict=True):
-        score = 0.0
-        for term in terms:
-            tf = count[term]
-            if tf:
-                idf = math.log(
-                    1 + (len(rows) - frequencies[term] + 0.5) / (frequencies[term] + 0.5)
-                )
-                score += idf * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * sum(count.values()) / average))
-        if score > 0:
-            bm25_scores[row["id"]] = score
-    query_vector = _hashing_vector(query)
-    vector_scores = {
-        row["id"]: _cosine(query_vector, _hashing_vector(row["content"]))
-        for row in rows
-    }
-    bm25_rank = {
-        source_id: index
-        for index, (source_id, _) in enumerate(
-            sorted(bm25_scores.items(), key=lambda item: (-item[1], item[0])),
-            start=1,
-        )
-    }
-    vector_rank = {
-        source_id: index
-        for index, (source_id, score) in enumerate(
-            sorted(vector_scores.items(), key=lambda item: (-item[1], item[0])),
-            start=1,
-        )
-        if score > 0
-    }
     by_id = {row["id"]: row for row in rows}
-    candidates = set(bm25_rank) | set(vector_rank)
     scored = []
-    for source_id in candidates:
+    ranked_scores = rank_local_hybrid(query, rows)
+    for score in ranked_scores:
+        source_id = score["id"]
         row = by_id[source_id]
-        rrf_score = sum(
-            1 / (RRF_K + rank)
-            for rank in (bm25_rank.get(source_id), vector_rank.get(source_id))
-            if rank is not None
-        )
-        row_terms = set(tokens(row["content"]))
-        coverage = len(terms.intersection(row_terms)) / max(1, len(terms))
-        cosine = vector_scores.get(source_id, 0.0)
+        coverage = score["coverage"]
+        cosine = score["vector_cosine"]
         product_match = (
             not requested_products
             or not row["product_numbers"]
             or bool(requested_products.intersection(row["product_numbers"]))
         )
-        support_bps = int(
-            min(1.0, 0.65 * coverage + 0.35 * cosine) * 10000
-        ) if product_match else 0
-        rerank_score = rrf_score + 0.20 * coverage + 0.15 * cosine
+        support_bps = int(min(1.0, 0.65 * coverage + 0.35 * cosine) * 10000) if product_match else 0
+        rerank_score = score["rerank_score"]
         enriched = {
             **row,
             "retrieval": {
                 "mode": RETRIEVAL_MODE,
                 "vector_kind": VECTOR_KIND,
                 "index_version": RETRIEVAL_INDEX_VERSION,
-                "bm25_score": round(bm25_scores.get(source_id, 0.0), 8),
+                "bm25_score": round(score["bm25_score"], 8),
                 "vector_cosine": round(cosine, 8),
-                "rrf_score": round(rrf_score, 8),
+                "rrf_score": round(score["rrf_score"], 8),
                 "rerank_score": round(rerank_score, 8),
             },
             "support_bps": support_bps,
+            "confidence": support_bps / 10000,
+            "score_kind": "rank_score",
             "support_status": (
                 "supported" if support_bps >= SUPPORT_THRESHOLD_BPS else "insufficient"
             ),
         }
         scored.append((rerank_score, source_id, enriched))
-    ranked = [
-        row
-        for _, _, row in sorted(scored, key=lambda item: (-item[0], item[1]))
-    ]
-    supported = [
+    ranked = [row for _, _, row in sorted(scored, key=lambda item: (-item[0], item[1]))]
+    supported_candidates = [
         row for row in ranked if row["support_bps"] >= SUPPORT_THRESHOLD_BPS
-    ][:limit]
+    ]
+    supported = supported_candidates[:limit]
     return {
+        "found": bool(supported),
         "sources": supported,
         "retrieval_mode": RETRIEVAL_MODE,
         "vector_kind": VECTOR_KIND,
         "index_version": RETRIEVAL_INDEX_VERSION,
         "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
         "candidate_count": len(ranked),
-        "rejected_unsupported": len(ranked) - len(supported),
+        "rejected_unsupported": len(ranked) - len(supported_candidates),
     }
 
 

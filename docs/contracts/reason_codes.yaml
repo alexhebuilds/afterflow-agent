@@ -7,7 +7,31 @@ codes:
 - code: ACTION_DISABLED_BY_POLICY
   audience: staff
   deprecated: false
+- code: ANTHROPIC_VIDEO_DIRECT_UNSUPPORTED
+  audience: staff
+  deprecated: false
+- code: ASR_AUDIO_INVALID
+  audience: staff
+  deprecated: false
+- code: ASR_AUDIO_READ_FAILED
+  audience: staff
+  deprecated: false
+- code: ASR_EMPTY_RESULT
+  audience: staff
+  deprecated: false
+- code: ASR_FORMAT_UNSUPPORTED
+  audience: staff
+  deprecated: false
+- code: ASR_NOT_CONFIGURED
+  audience: staff
+  deprecated: false
+- code: ASR_PROVIDER_UNAVAILABLE
+  audience: staff
+  deprecated: false
 - code: AUTH_REQUIRED
+  audience: staff
+  deprecated: false
+- code: BUDGET_EXCEEDED
   audience: staff
   deprecated: false
 - code: CASE_COMPLETION_UNVERIFIED
@@ -70,6 +94,27 @@ codes:
 - code: GATE_REJECTED
   audience: staff
   deprecated: false
+- code: IMAGE_GENERATION_NOT_CONFIGURED
+  audience: staff
+  deprecated: false
+- code: IMAGE_INPUT_INVALID
+  audience: staff
+  deprecated: false
+- code: IMAGE_INVALID
+  audience: staff
+  deprecated: false
+- code: IMAGE_PROVIDER_INVALID_RESPONSE
+  audience: staff
+  deprecated: false
+- code: IMAGE_PROVIDER_RESULT_TOO_LARGE
+  audience: staff
+  deprecated: false
+- code: IMAGE_PROVIDER_UNAVAILABLE
+  audience: staff
+  deprecated: false
+- code: IMAGE_TOO_LARGE
+  audience: staff
+  deprecated: false
 - code: INTEGRATION_NOT_CONFIGURED
   audience: staff
   deprecated: false
@@ -91,7 +136,22 @@ codes:
 - code: MANIFEST_IDENTIFICATION_ONLY
   audience: staff
   deprecated: false
+- code: MEDIA_FILE_MISSING
+  audience: staff
+  deprecated: false
+- code: MEDIA_IO_ERROR
+  audience: staff
+  deprecated: false
 - code: MISSING_
+  audience: staff
+  deprecated: false
+- code: 'MODEL_CAPABILITY_UNSUPPORTED:'
+  audience: staff
+  deprecated: false
+- code: 'MODEL_PROTOCOL_UNSUPPORTED:'
+  audience: staff
+  deprecated: false
+- code: 'MODEL_ROLE_UNCONFIGURED:'
   audience: staff
   deprecated: false
 - code: NOT_FOUND
@@ -145,6 +205,9 @@ codes:
 - code: PRODUCT_SCORE_AND_MARGIN_PASSED
   audience: staff
   deprecated: false
+- code: PROVIDER_ERROR
+  audience: staff
+  deprecated: false
 - code: PROVIDER_OR_SCHEMA_ERROR
   audience: staff
   deprecated: false
@@ -166,6 +229,9 @@ codes:
 - code: REGION_REQUIRED
   audience: staff
   deprecated: false
+- code: REQUEST_FAILED
+  audience: staff
+  deprecated: false
 - code: REQUIRED_VIEWS_OR_COVERAGE_INCOMPLETE
   audience: staff
   deprecated: false
@@ -173,6 +239,27 @@ codes:
   audience: staff
   deprecated: false
 - code: SCHEMA_INVALID
+  audience: staff
+  deprecated: false
+- code: SPEECH_AUDIO_TOO_LARGE
+  audience: staff
+  deprecated: false
+- code: SPEECH_NOT_CONFIGURED
+  audience: staff
+  deprecated: false
+- code: SPEECH_PROVIDER_INVALID_RESPONSE
+  audience: staff
+  deprecated: false
+- code: SPEECH_PROVIDER_UNAVAILABLE
+  audience: staff
+  deprecated: false
+- code: SPEECH_SEGMENT_NOT_FOUND
+  audience: staff
+  deprecated: false
+- code: SPEECH_SOURCE_NOT_ALLOWED
+  audience: staff
+  deprecated: false
+- code: SPEECH_TEXT_TOO_LONG
   audience: staff
   deprecated: false
 - code: STATE_CONFLICT
@@ -199,6 +286,9 @@ codes:
 - code: UNCONFIRMED_
   audience: staff
   deprecated: false
+- code: UNHANDLED_
+  audience: staff
+  deprecated: false
 - code: UNKNOWN_AGENT_ROLE
   audience: staff
   deprecated: false
@@ -209,6 +299,36 @@ codes:
   audience: staff
   deprecated: false
 - code: UNVERIFIED_
+  audience: staff
+  deprecated: false
+- code: VIDEO_BACKEND_UNAVAILABLE
+  audience: staff
+  deprecated: false
+- code: VIDEO_DIRECT_FORMAT_UNSUPPORTED
+  audience: staff
+  deprecated: false
+- code: VIDEO_DIRECT_INPUT_INVALID
+  audience: staff
+  deprecated: false
+- code: VIDEO_EMPTY
+  audience: staff
+  deprecated: false
+- code: VIDEO_EXTRACT_TIMEOUT
+  audience: staff
+  deprecated: false
+- code: VIDEO_INVALID
+  audience: staff
+  deprecated: false
+- code: VIDEO_IO_ERROR
+  audience: staff
+  deprecated: false
+- code: VIDEO_NO_DECODABLE_FRAMES
+  audience: staff
+  deprecated: false
+- code: VIDEO_PROBE_TIMEOUT
+  audience: staff
+  deprecated: false
+- code: VIDEO_TOO_LONG
   audience: staff
   deprecated: false
 - code: WARRANTY_EXPIRED

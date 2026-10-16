@@ -18,10 +18,26 @@ class Credentials(Input):
         return value.lower()
 
 
+class VoiceAcousticContext(Input):
+    schema_version: Literal["voice-acoustic.v1"]
+    quality: Literal["good", "limited", "unavailable"]
+    source: Literal["server_audio_aggregate"]
+    duration_ms: int | None = Field(default=None, ge=0, le=120_000)
+    mean_rms_bps: int | None = Field(default=None, ge=0, le=10_000)
+    peak_bps: int | None = Field(default=None, ge=0, le=10_000)
+    silence_ratio_bps: int | None = Field(default=None, ge=0, le=10_000)
+    speech_rate_cps_bps: int | None = Field(default=None, ge=0, le=50_000)
+    pitch_median_hz: float | None = Field(default=None, ge=40, le=600)
+    pitch_variation_bps: int | None = Field(default=None, ge=0, le=20_000)
+    arousal_bps: int | None = Field(default=None, ge=0, le=10_000)
+    decision_eligible: Literal[False] = False
+
+
 class NewService(Input):
     content: str = Field(min_length=2, max_length=8000)
     product_id: str | None = Field(default=None, min_length=1, max_length=160)
     defer_analysis: bool = False
+    voice_context: VoiceAcousticContext | None = None
 
 
 class Send(Input):
@@ -29,6 +45,7 @@ class Send(Input):
     expected_version: int = Field(ge=1)
     use_images: bool = False
     attachment_refs: list[str] = Field(default_factory=list, max_length=8)
+    voice_context: VoiceAcousticContext | None = None
 
     @field_validator("attachment_refs")
     @classmethod
@@ -68,6 +85,25 @@ class TranscriptionView(BaseModel):
     draft_id: str = Field(pattern=r"^[0-9a-f]{32}$")
     text: str = Field(min_length=1, max_length=8000)
     status: Literal["ready"]
+    voice_acoustic: VoiceAcousticContext
+
+
+class ContentImageInput(Input):
+    prompt: str = Field(min_length=5, max_length=2000)
+    purpose: Literal["help_document", "demo_asset", "promotional_visual"]
+    size: Literal["1K", "2K"] = "2K"
+    input_image: str | None = Field(default=None, max_length=14_000_000)
+
+
+class ContentImageView(BaseModel):
+    content_id: str = Field(pattern=r"^[0-9a-f]{64}$")
+    url: str
+    mime: Literal["image/jpeg", "image/png", "image/webp"]
+    purpose: Literal["help_document", "demo_asset", "promotional_visual"]
+    classification: Literal["non_evidence"]
+    evidence_eligible: Literal[False]
+    decision_eligible: Literal[False]
+    model: str
 
 
 class Action(Input):

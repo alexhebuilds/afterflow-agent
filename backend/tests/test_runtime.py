@@ -20,11 +20,22 @@ from sqlalchemy import select
 from test_api import act, create, identify, post, source
 
 from app.agent.graph import conversation_history
+from app.agent.provider import ProviderError
 from app.agent.runtime import checkpoint_snapshot, hydrate_graph_state
 from app.agent.schemas import IntentCandidate, Understanding
 from app.config import get_settings
-from app.db import Job, Message, Service, SessionLocal, now
+from app.db import (
+    Document,
+    Job,
+    Message,
+    QueryExample,
+    QueryExampleProduct,
+    Service,
+    SessionLocal,
+    now,
+)
 from app.model import run_one
+from app.query_support import retrieve_query_examples
 
 
 def test_checkpoint_hydration_verifies_hash_and_identity():
@@ -127,9 +138,10 @@ def test_understanding_receives_bounded_multiturn_history(client, monkeypatch):
     monkeypatch.setattr(settings, "llm_model", "history-test")
     received = []
 
-    async def fake_structured(schema, _instruction, data, _runtime, images=()):
+    async def fake_structured(schema, _instruction, data, _runtime, images=(), videos=()):
         assert schema is Understanding
         assert not images
+        assert not videos
         received.append(data)
         return Understanding(
             intents=[IntentCandidate(intent="unknown")],
@@ -167,9 +179,94 @@ def test_understanding_receives_bounded_multiturn_history(client, monkeypatch):
     assert received[0]["conversation_history"][1]["source_role"] == "ai"
     assert "你好，我是小序" in received[0]["conversation_history"][1]["content"]
     assert all(
-        item["content"] != "还是刚才那个情况"
-        for item in received[0]["conversation_history"]
+        item["content"] != "还是刚才那个情况" for item in received[0]["conversation_history"]
     )
+
+
+def test_query_support_reaches_model_and_degrades_when_provider_fails(
+    client,
+    monkeypatch,
+):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "query-support-test")
+    monkeypatch.setattr(settings, "llm_model", "query-support-test")
+    with SessionLocal.begin() as db:
+        db.add(
+            Document(
+                id="knowledge-query-support",
+                title="How do I configure room cleaning?",
+                url="competition://fixture/query-support",
+                kind="competition_qa",
+                language="en",
+                sha256="a" * 64,
+                product_numbers=["T2080"],
+                visibility="public",
+                source_row=2,
+                dataset_sha256="a" * 64,
+            )
+        )
+        db.flush()
+        db.add(
+            QueryExample(
+                id="query-example-support",
+                source_knowledge_id="knowledge-query-support",
+                query_text="How do I configure room cleaning?",
+                domain="clean",
+                route_hint="usage",
+                hint_method="rule_v1",
+                hint_version="query-route-test.v1",
+                visibility="public",
+                source_sha256="a" * 64,
+                dataset_sha256="a" * 64,
+                query_index_version="query-examples.test.v1",
+                usage_scope="understanding_support",
+                active=True,
+                source_row=2,
+            )
+        )
+        db.flush()
+        db.add(
+            QueryExampleProduct(
+                query_example_id="query-example-support",
+                product_number="T2080",
+            )
+        )
+    with SessionLocal() as db:
+        seeded_support = retrieve_query_examples(
+            db,
+            "T2080 configure room cleaning",
+            product_number="T2080",
+        )
+    assert seeded_support["found"] is True
+    assert [item["query_example_id"] for item in seeded_support["examples"]] == [
+        "query-example-support"
+    ]
+    received = []
+
+    async def failing_structured(schema, _instruction, data, _runtime, images=(), videos=()):
+        assert schema is Understanding
+        assert not images
+        assert not videos
+        received.append(data)
+        raise ProviderError("fixture provider unavailable")
+
+    monkeypatch.setattr("app.agent.graph.structured", failing_structured)
+    identify(client)
+    service = create(client, "T2080 configure room cleaning")
+    assert asyncio.run(run_one())
+
+    assert len(received) == 1
+    support = received[0]["understanding_support"]
+    assert [item["query_example_id"] for item in support] == ["query-example-support"]
+    assert support[0]["product_numbers"] == ["T2080"]
+    assert support[0]["route_hint"] == "usage"
+    assert "action" not in support[0]
+    assert "answer" not in support[0]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        intents = stored.agent_state["normalized_request"]["intents"]
+    assert [(item["intent"], item["action"]) for item in intents] == [("usage", "none")]
+    assert all(item["request_item_id"] for item in intents)
 
 
 def test_conversation_history_budget_prefers_most_recent_messages():

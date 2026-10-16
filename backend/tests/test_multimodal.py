@@ -9,6 +9,7 @@ import pytest
 from PIL import Image
 from pydantic import ValidationError
 from sqlalchemy import select
+from test_api import identify
 
 from app.agent.parts import assess_part_evidence
 from app.agent.schemas import VisualEvidence, VisualRegion
@@ -16,11 +17,6 @@ from app.config import get_settings
 from app.db import Job, SessionLocal
 from app.media import VisualInput, ffmpeg_executable, prepare_visual_inputs
 from app.visual_catalog import retrieve_visual_product_candidates
-
-
-def identify(client):
-    identity = client.get("/api/auth/me").json()
-    client.headers["X-CSRF-Token"] = identity["csrf"]
 
 
 def post(client, path, body):

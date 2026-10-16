@@ -28,6 +28,8 @@ from app.db import (
 
 
 def get_service(db: Session, ref: str, auth: Login, lock: bool = False) -> Service:
+    if not auth.user_id:
+        raise HTTPException(401, "请先登录或注册买家账号")
     query = select(Service).where(Service.service_ref == ref)
     service = db.scalar(query.with_for_update() if lock else query)
     if not service or (service.owner != auth.owner and not is_seller(auth, db)):
@@ -120,6 +122,7 @@ def message(
     content: str,
     citations=None,
     attachment_refs=None,
+    input_context=None,
 ) -> Message:
     msg = Message(
         session_id=service.id,
@@ -127,6 +130,7 @@ def message(
         content=content,
         citations=citations or [],
         attachment_refs=attachment_refs or [],
+        input_context=input_context or {},
     )
     db.add(msg)
     db.flush()
@@ -292,6 +296,13 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
     )
     response = service.agent_state.get("response") or {}
     result["emotion_tone"] = response.get("emotion_tone", "neutral") if staff else "neutral"
+    emotion_strategy = (service.agent_state.get("emotion") or {}).get("strategy") or {}
+    result["digital_human_state"] = (
+        "comforting"
+        if emotion_strategy.get("code")
+        in {"comfort_first", "rapid_resolution", "escalation_alert"}
+        else "idle"
+    )
     if result["action_card"]:
         result["action_card"] = {k: v for k, v in result["action_card"].items() if k != "token"}
     cases = list(db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id)))

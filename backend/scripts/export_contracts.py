@@ -121,7 +121,7 @@ def generate():
         + "\n"
     )
     codes = set()
-    for path in (ROOT / "backend/app/agent").glob("*.py"):
+    for path in (ROOT / "backend/app").rglob("*.py"):
         tree = ast.parse(path.read_text())
         for node in ast.walk(tree):
             if isinstance(node, ast.Constant) and isinstance(node.value, str):

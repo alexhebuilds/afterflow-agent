@@ -97,6 +97,15 @@ def is_seller(login: Login, db: Session) -> bool:
     return bool(user and user.role == "seller")
 
 
+def require_buyer(login: Login, db: Session) -> User:
+    if not login.user_id:
+        raise HTTPException(401, "请先登录或注册买家账号")
+    user = db.get(User, login.user_id)
+    if not user or user.role != "buyer":
+        raise HTTPException(403, "此功能仅限买家账号")
+    return user
+
+
 def seller(login: Login, db: Session) -> None:
     if not is_seller(login, db):
         raise HTTPException(403, "需要工作人员账号")

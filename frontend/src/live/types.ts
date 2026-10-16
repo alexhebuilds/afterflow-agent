@@ -45,6 +45,7 @@ export interface ServiceDetail extends ServiceSummary {
   run: RunView | null
   action_card: ActionCard | null
   emotion_tone: string
+  digital_human_state: 'idle' | 'comforting'
   handoff_status: string
   cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null; reviewer_owned: boolean }[]
   case_status: string; approval_status: string

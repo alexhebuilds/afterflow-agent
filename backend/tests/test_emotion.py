@@ -82,6 +82,15 @@ def test_compound_labels_urgency_and_policy_are_independent():
     assert state.effective_turn == state.turn == 1
 
 
+def test_negation_information_requests_and_sarcasm_have_bounded_meanings():
+    assert assess_emotion("我不是要投诉，只想问一下售后进度").level == "neutral"
+    assert assess_emotion("12315投诉流程是什么？").level == "neutral"
+    assert assess_emotion("再不处理我就去投诉").level == "complaint_risk"
+    sarcastic = assess_emotion("呵呵，你们售后可真专业，又坏了还没人理")
+    assert sarcastic.level == "dissatisfied"
+    assert "dissatisfaction" in sarcastic.labels
+
+
 def test_multiturn_strategy_changes_in_the_same_turn(client):
     identify(client)
     service = process(client, create(client, "T2080 这次体验很差，处理太慢了"))
@@ -139,6 +148,7 @@ def test_complaint_risk_replies_before_handoff_and_prioritizes_queue(client):
     assert service["run"]["run_status"] == "completed"
     assert service["run"]["public_stage"] == "waiting_human"
     assert service["emotion_tone"] == "neutral"
+    assert service["digital_human_state"] == "comforting"
 
     staff, detail = staff_detail(service["service_ref"])
     emotion = detail["staff"]["emotion"]

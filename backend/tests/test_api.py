@@ -20,7 +20,7 @@ from app.media import ffmpeg_executable
 from app.model import run_one
 
 
-def identify(client, role="visitor", email=None):
+def identify(client, role="buyer", email=None):
     identity = client.get("/api/auth/me").json()
     client.headers["X-CSRF-Token"] = identity["csrf"]
     if role != "visitor":
@@ -126,9 +126,13 @@ def test_idempotency_replay_and_payload_conflict(client):
     assert len(client.get("/api/services").json()) == 1
 
 
-def test_auth_csrf_scope_role_and_explicit_guest_claim(client):
-    identify(client)
-    guest = create(client)
+def test_auth_csrf_scope_and_role_boundaries(client):
+    visitor = identify(client, "visitor")
+    assert visitor["role"] == "visitor"
+    assert post(client, "/api/services", {"content": "访客不能建单"}).status_code == 401
+    assert client.get("/api/services").status_code == 401
+    identify(client, "buyer")
+    service = create(client)
     assert (
         client.post(
             "/api/services",
@@ -139,7 +143,7 @@ def test_auth_csrf_scope_role_and_explicit_guest_claim(client):
     )
     other = TestClient(app)
     identify(other, "buyer")
-    ref = guest["service_ref"]
+    ref = service["service_ref"]
     assert other.get(f"/api/services/{ref}").status_code == 404
     assert other.get("/api/staff/services").status_code == 403
     elevated = post(
@@ -152,12 +156,12 @@ def test_auth_csrf_scope_role_and_explicit_guest_claim(client):
         },
     )
     assert elevated.status_code == 422
-    identify(client, "buyer")
-    assert client.get("/api/services").json() == []
-    assert post(client, "/api/account/claim").status_code == 200
-    assert client.get(f"/api/services/{ref}").status_code == 200
     post(client, "/api/account/logout")
     assert client.get(f"/api/services/{ref}").status_code == 401
+
+    staff = TestClient(app)
+    identify(staff, "seller")
+    assert post(staff, "/api/services", {"content": "工作人员不能代买家建单"}).status_code == 403
 
 
 def test_takeover_versions_private_notes_and_lease_expiry(client):

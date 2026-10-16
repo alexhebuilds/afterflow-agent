@@ -1,8 +1,8 @@
 # TraceWeave 机器可校验合同清单
 
-> 版本：v0.5
+> 版本：v0.6
 > 状态：Draft（代码合同已生成，完整目标合同尚未冻结）
-> 最后更新：2026-10-13
+> 最后更新：2026-10-16
 > 文档层级：合同交付清单
 > 上游：[任务模块 P03](../范围与总体设计/任务模块.md#61-范围与合同)、[API 设计](../专项设计与开发指南/04-业务与接口/API身份权限与持久化设计.md)
 > 下游：Pydantic 模型、TypeScript 类型、契约测试与客户端 SDK
@@ -15,7 +15,7 @@
 
 | 路径 | 权威内容 | 当前状态 |
 |---|---|---|
-| [openapi.yaml](openapi.yaml) | 当前 `/api/v1/services` REST、请求、详情响应与 Problem | 已生成；目标 `/sessions` 路径和完整响应待扩展 |
+| [openapi.yaml](openapi.yaml) | 当前 `/api/v1/services`、语音转写/合成、非证据生图 REST、请求响应与 Problem | 已生成；目标 `/sessions` 路径和完整响应待扩展 |
 | [changed 事件](events/changed.schema.json) | SSE `changed` 信封、audience 与公共阶段/状态 payload | 已生成；仍采用快照重取，完整逐事件合同待扩展 |
 | [内部合同](agent.schema.json) | 委派、结果、理解、回复、动作、业务命令和视图 | 已生成并校验 JSON Schema |
 | [原因码](reason_codes.yaml) | 当前规则及运行错误码集合 | 草案；逐码业务语义和全部拒绝码待冻结 |

@@ -11,7 +11,7 @@ from app.agent.schemas import (
     EmotionStrategy,
 )
 
-CLASSIFIER_VERSION = "emotion-rules.zh-en.v1"
+CLASSIFIER_VERSION = "emotion-rules.zh-en.v2"
 SEVERITY = {
     "neutral": 0,
     "dissatisfied": 1,
@@ -63,6 +63,8 @@ DISSATISFACTION_PATTERNS = (
     r"邻居都来敲门|面板上有一道明显划痕",
     r"忘记勾选赠品|箱子完整.{0,16}明显是漏发",
     r"\b(?:dissatisfied|disappointed|unacceptable service|poor service|fed up)\b",
+    r"(?:真|可真|还真)(?:棒|好|专业).{0,20}(?:又坏|没人|不回|推诿|敷衍|拖延)",
+    r"呵呵.{0,20}(?:售后|服务|又坏|没人理|不回复|推诿|敷衍)",
 )
 HIGH_URGENCY_PATTERNS = (
     r"紧急|加急|立刻|马上|赶紧|急用|十万火急",
@@ -80,6 +82,18 @@ SAFETY_PATTERNS = (
 )
 NEGATED_EMOTION = re.compile(
     r"(?:不|没|没有|并不|不是|not|never)\s*(?:生气|不满|投诉|angry|dissatisfied)",
+    re.I,
+)
+NEGATED_COMPLAINT = re.compile(
+    r"(?:不|没|没有|并不|不是|无意|不会|不准备|不打算)\s*"
+    r"(?:想|要|会|准备|打算|考虑)?\s*"
+    r"(?:去|向|找)?\s*"
+    r"(?:投诉|举报|起诉|曝光|找律师|找媒体|chargeback|legal action|lawsuit)",
+    re.I,
+)
+INFORMATIONAL_COMPLAINT = re.compile(
+    r"(?:12315\s*)?(?:投诉|举报|起诉|仲裁|消费者协会|12315)"
+    r"(?:的)?(?:流程|渠道|入口|电话|材料|条件|是什么意思|是什么|怎么走|如何查询)",
     re.I,
 )
 
@@ -100,7 +114,18 @@ def _matches(text: str, patterns: tuple[str, ...]) -> list[str]:
 def assess_emotion(content: str, *, safety: bool = False) -> EmotionAssessment:
     """Classify the current utterance without carrying stale emotion across turns."""
     text = _normalize(content)
-    complaint = _matches(text, COMPLAINT_PATTERNS)
+    # Explicitly negated or purely informational mentions are not escalation intent.
+    complaint_text = NEGATED_COMPLAINT.sub(lambda match: " " * len(match.group(0)), text)
+    if INFORMATIONAL_COMPLAINT.search(complaint_text) and not re.search(
+        r"(?:我要|我会|我准备|我打算|否则|再不.{0,12}就|已经)\s*"
+        r"(?:去|向)?\s*(?:投诉|举报|起诉|曝光)",
+        complaint_text,
+        re.I,
+    ):
+        complaint_text = INFORMATIONAL_COMPLAINT.sub(
+            lambda match: " " * len(match.group(0)), complaint_text
+        )
+    complaint = _matches(complaint_text, COMPLAINT_PATTERNS)
     rage = _matches(text, RAGE_PATTERNS)
     dissatisfied = _matches(text, DISSATISFACTION_PATTERNS)
     negated = bool(NEGATED_EMOTION.search(text))

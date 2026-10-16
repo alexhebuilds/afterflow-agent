@@ -16,7 +16,7 @@ from urllib.parse import urljoin, urlparse
 import httpx
 
 from app.config import Settings, get_settings
-from app.db import Message
+from app.db import Message, Service, SessionLocal
 
 MAX_AUDIO_BYTES = 20 * 1024 * 1024
 ALLOWED_AUDIO_CONTENT_TYPES = {
@@ -208,17 +208,51 @@ def _provider_headers(settings: Settings) -> dict[str, str]:
     return headers
 
 
-def _provider_payload(text: str, settings: Settings) -> dict:
+EMOTION_SPEECH_STYLES = {
+    "standard": (1.0, 1.0, ""),
+    "comfort_first": (0.92, 0.96, "语气温和、共情、耐心，避免夸张表演"),
+    "rapid_resolution": (0.98, 0.98, "语气沉稳、清晰、简洁，先安抚再给出行动"),
+    "escalation_alert": (0.90, 0.95, "语气平静、克制、真诚，明确表达重视并避免刺激"),
+}
+
+
+def _speech_style(message: Message) -> str:
+    with SessionLocal() as db:
+        service = db.get(Service, message.session_id)
+        strategy = ((service.agent_state.get("emotion") or {}).get("strategy") or {}).get(
+            "code", "standard"
+        ) if service else "standard"
+    return strategy if strategy in EMOTION_SPEECH_STYLES else "standard"
+
+
+def _effective_speech_settings(settings: Settings, style: str) -> dict[str, object]:
+    rate_factor, pitch_factor, style_instruction = EMOTION_SPEECH_STYLES.get(
+        style, EMOTION_SPEECH_STYLES["standard"]
+    )
+    configured_instruction = settings.tts_instruction.strip()
+    instruction = "；".join(
+        value for value in (configured_instruction, style_instruction) if value
+    )
+    return {
+        "rate": round(max(0.5, min(2.0, settings.tts_rate * rate_factor)), 3),
+        "pitch": round(max(0.5, min(2.0, settings.tts_pitch * pitch_factor)), 3),
+        "volume": settings.tts_volume,
+        "instruction": instruction,
+    }
+
+
+def _provider_payload(text: str, settings: Settings, style: str = "standard") -> dict:
+    effective = _effective_speech_settings(settings, style)
     audio_input: dict[str, object] = {
         "text": text,
         "voice": settings.tts_voice,
         "format": "wav",
         "sample_rate": 24000,
-        "rate": settings.tts_rate,
-        "pitch": settings.tts_pitch,
-        "volume": settings.tts_volume,
+        "rate": effective["rate"],
+        "pitch": effective["pitch"],
+        "volume": effective["volume"],
     }
-    if instruction := settings.tts_instruction.strip():
+    if instruction := effective["instruction"]:
         audio_input["instruction"] = instruction
     return {"model": settings.tts_model, "input": audio_input}
 
@@ -255,13 +289,13 @@ def _response_audio(response: httpx.Response, client: httpx.Client, settings: Se
     raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务未返回音频")
 
 
-def _provider_audio(text: str, settings: Settings) -> bytes:
+def _provider_audio(text: str, settings: Settings, style: str = "standard") -> bytes:
     try:
         with httpx.Client(timeout=settings.tts_timeout) as client:
             response = client.post(
                 settings.tts_api_url,
                 headers=_provider_headers(settings),
-                json=_provider_payload(text, settings),
+                json=_provider_payload(text, settings, style),
             )
             response.raise_for_status()
             data = _response_audio(response, client, settings)
@@ -295,17 +329,17 @@ def render_message(message: Message, segment_index: int = 0) -> dict:
     if segment_index >= len(segments):
         raise SpeechError("SPEECH_SEGMENT_NOT_FOUND", "语音分句不存在")
     segment_text = segments[segment_index]
+    style = _speech_style(message)
+    effective = _effective_speech_settings(settings, style)
 
     audio_key = _digest(
         {
-            "version": 3,
+            "version": 4,
             "model": settings.tts_model,
             "provider": settings.tts_provider,
             "voice": settings.tts_voice,
-            "rate": settings.tts_rate,
-            "pitch": settings.tts_pitch,
-            "volume": settings.tts_volume,
-            "instruction": settings.tts_instruction.strip(),
+            "emotion_style": style,
+            **effective,
             "format": "wav",
             "sample_rate": 24000,
             "text": segment_text,
@@ -313,7 +347,7 @@ def render_message(message: Message, segment_index: int = 0) -> dict:
     )
     media_id = _digest(
         {
-            "version": 3,
+            "version": 4,
             "message_id": message.id,
             "segment_index": segment_index,
             "audio_key": audio_key,
@@ -325,9 +359,9 @@ def render_message(message: Message, segment_index: int = 0) -> dict:
         if _valid_wav_file(audio_path):
             cached = True
         else:
-            _atomic_write(audio_path, _provider_audio(segment_text, settings))
+            _atomic_write(audio_path, _provider_audio(segment_text, settings, style))
         metadata = {
-            "version": 3,
+            "version": 4,
             "media_id": media_id,
             "message_id": message.id,
             "session_id": message.session_id,
@@ -337,6 +371,7 @@ def render_message(message: Message, segment_index: int = 0) -> dict:
             "provider": settings.tts_provider,
             "model": settings.tts_model,
             "voice": settings.tts_voice,
+            "emotion_style": style,
             "format": "wav",
         }
         _atomic_write(
@@ -371,7 +406,7 @@ def cached_render(media_id: str) -> tuple[dict, Path] | None:
                 "message_id": metadata["message_id"],
                 **(
                     {"segment_index": metadata["segment_index"]}
-                    if metadata["version"] == 3
+                    if metadata["version"] >= 3
                     else {}
                 ),
                 "audio_key": audio_key,

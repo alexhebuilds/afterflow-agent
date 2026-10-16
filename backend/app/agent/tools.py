@@ -208,8 +208,10 @@ async def _execute(binding, tool_id: str):
                 db.get(Service, binding.session_id),
             )
             task = db.get(Task, binding.service_task_id)
+            found = bool(retrieval["found"] or sops)
             return KnowledgeResult(
-                status="supported" if sources or sops else "no_answer",
+                status="supported" if found else "no_answer",
+                found=found,
                 product=binding.task_input.product,
                 sources=sources,
                 sop_id=sops[0].id if sops else None,

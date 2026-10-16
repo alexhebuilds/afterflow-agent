@@ -6,10 +6,18 @@ from uuid import uuid4
 
 import httpx
 
+from app.audio_emotion import analyze_acoustics
 from app.config import get_settings
 
 MAX_AUDIO_BYTES = 10 * 1024 * 1024
 ALLOWED_FORMATS = frozenset({"audio/webm", "audio/wav", "audio/mp4", "audio/ogg", "audio/mpeg"})
+PROVIDER_FORMATS = {
+    "audio/webm": "webm",
+    "audio/wav": "wav",
+    "audio/mp4": "mp4",
+    "audio/ogg": "ogg",
+    "audio/mpeg": "mp3",
+}
 
 
 class TranscriptionError(RuntimeError):
@@ -17,6 +25,18 @@ class TranscriptionError(RuntimeError):
         super().__init__(message)
         self.code = code
         self.message = message
+
+
+def _audio_parameters(audio_bytes: bytes, mime_type: str) -> dict[str, str | int]:
+    parameters: dict[str, str | int] = {"format": PROVIDER_FORMATS[mime_type]}
+    if mime_type == "audio/wav":
+        if len(audio_bytes) < 28 or audio_bytes[:4] != b"RIFF" or audio_bytes[8:12] != b"WAVE":
+            raise TranscriptionError("ASR_AUDIO_INVALID", "WAV 录音内容无效，请重新录制")
+        sample_rate = int.from_bytes(audio_bytes[24:28], "little")
+        if sample_rate < 8000 or sample_rate > 192000:
+            raise TranscriptionError("ASR_AUDIO_INVALID", "WAV 录音采样率无效，请重新录制")
+        parameters["sample_rate"] = sample_rate
+    return parameters
 
 
 def _provider_transcribe(audio_bytes: bytes, mime_type: str) -> str:
@@ -47,13 +67,17 @@ def _provider_transcribe(audio_bytes: bytes, mime_type: str) -> str:
                             }
                         ]
                     },
-                    "parameters": {"format": "wav", "sample_rate": 16000},
+                    "parameters": _audio_parameters(audio_bytes, mime_type),
                 },
             )
             response.raise_for_status()
             body = response.json()
             sentence = body.get("sentence") or body.get("output", {}).get("sentence") or {}
-            text = sentence.get("text", "").strip()
+            text = str(
+                body.get("text")
+                or body.get("output", {}).get("text")
+                or sentence.get("text", "")
+            ).strip()
             if not text:
                 raise TranscriptionError(
                     "ASR_EMPTY_RESULT",
@@ -93,4 +117,5 @@ def transcribe(audio_bytes: bytes, mime_type: str) -> dict:
         "draft_id": draft_id,
         "text": text,
         "status": "ready",
+        "voice_acoustic": analyze_acoustics(audio_bytes, text),
     }

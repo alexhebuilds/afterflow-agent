@@ -103,6 +103,22 @@ class Runtime:
             attempt = db.get(RunAttempt, self.attempt_id)
             allowed = ("prompt_tokens", "completion_tokens", "total_tokens")
             tokens = {k: int(usage[k]) for k in allowed if isinstance(usage.get(k), int)}
+            trace = usage.get("_traceweave")
+            if isinstance(trace, dict):
+                tokens.update(
+                    {
+                        key: trace[key]
+                        for key in (
+                            "model",
+                            "status_code",
+                            "protocol",
+                            "role",
+                            "latency_ms",
+                            "candidate_only",
+                        )
+                        if key in trace
+                    }
+                )
             attempt.counters = {
                 **attempt.counters,
                 "provider_usage": [

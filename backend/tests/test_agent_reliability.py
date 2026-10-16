@@ -16,7 +16,7 @@ from app.agent.audit import verify_chain
 from app.agent.domain import put_fact
 from app.agent.gating import assess_gate
 from app.agent.provider import structured
-from app.agent.schemas import ExpertPlan
+from app.agent.schemas import ExpertPlan, KnowledgeResult
 from app.config import get_settings
 from app.db import (
     DecisionEvent,
@@ -32,8 +32,44 @@ from app.db import (
     ToolRun,
     uid,
 )
+from app.knowledge import retrieve_with_diagnostics
 from app.main import app
 from app.model import run_one
+
+
+def test_knowledge_result_found_status_contract():
+    supported = KnowledgeResult(
+        status="supported",
+        found=True,
+        product="T2080",
+        sop_id="sop-filter",
+    )
+    assert supported.found is True
+    assert supported.sources == []
+
+    no_answer = KnowledgeResult(status="no_answer", found=False, product="T2080")
+    assert no_answer.found is False
+
+    legacy_supported = KnowledgeResult(
+        status="supported",
+        product="T2080",
+        sop_id="sop-filter",
+    )
+    assert legacy_supported.found is True
+
+    with pytest.raises(ValueError, match="supported knowledge result must be found"):
+        KnowledgeResult(status="supported", found=False, product="T2080")
+    with pytest.raises(ValueError, match="no_answer knowledge result cannot be found"):
+        KnowledgeResult(status="no_answer", found=True, product="T2080")
+
+
+def test_empty_answer_retrieval_has_stable_diagnostics():
+    with SessionLocal() as db:
+        result = retrieve_with_diagnostics(db, "filter", product="T2080")
+    assert result["found"] is False
+    assert result["sources"] == []
+    assert result["candidate_count"] == 0
+    assert result["rejected_unsupported"] == 0
 
 
 def test_tool_gate_rule_node_and_hash_chain_are_persisted(client):

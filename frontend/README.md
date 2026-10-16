@@ -25,7 +25,9 @@ API_PROXY_TARGET=http://127.0.0.1:8001 npm run dev -- --port 5175
 | 路由 | 功能 |
 | --- | --- |
 | `/` | 创建真实服务，查看最近服务 |
-| `/support/services` | 本身份可访问的服务列表与筛选 |
+| `/support` | 产品支持首页，提供搜索、品类和热门产品入口 |
+| `/support/start` | 携带产品或资料上下文直接发起服务，不在主导航重复展示 |
+| `/support/services` | 我的服务；访客可看页面壳，点击时弹窗引导登录，仅买家加载本人数据 |
 | `/support/services/:ref` | 对话、附件、排障、核验、登记、人工接力与进度 |
 | `/support/products/:product_id` | 动态产品档案、资料及受控“问问这个产品”入口 |
 | `/support/search`、`/support/manuals` | 官方资料与说明书正文检索 |

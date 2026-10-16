@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import Home from '../live/Home.vue'
+import ServiceHome from '../live/Home.vue'
 import { usePortal } from '../live/store'
 
 export const router = createRouter({
@@ -8,8 +8,8 @@ export const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'buyer',
-      component: Home,
+      name: 'service-home',
+      component: ServiceHome,
       meta: { title: '服务首页' },
     },
     {
@@ -51,12 +51,22 @@ export const router = createRouter({
       component: () => import('../live/Legal.vue'),
       meta: { title: '服务条款' },
     },
-    { path: '/support/start', component: Home, meta: { title: '开始服务' } },
-    { path: '/support/services', component: Home, meta: { title: '我的服务' } },
+    {
+      path: '/support/start',
+      name: 'service-start',
+      component: ServiceHome,
+      meta: { buyer: true, title: '开始服务' },
+    },
+    {
+      path: '/support/services',
+      name: 'service-list',
+      component: ServiceHome,
+      meta: { title: '我的服务' },
+    },
     {
       path: '/support/services/:ref',
       component: () => import('../live/ServicePage.vue'),
-      meta: { title: '服务详情' },
+      meta: { buyer: true, title: '服务详情' },
     },
     { path: '/support/service-status', redirect: '/support/services' },
     {
@@ -92,7 +102,9 @@ export const router = createRouter({
     },
     {
       path: '/support',
-      redirect: '/support/search',
+      name: 'product-support-home',
+      component: () => import('../live/SupportHome.vue'),
+      meta: { title: '产品支持中心' },
     },
     {
       path: '/:pathMatch(.*)*',
@@ -104,6 +116,10 @@ export const router = createRouter({
 router.beforeEach(async to => {
   const portal = usePortal()
   await portal.boot()
+  if (to.meta.buyer && portal.ready && portal.identity?.role !== 'buyer') {
+    if (portal.identity?.role === 'seller') return { path: '/agent' }
+    return { path: '/login', query: { redirect: to.fullPath } }
+  }
   if (to.meta.seller && portal.ready && portal.identity?.role !== 'seller') {
     return { path: '/login', query: { redirect: to.fullPath, staff: '1' } }
   }
