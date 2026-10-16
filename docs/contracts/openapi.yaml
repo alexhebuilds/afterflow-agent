@@ -6321,6 +6321,11 @@ components:
         next_action:
           type: string
           title: Next Action
+        latest_reply:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Latest Reply
         version:
           type: integer
           title: Version
@@ -6378,6 +6383,11 @@ components:
         next_action:
           type: string
           title: Next Action
+        latest_reply:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Latest Reply
         version:
           type: integer
           title: Version

@@ -4942,6 +4942,18 @@
           "title": "Next Action",
           "type": "string"
         },
+        "latest_reply": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latest Reply"
+        },
         "version": {
           "title": "Version",
           "type": "integer"
@@ -5108,6 +5120,18 @@
         "next_action": {
           "title": "Next Action",
           "type": "string"
+        },
+        "latest_reply": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latest Reply"
         },
         "version": {
           "title": "Version",
@@ -5295,6 +5319,18 @@
         "next_action": {
           "title": "Next Action",
           "type": "string"
+        },
+        "latest_reply": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Latest Reply"
         },
         "version": {
           "title": "Version",

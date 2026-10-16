@@ -17,7 +17,8 @@ export interface Capabilities {
 }
 export interface ServiceSummary {
   service_ref: string; title: string; product: string; status: string
-  next_action: string; version: number; created_at: string; updated_at: string; handoff: boolean
+  next_action: string; latest_reply: string | null
+  version: number; created_at: string; updated_at: string; handoff: boolean
   handoff_status: string
   emotion?: {
     level: 'neutral' | 'dissatisfied' | 'enraged' | 'complaint_risk'

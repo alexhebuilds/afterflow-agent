@@ -189,6 +189,8 @@ def test_takeover_versions_private_notes_and_lease_expiry(client):
     assert post(other, f"/api/services/{ref}/messages", reply).status_code == 409
     sent = post(staff, f"/api/services/{ref}/messages", reply).json()
     assert sent["messages"][-1]["role"] == "human"
+    buyer_summary = client.get("/api/services").json()[0]
+    assert buyer_summary["latest_reply"] == "请确认滤网是否已干燥"
     assert post(staff, f"/api/services/{ref}/messages", reply).status_code == 409
     with SessionLocal.begin() as db:
         s = db.scalar(select(Service).where(Service.service_ref == ref))

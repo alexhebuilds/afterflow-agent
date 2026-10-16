@@ -162,13 +162,44 @@ def record_command(db: Session, key: str, fingerprint: str, service: Service) ->
     db.add(Command(key=key, fingerprint=fingerprint, service_ref=service.service_ref))
 
 
-def summary_dto(db: Session, service: Service) -> dict:
+def latest_public_replies(db: Session, services: list[Service]) -> dict[str, str]:
+    session_ids = [service.id for service in services]
+    if not session_ids:
+        return {}
+    position = func.row_number().over(
+        partition_by=Message.session_id,
+        order_by=(Message.created_at.desc(), Message.id.desc()),
+    ).label("position")
+    ranked = (
+        select(
+            Message.session_id.label("session_id"),
+            Message.content.label("content"),
+            position,
+        )
+        .where(
+            Message.session_id.in_(session_ids),
+            Message.role.in_(("ai", "human", "system")),
+        )
+        .subquery()
+    )
+    rows = db.execute(
+        select(ranked.c.session_id, ranked.c.content).where(ranked.c.position == 1)
+    )
+    return {row.session_id: row.content for row in rows}
+
+
+def summary_dto(
+    db: Session,
+    service: Service,
+    latest_reply: str | None = None,
+) -> dict:
     return {
         "service_ref": service.service_ref,
         "title": service.title,
         "product": service.product,
         "status": service.status,
         "next_action": service.next_action,
+        "latest_reply": latest_reply,
         "version": service.version,
         "created_at": service.created_at,
         "updated_at": service.updated_at,
@@ -196,8 +227,15 @@ def emotion_dto(service: Service) -> dict:
     }
 
 
-def staff_summary_dto(db: Session, service: Service) -> dict:
-    return {**summary_dto(db, service), "emotion": emotion_dto(service)}
+def staff_summary_dto(
+    db: Session,
+    service: Service,
+    latest_reply: str | None = None,
+) -> dict:
+    return {
+        **summary_dto(db, service, latest_reply=latest_reply),
+        "emotion": emotion_dto(service),
+    }
 
 
 def detail_dto(db: Session, service: Service, auth: Login) -> dict:

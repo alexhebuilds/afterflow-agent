@@ -132,6 +132,7 @@ class ServiceSummaryView(BaseModel):
     product: str
     status: str
     next_action: str
+    latest_reply: str | None = None
     version: int
     created_at: datetime
     updated_at: datetime
