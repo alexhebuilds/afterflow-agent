@@ -253,6 +253,9 @@ codes:
 - code: REGION_REQUIRED
   audience: staff
   deprecated: false
+- code: REPAIR_POLICY_REVIEW_REQUIRED
+  audience: staff
+  deprecated: false
 - code: REQUEST_FAILED
   audience: staff
   deprecated: false
@@ -358,6 +361,12 @@ codes:
 - code: VIDEO_TOO_LONG
   audience: staff
   deprecated: false
+- code: WARRANTY_DATE_INVALID
+  audience: staff
+  deprecated: false
+- code: WARRANTY_DATE_MISSING
+  audience: staff
+  deprecated: false
 - code: WARRANTY_EXPIRED
   audience: staff
   deprecated: false
@@ -365,6 +374,9 @@ codes:
   audience: staff
   deprecated: false
 - code: WARRANTY_UNKNOWN
+  audience: staff
+  deprecated: false
+- code: WARRANTY_VALID
   audience: staff
   deprecated: false
 - code: '[\W_]+'

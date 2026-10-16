@@ -3,13 +3,14 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ArrowDown, ArrowUp, BookOpen, ChevronLeft, ChevronRight, Download, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue'
 import { api, usePortal } from './store'
-import { date, label, type Document, type Knowledge, type Metrics } from './types'
+import { date, label, type Document, type Knowledge, type Metrics, type ProductSummary } from './types'
 const route = useRoute()
 const router = useRouter()
 const portal = usePortal()
 const metrics = ref<Metrics>()
 const items = ref<Knowledge[]>([])
 const sources = ref<Document[]>([])
+const products = ref<ProductSummary[]>([])
 const error = ref('')
 const busy = ref(false)
 const metricRange = ref(30)
@@ -43,9 +44,24 @@ const filteredItems = computed(() => {
   return items.value.filter(item =>
     (knowledgeFilter.value === 'all' || item.state === knowledgeFilter.value)
     && (knowledgeProduct.value === 'all'
-      || `${item.title} ${item.conditions}`.toLocaleLowerCase().includes(knowledgeProduct.value.toLocaleLowerCase()))
+      || knowledgeProducts(item).includes(knowledgeProduct.value))
     && (!term || `${item.title} ${item.conditions}`.toLocaleLowerCase().includes(term)))
 })
+// 从来源文档的真实 product_numbers 派生每条知识的适用产品
+function knowledgeProducts(item: Knowledge) {
+  return [...new Set(item.source_ids.flatMap(id =>
+    sources.value.find(source => source.id === id)?.product_numbers ?? []))]
+}
+const knowledgeProductOptions = computed(() => {
+  const counts = new Map<string, number>()
+  for (const item of items.value) {
+    for (const pn of knowledgeProducts(item)) counts.set(pn, (counts.get(pn) ?? 0) + 1)
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+})
+const productOptions = computed(() => products.value
+  .filter(item => item.model_number)
+  .map(item => ({ pn: item.model_number!, title: `${item.model_number} · ${item.product_name}` })))
 const knowledgePages = computed(() => Math.max(1, Math.ceil(filteredItems.value.length / knowledgePageSize)))
 const pagedItems = computed(() => {
   const start = (knowledgePage.value - 1) * knowledgePageSize
@@ -73,6 +89,15 @@ async function load() {
     sources.value = (await api<{ documents: Document[] }>('/resources')).documents
     sops.value = await api('/staff/sops')
     rulePackages.value = await api('/staff/rule-packages')
+    // 加载真实产品目录，供 SOP / 规则包产品下拉使用
+    const catalog: ProductSummary[] = []
+    for (let offset = 0; ; offset += 100) {
+      const page = await api<{ products: ProductSummary[]; total: number }>(
+        `/products?offset=${offset}&limit=100`)
+      catalog.push(...page.products)
+      if (catalog.length >= page.total || !page.products.length) break
+    }
+    products.value = catalog
     if (selected.value) selected.value = items.value.find(k => k.id === selected.value!.id)
   } catch (e) { error.value = (e as Error).message }
 }
@@ -271,7 +296,7 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
         </section>
         <form class="knowledge-editor sop-editor" @submit.prevent="publishSop">
           <h2>创建有来源的流程草稿</h2>
-          <label>适用产品型号<select v-model="sopForm.product"><option value="T2080">T2080 · S1 Pro RoboVac</option></select></label>
+          <label>适用产品型号<select v-model="sopForm.product"><option v-if="!productOptions.length" value="T2080">T2080 · S1 Pro RoboVac</option><option v-for="item in productOptions" :key="item.pn" :value="item.pn">{{ item.title }}</option></select></label>
           <label>流程名称<input v-model="sopForm.title" required minlength="2" maxlength="160"></label>
           <label>适用故障关键词<input v-model="sopForm.symptom" required maxlength="100"></label>
           <label>核验的官方来源<select v-model="sopForm.source_id" required><option value="" disabled>选择有正文和 SHA 的来源</option><option v-for="item in sources.filter(s => s.indexed && s.sha256 && (!s.product_numbers.length || s.product_numbers.includes(sopForm.product)))" :key="item.id" :value="item.id">{{ item.title }}</option></select></label>
@@ -292,7 +317,7 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
           <h2>创建规则包草稿</h2>
           <label>规则包名称<input v-model="ruleForm.name" required minlength="2" maxlength="100"></label>
           <label>版本<input v-model="ruleForm.version" required maxlength="40" placeholder="例如 2026.10.13"></label>
-          <label>适用产品<select v-model="ruleForm.product"><option value="T2080">T2080 · S1 Pro RoboVac</option></select></label>
+          <label>适用产品<select v-model="ruleForm.product"><option v-if="!productOptions.length" value="T2080">T2080 · S1 Pro RoboVac</option><option v-for="item in productOptions" :key="item.pn" :value="item.pn">{{ item.title }}</option></select></label>
           <label>办理动作<select v-model="ruleForm.action"><option value="replenishment">补发</option><option value="replacement">换货</option><option value="refund">退款</option></select></label>
           <label class="check-label"><input v-model="ruleForm.enabled" type="checkbox"> 允许该动作进入资格核验</label>
           <label class="check-label"><input v-model="ruleForm.manual_review" type="checkbox"> 命中后仍需人工复核</label>
@@ -316,16 +341,16 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
         <div class="knowledge-filter-tabs">
           <button v-for="item in [{ id: 'all', title: `全部 ${items.length}` }, { id: 'review', title: `待审核 ${reviewCount}` }, { id: 'draft', title: `草稿 ${draftCount}` }, { id: 'published', title: `已发布 ${publishedCount}` }]" :key="item.id" :class="{ active: knowledgeFilter === item.id }" @click="knowledgeFilter = item.id">{{ item.title }}</button>
         </div>
-        <label class="product-filter"><span class="sr-only">知识产品筛选</span><select v-model="knowledgeProduct"><option value="all">全部产品</option><option value="T2080">T2080</option></select></label>
+        <label class="product-filter"><span class="sr-only">知识产品筛选</span><select v-model="knowledgeProduct"><option value="all">全部产品</option><option v-for="[pn, count] in knowledgeProductOptions" :key="pn" :value="pn">{{ pn }}（{{ count }}）</option></select></label>
         <label class="knowledge-search"><Search :size="14" /><span class="sr-only">搜索知识标题或来源</span><input v-model="knowledgeQuery" placeholder="搜索知识标题或来源"></label>
       </div>
       <div class="knowledge-table-wrap" tabindex="0">
         <table class="knowledge-table">
-          <thead><tr><th>知识标题</th><th>适用产品</th><th>知识类型</th><th>来源</th><th>版本</th><th>状态</th><th>更新时间</th></tr></thead>
+          <thead><tr><th>知识标题</th><th>适用产品</th><th>来源</th><th>版本</th><th>状态</th><th>更新时间</th></tr></thead>
           <tbody>
             <tr v-for="item in pagedItems" :key="item.id" class="knowledge-row" :class="{ selected: selected?.id === item.id }" @click="selected = item; creating = false; reason = ''">
               <td><button class="knowledge-title-button"><strong>{{ item.title }}</strong><small>{{ item.conditions }}</small></button></td>
-              <td>T2080 / 通用</td><td>产品知识</td><td>{{ item.source_ids.length }} 项来源</td><td>v{{ item.version }}</td><td><span class="badge" :class="item.state">{{ label(item.state) }}</span></td><td>{{ date(item.updated_at) }}</td>
+              <td><span v-if="knowledgeProducts(item).length">{{ knowledgeProducts(item).join('、') }}</span><span v-else class="quiet">通用</span></td><td>{{ item.source_ids.length }} 项来源</td><td>v{{ item.version }}</td><td><span class="badge" :class="item.state">{{ label(item.state) }}</span></td><td>{{ date(item.updated_at) }}</td>
             </tr>
           </tbody>
         </table>

@@ -11,13 +11,21 @@ from PIL import Image
 from sqlalchemy import func, select
 from test_api import act, create, identify, post, source
 
-from app.agent.domain import delivery_status, facts, put_fact, sha, warranty_status
+from app.agent.domain import (
+    delivery_status,
+    evaluate_warranty,
+    facts,
+    put_fact,
+    sha,
+    warranty_status,
+)
 from app.config import get_settings
 from app.db import (
     CaseOperation,
     CaseProposal,
     CustomerPreference,
     Delegation,
+    RuleRun,
     RunAttempt,
     SandboxOrder,
     SandboxOrderLine,
@@ -67,7 +75,7 @@ def upload_image(client, service):
     return response.json()
 
 
-def order_fixture(delivery="in transit"):
+def order_fixture(delivery="in transit", warranty_end="2027-01-01"):
     with SessionLocal.begin() as db:
         db.add(
             SandboxOrder(
@@ -84,15 +92,20 @@ def order_fixture(delivery="in transit"):
                 source_row=2,
                 sku="T2080",
                 purchase_date="2026-01-01",
-                warranty_end_date="2027-01-01",
+                warranty_end_date=warranty_end,
                 tracking_number="fixture-package",
                 tracking_status=delivery,
             )
         )
 
 
-def authorized_service(client, content="T2080 包裹物流需要补发", delivery="in transit"):
-    order_fixture(delivery)
+def authorized_service(
+    client,
+    content="T2080 包裹物流需要补发",
+    delivery="in transit",
+    warranty_end="2027-01-01",
+):
+    order_fixture(delivery, warranty_end)
     identify(client)
     service = process(client, create(client, content))
     service = upload_image(client, service)
@@ -534,6 +547,53 @@ def test_warranty_boundary_unknown_and_expired():
     assert warranty_status(line, date(2026, 10, 11)) == "valid"
     assert warranty_status(line, date(2026, 10, 12)) == "expired"
     assert warranty_status({**line, "purchase_date": None}) == "unknown"
+    decision = evaluate_warranty(line, date(2026, 10, 12), evidence_refs=["order-1"])
+    assert decision.status == "expired"
+    assert decision.reason_codes == ["WARRANTY_EXPIRED"]
+    assert decision.evidence_refs == ["order-1"]
+
+
+def test_policy_warranty_result_is_structured_and_reused(client):
+    service, _staff, _proof_id = authorized_service(client, "T2080 保修核验")
+    assert "仍在保修期内" in service["next_action"]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        task = db.scalar(
+            select(Task).where(Task.session_id == stored.id, Task.kind == "policy")
+        )
+        assert task.state["rule"]["warranty"]["status"] == "valid"
+        assert task.state["rule"]["warranty"]["reason_codes"] == ["WARRANTY_VALID"]
+        # One rule run before order access and one after verified lookup. The response
+        # renderer must reuse the second result instead of recording it again.
+        assert (
+            db.scalar(select(func.count()).select_from(RuleRun).where(RuleRun.task_id == task.id))
+            == 2
+        )
+
+
+def test_repair_request_preserves_warranty_and_routes_to_staff(client):
+    service, _staff, _proof_id = authorized_service(client, "T2080 申请寄修")
+    assert service["handoff"] is True
+    assert "寄修" in service["next_action"]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        task = db.scalar(
+            select(Task).where(Task.session_id == stored.id, Task.kind == "after_sales")
+        )
+        assert task.state["action"] == "repair"
+        assert task.state["rule"]["warranty"]["status"] == "valid"
+        assert task.state["rule"]["reason_codes"] == ["REPAIR_POLICY_REVIEW_REQUIRED"]
+
+
+def test_expired_policy_result_explains_the_safe_next_step(client):
+    service, _staff, _proof_id = authorized_service(
+        client,
+        "T2080 保修核验",
+        warranty_end="2026-01-02",
+    )
+    assert "超过保修截止日期" in service["next_action"]
+    assert "工作人员评估可用方案" in service["next_action"]
+    assert service["handoff"] is False
 
 
 def publish_fixture_sop(staff):

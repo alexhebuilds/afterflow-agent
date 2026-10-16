@@ -4878,6 +4878,11 @@ components:
           type: string
           title: Extra Text
           default: ''
+        product_category:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Product Category
         upload_tokens:
           anyOf:
           - items:
@@ -5495,6 +5500,7 @@ components:
           type: string
           enum:
           - product
+          - product_category
           - order_ref
           - line_id
           - received
@@ -5858,6 +5864,7 @@ components:
           propertyNames:
             enum:
             - none
+            - repair
             - replenishment
             - replacement
             - refund

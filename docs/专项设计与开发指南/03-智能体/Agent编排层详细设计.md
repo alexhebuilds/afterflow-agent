@@ -1,6 +1,6 @@
 # Agent 编排层详细设计
 
-> 版本：v3.4
+> 版本：v3.5
 > 状态：Active（完整目标；当前持久模型 Worker 的实际范围见第 15 节）
 > 最后更新：2026-10-16
 > 文档层级：L2 模块详细设计
@@ -719,6 +719,7 @@ class TaskPlan(TypedDict):
 | 节点 | 输入 | 输出 | 失败路径 | Prompt ID |
 |---|---|---|---|---|
 | `input_guard` | 消息、附件、身份 | 清洗结果、风险标记 | 拒绝输入或人工 | 无 |
+| `classify_product_category`（`understand` 内部阶段） | 纯图片、受控大类枚举 | 最多 3 个大类候选及视觉线索；清晰胜出时形成品类范围 | 低置信、候选过近或 Provider 失败则显示大类卡 | `candidate_analysis.v1` |
 | `understand_request` | 当前输入、受限近期消息、当前任务摘要、确认事实、附件观察 | 对话行为、意图候选、候选事实、证据状态、服务信号 | `clarify` / `escalate` | `understand_request.v3` |
 | `register_service_tasks` | 请求项、意图候选、当前任务引用 | 持久 `service_task` 引用与版本 | 冲突则 hydrate 后重算 | 无 |
 | `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1` |
@@ -727,6 +728,7 @@ class TaskPlan(TypedDict):
 规则：
 
 - `S1 Pro` 证据不足时不得只凭“不吸”确定品类。
+- 纯图片先用第一次视觉调用只判断受控大类；大类范围成立后，第二次视觉调用只能在该类目录中排序具体相似产品。第一次结果不可靠时才要求用户选择大类，且续接必须复用原图。
 - 确认后使用实际品类与 PN：扫地机器人为 `T2080`，吸奶器为 `T8D04`；
   赛事其他产品按已核实映射处理，不能统一改写为扫地机器人。
 - 服务信号可以影响回复、队列优先级、最短处理路径和接管时机，但不能改变服务资格或跳过强制安全步骤。
@@ -1191,6 +1193,14 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 和向后续步骤/完成/人工的结果分支；SOP 症状匹配先加入确定性故障归一化标签，使“充不上电”
 等口语可以命中审核词“充电失败”。风险门控按 `informational/guidance/transactional/safety`
 分级保存 `GateDecision`；数值高分不能覆盖冲突、未确认事实或不可信来源。
+
+质保计算现输出结构化 `WarrantyDecision`，保留 `valid/expired/unknown`、稳定原因码、
+业务日期、购买/截止日期、政策来源和证据引用，并嵌入 `RuleDecision/RuleRun`。规则 reducer
+与回复节点按当前 `run_id + evidence_version + action` 复用同一结果，方案创建继续使用同一
+事务内已核验决策；规则专家固定调用确定性资格流水线，不再调用模型选择同义规则工具。
+寄修已进入理解动作枚举，但当前缺少完整资格、费用、寄送责任和维修协议政策，因此只保存
+质保结果并转人工，不生成自动寄修方案或 RMA。目标态的独立 `validate_dealer/check_warranty`
+工具信封及完整 `handle_out_of_warranty` 付费路径仍未完成。
 
 统一 Tool Gateway 已实现截止时间、分类重试、指数退避、失败窗口熔断、强类型结果和持久
 幂等。订单支持 `sandbox/external/disabled`，业务单支持显式外部提交和状态同步；只有

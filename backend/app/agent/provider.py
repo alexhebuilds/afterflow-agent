@@ -66,6 +66,7 @@ def _prepared_image(item, settings: Settings) -> dict:
         "image_url": {"url": f"data:image/jpeg;base64,{encoded}"},
     }
 
+
 def _prepared_video(item, settings: Settings) -> dict:
     data = _item_path(item, settings).read_bytes()
     if not data or len(data) > 25 * 1024 * 1024:
@@ -101,8 +102,7 @@ def _usage(payload: dict, protocol: Protocol) -> dict[str, int]:
         }
     else:
         result = {
-            key: raw.get(key)
-            for key in ("prompt_tokens", "completion_tokens", "total_tokens")
+            key: raw.get(key) for key in ("prompt_tokens", "completion_tokens", "total_tokens")
         }
     return {key: value for key, value in result.items() if isinstance(value, int)}
 
@@ -113,11 +113,7 @@ def _content(payload: dict, protocol: Protocol) -> str:
     blocks = payload["content"]
     if not isinstance(blocks, list):
         raise TypeError
-    return "".join(
-        str(block.get("text", ""))
-        for block in blocks
-        if block.get("type") == "text"
-    )
+    return "".join(str(block.get("text", "")) for block in blocks if block.get("type") == "text")
 
 
 def _anthropic_parts(parts: list[dict]) -> list[dict]:
@@ -271,7 +267,14 @@ async def structured(
     profile: str = "default",
 ):
     settings = get_settings()
-    if profile == "understanding":
+    if profile == "category":
+        explicit_model = (
+            settings.llm_identify_model or settings.llm_understand_model or settings.llm_model
+        )
+        timeout = settings.llm_identify_timeout
+        attempts = 1
+        max_tokens = 512
+    elif profile == "understanding":
         explicit_model = settings.llm_understand_model or settings.llm_model
         timeout = settings.llm_understand_timeout
         attempts = max(1, settings.llm_understand_max_attempts)
@@ -339,11 +342,9 @@ async def candidate_text(
         prompt_profile = "candidate_analysis.v1"
         return await _call(
             prompt=(
-                compile_prompt_rules(prompt_profile)
-                + "\nReturn a candidate analysis only. "
+                compile_prompt_rules(prompt_profile) + "\nReturn a candidate analysis only. "
                 "Never decide refunds, warranty, liability, authorization, "
-                "or another business outcome. "
-                + prompt
+                "or another business outcome. " + prompt
             ),
             parts=[{"type": "text", "text": data}],
             role=role,

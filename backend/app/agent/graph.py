@@ -27,7 +27,6 @@ from app.agent.domain import (
     sha,
     step_preconditions_met,
     value,
-    warranty_status,
 )
 from app.agent.emotion import (
     advance_emotion_state,
@@ -51,10 +50,14 @@ from app.agent.schemas import (
     NormalizedFact,
     NormalizedRequest,
     OrderInput,
+    ProductCategoryClassification,
+    QAAcceptance,
     ResponseState,
+    RuleDecision,
     RuleInput,
     Understanding,
     VisualEvidence,
+    VisualProductCandidate,
 )
 from app.agent.tools import build_diagnostic_hypotheses, execute_agent_tool
 from app.agent.understanding import analyze_text, enrich_understanding, resolve_routes
@@ -74,6 +77,13 @@ from app.db import (
     uid,
 )
 from app.media import prepare_visual_inputs
+from app.product_scope import (
+    catalog_categories,
+    category_options,
+    compact_scope_catalog,
+    resolve_product_scope,
+    scope_from_visual_categories,
+)
 from app.query_support import (
     apply_query_support,
     empty_query_support_result,
@@ -84,7 +94,9 @@ from app.visual_catalog import retrieve_visual_product_candidates
 TOOL_ALLOWLIST = {
     "order": ["lookup_order", "lookup_logistics"],
     "knowledge": ["retrieve_knowledge"],
-    "rule": ["evaluate_case_eligibility", "check_warranty", "validate_dealer"],
+    # Eligibility is a deterministic pipeline which records dealer and warranty axes.
+    # Do not spend a model call choosing aliases for the same rule computation.
+    "rule": ["evaluate_case_eligibility"],
 }
 SMALL_TALK_PATTERNS = {
     "greeting": re.compile(
@@ -424,8 +436,7 @@ def normalize_request(
     tool_candidates = {
         key: str(value)
         for key, value in available.items()
-        if key in {"product", "order_ref", "country", "seller", "purchase_date", "sn"}
-        and value
+        if key in {"product", "order_ref", "country", "seller", "purchase_date", "sn"} and value
     }
     routing_context = routing_context or {}
     route_decisions = resolve_routes(
@@ -569,9 +580,7 @@ def conversation_history(
     )
     window_candidates = rows[:limit]
     tail_candidates = rows[limit:]
-    window_budget = (
-        max_chars - tail_max_chars if tail_candidates else max_chars
-    )
+    window_budget = max_chars - tail_max_chars if tail_candidates else max_chars
     window_rows = []
     used = 0
     for item in window_candidates:
@@ -627,12 +636,73 @@ def conversation_history(
     return history
 
 
+QA_ACCEPTANCE_MIN_BPS = 6000
+
+
+async def evaluate_qa_acceptance(runtime, session_id):
+    """排障意图无结构化 SOP 时的模型裁决：知识专家返回的 QA 内容（含检索
+    置信度评分）是否直接回答了用户当前的问题。返回 None 表示不适用或
+    模型不可用，调用方保持既有转人工路径。"""
+    settings = get_settings()
+    if not (settings.llm_api_key and settings.llm_model):
+        return None
+    with SessionLocal() as db:
+        service = db.get(Service, session_id)
+        if not service:
+            return None
+        diagnostic = next((t for t in active_tasks(db, service) if t.kind == "troubleshoot"), None)
+        if not diagnostic or diagnostic.state.get("sop_exhausted"):
+            return None
+        knowledge = diagnostic.state.get("knowledge", {})
+        sources = knowledge.get("sources", [])
+        if not sources or knowledge.get("sop_id") or knowledge.get("status") == "error":
+            return None
+        understanding = service.agent_state.get("understanding", {})
+        question = understanding.get("symptom") or (
+            service.agent_state.get("normalized_request") or {}
+        ).get("objective")
+        payload = {
+            "question": question,
+            "product": understanding.get("product_resolution", {}).get("product_number"),
+            "locale": understanding.get("locale"),
+            "sources": [
+                {
+                    "id": item.get("id"),
+                    "title": item.get("title"),
+                    "content": item.get("content"),
+                    "confidence": item.get("confidence"),
+                    "support_bps": item.get("support_bps"),
+                    "support_status": item.get("support_status"),
+                    "retrieval_mode": (item.get("retrieval") or {}).get("mode"),
+                }
+                for item in sources[:5]
+            ],
+        }
+    try:
+        return await structured(
+            QAAcceptance,
+            "Judge whether the retrieved official QA sources directly answer the "
+            "user's troubleshoot question for this product; treat the reported "
+            "retrieval confidence scores as evidence, not proof. When they match, "
+            "draft the answer strictly from the source content, never invent "
+            "steps or promises, and write it in the same language as the user's "
+            "question. matches=false when the sources are off-topic, too "
+            "generic, or contradict the question.",
+            payload,
+            runtime,
+        )
+    except ProviderError:
+        return None
+
+
 async def execute_graph(runtime, initial):
     settings = get_settings()
     configured = bool(settings.llm_api_key and settings.llm_model)
     understanding_configured = bool(
-        settings.llm_api_key
-        and (settings.llm_understand_model or settings.llm_model)
+        settings.llm_api_key and (settings.llm_understand_model or settings.llm_model)
+    )
+    category_model_configured = bool(
+        settings.llm_api_key and settings.llm_identify_model and settings.llm_vision
     )
 
     async def understand(state):
@@ -715,11 +785,66 @@ async def execute_graph(runtime, initial):
         model_images = [
             item for item in images if item.source_attachment_id not in direct_video_ids
         ]
+        local = local_understanding(content)
+        prior_product_scope = service.agent_state.get("product_scope") or {}
+        resolved_product_number = (
+            local.product_resolution.product_number
+            if local.product_resolution and local.product_resolution.status == "resolved"
+            else None
+        )
+        product_scope = resolve_product_scope(
+            content,
+            resolved_product_number=resolved_product_number,
+            context_product_number=product_context.get("pn"),
+            confirmed_category=known.get("product_category"),
+            context_categories=prior_product_scope.get("categories", []),
+            candidate_categories=(item.category for item in local.product_candidates),
+        )
+        if images and product_scope.status == "needs_category" and category_model_configured:
+            try:
+                category_classification = await structured(
+                    ProductCategoryClassification,
+                    "Classify only the broad product category visible in the supplied images. "
+                    "Identify the primary powered host device or system being serviced, even "
+                    "when a detached part is held in the foreground. Treat brushes, covers, "
+                    "filters, cables, trays and other detachable parts as clues to the host "
+                    "device, not as Accessories, whenever a host device or its base is visible. "
+                    "Choose Accessories only when no host device is visible and the accessory "
+                    "itself is clearly the support target. "
+                    "Return up to three ranked candidates and use category values only from "
+                    "allowed_categories. Do not identify a concrete model or infer a category "
+                    "from the user's generic request text. visual_cues must describe directly "
+                    "visible shape or component evidence. Return an empty list when no supported "
+                    "product category is visible.",
+                    {
+                        "message_context": content,
+                        "allowed_categories": list(catalog_categories()),
+                        "category_labels": category_options(),
+                    },
+                    runtime,
+                    images=images,
+                    profile="category",
+                )
+                product_scope = scope_from_visual_categories(
+                    (candidate.category, candidate.confidence_bps)
+                    for candidate in category_classification.candidates
+                )
+            except ProviderError:
+                # An unavailable or ambiguous first-stage classifier falls back
+                # to the category card; it must never open the full catalog.
+                pass
         try:
-            local_visual_candidates = retrieve_visual_product_candidates(images)
+            local_visual_candidates = (
+                retrieve_visual_product_candidates(
+                    images,
+                    categories=product_scope.categories,
+                    product_numbers=product_scope.product_numbers,
+                )
+                if images and product_scope.status == "category"
+                else []
+            )
         except (CatalogUnavailable, OSError):
             local_visual_candidates = []
-        local = local_understanding(content)
         support_product_number = (
             local.product_resolution.product_number
             if local.product_resolution and local.product_resolution.status == "resolved"
@@ -736,6 +861,7 @@ async def execute_graph(runtime, initial):
                 )
         query_examples = query_support["examples"]
         parsed = apply_query_support(local, query_examples)
+        model_visual_candidates = []
         understanding_source = "deterministic"
         deterministic_product_clarification = bool(
             not images
@@ -746,6 +872,7 @@ async def execute_graph(runtime, initial):
         if (
             understanding_configured
             and not deterministic_product_clarification
+            and not (images and product_scope.status == "needs_category")
             and not local.safety
             and not local.human_requested
             and local.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
@@ -781,6 +908,16 @@ async def execute_graph(runtime, initial):
                     "state only facts present in it, anchor references to service_ref and "
                     "timestamps, and never fabricate familiarity. Product candidates/OCR "
                     "observations are inferred only. Do not confirm order ownership. For images: "
+                    "product_scope was resolved before this vision call. Never identify a product "
+                    "outside allowed_product_numbers. When status=exact_product, do not "
+                    "re-identify the product from appearance; use the image for visible text, "
+                    "parts, damage and "
+                    "fault evidence only. When status=category, compare only products inside that "
+                    "controlled category scope. In that case populate visual_product_candidates "
+                    "with a ranked shortlist of concrete similar products, using only "
+                    "allowed_product_numbers and canonical catalog values; never include an "
+                    "out-of-scope product. Use retrieval_version=scoped-vision-model.v1 and "
+                    "visual_cues for directly visible similarities. "
                     "Extract country, seller, and purchase_date when the user or material visibly "
                     "provides them. Normalize purchase_date to YYYY-MM-DD only when unambiguous; "
                     "otherwise leave it empty. All such values remain candidates until confirmed. "
@@ -807,12 +944,17 @@ async def execute_graph(runtime, initial):
                         "visual_catalog_candidates": [
                             item.model_dump() for item in local_visual_candidates
                         ],
+                        "product_scope": {
+                            **product_scope.prompt_payload(),
+                            "catalog": compact_scope_catalog(product_scope),
+                        },
                     },
                     runtime,
                     images=model_images if settings.llm_vision else [],
                     videos=direct_videos,
                     profile="understanding",
                 )
+                model_visual_candidates = list(parsed.visual_product_candidates)
                 understanding_source = "model_and_deterministic"
             except ProviderError:
                 parsed = apply_query_support(local, query_examples)
@@ -822,7 +964,54 @@ async def execute_graph(runtime, initial):
                 understanding_source = "deterministic_fallback"
         parsed = enrich_understanding(parsed, content)
         parsed = apply_query_support(parsed, query_examples)
-        parsed.visual_product_candidates = local_visual_candidates
+        if product_scope.product_numbers:
+            allowed_product_numbers = set(product_scope.product_numbers)
+            parsed.visual_observations = [
+                observation.model_copy(
+                    update={
+                        "product_number": (
+                            observation.product_number
+                            if not observation.product_number
+                            or observation.product_number.upper() in allowed_product_numbers
+                            else None
+                        )
+                    }
+                )
+                for observation in parsed.visual_observations
+            ]
+        scoped_catalog = {
+            str(item.get("product_number") or "").upper(): item
+            for item in compact_scope_catalog(product_scope)
+            if item.get("product_number")
+        }
+        validated_model_candidates = []
+        for candidate in model_visual_candidates:
+            product_number = candidate.product_number.upper()
+            catalog_item = scoped_catalog.get(product_number)
+            if not catalog_item:
+                continue
+            validated_model_candidates.append(
+                VisualProductCandidate(
+                    product_number=product_number,
+                    product_id=catalog_item.get("product_id"),
+                    product_name=str(catalog_item.get("product_name") or product_number),
+                    category=str(catalog_item.get("category") or ""),
+                    confidence_bps=candidate.confidence_bps,
+                    matched_terms=candidate.matched_terms,
+                    evidence_refs=candidate.evidence_refs or visual_attachment_refs(images),
+                    retrieval_version="scoped-vision-model.v1",
+                    visual_cues=candidate.visual_cues,
+                )
+            )
+        merged_visual_candidates = []
+        seen_visual_products = set()
+        for candidate in [*validated_model_candidates, *local_visual_candidates]:
+            product_number = candidate.product_number.upper()
+            if product_number in seen_visual_products:
+                continue
+            seen_visual_products.add(product_number)
+            merged_visual_candidates.append(candidate)
+        parsed.visual_product_candidates = merged_visual_candidates[:20]
         parsed.safety = parsed.safety or local.safety
         # Explicit human requests are deterministic. Complaint risk follows the
         # emotion escalation policy so the buyer receives a handoff acknowledgement.
@@ -1014,21 +1203,23 @@ async def execute_graph(runtime, initial):
                             confidence_bps=0,
                             confidence_method="part-assessment.v1",
                         )
-                if local_visual_candidates:
+                if parsed.visual_product_candidates:
                     put_fact(
                         db,
                         service,
                         "visual_catalog_candidates",
                         {
-                            "candidates": [item.model_dump() for item in local_visual_candidates],
+                            "candidates": [
+                                item.model_dump() for item in parsed.visual_product_candidates
+                            ],
                             "attachment_refs": visual_attachment_refs(images),
                             "auto_confirm_allowed": False,
                         },
                         visual_attachment_ref(images[0]),
                         kind="deterministic_match",
                         status="inferred",
-                        confidence_bps=local_visual_candidates[0].confidence_bps,
-                        confidence_method=local_visual_candidates[0].retrieval_version,
+                        confidence_bps=parsed.visual_product_candidates[0].confidence_bps,
+                        confidence_method=parsed.visual_product_candidates[0].retrieval_version,
                     )
                 usable_visual = [
                     item
@@ -1077,9 +1268,7 @@ async def execute_graph(runtime, initial):
                             "attachment_refs": visual_attachment_refs(images)
                             or [item.attachment_ref for item in media_issues],
                             "quality_codes": qualities or media_codes or ["no_observation"],
-                            "blocking": visual_clarification_required(
-                                parsed.model_dump()
-                            ),
+                            "blocking": visual_clarification_required(parsed.model_dump()),
                         },
                         (
                             visual_attachment_ref(images[0])
@@ -1152,9 +1341,7 @@ async def execute_graph(runtime, initial):
                     confidence_method="visual-text-conflict-resolved.v1",
                 )
             current_evidence = facts(db, service)
-            awaiting_product_confirmation = not bool(
-                value(current_evidence, "product")
-            )
+            awaiting_product_confirmation = not bool(value(current_evidence, "product"))
             emotion_state = advance_emotion_state(
                 service.agent_state.get("emotion"),
                 emotion,
@@ -1277,12 +1464,19 @@ async def execute_graph(runtime, initial):
                 "normalized_request": normalized.model_dump(),
                 "task_refs": [t.id for t in active_tasks(db, service)],
                 "emotion": emotion_state.model_dump(),
+                "product_scope": product_scope.prompt_payload(),
+                "pending_product_category": (
+                    {
+                        "attachment_refs": visual_attachment_refs(images),
+                        "source_message_id": msg.id,
+                    }
+                    if images and product_scope.status == "needs_category"
+                    else None
+                ),
                 "service_context": {
                     "rules_version": normalized.rules_version,
                     "understanding_source": understanding_source,
-                    "routes": [
-                        item.model_dump() for item in normalized.route_decisions
-                    ],
+                    "routes": [item.model_dump() for item in normalized.route_decisions],
                 },
             }
             if parsed.safety or parsed.human_requested:
@@ -1318,9 +1512,7 @@ async def execute_graph(runtime, initial):
                 "awaiting_product_confirmation": awaiting_product_confirmation,
             },
             recovery={
-                "resume_from": (
-                    "respond" if awaiting_product_confirmation else "dispatch"
-                ),
+                "resume_from": ("respond" if awaiting_product_confirmation else "dispatch"),
                 "safe_after": "understand",
             },
             graph_state={**state, **result},
@@ -1626,6 +1818,14 @@ async def execute_graph(runtime, initial):
                         record.status = "superseded"
                         raise StaleRun()
                     task.state = {**task.state, "rule": result.result.model_dump()}
+                    task.state = {
+                        **task.state,
+                        "rule_context": {
+                            "run_id": state["run_id"],
+                            "evidence_version": service.evidence_version,
+                            "action": task.state.get("action", "none"),
+                        },
+                    }
                     task.version += 1
                     refs.append(result.result_id)
         result = {"result_refs": refs}
@@ -1639,13 +1839,21 @@ async def execute_graph(runtime, initial):
             {"result_refs": state.get("result_refs", [])},
             graph_state=state,
         )
+        # 模型裁决放在事务外：避免持锁等待模型返回。
+        qa_acceptance = await evaluate_qa_acceptance(runtime, state["session_id"])
         with SessionLocal.begin() as db:
             service = db.scalar(
                 select(Service).where(Service.id == state["session_id"]).with_for_update()
             )
             if not runtime.valid(db, db.get(Job, state["run_id"]), service):
                 raise StaleRun()
-            response, card, citations = decide_response(db, service, state["understanding"])
+            response, card, citations = decide_response(
+                db,
+                service,
+                state["understanding"],
+                run_id=state["run_id"],
+                qa_acceptance=qa_acceptance,
+            )
             service.agent_state = {
                 **service.agent_state,
                 "response": response.model_dump(),
@@ -1721,7 +1929,7 @@ def expert_graph(runtime, binding, configured):
             {"delegation_id": binding.delegation_id},
         )
         default = TOOL_ALLOWLIST[role][0]
-        if configured:
+        if configured and role != "rule":
             choice = await structured(
                 ExpertPlan,
                 "Select one tool from allowed_tool_ids for this registered task. "
@@ -1868,7 +2076,7 @@ def expert_graph(runtime, binding, configured):
     return graph.compile()
 
 
-def decide_response(db, service, understanding):
+def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=None):
     evidence = facts(db, service)
     pn = value(evidence, "product")
     tasks = active_tasks(db, service)
@@ -2038,6 +2246,31 @@ def decide_response(db, service, understanding):
             },
         )
 
+    product_scope = service.agent_state.get("product_scope") or {}
+    pending_product_category = service.agent_state.get("pending_product_category") or {}
+    if (
+        not pn
+        and product_scope.get("status") == "needs_category"
+        and pending_product_category.get("attachment_refs")
+    ):
+        options = category_options()
+        return response(
+            (
+                "Select the product category first. The image will then be analyzed only "
+                "against products in that category."
+                if locale == "en"
+                else "请先确认产品大类。确认后，系统只会在该品类范围内调用视觉模型识别具体产品。"
+            ),
+            {
+                "id": uid(),
+                "kind": "field",
+                "field": "product_category",
+                "options": [{"value": key, "label": title} for key, title in options.items()],
+            },
+            kind="clarification",
+            tone=emotion_tier,
+        )
+
     # Product identity comes before fault-area evidence. An image-only turn may
     # legitimately be too weak for diagnosis while still producing useful
     # catalog matches. Show those matches as selectable product cards instead
@@ -2051,12 +2284,9 @@ def decide_response(db, service, understanding):
                 for item in visual_catalog.value.get("value", {}).get("candidates", [])
                 if item.get("product_number")
             ]
-        candidate_numbers = (
-            (understanding.get("product_resolution") or {}).get(
-                "candidate_product_numbers", []
-            )
-            or visual_candidate_numbers
-        )
+        candidate_numbers = (understanding.get("product_resolution") or {}).get(
+            "candidate_product_numbers", []
+        ) or visual_candidate_numbers
         options = product_options(candidate_numbers) if candidate_numbers else {}
         if options:
             return response(
@@ -2074,10 +2304,7 @@ def decide_response(db, service, understanding):
                     "id": uid(),
                     "kind": "field",
                     "field": "product",
-                    "options": [
-                        {"value": key, "label": title}
-                        for key, title in options.items()
-                    ],
+                    "options": [{"value": key, "label": title} for key, title in options.items()],
                 },
                 kind="clarification",
                 tone=emotion_tier,
@@ -2289,8 +2516,10 @@ def decide_response(db, service, understanding):
                     for line in order_result["lines"]
                 ],
             )
-        if order_result.get("status") == "not_found" and not purchase and not all(
-            value(evidence, field) for field in DEALER_REQUIRED_FIELDS
+        if (
+            order_result.get("status") == "not_found"
+            and not purchase
+            and not all(value(evidence, field) for field in DEALER_REQUIRED_FIELDS)
         ):
             card = build_dealer_intake_card(db, service, evidence, card_id=uid())
             return response(
@@ -2298,13 +2527,70 @@ def decide_response(db, service, understanding):
                 card,
                 kind="clarification",
                 next_action=(
-                    "provide_evidence"
-                    if "purchase_proof" in card["missing_fields"]
-                    else "reply"
+                    "provide_evidence" if "purchase_proof" in card["missing_fields"] else "reply"
                 ),
             )
-        decision = evaluate(db, service, business)
-        business.state = {**business.state, "rule": decision.model_dump()}
+        rule_context = business.state.get("rule_context", {})
+        cached_rule = business.state.get("rule")
+        if (
+            cached_rule
+            and rule_context.get("run_id") == run_id
+            and rule_context.get("evidence_version") == service.evidence_version
+            and rule_context.get("action") == business.state.get("action", "none")
+        ):
+            decision = RuleDecision.model_validate(cached_rule)
+        else:
+            decision = evaluate(db, service, business)
+            business.state = {
+                **business.state,
+                "rule": decision.model_dump(),
+                "rule_context": {
+                    "run_id": run_id,
+                    "evidence_version": service.evidence_version,
+                    "action": business.state.get("action", "none"),
+                },
+            }
+            business.version += 1
+        if business.kind == "policy" and decision.warranty:
+            if not gate(
+                "informational",
+                ["product", "order_result" if line else "verified_purchase"],
+                ["order_result" if line else "verified_purchase"],
+                task=business,
+            ):
+                return response(
+                    "当前证据不足，已请求工作人员核实。",
+                    kind="escalation",
+                    next_action="wait_human",
+                )
+            status = decision.warranty.status
+            if status == "unknown":
+                request_handoff(db, service, "现有购买日期或保修日期无法核实，等待工作人员复核")
+            else:
+                business.status = "completed"
+            return response(
+                {
+                    "valid": (
+                        "订单来源记录显示该商品仍在保修期内。下一步可继续排障，"
+                        "故障仍未解决时再核验具体售后动作。"
+                    ),
+                    "expired": (
+                        "订单来源记录显示该商品已超过保修截止日期。"
+                        "当前不能承诺免费换货或寄修；如需继续处理，"
+                        "可请求工作人员评估可用方案。"
+                    ),
+                    "unknown": "现有购买日期或保修日期无法核实，已保留当前材料并请求工作人员复核。",
+                }[status],
+                kind="escalation" if status == "unknown" else "text",
+                next_action="wait_human" if status == "unknown" else "none",
+                evidence_bindings=[
+                    {
+                        "claim_type": "warranty",
+                        "support_status": "insufficient" if status == "unknown" else "supported",
+                        "evidence_refs": decision.warranty.evidence_refs,
+                    }
+                ],
+            )
         if decision.status == "blocked":
             business.status = "rejected"
             business.resolution = decision.reason_codes[0]
@@ -2317,6 +2603,22 @@ def decide_response(db, service, understanding):
                     kind="text",
                     next_action="none",
                 )
+            if decision.reason_codes == ["WARRANTY_EXPIRED"]:
+                return response(
+                    "已核验该商品超过保修截止日期，当前不能自动进入免费换货流程。"
+                    "现有订单、排障和材料会保留在本次服务中；如需继续处理，可请求工作人员评估其他方案。",
+                    kind="text",
+                    next_action="none",
+                    evidence_bindings=[
+                        {
+                            "claim_type": "warranty",
+                            "support_status": "supported",
+                            "evidence_refs": (
+                                decision.warranty.evidence_refs if decision.warranty else []
+                            ),
+                        }
+                    ],
+                )
             return response(
                 "当前条件不支持此办理申请，已保存核验结果；如需复核，可以请求工作人员。",
                 kind="text",
@@ -2325,57 +2627,29 @@ def decide_response(db, service, understanding):
         if decision.status == "manual_review" and decision.reason_codes != [
             "REFUND_POLICY_MISSING"
         ]:
-            request_handoff(db, service, "现有购买或政策证据无法核实，等待工作人员核实")
+            repair_review = decision.reason_codes == ["REPAIR_POLICY_REVIEW_REQUIRED"]
+            handoff_reason = (
+                "质保结果已核验，但当前缺少可自动执行的寄修资格、费用与寄送政策，等待工作人员评估"
+                if repair_review
+                else "现有购买或政策证据无法核实，等待工作人员核实"
+            )
+            request_handoff(db, service, handoff_reason)
             return response(
-                "现有购买或政策证据无法核实，等待工作人员核实。",
+                (
+                    "已保存质保结果和现有材料。寄修还需要工作人员确认适用地区、费用、"
+                    "寄送责任和维修协议，当前不会替你提交或承诺维修结果。"
+                    if repair_review
+                    else "现有购买或政策证据无法核实，等待工作人员核实。"
+                ),
                 kind="escalation",
                 next_action="wait_human",
-            )
-        if business.kind == "policy" and (line or purchase):
-            verified_field = "order_result" if line else "verified_purchase"
-            if not gate(
-                "informational",
-                ["product", verified_field],
-                [verified_field],
-                task=business,
-            ):
-                return response(
-                    "当前证据不足，已请求工作人员核实。",
-                    kind="escalation",
-                    next_action="wait_human",
-                )
-            status = warranty_status(line or purchase)
-            if status == "unknown":
-                request_handoff(db, service, "现有购买日期或保修日期无法核实，等待工作人员复核")
-            else:
-                business.status = "completed"
-            return response(
-                {
-                    "valid": "订单来源记录显示该商品仍在保修期内。",
-                    "expired": "订单来源记录显示该商品已超过保修截止日期。",
-                    "unknown": "现有购买日期或保修日期无法核实，需要工作人员复核。",
-                }[status],
-                kind="escalation" if status == "unknown" else "text",
-                next_action="wait_human" if status == "unknown" else "none",
-                evidence_bindings=[
-                    {
-                        "claim_type": "warranty",
-                        "support_status": "supported",
-                        "evidence_refs": [
-                            e.id
-                            for e in evidence.values()
-                            if e.field in {"order_result", "verified_purchase"}
-                            and e.status == "confirmed"
-                        ],
-                    }
-                ],
             )
         if decision.missing_fields and decision.missing_fields[0] != "diagnosis":
             return question(decision.missing_fields[0])
         if business.kind == "after_sales" and (
             decision.status == "eligible" or decision.reason_codes == ["REFUND_POLICY_MISSING"]
         ):
-            proposal = create_proposal(db, service, business)
+            proposal = create_proposal(db, service, business, decision=decision)
             return response(
                 proposal["summary"] + "。请核对并确认登记。",
                 {"id": proposal["id"], "kind": "proposal", **proposal},
@@ -2447,9 +2721,7 @@ def decide_response(db, service, understanding):
                     }
                     citations = list(knowledge.get("sources", []))
                     citation_ids = {item["id"] for item in citations}
-                    for source_id in dict.fromkeys(
-                        [step.get("source_id"), *sop.source_ids]
-                    ):
+                    for source_id in dict.fromkeys([step.get("source_id"), *sop.source_ids]):
                         if not source_id or source_id in citation_ids:
                             continue
                         source = db.get(Document, source_id)
@@ -2502,6 +2774,29 @@ def decide_response(db, service, understanding):
                 next_action="open_source",
             )
         if not sources or diagnostic.kind == "troubleshoot":
+            # 模型裁决通过（内容契合问题且置信度达标）时直接给出 QA 答案，
+            # 不再一律转人工；裁决缺失或拒绝时保持原有转人工边界。
+            accepted = bool(sources) and (
+                qa_acceptance is not None
+                and qa_acceptance.matches
+                and qa_acceptance.confidence_bps >= QA_ACCEPTANCE_MIN_BPS
+            )
+            if accepted:
+                if not gate("guidance", ["product"], signals=[9000], task=diagnostic):
+                    return response(
+                        "当前资料适用性仍需核实，已请求工作人员协助。",
+                        kind="escalation",
+                        next_action="wait_human",
+                    )
+                diagnostic.status = "completed"
+                diagnostic.state = {**diagnostic.state, "qa_answered": True}
+                return response(
+                    qa_acceptance.answer,
+                    citations=sources,
+                    kind="text",
+                    next_action="open_source",
+                    evidence_bindings=hypothesis_bindings,
+                )
             request_handoff(db, service, "尚无足够依据或已发布排障步骤，等待工作人员协助")
             return response(
                 "当前缺少适用的官方排障依据，已保留问题并请求工作人员协助。",

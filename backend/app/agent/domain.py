@@ -11,7 +11,7 @@ from difflib import SequenceMatcher
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from app.agent.schemas import RuleDecision
+from app.agent.schemas import RuleDecision, WarrantyDecision
 from app.catalog import CatalogUnavailable, find_product, product_profiles
 from app.competition import normalize_dealer_name
 from app.config import get_settings
@@ -407,19 +407,69 @@ def dealer_status(db, country, seller):
     return "unauthorized"
 
 
-def warranty_status(line, business_date: date | None = None):
-    if not line:
-        return "unknown"
-    try:
-        end = date.fromisoformat(line["warranty_end_date"])
-        purchase = date.fromisoformat(line["purchase_date"])
-    except (TypeError, ValueError, KeyError):
-        return "unknown"
+def evaluate_warranty(
+    line,
+    business_date: date | None = None,
+    *,
+    evidence_refs: list[str] | None = None,
+) -> WarrantyDecision:
+    """Compute a reviewable warranty result without inferring a universal term."""
+
     today = business_date or now().date()
+    refs = list(dict.fromkeys(evidence_refs or []))
+    purchase_date = line.get("purchase_date") if line else None
+    warranty_end_date = line.get("warranty_end_date") if line else None
+    policy_source_id = line.get("policy_source_id") if line else None
+    if not purchase_date or not warranty_end_date:
+        return WarrantyDecision(
+            status="unknown",
+            reason_codes=["WARRANTY_DATE_MISSING"],
+            evaluated_on=today.isoformat(),
+            purchase_date=purchase_date,
+            warranty_end_date=warranty_end_date,
+            policy_source_id=policy_source_id,
+            evidence_refs=refs,
+        )
+    try:
+        end = date.fromisoformat(warranty_end_date)
+        purchase = date.fromisoformat(purchase_date)
+    except (TypeError, ValueError):
+        return WarrantyDecision(
+            status="unknown",
+            reason_codes=["WARRANTY_DATE_INVALID"],
+            evaluated_on=today.isoformat(),
+            purchase_date=purchase_date,
+            warranty_end_date=warranty_end_date,
+            policy_source_id=policy_source_id,
+            evidence_refs=refs,
+        )
     if purchase > today or end < purchase:
-        return "unknown"
+        return WarrantyDecision(
+            status="unknown",
+            reason_codes=["WARRANTY_DATE_INVALID"],
+            evaluated_on=today.isoformat(),
+            purchase_date=purchase_date,
+            warranty_end_date=warranty_end_date,
+            policy_source_id=policy_source_id,
+            evidence_refs=refs,
+        )
     # Trusted source supplies explicit expiry; no inferred universal warranty period.
-    return "valid" if today <= end else "expired"
+    status = "valid" if today <= end else "expired"
+    return WarrantyDecision(
+        status=status,
+        reason_codes=["WARRANTY_VALID" if status == "valid" else "WARRANTY_EXPIRED"],
+        evaluated_on=today.isoformat(),
+        purchase_date=purchase_date,
+        warranty_end_date=warranty_end_date,
+        policy_source_id=policy_source_id,
+        evidence_refs=refs,
+    )
+
+
+def warranty_status(line, business_date: date | None = None):
+    """Compatibility projection for callers that only need the three-state value."""
+
+    return evaluate_warranty(line, business_date).status
 
 
 def selected_line(evidence):
@@ -462,12 +512,15 @@ def active_rule_package(db, service, action):
 def evaluate(db, service, task) -> RuleDecision:
     evidence = facts(db, service)
     action = task.state.get("action", "none")
+    business_date = now().date()
     refs = [e.id for e in evidence.values() if e.status == "confirmed"]
     package = active_rule_package(db, service, action)
     policy_version = f"{package.name}@{package.version}" if package else POLICY
     action_rule = package.rules.get(action, {}) if package else {}
     input_snapshot = {
         "action": action,
+        "task_kind": task.kind,
+        "business_date": business_date.isoformat(),
         "evidence": {
             field: {
                 "status": item.status,
@@ -482,7 +535,7 @@ def evaluate(db, service, task) -> RuleDecision:
         },
     }
 
-    def decision(status, codes, missing=()):
+    def decision(status, codes, missing=(), *, warranty=None):
         result = RuleDecision(
             status=status,
             action=action,
@@ -491,6 +544,7 @@ def evaluate(db, service, task) -> RuleDecision:
             evidence_refs=refs,
             policy_version=policy_version,
             rule_package_id=package.id if package else None,
+            warranty=warranty,
         )
         record = RuleRun(
             session_id=service.id,
@@ -562,6 +616,7 @@ def evaluate(db, service, task) -> RuleDecision:
             "sku": purchase["product"],
             "purchase_date": purchase["purchase_date"],
             "warranty_end_date": purchase["warranty_end_date"],
+            "policy_source_id": purchase.get("policy_source_id"),
             "package_id": None,
             "delivery_status": "unknown",
         }
@@ -578,7 +633,30 @@ def evaluate(db, service, task) -> RuleDecision:
         return decision("needs_input", ["ORDER_LINE_REQUIRED"], ["line_id"])
     if line["sku"] and line["sku"] != value(evidence, "product"):
         return decision("manual_review", ["PRODUCT_ORDER_CONFLICT"])
+    warranty_refs = [
+        item.id
+        for field, item in evidence.items()
+        if field in {"product", "order_result", "line_id", "verified_purchase"}
+        and item.status == "confirmed"
+    ]
     if action == "none":
+        if task.kind == "policy":
+            warranty = evaluate_warranty(
+                line,
+                business_date,
+                evidence_refs=warranty_refs,
+            )
+            if warranty.status == "unknown":
+                return decision(
+                    "manual_review",
+                    ["WARRANTY_UNKNOWN"],
+                    warranty=warranty,
+                )
+            return decision(
+                "eligible",
+                warranty.reason_codes,
+                warranty=warranty,
+            )
         return decision("eligible", ["READ_ONLY_VERIFIED"])
     if action_rule.get("manual_review"):
         return decision(
@@ -619,11 +697,22 @@ def evaluate(db, service, task) -> RuleDecision:
             for t in diagnostic
         ):
             return decision("needs_input", ["PUBLISHED_SOP_REQUIRED"], ["diagnosis"])
-        warranty = warranty_status(line)
-        if warranty == "expired":
-            return decision("blocked", ["WARRANTY_EXPIRED"])
-        if warranty != "valid":
-            return decision("manual_review", ["WARRANTY_UNKNOWN"])
+        warranty = evaluate_warranty(line, business_date, evidence_refs=warranty_refs)
+        if warranty.status == "expired":
+            return decision("blocked", ["WARRANTY_EXPIRED"], warranty=warranty)
+        if warranty.status != "valid":
+            return decision("manual_review", ["WARRANTY_UNKNOWN"], warranty=warranty)
+    elif action == "repair":
+        warranty = evaluate_warranty(line, business_date, evidence_refs=warranty_refs)
+        if warranty.status == "unknown":
+            return decision("manual_review", ["WARRANTY_UNKNOWN"], warranty=warranty)
+        # The repository has no complete, published repair eligibility and fee policy yet.
+        # Preserve the warranty result, but never turn it into an automatic RMA promise.
+        return decision(
+            "manual_review",
+            ["REPAIR_POLICY_REVIEW_REQUIRED"],
+            warranty=warranty,
+        )
     missing = []
     required = ["address", "fault_evidence"]
     if action in {"replacement", "refund"}:
@@ -640,8 +729,8 @@ def evaluate(db, service, task) -> RuleDecision:
     return decision("eligible", ["CP-SHIP-01" if action == "replenishment" else "CP-FAULT-01"])
 
 
-def create_proposal(db, service, task):
-    decision = evaluate(db, service, task)
+def create_proposal(db, service, task, *, decision: RuleDecision | None = None):
+    decision = decision or evaluate(db, service, task)
     if decision.status != "eligible" and not (
         decision.status == "manual_review" and decision.reason_codes == ["REFUND_POLICY_MISSING"]
     ):

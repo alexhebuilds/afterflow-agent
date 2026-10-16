@@ -18,6 +18,9 @@ RETRIEVAL_VERSION = "catalog-rgb-dhash.v1"
 def _descriptor(path_value: str, modified_ns: int) -> tuple[tuple[float, ...], int, float]:
     del modified_ns
     with Image.open(path_value) as source:
+        # JPEG decoders can subsample while reading instead of expanding a
+        # multi-megapixel catalog asset only to shrink it to 32x32 below.
+        source.draft("RGB", (64, 64))
         image = ImageOps.exif_transpose(source).convert("RGB")
         aspect = image.width / max(1, image.height)
         histogram_image = image.resize((32, 32), Image.Resampling.BILINEAR)
@@ -55,15 +58,25 @@ def _input_descriptor(item: VisualInput):
 def retrieve_visual_product_candidates(
     inputs: list[VisualInput],
     limit: int = 5,
+    *,
+    categories: tuple[str, ...] | list[str] = (),
+    product_numbers: tuple[str, ...] | list[str] = (),
 ) -> list[VisualProductCandidate]:
     if not inputs:
         return []
+    allowed_categories = {item for item in categories if item}
+    allowed_products = {item.strip().upper() for item in product_numbers if item}
     query_descriptors = [_input_descriptor(item) for item in inputs[:3]]
     evidence_refs = list(dict.fromkeys(item.source_attachment_id for item in inputs))
     ranked = []
     for product in product_profiles():
         product_number = str(product.get("model_number") or "").strip().upper()
         if not product_number:
+            continue
+        category = str(product.get("first_category") or "").strip()
+        if allowed_products and product_number not in allowed_products:
+            continue
+        if not allowed_products and allowed_categories and category not in allowed_categories:
             continue
         try:
             path, _ = product_image(product)
@@ -79,7 +92,7 @@ def retrieve_visual_product_candidates(
                 product_number=product_number,
                 product_id=str(product.get("product_id") or "") or None,
                 product_name=str(product.get("product_name") or product_number),
-                category=str(product.get("first_category") or ""),
+                category=category,
                 confidence_bps=score,
                 matched_terms=[],
                 evidence_refs=evidence_refs[:12],

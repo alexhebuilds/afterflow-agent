@@ -14,7 +14,14 @@ from test_api import identify
 
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError
-from app.agent.schemas import VisualEvidence, VisualProductCandidate, VisualRegion
+from app.agent.schemas import (
+    ProductCategoryCandidate,
+    ProductCategoryClassification,
+    Understanding,
+    VisualEvidence,
+    VisualProductCandidate,
+    VisualRegion,
+)
 from app.agent.sop_seed import load_competition_sop_manifest, seed_competition_sops
 from app.config import get_settings
 from app.db import Document, Evidence, Job, Service, SessionLocal, User
@@ -22,8 +29,10 @@ from app.media import VisualInput, ffmpeg_executable, prepare_visual_inputs
 from app.model import run_one
 from app.product_identify import (
     IdentifyCandidate,
+    ProductCategoryIdentification,
     ProductIdentification,
     _merged_candidates,
+    identify_products,
 )
 from app.visual_catalog import retrieve_visual_product_candidates
 
@@ -69,9 +78,7 @@ def seed_reviewed_competition_sops():
         role="seller",
     )
     source_products = {
-        source_id: item.product
-        for item in manifest.sops
-        for source_id in item.source_ids
+        source_id: item.product for item in manifest.sops for source_id in item.source_ids
     }
     with SessionLocal.begin() as db:
         db.add_all([creator, reviewer])
@@ -155,15 +162,17 @@ def test_understanding_provider_failure_falls_back_for_angry_image_turn(
     monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
     monkeypatch.setattr(settings, "llm_model", "")
     monkeypatch.setattr(settings, "llm_vision", True)
-    monkeypatch.setattr(
-        "app.agent.graph.retrieve_visual_product_candidates", lambda _images: []
-    )
+    retrieval_calls = []
+
+    def scoped_retrieval(_images, **kwargs):
+        retrieval_calls.append(kwargs)
+        return []
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", scoped_retrieval)
     calls = []
 
-    async def fail_understanding(
-        _schema, _instruction, _data, _runtime, images=(), **kwargs
-    ):
-        calls.append((list(images), kwargs))
+    async def fail_understanding(_schema, _instruction, _data, _runtime, images=(), **kwargs):
+        calls.append((list(images), kwargs, _data))
         raise ProviderError("PROVIDER_OR_SCHEMA_ERROR")
 
     monkeypatch.setattr("app.agent.graph.structured", fail_understanding)
@@ -191,10 +200,11 @@ def test_understanding_provider_failure_falls_back_for_angry_image_turn(
     assert actual["run"]["run_status"] == "completed"
     assert calls and len(calls[0][0]) == 1
     assert calls[0][1]["profile"] == "understanding"
+    assert calls[0][2]["product_scope"]["status"] == "exact_product"
+    assert calls[0][2]["product_scope"]["allowed_product_numbers"] == ["T2080"]
+    assert retrieval_calls == []
     with SessionLocal() as db:
-        service = db.scalar(
-            select(Service).where(Service.service_ref == created["service_ref"])
-        )
+        service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
         assert service
         assert service.agent_state["emotion"]["assessment"]["level"] == "enraged"
         assert (
@@ -213,9 +223,7 @@ def test_actionable_text_bypasses_failed_visual_gate_and_starts_sop(
     monkeypatch.setattr(settings, "llm_api_key", "")
     monkeypatch.setattr(settings, "llm_model", "")
     monkeypatch.setattr(settings, "llm_vision", True)
-    monkeypatch.setattr(
-        "app.agent.graph.retrieve_visual_product_candidates", lambda _images: []
-    )
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", lambda _images: [])
 
     created = post(
         client,
@@ -247,9 +255,7 @@ def test_actionable_text_bypasses_failed_visual_gate_and_starts_sop(
     assert "当前图片无法形成可核验的区域证据" not in actual["messages"][-1]["content"]
 
     with SessionLocal() as db:
-        service = db.scalar(
-            select(Service).where(Service.service_ref == created["service_ref"])
-        )
+        service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
         clarification = db.scalar(
             select(Evidence).where(
                 Evidence.session_id == service.id,
@@ -259,18 +265,68 @@ def test_actionable_text_bypasses_failed_visual_gate_and_starts_sop(
         assert clarification.value["value"]["blocking"] is False
 
 
-def test_image_only_unknown_product_returns_visual_candidate_cards_before_retake(
-    client,
-    monkeypatch,
-):
+def test_text_category_scopes_catalog_before_visual_model_call(client, monkeypatch):
     identify(client)
     settings = get_settings()
-    monkeypatch.setattr(settings, "llm_api_key", "")
-    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_understand_model", "vision-test-model")
     monkeypatch.setattr(settings, "llm_vision", True)
-    monkeypatch.setattr(
-        "app.agent.graph.retrieve_visual_product_candidates",
-        lambda _images: [
+    retrieval_calls = []
+    model_calls = []
+
+    def scoped_retrieval(_images, **kwargs):
+        retrieval_calls.append(kwargs)
+        return []
+
+    async def fail_understanding(_schema, _instruction, data, _runtime, images=(), **_kwargs):
+        model_calls.append((data, list(images)))
+        raise ProviderError("PROVIDER_OR_SCHEMA_ERROR")
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", scoped_retrieval)
+    monkeypatch.setattr("app.agent.graph.structured", fail_understanding)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "扫地机器人充不上电", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "robovac.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+    assert asyncio.run(run_one())
+
+    assert retrieval_calls[0]["categories"] == ("RoboVac",)
+    assert model_calls and len(model_calls[0][1]) == 1
+    scope = model_calls[0][0]["product_scope"]
+    assert scope["status"] == "category"
+    assert scope["categories"] == ["RoboVac"]
+    assert "T2080" in scope["allowed_product_numbers"]
+    assert {item["subcategory"] for item in scope["catalog"]}
+
+
+def test_image_only_uses_category_model_then_scoped_product_model(client, monkeypatch):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_understand_model", "vision-test-model")
+    monkeypatch.setattr(settings, "llm_identify_model", "category-test-model")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    retrieval_calls = []
+    model_calls = []
+
+    def scoped_retrieval(_images, **kwargs):
+        retrieval_calls.append(kwargs)
+        return [
             VisualProductCandidate(
                 product_number="T2080",
                 product_id="a085g00000GjKGLAA3",
@@ -281,18 +337,121 @@ def test_image_only_unknown_product_returns_visual_candidate_cards_before_retake
                 retrieval_version="catalog-test.v1",
                 visual_cues=["catalog_image_similarity"],
             ),
+        ]
+
+    async def staged_model(schema, _instruction, data, _runtime, images=(), **kwargs):
+        model_calls.append((schema, data, list(images), kwargs))
+        if schema is ProductCategoryClassification:
+            return ProductCategoryClassification(
+                candidates=[
+                    ProductCategoryCandidate(
+                        category="RoboVac",
+                        confidence_bps=9200,
+                        visual_cues=["round robot body"],
+                    )
+                ]
+            )
+        return Understanding(
+            intents=[{"intent": "unknown"}],
+            visual_product_candidates=[
+                VisualProductCandidate(
+                    product_number="T2080",
+                    product_id="untrusted-model-value",
+                    product_name="untrusted model value",
+                    category="RoboVac",
+                    confidence_bps=9200,
+                    evidence_refs=["visual-attachment"],
+                    retrieval_version="untrusted-model-value",
+                    visual_cues=["station and circular body"],
+                ),
+                VisualProductCandidate(
+                    product_number="T8400",
+                    product_id="out-of-scope-camera",
+                    product_name="out-of-scope camera",
+                    category="Wired Cam",
+                    confidence_bps=9900,
+                    evidence_refs=["visual-attachment"],
+                    retrieval_version="untrusted-model-value",
+                    visual_cues=["unsupported guess"],
+                ),
+            ],
+        )
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", scoped_retrieval)
+    monkeypatch.setattr("app.agent.graph.structured", staged_model)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "我上传了图片，请帮我分析设备的问题。", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "device.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+    assert asyncio.run(run_one())
+
+    assert [call[0] for call in model_calls] == [
+        ProductCategoryClassification,
+        Understanding,
+    ]
+    assert model_calls[0][3]["profile"] == "category"
+    assert model_calls[1][3]["profile"] == "understanding"
+    assert model_calls[1][1]["product_scope"]["categories"] == ["RoboVac"]
+    assert retrieval_calls[0]["categories"] == ("RoboVac",)
+    assert "T2080" in retrieval_calls[0]["product_numbers"]
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    assert actual["action_card"]["field"] == "product"
+    assert [item["value"] for item in actual["action_card"]["options"]] == ["T2080"]
+    with SessionLocal() as db:
+        service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
+        candidate_fact = db.scalar(
+            select(Evidence).where(
+                Evidence.session_id == service.id,
+                Evidence.field == "visual_catalog_candidates",
+            )
+        )
+        first_candidate = candidate_fact.value["value"]["candidates"][0]
+        assert first_candidate["product_number"] == "T2080"
+        assert first_candidate["product_id"] == "a085g00000GjKGLAA3"
+        assert first_candidate["retrieval_version"] == "scoped-vision-model.v1"
+
+
+def test_category_model_fallback_reuses_image_after_user_selects_category(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    retrieval_calls = []
+
+    def scoped_retrieval(_images, **kwargs):
+        retrieval_calls.append(kwargs)
+        return [
             VisualProductCandidate(
-                product_number="T6010",
-                product_id="a08e2000008jEi9AAE",
-                product_name="eufy Bottle Washer S1 Pro",
-                category="Kitchen",
-                confidence_bps=6800,
+                product_number="T2080",
+                product_id="a085g00000GjKGLAA3",
+                product_name="eufy S1 Pro",
+                category="RoboVac",
+                confidence_bps=7200,
                 evidence_refs=["visual-attachment"],
                 retrieval_version="catalog-test.v1",
                 visual_cues=["catalog_image_similarity"],
             ),
-        ],
-    )
+        ]
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", scoped_retrieval)
 
     created = post(
         client,
@@ -314,16 +473,32 @@ def test_image_only_unknown_product_returns_visual_candidate_cards_before_retake
     assert started.status_code == 200, started.text
 
     assert asyncio.run(run_one())
+    first = client.get(f"/api/services/{created['service_ref']}").json()
+    assert first["action_card"]["field"] == "product_category"
+    assert retrieval_calls == []
+
+    selected = post(
+        client,
+        f"/api/services/{created['service_ref']}/materials",
+        {
+            "expected_version": first["version"],
+            "field": "product_category",
+            "value": "RoboVac",
+        },
+    )
+    assert selected.status_code == 200, selected.text
+    assert asyncio.run(run_one())
     with SessionLocal() as db:
-        service = db.scalar(
-            select(Service).where(Service.service_ref == created["service_ref"])
-        )
+        service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
         assert service and service.product == "待识别产品"
         card = service.agent_state["action_card"]
         assert card["field"] == "product"
-        assert [item["value"] for item in card["options"]] == ["T2080", "T6010"]
+        assert [item["value"] for item in card["options"]] == ["T2080"]
         assert "请选择实际产品" in service.agent_state["response"]["content"]
         assert "补拍" not in service.agent_state["response"]["content"]
+    assert retrieval_calls
+    assert retrieval_calls[0]["categories"] == ("RoboVac",)
+    assert "T2080" in retrieval_calls[0]["product_numbers"]
 
 
 def test_explicit_text_model_outranks_conflicting_visual_match():
@@ -349,6 +524,101 @@ def test_explicit_text_model_outranks_conflicting_visual_match():
     assert candidates[0].model == "T2080"
     assert candidates[0].confidence_bps == 10000
     assert candidates[0].confidence_bps - candidates[1].confidence_bps >= 400
+
+
+def test_standalone_identification_requires_category_but_explicit_pn_skips_vision(
+    tmp_path,
+    monkeypatch,
+):
+    image_path = tmp_path / "device.png"
+    image_path.write_bytes(png_bytes("red"))
+    monkeypatch.setattr(get_settings(), "llm_api_key", "")
+
+    def unexpected_retrieval(*_args, **_kwargs):
+        raise AssertionError("exact text product must skip image retrieval")
+
+    async def unexpected_vision(*_args, **_kwargs):
+        raise AssertionError("exact text product must skip vision identification")
+
+    monkeypatch.setattr(
+        "app.product_identify.retrieve_visual_product_candidates",
+        unexpected_retrieval,
+    )
+    monkeypatch.setattr("app.product_identify._vlm_identify", unexpected_vision)
+
+    category_required = asyncio.run(identify_products([image_path]))
+    assert category_required["status"] == "category"
+    assert category_required["category_options"]
+
+    explicit = asyncio.run(identify_products([image_path], "T2080 充不上电，指示灯闪烁"))
+    assert explicit["status"] == "auto"
+    assert explicit["candidates"][0]["model"] == "T2080"
+
+
+def test_standalone_identification_runs_category_then_product_model(
+    tmp_path,
+    monkeypatch,
+):
+    image_path = tmp_path / "device.png"
+    image_path.write_bytes(png_bytes("red"))
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_identify_model", "vision-test-model")
+    calls = []
+
+    async def category_model(_inputs):
+        calls.append("category")
+        return ProductCategoryIdentification(
+            ranking=[
+                {
+                    "category": "RoboVac",
+                    "confidence_bps": 9300,
+                    "visual_cues": ["round robot body"],
+                }
+            ]
+        )
+
+    def scoped_retrieval(_inputs, **kwargs):
+        calls.append(("retrieval", kwargs))
+        return [
+            VisualProductCandidate(
+                product_number="T2080",
+                product_id="a085g00000GjKGLAA3",
+                product_name="eufy S1 Pro",
+                category="RoboVac",
+                confidence_bps=7200,
+                evidence_refs=["visual-attachment"],
+                retrieval_version="catalog-test.v1",
+                visual_cues=["catalog_image_similarity"],
+            )
+        ]
+
+    async def product_model(_inputs, candidates, _extra_text):
+        calls.append(("product", candidates))
+        return ProductIdentification(
+            candidates=[
+                IdentifyCandidate(
+                    product_id="a085g00000GjKGLAA3",
+                    name="",
+                    model="",
+                    category="",
+                    confidence_bps=9200,
+                )
+            ]
+        )
+
+    monkeypatch.setattr("app.product_identify._vlm_category", category_model)
+    monkeypatch.setattr("app.product_identify.retrieve_visual_product_candidates", scoped_retrieval)
+    monkeypatch.setattr("app.product_identify._vlm_identify", product_model)
+
+    result = asyncio.run(identify_products([image_path]))
+
+    assert calls[0] == "category"
+    assert calls[1][0] == "retrieval"
+    assert calls[1][1]["categories"] == ("RoboVac",)
+    assert calls[2][0] == "product"
+    assert result["status"] == "auto"
+    assert result["candidates"][0]["model"] == "T2080"
 
 
 def test_short_video_is_sampled_with_source_timestamps(tmp_path, monkeypatch):
@@ -511,3 +781,19 @@ def test_catalog_visual_retrieval_returns_ranked_candidates(tmp_path, monkeypatc
     assert [item.product_number for item in candidates] == ["RED1", "BLUE1"]
     assert candidates[0].score_kind == "rank_score"
     assert candidates[0].evidence_refs == ["attachment-query"]
+
+    scoped = retrieve_visual_product_candidates(
+        [
+            VisualInput(
+                id="query",
+                source_attachment_id="attachment-query",
+                path=query_path,
+                mime="image/png",
+                sha256=hashlib.sha256(query_path.read_bytes()).hexdigest(),
+            )
+        ],
+        limit=2,
+        categories=("test",),
+        product_numbers=("BLUE1",),
+    )
+    assert [item.product_number for item in scoped] == ["BLUE1"]

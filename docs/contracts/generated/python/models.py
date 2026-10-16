@@ -135,6 +135,7 @@ class Intent(StrEnum):
 
 class Action(StrEnum):
     none = 'none'
+    repair = 'repair'
     replenishment = 'replenishment'
     replacement = 'replacement'
     refund = 'refund'
@@ -165,6 +166,24 @@ class IntentCandidate(BaseModel):
     dependencies: List[str] | None = Field(None, max_length=12, title='Dependencies')
     missing_fields: List[str] | None = Field(
         None, max_length=12, title='Missing Fields'
+    )
+
+
+class ProductCategoryCandidate(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    category: constr(min_length=1, max_length=120) = Field(..., title='Category')
+    confidence_bps: conint(ge=0, le=10000) = Field(..., title='Confidence Bps')
+    visual_cues: List[str] | None = Field(None, max_length=8, title='Visual Cues')
+
+
+class ProductCategoryClassification(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    candidates: List[ProductCategoryCandidate] | None = Field(
+        None, max_length=3, title='Candidates'
     )
 
 
@@ -757,6 +776,25 @@ class KnowledgeResult(BaseModel):
 
 
 class Status6(StrEnum):
+    valid = 'valid'
+    expired = 'expired'
+    unknown = 'unknown'
+
+
+class WarrantyDecision(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    status: Status6 = Field(..., title='Status')
+    reason_codes: List[str] = Field(..., title='Reason Codes')
+    evaluated_on: str = Field(..., title='Evaluated On')
+    purchase_date: str | None = Field(None, title='Purchase Date')
+    warranty_end_date: str | None = Field(None, title='Warranty End Date')
+    policy_source_id: str | None = Field(None, title='Policy Source Id')
+    evidence_refs: List[str] | None = Field(None, title='Evidence Refs')
+
+
+class Status7(StrEnum):
     eligible = 'eligible'
     blocked = 'blocked'
     needs_input = 'needs_input'
@@ -768,7 +806,7 @@ class RuleDecision(BaseModel):
         extra='forbid',
     )
     agent_role: Literal['rule'] = Field('rule', title='Agent Role')
-    status: Status6 = Field(..., title='Status')
+    status: Status7 = Field(..., title='Status')
     action: Action = Field(..., title='Action')
     reason_codes: List[str] = Field(..., title='Reason Codes')
     missing_fields: List[str] | None = Field(None, title='Missing Fields')
@@ -777,6 +815,7 @@ class RuleDecision(BaseModel):
         'competition-after-sales.v1', title='Policy Version'
     )
     rule_package_id: str | None = Field(None, title='Rule Package Id')
+    warranty: WarrantyDecision | None = None
 
 
 class Risk(StrEnum):
@@ -806,7 +845,7 @@ class GateResult(BaseModel):
     calibration_version: str = Field(..., title='Calibration Version')
 
 
-class Status7(StrEnum):
+class Status8(StrEnum):
     completed = 'completed'
     needs_input = 'needs_input'
     conflict = 'conflict'
@@ -825,7 +864,7 @@ class AgentResult(BaseModel):
     parent_run_id: str = Field(..., title='Parent Run Id')
     input_hash: str = Field(..., title='Input Hash')
     input_evidence_version: int = Field(..., title='Input Evidence Version')
-    status: Status7 = Field(..., title='Status')
+    status: Status8 = Field(..., title='Status')
     result: OrderResult | KnowledgeResult | RuleDecision = Field(
         ..., discriminator='agent_role', title='Result'
     )
@@ -855,6 +894,15 @@ class KnowledgeSelection(BaseModel):
     )
     source_ids: List[str] = Field(..., max_length=5, title='Source Ids')
     sop_id: str | None = Field(None, title='Sop Id')
+
+
+class QAAcceptance(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    matches: bool = Field(..., title='Matches')
+    confidence_bps: conint(ge=0, le=10000) = Field(..., title='Confidence Bps')
+    answer: constr(min_length=1, max_length=4000) = Field(..., title='Answer')
 
 
 class ResponseType(StrEnum):
@@ -937,6 +985,7 @@ class ResponseState(BaseModel):
 
 class Field1(StrEnum):
     product = 'product'
+    product_category = 'product_category'
     order_ref = 'order_ref'
     line_id = 'line_id'
     received = 'received'
@@ -1188,7 +1237,7 @@ class ExternalCaseSync(BaseModel):
     case_version: conint(ge=1) = Field(..., title='Case Version')
 
 
-class Status8(StrEnum):
+class Status9(StrEnum):
     accepted = 'accepted'
     in_progress = 'in_progress'
     completed = 'completed'
@@ -1202,7 +1251,7 @@ class ExternalCaseResult(BaseModel):
     external_case_ref: constr(min_length=1, max_length=120) = Field(
         ..., title='External Case Ref'
     )
-    status: Status8 = Field(..., title='Status')
+    status: Status9 = Field(..., title='Status')
     provider_event_id: constr(max_length=160) | None = Field(
         None, title='Provider Event Id'
     )
@@ -1361,7 +1410,7 @@ class InputType(StrEnum):
     attachment = 'attachment'
 
 
-class Status9(StrEnum):
+class Status10(StrEnum):
     confirmed = 'confirmed'
     suggested = 'suggested'
     missing = 'missing'
@@ -1379,7 +1428,7 @@ class DealerCardField(BaseModel):
     label: str = Field(..., title='Label')
     input_type: InputType = Field(..., title='Input Type')
     value: str | None = Field(None, title='Value')
-    status: Status9 = Field(..., title='Status')
+    status: Status10 = Field(..., title='Status')
     source: Source = Field(..., title='Source')
     required: bool | None = Field(False, title='Required')
     editable: bool | None = Field(True, title='Editable')

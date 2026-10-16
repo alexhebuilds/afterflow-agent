@@ -73,6 +73,7 @@ from app.db import (
     now,
 )
 from app.model import enqueue
+from app.product_scope import category_options
 from app.service import (
     check_version,
     command,
@@ -114,6 +115,8 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
         return detail_dto(db, service, auth)
     data = body.value
     source_id = f"command:{key}"
+    resume_attachment_refs: list[str] = []
+    resume_with_images = False
     if body.field == "product":
         if not known_product(data):
             raise HTTPException(422, "请从确认的产品型号中选择")
@@ -131,6 +134,32 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
                 confidence_bps=0,
                 confidence_method="visual-text-conflict-resolved.v1",
             )
+    elif body.field == "product_category":
+        if data not in category_options():
+            raise HTTPException(422, "请从提供的产品大类中选择")
+        put_fact(db, service, body.field, data, source_id)
+        pending = service.agent_state.get("pending_product_category") or {}
+        candidate_refs = list(dict.fromkeys(pending.get("attachment_refs") or []))[:8]
+        if candidate_refs:
+            attachments = list(
+                db.scalars(
+                    select(Attachment).where(
+                        Attachment.session_id == service.id,
+                        Attachment.id.in_(candidate_refs),
+                    )
+                )
+            )
+            by_id = {item.id: item for item in attachments}
+            resume_attachment_refs = [
+                item_id
+                for item_id in candidate_refs
+                if item_id in by_id
+                and (
+                    by_id[item_id].mime.startswith("image/")
+                    or by_id[item_id].mime.startswith("video/")
+                )
+            ]
+            resume_with_images = bool(resume_attachment_refs)
     elif body.field == "purchase_date":
         try:
             purchase_date = date.fromisoformat(data)
@@ -177,14 +206,30 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
         )
     counts = service.agent_state.get("question_counts", {})
     counts.pop(body.field, None)
-    service.agent_state = {**service.agent_state, "question_counts": counts, "action_card": None}
+    service.agent_state = {
+        **service.agent_state,
+        "question_counts": counts,
+        "action_card": None,
+        "pending_product_category": (
+            None
+            if body.field == "product_category"
+            else service.agent_state.get("pending_product_category")
+        ),
+    }
     msg = message(
         db,
         service,
         "buyer",
-        f"已提交{body.field}信息" if body.field != "product" else f"确认型号 {data}",
+        (
+            f"确认型号 {data}"
+            if body.field == "product"
+            else f"确认产品大类 {data}，请继续识别图片中的具体产品。"
+            if body.field == "product_category"
+            else f"已提交{body.field}信息"
+        ),
+        attachment_refs=resume_attachment_refs,
     )
-    enqueue(db, service, msg)
+    enqueue(db, service, msg, use_images=resume_with_images)
     return finish(db, service, auth, key, fingerprint, "material_confirmed", "已保存确认信息")
 
 

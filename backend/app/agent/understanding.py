@@ -57,7 +57,7 @@ class FaultRule(Strict):
 
 class IntentRule(Strict):
     intent: Intent
-    action: Literal["none", "replenishment", "replacement", "refund"] = "none"
+    action: Literal["none", "repair", "replenishment", "replacement", "refund"] = "none"
     priority: int = Field(ge=0, le=100)
     route_key: str = Field(min_length=1, max_length=80)
     phrases: list[str] = Field(default_factory=list, max_length=60)
@@ -208,8 +208,10 @@ def _catalog_by_number() -> dict[str, dict]:
 def _product_rules(rules: UnderstandingRules) -> list[ProductRule]:
     catalog = _catalog_by_number()
     merged = []
+    configured_numbers = set()
     for configured in rules.product_overrides:
         profile = catalog.get(configured.product_number.upper(), {})
+        configured_numbers.add(configured.product_number.upper())
         merged.append(
             configured.model_copy(
                 update={
@@ -223,6 +225,30 @@ def _product_rules(rules: UnderstandingRules) -> list[ProductRule]:
                     or profile.get("first_category")
                     or "",
                 }
+            )
+        )
+    # Every controlled catalog PN is a deterministic exact-text signal. Full
+    # catalog names are also admitted as aliases, while curated overrides keep
+    # handling short/ambiguous marketing names such as "S1 Pro".
+    for product_number, profile in catalog.items():
+        if product_number in configured_numbers:
+            continue
+        product_name = str(profile.get("product_name") or product_number).strip()
+        merged.append(
+            ProductRule(
+                product_number=product_number,
+                product_id=str(profile.get("product_id") or "") or None,
+                product_name=product_name,
+                category=str(profile.get("first_category") or ""),
+                # Exact catalog names are handled separately below. Keeping the
+                # PN here prevents fuzzy matching a broad category word such as
+                # "RoboVac" against dozens of product names.
+                aliases=[product_number],
+                context_terms=[
+                    str(item)
+                    for item in (profile.get("category_path") or [])
+                    if item
+                ][:40],
             )
         )
     return merged
@@ -251,6 +277,9 @@ def _product_candidates(
             score = 10000
             explicit_numbers.add(product.product_number)
             matched.append(product.product_number)
+        if _contains(text, product.product_name):
+            score = max(score, 9200)
+            matched.append(product.product_name)
         context_matches = [
             term for term in product.context_terms if _contains(text, term)
         ]

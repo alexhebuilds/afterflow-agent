@@ -36,10 +36,11 @@ export interface IdentifyCandidate {
   product_id: string; name: string; model: string; category: string; confidence_bps: number
 }
 export interface ProductIdentification {
-  status: 'auto' | 'choice' | 'none'
+  status: 'auto' | 'choice' | 'category' | 'none'
   candidates: IdentifyCandidate[]
   observed_text: string | null
   product_category: string | null
+  category_options?: { value: string; label: string }[]
   uploads: { token: string; name: string; mime: string; size: number }[]
 }
 export interface ServiceDetail extends ServiceSummary {

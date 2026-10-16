@@ -255,6 +255,7 @@
           "default": "none",
           "enum": [
             "none",
+            "repair",
             "replenishment",
             "replacement",
             "refund"
@@ -361,6 +362,53 @@
         "intent"
       ],
       "title": "IntentCandidate",
+      "type": "object"
+    },
+    "ProductCategoryCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "visual_cues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Visual Cues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "confidence_bps"
+      ],
+      "title": "ProductCategoryCandidate",
+      "type": "object"
+    },
+    "ProductCategoryClassification": {
+      "additionalProperties": false,
+      "description": "Vision-only broad category ranking; never confirms a concrete product.",
+      "properties": {
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/ProductCategoryCandidate"
+          },
+          "maxItems": 3,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "title": "ProductCategoryClassification",
       "type": "object"
     },
     "ProductCandidate": {
@@ -1853,6 +1901,7 @@
         "action": {
           "enum": [
             "none",
+            "repair",
             "replenishment",
             "replacement",
             "refund"
@@ -2390,6 +2439,81 @@
       "title": "KnowledgeResult",
       "type": "object"
     },
+    "WarrantyDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "valid",
+            "expired",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "evaluated_on": {
+          "title": "Evaluated On",
+          "type": "string"
+        },
+        "purchase_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchase Date"
+        },
+        "warranty_end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warranty End Date"
+        },
+        "policy_source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy Source Id"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "reason_codes",
+        "evaluated_on"
+      ],
+      "title": "WarrantyDecision",
+      "type": "object"
+    },
     "RuleDecision": {
       "additionalProperties": false,
       "properties": {
@@ -2412,6 +2536,7 @@
         "action": {
           "enum": [
             "none",
+            "repair",
             "replenishment",
             "replacement",
             "refund"
@@ -2456,6 +2581,17 @@
           ],
           "default": null,
           "title": "Rule Package Id"
+        },
+        "warranty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WarrantyDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -2675,6 +2811,34 @@
       "title": "KnowledgeSelection",
       "type": "object"
     },
+    "QAAcceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "matches": {
+          "title": "Matches",
+          "type": "boolean"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "answer": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "matches",
+        "confidence_bps",
+        "answer"
+      ],
+      "title": "QAAcceptance",
+      "type": "object"
+    },
     "ResponseState": {
       "additionalProperties": false,
       "properties": {
@@ -2839,6 +3003,7 @@
         "field": {
           "enum": [
             "product",
+            "product_category",
             "order_ref",
             "line_id",
             "received",
@@ -3520,6 +3685,7 @@
           "propertyNames": {
             "enum": [
               "none",
+              "repair",
               "replenishment",
               "replacement",
               "refund"

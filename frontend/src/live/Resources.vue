@@ -182,7 +182,7 @@ watch(
   <div class="page resources-page" :class="`resource-page-${section}`">
     <RouterLink v-if="portal.returnServiceRef && !['orders', 'contact'].includes(section)" :to="`/support/services/${portal.returnServiceRef}`" class="resource-return" @click="portal.clearReturnService()"><ArrowLeft :size="15" />返回本次服务</RouterLink>
     <template v-if="section === 'orders'">
-      <div class="resource-breadcrumb"><RouterLink to="/support/products/t2080">S1 Pro 产品支持</RouterLink><span>/</span><span>订单与质保</span></div>
+      <div class="resource-breadcrumb"><RouterLink to="/support/products">产品目录</RouterLink><span>/</span><span>订单与质保</span></div>
       <div class="order-page-heading"><div><h1>订单与质保核验</h1><p>先验证订单归属，再查看购买渠道、质保状态与可办理路径。</p></div><span class="badge"><Circle :size="10" /> 按服务单独核验</span></div>
       <div class="order-page-grid">
         <section class="panel order-verification">
@@ -195,11 +195,11 @@ watch(
             <li><span>3</span><div><strong>核验后继续办理</strong><small>结果和授权范围会写入服务轨迹</small></div></li>
           </ol>
           <p v-if="portal.capabilities?.orders_mode === 'sandbox'" class="inline-note">当前连接隔离订单数据，仅用于验证查询、授权和状态流转；不代表品牌生产订单系统。</p>
-          <RouterLink :to="{ path: '/support/start', query: { issue: '请帮我核验 S1 Pro T2080 的订单归属、购买渠道和质保状态' } }" class="button primary">开始验证归属 <ArrowRight :size="16" /></RouterLink>
+          <RouterLink :to="{ path: '/support/start', query: { issue: '请帮我核验订单归属、购买渠道和质保状态' } }" class="button primary">开始验证归属 <ArrowRight :size="16" /></RouterLink>
         </section>
         <aside class="order-side">
           <section class="panel"><ShieldCheck :size="22" /><h2>隐私与授权</h2><p>仅在当前服务内保存脱敏材料。查询授权可撤回，工作人员内部备注不会显示给买家。</p></section>
-          <section class="panel"><h2>建议准备</h2><ul><li>订单号或购买邮箱</li><li>购买凭证截图（可选）</li><li>设备型号 T2080</li></ul></section>
+          <section class="panel"><h2>建议准备</h2><ul><li>订单号或购买邮箱</li><li>购买凭证截图（可选）</li><li>设备型号（可在产品目录中查找）</li></ul></section>
         </aside>
       </div>
       <section class="order-service-list" aria-labelledby="order-service-title">

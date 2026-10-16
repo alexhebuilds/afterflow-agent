@@ -290,6 +290,19 @@
     },
     {
       "intent": "after_sales",
+      "action": "repair",
+      "priority": 81,
+      "route_key": "repair_review",
+      "phrases": [
+        "寄修",
+        "申请维修",
+        "送修",
+        "repair request",
+        "send for repair"
+      ]
+    },
+    {
+      "intent": "after_sales",
       "action": "replenishment",
       "priority": 80,
       "route_key": "replenishment_review",

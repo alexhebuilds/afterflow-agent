@@ -12,6 +12,7 @@ from app.agent.understanding import (
     resolve_routes,
 )
 from app.config import get_settings
+from app.product_scope import resolve_product_scope, scope_from_visual_categories
 
 
 @pytest.mark.parametrize(
@@ -65,8 +66,10 @@ def test_multi_demand_ids_and_routes_are_independent():
 
 
 def test_route_boundaries_keep_not_found_separate_from_dealer_authorization():
-    candidate = analyze_text("T2080 我要退款").intents[0].model_copy(
-        update={"request_item_id": "request-1"}
+    candidate = (
+        analyze_text("T2080 我要退款")
+        .intents[0]
+        .model_copy(update={"request_item_id": "request-1"})
     )
     unknown = resolve_routes(
         [candidate],
@@ -115,3 +118,47 @@ def test_rules_hot_reload_and_invalid_config_fail_closed(tmp_path, monkeypatch):
 def test_full_catalog_products_are_valid_business_products():
     assert known_product("T6010")
     assert product_title("T6010").endswith("T6010")
+
+
+def test_explicit_full_catalog_pn_resolves_before_vision():
+    result = analyze_text("T8400 摄像头没有画面")
+    assert result.product_resolution.status == "resolved"
+    assert result.product_resolution.product_number == "T8400"
+    assert result.product_candidates[0].category == "Wired Cam"
+
+    named = analyze_text("RoboVac 11S 充不上电")
+    assert named.product_resolution.status == "resolved"
+    assert named.product_resolution.product_number == "T2108"
+
+
+def test_product_category_scope_is_determined_without_a_vision_call():
+    robovac = resolve_product_scope("扫地机器人充不上电")
+    assert robovac.status == "category"
+    assert robovac.categories == ("RoboVac",)
+    assert "T2080" in robovac.product_numbers
+
+    camera = resolve_product_scope("摄像头离线了")
+    assert camera.status == "category"
+    assert set(camera.categories) == {
+        "Battery Camera",
+        "Wired Cam",
+        "Smart Floodlight",
+        "PoE NVR",
+    }
+
+    assert resolve_product_scope("指示灯闪烁").status == "needs_category"
+
+
+def test_visual_category_scope_requires_a_clear_controlled_winner():
+    resolved = scope_from_visual_categories([("RoboVac", 9100), ("HomeVac", 6200)])
+    assert resolved.status == "category"
+    assert resolved.categories == ("RoboVac",)
+    assert resolved.source == "visual_category_model"
+    assert "T2080" in resolved.product_numbers
+
+    assert scope_from_visual_categories([("RoboVac", 6400)]).status == "needs_category"
+    assert (
+        scope_from_visual_categories([("RoboVac", 8000), ("HomeVac", 7700)]).status
+        == "needs_category"
+    )
+    assert scope_from_visual_categories([("not-in-catalog", 9999)]).status == "needs_category"

@@ -51,7 +51,7 @@ const failedProductImages = ref<string[]>([])
 const orderRef = ref('')
 const proofId = ref('')
 const reviewNote = ref('')
-const purchase = ref({ product: 'T2080', country: '', seller_name: '', purchase_date: '',
+const purchase = ref({ product: '', country: '', seller_name: '', purchase_date: '',
   warranty_end_date: '', policy_source_id: '' })
 const dealerCardId = ref('')
 const dealerForm = ref({
@@ -65,6 +65,36 @@ const dealerForm = ref({
 const correctionField = ref('product')
 const correctionValue = ref('')
 const ended = computed(() => service.value?.status === 'closed')
+const serviceProduct = ref<ProductSummary | null>(null)
+const serviceProductRequests = new Map<string, Promise<ProductSummary | null>>()
+// service.product 形如「eufy S1 Pro 扫地机器人 · T2080」，取最后一个 · 之后的 PN
+function pnFromProductTitle(title: string) {
+  const trimmed = title.trim()
+  const idx = trimmed.lastIndexOf('·')
+  return (idx >= 0 ? trimmed.slice(idx + 1) : trimmed).trim()
+}
+function requestServiceProduct(title: string) {
+  const key = pnFromProductTitle(title).toUpperCase()
+  if (!key) return Promise.resolve(null)
+  const existing = serviceProductRequests.get(key)
+  if (existing) return existing
+  const request = api<ProductSummary>(`/products/${encodeURIComponent(key)}`)
+    .then(product => {
+      // 仅当返回产品与当前服务的 PN 一致时才更新，避免切换服务后旧请求覆盖
+      const currentPn = pnFromProductTitle(service.value?.product ?? '').toUpperCase()
+      if (product.model_number?.toUpperCase() === currentPn) serviceProduct.value = product
+      return product
+    })
+    .catch(() => {
+      serviceProductRequests.delete(key)
+      return null
+    })
+  serviceProductRequests.set(key, request)
+  return request
+}
+const serviceProductImage = computed(() =>
+  serviceProduct.value?.image_url && !failedProductImages.value.includes(serviceProduct.value.product_id)
+    ? serviceProduct.value.image_url : null)
 const awaitingFirstAnalysis = computed(() =>
   !props.staff
   && !service.value?.run
@@ -78,7 +108,6 @@ const buyerMilestones = computed(() => {
     { label: '服务已结束', state: closed ? 'done' : 'pending' },
   ]
 })
-const isS1Product = computed(() => /T2080|S1 Pro/i.test(service.value?.product ?? ''))
 const messageDraftKey = computed(() => `traceweave:service-draft:${props.serviceRef}`)
 const visibleMessages = computed(() => {
   const messages = service.value?.messages ?? []
@@ -259,6 +288,14 @@ function acceptService(value: ServiceDetail, current: number) {
   value.messages.forEach(message => knownMessageIds.add(message.id))
   messageBaselineReady = true
   service.value = value
+  if (value.product) {
+    void requestServiceProduct(value.product).then(product => {
+      // 核验表单预填真实 PN；产品未识别（如「待识别产品」）时留空由工作人员填写
+      if (product?.model_number && !purchase.value.product) {
+        purchase.value.product = product.model_number
+      }
+    })
+  }
   void hydrateProductChoices(value, current)
   hydrateDealerCard(value)
   const latestReply = newReplies.at(-1)
@@ -305,6 +342,8 @@ watch(() => props.serviceRef, async () => {
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
   productChoices.value = {}; failedProductImages.value = []
+  serviceProduct.value = null
+  purchase.value = { ...purchase.value, product: '' }
   dealerCardId.value = ''
   firstTurnFailed.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
@@ -749,7 +788,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
     <div class="service-main">
       <div class="detail-heading">
         <RouterLink v-if="!staff" to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
-        <img v-if="!staff && isS1Product" class="detail-product-image" src="/pixso/product-s1-scene.png" alt="">
+        <img v-if="!staff && serviceProductImage" class="detail-product-image" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)">
         <div class="detail-title"><div class="eyebrow">{{ service.product }} / 服务记录</div><h1>{{ service.title }}</h1><p class="quiet">{{ date(service.created_at) }} 发起 · {{ date(service.updated_at) }} 更新</p></div>
         <div class="detail-heading-actions"><span class="badge" :class="service.status">{{ label(service.status) }}</span><details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="tab = 'materials'">查看材料</button><button type="button" @click="tab = 'progress'">查看处理进度</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details></div>
       </div>
@@ -828,6 +867,20 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
                   <em>确认这是我的设备</em>
                 </span>
               </button>
+            </div>
+          </template>
+          <template v-else-if="service.action_card.field === 'product_category' && service.action_card.options?.length">
+            <h3>先确认产品大类</h3>
+            <p>选择设备所属大类后，系统只会在该范围内调用视觉模型识别具体产品。</p>
+            <div class="button-row" role="group" aria-label="产品大类">
+              <button
+                v-for="option in service.action_card.options"
+                :key="option.value"
+                type="button"
+                class="button small"
+                :disabled="busy"
+                @click="submitMaterial(String(option.value))"
+              >{{ option.label }}</button>
             </div>
           </template>
           <template v-else>
@@ -1008,7 +1061,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
     <aside v-if="!staff" class="buyer-context-panel" aria-label="服务上下文">
       <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" :suspend-media="suspendDigitalHumanMedia" />
       <div class="context-heading"><div><div class="eyebrow">SERVICE CONTEXT</div><h2>服务上下文</h2></div><span class="badge" :class="service.status">{{ label(service.status) }}</span></div>
-      <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
+      <div class="context-product-card"><img v-if="serviceProductImage" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)"><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
       <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
       <section><h2>处理事项</h2><div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div><article v-for="task in service.tasks" :key="task.id" class="context-task"><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span><p>{{ task.resolution || task.detail }}</p></article><article v-for="item in service.cases" :key="item.id" class="context-task"><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span><p>{{ item.summary }}</p></article></section>
       <section class="context-privacy"><ShieldCheck :size="17" /><p>仅展示买家可见状态；内部备注、规则和审计信息不会在这里出现。</p></section>
