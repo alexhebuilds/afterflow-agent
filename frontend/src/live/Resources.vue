@@ -9,14 +9,17 @@ import {
   ChevronLeft,
   ChevronRight,
   Circle,
+  Download,
   FileText,
   Headphones,
   ImageOff,
   MessageSquarePlus,
   Package,
   PackageCheck,
+  Play,
   Search,
   ShieldCheck,
+  Video,
 } from '@lucide/vue'
 import { api, usePortal } from './store'
 import { label } from './types'
@@ -39,6 +42,7 @@ const product = ref<ProductDetail>()
 const productTotal = ref(0)
 const productOffset = ref(0)
 const failedImages = ref<string[]>([])
+const failedResourceImages = ref<string[]>([])
 const busy = ref(false)
 const error = ref('')
 const language = ref('all')
@@ -55,10 +59,17 @@ const productIdentifier = computed(() =>
 const visibleDocuments = computed(() => documents.value.filter(document =>
   language.value === 'all' || document.language.startsWith(language.value)))
 const manuals = computed(() => visibleDocuments.value.filter(document => document.kind === 'manual'))
-const articles = computed(() => visibleDocuments.value.filter(document => document.kind !== 'manual'))
+const articles = computed(() => visibleDocuments.value.filter(document => document.kind === 'article'))
+const videos = computed(() => visibleDocuments.value.filter(document => document.kind === 'video'))
 const resourcePages = computed(() => Math.max(1, Math.ceil(visibleDocuments.value.length / resourcePageSize)))
 const displayDocuments = computed(() => {
-  if (productIdentifier.value) return visibleDocuments.value.slice(0, 8)
+  if (productIdentifier.value) {
+    return [
+      ...manuals.value.slice(0, 6),
+      ...articles.value.slice(0, 6),
+      ...videos.value.slice(0, 8),
+    ]
+  }
   const start = (resourcePage.value - 1) * resourcePageSize
   return visibleDocuments.value.slice(start, start + resourcePageSize)
 })
@@ -73,7 +84,7 @@ const orderServices = computed(() => portal.services.filter(service =>
   /订单|质保|物流|补发|换货|退款/.test(`${service.title} ${service.next_action}`)).slice(0, 5))
 const catalogPage = computed(() => Math.floor(productOffset.value / 24) + 1)
 const catalogPages = computed(() => Math.max(1, Math.ceil(productTotal.value / 24)))
-const typeLabel = (value: string) => ({ manual: '说明书', article: '支持文章', video: '故障视频' })[value] ?? '官方资料'
+const typeLabel = (value: string) => ({ manual: '说明书', article: '支持文章', video: '官方视频' })[value] ?? '官方资料'
 const categoryLabel = (item: ProductSummary) =>
   item.second_category || item.first_category || '产品支持'
 const imageAvailable = (item: ProductSummary) =>
@@ -81,6 +92,16 @@ const imageAvailable = (item: ProductSummary) =>
 const markImageUnavailable = (item: ProductSummary) => {
   if (!failedImages.value.includes(item.product_id)) {
     failedImages.value = [...failedImages.value, item.product_id]
+  }
+}
+const resourcePageUrl = (item: Document) => item.source_url || item.url
+const resourceImageAvailable = (item: Document) =>
+  Boolean(item.kind === 'video'
+    && item.thumbnail_url
+    && !failedResourceImages.value.includes(item.id))
+const markResourceImageUnavailable = (item: Document) => {
+  if (!failedResourceImages.value.includes(item.id)) {
+    failedResourceImages.value = [...failedResourceImages.value, item.id]
   }
 }
 const productIssue = computed(() => {
@@ -244,17 +265,26 @@ watch(
             <div class="product-tags"><span>{{ categoryLabel(product) }}</span><span>{{ product.model_number ? `型号 ${product.model_number}` : '型号未公开' }}{{ product.brand ? ` · ${product.brand}` : '' }}</span></div>
             <h1>{{ product.product_name }}</h1>
             <p>{{ product.description || '查看该产品适用的官方说明书与支持文章，发起服务时会自动携带产品型号和当前问题。' }}</p>
-            <small>支持资料 {{ visibleDocuments.length }} 篇 · 说明书 {{ manuals.length }} · 支持文章 {{ articles.length }}</small>
+            <small>支持资料 {{ visibleDocuments.length }} 篇 · 说明书 {{ manuals.length }} · 支持文章 {{ articles.length }} · 官方视频 {{ videos.length }}</small>
             <div class="button-row"><RouterLink :to="{ path: '/support/start', query: { issue: productIssue, product_id: product.product_id } }" class="button primary"><MessageSquarePlus :size="16" />问问这个产品</RouterLink><a v-if="product.source_product_url" :href="product.source_product_url" target="_blank" rel="noopener noreferrer" class="button"><BookOpen :size="16" />官方产品页</a></div>
           </div>
         </section>
         <nav class="product-tabs" aria-label="产品资料分类"><span class="active">概览</span><RouterLink :to="{ path: '/support/manuals', query: { q: product.model_number || product.product_name } }">说明书</RouterLink><RouterLink :to="{ path: '/support/search', query: { q: product.model_number || product.product_name } }">支持文章</RouterLink></nav>
         <div class="product-detail-grid">
           <section class="product-documents">
-            <header><h2>说明书与支持文章</h2><span>按语言与版本分别标注</span></header>
-            <a v-for="document in displayDocuments" :key="document.id" :href="document.url" target="_blank" rel="noopener noreferrer" class="product-document-row">
-              <div><h3>{{ document.title }}</h3><small>{{ typeLabel(document.kind) }} · {{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : '' }}</small></div><span>打开资料 <ArrowUpRight :size="14" /></span>
-            </a>
+            <header><h2>说明书、支持文章与官方视频</h2><span>按语言与版本分别标注</span></header>
+            <article v-for="document in displayDocuments" :key="document.id" class="product-document-row resource-document-card" :class="{ video: document.kind === 'video' }">
+              <div v-if="document.kind === 'video'" class="resource-thumbnail">
+                <img v-if="resourceImageAvailable(document)" :src="document.thumbnail_url!" :alt="`${document.title} 视频缩略图`" loading="lazy" @error="markResourceImageUnavailable(document)">
+                <div v-else><Video :size="20" /><span>官方视频</span></div>
+              </div>
+              <div class="resource-document-copy"><h3>{{ document.title }}</h3><small>{{ typeLabel(document.kind) }} · {{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : '' }}</small></div>
+              <div class="resource-document-actions">
+                <a v-if="resourcePageUrl(document)" :href="resourcePageUrl(document) || undefined" target="_blank" rel="noopener noreferrer">{{ document.kind === 'video' ? '查看官方页面' : document.kind === 'manual' ? '查看官方文档' : '查看支持文章' }} <ArrowUpRight :size="14" /></a>
+                <a v-if="document.download_url" :href="document.download_url" target="_blank" rel="noopener noreferrer"><Download :size="14" />下载原文</a>
+                <a v-if="document.video_url" :href="document.video_url" target="_blank" rel="noopener noreferrer"><Play :size="14" />播放官方视频</a>
+              </div>
+            </article>
             <div v-if="!visibleDocuments.length" class="empty">当前没有可展示的官方资料。</div>
           </section>
           <aside class="product-order-card">
@@ -291,10 +321,10 @@ watch(
     <template v-else>
       <section class="help-search-panel">
         <h1>{{ section === 'manuals' ? '说明书与使用指南' : '帮助资料' }}</h1>
-        <p>搜索产品、说明书与支持文章；结果会标注版本与语言，资料原文语言与界面语言相互独立。</p>
+        <p>搜索产品、说明书、支持文章与官方视频；结果会标注版本与语言，资料原文语言与界面语言相互独立。</p>
         <form class="resource-search" @submit.prevent="submitSearch"><Search :size="20" /><label class="sr-only" for="resource-query">搜索产品资料</label><input id="resource-query" v-model="query" list="resource-suggestions" placeholder="输入现象或关键词，例如：S1 Pro 充不上电" maxlength="500"><datalist id="resource-suggestions"><option v-for="item in suggestions" :key="item" :value="item" /></datalist><button class="button primary" :disabled="busy">搜索</button></form>
         <div v-if="recentSearches.length" class="recent-searches"><span>最近搜索</span><button v-for="item in recentSearches" :key="item" type="button" @click="query = item; submitSearch()">{{ item }}</button></div>
-        <div class="filters"><span>筛选</span><label>类型<select v-model="kind" @change="submitSearch"><option value="">全部</option><option value="manual">说明书</option><option value="article">支持文章</option><option value="video">故障视频</option></select></label><label>语言<select v-model="language" @change="submitSearch"><option value="all">全部语言</option><option value="zh">简体中文</option><option value="en">English</option></select></label></div>
+        <div class="filters"><span>筛选</span><label>类型<select v-model="kind" @change="submitSearch"><option value="">全部</option><option value="manual">说明书</option><option value="article">支持文章</option><option value="video">官方视频</option></select></label><label>语言<select v-model="language" @change="submitSearch"><option value="all">全部语言</option><option value="zh">简体中文</option><option value="en">English</option></select></label></div>
       </section>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-if="busy" class="empty" role="status">正在检索资料…</p>
@@ -306,11 +336,25 @@ watch(
               <RouterLink v-for="item in products" :key="item.product_id" :to="`/support/products/${item.product_id}`" class="help-product-row"><img v-if="imageAvailable(item)" :src="item.image_url!" :alt="`${item.product_name} 产品图`" loading="lazy" @error="markImageUnavailable(item)"><div v-else class="product-image-placeholder"><Package :size="24" /><span>暂无产品图</span></div><div><h3>{{ item.product_name }}</h3><p>品类：{{ categoryLabel(item) }} · 型号 {{ item.model_number || '未公开' }}</p><span>设备遇到问题　查阅资料</span></div><ArrowRight :size="17" /></RouterLink>
             </div>
           </section>
-          <section v-if="passages.length" class="passages"><h2>说明书中的相关内容（{{ passages.length }}）</h2><article v-for="passage in passages" :key="passage.id" class="passage"><div class="eyebrow">原文摘录{{ passage.page ? ` · 第 ${passage.page} 页` : '' }}</div><p>{{ passage.content }}</p><a :href="passage.url" target="_blank" rel="noopener noreferrer" class="text-link">{{ passage.title }} <ArrowUpRight :size="15" /></a></article></section>
+          <section v-if="passages.length" class="passages"><h2>说明书中的相关内容（{{ passages.length }}）</h2><article v-for="passage in passages" :key="passage.id" class="passage"><div class="eyebrow">原文摘录{{ passage.page ? ` · 第 ${passage.page} 页` : '' }}</div><p>{{ passage.content }}</p><a v-if="passage.url" :href="passage.url" target="_blank" rel="noopener noreferrer" class="text-link">{{ passage.title }} <ArrowUpRight :size="15" /></a></article></section>
           <section class="resource-results">
-            <h2>{{ section === 'manuals' ? '说明书' : '支持文章与说明书' }}（{{ visibleDocuments.length }}）</h2>
+            <h2>{{ section === 'manuals' ? '说明书' : '官方资料与视频' }}（{{ visibleDocuments.length }}）</h2>
             <div v-if="!visibleDocuments.length && !passages.length && !error" class="empty bordered"><BookOpen :size="30" /><h3>没有找到匹配资料</h3><p>试试更短的关键词，或直接描述设备问题。</p></div>
-            <div class="document-list"><a v-for="document in displayDocuments" :key="document.id" :href="document.url" target="_blank" rel="noopener noreferrer" class="document-row"><span class="document-kind">{{ typeLabel(document.kind) }}</span><div><h3>{{ document.title }}</h3><p v-if="document.indexed">可检索官方原文，打开后核对适用版本与操作条件。</p><small>{{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : ' · 外部链接' }}</small></div><span class="document-open">打开资料 <ArrowUpRight :size="14" /></span></a></div>
+            <div class="document-list">
+              <article v-for="document in displayDocuments" :key="document.id" class="document-row resource-document-card" :class="{ video: document.kind === 'video' }">
+                <div v-if="document.kind === 'video'" class="resource-thumbnail">
+                  <img v-if="resourceImageAvailable(document)" :src="document.thumbnail_url!" :alt="`${document.title} 视频缩略图`" loading="lazy" @error="markResourceImageUnavailable(document)">
+                  <div v-else><Video :size="20" /><span>官方视频</span></div>
+                </div>
+                <span class="document-kind">{{ typeLabel(document.kind) }}</span>
+                <div class="resource-document-copy"><h3>{{ document.title }}</h3><p v-if="document.indexed">可检索官方原文，打开后核对适用版本与操作条件。</p><small>{{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : ' · 官方外部资源' }}</small></div>
+                <div class="resource-document-actions">
+                  <a v-if="resourcePageUrl(document)" :href="resourcePageUrl(document) || undefined" target="_blank" rel="noopener noreferrer">{{ document.kind === 'video' ? '查看官方页面' : document.kind === 'manual' ? '查看官方文档' : '查看支持文章' }} <ArrowUpRight :size="14" /></a>
+                  <a v-if="document.download_url" :href="document.download_url" target="_blank" rel="noopener noreferrer"><Download :size="14" />下载原文</a>
+                  <a v-if="document.video_url" :href="document.video_url" target="_blank" rel="noopener noreferrer"><Play :size="14" />播放官方视频</a>
+                </div>
+              </article>
+            </div>
             <nav v-if="resourcePages > 1" class="resource-pagination" aria-label="资料结果分页"><button class="icon-button" :disabled="resourcePage === 1" aria-label="上一页资料" @click="resourcePage--"><ChevronLeft :size="16" /></button><span>{{ resourcePage }} / {{ resourcePages }}</span><button class="icon-button" :disabled="resourcePage === resourcePages" aria-label="下一页资料" @click="resourcePage++"><ChevronRight :size="16" /></button></nav>
           </section>
         </main>

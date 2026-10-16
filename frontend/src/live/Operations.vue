@@ -22,6 +22,7 @@ const knowledgeQuery = ref('')
 const knowledgePage = ref(1)
 const knowledgePageSize = 20
 const selected = ref<Knowledge>()
+const sourceById = (id: string) => sources.value.find(source => source.id === id)
 const reason = ref('')
 const creating = ref(false)
 const form = ref({ title: '', answer: '', conditions: '', source_ids: [] as string[] })
@@ -345,7 +346,7 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
       <article v-else-if="selected" class="knowledge-editor knowledge-detail">
         <div class="section-heading"><span class="badge">{{ label(selected.state) }} · v{{ selected.version }}</span><button class="text-link" @click="revise">复制为修订草稿</button></div>
         <h2>{{ selected.title }}</h2><h3>适用条件</h3><p class="preserve">{{ selected.conditions }}</p><h3>解答</h3><p class="preserve">{{ selected.answer }}</p>
-        <h3>引用来源</h3><a v-for="id in selected.source_ids" :key="id" :href="sources.find(source => source.id === id)?.url" target="_blank" rel="noopener" class="source-link">{{ sources.find(source => source.id === id)?.title ?? id }}</a>
+        <h3>引用来源</h3><template v-for="id in selected.source_ids" :key="id"><a v-if="sourceById(id)?.url" :href="sourceById(id)?.url || undefined" target="_blank" rel="noopener" class="source-link">{{ sourceById(id)?.title ?? id }}</a><span v-else class="source-link">{{ sourceById(id)?.title ?? id }} · 暂无外部链接</span></template>
         <div v-if="Object.keys(selected.checks).length" class="check-results"><h3>实际检查结果</h3><p>来源校验：{{ selected.checks.sources_verified ? '通过' : '未通过' }}</p><p>常见个人信息格式检查：{{ selected.checks.privacy_pattern_check ? '通过' : '未通过' }}</p><small>{{ selected.checks.method }}</small></div>
         <form @submit.prevent><label>处理依据<textarea v-model="reason" rows="2" placeholder="记录人工核验结论或撤回原因" /></label><div class="button-row">
           <button v-if="selected.state === 'draft'" class="button primary small" :disabled="busy" @click="action('review')">确认人工审核</button>

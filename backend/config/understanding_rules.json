@@ -248,8 +248,16 @@
         "真人客服",
         "工作人员",
         "转客服",
+        "不想自己安装",
+        "不想安装",
+        "找人安装",
+        "找人装",
+        "上门安装",
+        "安装服务",
         "human agent",
-        "agent please"
+        "agent please",
+        "professional installation",
+        "installation service"
       ]
     },
     {
@@ -361,9 +369,30 @@
         "怎么清洁",
         "如何清洁",
         "怎么设置",
+        "安装",
+        "快速开始",
+        "入门",
+        "开箱",
+        "配网",
+        "联网",
+        "Wi-Fi",
+        "wifi",
+        "App",
+        "应用控制",
+        "更换电池",
+        "多楼层",
+        "维护",
         "how to use",
         "how do i clean",
-        "setup"
+        "setup",
+        "install",
+        "quick start",
+        "unboxing",
+        "pairing",
+        "connect",
+        "replace battery",
+        "multi-floor",
+        "maintenance"
       ]
     }
   ],

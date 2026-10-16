@@ -435,6 +435,7 @@ def test_real_retrieval_uses_indexed_text(client):
 
 
 def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monkeypatch):
+    product_id = "a085g00000GjKGLAA3"
     profile_path = tmp_path / "products.json"
     resource_path = tmp_path / "resources.json"
     image_dir = tmp_path / "product_images"
@@ -442,15 +443,15 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
     image_stream = io.BytesIO()
     Image.new("RGB", (8, 8), "white").save(image_stream, format="PNG")
     image_data = image_stream.getvalue()
-    image_path = image_dir / "official-product-id.png"
+    image_path = image_dir / f"{product_id}.png"
     image_path.write_bytes(image_data)
     profile_path.write_text(
         json.dumps(
             [
                 {
-                    "product_id": "official-product-id",
-                    "product_name": "Official Test Camera",
-                    "model_number": "T9999",
+                    "product_id": product_id,
+                    "product_name": "eufy S1 Pro",
+                    "model_number": "T2080",
                     "brand": "Eufy",
                     "first_category": "Camera",
                     "second_category": "Indoor",
@@ -458,10 +459,10 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
                     "image_urls": ["https://support.eufy.com/product.png"],
                     "images": [
                         {
-                            "product_id": "official-product-id",
+                            "product_id": product_id,
                             "position": 1,
                             "relative_path": (
-                                "product_images/official-product-id.png"
+                                f"product_images/{product_id}.png"
                             ),
                             "media_type": "image/png",
                             "bytes": len(image_data),
@@ -473,9 +474,9 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
                     "support_resource_ids": {
                         "downloads": ["official-download"],
                         "articles": ["official-article"],
-                        "videos": [],
+                        "videos": ["official-video"],
                     },
-                    "support_counts": {"downloads": 1, "articles": 1, "videos": 0},
+                    "support_counts": {"downloads": 1, "articles": 1, "videos": 1},
                     "field_availability": {"images": "published"},
                 },
                 {
@@ -494,17 +495,29 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
                 {
                     "resource_id": "official-download",
                     "resource_type": "download",
-                    "title": "Official Test Manual",
-                    "source_url": "https://service.eufy.com/manual.pdf",
-                    "product_ids": ["official-product-id"],
+                    "title": "S1 Pro Quick Start Guide",
+                    "source_url": "https://service.eufy.com/manual",
+                    "download_url": "https://download.eufy.com/s1-pro.pdf",
+                    "manual_language": "en_US",
+                    "product_ids": [product_id],
                 },
                 {
                     "resource_id": "official-article",
                     "resource_type": "article",
                     "title": "Official Test Article",
                     "source_url": "https://service.eufy.com/article-description/test",
-                    "product_ids": ["official-product-id"],
-                }
+                    "product_ids": [product_id],
+                },
+                {
+                    "resource_id": "official-video",
+                    "resource_type": "video",
+                    "title": "How to Connect eufy Robot Vacuum Omni S1 Pro to Wi-Fi",
+                    "source_url": "https://service.eufy.com/article-description/connect",
+                    "video_url": "https://www.youtube.com/embed/example",
+                    "thumbnail_url": "https://img.youtube.com/example.jpg",
+                    "language": "en_US",
+                    "product_ids": [product_id],
+                },
             ]
         ),
         encoding="utf-8",
@@ -513,31 +526,63 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
     monkeypatch.setattr(settings, "product_catalog_path", str(profile_path))
     monkeypatch.setattr(settings, "product_resource_path", str(resource_path))
     monkeypatch.setattr(settings, "product_asset_root", str(tmp_path))
+    with SessionLocal.begin() as db:
+        db.add(
+            Document(
+                id="rag-manual",
+                title="RAG S1 Pro Manual",
+                url="https://legacy.example/manual",
+                kind="manual",
+                source_layer="official",
+                source_record_id="official-download",
+                product_ids=[product_id],
+                product_numbers=["T2080"],
+            )
+        )
 
-    listing = client.get("/api/products?q=T9999").json()
+    listing = client.get("/api/products?q=T2080").json()
     assert listing["total"] == 1
     assert listing["products"][0]["image_url"].endswith(
-        "/products/official-product-id/image"
+        f"/products/{product_id}/image"
     )
-    detail = client.get("/api/products/t9999").json()
-    assert detail["product_name"] == "Official Test Camera"
-    assert detail["resources"][0]["title"] == "Official Test Manual"
+    detail = client.get("/api/products/T2080").json()
+    assert detail["product_name"] == "eufy S1 Pro"
+    assert detail["resources"][0]["title"] == "S1 Pro Quick Start Guide"
+    assert detail["resources"][0]["url"] == "https://download.eufy.com/s1-pro.pdf"
+    assert detail["resources"][0]["source_url"] == "https://service.eufy.com/manual"
+    assert detail["resources"][0]["download_url"] == "https://download.eufy.com/s1-pro.pdf"
     assert detail["resources"][1]["title"] == "Official Test Article"
     assert detail["resources"][1]["indexed"] is False
-    resource_search = client.get("/api/resources?q=T9999").json()
+    assert detail["resources"][2]["kind"] == "video"
+    assert detail["resources"][2]["video_url"] == (
+        "https://www.youtube.com/embed/example"
+    )
+    assert detail["resources"][2]["thumbnail_url"] == (
+        "https://img.youtube.com/example.jpg"
+    )
+    assert detail["resources"][2]["url"] == (
+        "https://service.eufy.com/article-description/connect"
+    )
+    resource_search = client.get("/api/resources?q=T2080").json()
     assert {item["title"] for item in resource_search["resources"]} == {
-        "Official Test Manual",
+        "S1 Pro Quick Start Guide",
         "Official Test Article",
+        "How to Connect eufy Robot Vacuum Omni S1 Pro to Wi-Fi",
     }
     assert all(item["indexed"] is False for item in resource_search["resources"])
     article_search = client.get("/api/resources?q=Official&kind=article").json()
     assert [item["title"] for item in article_search["resources"]] == [
         "Official Test Article"
     ]
+    rag_document = client.get("/api/resources?q=RAG").json()["documents"][0]
+    assert rag_document["source_url"] == "https://service.eufy.com/manual"
+    assert rag_document["download_url"] == "https://download.eufy.com/s1-pro.pdf"
+    assert rag_document["url"] == "https://download.eufy.com/s1-pro.pdf"
+    assert rag_document["official"] is True
     assert client.get("/api/products/not-a-product").status_code == 404
 
-    first = client.get("/api/products/T9999/image")
-    second = client.get("/api/products/official-product-id/image")
+    first = client.get("/api/products/T2080/image")
+    second = client.get(f"/api/products/{product_id}/image")
     assert first.status_code == 200
     assert first.headers["content-type"] == "image/png"
     assert second.content == first.content
@@ -550,20 +595,24 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
         client,
         "/api/services",
         {
-            "content": "This camera does not work",
-            "product_id": "official-product-id",
+            "content": "How do I connect this product to Wi-Fi?",
+            "product_id": product_id,
         },
     )
     assert created.status_code == 201, created.text
-    assert created.json()["product"] == "Official Test Camera · T9999"
+    payload = created.json()
+    assert payload["product"] == "eufy S1 Pro · T2080"
+    recommended = payload["messages"][-1]["citations"]
+    assert any(item["kind"] == "manual" and item["download_url"] for item in recommended)
+    assert any(item["kind"] == "video" and item["video_url"] for item in recommended)
     with SessionLocal() as db:
         service = db.scalar(select(Service))
         context = service.agent_state["product_context"]
-        assert context["product_id"] == "official-product-id"
-        assert context["pn"] == "T9999"
+        assert context["product_id"] == product_id
+        assert context["pn"] == "T2080"
         assert len(context["profile_version"]) == 64
         product_fact = facts(db, service)["product"]
-        assert product_fact.value == {"value": "T9999"}
+        assert product_fact.value == {"value": "T2080"}
         assert product_fact.sources[-1]["kind"] == "controlled_catalog"
         assert product_fact.confidence_bps == 10000
 
@@ -573,6 +622,38 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
         {"content": "arbitrary product", "product": "client supplied product"},
     )
     assert arbitrary.status_code == 422
+
+
+def test_real_s1_pro_detail_exposes_competition_product_resources(client):
+    detail = client.get("/api/products/T2080").json()
+    by_title = {item["title"]: item for item in detail["resources"]}
+
+    assert detail["product_id"] == "a085g00000GjKGLAA3"
+    assert {
+        "eufy S1 Pro User Guide (T2080)",
+        "eufy S1 Pro 取扱説明書 (T2080)",
+        "eufy S1 Pro Benutzerhandbuch (T2080)",
+        "S1 Pro Quick Start Guide",
+        "eufy S1 Pro 用户指南 (T2080)",
+        "eufy S1 Pro Guide de l'utilisateur (T2080)",
+    }.issubset(by_title)
+    expected_videos = {
+        "How to Control eufy Robot Vacuum Omni S1 Pro via the eufy Clean App",
+        "eufy Robot Vacuum Omni S1 Pro Cleaning and Maintenance",
+        "How to Connect eufy Robot Vacuum Omni S1 Pro to Wi-Fi",
+        "eufy Robot Vacuum Omni S1 Pro Unboxing and Quick Start Guide",
+        "eufy Robot Vacuum Omni S1 Pro Multi-Floor Usage Guide",
+        "eufy Robot Vacuum Omni S1 Pro How to Replace the Battery",
+    }
+    assert expected_videos.issubset(by_title)
+    for title in expected_videos:
+        video = by_title[title]
+        assert video["kind"] == "video"
+        assert video["source_url"].startswith("https://service.eufy.com/")
+        assert video["video_url"].startswith("https://www.youtube.com/embed/")
+        assert video["url"] == video["source_url"]
+        assert video["official"] is True
+        assert video["indexed"] is False
 
 
 def test_knowledge_gates_real_metrics_and_rollback(client):

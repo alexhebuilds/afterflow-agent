@@ -248,6 +248,78 @@ def test_controlled_product_context_compiles_normalized_request(client):
         assert task.state["normalized_request_hash"] == normalized["input_hash"]
 
 
+def test_controlled_usage_keeps_rag_evidence_separate_from_video_resources(
+    client,
+    monkeypatch,
+):
+    monkeypatch.setattr("app.agent.tools.vector_store.query", lambda *_args, **_kwargs: [])
+    source()
+    identify(client)
+    response = post(
+        client,
+        "/api/services",
+        {
+            "content": "怎么清洁滤网？",
+            "product_id": "a085g00000GjKGLAA3",
+        },
+    )
+    assert response.status_code == 201, response.text
+
+    service = process(client, response.json())
+    citations = service["messages"][-1]["citations"]
+    video = next(item for item in citations if item["kind"] == "video")
+    manual = next(item for item in citations if item["id"] == "official-manual:1")
+
+    assert video["title"] == "eufy Robot Vacuum Omni S1 Pro Cleaning and Maintenance"
+    assert video["source_url"].startswith("https://service.eufy.com/")
+    assert video["video_url"].startswith("https://www.youtube.com/embed/")
+    assert manual["content"].startswith("清洁滤网后")
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service))
+        bindings = stored.agent_state["response"]["claim_evidence_bindings"]
+    evidence_refs = {
+        evidence_ref
+        for binding in bindings
+        for evidence_ref in binding.get("evidence_refs", [])
+    }
+    assert manual["id"] in evidence_refs
+    assert video["id"] not in evidence_refs
+
+
+def test_unbound_product_keeps_existing_rag_answer_without_video(client, monkeypatch):
+    monkeypatch.setattr("app.agent.tools.vector_store.query", lambda *_args, **_kwargs: [])
+    source()
+    identify(client)
+
+    service = process(client, create(client, "T2080 怎么清洁滤网"))
+
+    assert service["run"]["run_status"] == "completed"
+    citations = service["messages"][-1]["citations"]
+    assert any(item["id"] == "official-manual:1" for item in citations)
+    assert all(item.get("kind") != "video" for item in citations)
+
+
+def test_bare_installation_request_asks_one_direction_question(client, monkeypatch):
+    monkeypatch.setattr("app.agent.tools.vector_store.query", lambda *_args, **_kwargs: [])
+    identify(client)
+    response = post(
+        client,
+        "/api/services",
+        {
+            "content": "安装",
+            "product_id": "a085g00000GjKGLAA3",
+        },
+    )
+
+    service = process(client, response.json())
+
+    assert service["messages"][-1]["content"] == (
+        "你是想自己操作并查看教程，还是希望寻找安装服务？"
+    )
+    assert service["messages"][-1]["content"].count("？") == 1
+    assert service["messages"][-1]["citations"] == []
+
+
 def test_greeting_and_multiturn_problem_context_are_preserved(client):
     identify(client)
     service = process(client, create(client, "你好"))

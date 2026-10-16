@@ -706,16 +706,19 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   await page.goto('/prototype')
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: '让每一次售后求助，都有清晰的下一步。' })).toBeVisible()
-  const catalogProductId = 'a085g000000MKDGAA4'
+  const catalogProductId = 'a085g00000GjKGLAA3'
   await page.goto(`/support/products/${catalogProductId}`)
   await expect(page).toHaveURL(`/support/products/${catalogProductId}`)
-  await expect(page.getByRole('heading', { name: 'Outdoor Cam Pro (Solo OutdoorCam C24)' })).toBeVisible()
-  await expect(page.getByText(/型号 T8441/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'eufy S1 Pro', exact: true })).toBeVisible()
+  await expect(page.getByText(/型号 T2080/)).toBeVisible()
   const productImage = page.locator('.product-record-media img')
   await expect(productImage).toBeVisible()
   const productImageUrl = await productImage.getAttribute('src')
   expect((await page.request.get(productImageUrl!)).status()).toBe(200)
   expect(await productImage.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
+  await expect(page.locator('.resource-document-card.video')).toHaveCount(8)
+  await expect(page.getByRole('link', { name: /查看官方页面/ }).first()).toBeVisible()
+  await expect(page.getByRole('link', { name: /播放官方视频/ }).first()).toBeVisible()
   await login(page, 'worker@e2e.test', 'e2e-only-password')
   await expect(page).toHaveURL(/\/agent$/)
   await page.goto('/operations?view=sops')
@@ -828,6 +831,75 @@ test('authorized replenishment reaches a verified competition sandbox completion
   await context.close()
 })
 
+test('official resource cards degrade safely when optional URLs and thumbnails are missing', async ({ page }) => {
+  await page.route('**/api/v1/products/fallback-product', async route => {
+    await route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify({
+        product_id: 'fallback-product',
+        product_name: 'Fallback Product',
+        model_number: 'T2080',
+        brand: 'eufy',
+        first_category: 'Clean',
+        second_category: 'Robot',
+        category_path: ['Clean', 'Robot'],
+        description: null,
+        support_counts: { downloads: 1, articles: 0, videos: 1 },
+        field_availability: {},
+        source_product_url: 'https://service.eufy.com/product',
+        detail_page_url: null,
+        image_url: null,
+        resources: [
+          {
+            id: 'manual-fallback',
+            title: 'Fallback Manual',
+            kind: 'manual',
+            url: 'https://service.eufy.com/manual',
+            source_url: 'https://service.eufy.com/manual',
+            download_url: null,
+            video_url: null,
+            thumbnail_url: null,
+            language: 'en_US',
+            product_ids: ['fallback-product'],
+            official: true,
+            indexed: false,
+            sha256: '',
+            product_numbers: ['T2080'],
+            visibility: 'public',
+          },
+          {
+            id: 'video-fallback',
+            title: 'Fallback Installation Video',
+            kind: 'video',
+            url: 'https://service.eufy.com/video',
+            source_url: 'https://service.eufy.com/video',
+            download_url: null,
+            video_url: null,
+            thumbnail_url: null,
+            language: 'en_US',
+            product_ids: ['fallback-product'],
+            official: true,
+            indexed: false,
+            sha256: '',
+            product_numbers: ['T2080'],
+            visibility: 'public',
+          },
+        ],
+      }),
+    })
+  })
+
+  await page.goto('/support/products/fallback-product')
+  const manual = page.locator('.resource-document-card', { hasText: 'Fallback Manual' })
+  const video = page.locator('.resource-document-card', { hasText: 'Fallback Installation Video' })
+  await expect(manual.getByRole('link', { name: '查看官方文档' })).toBeVisible()
+  await expect(manual.getByRole('link', { name: '下载原文' })).toHaveCount(0)
+  await expect(video.getByText('官方视频', { exact: true }).first()).toBeVisible()
+  await expect(video.locator('img')).toHaveCount(0)
+  await expect(video.getByRole('link', { name: '查看官方页面' })).toBeVisible()
+  await expect(video.getByRole('link', { name: '播放官方视频' })).toHaveCount(0)
+})
+
 test('greeting continues into a contextual problem and updates the service title', async ({ page }) => {
   await mockBrowserSpeech(page)
   await createService(page, '你好', 'a085g00000GjKGLAA3')
@@ -862,9 +934,26 @@ test('service detail exposes grounded manuals and buyer-safe red lines', async (
   await expect(desktopStandards.getByText('服务标准与红线')).toBeVisible()
   await desktopStandards.getByText('服务标准与红线').click()
   await expect(desktopStandards.getByText('排障必须有手册依据')).toBeVisible()
-  await expect(page.locator('.citations summary')).toContainText('手册与官方依据')
+  await expect(page.locator('.citations summary')).toContainText('官方文档与视频')
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(page.locator('.service-standards-mobile summary')).toBeVisible()
+})
+
+test('confirmed S1 Pro service shows official Wi-Fi video without treating it as steps', async ({ page }) => {
+  await createService(
+    page,
+    'S1 Pro 怎么连接 Wi-Fi？',
+    'a085g00000GjKGLAA3',
+  )
+  const citations = page.locator('.citations').last()
+  await citations.locator('summary').click()
+  const video = citations.locator('.citation-card.video', {
+    hasText: 'How to Connect eufy Robot Vacuum Omni S1 Pro to Wi-Fi',
+  }).last()
+  await expect(video).toBeVisible()
+  await expect(video).toContainText('视频仅作操作演示')
+  await expect(video.getByRole('link', { name: '查看官方页面' })).toBeVisible()
+  await expect(video.getByRole('link', { name: '播放官方视频' })).toBeVisible()
 })
 
 test('recorded replay exposes verified snapshots without re-execution controls', async ({ page, browser }) => {

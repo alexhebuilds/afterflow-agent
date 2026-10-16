@@ -79,6 +79,7 @@ from app.query_support import (
     empty_query_support_result,
     retrieve_query_examples,
 )
+from app.video_recommendation import installation_preference_unclear
 from app.visual_catalog import retrieve_visual_product_candidates
 
 TOOL_ALLOWLIST = {
@@ -189,6 +190,18 @@ EN_RESPONSES = {
     ),
     "已找到适用于该产品的资料，请查看原文和适用条件。": (
         "Relevant product guidance was found. Review the source and its conditions."
+    ),
+    "已找到适用于该产品的官方文档和视频。文档用于核对步骤，视频仅作操作演示。": (
+        "Official documents and videos were found for this product. "
+        "Use the documents to verify steps; videos are demonstrations only."
+    ),
+    "已找到适用于该产品的官方视频。视频仅作操作演示，不替代文档依据。": (
+        "An official video was found for this product. "
+        "It is a demonstration and does not replace documented guidance."
+    ),
+    "你是想自己操作并查看教程，还是希望寻找安装服务？": (
+        "Would you like to follow a self-service tutorial, "
+        "or are you looking for an installation service?"
     ),
     "当前缺少适用的官方排障依据，已保留问题并请求工作人员协助。": (
         "Applicable official troubleshooting guidance is unavailable. "
@@ -1396,6 +1409,12 @@ async def execute_graph(runtime, initial):
                 raise StaleRun()
             evidence = facts(db, service)
             pn = value(evidence, "product")
+            product_context = service.agent_state.get("product_context") or {}
+            product_id = (
+                product_context.get("product_id")
+                if pn and product_context.get("pn") == pn
+                else None
+            )
             order_ref = value(evidence, "order_ref")
             grant = grant_for(db, service, order_ref) if order_ref else None
             tasks = active_tasks(db, service)
@@ -1411,7 +1430,9 @@ async def execute_graph(runtime, initial):
                         knowledge_task,
                         KnowledgeInput(
                             product=pn,
+                            product_id=product_id,
                             query=knowledge_task.detail[:2000],
+                            locale=state["understanding"].get("locale", "zh-CN"),
                             tried_step_ids=knowledge_task.state.get("tried_step_ids", []),
                         ),
                     )
@@ -1958,8 +1979,8 @@ def decide_response(db, service, understanding):
                 )
         content = apply_response_strategy(content, emotion_state, locale)
         # Build claim_evidence_bindings from either explicit bindings or citations
-        claim_bindings = evidence_bindings or []
-        if not claim_bindings and citations:
+        claim_bindings = evidence_bindings if evidence_bindings is not None else []
+        if evidence_bindings is None and not claim_bindings and citations:
             claim_bindings = [
                 {
                     "claim_type": "troubleshooting",
@@ -2426,7 +2447,17 @@ def decide_response(db, service, understanding):
                 next_action="review_proposal",
             )
     if diagnostic:
+        if (
+            diagnostic.kind == "usage"
+            and installation_preference_unclear(diagnostic.detail)
+        ):
+            return response(
+                "你是想自己操作并查看教程，还是希望寻找安装服务？",
+                kind="clarification",
+                next_action="reply",
+            )
         knowledge = diagnostic.state.get("knowledge", {})
+        resources = knowledge.get("resources", [])
         hypotheses = diagnostic.state.get("diagnostic_hypotheses", knowledge.get("hypotheses", []))
         hypothesis_bindings = [
             {
@@ -2488,7 +2519,10 @@ def decide_response(db, service, understanding):
                         "step_index": index,
                         "issued_step_id": step_id,
                     }
-                    citations = list(knowledge.get("sources", []))
+                    citations = [
+                        *knowledge.get("sources", []),
+                        *resources,
+                    ]
                     citation_ids = {item["id"] for item in citations}
                     for source_id in dict.fromkeys(
                         [step.get("source_id"), *sop.source_ids]
@@ -2528,9 +2562,10 @@ def decide_response(db, service, understanding):
                         evidence_bindings=hypothesis_bindings,
                     )
         sources = knowledge.get("sources", [])
+        citations = [*sources, *resources]
         if knowledge.get("status") == "error":
             raise ProviderError("KNOWLEDGE_EXPERT_FAILED")
-        if diagnostic.kind == "usage" and sources:
+        if diagnostic.kind == "usage" and citations:
             if not gate("guidance", ["product"], signals=[9000], task=diagnostic):
                 return response(
                     "当前资料适用性仍需核实，已请求工作人员协助。",
@@ -2538,17 +2573,45 @@ def decide_response(db, service, understanding):
                     next_action="wait_human",
                 )
             diagnostic.status = "completed"
+            has_documents = any(
+                item.get("kind") in {"manual", "article"} for item in resources
+            )
+            has_videos = any(item.get("kind") == "video" for item in resources)
+            content = "已找到适用于该产品的资料，请查看原文和适用条件。"
+            if has_documents and has_videos:
+                content = (
+                    "已找到适用于该产品的官方文档和视频。"
+                    "文档用于核对步骤，视频仅作操作演示。"
+                )
+            elif has_videos:
+                content = (
+                    "已找到适用于该产品的官方视频。"
+                    "视频仅作操作演示，不替代文档依据。"
+                )
             return response(
-                "已找到适用于该产品的资料，请查看原文和适用条件。",
-                citations=sources,
+                content,
+                citations=citations,
                 kind="text",
                 next_action="open_source",
+                evidence_bindings=(
+                    [
+                        {
+                            "claim_type": "troubleshooting",
+                            "support_status": "supported",
+                            "evidence_refs": [
+                                source["id"] for source in sources if source.get("id")
+                            ],
+                        }
+                    ]
+                    if sources
+                    else []
+                ),
             )
         if not sources or diagnostic.kind == "troubleshoot":
             request_handoff(db, service, "尚无足够依据或已发布排障步骤，等待工作人员协助")
             return response(
                 "当前缺少适用的官方排障依据，已保留问题并请求工作人员协助。",
-                citations=sources,
+                citations=citations,
                 kind="escalation",
                 next_action="wait_human",
                 evidence_bindings=hypothesis_bindings,
