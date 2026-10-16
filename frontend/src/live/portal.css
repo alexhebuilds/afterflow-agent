@@ -1596,6 +1596,23 @@ main.immersive,
 .service-panel:not(.staff-panel) .detail-title .quiet { display: none; }
 .detail-heading-actions { display: flex; align-items: center; gap: 10px; }
 .detail-heading-actions > .icon-button { background: var(--tw-subtle); }
+.conversation-sound-toggle {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--tw-tertiary);
+}
+.conversation-sound-toggle:hover,
+.conversation-sound-toggle:focus-visible {
+  border-color: var(--tw-border);
+  color: var(--tw-text);
+}
+.conversation-sound-toggle.active {
+  border-color: #b9d3e0;
+  background: var(--tw-brand-soft);
+  color: var(--tw-brand);
+}
 .buyer-progress { display: none; }
 .service-panel:not(.staff-panel) .detail-tabs {
   min-height: 42px;

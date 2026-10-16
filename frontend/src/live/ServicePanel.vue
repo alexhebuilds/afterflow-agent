@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, MoreVertical, Package, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Video, Volume2, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, MoreVertical, Package, Play, RefreshCw, Send, ShieldCheck, Video, Volume2, VolumeX, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { prepareImage } from './image-upload'
@@ -34,7 +34,6 @@ const messageLimit = ref(30)
 const messageQuery = ref('')
 const autoSpeechKey = 'traceweave:auto-speech'
 const autoSpeechEnabled = ref(localStorage.getItem(autoSpeechKey) === 'true')
-const handsFreeEnabled = ref(false)
 const materialsOpen = ref(false)
 type PublicStage = RunView['public_stage']
 type ProcessingStage = { stage: PublicStage; label: string; createdAt: string }
@@ -186,16 +185,6 @@ const recommendationCandidates = computed(() => {
 const selectedRecommendation = computed(() =>
   recommendationCandidates.value.find(item => item.id === selectedRecommendationId.value)
   ?? recommendationCandidates.value[0])
-const serviceSpeechActive = computed(() =>
-  speech.status !== 'idle'
-  && !!service.value?.messages.some(message => message.id === speech.activeId))
-const speechStatusLabel = computed(() => ({
-  preparing: '正在准备朗读',
-  playing: '正在朗读回复',
-  paused: '朗读已暂停',
-  error: '朗读未能播放',
-  idle: '',
-})[speech.status])
 const pendingAttachments = computed(() => {
   const refs = new Set(pendingAttachmentRefs.value)
   return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
@@ -671,7 +660,6 @@ async function refresh() {
   }
 }
 watch(() => props.serviceRef, async () => {
-  handsFreeEnabled.value = false
   sideTab.value = 'progress'
   selectedRecommendationId.value = ''
   speech.stop()
@@ -728,13 +716,6 @@ watch(recommendationCandidates, candidates => {
   }
 }, { immediate: true })
 watch(() => voice.status, async status => {
-  if (
-    handsFreeEnabled.value
-    && (status === 'error' || (status === 'idle' && !!voice.error))
-  ) {
-    handsFreeEnabled.value = false
-    return
-  }
   if (props.staff || status !== 'reviewing' || !voice.draftText.trim()) return
   draft.value = voice.draftText.trim()
   document.querySelector<HTMLTextAreaElement>(`#reply-${props.serviceRef}`)?.focus()
@@ -1090,26 +1071,6 @@ function messageAttachments(message: ServiceDetail['messages'][number]) {
   const refs = new Set(message.attachment_refs)
   return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
 }
-function messageSpeechParts(message: ServiceDetail['messages'][number]) {
-  if (speech.activeId !== message.id || !speech.activeText) {
-    return [{ text: message.content, active: false }]
-  }
-  const offset = message.content.indexOf(speech.activeText)
-  if (offset < 0) return [{ text: message.content, active: false }]
-  return [
-    { text: message.content.slice(0, offset), active: false },
-    { text: speech.activeText, active: true },
-    { text: message.content.slice(offset + speech.activeText.length), active: false },
-  ].filter(part => part.text)
-}
-function toggleSpeech(message: ServiceDetail['messages'][number]) {
-  if (speech.activeId === message.id) {
-    if (speech.status === 'playing') { speech.pause(); return }
-    if (speech.status === 'paused') { void speech.resume(); return }
-    if (speech.status === 'preparing') { speech.stop(); return }
-  }
-  void speech.speakMessage(message.id, message.content, !!portal.capabilities?.speech)
-}
 async function upload(event: Event) {
   const input = event.target as HTMLInputElement
   const files = Array.from(input.files ?? [])
@@ -1169,7 +1130,23 @@ async function propose() {
         <RouterLink v-if="!staff" to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
         <img v-if="!staff && serviceProductImage" class="detail-product-image" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)">
         <div class="detail-title"><div class="eyebrow">{{ service.product }} / 服务记录</div><h1>{{ service.title }}</h1><p class="quiet">{{ date(service.created_at) }} 发起 · {{ date(service.updated_at) }} 更新</p></div>
-        <div class="detail-heading-actions"><span class="badge" :class="service.status">{{ label(service.status) }}</span><details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="sideTab = 'files'">查看文件</button><button type="button" @click="sideTab = 'progress'">查看处理情况</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details></div>
+        <div class="detail-heading-actions">
+          <button
+            v-if="!staff"
+            type="button"
+            class="icon-button conversation-sound-toggle"
+            :class="{ active: autoSpeechEnabled }"
+            :aria-label="autoSpeechEnabled ? '关闭新回复朗读' : '开启新回复朗读'"
+            :aria-pressed="autoSpeechEnabled"
+            :title="autoSpeechEnabled ? '关闭新回复朗读' : '开启新回复朗读'"
+            @click="autoSpeechEnabled = !autoSpeechEnabled"
+          >
+            <Volume2 v-if="autoSpeechEnabled" :size="18" />
+            <VolumeX v-else :size="18" />
+          </button>
+          <span class="badge" :class="service.status">{{ label(service.status) }}</span>
+          <details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="sideTab = 'files'">查看文件</button><button type="button" @click="sideTab = 'progress'">查看处理情况</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details>
+        </div>
       </div>
       <article v-if="firstTurnTransferActive" class="first-turn-transfer" aria-live="polite" aria-busy="true">
         <span class="first-turn-transfer-icon" aria-hidden="true"><LoaderCircle class="spin" :size="22" /></span>
@@ -1385,14 +1362,6 @@ async function propose() {
         <span class="detail-tab-current">沟通记录</span>
         <button class="icon-button" aria-label="刷新服务" @click="refresh"><RefreshCw :size="15" /></button>
       </div>
-      <div v-if="serviceSpeechActive" class="speech-player" role="status" aria-live="polite">
-        <span><Volume2 :size="16" /><span><strong>{{ speechStatusLabel }}</strong><small>{{ speech.source === 'api_tts' ? '云端 TTS' : '本机朗读' }}{{ speech.segmentCount > 1 ? ` · ${speech.segmentIndex + 1}/${speech.segmentCount} 句` : '' }}{{ speech.energyAvailable ? ' · 实时音频能量' : '' }}</small></span><span v-if="speech.energyAvailable" class="speech-energy" aria-hidden="true"><i v-for="factor in [0.7, 1, 0.82, 0.58, 0.9]" :key="factor" :style="{ height: `${4 + speech.energy * 18 * factor}px` }" /></span></span>
-        <div>
-          <button v-if="speech.status === 'playing'" type="button" class="icon-button" aria-label="暂停朗读" title="暂停朗读" @click="speech.pause"><Pause :size="15" /></button>
-          <button v-if="speech.status === 'paused'" type="button" class="icon-button" aria-label="继续朗读" title="继续朗读" @click="speech.resume"><Play :size="15" /></button>
-          <button type="button" class="icon-button" aria-label="停止朗读" title="停止朗读" @click="speech.stop"><Square :size="14" /></button>
-        </div>
-      </div>
       <div class="conversation">
         <div class="message-tools">
           <button v-if="hasEarlierMessages" class="text-link" @click="messageLimit += 30">加载更早消息</button>
@@ -1401,15 +1370,15 @@ async function propose() {
         </div>
         <ol class="messages" aria-label="沟通记录">
           <li v-for="m in visibleMessages" :key="m.id" class="message" :class="[m.role, { streaming: isStreamingMessage(m) }]">
-            <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time><button v-if="m.role !== 'buyer'" class="icon-button" :aria-label="speech.activeId === m.id && speech.status === 'playing' ? '暂停这条回复' : speech.activeId === m.id && speech.status === 'paused' ? '继续这条回复' : speech.activeId === m.id && speech.status === 'preparing' ? '取消准备朗读' : '朗读这条回复'" :title="speech.activeId === m.id ? speechStatusLabel : '朗读这条回复'" @click="toggleSpeech(m)"><LoaderCircle v-if="speech.activeId === m.id && speech.status === 'preparing'" class="spin" :size="14" /><Pause v-else-if="speech.activeId === m.id && speech.status === 'playing'" :size="14" /><Play v-else-if="speech.activeId === m.id && speech.status === 'paused'" :size="14" /><Volume2 v-else :size="14" /></button></div>
+            <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time></div>
             <template v-if="staff && m.translation">
               <p class="translation-primary">{{ m.translation.direction === 'to_zh' ? m.translation.translated : m.translation.original }}</p>
               <p v-if="m.translation.status === 'ok'" class="translation-original" dir="auto"><Languages :size="13" /><span>{{ m.translation.direction === 'to_zh' ? m.translation.original : m.translation.translated }}</span><small>{{ m.translation.direction === 'to_zh' ? m.translation.source_lang : m.translation.target_lang }}</small></p>
               <p v-else class="translation-failed" role="alert">翻译失败，已向买家发送原文</p>
             </template>
-            <p v-else :class="{ 'speech-synced-text': speech.activeId === m.id && !!speech.activeText }" :aria-busy="isStreamingMessage(m)">
+            <p v-else :aria-busy="isStreamingMessage(m)">
               <template v-if="isStreamingMessage(m)"><span>{{ streamingReplyText }}</span><span class="streaming-cursor" aria-hidden="true" /></template>
-              <template v-else><span v-for="(part, index) in messageSpeechParts(m)" :key="index" :class="{ active: part.active }">{{ part.text }}</span></template>
+              <template v-else>{{ m.content }}</template>
             </p>
             <div v-if="messageAttachments(m).length" class="message-attachments">
               <a v-for="item in messageAttachments(m)" :key="item.id" :href="item.url" target="_blank" rel="noopener noreferrer">
