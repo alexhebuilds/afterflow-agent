@@ -863,14 +863,14 @@ def test_replacement_competition_sandbox_reaches_verified_completion(
         },
     ).json()
     assert completed["case_status"] == "completed"
-    assert completed["automation_outcome"] == "sandbox_fulfilled"
+    assert completed["automation_outcome"] == "case_submitted"
     assert next(
         task for task in completed["tasks"] if task["kind"] == "after_sales"
     )["status"] == "completed"
     with SessionLocal() as db:
         operation = db.scalar(select(CaseOperation))
         stored_case = db.scalar(select(ServiceCase))
-        assert operation.status == "completed"
+        assert operation.status == "succeeded"
         assert [event["status"] for event in operation.confirmation["events"]] == [
             "accepted",
             "in_progress",

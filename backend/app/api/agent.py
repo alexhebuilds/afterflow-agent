@@ -12,6 +12,7 @@ from app.agent.dealer_skill import current_product
 from app.agent.domain import (
     TERMINAL,
     cancel_runs,
+    closure_allowed,
     commit_proposal,
     dealer_status,
     facts,
@@ -568,11 +569,31 @@ def satisfaction(ref: str, body: SatisfactionInput, request: Request, db: DB, au
     service, key, fingerprint, previous = begin(ref, body, request, db, auth)
     if previous:
         return detail_dto(db, service, auth)
+    invitation = service.agent_state.get("satisfaction_invitation")
+    if (
+        not isinstance(invitation, dict)
+        or invitation.get("status") != "pending"
+        or invitation.get("id") != body.invitation_id
+    ):
+        raise HTTPException(409, "满意度邀请无效或已使用")
+    if not closure_allowed(db, service):
+        raise HTTPException(409, "仍有未完成任务、业务单或人工处理，暂不能评价")
+    if service.summary.get("rating") is not None:
+        raise HTTPException(409, "本次服务已评价")
     service.summary = {**service.summary, "rating": body.score, "nps": body.nps_score}
     service.conversation_status = "closed"
     service.status = "closed"
     service.next_action = "服务已结束，记录可随时查询"
-    service.agent_state = {**service.agent_state, "action_card": None, "response": None}
+    service.agent_state = {
+        **service.agent_state,
+        "satisfaction_invitation": {
+            **invitation,
+            "status": "completed",
+            "completed_at": now().isoformat(),
+        },
+        "action_card": None,
+        "response": None,
+    }
     return finish(
         db, service, auth, key, fingerprint,
         "satisfaction_recorded",
@@ -1015,7 +1036,7 @@ def transition_sandbox_case(
         "sandbox_manifest_version": get_settings().case_sandbox_manifest_version,
     }
     history = list(operation.confirmation.get("events", []))
-    operation.status = target
+    operation.status = "running" if target == "in_progress" else "succeeded"
     operation.confirmation = {
         **operation.confirmation,
         "events": [*history, transition_event],
@@ -1034,28 +1055,31 @@ def transition_sandbox_case(
     task = db.get(Task, case.task_id)
     if target == "completed":
         task.status = "completed"
+        task.state = {**task.state, "phase": "completed"}
         task.resolution = "赛事沙箱完成事件已核验"
         service.handoff = False
-        service.handoff_status = "completed"
+        service.handoff_status = "released"
         service.status = "in_progress"
         service.conversation_status = "open"
         service.next_action = "换货赛事沙箱已完成，可查看办理回执"
-        service.automation_outcome = "sandbox_fulfilled"
+        service.automation_outcome = "case_submitted"
     elif target == "rejected":
         task.status = "rejected"
+        task.state = {**task.state, "phase": "rejected"}
         task.resolution = "赛事沙箱已拒绝办理"
         service.handoff = False
-        service.handoff_status = "completed"
+        service.handoff_status = "released"
         service.status = "in_progress"
         service.conversation_status = "open"
         service.next_action = "赛事沙箱已返回拒绝结果，可请求工作人员复核"
-        service.automation_outcome = "sandbox_rejected"
+        service.automation_outcome = "case_submitted"
     else:
-        task.status = "waiting_external"
+        task.status = "in_progress"
+        task.state = {**task.state, "phase": "waiting_external"}
         service.status = "waiting_external"
         service.conversation_status = "waiting_external"
         service.next_action = "换货赛事沙箱正在履约"
-        service.automation_outcome = "sandbox_in_progress"
+        service.automation_outcome = "case_submitted"
     task.version += 1
     append_decision_event(
         db,
@@ -1150,7 +1174,7 @@ async def execute_external_case(
     case.version += 1
     operation = db.scalar(select(CaseOperation).where(CaseOperation.case_id == case.id))
     if operation:
-        operation.status = external_status
+        operation.status = "succeeded"
         operation.confirmation = {
             **operation.confirmation,
             "external_case_ref": payload["external_case_ref"],
@@ -1160,16 +1184,19 @@ async def execute_external_case(
     task = db.get(Task, case.task_id)
     if external_status == "completed":
         task.status = "completed"
+        task.state = {**task.state, "phase": "completed"}
         task.resolution = "外部系统完成事件已核验"
         task.version += 1
-        service.automation_outcome = "externally_verified"
+        service.automation_outcome = "case_submitted"
     elif external_status == "rejected":
         task.status = "rejected"
+        task.state = {**task.state, "phase": "rejected"}
         task.resolution = "外部系统已拒绝办理"
         task.version += 1
     else:
-        task.status = "waiting_external"
-        service.automation_outcome = "externally_accepted"
+        task.status = "in_progress"
+        task.state = {**task.state, "phase": "waiting_external"}
+        service.automation_outcome = "case_submitted"
     return finish(
         db,
         service,

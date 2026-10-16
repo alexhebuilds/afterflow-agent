@@ -16,10 +16,13 @@ export interface Capabilities {
   asr?: boolean; asr_mode?: 'api' | 'unavailable'
 }
 export interface ServiceSummary {
-  service_ref: string; title: string; product: string; status: string
+  service_ref: string; title: string; product: string
+  status: 'open' | 'waiting_user' | 'waiting_human' | 'waiting_external' | 'in_progress' | 'closed'
   next_action: string; latest_reply: string | null
   version: number; created_at: string; updated_at: string; handoff: boolean
-  handoff_status: string
+  automation_outcome: 'resolved' | 'case_submitted' | 'seller_referred' | 'escalated' | null
+  handoff_status: 'none' | 'requested' | 'queued' | 'accepted' | 'released' | 'cancelled'
+  conversation_status: 'open' | 'waiting_user' | 'waiting_human' | 'waiting_external' | 'closed'
   emotion?: {
     level: 'neutral' | 'dissatisfied' | 'enraged' | 'complaint_risk'
     labels: ('dissatisfaction' | 'rage' | 'complaint_risk')[]
@@ -72,7 +75,12 @@ export interface ServiceDetail extends ServiceSummary {
     id: string; role: string; content: string; citations: Passage[]
     attachment_refs: string[]; created_at: string; translation?: SeatTranslation
   }[]
-  tasks: { id: string; kind: string; title: string; detail: string; status: string; resolution: string; version: number; origin: string }[]
+  tasks: {
+    id: string; kind: string; title: string; detail: string
+    status: 'pending' | 'blocked' | 'in_progress' | 'completed' | 'rejected' | 'cancelled'
+    phase?: 'awaiting_confirmation' | 'troubleshooting' | 'waiting_external' | 'completed' | 'rejected' | 'cancelled' | null
+    resolution: string; version: number; origin: string
+  }[]
   attachments: { id: string; name: string; mime: string; size: number; url: string; created_at: string }[]
   events: { id: number; kind: string; detail: string; created_at: string }[]
   rating: number | null
@@ -81,9 +89,14 @@ export interface ServiceDetail extends ServiceSummary {
   action_card: ActionCard | null
   emotion_tone: string
   digital_human_state: 'idle' | 'comforting'
-  handoff_status: string
-  cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null; reviewer_owned: boolean }[]
-  case_status: string; approval_status: string
+  cases: {
+    id: string; case_ref: string
+    status: 'draft' | 'awaiting_approval' | 'awaiting_user_confirmation' | 'recorded' | 'human_reviewing' | 'submitting' | 'accepted' | 'in_progress' | 'completed' | 'rejected' | 'cancelled' | 'manual_review'
+    version: number; integration_mode: string; action_type: string; summary: string
+    latest_note?: string | null; reviewer_owned: boolean
+  }[]
+  case_status: ServiceDetail['cases'][number]['status'] | 'none'
+  approval_status: 'not_required' | 'pending' | 'approved' | 'rejected' | 'expired'
   buyer_language?: string
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }

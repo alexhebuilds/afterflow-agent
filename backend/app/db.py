@@ -18,6 +18,16 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
+from app.agent.statuses import (
+    APPROVAL_STATUSES,
+    AUTOMATION_OUTCOMES,
+    CASE_STATUSES,
+    CONVERSATION_STATUSES,
+    HANDOFF_STATUSES,
+    OPERATION_STATUSES,
+    SERVICE_STATUSES,
+    TASK_STATUSES,
+)
 from app.config import get_settings
 
 
@@ -31,6 +41,11 @@ def uid() -> str:
 
 class Base(DeclarativeBase):
     pass
+
+
+def status_check(column: str, values: tuple[str, ...], name: str) -> CheckConstraint:
+    allowed = ", ".join(f"'{value}'" for value in values)
+    return CheckConstraint(f"{column} IN ({allowed})", name=name)
 
 
 class User(Base):
@@ -54,6 +69,20 @@ class Login(Base):
 
 class Service(Base):
     __tablename__ = "sessions"
+    __table_args__ = (
+        status_check("status", SERVICE_STATUSES, "ck_sessions_status"),
+        CheckConstraint(
+            "automation_outcome IS NULL OR automation_outcome IN "
+            f"({', '.join(repr(value) for value in AUTOMATION_OUTCOMES)})",
+            name="ck_sessions_automation_outcome",
+        ),
+        status_check("handoff_status", HANDOFF_STATUSES, "ck_sessions_handoff_status"),
+        status_check(
+            "conversation_status",
+            CONVERSATION_STATUSES,
+            "ck_sessions_conversation_status",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     service_ref: Mapped[str] = mapped_column(String(36), unique=True, default=uid)
     owner: Mapped[str] = mapped_column(String(36), index=True)
@@ -106,12 +135,15 @@ class Job(Base):
 
 class Task(Base):
     __tablename__ = "service_tasks"
+    __table_args__ = (
+        status_check("status", TASK_STATUSES, "ck_service_tasks_status"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     kind: Mapped[str] = mapped_column(String(30))
     title: Mapped[str] = mapped_column(String(120))
     detail: Mapped[str] = mapped_column(Text)
-    status: Mapped[str] = mapped_column(String(30), default="awaiting_confirmation")
+    status: Mapped[str] = mapped_column(String(30), default="pending")
     resolution: Mapped[str] = mapped_column(Text, default="")
     version: Mapped[int] = mapped_column(Integer, default=1)
     origin: Mapped[str] = mapped_column(String(20), default="staff")
@@ -538,6 +570,13 @@ class RulePackage(Base):
 
 class CaseProposal(Base):
     __tablename__ = "case_proposals"
+    __table_args__ = (
+        status_check(
+            "approval_status",
+            APPROVAL_STATUSES,
+            "ck_case_proposals_approval_status",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id"))
@@ -554,6 +593,9 @@ class CaseProposal(Base):
 
 class ServiceCase(Base):
     __tablename__ = "service_cases"
+    __table_args__ = (
+        status_check("status", CASE_STATUSES, "ck_service_cases_status"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     proposal_id: Mapped[str] = mapped_column(ForeignKey("case_proposals.id"), unique=True)
@@ -571,9 +613,12 @@ class ServiceCase(Base):
 
 class CaseOperation(Base):
     __tablename__ = "case_operations"
+    __table_args__ = (
+        status_check("status", OPERATION_STATUSES, "ck_case_operations_status"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     case_id: Mapped[str] = mapped_column(ForeignKey("service_cases.id"), unique=True)
-    status: Mapped[str] = mapped_column(String(30), default="recorded")
+    status: Mapped[str] = mapped_column(String(30), default="pending")
     confirmation: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 

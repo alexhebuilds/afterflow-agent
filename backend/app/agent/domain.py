@@ -12,6 +12,12 @@ from fastapi import HTTPException
 from sqlalchemy import select
 
 from app.agent.schemas import RuleDecision, WarrantyDecision
+from app.agent.statuses import (
+    CASE_TERMINAL,
+    HANDOFF_TERMINAL,
+    OPERATION_UNRESOLVED,
+    TASK_TERMINAL,
+)
 from app.catalog import CatalogUnavailable, find_product, product_profiles
 from app.competition import normalize_dealer_name
 from app.config import get_settings
@@ -36,7 +42,7 @@ from app.db import (
 
 POLICY = "competition-after-sales.v1"
 POLICY_SHA = "08fe9dd3121cfdcec7f560c9e59c0e5bd7d867fce8fc7929484262dd6b94303c"
-TERMINAL = {"completed", "cancelled", "rejected"}
+TERMINAL = TASK_TERMINAL
 PRODUCTS = {
     "T2080": "eufy S1 Pro 扫地机器人 · T2080",
     "T8D04": "eufy S1 Pro Breast Pump · T8D04",
@@ -68,6 +74,12 @@ def product_title(value: str) -> str:
         name = str(profile.get("product_name") or product_number)
         return f"{name} · {product_number}"
     return PRODUCTS.get(product_number, product_number)
+
+
+def task_phase(task: Task) -> str | None:
+    """Return the wait reason without overloading the task lifecycle status."""
+    phase = task.state.get("phase")
+    return phase if isinstance(phase, str) else None
 
 
 def product_options(product_numbers: list[str] | None = None) -> dict[str, str]:
@@ -812,7 +824,8 @@ def create_proposal(db, service, task, *, decision: RuleDecision | None = None):
     )
     db.add(item)
     db.flush()
-    task.status = "awaiting_confirmation"
+    task.status = "pending"
+    task.state = {**task.state, "phase": "awaiting_confirmation"}
     task.version += 1
     from app.db import Attachment
 
@@ -908,7 +921,7 @@ def commit_proposal(db, service, auth, body):
     db.add(
         CaseOperation(
             case_id=case.id,
-            status=initial_status,
+            status="succeeded",
             confirmation={
                 "owner": auth.owner,
                 "proposal_hash": item.sha256,
@@ -925,14 +938,14 @@ def commit_proposal(db, service, auth, body):
             },
         )
     )
-    task.status = "waiting_external"
-    task.state = {**task.state, "case_id": case.id}
+    task.status = "in_progress"
+    task.state = {**task.state, "case_id": case.id, "phase": "waiting_external"}
     task.version += 1
     if integration_mode == "sandbox":
         service.status = "waiting_external"
         service.conversation_status = "waiting_external"
         service.next_action = "赛事沙箱已受理，等待履约状态更新"
-        service.automation_outcome = "sandbox_accepted"
+        service.automation_outcome = "case_submitted"
     else:
         request_handoff(db, service, "信息已登记，等待工作人员审核办理")
         service.automation_outcome = "case_submitted"
@@ -1048,13 +1061,21 @@ def request_handoff(
     cancel_runs(db, service, exclude_job_id=preserve_job_id)
 
 
-def closure_allowed(db, service):
+def closure_allowed(db, service, *, exclude_job_id=None):
     pending_task = db.scalar(
         select(Task.id).where(Task.session_id == service.id, Task.status.not_in(TERMINAL))
     )
     pending_case = db.scalar(
         select(ServiceCase.id).where(
-            ServiceCase.session_id == service.id, ServiceCase.status.not_in(TERMINAL)
+            ServiceCase.session_id == service.id,
+            ServiceCase.status.not_in(CASE_TERMINAL),
+        )
+    )
+    pending_approval = db.scalar(
+        select(CaseProposal.id).where(
+            CaseProposal.session_id == service.id,
+            CaseProposal.approval_status == "pending",
+            CaseProposal.invalidated.is_(False),
         )
     )
     unknown_op = db.scalar(
@@ -1062,13 +1083,41 @@ def closure_allowed(db, service):
         .join(ServiceCase)
         .where(
             ServiceCase.session_id == service.id,
-            CaseOperation.status.in_(["unknown", "running", "compensating"]),
+            CaseOperation.status.in_(OPERATION_UNRESOLVED),
         )
     )
-    running = db.scalar(
-        select(Job.id).where(Job.session_id == service.id, Job.state.in_(["pending", "running"]))
+    running_query = select(Job.id).where(
+        Job.session_id == service.id,
+        Job.state.in_(["pending", "running"]),
     )
-    return not (pending_task or pending_case or unknown_op or running or service.handoff)
+    if exclude_job_id:
+        running_query = running_query.where(Job.id != exclude_job_id)
+    running = db.scalar(running_query)
+    handoff_open = service.handoff or service.handoff_status not in HANDOFF_TERMINAL
+    return not (
+        pending_task
+        or pending_case
+        or pending_approval
+        or unknown_op
+        or running
+        or handoff_open
+    )
+
+
+def ensure_satisfaction_invitation(service):
+    invitation = service.agent_state.get("satisfaction_invitation")
+    if isinstance(invitation, dict):
+        return invitation if invitation.get("status") == "pending" else None
+    invitation = {
+        "id": uid(),
+        "status": "pending",
+        "created_at": now().isoformat(),
+    }
+    service.agent_state = {
+        **service.agent_state,
+        "satisfaction_invitation": invitation,
+    }
+    return invitation
 
 
 def sop_valid(db, sop, service=None):

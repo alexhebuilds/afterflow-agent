@@ -803,6 +803,7 @@ class PurchaseVerification(Strict):
 
 class SatisfactionInput(Strict):
     expected_version: int = Field(ge=1)
+    invitation_id: str = Field(min_length=1, max_length=36)
     score: int = Field(ge=1, le=5)
     nps_score: Literal["promoter", "passive", "detractor"] = "passive"
 

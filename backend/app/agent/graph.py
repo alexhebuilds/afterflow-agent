@@ -12,7 +12,9 @@ from app.agent.behavior_contract import behavior_contract_ref, validate_response
 from app.agent.dealer_skill import DEALER_REQUIRED_FIELDS, build_dealer_intake_card
 from app.agent.domain import (
     TERMINAL,
+    closure_allowed,
     create_proposal,
+    ensure_satisfaction_invitation,
     evaluate,
     facts,
     find_sops,
@@ -3270,9 +3272,21 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 next_action="wait_human",
                 evidence_bindings=hypothesis_bindings,
             )
-    # L3 closure: when all tasks are resolved, offer satisfaction survey.
-    if not tasks and service.automation_outcome:
-        service.conversation_status = "closed"
+    # Closing and rating share one domain predicate. The current graph job is
+    # excluded because it is the job producing this invitation.
+    if (
+        not tasks
+        and service.automation_outcome
+        and closure_allowed(db, service, exclude_job_id=run_id)
+    ):
+        invitation = ensure_satisfaction_invitation(service)
+        if not invitation:
+            return response(
+                "本次服务已完成并记录。",
+                kind="text",
+                next_action="none",
+                tone="neutral",
+            )
         nss_labels = [
             (5, "非常满意", "Very Satisfied"),
             (4, "满意", "Satisfied"),
@@ -3283,7 +3297,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         return response(
             "感谢您的耐心等待！请问您对本次服务满意吗？",
             {
-                "id": uid(),
+                "id": invitation["id"],
                 "kind": "satisfaction",
                 "options": [
                     {"value": v, "label": zh if locale == "zh-CN" else en}
