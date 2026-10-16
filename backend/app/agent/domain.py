@@ -383,6 +383,8 @@ def delivery_status(raw):
 
 
 def dealer_status(db, country, seller):
+    # Sandbox competition rule: country exact + seller fuzzy match => authorized,
+    # otherwise unauthorized. Keep "unknown" only when the query itself is unusable.
     if not country or not seller:
         return "unknown"
     rows = db.scalars(
@@ -401,9 +403,8 @@ def dealer_status(db, country, seller):
         >= 0.55
         for row in rows
     ):
-        return "ambiguous"
-    # The provided directory contains no complete-coverage/effective-period declaration.
-    return "unknown"
+        return "authorized"
+    return "unauthorized"
 
 
 def warranty_status(line, business_date: date | None = None):
