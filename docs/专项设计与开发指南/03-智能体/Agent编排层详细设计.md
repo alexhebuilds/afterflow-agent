@@ -149,7 +149,7 @@ flowchart TD
 
 以下节点必须写入 Checkpoint 后中断：
 
-- `clarify`：等待用户补充。
+- `clarify`：等待用户补充。（已实现：2026-10-16，`clarify.v1`；理解层 `missing_info` 与检索层 `no_answer` 双触发，前端选项卡片/填空卡，材料提交后从 `dispatch` 安全恢复）
 - `troubleshoot`：等待步骤反馈。
 - `collect_dealer_evidence`：官方订单明确 `not_found` 后显示复合信息卡，等待买家核对国家、卖家、购买日期和凭证；查询 `error` 不进入该节点。
 - `request_approval`：等待与当前 `proposal_hash` 绑定的审批结果。
@@ -698,7 +698,7 @@ class TaskPlan(TypedDict):
 | 结果 | 行为 |
 |---|---|
 | 高置信且无冲突 | 进入下一节点 |
-| 中置信且可由一个问题补齐 | 进入 `clarify` |
+| 中置信且可由一个问题补齐 | 进入 `clarify`（已实现：模型驱动最小追问，见 2.2 与 5.1） |
 | 低置信、无答案或来源冲突 | 进入 `escalate` |
 | 规则输入缺失 | 补证或人工复核 |
 | 明确人工请求或安全风险 | 立即进入 `escalate` |
@@ -722,7 +722,7 @@ class TaskPlan(TypedDict):
 | `classify_product_category`（`understand` 内部阶段） | 纯图片、受控大类枚举 | 最多 3 个大类候选及视觉线索；清晰胜出时形成品类范围 | 低置信、候选过近或 Provider 失败则显示大类卡 | `candidate_analysis.v1` |
 | `understand_request` | 当前输入、受限近期消息、当前任务摘要、确认事实、附件观察 | 对话行为、意图候选、候选事实、证据状态、服务信号 | `clarify` / `escalate` | `understand_request.v3` |
 | `register_service_tasks` | 请求项、意图候选、当前任务引用 | 持久 `service_task` 引用与版本 | 冲突则 hydrate 后重算 | 无 |
-| `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1` |
+| `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1`（已实现 2026-10-16） |
 | `service_boundary` | 产品、意图、风险 | 边界状态、原因码 | 人工或正确渠道 | 无 |
 
 规则：
@@ -1209,7 +1209,11 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 [外部 Provider 合同](../../contracts/external-provider-contracts.md)。
 
 当前仍不支持从任意 LangGraph 内部节点直接 hydrate；恢复点限定在已验证的安全边界。
-有限分支 SOP 尚未形成完整故障假设图和信息增益追问。外部订单/业务单 Adapter 尚未在授权
+模型驱动最小追问已实现：理解层缺 `missing_info`、检索层对 `no_answer` 排障结果判定可补问
+时，由 `ClarificationRequest` 结构化输出生成单轮最小追问（field 限定 `symptom/error_code/part/other`，
+轮数复用 `max_clarification_questions`），前端出选项卡片或填空卡，材料提交后从 `dispatch`
+恢复；确定性 `decide_response.question()` 固定字段路径保持不变。有限分支 SOP 尚未形成完整
+故障假设图，信息增益启发式仍待校准。外部订单/业务单 Adapter 尚未在授权
 供应方沙箱验证，回调 Inbox、补偿 Saga、独立业务审批、学习型 Embedding/重排、全面语言和正式模型/视觉
 对照仍待完成。机器合同已导出但完整 P03 未冻结，验证范围见
 [验收手册 §20](../../验证与运行/验收场景与运行手册.md#20-当前可执行范围)。

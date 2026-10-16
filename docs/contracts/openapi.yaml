@@ -4725,6 +4725,11 @@ components:
           - type: string
           - type: 'null'
           title: Field
+        question:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Question
         fields:
           items:
             $ref: '#/components/schemas/DealerCardField'
@@ -5511,6 +5516,10 @@ components:
           - address
           - purchase_proof
           - fault_evidence
+          - symptom
+          - error_code
+          - part
+          - other
           title: Field
         value:
           type: string

@@ -512,6 +512,26 @@ class KnowledgeSelection(Strict):
     sop_id: str | None = None
 
 
+class ClarificationOption(Strict):
+    value: str = Field(min_length=1, max_length=120)
+    label: str = Field(min_length=1, max_length=200)
+
+
+class ClarificationRequest(Strict):
+    """Model-driven minimal clarification (clarify.v1): one question per turn.
+
+    field is intentionally limited to free-text completion fields only.
+    Product/order/dealer fields stay on the deterministic question() paths.
+    """
+
+    schema_version: Literal["clarify.v1"] = "clarify.v1"
+    needs_clarification: bool = False
+    field: Literal["symptom", "error_code", "part", "other"] | None = None
+    question: str | None = Field(default=None, min_length=2, max_length=300)
+    options: list[ClarificationOption] = Field(default_factory=list, max_length=8)
+    reason: str | None = Field(default=None, max_length=200)
+
+
 class QAAcceptance(Strict):
     matches: bool
     confidence_bps: ConfidenceBps
@@ -569,6 +589,10 @@ class MaterialInput(Strict):
         "address",
         "purchase_proof",
         "fault_evidence",
+        "symptom",
+        "error_code",
+        "part",
+        "other",
     ]
     value: str = Field(min_length=1, max_length=400)
     # Address input is a redacted summary/reference, never a raw shipping address.

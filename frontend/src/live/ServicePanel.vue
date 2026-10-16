@@ -884,7 +884,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             </div>
           </template>
           <template v-else>
-          <h3>补充当前所需信息</h3>
+          <h3>{{ service.action_card.question || '补充当前所需信息' }}</h3>
           <div v-if="service.action_card.options?.length" class="button-row">
             <button v-for="option in service.action_card.options" :key="option.value" class="button small" :disabled="busy" @click="submitMaterial(String(option.value))">{{ option.label }}</button>
           </div>

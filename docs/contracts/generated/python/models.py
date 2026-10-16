@@ -896,6 +896,37 @@ class KnowledgeSelection(BaseModel):
     sop_id: str | None = Field(None, title='Sop Id')
 
 
+class ClarificationOption(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    value: constr(min_length=1, max_length=120) = Field(..., title='Value')
+    label: constr(min_length=1, max_length=200) = Field(..., title='Label')
+
+
+class Field1(StrEnum):
+    symptom = 'symptom'
+    error_code = 'error_code'
+    part = 'part'
+    other = 'other'
+
+
+class ClarificationRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: Literal['clarify.v1'] = Field('clarify.v1', title='Schema Version')
+    needs_clarification: bool | None = Field(False, title='Needs Clarification')
+    field: Field1 | None = Field(None, title='Field')
+    question: constr(min_length=2, max_length=300) | None = Field(
+        None, title='Question'
+    )
+    options: List[ClarificationOption] | None = Field(
+        None, max_length=8, title='Options'
+    )
+    reason: constr(max_length=200) | None = Field(None, title='Reason')
+
+
 class QAAcceptance(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -983,7 +1014,7 @@ class ResponseState(BaseModel):
     public_stage: PublicStage = Field(..., title='Public Stage')
 
 
-class Field1(StrEnum):
+class Field2(StrEnum):
     product = 'product'
     product_category = 'product_category'
     order_ref = 'order_ref'
@@ -996,6 +1027,10 @@ class Field1(StrEnum):
     address = 'address'
     purchase_proof = 'purchase_proof'
     fault_evidence = 'fault_evidence'
+    symptom = 'symptom'
+    error_code = 'error_code'
+    part = 'part'
+    other = 'other'
 
 
 class MaterialInput(BaseModel):
@@ -1003,7 +1038,7 @@ class MaterialInput(BaseModel):
         extra='forbid',
     )
     expected_version: conint(ge=1) = Field(..., title='Expected Version')
-    field: Field1 = Field(..., title='Field')
+    field: Field2 = Field(..., title='Field')
     value: constr(min_length=1, max_length=400) = Field(..., title='Value')
     redacted: bool | None = Field(False, title='Redacted')
 
@@ -1447,6 +1482,7 @@ class ActionCard(BaseModel):
     kind: Kind = Field(..., title='Kind')
     title: str | None = Field(None, title='Title')
     field: str | None = Field(None, title='Field')
+    question: str | None = Field(None, title='Question')
     fields: List[DealerCardField] | None = Field(None, title='Fields')
     missing_fields: List[str] | None = Field(None, title='Missing Fields')
     can_remember: bool | None = Field(False, title='Can Remember')

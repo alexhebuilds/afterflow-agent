@@ -42,6 +42,7 @@ from app.agent.runtime import BudgetExceeded, StaleRun
 from app.agent.schemas import (
     AgentDelegation,
     AgentResult,
+    ClarificationRequest,
     ControlledProductContext,
     ExpertPlan,
     IntentCandidate,
@@ -148,6 +149,43 @@ EN_FIELD_QUESTIONS = {
     "diagnosis": "Complete the applicable official troubleshooting steps and report the result.",
 }
 
+# Model-driven minimal clarification (clarify.v1). Free-text completion fields
+# only: product/order/dealer identity fields stay on the deterministic
+# question() / dealer-card paths and never enter this enumeration.
+CLARIFIABLE_FIELDS = ("symptom", "error_code", "part", "other")
+CLARIFY_INSTRUCTION = (
+    "Decide whether exactly one missing free-text field blocks answering this request. "
+    "Ask for at most one field per turn, only from the allowed set. "
+    "needs_clarification=false when the information is already sufficient, the gap "
+    "cannot be filled by a single free-text field, or the field belongs to "
+    "product/order/dealer identity (those follow fixed forms). "
+    "field must be one of: symptom (what happened / what to reproduce), "
+    "error_code (numeric or letter-digit code shown on the device), "
+    "part (which accessory or part is involved), other (any other free text). "
+    "question is the user-facing prompt written in the user's locale. "
+    "options are optional suggested completions (max 8); leave empty to show a "
+    "free-text input. reason is an internal short note, never shown to the user."
+)
+
+
+def clarify_rounds_used(service) -> int:
+    """Total previously asked clarification rounds across all fields."""
+    return sum((service.agent_state.get("question_counts") or {}).values())
+
+
+CLARIFY_FALLBACK_QUESTIONS = {
+    "symptom": "请补充描述设备出现的问题现象。",
+    "error_code": "请提供设备上显示的故障代码。",
+    "part": "请说明这次问题涉及哪个部件或配件。",
+    "other": "请补充说明所需的信息。",
+}
+CLARIFY_FALLBACK_QUESTIONS_EN = {
+    "symptom": "Please describe the symptom you are seeing in more detail.",
+    "error_code": "Please provide the error code shown on the device.",
+    "part": "Please specify which part or accessory is involved.",
+    "other": "Please provide the missing information.",
+}
+
 
 _VISUAL_DEPENDENT_REQUEST = re.compile(
     r"(?:看|识别|分析|检查).{0,6}(?:图|图片|照片|画面)|"
@@ -226,6 +264,8 @@ class GraphState(TypedDict, total=False):
     response: dict
     stop: bool
     awaiting_product_confirmation: bool
+    pending_clarification: dict
+    go_clarify: bool
     resume_from: str
 
 
@@ -1026,7 +1066,9 @@ async def execute_graph(runtime, initial):
         parsed.safety = parsed.safety or local.safety
         # Explicit human requests are deterministic. Complaint risk follows the
         # emotion escalation policy so the buyer receives a handoff acknowledgement.
-        parsed.human_requested = local.human_requested
+        # The model flag is also preserved: overwriting it here would drop a
+        # legitimate human-request signal raised only by the model.
+        parsed.human_requested = parsed.human_requested or local.human_requested
         emotion = merge_model_tone(
             assess_emotion(content, safety=parsed.safety),
             parsed.emotion_tier,
@@ -1506,6 +1548,71 @@ async def execute_graph(runtime, initial):
                     "normalized_request": normalized.model_dump(),
                     "understanding_source": understanding_source,
                 }
+        # Model-driven minimal clarification (clarify.v1): when understanding
+        # identified missing free-text fields and no deterministic guard is
+        # waiting, ask for the single most important one before dispatch.
+        pending_clarification = None
+        if (
+            configured
+            and parsed.missing_info
+            and not awaiting_product_confirmation
+            and not (images and product_scope.status == "needs_category")
+            and not parsed.safety
+            and not parsed.human_requested
+            and parsed.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
+            and clarify_rounds_used(service) < emotion_state.strategy.max_clarification_questions
+        ):
+            try:
+                clarification = await structured(
+                    ClarificationRequest,
+                    CLARIFY_INSTRUCTION,
+                    {
+                        "message": content[:1200],
+                        "missing_info": parsed.missing_info,
+                        "confirmed_facts": known,
+                        "locale": parsed.locale,
+                        "intents": [item.model_dump() for item in parsed.intents[:3]],
+                    },
+                    runtime,
+                )
+            except ProviderError:
+                clarification = None
+            if clarification and clarification.needs_clarification and clarification.field:
+                pending_clarification = {
+                    "field": clarification.field,
+                    "question": clarification.question or "",
+                    "options": [
+                        {"value": item.value, "label": item.label}
+                        for item in clarification.options
+                    ],
+                    "reason": clarification.reason,
+                }
+        if pending_clarification:
+            result = {
+                "understanding": parsed.model_dump(),
+                "normalized_request": normalized.model_dump(),
+                "understanding_source": understanding_source,
+                "stop": False,
+                "awaiting_product_confirmation": awaiting_product_confirmation,
+                "pending_clarification": pending_clarification,
+            }
+            runtime.complete(
+                "understand",
+                {
+                    "understanding_sha256": sha(parsed.model_dump()),
+                    "normalized_request_sha256": sha(normalized.model_dump()),
+                    "understanding_source": understanding_source,
+                    "stop": False,
+                    "awaiting_product_confirmation": awaiting_product_confirmation,
+                    "pending_clarification": True,
+                },
+                recovery={
+                    "resume_from": "dispatch",
+                    "safe_after": "clarify",
+                },
+                graph_state={**state, **result},
+            )
+            return result
         result = {
             "understanding": parsed.model_dump(),
             "normalized_request": normalized.model_dump(),
@@ -1839,6 +1946,78 @@ async def execute_graph(runtime, initial):
                     }
                     task.version += 1
                     refs.append(result.result_id)
+        # Model-driven clarification on a retrieval miss (clarify.v1): when the
+        # troubleshoot knowledge expert returned no usable answer and the SOP
+        # steps are not exhausted, ask for the most important missing free-text
+        # field before falling back to staff handoff.
+        pending_clarification = None
+        if configured:
+            with SessionLocal() as db:
+                reduce_service = db.get(Service, state["session_id"])
+                diagnostic = next(
+                    (t for t in active_tasks(db, reduce_service) if t.kind == "troubleshoot"),
+                    None,
+                )
+                knowledge = (diagnostic.state.get("knowledge") or {}) if diagnostic else {}
+                no_answer = (
+                    bool(knowledge)
+                    and knowledge.get("status") == "no_answer"
+                    and not knowledge.get("sop_id")
+                    and not (diagnostic.state.get("sop_exhausted") if diagnostic else False)
+                )
+                confirmed_facts = {
+                    key: item.value.get("value")
+                    for key, item in facts(db, reduce_service).items()
+                    if item.status == "confirmed"
+                }
+            if no_answer and (
+                clarify_rounds_used(reduce_service)
+                < (reduce_service.agent_state.get("emotion") or {})
+                .get("strategy", {})
+                .get("max_clarification_questions", 2)
+            ):
+                understanding = reduce_service.agent_state.get("understanding", {})
+                try:
+                    clarification = await structured(
+                        ClarificationRequest,
+                        CLARIFY_INSTRUCTION,
+                        {
+                            "message": (understanding.get("symptom") or "")[:1200],
+                            "missing_info": understanding.get("missing_info", []),
+                            "confirmed_facts": confirmed_facts,
+                            "locale": understanding.get("locale", "zh-CN"),
+                            "intents": [],
+                        },
+                        runtime,
+                    )
+                except ProviderError:
+                    clarification = None
+                if clarification and clarification.needs_clarification and clarification.field:
+                    pending_clarification = {
+                        "field": clarification.field,
+                        "question": clarification.question or "",
+                        "options": [
+                            {"value": item.value, "label": item.label}
+                            for item in clarification.options
+                        ],
+                        "reason": clarification.reason,
+                    }
+        if pending_clarification:
+            result = {
+                "result_refs": refs,
+                "go_clarify": True,
+                "pending_clarification": pending_clarification,
+            }
+            runtime.complete(
+                "reduce",
+                {"result_refs": refs, "go_clarify": True},
+                recovery={
+                    "resume_from": "dispatch",
+                    "safe_after": "clarify",
+                },
+                graph_state={**state, **result},
+            )
+            return result
         result = {"result_refs": refs}
         runtime.complete("reduce", result, graph_state={**state, **result})
         return result
@@ -1881,11 +2060,110 @@ async def execute_graph(runtime, initial):
         )
         return result
 
+    async def clarify(state):
+        runtime.checkpoint("clarify", "waiting_user", {}, graph_state=state)
+        pending = state.get("pending_clarification") or {}
+        field = pending.get("field")
+        options = pending.get("options") or []
+        with SessionLocal.begin() as db:
+            service = db.scalar(
+                select(Service).where(Service.id == state["session_id"]).with_for_update()
+            )
+            job = db.get(Job, state["run_id"])
+            if not runtime.valid(db, job, service):
+                raise StaleRun()
+            locale = (service.agent_state.get("understanding") or {}).get("locale", "zh-CN")
+            emotion_strategy = (service.agent_state.get("emotion") or {}).get("strategy", {})
+            question = pending.get("question") or CLARIFY_FALLBACK_QUESTIONS.get(
+                field, CLARIFY_FALLBACK_QUESTIONS["other"]
+            )
+            if locale == "en":
+                question = pending.get("question") or CLARIFY_FALLBACK_QUESTIONS_EN.get(
+                    field, CLARIFY_FALLBACK_QUESTIONS_EN["other"]
+                )
+            counts = service.agent_state.get("question_counts", {})
+            attempts = counts.get(field, 0) + 1
+            question_limit = emotion_strategy.get("max_clarification_questions", 2)
+            if attempts > question_limit:
+                request_handoff(db, service, "当前信息仍无法核实，等待工作人员协助")
+                response_state = ResponseState(
+                    content=(
+                        "当前信息仍无法核实，已请求工作人员协助。"
+                        if locale != "en"
+                        else "The required information is still unverified. "
+                        "A staff member has been requested to assist."
+                    ),
+                    response_type="escalation",
+                    locale=locale,
+                    emotion_strategy=emotion_strategy.get("code", "standard"),
+                    next_action="wait_human",
+                    commitment_level="informational",
+                    public_stage="waiting_human",
+                )
+                validate_response_behavior(
+                    response_state, card=None, citations=[], handoff_requested=True
+                )
+                service.agent_state = {
+                    **service.agent_state,
+                    "question_counts": {**counts, field: attempts},
+                    "response": response_state.model_dump(),
+                    "action_card": None,
+                    "result_refs": state.get("result_refs", []),
+                    "behavior_contract": behavior_contract_ref(),
+                }
+                result = {"response": response_state.model_dump()}
+                runtime.complete(
+                    "clarify",
+                    {"response_sha256": sha(result["response"])},
+                    recovery={"resume_from": "dispatch", "safe_after": "clarify"},
+                    graph_state={**state, **result},
+                )
+                return result
+            card = {
+                "id": uid(),
+                "kind": "field",
+                "field": field,
+                "question": question,
+                "options": options,
+            }
+            response_state = ResponseState(
+                content=question,
+                response_type="clarification",
+                locale=locale,
+                emotion_strategy=emotion_strategy.get("code", "standard"),
+                question_id=field,
+                next_action="reply",
+                commitment_level="informational",
+                action_card_ref=card["id"],
+                public_stage="waiting_user",
+            )
+            validate_response_behavior(
+                response_state, card=card, citations=[], handoff_requested=service.handoff
+            )
+            service.agent_state = {
+                **service.agent_state,
+                "question_counts": {**counts, field: attempts},
+                "response": response_state.model_dump(),
+                "action_card": card,
+                "citations": [],
+                "result_refs": state.get("result_refs", []),
+                "behavior_contract": behavior_contract_ref(),
+            }
+        result = {"response": response_state.model_dump()}
+        runtime.complete(
+            "clarify",
+            {"response_sha256": sha(result["response"])},
+            recovery={"resume_from": "dispatch", "safe_after": "clarify"},
+            graph_state={**state, **result},
+        )
+        return result
+
     graph = StateGraph(GraphState)
     graph.add_node("understand", understand)
     graph.add_node("dispatch", dispatch)
     graph.add_node("reduce", reduce)
     graph.add_node("respond", respond)
+    graph.add_node("clarify", clarify)
     graph.add_conditional_edges(
         START,
         lambda state: state.get("resume_from", "understand"),
@@ -1896,6 +2174,8 @@ async def execute_graph(runtime, initial):
         lambda state: (
             END
             if state.get("stop")
+            else "clarify"
+            if state.get("pending_clarification")
             else "respond"
             if (
                 state.get("awaiting_product_confirmation")
@@ -1906,8 +2186,13 @@ async def execute_graph(runtime, initial):
         ),
     )
     graph.add_edge("dispatch", "reduce")
-    graph.add_edge("reduce", "respond")
+    graph.add_conditional_edges(
+        "reduce",
+        lambda state: "clarify" if state.get("go_clarify") else "respond",
+        {"clarify": "clarify", "respond": "respond"},
+    )
     graph.add_edge("respond", END)
+    graph.add_edge("clarify", END)
     return await graph.compile().ainvoke(initial, {"recursion_limit": 24})
 
 
@@ -2007,6 +2292,10 @@ def expert_graph(runtime, binding, configured):
             output.source_ids = selection.source_ids
             output.sop_id = selection.sop_id
             output.status = "supported" if output.sources or output.sop_id else "no_answer"
+            # found must stay in sync with the final status: a selection that
+            # discards every retrieved source is a no_answer outcome, not a
+            # found one, otherwise the KnowledgeResult validator rejects it.
+            output.found = bool(output.sources or output.sop_id)
         if role == "knowledge":
             selected_sops = [sop for sop in sops if not output.sop_id or sop.id == output.sop_id]
             output.hypotheses = (

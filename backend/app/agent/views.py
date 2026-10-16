@@ -96,6 +96,7 @@ class ActionCard(BaseModel):
     kind: Literal["field", "dealer", "step", "proposal", "satisfaction"]
     title: str | None = None
     field: str | None = None
+    question: str | None = None
     fields: list[DealerCardField] = Field(default_factory=list)
     missing_fields: list[str] = Field(default_factory=list)
     can_remember: bool = False
