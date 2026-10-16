@@ -959,9 +959,26 @@ def step_preconditions_met(db, service, step):
 
 
 def find_sops(db, product, query, service=None):
+    # SOP symptom lists use reviewed canonical wording, while buyers often use
+    # colloquial aliases (for example "充不上电" -> "充电失败"). Expand the query
+    # with deterministic fault labels before matching; never ask a model to invent
+    # or select an unpublished procedure.
+    from app.agent.understanding import analyze_text
+
+    analyzed = analyze_text(query)
+    searchable = " ".join(
+        [
+            query,
+            *(
+                value
+                for candidate in analyzed.fault_candidates
+                for value in (candidate.fault_type, candidate.label)
+            ),
+        ]
+    ).casefold()
     return [
         sop
         for sop in db.scalars(select(SOP).where(SOP.product == product, SOP.state == "published"))
         if sop_valid(db, sop, service)
-        and any(term.casefold() in query.casefold() for term in sop.symptoms)
+        and any(term.casefold() in searchable for term in sop.symptoms)
     ]

@@ -14,8 +14,9 @@ from sqlalchemy import select
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError
 from app.agent.schemas import VisualEvidence, VisualRegion
+from app.agent.sop_seed import load_competition_sop_manifest, seed_competition_sops
 from app.config import get_settings
-from app.db import Job, Service, SessionLocal
+from app.db import Document, Evidence, Job, Service, SessionLocal, User
 from app.media import VisualInput, ffmpeg_executable, prepare_visual_inputs
 from app.model import run_one
 from app.product_identify import (
@@ -53,6 +54,48 @@ def upload(client, service, name, data):
     )
     assert response.status_code == 200, response.text
     return response.json()
+
+
+def seed_reviewed_competition_sops():
+    manifest, _ = load_competition_sop_manifest()
+    creator = User(
+        id="multimodal-sop-creator",
+        email="multimodal-sop-creator@test.invalid",
+        name="Multimodal SOP Creator",
+        password="not-used",
+        role="seller",
+    )
+    reviewer = User(
+        id="multimodal-sop-reviewer",
+        email="multimodal-sop-reviewer@test.invalid",
+        name="Multimodal SOP Reviewer",
+        password="not-used",
+        role="seller",
+    )
+    source_products = {
+        source_id: item.product
+        for item in manifest.sops
+        for source_id in item.source_ids
+    }
+    with SessionLocal.begin() as db:
+        db.add_all([creator, reviewer])
+        db.add_all(
+            [
+                Document(
+                    id=source_id,
+                    title=f"Competition source {source_id}",
+                    url=f"competition://fixture/{source_id}",
+                    kind="competition_qa",
+                    language="en",
+                    sha256="a" * 64,
+                    product_numbers=[product],
+                    visibility="public",
+                )
+                for source_id, product in source_products.items()
+            ]
+        )
+    with SessionLocal.begin() as db:
+        seed_competition_sops(db, creator.id, reviewer.id)
 
 
 def test_first_turn_waits_for_uploads_and_binds_selected_attachments(
@@ -162,6 +205,62 @@ def test_understanding_provider_failure_falls_back_for_angry_image_turn(
             service.agent_state["service_context"]["understanding_source"]
             == "deterministic_fallback"
         )
+
+
+def test_actionable_text_bypasses_failed_visual_gate_and_starts_sop(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    seed_reviewed_competition_sops()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates", lambda _images: []
+    )
+
+    created = post(
+        client,
+        "/api/services",
+        {
+            "content": "扫地机器人 S1 Pro 充不上电，指示灯闪烁",
+            "defer_analysis": True,
+        },
+    ).json()
+    uploaded = upload(client, created, "charging.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+
+    assert asyncio.run(run_one())
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    assert actual["product"].endswith("T2080")
+    assert actual["action_card"]["kind"] == "step"
+    assert actual["next_action"] == "确认基站已通电，并检查屏幕及水箱内部指示灯是否亮起。"
+    assert "当前图片无法形成可核验的区域证据" not in actual["messages"][-1]["content"]
+
+    with SessionLocal() as db:
+        service = db.scalar(
+            select(Service).where(Service.service_ref == created["service_ref"])
+        )
+        clarification = db.scalar(
+            select(Evidence).where(
+                Evidence.session_id == service.id,
+                Evidence.field == "visual_clarification",
+            )
+        )
+        assert clarification.value["value"]["blocking"] is False
 
 
 def test_explicit_text_model_outranks_conflicting_visual_match():

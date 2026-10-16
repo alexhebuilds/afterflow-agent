@@ -114,6 +114,31 @@ EN_FIELD_QUESTIONS = {
     "fault_evidence": "Upload a relevant photo, then select that attachment.",
     "diagnosis": "Complete the applicable official troubleshooting steps and report the result.",
 }
+
+
+_VISUAL_DEPENDENT_REQUEST = re.compile(
+    r"(?:看|识别|分析|检查).{0,6}(?:图|图片|照片|画面)|"
+    r"(?:图|图片|照片|画面)(?:中|里|上|显示|可见)|"
+    r"(?:破损|裂纹|开裂|凹陷|划痕|烧蚀|焦黑|缺件|少件)|"
+    r"(?:look|identify|analy[sz]e|check).{0,12}(?:image|photo|picture)|"
+    r"(?:damage|crack|dent|scratch|burn mark|missing part)",
+    re.I,
+)
+
+
+def visual_clarification_required(understanding: dict) -> bool:
+    """Only block on an unusable image when the request actually depends on it."""
+    symptom = str(understanding.get("symptom") or "")
+    if _VISUAL_DEPENDENT_REQUEST.search(symptom):
+        return True
+    if understanding.get("fault_candidates"):
+        return False
+    return not any(
+        item.get("intent") in {"usage", "logistics", "after_sales", "policy"}
+        for item in understanding.get("intents", [])
+    )
+
+
 EN_RESPONSES = {
     "当前信息仍无法核实，已请求工作人员协助。": (
         "The information still cannot be verified. Staff assistance has been requested."
@@ -939,6 +964,9 @@ async def execute_graph(runtime, initial):
                             "attachment_refs": visual_attachment_refs(images)
                             or [item.attachment_ref for item in media_issues],
                             "quality_codes": qualities or media_codes or ["no_observation"],
+                            "blocking": visual_clarification_required(
+                                parsed.model_dump()
+                            ),
                         },
                         (
                             visual_attachment_ref(images[0])
@@ -1896,20 +1924,26 @@ def decide_response(db, service, understanding):
     visual_clarification = evidence.get("visual_clarification")
     if visual_clarification and visual_clarification.status == "inferred":
         payload = visual_clarification.value.get("value", {})
-        return response(
-            payload.get(
-                "prompt",
-                "当前图片无法形成可核验的区域证据，请补拍故障部位。",
-            ),
-            {
-                "id": uid(),
-                "kind": "field",
-                "field": "fault_evidence",
-                "options": [],
-            },
-            kind="clarification",
-            next_action="provide_evidence",
-        )
+        blocking = payload.get("blocking")
+        if blocking is None:
+            # Old evidence rows did not record this decision. Re-evaluate them from
+            # the current turn so a later actionable text description can proceed.
+            blocking = visual_clarification_required(understanding)
+        if blocking:
+            return response(
+                payload.get(
+                    "prompt",
+                    "当前图片无法形成可核验的区域证据，请补拍故障部位。",
+                ),
+                {
+                    "id": uid(),
+                    "kind": "field",
+                    "field": "fault_evidence",
+                    "options": [],
+                },
+                kind="clarification",
+                next_action="provide_evidence",
+            )
 
     if dialogue_act in {"greeting", "thanks", "acknowledgement"} and tasks:
         card = service.agent_state.get("action_card")
