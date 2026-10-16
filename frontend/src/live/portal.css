@@ -4989,7 +4989,7 @@ select { border-radius: 4px; }
   background: var(--tw-surface);
 }
 .assistant-video-pane {
-  padding: 14px 16px 0;
+  padding: 14px 16px;
   border-bottom: 1px solid var(--tw-border);
 }
 .assistant-video-pane .service-digital-human {
@@ -4997,7 +4997,8 @@ select { border-radius: 4px; }
   margin: 0;
   aspect-ratio: 16 / 9;
 }
-.context-tabs-shell {
+.buyer-context-panel .context-tabs-shell {
+  margin: 0;
   min-height: 0;
   padding: 0;
   display: grid;
@@ -5569,9 +5570,10 @@ select { border-radius: 4px; }
   width: 100%;
   margin-top: 7px;
   display: grid !important;
-  grid-template-columns: max-content minmax(90px, 1fr) 30px;
+  grid-template-columns: max-content minmax(180px, 280px) 30px;
+  justify-content: start;
   align-items: center !important;
-  gap: 0 !important;
+  gap: 6px !important;
 }
 .compact-completion-card .completion-inline-form label {
   min-width: 0 !important;
@@ -5619,5 +5621,6 @@ select { border-radius: 4px; }
   }
   .compact-completion-card .completion-inline-form {
     grid-template-columns: max-content minmax(56px, 1fr) 30px;
+    gap: 4px !important;
   }
 }
