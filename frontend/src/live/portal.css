@@ -4989,7 +4989,7 @@ select { border-radius: 4px; }
   background: var(--tw-surface);
 }
 .assistant-video-pane {
-  padding: 14px 16px;
+  padding: 14px 16px 0;
   border-bottom: 1px solid var(--tw-border);
 }
 .assistant-video-pane .service-digital-human {
