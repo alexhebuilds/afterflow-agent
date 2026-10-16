@@ -114,7 +114,7 @@ onMounted(async () => {
       </figure>
       <div class="support-center-hero-copy">
         <div class="eyebrow">EUFY SUPPORT CENTER</div>
-        <h1 aria-label="eufy 产品支持中心"><span>eufy 产品</span><br><span>支持中心</span></h1>
+        <h1>eufy 产品支持中心</h1>
         <p>查找答案、说明书和分步指南，解决每一个 eufy 产品问题。</p>
         <form class="support-center-search" role="search" @submit.prevent="search">
           <Search :size="22" />
