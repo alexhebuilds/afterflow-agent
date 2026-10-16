@@ -193,6 +193,7 @@ class GraphState(TypedDict, total=False):
     result_refs: list[str]
     response: dict
     stop: bool
+    awaiting_product_confirmation: bool
     resume_from: str
 
 
@@ -637,9 +638,15 @@ async def execute_graph(runtime, initial):
         local = local_understanding(content)
         parsed = local
         understanding_source = "deterministic"
+        deterministic_product_clarification = bool(
+            not images
+            and local.product_resolution.status == "needs_clarification"
+            and local.product_resolution.candidate_product_numbers
+        )
         # Obvious emergency/user-human requests never wait for a model.
         if (
             understanding_configured
+            and not deterministic_product_clarification
             and not local.safety
             and not local.human_requested
             and local.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
@@ -1058,6 +1065,9 @@ async def execute_graph(runtime, initial):
                     confidence_method="visual-text-conflict-resolved.v1",
                 )
             current_evidence = facts(db, service)
+            awaiting_product_confirmation = not bool(
+                value(current_evidence, "product")
+            )
             emotion_state = advance_emotion_state(
                 service.agent_state.get("emotion"),
                 emotion,
@@ -1213,6 +1223,7 @@ async def execute_graph(runtime, initial):
             "normalized_request": normalized.model_dump(),
             "understanding_source": understanding_source,
             "stop": False,
+            "awaiting_product_confirmation": awaiting_product_confirmation,
         }
         runtime.complete(
             "understand",
@@ -1221,8 +1232,14 @@ async def execute_graph(runtime, initial):
                 "normalized_request_sha256": sha(normalized.model_dump()),
                 "understanding_source": understanding_source,
                 "stop": False,
+                "awaiting_product_confirmation": awaiting_product_confirmation,
             },
-            recovery={"resume_from": "dispatch", "safe_after": "understand"},
+            recovery={
+                "resume_from": (
+                    "respond" if awaiting_product_confirmation else "dispatch"
+                ),
+                "safe_after": "understand",
+            },
             graph_state={**state, **result},
         )
         return result
@@ -1568,7 +1585,7 @@ async def execute_graph(runtime, initial):
     graph.add_conditional_edges(
         START,
         lambda state: state.get("resume_from", "understand"),
-        {"understand": "understand", "dispatch": "dispatch"},
+        {"understand": "understand", "dispatch": "dispatch", "respond": "respond"},
     )
     graph.add_conditional_edges(
         "understand",
@@ -1576,8 +1593,11 @@ async def execute_graph(runtime, initial):
             END
             if state.get("stop")
             else "respond"
-            if state["understanding"].get("dialogue_act")
-            in {"greeting", "thanks", "acknowledgement"}
+            if (
+                state.get("awaiting_product_confirmation")
+                or state["understanding"].get("dialogue_act")
+                in {"greeting", "thanks", "acknowledgement"}
+            )
             else "dispatch"
         ),
     )
