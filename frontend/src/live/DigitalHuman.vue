@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Pause, Play, Square, Volume2 } from '@lucide/vue'
 import {
   digitalHumanMedia,
@@ -12,15 +12,17 @@ import { usePortal } from './store'
 const props = withDefaults(defineProps<{
   state?: Exclude<DigitalHumanState, 'welcome'>
   variant?: 'home' | 'service'
+  suspendMedia?: boolean
 }>(), {
   state: 'idle',
   variant: 'home',
+  suspendMedia: false,
 })
 const emit = defineEmits<{ focus: [] }>()
 const portal = usePortal()
 const speech = useSpeech()
 const root = ref<HTMLElement>()
-const videos = ref<HTMLVideoElement[]>([])
+const video = ref<HTMLVideoElement>()
 const visible = ref(false)
 const localState = ref<'welcome'>()
 const welcomeStatus = ref<'idle' | 'preparing' | 'playing' | 'paused' | 'error'>('idle')
@@ -35,6 +37,8 @@ const requestedState = computed<Exclude<DigitalHumanState, 'welcome'>>(() =>
   props.state === 'success' && successComplete.value ? 'idle' : props.state)
 const visualState = computed<DigitalHumanState>(() =>
   localState.value ?? speechState.value ?? requestedState.value)
+const activeMedia = computed(() =>
+  digitalHumanMedia.find(item => item.state === visualState.value)!)
 const paused = computed(() =>
   welcomeStatus.value === 'paused'
   || (props.variant === 'service' && speech.active && speech.status === 'paused'))
@@ -90,52 +94,55 @@ const welcomeButtonLabel = computed(() => {
 let visibilityObserver: IntersectionObserver | undefined
 
 function videoFor(state: DigitalHumanState) {
-  return videos.value.find(video => video.dataset.state === state)
+  return video.value?.dataset.state === state ? video.value : undefined
 }
 
 async function activate(state: DigitalHumanState, restart = true) {
-  if (!visible.value) {
-    videos.value.forEach(video => video.pause())
+  await nextTick()
+  const selected = videoFor(state)
+  if (!selected || !visible.value || props.suspendMedia) {
+    selected?.pause()
     return
   }
-  for (const video of videos.value) {
-    const selected = video.dataset.state === state
-    if (!selected) {
-      video.pause()
-      continue
-    }
-    video.muted = state !== 'welcome'
-    if (restart) {
-      try { video.currentTime = 0 } catch { /* Metadata may not be ready yet. */ }
-    }
-    if (paused.value) {
-      video.pause()
-      continue
-    }
-    try {
-      await video.play()
-    } catch (caught) {
-      if (state === 'welcome') {
-        welcomeStatus.value = 'error'
-        localState.value = undefined
-        portal.notify(`小序欢迎语未能播放：${(caught as Error).message}`)
-      }
+  selected.muted = state !== 'welcome'
+  if (restart) {
+    try { selected.currentTime = 0 } catch { /* Metadata may not be ready yet. */ }
+  }
+  if (paused.value) {
+    selected.pause()
+    return
+  }
+  try {
+    await selected.play()
+  } catch (caught) {
+    if (state === 'welcome') {
+      welcomeStatus.value = 'error'
+      localState.value = undefined
+      portal.notify(`小序欢迎语未能播放：${(caught as Error).message}`)
     }
   }
 }
 
-function toggleWelcome() {
-  const video = videoFor('welcome')
-  if (!video) return
+function releaseVideo() {
+  const current = video.value
+  if (!current) return
+  current.pause()
+  current.removeAttribute('src')
+  current.load()
+}
+
+async function toggleWelcome() {
   if (localState.value === 'welcome') {
+    const current = videoFor('welcome')
+    if (!current) return
     if (welcomeStatus.value === 'playing') {
       welcomeStatus.value = 'paused'
-      video.pause()
+      current.pause()
       return
     }
     if (welcomeStatus.value === 'paused') {
       welcomeStatus.value = 'preparing'
-      void video.play()
+      void current.play()
       return
     }
     stopWelcome()
@@ -143,11 +150,13 @@ function toggleWelcome() {
   }
   localState.value = 'welcome'
   welcomeStatus.value = 'preparing'
-  video.muted = false
-  video.volume = 1
-  try { video.currentTime = 0 } catch { /* Metadata may not be ready yet. */ }
-  for (const item of videos.value) if (item !== video) item.pause()
-  void video.play().catch((caught: Error) => {
+  await nextTick()
+  const current = videoFor('welcome')
+  if (!current) return
+  current.muted = false
+  current.volume = 1
+  try { current.currentTime = 0 } catch { /* Metadata may not be ready yet. */ }
+  void current.play().catch((caught: Error) => {
     welcomeStatus.value = 'error'
     localState.value = undefined
     portal.notify(`小序欢迎语未能播放：${caught.message}`)
@@ -187,9 +196,14 @@ function mediaError(state: DigitalHumanState) {
   portal.notify('小序动画未能加载，已显示静态形象')
 }
 
-watch(visualState, state => {
+watch(visualState, (state, previous) => {
+  if (state !== previous) releaseVideo()
   mediaUnavailable.value = false
   void activate(state)
+})
+watch(() => props.suspendMedia, suspended => {
+  if (suspended) releaseVideo()
+  else void activate(visualState.value, false)
 })
 watch(() => props.state, (state, previous) => {
   if (state === 'success' && previous !== 'success') successComplete.value = false
@@ -202,7 +216,7 @@ watch(() => speech.status, status => {
 })
 watch(visible, isVisible => {
   if (isVisible) void activate(visualState.value, false)
-  else videos.value.forEach(video => video.pause())
+  else video.value?.pause()
 })
 onMounted(() => {
   if (!('IntersectionObserver' in window)) {
@@ -216,7 +230,7 @@ onMounted(() => {
 })
 onBeforeUnmount(() => {
   visibilityObserver?.disconnect()
-  videos.value.forEach(video => video.pause())
+  releaseVideo()
 })
 </script>
 
@@ -231,24 +245,24 @@ onBeforeUnmount(() => {
     <div class="digital-human-media">
       <img :src="digitalHumanPoster" alt="迹序二次元数字服务助手小序">
       <video
-        v-for="item in digitalHumanMedia"
-        :key="item.state"
-        ref="videos"
-        :class="{ active: visualState === item.state && !mediaUnavailable }"
-        :data-state="item.state"
-        :src="item.src"
+        v-if="visible && !suspendMedia"
+        :key="activeMedia.state"
+        ref="video"
+        :class="{ active: !mediaUnavailable }"
+        :data-state="activeMedia.state"
+        :src="activeMedia.src"
         :poster="digitalHumanPoster"
-        :preload="item.preload"
-        :loop="item.loop"
-        :muted="item.state !== 'welcome'"
+        :preload="activeMedia.preload"
+        :loop="activeMedia.loop"
+        :muted="activeMedia.state !== 'welcome'"
         playsinline
         aria-hidden="true"
-        @ended="mediaEnded(item.state)"
-        @playing="mediaPlaying(item.state)"
-        @error="mediaError(item.state)"
+        @ended="mediaEnded(activeMedia.state)"
+        @playing="mediaPlaying(activeMedia.state)"
+        @error="mediaError(activeMedia.state)"
       >
         <track
-          v-if="item.state === 'welcome'"
+          v-if="activeMedia.state === 'welcome'"
           kind="captions"
           src="/digital-human/xiaoxu-welcome.zh-CN.vtt"
           srclang="zh-CN"

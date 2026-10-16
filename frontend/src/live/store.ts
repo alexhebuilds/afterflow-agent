@@ -14,6 +14,7 @@ export class ApiError extends Error {
   status: number
   constructor(status: number, text: string) { super(text); this.status = status }
 }
+export interface ApiRequestOptions { timeoutMs?: number }
 const pending = new Map<string, string>()
 const pendingFirstTurns = new Map<string, PendingFirstTurn>()
 let csrf = ''
@@ -29,22 +30,39 @@ function requestId(): string {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
 }
 
-export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+export async function api<T>(
+  path: string,
+  method = 'GET',
+  body?: unknown,
+  options: ApiRequestOptions = {},
+): Promise<T> {
   const form = body instanceof FormData
   const serialized = form ? body : body === undefined ? undefined : JSON.stringify(body)
   const signature = `${path}:${form ? [...body.entries()].map(([k, v]) => `${k}:${v instanceof File ? v.name + v.size + v.lastModified : v}`).join() : serialized}`
   let id = pending.get(signature)
   if (method !== 'GET' && !id) { id = requestId(); pending.set(signature, id) }
   let response: Response
+  const controller = options.timeoutMs ? new AbortController() : undefined
+  const timeout = options.timeoutMs
+    ? window.setTimeout(() => controller?.abort(), options.timeoutMs)
+    : undefined
   try {
     response = await fetch(apiUrl(path), {
       method, credentials: 'same-origin',
+      signal: controller?.signal,
       headers: {
         ...(form ? {} : { 'Content-Type': 'application/json' }),
         ...(method === 'GET' ? {} : { 'X-CSRF-Token': csrf, 'Idempotency-Key': id! }),
       }, body: serialized,
     })
-  } catch { throw new ApiError(0, '暂时无法连接服务，请检查网络后重试。输入内容已保留。') }
+  } catch (caught) {
+    if (caught instanceof DOMException && caught.name === 'AbortError') {
+      throw new ApiError(408, '图片上传超时，请检查网络后重试。服务记录和待上传图片已保留。')
+    }
+    throw new ApiError(0, '暂时无法连接服务，请检查网络后重试。输入内容已保留。')
+  } finally {
+    if (timeout !== undefined) window.clearTimeout(timeout)
+  }
   const payload = await response.json().catch(() => null)
   if (response.status < 500) pending.delete(signature)
   if (!response.ok) {

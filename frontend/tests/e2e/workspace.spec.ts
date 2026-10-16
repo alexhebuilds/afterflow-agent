@@ -398,17 +398,24 @@ test('ambiguous product candidates render as catalog cards and continue after se
 
 test('new service navigates before uploading and starting first-turn image analysis', async ({ page }) => {
   const requests: { kind: string; pagePath: string }[] = []
+  const serviceRequestOrder: string[] = []
   let createPayload: { defer_analysis?: boolean } = {}
   let startPayload: { attachment_refs?: string[]; message_id?: string } = {}
   page.on('request', request => {
-    if (request.method() !== 'POST') return
     const path = new URL(request.url()).pathname
+    if (/\/support\/services\/[\w-]+$/.test(new URL(page.url()).pathname) && path.endsWith('.mp4')) {
+      serviceRequestOrder.push('video')
+    }
+    if (request.method() !== 'POST') return
     if (/\/api\/v1\/services$/.test(path)) {
       requests.push({ kind: 'create', pagePath: new URL(page.url()).pathname })
       createPayload = request.postDataJSON()
     }
     else if (/\/products\/identify$/.test(path)) requests.push({ kind: 'identify', pagePath: new URL(page.url()).pathname })
-    else if (/\/attachments$/.test(path)) requests.push({ kind: 'upload', pagePath: new URL(page.url()).pathname })
+    else if (/\/attachments$/.test(path)) {
+      requests.push({ kind: 'upload', pagePath: new URL(page.url()).pathname })
+      serviceRequestOrder.push('upload')
+    }
     else if (/\/start-analysis$/.test(path)) {
       requests.push({ kind: 'start', pagePath: new URL(page.url()).pathname })
       startPayload = request.postDataJSON()
@@ -437,6 +444,10 @@ test('new service navigates before uploading and starting first-turn image analy
   expect(requests.slice(1).every(item => /\/support\/services\/[\w-]+$/.test(item.pagePath))).toBe(true)
   expect(startPayload.message_id).toBeTruthy()
   expect(startPayload.attachment_refs).toHaveLength(1)
+  const uploadIndex = serviceRequestOrder.indexOf('upload')
+  const videoIndex = serviceRequestOrder.indexOf('video')
+  expect(uploadIndex).toBeGreaterThanOrEqual(0)
+  expect(videoIndex === -1 || uploadIndex < videoIndex).toBe(true)
 })
 
 test('image-only service keeps the selected file readable after navigation', async ({ page }) => {
@@ -616,12 +627,14 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   await expect(digitalHumanImage).toBeVisible()
   expect(await digitalHumanImage.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await expect(digitalHuman).toHaveAttribute('data-avatar-state', 'idle')
+  await expect(digitalHuman.locator('video')).toHaveCount(1)
   const idleVideo = digitalHuman.locator('video[data-state="idle"]')
   await expect.poll(() => idleVideo.evaluate(video => (video as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(2)
   expect(await idleVideo.evaluate(video => (video as HTMLVideoElement).videoWidth)).toBe(1280)
   await page.getByRole('button', { name: '播放小序欢迎语' }).click()
   await expect(digitalHuman.locator('header small')).toHaveText('同步欢迎语')
   await expect(digitalHuman).toHaveAttribute('data-avatar-state', 'welcome')
+  await expect(digitalHuman.locator('video')).toHaveCount(1)
   await expect(digitalHuman).toHaveClass(/is-speaking/)
   const welcomeVideo = digitalHuman.locator('video[data-state="welcome"]')
   await expect.poll(() => welcomeVideo.evaluate(video => (video as HTMLVideoElement).duration)).toBeGreaterThan(5)

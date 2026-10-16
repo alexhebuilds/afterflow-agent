@@ -307,7 +307,7 @@ onBeforeUnmount(() => voice.cancel())
           <p v-if="error" class="error" role="alert">{{ error }}</p>
           <p v-if="portal.identity?.role === 'seller'" class="form-hint">你正在使用工作人员账号，请进入服务处理工作台。</p>
         </form>
-        <DigitalHuman class="mobile-digital-human" :state="digitalHumanState" @focus="focusIssue" />
+        <DigitalHuman class="mobile-digital-human" :state="digitalHumanState" :suspend-media="busy || preparingFiles" @focus="focusIssue" />
         <div class="common-issues">
           <span>常见问题</span>
           <div>
@@ -324,7 +324,7 @@ onBeforeUnmount(() => voice.cancel())
         </div>
       </div>
       <aside class="home-aside" aria-label="数字服务助手与服务轨迹">
-        <DigitalHuman :state="digitalHumanState" @focus="focusIssue" />
+        <DigitalHuman :state="digitalHumanState" :suspend-media="busy || preparingFiles" @focus="focusIssue" />
         <div class="trace-card">
           <h2>服务有迹可循</h2>
           <p>{{ latest ? `最近更新：${latest.title}` : '示例：一次售后服务的状态推进' }}</p>

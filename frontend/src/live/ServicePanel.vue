@@ -6,7 +6,7 @@ import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
-import { api, apiUrl, ApiError, usePortal } from './store'
+import { api, apiUrl, ApiError, usePortal, type ApiRequestOptions } from './store'
 import { date, label, type ProductSummary, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const props = defineProps<{ serviceRef: string; staff?: boolean }>()
@@ -92,6 +92,8 @@ const pendingVisualAttachments = computed(() =>
   pendingAttachments.value.filter(item =>
     item.mime.startsWith('image/') || item.mime.startsWith('video/')))
 const voiceBlocksComposer = computed(() => voice.isRecording || voice.isProcessing)
+const suspendDigitalHumanMedia = computed(() =>
+  busy.value && !!portal.pendingFirstTurn(props.serviceRef))
 const voiceHint = computed(() => {
   const endpoint = Number.isInteger(voice.endpointSeconds)
     ? String(voice.endpointSeconds)
@@ -354,7 +356,7 @@ async function processPendingFirstTurn() {
   try {
     while (task.nextFileIndex < task.files.length) {
       const file = task.files[task.nextFileIndex]
-      uploadStatus.value = `正在上传 ${file.name}`
+      uploadStatus.value = `正在上传 ${file.name}（${Math.max(1, Math.ceil(file.size / 1024))} KB）`
       const known = new Set(service.value.attachments.map(item => item.id))
       const form = new FormData()
       form.set('file', file)
@@ -362,6 +364,7 @@ async function processPendingFirstTurn() {
         `/services/${props.serviceRef}/attachments`,
         'POST',
         form,
+        { timeoutMs: 90_000 },
       )
       task.version = result.version
       const uploaded = result.attachments.find(item => !known.has(item.id))
@@ -421,12 +424,21 @@ async function startDeferredAnalysis() {
   }
 }
 
-async function run(path: string, body: unknown): Promise<boolean> {
+async function run(
+  path: string,
+  body: unknown,
+  options: ApiRequestOptions = {},
+): Promise<boolean> {
   if (busy.value) return false
   const current = generation
   busy.value = true; error.value = ''
   try {
-    const result = await api<ServiceDetail>(`/services/${props.serviceRef}/${path}`, 'POST', body)
+    const result = await api<ServiceDetail>(
+      `/services/${props.serviceRef}/${path}`,
+      'POST',
+      body,
+      options,
+    )
     if (current !== generation) return false
     if (!service.value || result.version >= service.value.version) acceptService(result, current)
     emit('changed')
@@ -566,7 +578,7 @@ async function uploadFiles(files: File[]) {
     uploadStatus.value = `正在上传 ${file.name}（${Math.max(1, Math.ceil(file.size / 1024))} KB）`
     const known = new Set(service.value?.attachments.map(item => item.id) ?? [])
     const form = new FormData(); form.set('file', file)
-    if (!await run('attachments', form)) {
+    if (!await run('attachments', form, { timeoutMs: 90_000 })) {
       failedUpload.value = file
       uploadStatus.value = `${file.name} 上传失败`
       return
@@ -904,7 +916,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       <div v-if="ended && !staff" class="rating"><p>{{ service.rating ? `你的评价：${service.rating} / 5` : '这次服务体验如何？' }}</p><button v-for="n in 5" :key="n" class="button small" :class="{ primary: service.rating === n }" :disabled="busy" @click="action('rate', { rating: n })">{{ n }} 分</button></div>
     </div>
     <aside v-if="!staff" class="buyer-context-panel" aria-label="服务上下文">
-      <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" />
+      <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" :suspend-media="suspendDigitalHumanMedia" />
       <div class="context-heading"><div><div class="eyebrow">SERVICE CONTEXT</div><h2>服务上下文</h2></div><span class="badge" :class="service.status">{{ label(service.status) }}</span></div>
       <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
       <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
