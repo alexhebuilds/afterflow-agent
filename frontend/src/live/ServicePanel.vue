@@ -1238,7 +1238,7 @@ async function propose() {
         <dl><div><dt>已交接消息</dt><dd>{{ service.messages.length }} 条</dd></div><div><dt>已交接材料</dt><dd>{{ service.attachments.length }} 份</dd></div><div><dt>当前状态</dt><dd>{{ label(service.handoff_status) }}</dd></div></dl>
         <p>你可以继续补充信息，工作人员会在同一服务中回复。当前没有可信等待时长，因此不显示预计接入时间。</p>
       </article>
-      <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card completion-card" :class="[`action-${service.action_card.kind}`, { 'required-action-card': service.action_card.kind === 'field' }]">
+      <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card completion-card" :class="[`action-${service.action_card.kind}`, { 'required-action-card': service.action_card.kind === 'field', 'compact-completion-card': service.action_card.kind === 'field' && !['product', 'product_category'].includes(service.action_card.field || '') }]">
         <template v-if="service.action_card.kind === 'field'">
           <template v-if="service.action_card.field === 'product' && service.action_card.options?.length">
             <h3>请选择与你设备一致的产品</h3>
@@ -1293,10 +1293,10 @@ async function propose() {
             <button class="button small" :disabled="busy" @click="submitMaterial('not_received')">尚未收到</button><button class="button small" :disabled="busy" @click="submitMaterial('received')">已经收到</button>
           </div>
           <p v-else-if="['order_access', 'diagnosis', 'order_query'].includes(service.action_card.field!)" class="quiet">可上传相关材料，并请求工作人员协助核验。</p>
-          <form v-else @submit.prevent="submitMaterial()">
-            <label :for="`material-${serviceRef}`">当前所需信息</label>
+          <form v-else class="completion-inline-form" @submit.prevent="submitMaterial()">
+            <label :for="`material-${serviceRef}`">当前所需信息：</label>
             <select v-if="['purchase_proof', 'fault_evidence'].includes(service.action_card.field!)" :id="`material-${serviceRef}`" v-model="materialValue" required><option value="" disabled>选择已上传材料</option><option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option></select>
-            <input v-else :id="`material-${serviceRef}`" v-model="materialValue" required maxlength="400" :placeholder="service.action_card.field === 'address' ? '例如：上海市 ***，或已保存地址引用' : '填写当前确认信息'">
+            <input v-else :id="`material-${serviceRef}`" v-model="materialValue" required maxlength="400" :placeholder="service.action_card.field === 'address' ? '例如：上海市 ***' : '点击输入'">
             <button type="submit" class="icon-button completion-submit" :disabled="busy || !materialValue.trim()" aria-label="确认并继续"><ArrowRight :size="16" /></button>
           </form>
           </template>
