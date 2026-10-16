@@ -73,10 +73,33 @@ class ActionOption(BaseModel):
     package: str | None = None
 
 
+class DealerCardField(BaseModel):
+    name: Literal[
+        "product",
+        "order_ref",
+        "country",
+        "seller",
+        "purchase_date",
+        "purchase_proof",
+    ]
+    label: str
+    input_type: Literal["readonly", "country", "text", "date", "attachment"]
+    value: str | None = None
+    status: Literal["confirmed", "suggested", "missing"]
+    source: Literal["current_service", "extracted", "saved_preference", "missing"]
+    required: bool = False
+    editable: bool = True
+
+
 class ActionCard(BaseModel):
     id: str
-    kind: Literal["field", "step", "proposal", "satisfaction"]
+    kind: Literal["field", "dealer", "step", "proposal", "satisfaction"]
+    title: str | None = None
     field: str | None = None
+    fields: list[DealerCardField] = Field(default_factory=list)
+    missing_fields: list[str] = Field(default_factory=list)
+    can_remember: bool = False
+    memory_notice: str | None = None
     options: list[ActionOption] = Field(default_factory=list)
     task_id: str | None = None
     step_id: str | None = None

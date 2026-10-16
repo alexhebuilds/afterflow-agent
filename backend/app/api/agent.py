@@ -8,6 +8,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from sqlalchemy import select
 
 from app.agent.audit import append_decision_event, verify_chain
+from app.agent.dealer_skill import current_product
 from app.agent.domain import (
     TERMINAL,
     cancel_runs,
@@ -26,6 +27,7 @@ from app.agent.schemas import (
     CaseConfirmation,
     CaseReview,
     ConfirmationChallenge,
+    DealerIntakeInput,
     ExternalCaseSubmit,
     ExternalCaseSync,
     GovernanceReview,
@@ -48,6 +50,7 @@ from app.agent.ticket_deposit import (
 from app.agent.tools import ToolExecutionError, execute_case_tool
 from app.agent.views import ChallengeView, TicketDepositView
 from app.auth import DB, Auth, seller
+from app.care import upsert_preference
 from app.config import get_settings
 from app.db import (
     SOP,
@@ -128,6 +131,14 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
                 confidence_bps=0,
                 confidence_method="visual-text-conflict-resolved.v1",
             )
+    elif body.field == "purchase_date":
+        try:
+            purchase_date = date.fromisoformat(data)
+        except ValueError as exc:
+            raise HTTPException(422, "购买日期必须使用 YYYY-MM-DD 格式") from exc
+        if purchase_date > date.today():
+            raise HTTPException(422, "购买日期不能晚于今天")
+        put_fact(db, service, body.field, data, source_id)
     elif body.field == "received":
         if data not in {"received", "not_received"}:
             raise HTTPException(422, "请明确反馈是否收到")
@@ -175,6 +186,77 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
     )
     enqueue(db, service, msg)
     return finish(db, service, auth, key, fingerprint, "material_confirmed", "已保存确认信息")
+
+
+@router.post("/services/{ref}/dealer-intake")
+def dealer_intake(
+    ref: str,
+    body: DealerIntakeInput,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    """Confirm a dealer card into current-service evidence, with optional narrow preferences."""
+
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    card = service.agent_state.get("action_card") or {}
+    if card.get("kind") != "dealer" or card.get("id") != body.card_id:
+        raise HTTPException(409, "经销商信息卡已更新，请刷新后重新确认")
+    proof = db.get(Attachment, body.proof_id)
+    if not proof or proof.session_id != service.id:
+        raise HTTPException(404, "购买凭证材料不存在")
+    try:
+        purchase_date = date.fromisoformat(body.purchase_date)
+    except ValueError as exc:
+        raise HTTPException(422, "购买日期必须使用 YYYY-MM-DD 格式") from exc
+    if purchase_date > date.today():
+        raise HTTPException(422, "购买日期不能晚于今天")
+    if (body.remember_region or body.remember_product) and not auth.user_id:
+        raise HTTPException(403, "登录买家后才能保存跨服务偏好")
+
+    source_id = f"command:{key}"
+    put_fact(db, service, "country", body.country.upper(), source_id)
+    put_fact(db, service, "seller", body.seller_name.strip(), source_id)
+    put_fact(db, service, "purchase_date", body.purchase_date, source_id)
+    put_fact(db, service, "purchase_proof", proof.id, proof.id)
+
+    product = current_product(facts(db, service))
+    if body.remember_region:
+        upsert_preference(
+            db,
+            auth.owner,
+            "region",
+            {"country": body.country.upper()},
+            body.card_id,
+        )
+    if body.remember_product:
+        if not product:
+            raise HTTPException(409, "产品型号尚未确认，暂时不能保存最近产品偏好")
+        upsert_preference(
+            db,
+            auth.owner,
+            "recent_product",
+            {"product_number": product},
+            body.card_id,
+        )
+
+    counts = service.agent_state.get("question_counts", {})
+    for field in ("country", "seller", "purchase_date", "purchase_proof"):
+        counts.pop(field, None)
+    service.agent_state = {**service.agent_state, "question_counts": counts, "action_card": None}
+    msg = message(db, service, "buyer", "已提交经销商购买信息")
+    enqueue(db, service, msg)
+    return finish(
+        db,
+        service,
+        auth,
+        key,
+        fingerprint,
+        "dealer_intake_confirmed",
+        "已保存本服务购买信息",
+    )
 
 
 @router.post("/services/{ref}/step-feedback")

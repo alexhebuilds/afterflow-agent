@@ -1335,6 +1335,20 @@
           "default": null,
           "title": "Seller"
         },
+        "purchase_date": {
+          "anyOf": [
+            {
+              "maxLength": 10,
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchase Date"
+        },
         "sn": {
           "anyOf": [
             {
@@ -1428,6 +1442,7 @@
             "order_ref",
             "country",
             "seller",
+            "purchase_date",
             "sn",
             "visual_observation"
           ],
@@ -2829,6 +2844,7 @@
             "received",
             "country",
             "seller",
+            "purchase_date",
             "sn",
             "address",
             "purchase_proof",
@@ -2925,6 +2941,67 @@
         "verification_note"
       ],
       "title": "GrantInput",
+      "type": "object"
+    },
+    "DealerIntakeInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "card_id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "title": "Card Id",
+          "type": "string"
+        },
+        "country": {
+          "maxLength": 20,
+          "minLength": 2,
+          "title": "Country",
+          "type": "string"
+        },
+        "seller_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Seller Name",
+          "type": "string"
+        },
+        "purchase_date": {
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Purchase Date",
+          "type": "string"
+        },
+        "proof_id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "remember_region": {
+          "default": false,
+          "title": "Remember Region",
+          "type": "boolean"
+        },
+        "remember_product": {
+          "default": false,
+          "title": "Remember Product",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected_version",
+        "card_id",
+        "country",
+        "seller_name",
+        "purchase_date",
+        "proof_id"
+      ],
+      "title": "DealerIntakeInput",
       "type": "object"
     },
     "CaseConfirmation": {
@@ -3682,6 +3759,21 @@
       "title": "SatisfactionInput",
       "type": "object"
     },
+    "TicketDepositInput": {
+      "additionalProperties": false,
+      "description": "工单沉淀 run 提交体：调用方补充事实（如已确认 PN），值为字符串，多值用换行分隔。",
+      "properties": {
+        "supplements": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Supplements",
+          "type": "object"
+        }
+      },
+      "title": "TicketDepositInput",
+      "type": "object"
+    },
     "RunView": {
       "properties": {
         "run_id": {
@@ -4036,6 +4128,87 @@
       "title": "ActionOption",
       "type": "object"
     },
+    "DealerCardField": {
+      "properties": {
+        "name": {
+          "enum": [
+            "product",
+            "order_ref",
+            "country",
+            "seller",
+            "purchase_date",
+            "purchase_proof"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "input_type": {
+          "enum": [
+            "readonly",
+            "country",
+            "text",
+            "date",
+            "attachment"
+          ],
+          "title": "Input Type",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "suggested",
+            "missing"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "current_service",
+            "extracted",
+            "saved_preference",
+            "missing"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "editable": {
+          "default": true,
+          "title": "Editable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "input_type",
+        "status",
+        "source"
+      ],
+      "title": "DealerCardField",
+      "type": "object"
+    },
     "ActionCard": {
       "properties": {
         "id": {
@@ -4045,12 +4218,25 @@
         "kind": {
           "enum": [
             "field",
+            "dealer",
             "step",
             "proposal",
             "satisfaction"
           ],
           "title": "Kind",
           "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
         },
         "field": {
           "anyOf": [
@@ -4063,6 +4249,37 @@
           ],
           "default": null,
           "title": "Field"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/DealerCardField"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "can_remember": {
+          "default": false,
+          "title": "Can Remember",
+          "type": "boolean"
+        },
+        "memory_notice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory Notice"
         },
         "options": {
           "items": {
@@ -4511,6 +4728,112 @@
       "title": "StaffServiceSummaryView",
       "type": "object"
     },
+    "CareItemView": {
+      "properties": {
+        "service_ref": {
+          "title": "Service Ref",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "kind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Kind"
+        },
+        "status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status"
+        },
+        "handoff_status": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Handoff Status"
+        },
+        "created_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Created At"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        }
+      },
+      "required": [
+        "service_ref",
+        "title"
+      ],
+      "title": "CareItemView",
+      "type": "object"
+    },
+    "CareCardView": {
+      "description": "会话启动时的业务记录关怀快照；买家侧投影，不含内部判断。",
+      "properties": {
+        "open_tasks": {
+          "items": {
+            "$ref": "#/$defs/CareItemView"
+          },
+          "title": "Open Tasks",
+          "type": "array"
+        },
+        "recent_resolutions": {
+          "items": {
+            "$ref": "#/$defs/CareItemView"
+          },
+          "title": "Recent Resolutions",
+          "type": "array"
+        },
+        "follow_ups": {
+          "items": {
+            "$ref": "#/$defs/CareItemView"
+          },
+          "title": "Follow Ups",
+          "type": "array"
+        }
+      },
+      "title": "CareCardView",
+      "type": "object"
+    },
     "ServiceView": {
       "properties": {
         "service_ref": {
@@ -4647,6 +4970,17 @@
           "title": "Digital Human State",
           "type": "string"
         },
+        "care_card": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CareCardView"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
         "cases": {
           "items": {
             "$ref": "#/$defs/CaseView"
@@ -4702,6 +5036,143 @@
         "approval_status"
       ],
       "title": "ServiceView",
+      "type": "object"
+    },
+    "TicketDepositView": {
+      "description": "工单沉淀节点响应投影：子图执行结果、沉淀状态快照或幂等重放。",
+      "properties": {
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "reason": {
+          "default": "",
+          "title": "Reason",
+          "type": "string"
+        },
+        "session_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Session Id"
+        },
+        "service_ref": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Service Ref"
+        },
+        "screen": {
+          "additionalProperties": true,
+          "title": "Screen",
+          "type": "object"
+        },
+        "ticket_count": {
+          "default": 0,
+          "title": "Ticket Count",
+          "type": "integer"
+        },
+        "tickets": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Tickets",
+          "type": "array"
+        },
+        "skipped": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Skipped",
+          "type": "array"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "redaction_summary": {
+          "additionalProperties": true,
+          "title": "Redaction Summary",
+          "type": "object"
+        },
+        "persisted": {
+          "additionalProperties": true,
+          "title": "Persisted",
+          "type": "object"
+        },
+        "documents": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Documents",
+          "type": "array"
+        },
+        "document_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Document Ids",
+          "type": "array"
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visibility"
+        },
+        "vector_moved": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Vector Moved"
+        },
+        "updated_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Updated At"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "TicketDepositView",
       "type": "object"
     },
     "ChangePayload": {

@@ -151,7 +151,7 @@ flowchart TD
 
 - `clarify`：等待用户补充。
 - `troubleshoot`：等待步骤反馈。
-- `collect_dealer_evidence`：等待国家、卖家或凭证。
+- `collect_dealer_evidence`：官方订单明确 `not_found` 后显示复合信息卡，等待买家核对国家、卖家、购买日期和凭证；查询 `error` 不进入该节点。
 - `request_approval`：等待与当前 `proposal_hash` 绑定的审批结果。
 - `request_user_confirmation`：等待绑定方案版本的业务确认。
 - `escalate`：等待客服接管。
@@ -764,7 +764,7 @@ class TaskPlan(TypedDict):
 | `validate_shipping_action` | 行级轨迹、用户收货确认、冻结政策 | 补发候选/阻断原因 | 未显示送达且确认未收到才继续；不以在保替代物流条件 |
 | `prepare_manual_refund_review` | 退款诉求、已收集证据、政策缺口 | 待人工审核的登记目标 | 不推断退款金额、资格或退件条件 |
 | `collect_case_evidence` | 具体动作材料规则与缺失字段 | 定向追问与 `waiting_user` | 不重复索取有效材料，不在缺材料时提交 |
-| `collect_dealer_evidence` | 缺失字段 | 国家、卖家、凭证候选 | 最多两轮 |
+| `collect_dealer_evidence` | 当前服务证据、已授权地区/最近产品偏好、缺失字段 | 产品/订单上下文及国家、卖家、购买日期、凭证复合卡 | 仅由 `not_found` 进入；当前服务事实优先，推断/偏好只作待确认预填；一次提交后再分别核验经销商和质保 |
 | `validate_dealer` | 国家、卖家、购买时间、`dealer_directory_version` | 授权状态、分数、原因码 | 确定性规则 |
 | `check_warranty` | 产品、渠道、购买时间、`warranty_policy_version` | 质保状态、到期日、原因码 | 不使用授权状态代替 |
 | `handle_out_of_warranty` | 质保结论、生效政策 | 用户可见说明、可用付费路径或人工复核 | 不承诺免费服务 |
@@ -783,6 +783,8 @@ class TaskPlan(TypedDict):
 | `escalate` | 原因、状态摘要、服务信号 | 人工交接记录 | 区分确认、推断、缺失和冲突事实 |
 | `finish_seller_referred` | 未授权结论、基础建议 | `seller_referred` | 不承诺官方寄修/补单 |
 | `closure_gate` | hydrate 后的全部 service_tasks、业务单、未决操作与交接 | 可关闭/继续等待 | 不以登记、审批或升级作为关闭理由 |
+
+`collect_dealer_evidence` 的记忆读取顺序固定为：当前服务已确认证据、当前服务推断/材料提取候选、买家明确授权的 `region/recent_product`、空缺字段。卡片提交将国家、卖家、购买日期和凭证引用写入当前服务证据并保留来源；只有地区和最近产品可在独立勾选后写入跨服务偏好。订单号、卖家、日期、凭证、SN、地址、授权/质保/诊断结论不得进入长期偏好。
 | `request_satisfaction` | 已提交的 closed 事件 | 最终评价邀请 | 按关闭版本去重；失败不改变业务 |
 
 ## 6. 条件边

@@ -460,6 +460,9 @@ class Understanding(BaseModel):
     order_ref: constr(max_length=64) | None = Field(None, title='Order Ref')
     country: constr(max_length=20) | None = Field(None, title='Country')
     seller: constr(max_length=200) | None = Field(None, title='Seller')
+    purchase_date: constr(pattern=r'^\d{4}-\d{2}-\d{2}$', max_length=10) | None = Field(
+        None, title='Purchase Date'
+    )
     sn: constr(max_length=100) | None = Field(None, title='Sn')
     safety: bool | None = Field(False, title='Safety')
     human_requested: bool | None = Field(False, title='Human Requested')
@@ -481,6 +484,7 @@ class FieldModel(StrEnum):
     order_ref = 'order_ref'
     country = 'country'
     seller = 'seller'
+    purchase_date = 'purchase_date'
     sn = 'sn'
     visual_observation = 'visual_observation'
 
@@ -938,6 +942,7 @@ class Field1(StrEnum):
     received = 'received'
     country = 'country'
     seller = 'seller'
+    purchase_date = 'purchase_date'
     sn = 'sn'
     address = 'address'
     purchase_proof = 'purchase_proof'
@@ -981,6 +986,22 @@ class GrantInput(BaseModel):
     verification_note: constr(min_length=5, max_length=1000) = Field(
         ..., title='Verification Note'
     )
+
+
+class DealerIntakeInput(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    card_id: constr(min_length=1, max_length=36) = Field(..., title='Card Id')
+    country: constr(min_length=2, max_length=20) = Field(..., title='Country')
+    seller_name: constr(min_length=1, max_length=200) = Field(..., title='Seller Name')
+    purchase_date: constr(
+        pattern=r'^\d{4}-\d{2}-\d{2}$', min_length=10, max_length=10
+    ) = Field(..., title='Purchase Date')
+    proof_id: constr(min_length=1, max_length=36) = Field(..., title='Proof Id')
+    remember_region: bool | None = Field(False, title='Remember Region')
+    remember_product: bool | None = Field(False, title='Remember Product')
 
 
 class CaseConfirmation(BaseModel):
@@ -1229,6 +1250,13 @@ class SatisfactionInput(BaseModel):
     nps_score: NpsScore | None = Field('passive', title='Nps Score')
 
 
+class TicketDepositInput(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    supplements: Dict[str, str] | None = Field(None, title='Supplements')
+
+
 class RunStatus(StrEnum):
     pending = 'pending'
     running = 'running'
@@ -1316,8 +1344,50 @@ class ActionOption(BaseModel):
     package: str | None = Field(None, title='Package')
 
 
+class Name(StrEnum):
+    product = 'product'
+    order_ref = 'order_ref'
+    country = 'country'
+    seller = 'seller'
+    purchase_date = 'purchase_date'
+    purchase_proof = 'purchase_proof'
+
+
+class InputType(StrEnum):
+    readonly = 'readonly'
+    country = 'country'
+    text = 'text'
+    date = 'date'
+    attachment = 'attachment'
+
+
+class Status9(StrEnum):
+    confirmed = 'confirmed'
+    suggested = 'suggested'
+    missing = 'missing'
+
+
+class Source(StrEnum):
+    current_service = 'current_service'
+    extracted = 'extracted'
+    saved_preference = 'saved_preference'
+    missing = 'missing'
+
+
+class DealerCardField(BaseModel):
+    name: Name = Field(..., title='Name')
+    label: str = Field(..., title='Label')
+    input_type: InputType = Field(..., title='Input Type')
+    value: str | None = Field(None, title='Value')
+    status: Status9 = Field(..., title='Status')
+    source: Source = Field(..., title='Source')
+    required: bool | None = Field(False, title='Required')
+    editable: bool | None = Field(True, title='Editable')
+
+
 class Kind(StrEnum):
     field = 'field'
+    dealer = 'dealer'
     step = 'step'
     proposal = 'proposal'
     satisfaction = 'satisfaction'
@@ -1326,7 +1396,12 @@ class Kind(StrEnum):
 class ActionCard(BaseModel):
     id: str = Field(..., title='Id')
     kind: Kind = Field(..., title='Kind')
+    title: str | None = Field(None, title='Title')
     field: str | None = Field(None, title='Field')
+    fields: List[DealerCardField] | None = Field(None, title='Fields')
+    missing_fields: List[str] | None = Field(None, title='Missing Fields')
+    can_remember: bool | None = Field(False, title='Can Remember')
+    memory_notice: str | None = Field(None, title='Memory Notice')
     options: List[ActionOption] | None = Field(None, title='Options')
     task_id: str | None = Field(None, title='Task Id')
     step_id: str | None = Field(None, title='Step Id')
@@ -1409,6 +1484,24 @@ class StaffServiceSummaryView(BaseModel):
     emotion: EmotionView
 
 
+class CareItemView(BaseModel):
+    service_ref: str = Field(..., title='Service Ref')
+    title: str = Field(..., title='Title')
+    kind: str | None = Field(None, title='Kind')
+    status: str | None = Field(None, title='Status')
+    handoff_status: str | None = Field(None, title='Handoff Status')
+    created_at: str | None = Field(None, title='Created At')
+    updated_at: str | None = Field(None, title='Updated At')
+
+
+class CareCardView(BaseModel):
+    open_tasks: List[CareItemView] | None = Field(None, title='Open Tasks')
+    recent_resolutions: List[CareItemView] | None = Field(
+        None, title='Recent Resolutions'
+    )
+    follow_ups: List[CareItemView] | None = Field(None, title='Follow Ups')
+
+
 class DigitalHumanState(StrEnum):
     idle = 'idle'
     comforting = 'comforting'
@@ -1439,10 +1532,30 @@ class ServiceView(BaseModel):
     digital_human_state: DigitalHumanState | None = Field(
         'idle', title='Digital Human State'
     )
+    care_card: CareCardView | None = None
     cases: List[CaseView] = Field(..., title='Cases')
     case_status: str = Field(..., title='Case Status')
     approval_status: str = Field(..., title='Approval Status')
     staff: Dict[str, Any] | None = Field(None, title='Staff')
+
+
+class TicketDepositView(BaseModel):
+    status: str = Field(..., title='Status')
+    reason: str | None = Field('', title='Reason')
+    session_id: str | None = Field(None, title='Session Id')
+    service_ref: str | None = Field(None, title='Service Ref')
+    screen: Dict[str, Any] | None = Field(None, title='Screen')
+    ticket_count: int | None = Field(0, title='Ticket Count')
+    tickets: List[Dict[str, Any]] | None = Field(None, title='Tickets')
+    skipped: List[Dict[str, Any]] | None = Field(None, title='Skipped')
+    missing_fields: List[str] | None = Field(None, title='Missing Fields')
+    redaction_summary: Dict[str, Any] | None = Field(None, title='Redaction Summary')
+    persisted: Dict[str, Any] | None = Field(None, title='Persisted')
+    documents: List[Dict[str, Any]] | None = Field(None, title='Documents')
+    document_ids: List[str] | None = Field(None, title='Document Ids')
+    visibility: str | None = Field(None, title='Visibility')
+    vector_moved: bool | None = Field(None, title='Vector Moved')
+    updated_at: str | None = Field(None, title='Updated At')
 
 
 class ChangePayload(BaseModel):

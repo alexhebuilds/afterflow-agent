@@ -245,6 +245,11 @@ class Understanding(Strict):
     order_ref: str | None = Field(default=None, max_length=64)
     country: str | None = Field(default=None, max_length=20)
     seller: str | None = Field(default=None, max_length=200)
+    purchase_date: str | None = Field(
+        default=None,
+        max_length=10,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
     sn: str | None = Field(default=None, max_length=100)
     safety: bool = False
     human_requested: bool = False
@@ -263,6 +268,7 @@ class NormalizedFact(Strict):
         "order_ref",
         "country",
         "seller",
+        "purchase_date",
         "sn",
         "visual_observation",
     ]
@@ -528,6 +534,7 @@ class MaterialInput(Strict):
         "received",
         "country",
         "seller",
+        "purchase_date",
         "sn",
         "address",
         "purchase_proof",
@@ -550,6 +557,21 @@ class GrantInput(Strict):
     order_ref: str = Field(min_length=1, max_length=64)
     proof_id: str
     verification_note: str = Field(min_length=5, max_length=1000)
+
+
+class DealerIntakeInput(Strict):
+    expected_version: int = Field(ge=1)
+    card_id: str = Field(min_length=1, max_length=36)
+    country: str = Field(min_length=2, max_length=20)
+    seller_name: str = Field(min_length=1, max_length=200)
+    purchase_date: str = Field(
+        min_length=10,
+        max_length=10,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
+    proof_id: str = Field(min_length=1, max_length=36)
+    remember_region: bool = False
+    remember_product: bool = False
 
 
 class CaseConfirmation(Strict):

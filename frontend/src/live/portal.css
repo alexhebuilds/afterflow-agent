@@ -2830,6 +2830,56 @@ main.immersive,
   border-radius: 6px;
   background: var(--tw-subtle);
 }
+.dealer-prefill-summary {
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.dealer-prefill-summary > div {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--tw-subtle);
+}
+.dealer-prefill-summary dt { color: var(--tw-tertiary); font-size: 11px; }
+.dealer-prefill-summary dd { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.dealer-prefill-summary small,
+.dealer-intake-form label > small {
+  margin-top: 3px;
+  display: block;
+  color: var(--tw-tertiary);
+  font-size: 10px;
+  font-weight: 400;
+}
+.service-panel:not(.staff-panel) .action-card .dealer-intake-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+}
+.dealer-memory-options,
+.dealer-memory-notice,
+.dealer-intake-form > .button {
+  grid-column: 1 / -1;
+}
+.dealer-memory-options {
+  margin: 2px 0 0;
+  padding: 10px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  border: 1px solid var(--tw-border-strong);
+  border-radius: 6px;
+}
+.dealer-memory-options legend { padding: 0 4px; color: var(--tw-secondary); font-size: 11px; }
+.service-panel:not(.staff-panel) .action-card .dealer-memory-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 400;
+}
+.dealer-memory-options input { width: auto; }
+.dealer-memory-notice { margin: 0; }
+.dealer-intake-form > .button { justify-self: start; }
 
 @media (max-width: 760px) {
   .service-panel:not(.staff-panel) .action-card { padding: 14px; }
@@ -2837,6 +2887,10 @@ main.immersive,
   .service-panel:not(.staff-panel) .action-card .button-row { gap: 8px; }
   .service-panel:not(.staff-panel) .action-card .button { flex: 1; }
   .product-choice-cards { grid-template-columns: 1fr; }
+  .dealer-prefill-summary,
+  .service-panel:not(.staff-panel) .action-card .dealer-intake-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Bright support-center theme based on docs/assets/首页.png. */

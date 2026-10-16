@@ -9,6 +9,7 @@ from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
 from app.agent.behavior_contract import behavior_contract_ref, validate_response_behavior
+from app.agent.dealer_skill import DEALER_REQUIRED_FIELDS, build_dealer_intake_card
 from app.agent.domain import (
     PRODUCTS,
     TERMINAL,
@@ -110,6 +111,7 @@ FIELD_QUESTIONS = {
     "received": "请确认这个包裹是否尚未收到。",
     "country": "请提供购买国家或地区代码，例如 US。",
     "seller": "请提供购买商家的名称。",
+    "purchase_date": "请提供购买日期。",
     "sn": "请提供产品序列号 SN。",
     "address": "请确认收货地址，并提供带 *** 的脱敏摘要或已有地址引用。",
     "purchase_proof": "请上传购买凭证，再选择该材料。",
@@ -126,6 +128,7 @@ EN_FIELD_QUESTIONS = {
     "received": "Confirm whether this package has arrived.",
     "country": "Provide the purchase country code, such as US.",
     "seller": "Provide the seller's name.",
+    "purchase_date": "Provide the purchase date.",
     "sn": "Provide the product serial number (SN).",
     "address": "Provide a redacted address summary containing ***.",
     "purchase_proof": "Upload proof of purchase, then select that attachment.",
@@ -279,6 +282,7 @@ def normalize_request(
         "order_ref": known.get("order_ref") or parsed.order_ref,
         "country": known.get("country") or parsed.country,
         "seller": known.get("seller") or parsed.seller,
+        "purchase_date": known.get("purchase_date") or parsed.purchase_date,
         "sn": known.get("sn") or parsed.sn,
     }
     requirements = {
@@ -366,7 +370,15 @@ def normalize_request(
                 evidence_refs=[product_binding.evidence_ref],
             )
         )
-    for field in ("product", "symptom", "order_ref", "country", "seller", "sn"):
+    for field in (
+        "product",
+        "symptom",
+        "order_ref",
+        "country",
+        "seller",
+        "purchase_date",
+        "sn",
+    ):
         value = available[field]
         if not value or (field == "product" and product_binding and product_binding.pn):
             continue
@@ -412,7 +424,8 @@ def normalize_request(
     tool_candidates = {
         key: str(value)
         for key, value in available.items()
-        if key in {"product", "order_ref", "country", "seller", "sn"} and value
+        if key in {"product", "order_ref", "country", "seller", "purchase_date", "sn"}
+        and value
     }
     routing_context = routing_context or {}
     route_decisions = resolve_routes(
@@ -768,6 +781,9 @@ async def execute_graph(runtime, initial):
                     "state only facts present in it, anchor references to service_ref and "
                     "timestamps, and never fabricate familiarity. Product candidates/OCR "
                     "observations are inferred only. Do not confirm order ownership. For images: "
+                    "Extract country, seller, and purchase_date when the user or material visibly "
+                    "provides them. Normalize purchase_date to YYYY-MM-DD only when unambiguous; "
+                    "otherwise leave it empty. All such values remain candidates until confirmed. "
                     "report only directly "
                     "visible facts. For each observation populate observation_type, "
                     "attachment_index, region_label, normalized region coordinates, quality, "
@@ -886,7 +902,7 @@ async def execute_graph(runtime, initial):
                     confidence_bps=parsed.field_confidences_bps.get("product", 5000),
                     confidence_method=get_settings().gate_calibration_version,
                 )
-            for field in ("order_ref", "country", "seller", "sn"):
+            for field in ("order_ref", "country", "seller", "purchase_date", "sn"):
                 candidate = getattr(parsed, field)
                 if candidate and not value(facts(db, service), field):
                     put_fact(
@@ -1961,6 +1977,7 @@ def decide_response(db, service, understanding):
             "order_ref",
             "country",
             "seller",
+            "purchase_date",
             "sn",
         }:
             hint = next((m for m in missing_info if field in m.casefold()), "")
@@ -2271,6 +2288,20 @@ def decide_response(db, service, understanding):
                     }
                     for line in order_result["lines"]
                 ],
+            )
+        if order_result.get("status") == "not_found" and not purchase and not all(
+            value(evidence, field) for field in DEALER_REQUIRED_FIELDS
+        ):
+            card = build_dealer_intake_card(db, service, evidence, card_id=uid())
+            return response(
+                "官方订单暂未找到。已把本轮提取到的购买信息填入卡片，请核对并补充缺失内容。",
+                card,
+                kind="clarification",
+                next_action=(
+                    "provide_evidence"
+                    if "purchase_proof" in card["missing_fields"]
+                    else "reply"
+                ),
             )
         decision = evaluate(db, service, business)
         business.state = {**business.state, "rule": decision.model_dump()}

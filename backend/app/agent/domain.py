@@ -177,6 +177,7 @@ def put_fact(
             "purchase_proof": {"verified_purchase"},
             "country": {"verified_purchase"},
             "seller": {"verified_purchase"},
+            "purchase_date": {"verified_purchase"},
         }.get(field, set())
         for e in facts(db, service).values():
             if e.field in dependent:
