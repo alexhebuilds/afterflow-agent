@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     media_cache_dir: str = "var/media"
     knowledge_dir: str = "var/knowledge"
     competition_data_dir: str = "var/competition/normalized"
+    vector_store_dir: str = "var/vector_store"
+    embedding_model_path: str = "app/models/bge-m3"
+    embedding_device: str = "cuda"
+    embedding_batch_size: int = 16
     catalog_path: str = "data/reference/eufy_service/s1_pro.json"
     product_catalog_path: str = (
         "data/reference/eufy_service/full_catalog/product_profiles.json"

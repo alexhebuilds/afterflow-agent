@@ -56,6 +56,7 @@ from app.agent.schemas import (
 )
 from app.agent.tools import build_diagnostic_hypotheses, execute_agent_tool
 from app.agent.understanding import analyze_text, enrich_understanding, resolve_routes
+from app.care import care_card_greeting
 from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import Attachment, Delegation, Job, Message, Service, SessionLocal, Task, now, uid
@@ -586,6 +587,12 @@ async def execute_graph(runtime, initial):
                 }
                 for task in active_tasks(db, service)[-5:]
             ]
+            care_card = service.agent_state.get("care_card") or {}
+            care_context = {
+                key: care_card.get(key)
+                for key in ("open_tasks", "recent_resolutions", "follow_ups")
+                if care_card.get(key)
+            }
             media_items = []
             if job.use_images:
                 attachment_refs = list(msg.attachment_refs or [])
@@ -655,6 +662,11 @@ async def execute_graph(runtime, initial):
                     "history, and write symptom as a concise combined problem statement. "
                     "Classify emotion_tier: neutral | frustrated (annoyed/repeated issues) | "
                     "angry (insults/outrage) | at_risk (legal/media threats). "
+                    "care_context lists this user's prior open requests, recent resolutions, "
+                    "and human-handoff follow-ups from other services. It is the only "
+                    "cross-session care source: state only facts present in it, anchor "
+                    "references to its service_ref and timestamps, never fabricate "
+                    "familiarity, and never cite anything outside the card. "
                     "Product candidates/OCR observations are inferred only. "
                     "Do not confirm order ownership. "
                     "For images: report only directly visible facts. For each observation populate "
@@ -676,6 +688,7 @@ async def execute_graph(runtime, initial):
                         "message": content,
                         "conversation_history": history,
                         "active_tasks": task_context,
+                        "care_context": care_context,
                         "confirmed_facts": known,
                         "visual_catalog_candidates": [
                             item.model_dump() for item in local_visual_candidates
@@ -1982,6 +1995,7 @@ def decide_response(db, service, understanding):
         return response(content, card, next_action=previous_next_action)
 
     if dialogue_act == "greeting":
+        care_prefix = care_card_greeting(service.agent_state.get("care_card"), locale)
         if locale == "en":
             content = (
                 f"Hello, I'm Xiaoxu. I have this service linked to {service.product}. "
@@ -1998,6 +2012,8 @@ def decide_response(db, service, understanding):
                 else "你好，我是小序。请告诉我产品型号和遇到的现象；"
                 "如果暂时不确定型号，也可以先描述问题。"
             )
+        if care_prefix:
+            content = f"{care_prefix}{content}"
         return response(content)
     if dialogue_act == "thanks":
         return response(

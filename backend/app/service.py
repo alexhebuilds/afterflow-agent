@@ -292,6 +292,14 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
     )
     response = service.agent_state.get("response") or {}
     result["emotion_tone"] = response.get("emotion_tone", "neutral") if staff else "neutral"
+    care_card = service.agent_state.get("care_card")
+    if not staff and care_card and isinstance(care_card, dict):
+        # 关怀卡为会话启动时的业务记录快照；仅暴露买家侧投影，不含内部判断。
+        result["care_card"] = {
+            "open_tasks": care_card.get("open_tasks", []),
+            "recent_resolutions": care_card.get("recent_resolutions", []),
+            "follow_ups": care_card.get("follow_ups", []),
+        }
     if result["action_card"]:
         result["action_card"] = {k: v for k, v in result["action_card"].items() if k != "token"}
     cases = list(db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id)))

@@ -117,3 +117,18 @@ class KnowledgeAction(Input):
     action: Literal["review", "check", "publish", "reject", "rollback"]
     expected_version: int
     reason: str = Field(min_length=2, max_length=2000)
+
+
+class PreferenceInput(Input):
+    key: Literal["language", "region", "recent_product"]
+    value: dict = Field(max_length=10)
+    consent: bool
+
+
+class PreferenceView(BaseModel):
+    key: str
+    value: dict
+    version: int
+    consent_at: str
+    expires_at: str
+    revoked: bool

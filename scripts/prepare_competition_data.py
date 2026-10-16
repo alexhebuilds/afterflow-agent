@@ -24,7 +24,7 @@ DEFAULT_INPUT = (
     ROOT / "【黑客松智能服务赛道】工具资料包" / "黑客松智能服务赛题资料.xlsx"
 )
 DEFAULT_OUTPUT = ROOT / "var/competition/normalized"
-PARSER_VERSION = "1.2.0"
+PARSER_VERSION = "1.3.0"
 
 TICKET_HEADERS = (
     "产品线",
@@ -64,6 +64,13 @@ KNOWLEDGE_HEADERS = (
     "PDT",
 )
 DEALER_HEADERS = ("country", "seller")
+
+# 产品类别（xlsx 一级目录）到 domain 枚举的映射；security 此前被 sheet 名错误并入 breast_pump。
+DOMAIN_BY_ROOT = {
+    "clean": "robovac",
+    "mom & baby": "breast_pump",
+    "security": "security",
+}
 ORDER_REF = re.compile(r"Anker\d{3}", re.IGNORECASE)
 URL_REF = re.compile(r"(?:https?://|mailto:)[^\s<>\"']+")
 PLACEHOLDERS = {"", "/", "-", "n/a", "none", "用户未提供需询问"}
@@ -313,11 +320,13 @@ def parse_orders(sheet: Worksheet) -> list[dict[str, Any]]:
     return orders
 
 
-def parse_knowledge(sheet: Worksheet, domain: str) -> list[dict[str, Any]]:
+def parse_knowledge(sheet: Worksheet) -> list[dict[str, Any]]:
     validate_headers(sheet, KNOWLEDGE_HEADERS)
     records = []
     for row in populated_rows(sheet, len(KNOWLEDGE_HEADERS)):
         values = [text(sheet.cell(row, column).value) for column in range(1, 11)]
+        category_path = values[:3]
+        domain = DOMAIN_BY_ROOT.get(category_path[0].strip().casefold(), "unknown")
         visible = values[7].casefold() == "visible"
         published = values[6].casefold() == "published"
         title = values[3]
@@ -327,7 +336,7 @@ def parse_knowledge(sheet: Worksheet, domain: str) -> list[dict[str, Any]]:
                 "source_sheet": sheet.title,
                 "source_row": row,
                 "domain": domain,
-                "category_path": values[:3],
+                "category_path": category_path,
                 "title": title,
                 "content": values[4],
                 "source_type": values[5],
@@ -417,8 +426,8 @@ def prepare(input_path: Path, output_dir: Path) -> dict[str, Any]:
         tickets = parse_tickets(workbook["客诉工单信息"], attachment_map)
         orders = parse_orders(workbook["订单信息"])
         knowledge = [
-            *parse_knowledge(workbook["eufy Robovacs Q&A"], "robovac"),
-            *parse_knowledge(workbook["eufy Breast Pump Q&A"], "breast_pump"),
+            *parse_knowledge(workbook["eufy Robovacs Q&A"]),
+            *parse_knowledge(workbook["eufy Breast Pump Q&A"]),
         ]
         dealers, dealer_source_count = parse_dealers(workbook["经销商信息"])
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -16,6 +17,7 @@ from app.db import (
     AuthorizedDealer,
     Chunk,
     Document,
+    ErrorCode,
     SandboxOrder,
     SandboxOrderLine,
 )
@@ -87,6 +89,79 @@ def load_assets(folder: Path) -> tuple[dict[str, Any], dict[str, list[dict[str, 
     return manifest, assets
 
 
+CODE_PATTERN = r"(?:EB\d{1,2}[A-Z]?|E\d{1,2}[A-Z]?|\d{4})"
+
+# 产品类别（category_path[0] 一级目录）到稳定枚举的映射；用于「类别-型号-错误码」分层消歧。
+CATEGORY_BY_ROOT = {
+    "clean": "robovac",
+    "mom & baby": "breast_pump",
+    "security": "security",
+}
+
+
+def category_from_path(category_path: list[str]) -> str:
+    root = (category_path[0] if category_path else "").strip().casefold()
+    return CATEGORY_BY_ROOT.get(root, "unknown")
+
+
+def extract_error_codes(title: str) -> list[tuple[str, str]]:
+    """从 RoboVac QA title 抽取 (code, meaning) 列表。
+
+    覆盖 S1 Pro 的 E/EB 系列（含 E5A/E7K/EB1K 字母后缀）与 Omni/X10 的四位数字
+    语音码。仅接受「锚点 + 码 + 释义」齐全的条目；型号（E25/E28）不在此锚点语境。
+    """
+    out: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def add(codes: str, meaning: str) -> None:
+        meaning = meaning.strip()
+        for raw in codes.split("/"):
+            code = raw.strip().upper()
+            if code and re.fullmatch(CODE_PATTERN, code, re.I) and code not in seen:
+                seen.add(code)
+                out.append((code, meaning))
+
+    # 1) has E41: xxx / has EB1K: xxx / has 6040/6041/6042 Error: xxx
+    has_pat = re.compile(
+        r"\bhas\b\s+(?P<codes>" + CODE_PATTERN + r"(?:/" + CODE_PATTERN + r")*)"
+        r"\s*(?:Error|warning)?\s*[:：]\s*"
+        r"(?P<meaning>[^./]+?)(?=(?:\.\s*(?:Click|Please|If|Task|Gyroscope|Infrared|Lidar)"
+        r"|\s*/\s*[A-Z]|\s*$))",
+        re.I,
+    )
+    for match in has_pat.finditer(title):
+        add(match.group("codes"), match.group("meaning"))
+
+    # 2) has Abnormal alert: EB1F 释义 / has Abnormal alert: E5G: 释义
+    alert_pat = re.compile(
+        r"\bAbnormal\s+alert\s*[:：]\s*(?P<codes>" + CODE_PATTERN + r")\s*[:：]?\s*"
+        r"(?P<meaning>[^./]+?)(?=(?:\.\s*(?:Click|Please)|\s*/\s*[A-Z]|\s*$))",
+        re.I,
+    )
+    for match in alert_pat.finditer(title):
+        add(match.group("codes"), match.group("meaning"))
+
+    # 3) reports a warning 6011: xxx
+    warning_pat = re.compile(
+        r"\breports?\s+a\s+warning\s+(?P<codes>\d{4})\s*[:：]\s*"
+        r"(?P<meaning>[^./]+?)(?=(?:\.\s*Click|\s*/\s*[A-Z]|\s*$))",
+        re.I,
+    )
+    for match in warning_pat.finditer(title):
+        add(match.group("codes"), match.group("meaning"))
+
+    return out
+
+
+def code_family(code: str) -> str:
+    """错误码家族：E（机器人）/ EB（基站）/ numeric（老款语音码）。"""
+    if re.fullmatch(r"E\d{1,2}[A-Z]?", code):
+        return "E"
+    if re.fullmatch(r"EB\d{1,2}[A-Z]?", code):
+        return "EB"
+    return "numeric"
+
+
 def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
     manifest, assets = load_assets(folder)
     source_sha = manifest["source"]["sha256"]
@@ -111,6 +186,7 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
     db.execute(delete(SandboxOrderLine))
     db.execute(delete(SandboxOrder))
     db.execute(delete(AuthorizedDealer))
+    db.execute(delete(ErrorCode))
 
     order_lines = []
     for order in orders:
@@ -163,6 +239,7 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
         )
 
     chunks = []
+    error_codes: dict[str, dict[str, Any]] = {}
     for item in runtime_knowledge:
         document_id = item["knowledge_id"]
         sheet = quote(item["source_sheet"], safe="")
@@ -175,6 +252,7 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
                 language="en",
                 sha256=source_sha,
                 product_numbers=item["product_numbers"],
+                product_category=category_from_path(item["category_path"]),
                 visibility="public",
                 source_row=item["source_row"],
                 dataset_sha256=source_sha,
@@ -188,8 +266,35 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
                 content=f"{item['title']}\n{item['content']}",
             )
         )
+        for code, meaning in extract_error_codes(item["title"]):
+            entry = error_codes.setdefault(
+                code,
+                {
+                    "meaning": meaning,
+                    "product_category": category_from_path(item["category_path"]),
+                    "product_numbers": set(),
+                    "knowledge_ids": set(),
+                    "source_rows": set(),
+                },
+            )
+            entry["product_numbers"].update(item["product_numbers"])
+            entry["knowledge_ids"].add(document_id)
+            entry["source_rows"].add(item["source_row"])
     db.flush()
     db.add_all(chunks)
+    for code, entry in error_codes.items():
+        db.add(
+            ErrorCode(
+                code=code,
+                code_family=code_family(code),
+                meaning=entry["meaning"],
+                product_category=entry["product_category"],
+                product_numbers=sorted(entry["product_numbers"]),
+                knowledge_ids=sorted(entry["knowledge_ids"]),
+                source_rows=sorted(entry["source_rows"]),
+                dataset_sha256=source_sha,
+            )
+        )
 
     return {
         "source_sha256": source_sha,
@@ -198,6 +303,7 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
         "dealers": len(dealers),
         "knowledge_indexed": len(runtime_knowledge),
         "knowledge_excluded": len(knowledge) - len(runtime_knowledge),
+        "error_codes_indexed": len(error_codes),
         "tickets_imported": 0,
         "attachments_imported": 0,
         "mode": "read_only_competition_sandbox",

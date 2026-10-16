@@ -155,6 +155,7 @@ class Document(Base):
     language: Mapped[str] = mapped_column(String(40), default="")
     sha256: Mapped[str] = mapped_column(String(64), default="")
     product_numbers: Mapped[list] = mapped_column(JSON, default=list)
+    product_category: Mapped[str | None] = mapped_column(String(20), index=True)
     visibility: Mapped[str] = mapped_column(String(30), default="public")
     source_row: Mapped[int | None] = mapped_column(Integer)
     dataset_sha256: Mapped[str] = mapped_column(String(64), default="")
@@ -231,6 +232,41 @@ class AuthorizedDealer(Base):
     match_policy: Mapped[str] = mapped_column(String(80))
     dataset_sha256: Mapped[str] = mapped_column(String(64), index=True)
     imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ErrorCode(Base):
+    """RoboVac 错误码精确索引：码 -> 释义 -> 关联知识，供精确匹配而非向量召回。"""
+
+    __tablename__ = "error_codes"
+
+    code: Mapped[str] = mapped_column(String(20), primary_key=True)
+    code_family: Mapped[str] = mapped_column(String(10))
+    meaning: Mapped[str] = mapped_column(Text)
+    product_category: Mapped[str] = mapped_column(String(20), default="robovac", index=True)
+    product_numbers: Mapped[list] = mapped_column(JSON, default=list)
+    knowledge_ids: Mapped[list] = mapped_column(JSON, default=list)
+    source_rows: Mapped[list] = mapped_column(JSON, default=list)
+    dataset_sha256: Mapped[str] = mapped_column(String(64), index=True)
+    imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class CustomerPreference(Base):
+    """经授权的买家偏好（语言/地区/最近产品），非画像数据；180 天滑动 TTL，可撤回。"""
+
+    __tablename__ = "customer_preferences"
+    __table_args__ = (UniqueConstraint("owner", "key", name="uq_customer_preference_owner_key"),)
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    owner: Mapped[str] = mapped_column(String(36), index=True)
+    key: Mapped[str] = mapped_column(String(30))
+    value: Mapped[dict] = mapped_column(JSON, default=dict)
+    source_ref: Mapped[str | None] = mapped_column(String(36))
+    consent_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    last_access_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    revoked: Mapped[bool] = mapped_column(default=False)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class Evidence(Base):

@@ -41,6 +41,13 @@ from app.auth import (
     issue_login,
     seller,
 )
+from app.care import (
+    PREFERENCE_KEYS,
+    active_preferences,
+    build_care_card,
+    revoke_preference,
+    upsert_preference,
+)
 from app.catalog import (
     CatalogUnavailable,
     ProductImageUnavailable,
@@ -58,6 +65,7 @@ from app.contracts import (
     KnowledgeAction,
     KnowledgeInput,
     NewService,
+    PreferenceInput,
     Proposal,
     Send,
     SpeechRenderView,
@@ -68,6 +76,7 @@ from app.contracts import (
 from app.db import (
     Attachment,
     AuthorizedDealer,
+    CustomerPreference,
     Document,
     Event,
     GateDecision,
@@ -266,6 +275,62 @@ def claim(db: DB, auth: Auth):
     return {"ok": True}
 
 
+def _preference_view(item: CustomerPreference) -> dict:
+    return {
+        "key": item.key,
+        "value": item.value,
+        "version": item.version,
+        "consent_at": item.consent_at.isoformat(),
+        "expires_at": item.expires_at.isoformat(),
+        "revoked": item.revoked,
+    }
+
+
+@router.get("/preferences")
+def read_preferences(db: DB, auth: Auth):
+    if not auth.user_id:
+        raise HTTPException(403, "登录买家后可启用偏好记忆")
+    if is_seller(auth, db):
+        raise HTTPException(403, "偏好记忆仅面向买家账号")
+    active_preferences(db, auth.owner)
+    db.commit()
+    rows = db.scalars(
+        select(CustomerPreference).where(
+            CustomerPreference.owner == auth.owner,
+            CustomerPreference.key.in_(PREFERENCE_KEYS),
+            CustomerPreference.revoked.is_(False),
+        )
+    )
+    return [_preference_view(item) for item in rows if item.expires_at > now()]
+
+
+@router.put("/preferences")
+def write_preference(body: PreferenceInput, db: DB, auth: Auth):
+    if not auth.user_id:
+        raise HTTPException(403, "登录买家后可启用偏好记忆")
+    if is_seller(auth, db):
+        raise HTTPException(403, "偏好记忆仅面向买家账号")
+    if not body.consent:
+        raise HTTPException(422, "保存偏好需要明确授权")
+    item = upsert_preference(db, auth.owner, body.key, body.value, None)
+    db.commit()
+    return _preference_view(item)
+
+
+@router.delete("/preferences/{key}")
+def delete_preference(key: str, db: DB, auth: Auth):
+    if not auth.user_id:
+        raise HTTPException(403, "登录买家后可启用偏好记忆")
+    if is_seller(auth, db):
+        raise HTTPException(403, "偏好记忆仅面向买家账号")
+    if key not in PREFERENCE_KEYS:
+        raise HTTPException(404, "偏好项不存在")
+    if not revoke_preference(db, auth.owner, key):
+        raise HTTPException(404, "偏好项不存在或已撤回")
+    db.commit()
+    return {"ok": True}
+
+
 @router.get("/services")
 def list_services(db: DB, auth: Auth):
     rows = db.scalars(
@@ -304,7 +369,10 @@ def create_service(body: NewService, request: Request, db: DB, auth: Auth):
         title=body.content[:60],
         product=product_name,
         summary={},
-        agent_state={"product_context": product_context} if product_context else {},
+        agent_state={
+            **({"product_context": product_context} if product_context else {}),
+            "care_card": build_care_card(db, auth.owner),
+        },
     )
     db.add(service)
     db.flush()

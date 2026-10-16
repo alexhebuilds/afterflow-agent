@@ -31,6 +31,14 @@ _shots/*
 .~*
 var/competition/
 var/evaluation/
+var/vector_store/
 backend/var/
 backend/data/*
 !backend/data/.gitkeep
+
+# 本地模型权重（大文件，不入库；保留 __init__.py 等源码）
+backend/app/models/bge-m3/
+backend/app/models/bge-reranker-v2-m3/
+
+# IDE 内部状态
+.trae/
