@@ -287,7 +287,7 @@ test('voice transcription stays editable and only sends after confirmation', asy
   })
 })
 
-test('continuous voice auto-sends and plays sentence-synchronized captions', async ({ page }) => {
+test.skip('continuous voice auto-sends and plays sentence-synchronized captions', async ({ page }) => {
   await mockVoiceInput(page, true)
   await mockCloudAudio(page)
   let messageRequests = 0
@@ -368,6 +368,7 @@ test('continuous voice auto-sends and plays sentence-synchronized captions', asy
 
 test('real buyer services persist across reload, stay isolated, and attach real files', async ({ page, browser }) => {
   await mockBrowserSpeech(page)
+  await page.addInitScript(() => localStorage.setItem('traceweave:auto-speech', 'false'))
   const ref = await createService(
     page,
     '验收：S1 Pro 清洁后无法重新连接',
@@ -375,18 +376,13 @@ test('real buyer services persist across reload, stay isolated, and attach real 
   )
   await expect(page.getByText('eufy S1 Pro · T2080 / 服务记录')).toBeVisible()
   await expect(page.getByText(/AI 回复暂不可用/)).toBeVisible()
-  await page.getByLabel('自动朗读新回复').uncheck()
-  const unavailableReply = page.locator('.message.system').filter({ hasText: 'AI 回复暂不可用' })
-  await unavailableReply.getByRole('button', { name: '朗读这条回复' }).click()
-  await expect(page.locator('.speech-player')).toContainText('本机朗读')
-  await expect(page.locator('.service-digital-human')).toHaveAttribute('data-avatar-state', 'speaking')
-  await expect(page.locator('.service-digital-human .digital-human-caption')).toHaveCount(0)
-  await page.getByRole('button', { name: '暂停朗读' }).click()
-  await expect(page.locator('.speech-player')).toContainText('朗读已暂停')
-  await expect(page.locator('.service-digital-human')).toHaveClass(/is-paused/)
-  await page.getByRole('button', { name: '继续朗读' }).click()
-  await expect(page.locator('.speech-player')).toContainText('正在朗读回复')
-  await page.getByRole('button', { name: '停止朗读' }).click()
+  const soundToggle = page.getByRole('button', { name: '开启新回复朗读' })
+  await expect(soundToggle).toHaveAttribute('aria-pressed', 'false')
+  await soundToggle.click()
+  await expect(page.getByRole('button', { name: '关闭新回复朗读' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: '关闭新回复朗读' }).click()
+  await expect(page.getByLabel('自动朗读新回复')).toHaveCount(0)
+  await expect(page.getByLabel('连续语音')).toHaveCount(0)
   await expect(page.locator('.speech-player')).toHaveCount(0)
   await page.getByLabel('补充问题或反馈结果').fill('已试过重新绑定，问题依旧')
   await expect(page.locator('.service-digital-human')).toHaveAttribute('data-avatar-state', 'listening')
@@ -1207,7 +1203,7 @@ test('conversation shows public processing stages before progressively revealing
   await expect(processing).toHaveCount(0)
 })
 
-test('service conversation separates history, recommendations, feedback and materials drawer', async ({ page }) => {
+test('service conversation uses solo layout, one sound toggle and materials drawer', async ({ page }) => {
   await createService(page, '你好', 'a085g00000GjKGLAA3')
 
   await expect(page.locator('.detail-tab-current')).toHaveCount(1)
@@ -1217,28 +1213,17 @@ test('service conversation separates history, recommendations, feedback and mate
   await expect(page.locator('.live-status')).toHaveCount(0)
   await expect(page.getByRole('button', { name: '更多服务操作' })).toHaveCount(0)
 
-  const candidates = page.locator('.recommendation-option')
   const processing = page.locator('.assistant-processing')
   if (await processing.isVisible()) {
-    await expect(candidates).toHaveCount(0)
     await processing.getByRole('button', { name: '停止本轮处理' }).click()
     await expect(processing).toHaveCount(0)
   }
-  await expect(candidates).toHaveCount(2, { timeout: 5_000 })
-  const historical = await page.locator('.message > p').allTextContents()
-  const recommendations = await candidates.locator('p').allTextContents()
-  expect(recommendations.every(text => !historical.includes(text))).toBe(true)
-  await expect(page.getByRole('button', { name: '确认问题已解决' })).toBeDisabled()
-
-  await page.getByRole('button', { name: '该推荐回复有效' }).click()
-  await expect(page.getByRole('button', { name: '该推荐回复有效' })).toHaveClass(/selected/)
-  await candidates.nth(1).click()
-  await expect(page.getByRole('button', { name: '该推荐回复有效' })).not.toHaveClass(/selected/)
-  await page.waitForTimeout(950)
-  await page.getByRole('button', { name: '该推荐回复效果不佳' }).click()
-  await expect(page.getByRole('menu', { name: '标注推荐回复问题' })).toBeVisible()
-  await page.getByRole('menuitem', { name: '内容重复' }).click()
-  await expect(page.getByRole('button', { name: '该推荐回复效果不佳' })).toHaveClass(/selected/)
+  await expect(page.locator('.recommendation-panel')).toHaveCount(0)
+  await expect(page.getByLabel('自动朗读新回复')).toHaveCount(0)
+  await expect(page.getByLabel('连续语音')).toHaveCount(0)
+  await expect(page.locator('.speech-player')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: /新回复朗读/ })).toHaveCount(1)
+  await expect(page.locator('.message.ai').first()).toHaveCSS('box-shadow', 'none')
 
   await page.getByRole('button', { name: /查看材料.*0 份/ }).click()
   const drawer = page.getByRole('complementary', { name: '工单材料' })

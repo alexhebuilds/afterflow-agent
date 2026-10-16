@@ -4986,6 +4986,90 @@ select { border-radius: 4px; }
   color: var(--tw-brand);
 }
 .composer-bottom .file-button.composer-tool { display: inline-flex; }
+
+/* Solo-style conversation: one quiet reading surface with a compact composer. */
+.conversation-sound-toggle {
+  width: 36px;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--tw-tertiary);
+}
+.conversation-sound-toggle:hover {
+  border-color: var(--tw-border);
+  color: var(--tw-text);
+}
+.conversation-sound-toggle.active {
+  border-color: #b9d3e0;
+  background: var(--tw-brand-soft);
+  color: var(--tw-brand);
+}
+.service-panel:not(.staff-panel) .messages {
+  width: min(820px, calc(100% - 64px));
+  padding: 34px 0 22px;
+  gap: 8px;
+}
+.service-panel:not(.staff-panel) .message {
+  width: 100%;
+  max-width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.service-panel:not(.staff-panel) .message + .message:not(.buyer) {
+  border-top: 1px solid #e8ecef;
+}
+.service-panel:not(.staff-panel) .message.buyer {
+  width: fit-content;
+  max-width: min(76%, 620px);
+  min-width: 0;
+  padding: 12px 16px;
+  border-radius: 18px 18px 5px 18px;
+  background: #eceeef;
+}
+.service-panel:not(.staff-panel) .message.ai,
+.service-panel:not(.staff-panel) .message.human {
+  align-self: stretch;
+}
+.service-panel:not(.staff-panel) .message-author {
+  margin-bottom: 7px;
+  gap: 10px;
+}
+.service-panel:not(.staff-panel) .message-author strong {
+  color: var(--tw-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+.service-panel:not(.staff-panel) .message-author time {
+  color: var(--tw-tertiary);
+  font-size: 9px;
+}
+.service-panel:not(.staff-panel) .message > p {
+  color: #273a44;
+  font-size: 14px;
+  line-height: 1.75;
+}
+.service-panel:not(.staff-panel) .composer {
+  width: min(820px, calc(100% - 64px));
+  margin: auto auto 18px;
+  padding: 12px 14px;
+  border: 1px solid #d7dde1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(32, 52, 62, .08);
+}
+.service-panel:not(.staff-panel) .composer:focus-within {
+  border-color: #96b8c8;
+  box-shadow: 0 8px 26px rgba(32, 52, 62, .08), 0 0 0 3px rgba(11, 110, 159, .08);
+}
+.service-panel:not(.staff-panel) .composer textarea {
+  min-height: 64px;
+  padding: 4px 2px;
+  font-size: 13px;
+  line-height: 1.65;
+}
 .recommendation-feedback.selected {
   background: var(--tw-brand-soft);
   color: var(--tw-brand-deep);
@@ -5215,6 +5299,15 @@ select { border-radius: 4px; }
 .material-drawer-leave-to { opacity: 0; transform: translateX(24px); }
 
 @media (max-width: 760px) {
+  .service-panel:not(.staff-panel) .messages {
+    width: calc(100% - 32px);
+    padding-top: 22px;
+  }
+  .service-panel:not(.staff-panel) .message.buyer { max-width: 88%; }
+  .service-panel:not(.staff-panel) .composer {
+    width: calc(100% - 24px);
+    margin-bottom: 10px;
+  }
   .service-panel:not(.staff-panel) .detail-tabs {
     padding: 0 16px;
     display: flex;

@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import {
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
   Check,
-  CheckCircle2,
   Circle,
   Download,
   FileText,
@@ -16,15 +15,12 @@ import {
   LoaderCircle,
   Mic,
   Package,
-  Pause,
   Play,
   Send,
   ShieldCheck,
-  Square,
-  ThumbsDown,
-  ThumbsUp,
   Video,
   Volume2,
+  VolumeX,
   X,
 } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
@@ -56,14 +52,8 @@ const firstTurnTransferActive = ref(false)
 const messageLimit = ref(30)
 const messageQuery = ref('')
 const autoSpeechKey = 'traceweave:auto-speech'
-const autoSpeechEnabled = ref(localStorage.getItem(autoSpeechKey) !== 'false')
-const handsFreeEnabled = ref(false)
+const autoSpeechEnabled = ref(localStorage.getItem(autoSpeechKey) === 'true')
 const materialsOpen = ref(false)
-const selectedRecommendationId = ref('')
-const recommendationFeedback = ref<'up' | 'down' | null>(null)
-const recommendationFeedbackReason = ref('')
-const recommendationFeedbackOpen = ref(false)
-const recommendationFeedbackLocked = ref(false)
 type PublicStage = RunView['public_stage']
 type ProcessingStage = { stage: PublicStage; label: string; createdAt: string }
 const publicStageLabels: Record<PublicStage, string> = {
@@ -91,11 +81,6 @@ const processingRunId = ref('')
 const processingStages = ref<ProcessingStage[]>([])
 const streamingReplyMessageId = ref('')
 const streamingReplyText = ref('')
-const handsFreeAvailable = computed(() =>
-  !props.staff
-  && !!portal.capabilities?.ai
-  && !!portal.capabilities?.asr
-  && !!portal.capabilities?.speech)
 const note = ref('')
 const facts = ref('')
 const tried = ref('')
@@ -181,9 +166,6 @@ const visibleMessages = computed(() => {
 })
 const hasEarlierMessages = computed(() =>
   visibleMessages.value.length < (service.value?.messages.length ?? 0) && !messageQuery.value.trim())
-const serviceSpeechActive = computed(() =>
-  speech.status !== 'idle'
-  && !!service.value?.messages.some(message => message.id === speech.activeId))
 const pendingAttachments = computed(() => {
   const refs = new Set(pendingAttachmentRefs.value)
   return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
@@ -246,117 +228,18 @@ const progressTimeline = computed(() => {
     },
   ]
 })
-const terminalStates = new Set(['completed', 'rejected', 'cancelled'])
-const canCloseService = computed(() => {
-  if (!service.value || props.staff || ended.value || service.value.handoff) return false
-  if (['pending', 'running'].includes(service.value.run?.run_status ?? '')) return false
-  if (service.value.tasks.some(item => !terminalStates.has(item.status))) return false
-  if (service.value.cases.some(item => !terminalStates.has(item.status))) return false
-  const hasCompletedWork = service.value.tasks.some(item => item.status === 'completed')
-    || service.value.cases.some(item => item.status === 'completed')
-  return hasCompletedWork
-    || service.value.action_card?.kind === 'satisfaction'
-    || /确认.*问题.*解决|问题是否解决|可以结束/.test(service.value.next_action)
-})
-const recommendationCandidates = computed(() => {
-  if (
-    !service.value
-    || ended.value
-    || awaitingFirstAnalysis.value
-    || ['pending', 'running'].includes(service.value.run?.run_status ?? '')
-  ) return []
-  const historical = new Set(service.value.messages.map(item => normalizeReply(item.content)))
-  const latestBuyer = [...service.value.messages].reverse()
-    .find(item => item.role === 'buyer')?.content.trim() ?? ''
-  const nextAction = service.value.next_action.trim().replace(/[。！？!?]+$/, '')
-  const nextActionAlreadySent = historical.has(normalizeReply(nextAction))
-  const greetingOnly = /^(你好|您好|hello|hi)[!！,.，。 ]*$/i.test(latestBuyer)
-  const variants: { label: string; text: string }[] = []
-
-  if (greetingOnly) {
-    variants.push(
-      {
-        label: '标准版',
-        text: '您好，我是小序。请告诉我产品型号和遇到的现象；如果暂时不确定型号，也可以先描述问题。',
-      },
-      {
-        label: '简洁版',
-        text: '您好，请描述一下设备遇到的问题，型号暂时不确定也没关系。',
-      },
-    )
-  } else if (service.value.handoff) {
-    variants.push(
-      {
-        label: '标准版',
-        text: '您的问题和已上传材料已经保留，工作人员会在同一项服务中继续处理；您也可以随时补充新的情况。',
-      },
-      {
-        label: '简洁版',
-        text: '已为您保留当前记录，工作人员会接着处理。',
-      },
-    )
-  } else if (
-    nextAction
-    && !nextActionAlreadySent
-    && !/AI 回复暂不可用|正在分析|正在理解/.test(nextAction)
-  ) {
-    variants.push(
-      {
-        label: '标准版',
-        text: `当前建议是：${nextAction}。完成后请告诉我结果，我会继续协助。`,
-      },
-      {
-        label: '简洁版',
-        text: `${nextAction}，完成后请反馈结果。`,
-      },
-    )
-  } else {
-    variants.push(
-      {
-        label: '标准版',
-        text: '我会继续跟进当前问题。请补充产品型号和具体现象，已有记录和材料会保留在这项服务中。',
-      },
-      {
-        label: '简洁版',
-        text: '请补充产品型号和具体现象，我会继续处理。',
-      },
-    )
-  }
-
-  return variants
-    .filter((item, index, all) =>
-      !historical.has(normalizeReply(item.text))
-      && all.findIndex(other => normalizeReply(other.text) === normalizeReply(item.text)) === index)
-    .slice(0, 3)
-    .map((item, index) => ({
-      ...item,
-      id: `${service.value!.service_ref}:${index}:${normalizeReply(item.text)}`,
-    }))
-})
-const selectedRecommendation = computed(() =>
-  recommendationCandidates.value.find(item => item.id === selectedRecommendationId.value)
-  ?? recommendationCandidates.value[0])
-const recommendationTooltip = computed(() => {
-  if (!selectedRecommendation.value) return '暂无AI推荐内容'
-  if (recommendationFeedback.value) return '已反馈'
-  return ''
-})
 const voiceHint = computed(() => {
   const endpoint = Number.isInteger(voice.endpointSeconds)
     ? String(voice.endpointSeconds)
     : voice.endpointSeconds.toFixed(1)
   if (voice.status === 'recording') {
     return voice.silenceRemaining
-      ? `检测到停顿，约 ${voice.silenceRemaining} 秒后自动${handsFreeEnabled.value ? '发送' : '结束'}`
-      : `正在录音 ${voice.recordingSeconds}s；说完后静音 ${endpoint} 秒自动${handsFreeEnabled.value ? '发送' : '结束'}`
+      ? `检测到停顿，约 ${voice.silenceRemaining} 秒后自动结束`
+      : `正在录音 ${voice.recordingSeconds}s；说完后静音 ${endpoint} 秒自动结束`
   }
   if (voice.status === 'silence_detected') return '录音已结束，正在准备转写'
   if (voice.status === 'transcribing') return '正在转写，完成后可在输入框修改'
-  if (voice.status === 'reviewing') {
-    return handsFreeEnabled.value
-      ? '转写已完成，正在自动发送'
-      : '转写已填入输入框，请确认或修改后发送'
-  }
+  if (voice.status === 'reviewing') return '转写已填入输入框，请确认或修改后发送'
   if (voice.status === 'submitting') return '正在发送已确认的语音草稿'
   return voice.error
 })
@@ -372,68 +255,15 @@ const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => 
   if (service.value?.handoff || service.value?.status === 'waiting_external') return 'comforting'
   return 'idle'
 })
-const speechStatusLabel = computed(() => ({
-  preparing: '正在准备朗读',
-  playing: '正在朗读回复',
-  paused: '朗读已暂停',
-  error: '朗读未能播放',
-  idle: '',
-})[speech.status])
 let stream: EventSource | undefined
 let generation = 0
 let refreshing = false
 let needsRefresh = false
 let messageBaselineReady = false
 let pendingAutoSpeech: ServiceDetail['messages'][number] | undefined
-let recommendationFeedbackTimer: ReturnType<typeof setTimeout> | undefined
 let replyStreamTimer: ReturnType<typeof setInterval> | undefined
 const knownMessageIds = new Set<string>()
 const productChoiceRequests = new Map<string, Promise<ProductSummary | null>>()
-
-function normalizeReply(value: string) {
-  return value
-    .toLocaleLowerCase()
-    .replace(/[\s，。！？、,.!?；;：:“”"'‘’（）()【】\[\]]+/g, '')
-}
-
-function selectRecommendation(id: string) {
-  if (selectedRecommendationId.value === id) return
-  selectedRecommendationId.value = id
-  recommendationFeedback.value = null
-  recommendationFeedbackReason.value = ''
-  recommendationFeedbackOpen.value = false
-}
-
-function submitRecommendationFeedback(sentiment: 'up' | 'down', reason = '') {
-  const candidate = selectedRecommendation.value
-  if (!candidate || recommendationFeedbackLocked.value) return
-  recommendationFeedback.value = sentiment
-  recommendationFeedbackReason.value = reason
-  recommendationFeedbackOpen.value = false
-  recommendationFeedbackLocked.value = true
-  const storageKey = 'traceweave:recommendation-feedback'
-  try {
-    const current = JSON.parse(localStorage.getItem(storageKey) || '[]') as unknown[]
-    localStorage.setItem(storageKey, JSON.stringify([
-      ...current.slice(-49),
-      {
-        service_ref: props.serviceRef,
-        candidate_id: candidate.id,
-        candidate: candidate.text,
-        sentiment,
-        reason: reason || null,
-        at: new Date().toISOString(),
-      },
-    ]))
-  } catch {
-    // Feedback remains visible for this page even if browser storage is unavailable.
-  }
-  portal.notify('已记录对当前推荐回复的反馈')
-  clearTimeout(recommendationFeedbackTimer)
-  recommendationFeedbackTimer = setTimeout(() => {
-    recommendationFeedbackLocked.value = false
-  }, 900)
-}
 
 function stageFromDetail(detail: string): PublicStage | undefined {
   return (Object.entries(publicStageLabels) as [PublicStage, string][])
@@ -749,13 +579,7 @@ async function refresh() {
   }
 }
 watch(() => props.serviceRef, async () => {
-  handsFreeEnabled.value = false
   materialsOpen.value = false
-  selectedRecommendationId.value = ''
-  recommendationFeedback.value = null
-  recommendationFeedbackReason.value = ''
-  recommendationFeedbackOpen.value = false
-  recommendationFeedbackLocked.value = false
   speech.stop()
   voice.cancel()
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
@@ -807,65 +631,16 @@ watch(autoSpeechEnabled, enabled => {
   localStorage.setItem(autoSpeechKey, String(enabled))
   if (!enabled) speech.stop()
 })
-watch(recommendationCandidates, candidates => {
-  if (!candidates.some(item => item.id === selectedRecommendationId.value)) {
-    selectedRecommendationId.value = candidates[0]?.id ?? ''
-    recommendationFeedback.value = null
-    recommendationFeedbackReason.value = ''
-    recommendationFeedbackOpen.value = false
-  }
-}, { immediate: true })
-watch(() => voice.status, async status => {
-  if (
-    handsFreeEnabled.value
-    && (status === 'error' || (status === 'idle' && !!voice.error))
-  ) {
-    handsFreeEnabled.value = false
-    return
-  }
+watch(() => voice.status, status => {
   if (props.staff || status !== 'reviewing' || !voice.draftText.trim()) return
   draft.value = voice.draftText.trim()
-  if (handsFreeEnabled.value) {
-    await nextTick()
-    if (voice.status === 'reviewing' && draft.value.trim() === voice.draftText.trim()) {
-      void send()
-    }
-    return
-  }
   document.querySelector<HTMLTextAreaElement>(`#reply-${props.serviceRef}`)?.focus()
-})
-watch(() => speech.status, (status, previous) => {
-  if (!handsFreeEnabled.value) return
-  if (status === 'error') {
-    handsFreeEnabled.value = false
-    voice.cancel()
-    portal.notify('连续语音已暂停，请检查语音服务后重试')
-    return
-  }
-  if (
-    status === 'idle'
-    && ['preparing', 'playing', 'paused'].includes(previous)
-    && service.value?.can_reply
-    && !ended.value
-  ) {
-    window.setTimeout(() => {
-      if (
-        handsFreeEnabled.value
-        && voice.status === 'idle'
-        && speech.status === 'idle'
-        && !busy.value
-      ) {
-        void voice.startRecording({ endpointSilenceMs: 1_200 })
-      }
-    }, 200)
-  }
 })
 onBeforeUnmount(() => {
   generation++
   stream?.close()
   speech.stop()
   voice.cancel()
-  clearTimeout(recommendationFeedbackTimer)
   stopReplyStream()
 })
 
@@ -1190,18 +965,6 @@ function messageAttachments(message: ServiceDetail['messages'][number]) {
   const refs = new Set(message.attachment_refs)
   return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
 }
-function messageSpeechParts(message: ServiceDetail['messages'][number]) {
-  if (speech.activeId !== message.id || !speech.activeText) {
-    return [{ text: message.content, active: false }]
-  }
-  const offset = message.content.indexOf(speech.activeText)
-  if (offset < 0) return [{ text: message.content, active: false }]
-  return [
-    { text: message.content.slice(0, offset), active: false },
-    { text: speech.activeText, active: true },
-    { text: message.content.slice(offset + speech.activeText.length), active: false },
-  ].filter(part => part.text)
-}
 async function upload(event: Event) {
   const input = event.target as HTMLInputElement
   const files = Array.from(input.files ?? [])
@@ -1234,26 +997,7 @@ function toggleVoice() {
   }
   if (voice.isProcessing) return
   speech.stop()
-  void voice.startRecording({
-    endpointSilenceMs: handsFreeEnabled.value ? 1_200 : 3_000,
-  })
-}
-function toggleHandsFree() {
-  if (!handsFreeEnabled.value) {
-    voice.cancel()
-    speech.stop()
-    return
-  }
-  if (!handsFreeAvailable.value) {
-    handsFreeEnabled.value = false
-    portal.notify('连续语音需要同时启用 AI、语音识别和云端朗读')
-    return
-  }
-  autoSpeechEnabled.value = true
-  speech.stop()
-  voice.cancel()
-  portal.notify('连续语音已开启，说完停顿约 1.2 秒后会自动发送')
-  void voice.startRecording({ endpointSilenceMs: 1_200 })
+  void voice.startRecording({ endpointSilenceMs: 3_000 })
 }
 function scrollToLatest() {
   document.querySelector('.composer')?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -1271,14 +1015,6 @@ async function propose() {
     proposal.value = { kind: 'troubleshoot', title: '', detail: '' }
   }
 }
-function toggleSpeech(message: ServiceDetail['messages'][number]) {
-  if (speech.activeId === message.id) {
-    if (speech.status === 'playing') { speech.pause(); return }
-    if (speech.status === 'paused') { void speech.resume(); return }
-    if (speech.status === 'preparing') { speech.stop(); return }
-  }
-  void speech.speakMessage(message.id, message.content, !!portal.capabilities?.speech)
-}
 </script>
 
 <template>
@@ -1288,7 +1024,22 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <RouterLink v-if="!staff" to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
         <img v-if="!staff && serviceProductImage" class="detail-product-image" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)">
         <div class="detail-title"><div class="eyebrow">{{ service.product }} / 服务记录</div><h1>{{ service.title }}</h1><p class="quiet">{{ date(service.created_at) }} 发起 · {{ date(service.updated_at) }} 更新</p></div>
-        <div v-if="staff" class="detail-heading-actions"><span class="badge" :class="service.status">{{ label(service.status) }}</span></div>
+        <div class="detail-heading-actions">
+          <button
+            v-if="!staff"
+            type="button"
+            class="icon-button conversation-sound-toggle"
+            :class="{ active: autoSpeechEnabled }"
+            :aria-label="autoSpeechEnabled ? '关闭新回复朗读' : '开启新回复朗读'"
+            :aria-pressed="autoSpeechEnabled"
+            :title="autoSpeechEnabled ? '关闭新回复朗读' : '开启新回复朗读'"
+            @click="autoSpeechEnabled = !autoSpeechEnabled"
+          >
+            <Volume2 v-if="autoSpeechEnabled" :size="18" />
+            <VolumeX v-else :size="18" />
+          </button>
+          <span v-else class="badge" :class="service.status">{{ label(service.status) }}</span>
+        </div>
       </div>
       <article v-if="firstTurnTransferActive" class="first-turn-transfer" aria-live="polite" aria-busy="true">
         <span class="first-turn-transfer-icon" aria-hidden="true"><LoaderCircle class="spin" :size="22" /></span>
@@ -1515,30 +1266,18 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <button type="button" class="icon-button" :aria-label="`查看材料（图片/附件），共 ${service.attachments.length} 份`" @click="materialsOpen = true"><Files :size="17" /><em v-if="service.attachments.length">{{ service.attachments.length }}</em></button>
         </span>
       </div>
-      <div v-if="serviceSpeechActive" class="speech-player" role="status" aria-live="polite">
-        <span><Volume2 :size="16" /><span><strong>{{ speechStatusLabel }}</strong><small>{{ speech.source === 'api_tts' ? '云端 TTS' : '本机朗读' }}{{ speech.segmentCount > 1 ? ` · ${speech.segmentIndex + 1}/${speech.segmentCount} 句` : '' }}{{ speech.energyAvailable ? ' · 实时音频能量' : '' }}</small></span><span v-if="speech.energyAvailable" class="speech-energy" aria-hidden="true"><i v-for="factor in [0.7, 1, 0.82, 0.58, 0.9]" :key="factor" :style="{ height: `${4 + speech.energy * 18 * factor}px` }" /></span></span>
-        <div>
-          <button v-if="speech.status === 'playing'" type="button" class="icon-button" aria-label="暂停朗读" title="暂停朗读" @click="speech.pause"><Pause :size="15" /></button>
-          <button v-if="speech.status === 'paused'" type="button" class="icon-button" aria-label="继续朗读" title="继续朗读" @click="speech.resume"><Play :size="15" /></button>
-          <button type="button" class="icon-button" aria-label="停止朗读" title="停止朗读" @click="speech.stop"><Square :size="14" /></button>
-        </div>
-      </div>
       <div class="conversation">
-        <div class="message-tools">
+        <div v-if="staff || hasEarlierMessages || service.messages.length > 8" class="message-tools">
           <button v-if="hasEarlierMessages" class="text-link" @click="messageLimit += 30">加载更早消息</button>
           <label v-if="staff"><span class="sr-only">查找沟通记录</span><input v-model="messageQuery" placeholder="查找沟通记录"></label>
-          <template v-else>
-            <label class="auto-speech-toggle" title="新回复完成后自动朗读"><input v-model="autoSpeechEnabled" type="checkbox" :disabled="handsFreeEnabled">自动朗读新回复</label>
-            <label class="auto-speech-toggle hands-free-toggle" :title="handsFreeAvailable ? '停说约 1.2 秒后自动发送；回答结束后继续倾听' : '需要同时启用 AI、语音识别和云端朗读'"><input v-model="handsFreeEnabled" type="checkbox" :disabled="!handsFreeAvailable" @change="toggleHandsFree">连续语音</label>
-          </template>
           <button v-if="service.messages.length > 8" class="text-link" @click="scrollToLatest">回到最新</button>
         </div>
         <ol class="messages" aria-label="沟通记录">
           <li v-for="m in visibleMessages" :key="m.id" class="message" :class="[m.role, { streaming: isStreamingMessage(m) }]">
-            <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time><button v-if="m.role !== 'buyer' && !isStreamingMessage(m)" class="icon-button" :aria-label="speech.activeId === m.id && speech.status === 'playing' ? '暂停这条回复' : speech.activeId === m.id && speech.status === 'paused' ? '继续这条回复' : speech.activeId === m.id && speech.status === 'preparing' ? '取消准备朗读' : '朗读这条回复'" :title="speech.activeId === m.id ? speechStatusLabel : '朗读这条回复'" @click="toggleSpeech(m)"><LoaderCircle v-if="speech.activeId === m.id && speech.status === 'preparing'" class="spin" :size="14" /><Pause v-else-if="speech.activeId === m.id && speech.status === 'playing'" :size="14" /><Play v-else-if="speech.activeId === m.id && speech.status === 'paused'" :size="14" /><Volume2 v-else :size="14" /></button></div>
-            <p :class="{ 'speech-synced-text': speech.activeId === m.id && !!speech.activeText }" :aria-busy="isStreamingMessage(m)">
+            <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time></div>
+            <p :aria-busy="isStreamingMessage(m)">
               <template v-if="isStreamingMessage(m)"><span>{{ streamingReplyText }}</span><span class="streaming-cursor" aria-hidden="true" /></template>
-              <span v-for="(part, index) in messageSpeechParts(m)" v-else :key="index" :class="{ active: part.active }">{{ part.text }}</span>
+              <span v-else>{{ m.content }}</span>
             </p>
             <div v-if="messageAttachments(m).length" class="message-attachments">
               <a v-for="item in messageAttachments(m)" :key="item.id" :href="item.url" target="_blank" rel="noopener">
@@ -1588,35 +1327,6 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <div><strong>这项服务尚未开始分析</strong><span>已有问题和材料会继续保留。</span></div>
           <button class="button primary small" :disabled="busy" @click="startDeferredAnalysis">{{ service.attachments.length ? '使用已上传材料开始分析' : '直接开始分析' }}</button>
         </section>
-        <section v-else-if="!firstTurnTransferActive && !ended && recommendationCandidates.length" class="next-action recommendation-panel" aria-labelledby="recommendation-title">
-          <header>
-            <div><span>AI 建议</span><h2 id="recommendation-title">推荐回复（待发送）</h2></div>
-            <small>选择一条候选后可在输入区评价</small>
-          </header>
-          <div class="recommendation-list" role="radiogroup" aria-label="推荐回复候选">
-            <article
-              v-for="candidate in recommendationCandidates"
-              :key="candidate.id"
-              class="recommendation-option"
-              :class="{ selected: selectedRecommendation?.id === candidate.id }"
-              role="radio"
-              :aria-checked="selectedRecommendation?.id === candidate.id"
-              tabindex="0"
-              @click="selectRecommendation(candidate.id)"
-              @keydown.enter.prevent="selectRecommendation(candidate.id)"
-              @keydown.space.prevent="selectRecommendation(candidate.id)"
-            >
-              <div><span>{{ candidate.label }}</span><CheckCircle2 v-if="selectedRecommendation?.id === candidate.id" :size="16" /></div>
-              <p>{{ candidate.text }}</p>
-            </article>
-          </div>
-          <div v-if="!staff" class="recommendation-actions">
-            <button class="button small" :disabled="busy || service.handoff" @click="action('handoff')"><Headphones :size="16" />{{ service.handoff ? '已请求工作人员协助' : '请求工作人员协助' }}</button>
-            <span class="tooltip-anchor" :data-tooltip="canCloseService ? '确认当前问题已经解决' : '完成当前处理后才能结案'">
-              <button class="text-link close-service-action" :disabled="busy || !canCloseService" @click="action('close')"><Check :size="15" />确认问题已解决</button>
-            </span>
-          </div>
-        </section>
         <section v-else-if="!firstTurnTransferActive && ended" class="next-action resolution-summary">
           <div class="eyebrow">处理结果</div>
           <h2>{{ service.next_action }}</h2>
@@ -1632,15 +1342,6 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             </span>
             <span v-if="!staff" class="tooltip-anchor" :data-tooltip="portal.capabilities?.asr ? (voice.isRecording ? '停止录音' : '麦克风语音') : '语音识别暂不可用'">
               <button type="button" class="voice-composer-button icon-button composer-tool" :class="{ active: voice.isRecording, reviewing: voice.status === 'reviewing' }" :disabled="busy || voice.isProcessing || !service.can_reply || !portal.capabilities?.asr" :aria-label="voice.isRecording ? '停止录音' : voice.status === 'reviewing' ? '重新录制' : '语音输入'" @click="toggleVoice"><Mic :size="16" /></button>
-            </span>
-            <span class="tooltip-anchor" :data-tooltip="recommendationTooltip || '该推荐回复有效'">
-              <button type="button" class="icon-button composer-tool recommendation-feedback" :class="{ selected: recommendationFeedback === 'up' }" :disabled="!selectedRecommendation || recommendationFeedbackLocked" aria-label="该推荐回复有效" @click="submitRecommendationFeedback('up')"><ThumbsUp :size="16" /></button>
-            </span>
-            <span class="tooltip-anchor feedback-menu-anchor" :data-tooltip="recommendationTooltip || '该推荐回复效果不佳'">
-              <button type="button" class="icon-button composer-tool recommendation-feedback" :class="{ selected: recommendationFeedback === 'down' }" :disabled="!selectedRecommendation || recommendationFeedbackLocked" aria-label="该推荐回复效果不佳" @click="recommendationFeedbackOpen = !recommendationFeedbackOpen"><ThumbsDown :size="16" /></button>
-              <div v-if="recommendationFeedbackOpen && selectedRecommendation" class="feedback-menu" role="menu" aria-label="标注推荐回复问题">
-                <button v-for="reason in ['内容重复', '不匹配客户问题', '话术不合适']" :key="reason" type="button" role="menuitem" @click="submitRecommendationFeedback('down', reason)">{{ reason }}</button>
-              </div>
             </span>
             <span class="quiet" :class="{ 'voice-status-text': voice.active || voice.error }">{{ voiceHint || uploadStatus || (staff ? '回复对买家可见；Enter 发送，Shift+Enter 换行' : '可粘贴或拖入材料；Enter 发送，Shift+Enter 换行') }}</span>
             <button v-if="!staff && voice.status === 'reviewing'" type="button" class="icon-button voice-cancel-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="14" /></button>
