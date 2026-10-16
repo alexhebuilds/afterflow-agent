@@ -7,6 +7,233 @@
       "title": "Strict",
       "type": "object"
     },
+    "EmotionDimensions": {
+      "additionalProperties": false,
+      "properties": {
+        "dissatisfaction_bps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Dissatisfaction Bps",
+          "type": "integer"
+        },
+        "rage_bps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Rage Bps",
+          "type": "integer"
+        },
+        "complaint_risk_bps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Complaint Risk Bps",
+          "type": "integer"
+        }
+      },
+      "title": "EmotionDimensions",
+      "type": "object"
+    },
+    "EmotionAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "emotion-assessment.v1",
+          "default": "emotion-assessment.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "level": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "dissatisfied",
+            "enraged",
+            "complaint_risk"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "dimensions": {
+          "$ref": "#/$defs/EmotionDimensions"
+        },
+        "labels": {
+          "items": {
+            "enum": [
+              "dissatisfaction",
+              "rage",
+              "complaint_risk"
+            ],
+            "type": "string"
+          },
+          "maxItems": 3,
+          "title": "Labels",
+          "type": "array"
+        },
+        "urgency": {
+          "default": "normal",
+          "enum": [
+            "normal",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Urgency",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "classifier_version": {
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Classifier Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "classifier_version"
+      ],
+      "title": "EmotionAssessment",
+      "type": "object"
+    },
+    "EmotionStrategy": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "enum": [
+            "standard",
+            "comfort_first",
+            "rapid_resolution",
+            "escalation_alert"
+          ],
+          "title": "Code",
+          "type": "string"
+        },
+        "response_priority": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Response Priority",
+          "type": "integer"
+        },
+        "queue_priority": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Queue Priority",
+          "type": "integer"
+        },
+        "max_clarification_questions": {
+          "maximum": 2,
+          "minimum": 0,
+          "title": "Max Clarification Questions",
+          "type": "integer"
+        },
+        "preserve_context": {
+          "const": true,
+          "default": true,
+          "title": "Preserve Context",
+          "type": "boolean"
+        },
+        "handoff_required": {
+          "default": false,
+          "title": "Handoff Required",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "code",
+        "response_priority",
+        "queue_priority",
+        "max_clarification_questions"
+      ],
+      "title": "EmotionStrategy",
+      "type": "object"
+    },
+    "EmotionState": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "emotion-state.v1",
+          "default": "emotion-state.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "assessment": {
+          "$ref": "#/$defs/EmotionAssessment"
+        },
+        "previous_level": {
+          "anyOf": [
+            {
+              "enum": [
+                "neutral",
+                "dissatisfied",
+                "enraged",
+                "complaint_risk"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Level"
+        },
+        "transition": {
+          "enum": [
+            "initial",
+            "steady",
+            "escalated",
+            "deescalated"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "strategy": {
+          "$ref": "#/$defs/EmotionStrategy"
+        },
+        "turn": {
+          "minimum": 1,
+          "title": "Turn",
+          "type": "integer"
+        },
+        "effective_turn": {
+          "minimum": 1,
+          "title": "Effective Turn",
+          "type": "integer"
+        },
+        "adjustment_lag_turns": {
+          "const": 0,
+          "default": 0,
+          "title": "Adjustment Lag Turns",
+          "type": "integer"
+        },
+        "history": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 50,
+          "title": "History",
+          "type": "array"
+        }
+      },
+      "required": [
+        "assessment",
+        "transition",
+        "strategy",
+        "turn",
+        "effective_turn"
+      ],
+      "title": "EmotionState",
+      "type": "object"
+    },
     "IntentCandidate": {
       "additionalProperties": false,
       "properties": {
@@ -35,12 +262,99 @@
           "title": "Action",
           "type": "string"
         },
+        "request_item_id": {
+          "anyOf": [
+            {
+              "maxLength": 64,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Request Item Id"
+        },
+        "route_key": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Route Key"
+        },
         "confidence_bps": {
           "default": 5000,
           "maximum": 10000,
           "minimum": 0,
           "title": "Confidence Bps",
           "type": "integer"
+        },
+        "score_kind": {
+          "default": "model_confidence",
+          "enum": [
+            "rank_score",
+            "model_confidence",
+            "calibrated_probability"
+          ],
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "calibration_version": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Version"
+        },
+        "priority": {
+          "default": 50,
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Priority",
+          "type": "integer"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "key_fields": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Key Fields",
+          "type": "object"
+        },
+        "dependencies": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Missing Fields",
+          "type": "array"
         }
       },
       "required": [
@@ -49,9 +363,447 @@
       "title": "IntentCandidate",
       "type": "object"
     },
+    "ProductCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "product_number": {
+          "maxLength": 80,
+          "minLength": 2,
+          "title": "Product Number",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
+        "product_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Product Name",
+          "type": "string"
+        },
+        "category": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "score_kind": {
+          "const": "rank_score",
+          "default": "rank_score",
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "matched_terms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Matched Terms",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product_number",
+        "product_name",
+        "confidence_bps"
+      ],
+      "title": "ProductCandidate",
+      "type": "object"
+    },
+    "VisualProductCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "product_number": {
+          "maxLength": 80,
+          "minLength": 2,
+          "title": "Product Number",
+          "type": "string"
+        },
+        "product_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
+        "product_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Product Name",
+          "type": "string"
+        },
+        "category": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "score_kind": {
+          "const": "rank_score",
+          "default": "rank_score",
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "matched_terms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Matched Terms",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Evidence Refs",
+          "type": "array"
+        },
+        "retrieval_version": {
+          "maxLength": 80,
+          "minLength": 3,
+          "title": "Retrieval Version",
+          "type": "string"
+        },
+        "visual_cues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Visual Cues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "product_number",
+        "product_name",
+        "confidence_bps",
+        "retrieval_version"
+      ],
+      "title": "VisualProductCandidate",
+      "type": "object"
+    },
+    "ProductResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "resolved",
+            "needs_clarification",
+            "no_match"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "product_number": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Number"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "candidate_product_numbers": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Candidate Product Numbers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "ProductResolution",
+      "type": "object"
+    },
+    "FaultCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "fault_type": {
+          "maxLength": 120,
+          "minLength": 2,
+          "title": "Fault Type",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "score_kind": {
+          "const": "rank_score",
+          "default": "rank_score",
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "matched_terms": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Matched Terms",
+          "type": "array"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "fault_type",
+        "label",
+        "confidence_bps"
+      ],
+      "title": "FaultCandidate",
+      "type": "object"
+    },
+    "RouteDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "route-decision.v1",
+          "default": "route-decision.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "rules_version": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Rules Version",
+          "type": "string"
+        },
+        "request_item_id": {
+          "maxLength": 64,
+          "minLength": 1,
+          "title": "Request Item Id",
+          "type": "string"
+        },
+        "intent": {
+          "enum": [
+            "troubleshoot",
+            "usage",
+            "logistics",
+            "after_sales",
+            "policy",
+            "complaint",
+            "human_request",
+            "unknown"
+          ],
+          "title": "Intent",
+          "type": "string"
+        },
+        "route_key": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Route Key",
+          "type": "string"
+        },
+        "route_id": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Route Id",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "routed",
+            "needs_input",
+            "manual_review"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "service_path": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Service Path",
+          "type": "string"
+        },
+        "region_id": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Region Id"
+        },
+        "order_lookup_status": {
+          "enum": [
+            "found",
+            "not_found",
+            "error",
+            "verification_required",
+            "not_checked"
+          ],
+          "title": "Order Lookup Status",
+          "type": "string"
+        },
+        "dealer_authorization": {
+          "enum": [
+            "authorized",
+            "unauthorized",
+            "ambiguous",
+            "unknown",
+            "not_checked"
+          ],
+          "title": "Dealer Authorization",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "required_fields": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Required Fields",
+          "type": "array"
+        }
+      },
+      "required": [
+        "rules_version",
+        "request_item_id",
+        "intent",
+        "route_key",
+        "route_id",
+        "status",
+        "service_path",
+        "order_lookup_status",
+        "dealer_authorization"
+      ],
+      "title": "RouteDecision",
+      "type": "object"
+    },
+    "VisualRegion": {
+      "additionalProperties": false,
+      "properties": {
+        "x_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "X Bps",
+          "type": "integer"
+        },
+        "y_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Y Bps",
+          "type": "integer"
+        },
+        "width_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Width Bps",
+          "type": "integer"
+        },
+        "height_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Height Bps",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "x_bps",
+        "y_bps",
+        "width_bps",
+        "height_bps"
+      ],
+      "title": "VisualRegion",
+      "type": "object"
+    },
     "VisualObservation": {
       "additionalProperties": false,
       "properties": {
+        "observation_type": {
+          "default": "fault_area",
+          "enum": [
+            "fault_area",
+            "error_code",
+            "product_identity",
+            "safety_hazard",
+            "material",
+            "damage",
+            "part_presence",
+            "package_contents",
+            "unclear"
+          ],
+          "title": "Observation Type",
+          "type": "string"
+        },
         "region_label": {
           "default": "",
           "maxLength": 80,
@@ -63,6 +815,153 @@
           "minLength": 2,
           "title": "Description",
           "type": "string"
+        },
+        "quality": {
+          "default": "clear",
+          "enum": [
+            "clear",
+            "unclear",
+            "target_missing",
+            "unreadable"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "visible_text": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visible Text"
+        },
+        "product_number": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Number"
+        },
+        "part_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part Id"
+        },
+        "part_name": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part Name"
+        },
+        "damage_type": {
+          "default": "none",
+          "enum": [
+            "none",
+            "crack",
+            "dent",
+            "scratch",
+            "breakage",
+            "deformation",
+            "corrosion",
+            "leak",
+            "burn",
+            "contamination",
+            "missing",
+            "unknown"
+          ],
+          "title": "Damage Type",
+          "type": "string"
+        },
+        "severity": {
+          "default": "none",
+          "enum": [
+            "none",
+            "cosmetic",
+            "functional",
+            "safety",
+            "unknown"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "presence": {
+          "default": "uncertain",
+          "enum": [
+            "present",
+            "absent",
+            "not_visible",
+            "uncertain"
+          ],
+          "title": "Presence",
+          "type": "string"
+        },
+        "coverage": {
+          "default": "unknown",
+          "enum": [
+            "full",
+            "partial",
+            "detail",
+            "unknown"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "view_label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View Label"
+        },
+        "attachment_index": {
+          "default": 0,
+          "maximum": 7,
+          "minimum": 0,
+          "title": "Attachment Index",
+          "type": "integer"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualRegion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         },
         "confidence_bps": {
           "default": 5000,
@@ -78,6 +977,240 @@
       "title": "VisualObservation",
       "type": "object"
     },
+    "VisualEvidence": {
+      "additionalProperties": false,
+      "properties": {
+        "observation_type": {
+          "default": "fault_area",
+          "enum": [
+            "fault_area",
+            "error_code",
+            "product_identity",
+            "safety_hazard",
+            "material",
+            "damage",
+            "part_presence",
+            "package_contents",
+            "unclear"
+          ],
+          "title": "Observation Type",
+          "type": "string"
+        },
+        "region_label": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Region Label",
+          "type": "string"
+        },
+        "description": {
+          "maxLength": 800,
+          "minLength": 2,
+          "title": "Description",
+          "type": "string"
+        },
+        "quality": {
+          "default": "clear",
+          "enum": [
+            "clear",
+            "unclear",
+            "target_missing",
+            "unreadable"
+          ],
+          "title": "Quality",
+          "type": "string"
+        },
+        "visible_text": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Visible Text"
+        },
+        "product_number": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Number"
+        },
+        "part_id": {
+          "anyOf": [
+            {
+              "maxLength": 100,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part Id"
+        },
+        "part_name": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Part Name"
+        },
+        "damage_type": {
+          "default": "none",
+          "enum": [
+            "none",
+            "crack",
+            "dent",
+            "scratch",
+            "breakage",
+            "deformation",
+            "corrosion",
+            "leak",
+            "burn",
+            "contamination",
+            "missing",
+            "unknown"
+          ],
+          "title": "Damage Type",
+          "type": "string"
+        },
+        "severity": {
+          "default": "none",
+          "enum": [
+            "none",
+            "cosmetic",
+            "functional",
+            "safety",
+            "unknown"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "presence": {
+          "default": "uncertain",
+          "enum": [
+            "present",
+            "absent",
+            "not_visible",
+            "uncertain"
+          ],
+          "title": "Presence",
+          "type": "string"
+        },
+        "coverage": {
+          "default": "unknown",
+          "enum": [
+            "full",
+            "partial",
+            "detail",
+            "unknown"
+          ],
+          "title": "Coverage",
+          "type": "string"
+        },
+        "view_label": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "View Label"
+        },
+        "attachment_index": {
+          "default": 0,
+          "maximum": 7,
+          "minimum": 0,
+          "title": "Attachment Index",
+          "type": "integer"
+        },
+        "region": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/VisualRegion"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "confidence_bps": {
+          "default": 5000,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "observation_id": {
+          "maxLength": 80,
+          "minLength": 8,
+          "title": "Observation Id",
+          "type": "string"
+        },
+        "attachment_ref": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Attachment Ref",
+          "type": "string"
+        },
+        "frame_index": {
+          "anyOf": [
+            {
+              "maximum": 7,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Index"
+        },
+        "media_timestamp_ms": {
+          "anyOf": [
+            {
+              "maximum": 60000,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Media Timestamp Ms"
+        }
+      },
+      "required": [
+        "description",
+        "observation_id",
+        "attachment_ref"
+      ],
+      "title": "VisualEvidence",
+      "type": "object"
+    },
     "Understanding": {
       "additionalProperties": false,
       "properties": {
@@ -89,6 +1222,25 @@
           "minItems": 1,
           "title": "Intents",
           "type": "array"
+        },
+        "rules_version": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Rules Version",
+          "type": "string"
+        },
+        "dialogue_act": {
+          "default": "unknown",
+          "enum": [
+            "greeting",
+            "thanks",
+            "acknowledgement",
+            "issue",
+            "follow_up",
+            "unknown"
+          ],
+          "title": "Dialogue Act",
+          "type": "string"
         },
         "product_candidate": {
           "anyOf": [
@@ -102,6 +1254,41 @@
           ],
           "default": null,
           "title": "Product Candidate"
+        },
+        "product_candidates": {
+          "items": {
+            "$ref": "#/$defs/ProductCandidate"
+          },
+          "maxItems": 20,
+          "title": "Product Candidates",
+          "type": "array"
+        },
+        "visual_product_candidates": {
+          "items": {
+            "$ref": "#/$defs/VisualProductCandidate"
+          },
+          "maxItems": 20,
+          "title": "Visual Product Candidates",
+          "type": "array"
+        },
+        "product_resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductResolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fault_candidates": {
+          "items": {
+            "$ref": "#/$defs/FaultCandidate"
+          },
+          "maxItems": 20,
+          "title": "Fault Candidates",
+          "type": "array"
         },
         "symptom": {
           "default": "",
@@ -203,7 +1390,7 @@
           "items": {
             "$ref": "#/$defs/VisualObservation"
           },
-          "maxItems": 6,
+          "maxItems": 12,
           "title": "Visual Observations",
           "type": "array"
         },
@@ -229,6 +1416,344 @@
         "intents"
       ],
       "title": "Understanding",
+      "type": "object"
+    },
+    "NormalizedFact": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "enum": [
+            "product",
+            "symptom",
+            "order_ref",
+            "country",
+            "seller",
+            "sn",
+            "visual_observation"
+          ],
+          "title": "Field",
+          "type": "string"
+        },
+        "raw_value": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Raw Value",
+          "type": "string"
+        },
+        "normalized_value": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Normalized Value",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "inferred",
+            "conflict"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "minItems": 1,
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "field",
+        "raw_value",
+        "normalized_value",
+        "status",
+        "evidence_refs"
+      ],
+      "title": "NormalizedFact",
+      "type": "object"
+    },
+    "ControlledProductContext": {
+      "additionalProperties": false,
+      "properties": {
+        "product_id": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Product Id",
+          "type": "string"
+        },
+        "pn": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pn"
+        },
+        "product_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Product Name",
+          "type": "string"
+        },
+        "category_path": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Category Path",
+          "type": "array"
+        },
+        "profile_version": {
+          "maxLength": 80,
+          "minLength": 8,
+          "title": "Profile Version",
+          "type": "string"
+        },
+        "source_page_ref": {
+          "anyOf": [
+            {
+              "maxLength": 1000,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Source Page Ref"
+        },
+        "evidence_ref": {
+          "maxLength": 240,
+          "minLength": 8,
+          "title": "Evidence Ref",
+          "type": "string"
+        },
+        "binding_kind": {
+          "const": "controlled_catalog",
+          "default": "controlled_catalog",
+          "title": "Binding Kind",
+          "type": "string"
+        }
+      },
+      "required": [
+        "product_id",
+        "product_name",
+        "profile_version",
+        "evidence_ref"
+      ],
+      "title": "ControlledProductContext",
+      "type": "object"
+    },
+    "NormalizedRequest": {
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "normalized-request.v1",
+          "default": "normalized-request.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "rules_version": {
+          "default": "",
+          "maxLength": 80,
+          "title": "Rules Version",
+          "type": "string"
+        },
+        "source_message_id": {
+          "title": "Source Message Id",
+          "type": "string"
+        },
+        "attachment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Attachment Refs",
+          "type": "array"
+        },
+        "input_hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Input Hash",
+          "type": "string"
+        },
+        "locale": {
+          "default": "zh-CN",
+          "enum": [
+            "zh-CN",
+            "en"
+          ],
+          "title": "Locale",
+          "type": "string"
+        },
+        "objective": {
+          "maxLength": 2000,
+          "minLength": 1,
+          "title": "Objective",
+          "type": "string"
+        },
+        "dialogue_act": {
+          "default": "unknown",
+          "enum": [
+            "greeting",
+            "thanks",
+            "acknowledgement",
+            "issue",
+            "follow_up",
+            "unknown"
+          ],
+          "title": "Dialogue Act",
+          "type": "string"
+        },
+        "intents": {
+          "items": {
+            "$ref": "#/$defs/IntentCandidate"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Intents",
+          "type": "array"
+        },
+        "product_candidates": {
+          "items": {
+            "$ref": "#/$defs/ProductCandidate"
+          },
+          "maxItems": 20,
+          "title": "Product Candidates",
+          "type": "array"
+        },
+        "visual_product_candidates": {
+          "items": {
+            "$ref": "#/$defs/VisualProductCandidate"
+          },
+          "maxItems": 20,
+          "title": "Visual Product Candidates",
+          "type": "array"
+        },
+        "product_resolution": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ProductResolution"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "fault_candidates": {
+          "items": {
+            "$ref": "#/$defs/FaultCandidate"
+          },
+          "maxItems": 20,
+          "title": "Fault Candidates",
+          "type": "array"
+        },
+        "visual_evidence": {
+          "items": {
+            "$ref": "#/$defs/VisualEvidence"
+          },
+          "maxItems": 12,
+          "title": "Visual Evidence",
+          "type": "array"
+        },
+        "route_decisions": {
+          "items": {
+            "$ref": "#/$defs/RouteDecision"
+          },
+          "maxItems": 8,
+          "title": "Route Decisions",
+          "type": "array"
+        },
+        "facts": {
+          "items": {
+            "$ref": "#/$defs/NormalizedFact"
+          },
+          "maxItems": 24,
+          "title": "Facts",
+          "type": "array"
+        },
+        "product_context": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ControlledProductContext"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "retrieval_queries": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 4,
+          "title": "Retrieval Queries",
+          "type": "array"
+        },
+        "tool_parameter_candidates": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Tool Parameter Candidates",
+          "type": "object"
+        },
+        "clarification_fields": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 12,
+          "title": "Clarification Fields",
+          "type": "array"
+        },
+        "safety": {
+          "default": false,
+          "title": "Safety",
+          "type": "boolean"
+        },
+        "human_requested": {
+          "default": false,
+          "title": "Human Requested",
+          "type": "boolean"
+        },
+        "emotion_tier": {
+          "default": "neutral",
+          "enum": [
+            "neutral",
+            "frustrated",
+            "angry",
+            "at_risk"
+          ],
+          "title": "Emotion Tier",
+          "type": "string"
+        },
+        "emotion": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/EmotionAssessment"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "required": [
+        "source_message_id",
+        "input_hash",
+        "objective",
+        "intents"
+      ],
+      "title": "NormalizedRequest",
       "type": "object"
     },
     "OrderInput": {
@@ -614,6 +2139,123 @@
       "title": "OrderResult",
       "type": "object"
     },
+    "DiagnosticHypothesis": {
+      "additionalProperties": false,
+      "properties": {
+        "hypothesis_id": {
+          "maxLength": 80,
+          "minLength": 8,
+          "title": "Hypothesis Id",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 240,
+          "minLength": 2,
+          "title": "Title",
+          "type": "string"
+        },
+        "product": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Product",
+          "type": "string"
+        },
+        "symptom_summary": {
+          "maxLength": 1000,
+          "minLength": 1,
+          "title": "Symptom Summary",
+          "type": "string"
+        },
+        "sop_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Sop Refs",
+          "type": "array"
+        },
+        "status": {
+          "default": "open",
+          "enum": [
+            "open",
+            "supported",
+            "ruled_out",
+            "needs_expert"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "supporting_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Supporting Evidence Refs",
+          "type": "array"
+        },
+        "contradicting_evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Contradicting Evidence Refs",
+          "type": "array"
+        },
+        "unverified_conditions": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Unverified Conditions",
+          "type": "array"
+        },
+        "rank_score": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Rank Score",
+          "type": "integer"
+        },
+        "score_kind": {
+          "default": "rank_score",
+          "enum": [
+            "rank_score",
+            "calibrated_probability"
+          ],
+          "title": "Score Kind",
+          "type": "string"
+        },
+        "calibration_version": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Calibration Version"
+        },
+        "next_test_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 10,
+          "title": "Next Test Ids",
+          "type": "array"
+        }
+      },
+      "required": [
+        "hypothesis_id",
+        "title",
+        "product",
+        "symptom_summary"
+      ],
+      "title": "DiagnosticHypothesis",
+      "type": "object"
+    },
     "KnowledgeResult": {
       "additionalProperties": false,
       "properties": {
@@ -674,6 +2316,51 @@
           },
           "title": "Source Ids",
           "type": "array"
+        },
+        "hypotheses": {
+          "items": {
+            "$ref": "#/$defs/DiagnosticHypothesis"
+          },
+          "maxItems": 8,
+          "title": "Hypotheses",
+          "type": "array"
+        },
+        "retrieval_mode": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Retrieval Mode",
+          "type": "string"
+        },
+        "vector_kind": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Vector Kind",
+          "type": "string"
+        },
+        "index_version": {
+          "default": "",
+          "maxLength": 120,
+          "title": "Index Version",
+          "type": "string"
+        },
+        "support_threshold_bps": {
+          "default": 0,
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Support Threshold Bps",
+          "type": "integer"
+        },
+        "candidate_count": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Candidate Count",
+          "type": "integer"
+        },
+        "rejected_unsupported": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Rejected Unsupported",
+          "type": "integer"
         }
       },
       "required": [
@@ -1006,6 +2693,17 @@
             "at_risk"
           ],
           "title": "Emotion Tone",
+          "type": "string"
+        },
+        "emotion_strategy": {
+          "default": "standard",
+          "enum": [
+            "standard",
+            "comfort_first",
+            "rapid_resolution",
+            "escalation_alert"
+          ],
+          "title": "Emotion Strategy",
           "type": "string"
         },
         "question_id": {
@@ -1355,6 +3053,49 @@
         "note"
       ],
       "title": "CaseReview",
+      "type": "object"
+    },
+    "SandboxCaseTransition": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "case_id": {
+          "title": "Case Id",
+          "type": "string"
+        },
+        "case_version": {
+          "minimum": 1,
+          "title": "Case Version",
+          "type": "integer"
+        },
+        "transition": {
+          "enum": [
+            "start_fulfillment",
+            "complete",
+            "reject"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 2000,
+          "minLength": 5,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "case_id",
+        "case_version",
+        "transition",
+        "note"
+      ],
+      "title": "SandboxCaseTransition",
       "type": "object"
     },
     "SOPCondition": {
@@ -1875,6 +3616,16 @@
           "default": null,
           "title": "Policy Source Id"
         },
+        "dealer_authorization": {
+          "default": "directory",
+          "enum": [
+            "directory",
+            "authorized",
+            "unauthorized"
+          ],
+          "title": "Dealer Authorization",
+          "type": "string"
+        },
         "verification_note": {
           "maxLength": 1000,
           "minLength": 5,
@@ -2062,6 +3813,13 @@
           "title": "Citations",
           "type": "array"
         },
+        "attachment_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Attachment Refs",
+          "type": "array"
+        },
         "created_at": {
           "format": "date-time",
           "title": "Created At",
@@ -2197,7 +3955,11 @@
           "type": "array"
         },
         "integration_mode": {
-          "const": "assisted",
+          "enum": [
+            "assisted",
+            "sandbox",
+            "external"
+          ],
           "title": "Integration Mode",
           "type": "string"
         }
@@ -2452,6 +4214,7 @@
         "integration_mode": {
           "enum": [
             "assisted",
+            "sandbox",
             "external"
           ],
           "title": "Integration Mode",
@@ -2476,6 +4239,11 @@
           ],
           "default": null,
           "title": "Latest Note"
+        },
+        "reviewer_owned": {
+          "default": false,
+          "title": "Reviewer Owned",
+          "type": "boolean"
         }
       },
       "required": [
@@ -2565,6 +4333,177 @@
         "conversation_status"
       ],
       "title": "ServiceSummaryView",
+      "type": "object"
+    },
+    "EmotionView": {
+      "properties": {
+        "level": {
+          "enum": [
+            "neutral",
+            "dissatisfied",
+            "enraged",
+            "complaint_risk"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "labels": {
+          "items": {
+            "enum": [
+              "dissatisfaction",
+              "rage",
+              "complaint_risk"
+            ],
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "urgency": {
+          "enum": [
+            "normal",
+            "medium",
+            "high",
+            "critical"
+          ],
+          "title": "Urgency",
+          "type": "string"
+        },
+        "transition": {
+          "enum": [
+            "initial",
+            "steady",
+            "escalated",
+            "deescalated"
+          ],
+          "title": "Transition",
+          "type": "string"
+        },
+        "strategy": {
+          "enum": [
+            "standard",
+            "comfort_first",
+            "rapid_resolution",
+            "escalation_alert"
+          ],
+          "title": "Strategy",
+          "type": "string"
+        },
+        "queue_priority": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Queue Priority",
+          "type": "integer"
+        },
+        "turn": {
+          "minimum": 0,
+          "title": "Turn",
+          "type": "integer"
+        },
+        "effective_turn": {
+          "minimum": 0,
+          "title": "Effective Turn",
+          "type": "integer"
+        },
+        "adjustment_lag_turns": {
+          "const": 0,
+          "default": 0,
+          "title": "Adjustment Lag Turns",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "level",
+        "labels",
+        "urgency",
+        "transition",
+        "strategy",
+        "queue_priority",
+        "turn",
+        "effective_turn"
+      ],
+      "title": "EmotionView",
+      "type": "object"
+    },
+    "StaffServiceSummaryView": {
+      "properties": {
+        "service_ref": {
+          "title": "Service Ref",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "product": {
+          "title": "Product",
+          "type": "string"
+        },
+        "status": {
+          "title": "Status",
+          "type": "string"
+        },
+        "next_action": {
+          "title": "Next Action",
+          "type": "string"
+        },
+        "version": {
+          "title": "Version",
+          "type": "integer"
+        },
+        "created_at": {
+          "format": "date-time",
+          "title": "Created At",
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "title": "Updated At",
+          "type": "string"
+        },
+        "handoff": {
+          "title": "Handoff",
+          "type": "boolean"
+        },
+        "automation_outcome": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Automation Outcome"
+        },
+        "handoff_status": {
+          "title": "Handoff Status",
+          "type": "string"
+        },
+        "conversation_status": {
+          "title": "Conversation Status",
+          "type": "string"
+        },
+        "emotion": {
+          "$ref": "#/$defs/EmotionView"
+        }
+      },
+      "required": [
+        "service_ref",
+        "title",
+        "product",
+        "status",
+        "next_action",
+        "version",
+        "created_at",
+        "updated_at",
+        "handoff",
+        "automation_outcome",
+        "handoff_status",
+        "conversation_status",
+        "emotion"
+      ],
+      "title": "StaffServiceSummaryView",
       "type": "object"
     },
     "ServiceView": {

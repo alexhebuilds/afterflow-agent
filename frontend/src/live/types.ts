@@ -10,7 +10,7 @@ export interface Identity {
 }
 export interface Capabilities {
   ai: boolean; vision: boolean; orders: boolean; orders_mode?: 'external' | 'sandbox' | 'unavailable'
-  cases?: boolean; cases_mode?: 'external' | 'assisted'
+  cases?: boolean; cases_mode?: 'external' | 'sandbox' | 'assisted'
   video: boolean; speech: boolean; speech_mode?: 'api' | 'browser_fallback'
   digital_human?: boolean; digital_human_mode?: 'lightweight_speech'
   asr?: boolean; asr_mode?: 'api' | 'unavailable'
@@ -19,13 +19,24 @@ export interface ServiceSummary {
   service_ref: string; title: string; product: string; status: string
   next_action: string; version: number; created_at: string; updated_at: string; handoff: boolean
   handoff_status: string
+  emotion?: {
+    level: 'neutral' | 'dissatisfied' | 'enraged' | 'complaint_risk'
+    labels: ('dissatisfaction' | 'rage' | 'complaint_risk')[]
+    urgency: 'normal' | 'medium' | 'high' | 'critical'
+    transition: 'initial' | 'steady' | 'escalated' | 'deescalated'
+    strategy: 'standard' | 'comfort_first' | 'rapid_resolution' | 'escalation_alert'
+    queue_priority: number; turn: number; effective_turn: number; adjustment_lag_turns: 0
+  }
 }
 export interface Passage {
   id: string; document_id: string; title: string; url: string; page: number | null
   content: string; sha256: string; product_numbers: string[]
 }
 export interface ServiceDetail extends ServiceSummary {
-  messages: { id: string; role: string; content: string; citations: Passage[]; created_at: string }[]
+  messages: {
+    id: string; role: string; content: string; citations: Passage[]
+    attachment_refs: string[]; created_at: string
+  }[]
   tasks: { id: string; kind: string; title: string; detail: string; status: string; resolution: string; version: number; origin: string }[]
   attachments: { id: string; name: string; mime: string; size: number; url: string; created_at: string }[]
   events: { id: number; kind: string; detail: string; created_at: string }[]
@@ -35,10 +46,11 @@ export interface ServiceDetail extends ServiceSummary {
   action_card: ActionCard | null
   emotion_tone: string
   handoff_status: string
-  cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null }[]
+  cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null; reviewer_owned: boolean }[]
   case_status: string; approval_status: string
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
+    emotion: NonNullable<ServiceSummary['emotion']>
     assignee: string | null; assignee_id: string | null; lease_until: string | null; lease_active: boolean
     evidence: { field: string; status: string; version: number; confidence_bps: number;
       confidence_method: string; source_refs: string[] }[]
@@ -93,7 +105,7 @@ export const labels: Record<string, string> = {
   checking_policy: '正在核验服务条件', preparing_next_step: '正在整理下一步',
   finished: '本轮处理结束', pending: '待处理', running: '处理中', failed: '处理失败',
   recorded: '已登记待办理', human_reviewing: '工作人员审核中', manual_review: '需要人工复核',
-  external: '外部系统', assisted: '人工辅助',
+  external: '外部系统', sandbox: '赛事沙箱', assisted: '人工辅助',
   none: '未转人工', requested: '已请求人工', queued: '排队中', active: '工作人员处理中',
   released: '已交回队列',
   logistics: '物流查询', usage: '使用咨询', after_sales: '售后办理', policy: '政策咨询',

@@ -55,29 +55,101 @@ LLM_MAX_ATTEMPTS=3
 LLM_RETRY_BASE_SECONDS=0.2
 ```
 
-填入实际密钥和该账号可用的模型名。接口需支持 Chat Completions 的 JSON 输出；视觉模型另设 `LLM_VISION=true`，用户勾选图片理解才将最近两张已上传图片发送给模型。PDF 作为人工材料保存，不做自动图片识别。
+填入实际密钥和该账号可用的模型名。接口需支持 Chat Completions 的 JSON 输出；视觉模型另设 `LLM_VISION=true`。新前端图片和视频按 `Message.attachment_refs` 绑定本轮消息；缺引用且 `use_images=true` 的新请求，以及缺引用的旧视觉作业，仍可回退读取本服务最新两项视觉材料。首页使用“建单暂缓 -> 上传 -> 启动分析”，避免首轮先于附件执行。PDF 保存供人工查看。
+
+视频由 `imageio-ffmpeg` 自带的 FFmpeg 校验，单段最长 60 秒，在 20 秒处理预算内均匀抽取最多 6 帧；帧证据保留源附件、帧序号和毫秒时间戳。公开产品图库只生成 `rank_score` 候选，不能自动确认型号。`config/part_manifests.json` 当前仅提供部件识别词表，不是官方装箱清单；缺件只有在 `official_bom`、预期部件及全部要求视角同时成立时才可标记为确认，否则定向补拍并进入人工复核。真实 VLM 质量仍以独立金标验收为准。
 
 `app/agent/graph.py` 实现 LangGraph 协调主图和订单、知识、规则专业子图。理解、专家计划/验证和回复采用严格 JSON Schema；独立订单/知识查询最多两路并行，共享 24 次转换、8 次模型和 8 次工具预算。理解节点只读取同一服务、当前源消息之前最近 12 条公开消息（总计最多 6000 字且最新优先）、最多 5 个当前任务摘要和已确认事实，用于问候/致谢识别、指代消解及省略式补充续接。纯寒暄直接进入回复节点并保留当前动作卡，不重复调用专家；首个有效问题会替换“你好”等无意义服务标题。历史文本不能升级为订单、质保或资格事实。专业节点只收到授权的委派输入。
 
-Worker 在独立线程/事件循环执行，避免同步数据库行锁阻塞 HTTP。作业、attempt、委派、证据、任务和逐节点执行历史持久化；普通异常即时写入失败终态。重试复用原消息，并在 Evidence/Graph 版本一致时从理解后的安全边界恢复；已完成工具结果按持久幂等键复用。取消、新消息、接管或租约变化都会阻止迟到结果外发。当前不支持从任意 LangGraph 内部节点直接 hydrate。
+Worker 在独立线程/事件循环执行，避免同步数据库行锁阻塞 HTTP。作业、attempt、委派、证据、任务和逐节点完整图快照持久化；普通异常即时写入失败终态。重试复用原消息，并在会话、消息、Evidence/Graph 版本和状态 SHA 一致时，从理解后的安全边界 hydrate 图状态，同时清除旧 Attempt 的委派/结果临时引用；已完成工具结果按持久幂等键复用。取消、新消息、接管或租约变化都会阻止迟到结果外发。工作人员运行归档提供脱敏节点 recorded replay，但不会重新调用模型、工具或业务接口；更多中后段业务节点继续执行仍待补齐。
 
-当前检索为中文双字词 + 英文分词的 BM25 词法检索，没有向量检索或重排。服务可携带产品 PN/名称，检索据此排除其他产品资料；产品未提供时标记“待识别产品”，模型必须先澄清而不能默认 T2080。知识发布前检查来源 SHA、适用条件及常见个人信息格式；这不是答案正确率评测，也不代表完整隐私扫描。
+当前检索先按确认 PN 强过滤，再并行使用中文双字词/英文分词 BM25 与本地特征哈希向量余弦，按 RRF 融合后做确定性重排，并用独立 `support_bps` 阈值过滤不支持片段。特征哈希明确标记为 `local_feature_hashing_not_learned_embedding`，是可复现本地向量基线，不冒充学习型 Embedding 或语义模型；正式 Provider 不可用的状态也不会被隐藏。服务从产品页创建时只接受 `product_id`，后端解析 PN、档案 SHA 和来源页作为受控证据；任意客户端产品字符串被拒绝。知识发布前检查来源 SHA、适用条件及常见个人信息格式；这不是答案正确率评测，也不代表完整隐私扫描。
 
-## TTS 与轻量数字人
+## 意图理解与产品消歧
 
-消息朗读通过 `POST /api/v1/messages/{message_id}/speech-renders` 请求。后端重新校验当前身份对消息所属服务的读取权，只接受 `ai/human/system` 的已落库公开文本；供应方临时 URL 会在服务端下载、验证为 WAV 并写入内容哈希缓存。浏览器通过 `GET /api/v1/speech-renders/{media_id}` 鉴权读取，不接触模型密钥或供应方 URL。
+`config/understanding_rules.json` 配置产品别名/型号变体/品类上下文、口语故障、
+意图短语、地区和渠道路由；`UNDERSTANDING_RULES_PATH` 可切换文件。加载器按路径和
+修改时间热更新，配置缺失、JSON/Schema 无效或键重复时失败关闭，不沿用旧版本。
+同名 `S1 Pro` 当前覆盖 T2080 扫地机器人、T8D04 吸奶器和 T6010 洗瓶机；
+候选分数是 `rank_score`，不是校准概率。
+
+每个拆分诉求生成稳定 `request_item_id` 和独立 `RouteDecision`。订单未命中不等于
+经销商订单；经销商授权不等于在保；地区缺失要求补充，地区未映射或经销商歧义转人工。
+内部路由只在工作人员 `staff.service_context` 投影，买家详情不返回。
+
+运行模块 3 工程回归：
+
+```bash
+.venv/bin/python scripts/evaluate_module3.py
+```
+
+当前夹具验证规则回归，不是生产金标。真实 95%/98%/<1% 指标必须在独立双人标注并仲裁的
+冻结测试集上重新计算。
+
+## ASR、TTS 与轻量数字人
+
+消息朗读通过 `POST /api/v1/messages/{message_id}/speech-renders?segment={index}` 请求。后端重新校验当前身份对消息所属服务的读取权，只接受 `ai/human/system` 的已落库公开文本，并按配置确定性分句；客户端不能提交任意朗读正文。供应方临时 URL 会在服务端下载、验证为 WAV 并写入内容哈希缓存。浏览器通过 `GET /api/v1/speech-renders/{media_id}` 鉴权读取，不接触模型密钥或供应方 URL。
 
 ```dotenv
 TTS_ENABLED=true
-TTS_API_URL=https://ai-router-cn-pub.anker-in.com/openai_passthrough/services/audio/tts/SpeechSynthesizer
+TTS_PROVIDER=dashscope
+TTS_API_URL=https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer
 TTS_API_KEY=
-TTS_MODEL=hackathon/v_model/qwen-audio-3.0-tts-flash
-TTS_PROVIDER=dashscope_audio
-TTS_VOICE=longanhuan_v3.6
+TTS_MODEL=qwen-audio-3.0-tts-flash
+TTS_VOICE=qwen-audio-3.0-tts-flash-xiaoxu-REPLACE_ME
+TTS_RATE=0.92
+TTS_PITCH=1.0
+TTS_VOLUME=75
+TTS_INSTRUCTION=
 TTS_CACHE_DIR=var/speech
+TTS_SEGMENT_CHARACTERS=90
+TTS_ENROLLMENT_API_URL=https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization
 ```
 
-`TTS_API_KEY` 为空时复用服务端 `LLM_API_KEY`。`capabilities.speech=true` 只表示配置完整，不代表供应方实时健康；上游失败返回可判别的 `SPEECH_PROVIDER_UNAVAILABLE`，前端明确切换到浏览器朗读。播放器支持暂停、继续、停止和路由切换清理；视频状态数字人覆盖待机、倾听、思考、说话、安抚、完成及固定欢迎语。固定欢迎语使用同源音轨实现素材级唇形同步，任意回复仅切换通用说话循环，不宣称音素级同步。ASR、视频理解和按消息动态生成数字人短片仍未实现。
+`TTS_PROVIDER=dashscope` 为推荐的百炼直连模式，必须提供独立 `TTS_API_KEY`，不会复用
+`LLM_API_KEY`。如业务空间已启用专属域名，应将合成和复刻地址一起替换为同一地域的
+`{WorkspaceId}.cn-beijing.maas.aliyuncs.com`。复刻音色的 `target_model` 必须与
+`TTS_MODEL` 完全相同。
+
+先将 `frontend/public/digital-human/xiaoxu-welcome.mp3` 放到临时、受控的公网 HTTPS
+地址，再执行一次性复刻命令：
+
+```bash
+cd backend
+export TTS_API_KEY='replace-with-dashscope-key'
+.venv/bin/python scripts/enroll_tts_voice.py \
+  --sample-url 'https://your-controlled-host/xiaoxu-welcome.mp3' \
+  --target-model qwen-audio-3.0-tts-flash \
+  --prefix xiaoxu
+unset TTS_API_KEY
+```
+
+命令成功时标准输出只有 `voice_id`；将它写入 `TTS_VOICE` 后重启后端。样本需为
+3–30 秒、低噪声且已获得声音使用授权，临时公网文件在复刻完成后应删除。旧内部网关仍兼容：
+把 `TTS_PROVIDER` 设为网关要求的 `dashscope_audio`，并恢复对应网关 URL 和带
+`hackathon/v_model/` 前缀的模型名；只有该兼容模式允许 `TTS_API_KEY` 为空时复用
+`LLM_API_KEY`。
+
+语音转写通过 `POST /api/v1/transcriptions` 请求，只接收不超过 10 MiB 的
+WebM/WAV/MP4/OGG/MPEG 音频。接口只返回草稿，不直接创建消息。普通模式由用户确认后
+调用原消息接口；只有用户显式开启的连续语音模式才由前端在 1.2 秒停说后自动提交。
+
+```dotenv
+ASR_ENABLED=true
+ASR_API_URL=https://ai-router-cn-pub.anker-in.com/openai_passthrough/services/aigc/multimodal-generation/generate
+ASR_API_KEY=
+ASR_MODEL=hackathon/v_model/qwen-audio-3.0-asr-flash
+ASR_PROVIDER=dashscope_audio
+```
+
+`ASR_API_KEY` 为空时仍可复用服务端 `LLM_API_KEY`。`capabilities.asr/speech=true`
+只表示配置完整，不代表供应方实时健康。TTS 失败返回可判别的
+`SPEECH_PROVIDER_UNAVAILABLE`；自动播报不会切换成不同的浏览器音色，只保留文字并提示，
+用户手动点击朗读时才允许明确切换到本机朗读。播放器支持自动播报新公开回复、持久关闭、
+暂停、继续、停止和路由切换清理。公开回复首句就绪即播放并预取下一句，响应中的规范分句
+驱动数字人字幕和消息当前句高亮；回答结束后连续语音重新倾听。视频状态数字人覆盖待机、
+倾听、思考、说话、安抚、完成及固定欢迎语。固定欢迎语使用同源音轨实现素材级唇形同步，
+任意回复仅切换通用说话循环；当前不宣称 token 流式或音素级同步。
 
 ## 真实流程与边界
 
@@ -85,11 +157,11 @@ TTS_CACHE_DIR=var/speech
 
 新增 `/api/v1/services/{ref}/materials|step-feedback|order-grants|revoke-order-access|verify-purchase|confirmation-challenge|confirm-case|cancel-run|retry-run|resume-ai|case-review`，以及工作人员显式调用的 `/cases/{case_id}/submit|sync`；旧 `/api` 同等鉴权兼容。只给订单号不授予查询权；工作人员持接管租约、核验本服务凭证后签发一小时 grant。渠道授权与保修分别判定，未知值转人工。
 
-补发需未送达且用户确认未收到；换货需有效发布 SOP 耗尽仍故障、在保和材料完整。退款政策缺失时仅登记诉求待人工审核。方案保存不可变 SHA、脱敏地址/材料快照；买家点击确认时签发一次性令牌，只存摘要、不进入持久动作卡/SSE。确认校验版本、时效、资格和权益去重，在同一事务创建 `LOCAL-CASE-*`、操作账本及人工队列。重复请求不重复登记；停止 AI 不撤回已登记业务。
+补发需未送达且用户确认未收到；换货需有效发布 SOP 耗尽仍故障、在保和材料完整。退款政策缺失只登记待人工审核。方案保存不可变 SHA 和脱敏快照，一次性确认只存令牌摘要。确认重验版本、时效、资格和权益，在同一事务按模式创建 `SANDBOX-CASE-*` 或人工 `LOCAL-CASE-*`、操作与队列。重复请求不重复登记；停止 AI 不撤回已登记业务。
 
-人工接管即停 AI，租约过期回人工队列；领取业务任务不自动取得回复权。工作人员可领取、补材料、拒绝、释放，并在配置外部 Adapter 后显式提交或同步业务单。首次建单不能直接标记完成；只有供应方返回 `provider_event_id + verified_at` 的完成事件才可完成任务。未配置供应方时保持 assisted，不标为生产受理或完成。全部任务、业务单、未知操作和交接闭合后才能关闭与评价。运行库真实重点 SOP 须在 `/operations` 创建草稿，再由另一名工作人员审核；旧的未审核 SOP 会由迁移退回草稿，工程测试 SOP 不自动导入业务库。
+人工接管即停 AI，租约过期回人工队列；领取业务任务不自动取得回复权。默认 `CASE_INTEGRATION_MODE=sandbox`，工作人员可领取赛事业务单并显式推进 `accepted -> in_progress -> completed/rejected`；完成事件持久化 `provider_event_id + verified_at + sandbox_manifest_version`。配置外部 Adapter 后仍通过提交/同步接口核验供应方事件；`assisted` 只登记人工办理。赛事沙箱不标为生产受理或生产履约。运行库生产 SOP 仍须在 `/operations` 创建草稿并由另一名工作人员审核；`competition_sops.json` 只能通过两个不同工作人员身份显式 seed，且范围固定为赛事沙箱。
 
-当前 `/api/v1` 提供 RFC 9457 Problem 和版本化 SSE `changed` 信封；详情仍全量消息，事件驱动快照重取。`make contracts` 生成 OpenAPI、Schema、Python/TS 类型，`make check` 检查漂移。完整 `/sessions`、角色映射、逐事件兼容、独立审批/加密地址、OIDC/队列权限、向量检索/重排、媒体、多端与数据生命周期仍待完成。
+当前 `/api/v1` 提供 RFC 9457 Problem 和版本化 SSE `changed` 信封；详情全量消息、事件驱动快照重取。`make contracts` 生成合同，`make check` 检查漂移。本地特征哈希混合检索/RRF/确定性重排、普通/连续语音与视频抽帧已接入；学习型检索 Provider、媒体实网/精确口型，以及完整 `/sessions`、事件兼容、审批/加密地址、OIDC/队列权限、多端与生命周期待完成。当前差距见[文档基线](../docs/验证与运行/当前实现与验证基线.md)。
 
 ## 工具、门控与外部 Adapter
 
@@ -125,9 +197,9 @@ make test
 
 `TEST_DATABASE_URL` 与 `E2E_DATABASE_URL` 可分别覆盖连接，数据库名必须以 `_test` / `_e2e` 结尾。测试会清空对应测试数据库，绝不能指向业务库。应用库不自动写入测试账号或服务。
 
-后端测试覆盖对象隔离、CSRF、幂等、接管/取消/租约、真实进程重启、事件续传，以及同名产品、多轮上下文、SOP 反馈、规则边界、失效确认、来源变化、并发登记、退款人工和生成合同消费。可靠性专项还覆盖节点异常终态、安全恢复、ToolRun 重试/幂等、外部业务单完成证据、风险 Gate、规则包/SOP 双人审核和审计链防篡改。模型及外部 Provider 协议用本机 HTTP 服务器验证；未使用云端或供应方凭据，不计作真实质量与生产接入验收。
+后端测试覆盖对象隔离、CSRF、幂等、接管/取消/租约、真实进程重启、事件续传，以及三类同名产品、规则热更新、口语故障、多需求拆分、渠道/地区路由、多轮上下文、SOP 反馈、规则边界、失效确认、来源变化、并发登记、退款人工和生成合同消费。可靠性专项还覆盖节点异常终态、安全恢复、ToolRun 重试/幂等、外部业务单完成证据、风险 Gate、规则包/SOP 双人审核和审计链防篡改。模型及外部 Provider 协议用本机 HTTP 服务器验证；未使用云端或供应方凭据，不计作真实质量与生产接入验收。
 
-分项评测执行 `make evaluate-agent`，从私有 63 条工单生成分组清单、标注模板、规则基线预测与报告，产物位于根目录 `var/evaluation/`，已设为 Git 忽略。分组关联订单、附件和重复文本；当前划分为 39 条开发、10 条校准、14 条测试。没有双人复核和仲裁细标签时，金标分母为 0、准确率为 `null`；模型模式无配置时明确 `blocked`。基线可运行不等于质量达标，NSS 不可计算。完整目标及本次验证记录见[验收手册第 20 节](../docs/验证与运行/验收场景与运行手册.md#20-当前可执行范围)。
+分项评测执行 `make evaluate-agent`，从私有 63 条工单生成分组清单、字段级双人标注模板、规则基线预测与报告，产物位于根目录 `var/evaluation/`，已设为 Git 忽略。模型模式支持 `--ticket-id` 做受控文本/视觉冒烟，图片会方向纠正、降采样并压缩；视觉区域和 RAG Runner 已连接。当前文本 `ticket-r12` 与视觉 `ticket-r31` 冒烟均返回 `ProviderError`。每个正式字段仍必须至少两名不同标注者且已仲裁；无合格金标时指标保持 `null/blocked`。C01-C10 工程矩阵执行 `make evaluate-competition-demo`，结果只证明冻结工程行为，不是生产准确率。完整证据见[比赛决胜闭环验收报告](../docs/验证与运行/比赛决胜闭环验收报告-2026-10-15.md)。
 
 ## 容器运行
 

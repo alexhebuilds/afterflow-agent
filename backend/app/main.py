@@ -20,6 +20,9 @@ settings = get_settings()
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    if not settings.worker_enabled:
+        yield
+        return
     # Synchronous SQLAlchemy must never block the HTTP event loop while awaiting a row lock.
     loop = asyncio.new_event_loop()
     task = loop.create_task(worker())

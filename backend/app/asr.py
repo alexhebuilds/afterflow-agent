@@ -81,12 +81,13 @@ def transcribe(audio_bytes: bytes, mime_type: str) -> dict:
             "ASR_AUDIO_INVALID",
             f"录音文件过大或无效，单次录音最多支持 {MAX_AUDIO_BYTES // (1024 * 1024)} MB",
         )
-    if mime_type not in ALLOWED_FORMATS:
+    normalized_mime = mime_type.split(";", 1)[0].strip().lower()
+    if normalized_mime not in ALLOWED_FORMATS:
         raise TranscriptionError(
             "ASR_FORMAT_UNSUPPORTED",
             f"不支持的音频格式：{mime_type}",
         )
-    text = _provider_transcribe(audio_bytes, mime_type)
+    text = _provider_transcribe(audio_bytes, normalized_mime)
     draft_id = uuid4().hex
     return {
         "draft_id": draft_id,

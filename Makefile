@@ -4,7 +4,8 @@ VENV := backend/.venv
 .PHONY: setup migrate ingest prepare-competition-data import-competition-data \
 	backend frontend test test-ui check \
 	refresh-eufy-data refresh-eufy-full-data postprocess-eufy-full-data \
-	refresh-eufy-product-images validate-eufy-full-data test-eufy-data
+	refresh-eufy-product-images validate-eufy-full-data test-eufy-data \
+	evaluate-competition-demo
 
 setup:
 	$(PYTHON) -m venv $(VENV)
@@ -49,6 +50,9 @@ contracts:
 
 evaluate-agent:
 	cd backend && .venv/bin/python scripts/evaluate_agent.py --mode baseline
+
+evaluate-competition-demo:
+	cd backend && .venv/bin/python scripts/evaluate_competition_demo.py --mode run
 
 refresh-eufy-data:
 	$(PYTHON) scripts/scrape_eufy_service.py

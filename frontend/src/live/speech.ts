@@ -12,6 +12,13 @@ interface SpeechRender {
   source: 'api_tts'
   format: 'wav'
   cached: boolean
+  text: string
+  segment_index: number
+  segment_count: number
+}
+
+interface SpeechOptions {
+  allowBrowserFallback?: boolean
 }
 
 export const useSpeech = defineStore('speech', () => {
@@ -19,6 +26,8 @@ export const useSpeech = defineStore('speech', () => {
   const source = ref<SpeechSource>()
   const activeId = ref('')
   const activeText = ref('')
+  const segmentIndex = ref(0)
+  const segmentCount = ref(0)
   const error = ref('')
   const energy = ref(0)
   const energyAvailable = ref(false)
@@ -45,7 +54,7 @@ export const useSpeech = defineStore('speech', () => {
     audioContext = undefined
   }
 
-  function clearRuntime() {
+  function clearAudio() {
     if (audio) {
       audio.onplaying = null
       audio.onpause = null
@@ -56,6 +65,11 @@ export const useSpeech = defineStore('speech', () => {
       audio.load()
       audio = undefined
     }
+    clearAnalyser()
+  }
+
+  function clearRuntime() {
+    clearAudio()
     if (utterance) {
       utterance.onstart = null
       utterance.onpause = null
@@ -65,7 +79,6 @@ export const useSpeech = defineStore('speech', () => {
     }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel()
     utterance = undefined
-    clearAnalyser()
   }
 
   function finish(current: number) {
@@ -75,6 +88,8 @@ export const useSpeech = defineStore('speech', () => {
     source.value = undefined
     activeId.value = ''
     activeText.value = ''
+    segmentIndex.value = 0
+    segmentCount.value = 0
     error.value = ''
   }
 
@@ -104,8 +119,41 @@ export const useSpeech = defineStore('speech', () => {
     }
   }
 
-  async function playApi(url: string, messageId: string, text: string, current: number) {
-    const element = new Audio(url)
+  function failCloud(current: number, message: string) {
+    if (current !== generation) return
+    clearRuntime()
+    source.value = 'api_tts'
+    error.value = message
+    status.value = 'error'
+    usePortal().notify(message)
+  }
+
+  async function requestRender(messageId: string, index: number) {
+    return api<SpeechRender>(
+      `/messages/${messageId}/speech-renders?segment=${index}`,
+      'POST',
+    )
+  }
+
+  async function playApi(
+    render: SpeechRender,
+    messageId: string,
+    fullText: string,
+    current: number,
+    allowBrowserFallback: boolean,
+  ) {
+    if (current !== generation) return
+    clearAudio()
+    activeText.value = render.text
+    segmentIndex.value = render.segment_index
+    segmentCount.value = render.segment_count
+    status.value = 'preparing'
+    const nextRender = render.segment_index + 1 < render.segment_count
+      ? requestRender(messageId, render.segment_index + 1)
+          .then(value => ({ value }))
+          .catch(caught => ({ caught }))
+      : undefined
+    const element = new Audio(render.url)
     element.preload = 'auto'
     audio = element
     source.value = 'api_tts'
@@ -117,21 +165,46 @@ export const useSpeech = defineStore('speech', () => {
         status.value = 'paused'
       }
     }
-    element.onended = () => finish(current)
-    element.onerror = () => {
+    element.onended = () => {
+      if (current !== generation) return
+      clearAudio()
+      if (!nextRender) {
+        finish(current)
+        return
+      }
+      status.value = 'preparing'
+      void nextRender.then(result => {
+        if (current !== generation) return
+        if ('caught' in result) {
+          failCloud(current, '小序后续语音暂时无法播放，已保留完整文字内容')
+          return
+        }
+        void playApi(result.value, messageId, fullText, current, allowBrowserFallback)
+      })
+    }
+    const handlePlaybackError = () => {
       if (current !== generation) return
       clearRuntime()
-      usePortal().notify('云端音频无法播放，已切换为本机朗读')
+      if (!allowBrowserFallback || render.segment_index > 0) {
+        failCloud(current, '小序语音暂时无法播放，已保留文字内容')
+        return
+      }
+      usePortal().notify('小序语音无法播放，已切换为本机朗读')
       try {
-        playBrowser(text, messageId, current)
+        playBrowser(fullText, messageId, current)
       } catch (caught) {
         error.value = (caught as Error).message
         status.value = 'error'
         usePortal().notify(error.value)
       }
     }
+    element.onerror = handlePlaybackError
     connectAnalyser(element, current)
-    await element.play()
+    try {
+      await element.play()
+    } catch {
+      handlePlaybackError()
+    }
   }
 
   function playBrowser(text: string, id: string, current: number) {
@@ -141,6 +214,8 @@ export const useSpeech = defineStore('speech', () => {
     source.value = 'browser'
     activeId.value = id
     activeText.value = text
+    segmentIndex.value = 0
+    segmentCount.value = 1
     status.value = 'preparing'
     energyAvailable.value = false
     const speech = new SpeechSynthesisUtterance(text)
@@ -165,30 +240,52 @@ export const useSpeech = defineStore('speech', () => {
     window.speechSynthesis.speak(speech)
   }
 
-  async function speakMessage(messageId: string, text: string, cloudAvailable: boolean) {
+  async function speakMessage(
+    messageId: string,
+    text: string,
+    cloudAvailable: boolean,
+    options: SpeechOptions = {},
+  ) {
     stop()
     const current = ++generation
+    const allowBrowserFallback = options.allowBrowserFallback ?? true
     activeId.value = messageId
-    activeText.value = text
+    activeText.value = ''
+    segmentIndex.value = 0
+    segmentCount.value = 0
     error.value = ''
     status.value = 'preparing'
     const portal = usePortal()
     if (cloudAvailable) {
       try {
-        const render = await api<SpeechRender>(`/messages/${messageId}/speech-renders`, 'POST')
+        const render = await requestRender(messageId, 0)
         if (current !== generation) return
-        await playApi(render.url, messageId, text, current)
+        await playApi(render, messageId, text, current, allowBrowserFallback)
         return
       } catch (caught) {
         if (current !== generation) return
         if (source.value === 'browser') return
+        if (error.value) return
         clearRuntime()
         const unavailable = caught instanceof ApiError && caught.status === 503
+        if (!allowBrowserFallback) {
+          failCloud(
+            current,
+            unavailable
+              ? '小序语音服务暂不可用，已保留文字内容'
+              : `小序语音未能播放，已保留文字内容：${(caught as Error).message}`,
+          )
+          return
+        }
         portal.notify(unavailable
           ? '云端语音供应方暂不可用，已切换为本机朗读'
           : `云端语音未能播放，已切换为本机朗读：${(caught as Error).message}`)
       }
     } else {
+      if (!allowBrowserFallback) {
+        failCloud(current, '小序语音尚未配置，已保留文字内容')
+        return
+      }
       portal.notify('当前未启用云端 TTS，正在使用本机朗读')
     }
     try {
@@ -246,6 +343,8 @@ export const useSpeech = defineStore('speech', () => {
     source.value = undefined
     activeId.value = ''
     activeText.value = ''
+    segmentIndex.value = 0
+    segmentCount.value = 0
     error.value = ''
   }
 
@@ -254,6 +353,8 @@ export const useSpeech = defineStore('speech', () => {
     source,
     activeId,
     activeText,
+    segmentIndex,
+    segmentCount,
     active,
     error,
     energy,

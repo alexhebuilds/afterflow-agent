@@ -4,6 +4,7 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
   ArrowRight,
   BookOpen,
+  Check,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
@@ -21,15 +22,18 @@ import {
 } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
+import { useSpeech } from './speech'
 import { api, usePortal } from './store'
 import { date, label, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const portal = usePortal()
+const speech = useSpeech()
 const voice = useVoice()
 const route = useRoute()
 const router = useRouter()
 const draft = ref('')
-const product = ref('eufy S1 Pro Robot Vacuum · T2080')
+const defaultProductId = 'a085g00000GjKGLAA3'
+const productId = ref(defaultProductId)
 const busy = ref(false)
 const loading = ref(true)
 const error = ref('')
@@ -72,8 +76,11 @@ const priorityService = computed(() =>
   portal.services.find(service => service.status === 'waiting_user')
   ?? portal.services.find(service => service.status !== 'closed')
   ?? latest.value)
-const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() =>
-  voice.isRecording ? 'listening' : busy.value ? 'thinking' : composerFocused.value ? 'listening' : 'idle')
+const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => {
+  if (voice.isRecording) return 'listening'
+  if (voice.isProcessing || busy.value) return 'thinking'
+  return composerFocused.value ? 'listening' : 'idle'
+})
 const traceSteps = computed(() => latest.value
   ? [
       { title: '已记录', detail: date(latest.value.created_at), state: 'done' },
@@ -98,6 +105,9 @@ async function load() {
   finally { loading.value = false }
 }
 onMounted(() => {
+  productId.value = typeof route.query.product_id === 'string'
+    ? route.query.product_id.slice(0, 160)
+    : defaultProductId
   if (typeof route.query.issue === 'string') draft.value = route.query.issue.slice(0, 8000)
   else draft.value = sessionStorage.getItem(draftKey)?.slice(0, 8000) ?? ''
   void load()
@@ -108,33 +118,65 @@ watch(draft, value => {
   else sessionStorage.removeItem(draftKey)
 })
 watch([filter, serviceQuery, serviceSort], () => { servicePage.value = 1 })
-async function create() {
-  if (busy.value || draft.value.trim().length < 2) return
+async function create(): Promise<boolean> {
+  if (busy.value || voice.isRecording || voice.isProcessing || draft.value.trim().length < 2) {
+    return false
+  }
+  const voiceDraft = voice.status === 'reviewing'
+  if (voiceDraft) voice.confirm()
   busy.value = true; error.value = ''
   try {
-    const service = await api<ServiceDetail>('/services', 'POST', {
+    let service = await api<ServiceDetail>('/services', 'POST', {
       content: draft.value.trim(),
-      product: product.value,
+      product_id: productId.value,
+      defer_analysis: true,
     })
+    const attachmentRefs: string[] = []
     for (const file of pendingFiles.value) {
       const form = new FormData()
       form.set('file', file)
-      try { await api(`/services/${service.service_ref}/attachments`, 'POST', form) }
+      try {
+        const known = new Set(service.attachments.map(item => item.id))
+        service = await api<ServiceDetail>(
+          `/services/${service.service_ref}/attachments`,
+          'POST',
+          form,
+        )
+        const uploaded = service.attachments.find(item => !known.has(item.id))
+        if (uploaded) attachmentRefs.push(uploaded.id)
+      }
       catch (e) { portal.notify(`${file.name} 上传失败：${(e as Error).message}`) }
     }
+    service = await api<ServiceDetail>(
+      `/services/${service.service_ref}/start-analysis`,
+      'POST',
+      {
+        expected_version: service.version,
+        message_id: service.messages.find(item => item.role === 'buyer')!.id,
+        attachment_refs: attachmentRefs,
+        use_images: !!portal.capabilities?.vision && attachmentRefs.length > 0,
+      },
+    )
     draft.value = ''
     sessionStorage.removeItem(draftKey)
     pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
     pendingPreviewUrls.value = []
     pendingFiles.value = []
+    if (voiceDraft) voice.cancel()
     await router.push(`/support/services/${service.service_ref}`)
-  } catch (e) { error.value = (e as Error).message }
+    return true
+  } catch (e) {
+    error.value = (e as Error).message
+    if (voiceDraft) voice.submissionFailed()
+    return false
+  }
   finally { busy.value = false }
 }
 async function claim() {
   try { await portal.claim() } catch (e) { portal.notify((e as Error).message) }
 }
 function presetIssue(value: string) {
+  voice.cancel()
   draft.value = value
   const input = document.querySelector<HTMLTextAreaElement>('#new-question')
   input?.focus()
@@ -164,17 +206,18 @@ function removePending(index: number) {
   pendingFiles.value.splice(index, 1)
   pendingPreviewUrls.value.splice(index, 1)
 }
-async function handleVoiceSubmit() {
-  if (!voice.draftText.trim()) { voice.cancel(); return }
-  draft.value = voice.draftText
-  voice.confirm()
-  await create()
-  voice.cancel()
-}
 function toggleVoice() {
   if (voice.isRecording) { voice.stopRecording(); return }
-  voice.startRecording(handleVoiceSubmit)
+  if (voice.isProcessing) return
+  speech.stop()
+  void voice.startRecording()
 }
+watch(() => voice.status, status => {
+  if (status === 'reviewing' && voice.draftText.trim()) {
+    draft.value = voice.draftText.trim()
+    focusIssue()
+  }
+})
 onBeforeUnmount(() => voice.cancel())
 </script>
 
@@ -194,10 +237,6 @@ onBeforeUnmount(() => voice.cancel())
         <h1>让每一次售后求助，都有清晰的下一步。</h1>
         <p class="home-intro">描述你遇到的问题，迹序会陪你一步步确认产品、排查故障、核验订单与质保，并在需要时转接人工客服。</p>
         <form class="issue-composer" @submit.prevent="create">
-          <label class="sr-only" for="new-product">产品</label>
-          <select id="new-product" v-model="product" class="product-select-hidden" :disabled="portal.identity?.role === 'seller'">
-            <option value="eufy S1 Pro Robot Vacuum · T2080">eufy S1 Pro · T2080</option>
-          </select>
           <label class="sr-only" for="new-question">设备遇到了什么情况？</label>
           <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" minlength="2" required placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。" :disabled="portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
           <div v-if="pendingFiles.length" class="issue-previews" aria-label="待上传图片">
@@ -212,9 +251,9 @@ onBeforeUnmount(() => voice.cancel())
             <button
               type="button"
               class="issue-muted"
-              :class="{ active: voice.isRecording, transcribing: voice.status === 'transcribing' }"
-              :disabled="busy || portal.identity?.role === 'seller' || !portal.capabilities?.asr"
-              :title="voice.isRecording ? '点击停止（检测到' + voice.silenceRemaining + '秒静音将自动停止）' : '按住说话'"
+              :class="{ active: voice.isRecording, transcribing: voice.isProcessing, reviewing: voice.status === 'reviewing' }"
+              :disabled="busy || voice.isProcessing || portal.identity?.role === 'seller' || !portal.capabilities?.asr"
+              :title="voice.isRecording ? `点击停止；说话后静音 ${voice.silenceRemaining || 3} 秒会自动结束` : voice.status === 'reviewing' ? '重新录制' : '开始语音输入'"
               @click="toggleVoice"
             >
               <template v-if="voice.isRecording">
@@ -224,13 +263,21 @@ onBeforeUnmount(() => voice.cancel())
               <template v-else-if="voice.status === 'transcribing'">
                 <Mic :size="14" /> 转写中...
               </template>
+              <template v-else-if="voice.status === 'silence_detected'">
+                <Mic :size="14" /> 正在结束...
+              </template>
+              <template v-else-if="voice.status === 'reviewing'">
+                <Mic :size="14" /> 重新录制
+              </template>
               <template v-else>
                 <Mic :size="14" /> 语音输入
                 <small v-if="!portal.capabilities?.asr">（暂不可用）</small>
               </template>
             </button>
-            <button class="button primary" :disabled="busy || draft.trim().length < 2 || portal.identity?.role === 'seller'">{{ busy ? '正在保存…' : '开始处理' }}</button>
+            <button class="button primary" :disabled="busy || voice.isRecording || voice.isProcessing || draft.trim().length < 2 || portal.identity?.role === 'seller'">{{ busy || voice.status === 'submitting' ? '正在保存…' : '开始处理' }}</button>
           </div>
+          <p v-if="voice.status === 'reviewing'" class="voice-review" role="status"><Check :size="14" />转写已填入输入框，请确认或修改后再开始处理。<button type="button" class="icon-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="13" /></button></p>
+          <p v-else-if="voice.error" class="error" role="alert">{{ voice.error }}</p>
           <p v-if="error" class="error" role="alert">{{ error }}</p>
           <p v-if="portal.identity?.role === 'seller'" class="form-hint">你正在使用工作人员账号，请进入服务处理工作台。</p>
         </form>

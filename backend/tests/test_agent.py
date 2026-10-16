@@ -12,15 +12,18 @@ from sqlalchemy import func, select
 from test_api import act, create, identify, post, source
 
 from app.agent.domain import delivery_status, facts, sha, warranty_status
+from app.config import get_settings
 from app.db import (
     CaseOperation,
     CaseProposal,
     Delegation,
+    RunAttempt,
     SandboxOrder,
     SandboxOrderLine,
     Service,
     ServiceCase,
     SessionLocal,
+    Task,
     now,
 )
 from app.main import app
@@ -154,10 +157,20 @@ def confirm_body(client, service):
 
 
 def test_product_disambiguation_and_multi_intent_persistence(client):
-    identify(client)
+    identify(client, "buyer")
     service = process(client, create(client, "S1 Pro 坏了，查保修，我想退款"))
     assert service["action_card"]["field"] == "product"
     assert {t["kind"] for t in service["tasks"]} == {"troubleshoot", "policy", "after_sales"}
+    assert service["staff"] is None
+    staff = TestClient(app)
+    identify(staff, "seller")
+    staff_view = current(staff, service)
+    routes = staff_view["staff"]["service_context"]["routes"]
+    assert {route["intent"] for route in routes} == {
+        "troubleshoot",
+        "policy",
+        "after_sales",
+    }
     service = process(client, material(client, service, "product", "T8D04"))
     assert service["product"].endswith("T8D04")
     assert service["action_card"]["field"] == "order_ref"
@@ -165,6 +178,52 @@ def test_product_disambiguation_and_multi_intent_persistence(client):
     with SessionLocal() as db:
         s = db.scalar(select(Service))
         assert facts(db, s)["product"].value == {"value": "T8D04"}
+        assert all(
+            task.state["route_decision"]["request_item_id"]
+            == task.state["request_item_id"]
+            for task in db.scalars(select(Task).where(Task.origin == "agent"))
+        )
+
+
+def test_controlled_product_context_compiles_normalized_request(client):
+    identify(client)
+    response = post(
+        client,
+        "/api/services",
+        {
+            "content": "充不上电，指示灯一直闪烁",
+            "product_id": "a085g00000GjKGLAA3",
+        },
+    )
+    assert response.status_code == 201, response.text
+    service = process(client, response.json())
+    assert service["product"].endswith("T2080")
+    assert not service["action_card"] or service["action_card"].get("field") != "product"
+
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service))
+        normalized = stored.agent_state["normalized_request"]
+        assert normalized["schema_version"] == "normalized-request.v1"
+        assert normalized["product_context"]["product_id"] == "a085g00000GjKGLAA3"
+        assert normalized["product_context"]["pn"] == "T2080"
+        assert len(normalized["input_hash"]) == 64
+        assert normalized["facts"][0] == {
+            "field": "product",
+            "raw_value": "a085g00000GjKGLAA3",
+            "normalized_value": "T2080",
+            "status": "confirmed",
+            "evidence_refs": [
+                normalized["product_context"]["evidence_ref"],
+            ],
+        }
+        intent = next(item for item in normalized["intents"] if item["intent"] == "troubleshoot")
+        assert intent["score_kind"] in {"rank_score", "model_confidence"}
+        assert intent["evidence_refs"]
+        assert intent["dependencies"] == ["product", "symptom"]
+        assert intent["missing_fields"] == []
+        task = db.scalar(select(Task).where(Task.kind == "troubleshoot"))
+        assert task.state["request_item_id"]
+        assert task.state["normalized_request_hash"] == normalized["input_hash"]
 
 
 def test_greeting_and_multiturn_problem_context_are_preserved(client):
@@ -405,6 +464,27 @@ def test_cancel_retry_preserves_message_and_attempt_archive(client):
     archive = staff.get(
         f"/api/services/{service['service_ref']}/runs/{body['run_id']}/archive"
     ).json()
+    assert archive["replay_contract"] == {
+        "schema_version": "recorded-replay.v1",
+        "execution_allowed": False,
+        "source": "persisted_node_snapshots",
+        "snapshot_count": len(archive["nodes"]),
+    }
+    assert any(
+        node["state_ref"].get("snapshot_verified")
+        and node["state_ref"].get("normalized_request", {}).get("input_hash")
+        for node in archive["nodes"]
+    )
+    with SessionLocal() as db:
+        attempt = db.scalar(
+            select(RunAttempt)
+            .where(RunAttempt.run_id == body["run_id"])
+            .order_by(RunAttempt.version.desc())
+        )
+        assert attempt.checkpoint["schema_version"] == "graph-checkpoint.v1"
+        assert attempt.checkpoint["graph_state_sha256"] == sha(
+            attempt.checkpoint["graph_state"]
+        )
     manifest = archive["attempts"][0]
     expected_sha = manifest.pop("sha256")
     assert sha(manifest) == expected_sha
@@ -491,6 +571,15 @@ def test_replacement_requires_completed_current_published_sop(client, invalidate
     service, _staff, proof_id = authorized_service(client, "T2080 滤网故障申请换货")
     card = service["action_card"]
     assert card["kind"] == "step"
+    with SessionLocal() as db:
+        task = db.get(Task, card["task_id"])
+        hypothesis = task.state["diagnostic_hypotheses"][0]
+        assert hypothesis["status"] == "open"
+        assert hypothesis["score_kind"] == "rank_score"
+        assert hypothesis["calibration_version"] is None
+        assert hypothesis["supporting_evidence_refs"]
+        assert hypothesis["contradicting_evidence_refs"] == []
+        assert hypothesis["next_test_ids"] == [card["step_id"]]
     response = post(
         client,
         f"/api/services/{service['service_ref']}/step-feedback",
@@ -502,6 +591,12 @@ def test_replacement_requires_completed_current_published_sop(client, invalidate
         },
     )
     service = process(client, response.json())
+    with SessionLocal() as db:
+        task = db.get(Task, card["task_id"])
+        hypothesis = task.state["diagnostic_hypotheses"][0]
+        assert hypothesis["status"] == "needs_expert"
+        assert hypothesis["contradicting_evidence_refs"][0].startswith("command:")
+        assert hypothesis["next_test_ids"] == []
     for field, data in [
         ("address", "上海市 ***"),
         ("fault_evidence", proof_id),
@@ -524,6 +619,149 @@ def test_replacement_requires_completed_current_published_sop(client, invalidate
     if not invalidate:
         assert response.json()["cases"][0]["action_type"] == "replacement"
         assert response.json()["case_status"] == "recorded"
+
+
+def test_replacement_competition_sandbox_reaches_verified_completion(
+    client, monkeypatch
+):
+    monkeypatch.setattr(get_settings(), "case_integration_mode", "sandbox")
+    staff = TestClient(app)
+    identify(staff, "seller")
+    publish_fixture_sop(staff)
+    service, staff, proof_id = authorized_service(
+        client, "T2080 滤网故障仍未恢复，申请换货"
+    )
+    card = service["action_card"]
+    service = process(
+        client,
+        post(
+            client,
+            f"/api/services/{service['service_ref']}/step-feedback",
+            {
+                "expected_version": service["version"],
+                "task_id": card["task_id"],
+                "step_id": card["step_id"],
+                "result": "not_resolved",
+            },
+        ).json(),
+    )
+    for field, data in [
+        ("address", "上海市 ***"),
+        ("fault_evidence", proof_id),
+        ("sn", "fixture-sn"),
+    ]:
+        service = process(
+            client,
+            material(
+                client,
+                service,
+                field,
+                data,
+                redacted=field == "address",
+            ),
+        )
+    assert service["action_card"]["review"]["integration_mode"] == "sandbox"
+    registered = post(
+        client,
+        f"/api/services/{service['service_ref']}/confirm-case",
+        confirm_body(client, service),
+    ).json()
+    case = registered["cases"][0]
+    assert case["case_ref"].startswith("SANDBOX-CASE-")
+    assert case["status"] == "accepted"
+    assert registered["handoff"] is False
+    claimed = post(
+        staff,
+        f"/api/services/{service['service_ref']}/case-review",
+        {
+            "expected_version": registered["version"],
+            "case_id": case["id"],
+            "case_version": case["version"],
+            "action": "claim",
+            "note": "领取赛事沙箱换货单并核验已冻结材料",
+        },
+    ).json()
+    case = claimed["cases"][0]
+    assert case["status"] == "accepted"
+    started = post(
+        staff,
+        f"/api/services/{service['service_ref']}/cases/{case['id']}/sandbox-transition",
+        {
+            "expected_version": claimed["version"],
+            "case_id": case["id"],
+            "case_version": case["version"],
+            "transition": "start_fulfillment",
+            "note": "赛事沙箱已分配替换机并开始履约",
+        },
+    ).json()
+    assert started["case_status"] == "in_progress"
+    case = started["cases"][0]
+    completed = post(
+        staff,
+        f"/api/services/{service['service_ref']}/cases/{case['id']}/sandbox-transition",
+        {
+            "expected_version": started["version"],
+            "case_id": case["id"],
+            "case_version": case["version"],
+            "transition": "complete",
+            "note": "赛事沙箱已生成换货完成回执",
+        },
+    ).json()
+    assert completed["case_status"] == "completed"
+    assert completed["automation_outcome"] == "sandbox_fulfilled"
+    assert next(
+        task for task in completed["tasks"] if task["kind"] == "after_sales"
+    )["status"] == "completed"
+    with SessionLocal() as db:
+        operation = db.scalar(select(CaseOperation))
+        stored_case = db.scalar(select(ServiceCase))
+        assert operation.status == "completed"
+        assert [event["status"] for event in operation.confirmation["events"]] == [
+            "accepted",
+            "in_progress",
+            "completed",
+        ]
+        assert stored_case.result["provider_event_id"].startswith("sandbox-event-")
+        assert stored_case.result["verified_at"]
+
+
+def test_staff_verified_unauthorized_dealer_reaches_seller_referred(client):
+    identify(client)
+    service = process(client, create(client, "T2080 是经销商购买的，我要申请换货"))
+    service = upload_image(client, service)
+    staff = TestClient(app)
+    identify(staff, "seller")
+    service = act(staff, service, "takeover").json()
+    verified = post(
+        staff,
+        f"/api/services/{service['service_ref']}/verify-purchase",
+        {
+            "expected_version": service["version"],
+            "proof_id": service["attachments"][0]["id"],
+            "product": "T2080",
+            "country": "US",
+            "seller_name": "Unlisted Fixture Seller",
+            "purchase_date": "2026-01-01",
+            "dealer_authorization": "unauthorized",
+            "verification_note": "已由工作人员核对渠道凭证并确认不在授权范围",
+        },
+    ).json()
+    resumed = post(
+        staff,
+        f"/api/services/{service['service_ref']}/resume-ai",
+        {
+            "expected_version": verified["version"],
+            "run_id": verified["run"]["run_id"],
+            "expected_run_version": verified["run"]["run_version"],
+        },
+    ).json()
+    result = process(client, resumed)
+    assert result["automation_outcome"] == "seller_referred"
+    assert "原销售商" in result["next_action"]
+    assert result["case_status"] == "none"
+    assert next(
+        task for task in result["tasks"] if task["kind"] == "after_sales"
+    )["status"] == "rejected"
 
 
 def test_refund_missing_policy_only_records_manual_request(client):

@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import io
 import json
+import subprocess
 from datetime import timedelta
 from uuid import uuid4
 
@@ -9,11 +10,13 @@ from fastapi.testclient import TestClient
 from PIL import Image
 from sqlalchemy import select
 
+from app.agent.domain import facts
 from app.auth import hash_password
 from app.config import get_settings
 from app.db import Chunk, Document, Job, Service, SessionLocal, User, now
 from app.knowledge import tokens
 from app.main import app
+from app.media import ffmpeg_executable
 from app.model import run_one
 
 
@@ -289,7 +292,7 @@ def test_real_upload_content_validation_and_download_authorization(client):
     assert len(replay.json()["attachments"]) == 1
 
 
-def test_fault_video_upload_accepts_sniffed_mp4_and_rejects_fake_files(client):
+def test_fault_video_upload_accepts_decodable_mp4_and_rejects_fake_files(client, tmp_path):
     identify(client)
     service = create(client)
     path = f"/api/v1/services/{service['service_ref']}/attachments"
@@ -298,7 +301,26 @@ def test_fault_video_upload_accepts_sniffed_mp4_and_rejects_fake_files(client):
         files={"file": ("fake.mp4", b"not a video", "video/mp4")},
     )
     assert fake.status_code == 415
-    data = b"\x00\x00\x00\x18ftypisom\x00\x00\x02\x00isomiso2\x00\x00\x00\x08mdat"
+    video_path = tmp_path / "fault.mp4"
+    subprocess.run(
+        [
+            ffmpeg_executable(),
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=red:s=64x64:d=1",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            "-y",
+            str(video_path),
+        ],
+        check=True,
+    )
+    data = video_path.read_bytes()
     response = client.post(
         path,
         files={"file": ("fault.mp4", data, "video/mp4")},
@@ -413,6 +435,35 @@ def test_product_catalog_detail_and_verified_local_image(client, tmp_path, monke
     no_image = client.get("/api/products/T0000").json()
     assert no_image["image_url"] is None
     assert client.get("/api/products/T0000/image").status_code == 404
+
+    identify(client)
+    created = post(
+        client,
+        "/api/services",
+        {
+            "content": "This camera does not work",
+            "product_id": "official-product-id",
+        },
+    )
+    assert created.status_code == 201, created.text
+    assert created.json()["product"] == "Official Test Camera · T9999"
+    with SessionLocal() as db:
+        service = db.scalar(select(Service))
+        context = service.agent_state["product_context"]
+        assert context["product_id"] == "official-product-id"
+        assert context["pn"] == "T9999"
+        assert len(context["profile_version"]) == 64
+        product_fact = facts(db, service)["product"]
+        assert product_fact.value == {"value": "T9999"}
+        assert product_fact.sources[-1]["kind"] == "controlled_catalog"
+        assert product_fact.confidence_bps == 10000
+
+    arbitrary = post(
+        client,
+        "/api/services",
+        {"content": "arbitrary product", "product": "client supplied product"},
+    )
+    assert arbitrary.status_code == 422
 
 
 def test_knowledge_gates_real_metrics_and_rollback(client):

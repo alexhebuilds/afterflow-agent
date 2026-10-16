@@ -11,10 +11,16 @@ from sqlalchemy import func, select, text
 
 from app.agent.audit import append_decision_event
 from app.agent.domain import evaluate, find_sops, grant_for, lookup_order, sha
-from app.agent.schemas import ExternalCaseResult, KnowledgeResult, OrderResult, RuleDecision
+from app.agent.schemas import (
+    DiagnosticHypothesis,
+    ExternalCaseResult,
+    KnowledgeResult,
+    OrderResult,
+    RuleDecision,
+)
 from app.config import get_settings
 from app.db import Service, ServiceCase, SessionLocal, Task, ToolRun, now
-from app.knowledge import retrieve
+from app.knowledge import retrieve_with_diagnostics
 
 
 class ToolExecutionError(RuntimeError):
@@ -67,6 +73,49 @@ def _circuit_open(tool_id: str) -> bool:
             )
         )
     return (failures or 0) >= settings.tool_circuit_failure_threshold
+
+
+def build_diagnostic_hypotheses(product: str, query: str, sources: list[dict], sops) -> list:
+    source_refs = list(dict.fromkeys(source["id"] for source in sources if source.get("id")))
+    hypotheses = []
+    for index, sop in enumerate(sops[:8]):
+        supporting_refs = list(dict.fromkeys([*sop.source_ids, *source_refs]))[:20]
+        first_step = sop.steps[0] if sop.steps else {}
+        conditions = [
+            f"{condition['field']} {condition['operator']} {condition.get('value')}"
+            for condition in first_step.get("preconditions", [])
+        ]
+        conditions.append("当前步骤结果尚未验证")
+        hypotheses.append(
+            DiagnosticHypothesis(
+                hypothesis_id=f"hyp-{sha([product, query, sop.id, sop.version])[:24]}",
+                title=f"按《{sop.title}》验证当前症状路径",
+                product=product,
+                symptom_summary=query[:1000],
+                sop_refs=[sop.id],
+                status="open",
+                supporting_evidence_refs=supporting_refs,
+                unverified_conditions=list(dict.fromkeys(conditions))[:20],
+                rank_score=max(1000, 9000 - index * 750),
+                score_kind="rank_score",
+                next_test_ids=[f"{sop.id}:{sop.version}:0"] if sop.steps else [],
+            )
+        )
+    if not hypotheses and source_refs:
+        hypotheses.append(
+            DiagnosticHypothesis(
+                hypothesis_id=f"hyp-{sha([product, query, source_refs])[:24]}",
+                title="检索资料与当前症状的适用性待验证",
+                product=product,
+                symptom_summary=query[:1000],
+                status="open",
+                supporting_evidence_refs=source_refs[:20],
+                unverified_conditions=["缺少已发布且适用的可执行 SOP"],
+                rank_score=4000,
+                score_kind="rank_score",
+            )
+        )
+    return hypotheses
 
 
 async def _external_order(binding) -> OrderResult:
@@ -146,19 +195,39 @@ async def _execute(binding, tool_id: str):
         if tool_id != "retrieve_knowledge":
             raise ToolExecutionError("TOOL_ROLE_MISMATCH")
         with SessionLocal() as db:
-            sources = retrieve(db, binding.task_input.query, product=binding.task_input.product)
+            retrieval = retrieve_with_diagnostics(
+                db,
+                binding.task_input.query,
+                product=binding.task_input.product,
+            )
+            sources = retrieval["sources"]
             sops = find_sops(
                 db,
                 binding.task_input.product,
                 binding.task_input.query,
                 db.get(Service, binding.session_id),
             )
+            task = db.get(Task, binding.service_task_id)
             return KnowledgeResult(
-                status="supported" if sources else "no_answer",
+                status="supported" if sources or sops else "no_answer",
                 product=binding.task_input.product,
                 sources=sources,
                 sop_id=sops[0].id if sops else None,
                 source_ids=[source["id"] for source in sources],
+                hypotheses=build_diagnostic_hypotheses(
+                    binding.task_input.product,
+                    binding.task_input.query,
+                    sources,
+                    sops,
+                )
+                if task and task.kind == "troubleshoot"
+                else [],
+                retrieval_mode=retrieval["retrieval_mode"],
+                vector_kind=retrieval["vector_kind"],
+                index_version=retrieval["index_version"],
+                support_threshold_bps=retrieval["support_threshold_bps"],
+                candidate_count=retrieval["candidate_count"],
+                rejected_unsupported=retrieval["rejected_unsupported"],
             )
     if role == "rule":
         if tool_id not in {

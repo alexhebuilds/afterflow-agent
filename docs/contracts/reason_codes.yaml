@@ -61,6 +61,9 @@ codes:
 - code: EXPERT_FAILED
   audience: staff
   deprecated: false
+- code: EXPLICIT_PRODUCT_NUMBER
+  audience: staff
+  deprecated: false
 - code: EXTERNAL_CASE_NOT_SUBMITTED
   audience: staff
   deprecated: false
@@ -68,6 +71,9 @@ codes:
   audience: staff
   deprecated: false
 - code: INTEGRATION_NOT_CONFIGURED
+  audience: staff
+  deprecated: false
+- code: INTENT_ROUTE_SELECTED
   audience: staff
   deprecated: false
 - code: INVALID_INPUT
@@ -80,6 +86,9 @@ codes:
   audience: staff
   deprecated: false
 - code: LOGISTICS_UNKNOWN
+  audience: staff
+  deprecated: false
+- code: MANIFEST_IDENTIFICATION_ONLY
   audience: staff
   deprecated: false
 - code: MISSING_
@@ -112,10 +121,28 @@ codes:
 - code: ORDER_TRANSPORT_ERROR
   audience: staff
   deprecated: false
+- code: PART_MANIFEST_UNAVAILABLE
+  audience: staff
+  deprecated: false
+- code: PART_NOT_IN_MANIFEST
+  audience: staff
+  deprecated: false
+- code: PRODUCT_CANDIDATES_AMBIGUOUS
+  audience: staff
+  deprecated: false
+- code: PRODUCT_NOT_MENTIONED
+  audience: staff
+  deprecated: false
 - code: PRODUCT_ORDER_CONFLICT
   audience: staff
   deprecated: false
+- code: PRODUCT_PART_MANIFEST_NOT_FOUND
+  audience: staff
+  deprecated: false
 - code: PRODUCT_REQUIRED
+  audience: staff
+  deprecated: false
+- code: PRODUCT_SCORE_AND_MARGIN_PASSED
   audience: staff
   deprecated: false
 - code: PROVIDER_OR_SCHEMA_ERROR
@@ -131,6 +158,15 @@ codes:
   audience: staff
   deprecated: false
 - code: REFUND_POLICY_MISSING
+  audience: staff
+  deprecated: false
+- code: REGION_POLICY_UNMAPPED
+  audience: staff
+  deprecated: false
+- code: REGION_REQUIRED
+  audience: staff
+  deprecated: false
+- code: REQUIRED_VIEWS_OR_COVERAGE_INCOMPLETE
   audience: staff
   deprecated: false
 - code: SAFETY_HUMAN_REQUIRED
@@ -157,6 +193,9 @@ codes:
 - code: TOOL_ROLE_MISMATCH
   audience: staff
   deprecated: false
+- code: UNAUTHORIZED_DEALER_REFERRED
+  audience: staff
+  deprecated: false
 - code: UNCONFIRMED_
   audience: staff
   deprecated: false
@@ -179,6 +218,9 @@ codes:
   audience: staff
   deprecated: false
 - code: WARRANTY_UNKNOWN
+  audience: staff
+  deprecated: false
+- code: '[\W_]+'
   audience: staff
   deprecated: false
 - code: ^[A-Z][A-Z0-9_]*$

@@ -1,5 +1,7 @@
 """Harness leases, shared counters, durable node history and attempt manifests."""
 
+import json
+
 from sqlalchemy import func, select
 
 from app.agent.audit import append_decision_event
@@ -13,6 +15,45 @@ class StaleRun(RuntimeError):
 
 class BudgetExceeded(RuntimeError):
     pass
+
+
+def checkpoint_snapshot(node, state, graph_state, input_version):
+    serialized_state = json.loads(json.dumps(state, ensure_ascii=False))
+    serialized_graph = (
+        json.loads(json.dumps(graph_state, ensure_ascii=False))
+        if graph_state is not None
+        else None
+    )
+    return {
+        "schema_version": "graph-checkpoint.v1",
+        "node": node,
+        "input_version": input_version,
+        "state": serialized_state,
+        "graph_state": serialized_graph,
+        "graph_state_sha256": sha(serialized_graph) if serialized_graph is not None else None,
+        "at": now().isoformat(),
+    }
+
+
+def hydrate_graph_state(attempt, service, job):
+    checkpoint = attempt.checkpoint or {}
+    graph_state = checkpoint.get("graph_state")
+    if (
+        checkpoint.get("schema_version") != "graph-checkpoint.v1"
+        or checkpoint.get("input_version") != service.evidence_version
+        or not isinstance(graph_state, dict)
+        or checkpoint.get("graph_state_sha256") != sha(graph_state)
+        or graph_state.get("session_id") != service.id
+        or graph_state.get("run_id") != job.id
+        or graph_state.get("source_message_id") != job.message_id
+    ):
+        return None
+    restored = json.loads(json.dumps(graph_state, ensure_ascii=False))
+    for field in ("attempt_id", "delegation_refs", "result_refs", "response"):
+        restored.pop(field, None)
+    restored["resume_from"] = "dispatch"
+    restored["stop"] = False
+    return restored
 
 
 class Runtime:
@@ -70,14 +111,20 @@ class Runtime:
                 ],
             }
 
-    def checkpoint(self, node, stage, state):
+    def checkpoint(self, node, stage, state, *, graph_state=None):
         self.consume("transition")
         with SessionLocal.begin() as db:
             service, job = self.lock(db)
             if not self.valid(db, job, service):
                 raise StaleRun()
             attempt = db.get(RunAttempt, self.attempt_id)
-            attempt.checkpoint = {"node": node, "state": state, "at": now().isoformat()}
+            snapshot = checkpoint_snapshot(
+                node,
+                state,
+                graph_state,
+                self.input_version,
+            )
+            attempt.checkpoint = snapshot
             sequence = (
                 db.scalar(
                     select(func.max(NodeExecution.sequence)).where(
@@ -92,8 +139,8 @@ class Runtime:
                 node=node,
                 stage=stage,
                 status="running",
-                state_ref=state,
-                state_sha256=sha(state),
+                state_ref=snapshot,
+                state_sha256=sha(snapshot),
             )
             db.add(execution)
             job.public_stage = stage
@@ -126,7 +173,7 @@ class Runtime:
                 attempt_id=self.attempt_id,
             )
 
-    def complete(self, node, state=None, *, recovery=None):
+    def complete(self, node, state=None, *, recovery=None, graph_state=None):
         state = state or {}
         with SessionLocal.begin() as db:
             service, job = self.lock(db)
@@ -142,12 +189,20 @@ class Runtime:
                 .order_by(NodeExecution.sequence.desc())
                 .limit(1)
             )
+            snapshot = checkpoint_snapshot(
+                node,
+                state,
+                graph_state,
+                self.input_version,
+            )
             if execution:
                 execution.status = "completed"
                 execution.finished_at = now()
-                execution.state_ref = state
-                execution.state_sha256 = sha(state)
+                execution.state_ref = snapshot
+                execution.state_sha256 = sha(snapshot)
             attempt = db.get(RunAttempt, self.attempt_id)
+            if graph_state is not None:
+                attempt.checkpoint = snapshot
             if recovery:
                 attempt.recovery = {
                     **recovery,
@@ -161,7 +216,7 @@ class Runtime:
                 {
                     "node_execution_id": execution.id if execution else None,
                     "node": node,
-                    "state_sha256": sha(state),
+                    "state_sha256": sha(snapshot),
                     "recovery": recovery or {},
                 },
                 run_id=job.id,
@@ -268,7 +323,8 @@ class Runtime:
             "counters": attempt.counters,
             "recovery": attempt.recovery,
             "graph_version": "bounded-agents.v2",
-            "state_schema": "agent-state.v2",
+            "state_schema": "graph-checkpoint.v1",
+            "checkpoint_sha256": sha(attempt.checkpoint) if attempt.checkpoint else None,
             "prompt_versions": ["understand.v1", "expert-plan.v1", "knowledge-select.v1"],
             "model": settings.llm_model or "unconfigured",
             "policy_version": POLICY,
@@ -293,7 +349,7 @@ class Runtime:
                     )
                 ]
             ),
-            "index": "product-filtered-lexical.v1",
+            "index": "product-filtered-local-hybrid.v1",
             "node_execution_count": db.scalar(
                 select(func.count())
                 .select_from(NodeExecution)

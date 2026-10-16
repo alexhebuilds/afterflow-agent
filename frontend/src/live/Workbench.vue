@@ -18,15 +18,17 @@ const handoffCount = computed(() => services.value.filter(s =>
   s.status !== 'closed' && ['queued', 'requested'].includes(s.handoff_status)).length)
 const ownedCount = computed(() => services.value.filter(s =>
   s.status !== 'closed' && s.handoff_status === 'active').length)
+const emotionLabel: Record<string, string> = {
+  dissatisfied: '不满',
+  enraged: '暴怒',
+  complaint_risk: '投诉风险',
+}
+const urgencyLabel: Record<string, string> = {
+  high: '紧急',
+  critical: '高危紧急',
+}
 const visible = computed(() => {
   const term = query.value.trim().toLocaleLowerCase()
-  const priority = (service: ServiceSummary) => {
-    if (['queued', 'requested'].includes(service.handoff_status)) return 0
-    if (service.status === 'waiting_user') return 1
-    if (service.status === 'waiting_external') return 2
-    if (service.status === 'closed') return 4
-    return 3
-  }
   return services.value.filter(service => {
     const matchesFilter = filter.value === 'all'
       || (filter.value === 'active' && ['queued', 'requested'].includes(service.handoff_status))
@@ -34,7 +36,8 @@ const visible = computed(() => {
     const haystack = `${service.title} ${service.product} ${service.service_ref}`.toLocaleLowerCase()
     return matchesFilter && (!term || haystack.includes(term))
   }).sort((left, right) => sort.value === 'priority'
-    ? priority(left) - priority(right) || Date.parse(left.updated_at) - Date.parse(right.updated_at)
+    ? (right.emotion?.queue_priority ?? 0) - (left.emotion?.queue_priority ?? 0)
+      || Date.parse(left.updated_at) - Date.parse(right.updated_at)
     : Date.parse(right.updated_at) - Date.parse(left.updated_at))
 })
 function elapsed(value: string) {
@@ -61,7 +64,7 @@ onBeforeUnmount(() => clearInterval(timer))
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-if="loading" class="empty">正在读取队列…</p>
       <div v-else-if="!visible.length" class="empty"><Inbox :size="28" /><p>当前没有待显示的服务</p></div>
-      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ elapsed(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.handoff_status !== 'none'" class="queue-handoff">{{ label(s.handoff_status) }}</span></button>
+      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ elapsed(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.emotion && s.emotion.level !== 'neutral'" class="badge emotion" :class="{ frustrated: s.emotion.level === 'dissatisfied', angry: s.emotion.level === 'enraged', at_risk: s.emotion.level === 'complaint_risk' }">{{ emotionLabel[s.emotion.level] }}</span><span v-if="s.emotion && urgencyLabel[s.emotion.urgency]" class="badge urgency">{{ urgencyLabel[s.emotion.urgency] }}</span><span v-if="s.handoff_status !== 'none'" class="queue-handoff">{{ label(s.handoff_status) }}</span></button>
     </aside>
     <div v-if="selected" class="mobile-service-back"><button class="text-link" @click="router.replace({ query: {} })"><ChevronLeft :size="15" />返回服务队列</button></div>
     <ServicePanel v-if="selected" :service-ref="selected" staff @changed="load" />

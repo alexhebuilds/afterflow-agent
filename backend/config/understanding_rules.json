@@ -1,0 +1,537 @@
+{
+  "schema_version": "understanding-rules.v1",
+  "version": "2026.10.15.1",
+  "thresholds": {
+    "product_candidate_bps": 6000,
+    "product_auto_resolve_bps": 8800,
+    "product_single_candidate_bps": 7200,
+    "product_min_margin_bps": 800,
+    "product_fuzzy_ratio": 0.84
+  },
+  "product_overrides": [
+    {
+      "product_number": "T2080",
+      "product_id": "a085g00000GjKGLAA3",
+      "product_name": "eufy S1 Pro",
+      "category": "RoboVac",
+      "aliases": [
+        "S1 Pro",
+        "S1Pro",
+        "eufy S1 Pro",
+        "扫地机器人 S1 Pro",
+        "扫地机 S1 Pro",
+        "RoboVac S1 Pro"
+      ],
+      "context_terms": [
+        "扫地机器人",
+        "扫地机",
+        "RoboVac",
+        "robot vacuum",
+        "基站",
+        "滚刷",
+        "尘盒"
+      ]
+    },
+    {
+      "product_number": "T8D04",
+      "product_id": "a08J1000000Y0BHIA0",
+      "product_name": "Wearable Breast Pump S1 Pro",
+      "category": "Wearable Breast Pump",
+      "aliases": [
+        "S1 Pro",
+        "S1Pro",
+        "吸奶器 S1 Pro",
+        "穿戴式吸奶器 S1 Pro",
+        "Breast Pump S1 Pro",
+        "Wearable Breast Pump S1 Pro"
+      ],
+      "context_terms": [
+        "吸奶器",
+        "穿戴式吸奶器",
+        "Breast Pump",
+        "pump",
+        "法兰",
+        "隔膜",
+        "泵体"
+      ]
+    },
+    {
+      "product_number": "T6010",
+      "product_id": "a08e2000008jEi9AAE",
+      "product_name": "eufy Bottle Washer S1 Pro",
+      "category": "Bottle Washer",
+      "aliases": [
+        "S1 Pro",
+        "S1Pro",
+        "洗瓶机 S1 Pro",
+        "Bottle Washer S1 Pro",
+        "eufy Bottle Washer S1 Pro"
+      ],
+      "context_terms": [
+        "洗瓶机",
+        "奶瓶清洗机",
+        "Bottle Washer",
+        "奶瓶",
+        "烘干"
+      ]
+    },
+    {
+      "product_number": "T2351",
+      "product_name": "eufy X10 Pro Omni",
+      "category": "RoboVac",
+      "aliases": [
+        "X10 Pro",
+        "X10 Pro Omni"
+      ],
+      "context_terms": [
+        "扫地机器人",
+        "扫地机",
+        "RoboVac"
+      ]
+    },
+    {
+      "product_number": "T2352",
+      "product_name": "eufy Omni E28",
+      "category": "RoboVac",
+      "aliases": [
+        "E28",
+        "Omni E28"
+      ],
+      "context_terms": [
+        "扫地机器人",
+        "扫地机",
+        "RoboVac"
+      ]
+    },
+    {
+      "product_number": "T2353",
+      "product_name": "eufy Omni E25",
+      "category": "RoboVac",
+      "aliases": [
+        "E25",
+        "Omni E25"
+      ],
+      "context_terms": [
+        "扫地机器人",
+        "扫地机",
+        "RoboVac"
+      ]
+    },
+    {
+      "product_number": "T2280",
+      "product_name": "eufy Omni C20",
+      "category": "RoboVac",
+      "aliases": [
+        "C20",
+        "Omni C20"
+      ],
+      "context_terms": [
+        "扫地机器人",
+        "扫地机",
+        "RoboVac"
+      ]
+    }
+  ],
+  "fault_types": [
+    {
+      "fault_type": "power.no_power",
+      "label": "无法开机",
+      "aliases": [
+        "无法开机",
+        "开不了机",
+        "不能开机",
+        "没反应",
+        "won't turn on",
+        "does not power on"
+      ]
+    },
+    {
+      "fault_type": "power.charging_failure",
+      "label": "充电失败",
+      "aliases": [
+        "充不上电",
+        "不充电",
+        "无法充电",
+        "充不进去",
+        "won't charge",
+        "not charging"
+      ]
+    },
+    {
+      "fault_type": "navigation.return_to_base_failure",
+      "label": "回充失败",
+      "aliases": [
+        "回充失败",
+        "回不了基站",
+        "找不到基站",
+        "回不到充电座",
+        "cannot return to base"
+      ]
+    },
+    {
+      "fault_type": "cleaning.suction_reduced",
+      "label": "吸力下降",
+      "aliases": [
+        "吸力变小",
+        "吸力下降",
+        "吸不干净",
+        "吸力不足",
+        "weak suction"
+      ]
+    },
+    {
+      "fault_type": "fluid.water_leak",
+      "label": "漏水",
+      "aliases": [
+        "漏水",
+        "渗水",
+        "水漏出来",
+        "water leak",
+        "leaking water"
+      ]
+    },
+    {
+      "fault_type": "acoustic.abnormal_noise",
+      "label": "异常噪声",
+      "aliases": [
+        "异响",
+        "怪声",
+        "声音很大",
+        "噪音很大",
+        "abnormal noise",
+        "strange noise"
+      ]
+    },
+    {
+      "fault_type": "indicator.flashing_red",
+      "label": "红色指示灯闪烁",
+      "aliases": [
+        "闪红灯",
+        "红灯闪",
+        "红色指示灯一直闪",
+        "flashing red light"
+      ]
+    },
+    {
+      "fault_type": "connectivity.app_pairing_failure",
+      "label": "App 配对失败",
+      "aliases": [
+        "连不上app",
+        "app连不上",
+        "无法配对",
+        "连接不上手机",
+        "cannot pair",
+        "app won't connect"
+      ]
+    },
+    {
+      "fault_type": "operation.repeated_stall",
+      "label": "运行中反复卡住",
+      "aliases": [
+        "老是卡住",
+        "总是卡住",
+        "反复卡住",
+        "keeps getting stuck"
+      ]
+    }
+  ],
+  "intent_rules": [
+    {
+      "intent": "human_request",
+      "action": "none",
+      "priority": 100,
+      "route_key": "human_handoff",
+      "phrases": [
+        "转人工",
+        "找人工",
+        "人工客服",
+        "真人客服",
+        "工作人员",
+        "转客服",
+        "human agent",
+        "agent please"
+      ]
+    },
+    {
+      "intent": "complaint",
+      "action": "none",
+      "priority": 95,
+      "route_key": "complaint_review",
+      "phrases": [
+        "投诉",
+        "差评",
+        "曝光",
+        "complaint"
+      ]
+    },
+    {
+      "intent": "after_sales",
+      "action": "refund",
+      "priority": 85,
+      "route_key": "refund_review",
+      "phrases": [
+        "退款",
+        "退货",
+        "refund",
+        "return it"
+      ]
+    },
+    {
+      "intent": "after_sales",
+      "action": "replacement",
+      "priority": 82,
+      "route_key": "replacement_review",
+      "phrases": [
+        "换货",
+        "换新",
+        "replacement",
+        "exchange"
+      ]
+    },
+    {
+      "intent": "after_sales",
+      "action": "replenishment",
+      "priority": 80,
+      "route_key": "replenishment_review",
+      "phrases": [
+        "补发",
+        "补寄",
+        "重新寄",
+        "replenish",
+        "resend"
+      ]
+    },
+    {
+      "intent": "logistics",
+      "action": "none",
+      "priority": 70,
+      "route_key": "order_logistics",
+      "phrases": [
+        "物流",
+        "包裹",
+        "快递",
+        "配送",
+        "发货",
+        "没收到",
+        "未收到",
+        "tracking",
+        "delivery",
+        "shipping"
+      ]
+    },
+    {
+      "intent": "policy",
+      "action": "none",
+      "priority": 65,
+      "route_key": "warranty_policy",
+      "phrases": [
+        "保修",
+        "质保",
+        "保修期",
+        "政策",
+        "warranty",
+        "policy"
+      ]
+    },
+    {
+      "intent": "troubleshoot",
+      "action": "none",
+      "priority": 60,
+      "route_key": "product_troubleshooting",
+      "phrases": [
+        "故障",
+        "坏了",
+        "不能用",
+        "不工作",
+        "报错",
+        "error",
+        "not work",
+        "broken"
+      ],
+      "match_fault": true
+    },
+    {
+      "intent": "usage",
+      "action": "none",
+      "priority": 50,
+      "route_key": "product_guidance",
+      "phrases": [
+        "怎么使用",
+        "如何使用",
+        "怎么清洁",
+        "如何清洁",
+        "怎么设置",
+        "how to use",
+        "how do i clean",
+        "setup"
+      ]
+    }
+  ],
+  "regions": [
+    {
+      "region_id": "north_america",
+      "countries": [
+        "US",
+        "CA",
+        "MX"
+      ],
+      "warranty_policy_ref": "verified-expiry-source-required"
+    },
+    {
+      "region_id": "europe",
+      "countries": [
+        "DE",
+        "FR",
+        "IT",
+        "ES",
+        "NL",
+        "PL",
+        "SE",
+        "UK",
+        "GB"
+      ],
+      "warranty_policy_ref": "verified-expiry-source-required"
+    },
+    {
+      "region_id": "asia_pacific",
+      "countries": [
+        "AU",
+        "NZ",
+        "JP",
+        "KR",
+        "SG"
+      ],
+      "warranty_policy_ref": "verified-expiry-source-required"
+    }
+  ],
+  "routing_policies": [
+    {
+      "route_id": "system_order",
+      "priority": 100,
+      "when": {
+        "order_lookup_status": [
+          "found"
+        ]
+      },
+      "status": "routed",
+      "service_path": "official_order_service",
+      "reason_codes": [
+        "SYSTEM_ORDER_FOUND"
+      ],
+      "required_fields": []
+    },
+    {
+      "route_id": "unauthorized_dealer_referral",
+      "priority": 95,
+      "when": {
+        "dealer_authorization": [
+          "unauthorized"
+        ]
+      },
+      "status": "routed",
+      "service_path": "seller_referral",
+      "reason_codes": [
+        "UNAUTHORIZED_DEALER_REFERRED"
+      ],
+      "required_fields": []
+    },
+    {
+      "route_id": "authorized_dealer",
+      "priority": 90,
+      "when": {
+        "dealer_authorization": [
+          "authorized"
+        ]
+      },
+      "status": "routed",
+      "service_path": "authorized_dealer_service",
+      "reason_codes": [
+        "AUTHORIZED_DEALER_MATCH"
+      ],
+      "required_fields": [
+        "purchase_proof"
+      ]
+    },
+    {
+      "route_id": "dealer_ambiguous",
+      "priority": 80,
+      "when": {
+        "dealer_authorization": [
+          "ambiguous"
+        ]
+      },
+      "status": "manual_review",
+      "service_path": "dealer_manual_review",
+      "reason_codes": [
+        "DEALER_MATCH_AMBIGUOUS"
+      ],
+      "required_fields": []
+    },
+    {
+      "route_id": "dealer_evidence_required",
+      "priority": 70,
+      "when": {
+        "order_lookup_status": [
+          "not_found"
+        ],
+        "dealer_authorization": [
+          "not_checked",
+          "unknown"
+        ]
+      },
+      "status": "needs_input",
+      "service_path": "channel_verification",
+      "reason_codes": [
+        "DEALER_EVIDENCE_REQUIRED"
+      ],
+      "required_fields": [
+        "country",
+        "seller",
+        "purchase_proof"
+      ]
+    },
+    {
+      "route_id": "order_lookup_error",
+      "priority": 60,
+      "when": {
+        "order_lookup_status": [
+          "error"
+        ]
+      },
+      "status": "manual_review",
+      "service_path": "order_manual_review",
+      "reason_codes": [
+        "ORDER_LOOKUP_ERROR"
+      ],
+      "required_fields": []
+    },
+    {
+      "route_id": "order_verification",
+      "priority": 10,
+      "when": {
+        "order_lookup_status": [
+          "not_checked",
+          "verification_required"
+        ]
+      },
+      "status": "needs_input",
+      "service_path": "order_verification",
+      "reason_codes": [
+        "ORDER_ACCESS_REQUIRED"
+      ],
+      "required_fields": [
+        "order_ref",
+        "order_access"
+      ]
+    }
+  ],
+  "default_route": {
+    "route_id": "manual_review_default",
+    "status": "manual_review",
+    "service_path": "manual_review",
+    "reason_codes": [
+      "ROUTE_NOT_COVERED"
+    ],
+    "required_fields": []
+  }
+}

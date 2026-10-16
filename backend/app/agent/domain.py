@@ -12,7 +12,9 @@ from fastapi import HTTPException
 from sqlalchemy import select
 
 from app.agent.schemas import RuleDecision
+from app.catalog import CatalogUnavailable, find_product, product_profiles
 from app.competition import normalize_dealer_name
+from app.config import get_settings
 from app.db import (
     SOP,
     AuthorizedDealer,
@@ -38,11 +40,51 @@ TERMINAL = {"completed", "cancelled", "rejected"}
 PRODUCTS = {
     "T2080": "eufy S1 Pro 扫地机器人 · T2080",
     "T8D04": "eufy S1 Pro Breast Pump · T8D04",
+    "T6010": "eufy Bottle Washer S1 Pro · T6010",
     "T2351": "eufy X10 Pro Omni · T2351",
     "T2352": "eufy Omni E28 · T2352",
     "T2353": "eufy Omni E25 · T2353",
     "T2280": "eufy Omni C20 · T2280",
 }
+
+
+def known_product(value: str) -> bool:
+    product_number = value.strip().upper()
+    if product_number in PRODUCTS:
+        return True
+    try:
+        return find_product(product_number) is not None
+    except CatalogUnavailable:
+        return False
+
+
+def product_title(value: str) -> str:
+    product_number = value.strip().upper()
+    try:
+        profile = find_product(product_number)
+    except CatalogUnavailable:
+        profile = None
+    if profile:
+        name = str(profile.get("product_name") or product_number)
+        return f"{name} · {product_number}"
+    return PRODUCTS.get(product_number, product_number)
+
+
+def product_options(product_numbers: list[str] | None = None) -> dict[str, str]:
+    if product_numbers is not None:
+        return {
+            item.upper(): product_title(item)
+            for item in product_numbers
+            if known_product(item)
+        }
+    try:
+        return {
+            str(item["model_number"]).upper(): product_title(str(item["model_number"]))
+            for item in product_profiles()
+            if item.get("model_number")
+        }
+    except CatalogUnavailable:
+        return dict(PRODUCTS)
 
 
 def sha(value) -> str:
@@ -53,21 +95,20 @@ def sha(value) -> str:
 
 def confirmed_product(value: str) -> str | None:
     upper = value.upper()
-    explicit = [pn for pn in PRODUCTS if re.search(rf"\b{pn}\b", upper)]
+    explicit = list(
+        dict.fromkeys(
+            token
+            for token in re.findall(r"(?<![A-Z0-9])([A-Z]\d[A-Z0-9]{2,})(?![A-Z0-9])", upper)
+            if known_product(token)
+        )
+    )
     if len(explicit) == 1:
         return explicit[0]
     if len(explicit) > 1:
         return None
-    lower = value.casefold()
-    if "s1 pro" in lower:
-        pump = any(s in lower for s in ("吸奶", "breast", "pump"))
-        robot = any(s in lower for s in ("扫地", "robot", "robovac", "omni"))
-        if pump != robot:
-            return "T8D04" if pump else "T2080"
-    for alias, pn in (("x10 pro", "T2351"), ("e28", "T2352"), ("e25", "T2353"), ("c20", "T2280")):
-        if alias in lower:
-            return pn
-    return None
+    from app.agent.understanding import analyze_text
+
+    return analyze_text(value).product_resolution.product_number
 
 
 def facts(db, service) -> dict:
@@ -107,6 +148,8 @@ def put_fact(
         else {
             "authorized_tool": 10000,
             "staff_verified": 10000,
+            "controlled_catalog": 10000,
+            "deterministic_match": 8800,
             "user_confirmation": 9000,
             "model_inference": 5000,
         }.get(kind, 7000)
@@ -114,6 +157,8 @@ def put_fact(
     confidence_method = confidence_method or {
         "authorized_tool": "trusted_tool.v1",
         "staff_verified": "staff_verification.v1",
+        "controlled_catalog": "controlled_catalog.v1",
+        "deterministic_match": "understanding-rules.v1",
         "user_confirmation": "explicit_confirmation.v1",
         "model_inference": "uncalibrated_model.v1",
     }.get(kind, "source_policy.v1")
@@ -180,7 +225,18 @@ def put_fact(
     return old
 
 
-def invalidate_product(db, service, pn, source_id):
+def invalidate_product(
+    db,
+    service,
+    pn,
+    source_id,
+    *,
+    kind="user_confirmation",
+    confidence_bps=None,
+):
+    if not known_product(pn):
+        raise ValueError(f"unsupported product: {pn}")
+    pn = pn.upper()
     current = value(facts(db, service), "product")
     if current and current != pn:
         invalidated = []
@@ -206,7 +262,12 @@ def invalidate_product(db, service, pn, source_id):
             if task.status not in TERMINAL:
                 task.state = {"action": task.state.get("action", "none"), "invalidated": True}
                 task.version += 1
-        service.agent_state = {**service.agent_state, "response": None, "product_corrected": True}
+        service.agent_state = {
+            **service.agent_state,
+            "response": None,
+            "product_corrected": True,
+            "product_context": None,
+        }
         from app.agent.audit import append_decision_event
 
         append_decision_event(
@@ -220,8 +281,16 @@ def invalidate_product(db, service, pn, source_id):
                 "source_id": source_id,
             },
         )
-    put_fact(db, service, "product", pn, source_id)
-    service.product = PRODUCTS[pn]
+    put_fact(
+        db,
+        service,
+        "product",
+        pn,
+        source_id,
+        kind=kind,
+        confidence_bps=confidence_bps,
+    )
+    service.product = product_title(pn)
 
 
 def grant_for(db, service, order_ref):
@@ -469,7 +538,11 @@ def evaluate(db, service, task) -> RuleDecision:
             return decision("manual_review", ["WARRANTY_SOURCE_CHANGED"])
         purchase = {
             **purchase,
-            "dealer_status": dealer_status(db, purchase["country"], purchase["seller"]),
+            "dealer_status": (
+                purchase.get("dealer_status")
+                if purchase.get("authorization_source") == "staff_verified"
+                else dealer_status(db, purchase["country"], purchase["seller"])
+            ),
         }
     if not grant and not purchase:
         return decision("needs_input", ["ORDER_ACCESS_REQUIRED"], ["order_access"])
@@ -479,6 +552,8 @@ def evaluate(db, service, task) -> RuleDecision:
     if purchase:
         if purchase["product"] != value(evidence, "product"):
             return decision("manual_review", ["PRODUCT_ORDER_CONFLICT"])
+        if purchase["dealer_status"] == "unauthorized":
+            return decision("blocked", ["UNAUTHORIZED_DEALER_REFERRED"])
         if purchase["dealer_status"] != "authorized":
             return decision("manual_review", ["DEALER_WARRANTY_REVIEW_REQUIRED"])
         line = {
@@ -607,6 +682,12 @@ def create_proposal(db, service, task):
             },
         )
     package = db.get(RulePackage, decision.rule_package_id) if decision.rule_package_id else None
+    settings = get_settings()
+    integration_mode = (
+        "external"
+        if settings.case_api_base_url
+        else settings.case_integration_mode
+    )
     snapshot = {
         "action_type": decision.action,
         "product": value(evidence, "product"),
@@ -619,10 +700,14 @@ def create_proposal(db, service, task):
         "evidence_refs": decision.evidence_refs,
         "rule": decision.model_dump(),
         "policy_sha256": package.sha256 if package else POLICY_SHA,
-        "integration_mode": "assisted",
-        "summary": "退款诉求待人工审核"
-        if decision.action == "refund"
-        else "信息登记后由工作人员审核办理",
+        "integration_mode": integration_mode,
+        "summary": (
+            "退款诉求待人工审核"
+            if decision.action == "refund"
+            else "赛事沙箱将受理并记录换货履约"
+            if integration_mode == "sandbox"
+            else "信息登记后由工作人员审核办理"
+        ),
     }
     item = CaseProposal(
         session_id=service.id,
@@ -652,13 +737,13 @@ def create_proposal(db, service, task):
         "summary": snapshot["summary"],
         "action": decision.action,
         "review": {
-            "product": PRODUCTS[snapshot["product"]],
+            "product": product_title(snapshot["product"]),
             "order_ref": snapshot["order_ref"],
             "line_id": snapshot["line_id"],
             "address_summary": snapshot["address"]["summary"],
             "sn_summary": f"***{snapshot['sn'][-4:]}" if snapshot["sn"] else None,
             "materials": list(dict.fromkeys(materials)),
-            "integration_mode": "assisted",
+            "integration_mode": integration_mode,
         },
     }
 
@@ -702,38 +787,73 @@ def commit_proposal(db, service, auth, body):
     if db.scalar(select(ServiceCase.id).where(ServiceCase.entitlement_key == entitlement)):
         raise HTTPException(409, "该订单行已有权益登记，请联系工作人员处理原单")
     item.consumed = True
+    integration_mode = item.snapshot.get("integration_mode", "assisted")
+    initial_status = "accepted" if integration_mode == "sandbox" else "recorded"
     case = ServiceCase(
         session_id=service.id,
         proposal_id=item.id,
         task_id=task.id,
-        case_ref=f"LOCAL-CASE-{uid()[:12].upper()}",
+        case_ref=(
+            f"SANDBOX-CASE-{uid()[:12].upper()}"
+            if integration_mode == "sandbox"
+            else f"LOCAL-CASE-{uid()[:12].upper()}"
+        ),
         entitlement_key=entitlement,
+        status=initial_status,
+        integration_mode=integration_mode,
         snapshot=item.snapshot,
+        result={
+            "provider_status": initial_status,
+            "sandbox_manifest_version": (
+                get_settings().case_sandbox_manifest_version
+                if integration_mode == "sandbox"
+                else None
+            ),
+            "accepted_at": now().isoformat(),
+        },
     )
     db.add(case)
     db.flush()
     db.add(
         CaseOperation(
             case_id=case.id,
+            status=initial_status,
             confirmation={
                 "owner": auth.owner,
                 "proposal_hash": item.sha256,
                 "at": now().isoformat(),
+                "events": [
+                    {
+                        "event_type": "case_accepted",
+                        "status": initial_status,
+                        "at": now().isoformat(),
+                    }
+                ]
+                if integration_mode == "sandbox"
+                else [],
             },
         )
     )
     task.status = "waiting_external"
     task.state = {**task.state, "case_id": case.id}
     task.version += 1
-    request_handoff(db, service, "信息已登记，等待工作人员审核办理")
-    service.automation_outcome = "case_submitted"
+    if integration_mode == "sandbox":
+        service.status = "waiting_external"
+        service.conversation_status = "waiting_external"
+        service.next_action = "赛事沙箱已受理，等待履约状态更新"
+        service.automation_outcome = "sandbox_accepted"
+    else:
+        request_handoff(db, service, "信息已登记，等待工作人员审核办理")
+        service.automation_outcome = "case_submitted"
     return case
 
 
-def cancel_runs(db, service, state="superseded"):
+def cancel_runs(db, service, state="superseded", exclude_job_id=None):
     for job in db.scalars(
         select(Job).where(Job.session_id == service.id, Job.state.in_(["pending", "running"]))
     ):
+        if job.id == exclude_job_id:
+            continue
         job.state = state
         job.cancel_version += 1
         job.public_stage = "waiting_human" if service.handoff else "finished"
@@ -744,7 +864,14 @@ def cancel_runs(db, service, state="superseded"):
                 attempt.finished_at = now()
 
 
-def request_handoff(db, service, reason):
+def request_handoff(
+    db,
+    service,
+    reason,
+    *,
+    preserve_job_id=None,
+    clear_response=True,
+):
     service.handoff = True
     service.handoff_status = "queued"
     service.controller_epoch += 1
@@ -752,8 +879,12 @@ def request_handoff(db, service, reason):
     service.conversation_status = "waiting_human"
     service.next_action = reason
     service.automation_outcome = "escalated"
-    service.agent_state = {**service.agent_state, "response": None, "handoff_reason": reason}
-    cancel_runs(db, service)
+    service.agent_state = {
+        **service.agent_state,
+        "response": None if clear_response else service.agent_state.get("response"),
+        "handoff_reason": reason,
+    }
+    cancel_runs(db, service, exclude_job_id=preserve_job_id)
 
 
 def closure_allowed(db, service):

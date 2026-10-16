@@ -2,7 +2,6 @@ import asyncio
 import hashlib
 import io
 import json
-import re
 import unicodedata
 from collections import defaultdict, deque
 from datetime import timedelta
@@ -19,7 +18,8 @@ from pypdf.errors import PdfReadError
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
-from app.agent.domain import cancel_runs, closure_allowed, request_handoff
+from app.agent.domain import cancel_runs, closure_allowed, put_fact, request_handoff
+from app.asr import TranscriptionError, transcribe
 from app.auth import (
     COOKIE,
     DB,
@@ -35,6 +35,7 @@ from app.auth import (
 from app.catalog import (
     CatalogUnavailable,
     ProductImageUnavailable,
+    controlled_product_context,
     find_product,
     product_dto,
     product_image,
@@ -51,6 +52,7 @@ from app.contracts import (
     Proposal,
     Send,
     SpeechRenderView,
+    StartAnalysis,
     TranscriptionView,
 )
 from app.db import (
@@ -59,6 +61,7 @@ from app.db import (
     Document,
     Event,
     GateDecision,
+    Job,
     Knowledge,
     Login,
     Message,
@@ -72,6 +75,11 @@ from app.db import (
     now,
 )
 from app.knowledge import checks, document_dto, retrieve
+from app.media import (
+    MediaPreparationError,
+    validate_video_bytes,
+    video_backend_available,
+)
 from app.model import enqueue
 from app.service import (
     check_version,
@@ -83,14 +91,50 @@ from app.service import (
     owner_only,
     record_command,
     require_controller,
+    staff_summary_dto,
     summary_dto,
     takeover,
 )
 from app.speech import SpeechError, cached_render, render_message
-from app.asr import TranscriptionError, transcribe
 
 router = APIRouter()
 attempts: dict[str, deque] = defaultdict(deque)
+VISUAL_MIME_PREFIXES = ("image/", "video/")
+
+
+def _attachments_for_message(
+    db: DB,
+    service: Service,
+    attachment_refs: list[str],
+) -> list[Attachment]:
+    if not attachment_refs:
+        return []
+    items = list(
+        db.scalars(
+            select(Attachment).where(
+                Attachment.session_id == service.id,
+                Attachment.id.in_(attachment_refs),
+            )
+        )
+    )
+    by_id = {item.id: item for item in items}
+    if len(by_id) != len(attachment_refs):
+        raise HTTPException(422, "附件不存在、已失效或不属于当前服务")
+    return [by_id[item_id] for item_id in attachment_refs]
+
+
+def _legacy_visual_attachments(db: DB, service: Service) -> list[Attachment]:
+    return list(
+        db.scalars(
+            select(Attachment)
+            .where(
+                Attachment.session_id == service.id,
+                Attachment.mime.like("image/%") | Attachment.mime.like("video/%"),
+            )
+            .order_by(Attachment.created_at.desc(), Attachment.id.desc())
+            .limit(2)
+        )
+    )
 
 
 @router.get("/health")
@@ -116,9 +160,19 @@ def health(db: DB):
                 if sandbox_orders and settings.order_integration_mode == "sandbox"
                 else "unavailable"
             ),
-            "cases": bool(settings.case_api_base_url),
-            "cases_mode": "external" if settings.case_api_base_url else "assisted",
-            "video": False,
+            "cases": bool(settings.case_api_base_url)
+            or settings.case_integration_mode == "sandbox",
+            "cases_mode": (
+                "external"
+                if settings.case_api_base_url
+                else settings.case_integration_mode
+            ),
+            "video": bool(
+                settings.llm_api_key
+                and settings.llm_model
+                and settings.llm_vision
+                and video_backend_available()
+            ),
             "speech": settings.tts_configured,
             "speech_mode": "api" if settings.tts_configured else "browser_fallback",
             "digital_human": True,
@@ -213,16 +267,43 @@ def create_service(body: NewService, request: Request, db: DB, auth: Auth):
     key, fingerprint, previous = command(db, auth, request, body.model_dump())
     if previous:
         return detail_dto(db, get_service(db, previous.service_ref, auth), auth)
+    product_context = None
+    if body.product_id:
+        try:
+            product_profile = find_product(body.product_id)
+        except CatalogUnavailable as exc:
+            raise HTTPException(503, "产品目录暂不可用") from exc
+        if not product_profile:
+            raise HTTPException(422, "product_id 不属于当前已发布产品目录")
+        product_context = controlled_product_context(product_profile)
+    product_name = "待识别产品"
+    if product_context:
+        product_name = product_context["product_name"]
+        if product_context["pn"]:
+            product_name = f"{product_name} · {product_context['pn']}"
     service = Service(
         owner=auth.owner,
         title=body.content[:60],
-        product=body.product or "待识别产品",
+        product=product_name,
         summary={},
+        agent_state={"product_context": product_context} if product_context else {},
     )
     db.add(service)
     db.flush()
     msg = message(db, service, "buyer", body.content)
-    enqueue(db, service, msg)
+    if product_context and product_context["pn"]:
+        put_fact(
+            db,
+            service,
+            "product",
+            product_context["pn"],
+            product_context["evidence_ref"],
+            kind="controlled_catalog",
+        )
+    if body.defer_analysis:
+        service.next_action = "上传本轮材料后开始分析"
+    else:
+        enqueue(db, service, msg)
     event(db, service, auth.owner, "created", "已保存问题")
     record_command(db, key, fingerprint, service)
     db.commit()
@@ -244,32 +325,97 @@ def send_message(ref: str, body: Send, request: Request, db: DB, auth: Auth):
     staff = is_seller(auth, db)
     if staff:
         require_controller(service, auth)
-    msg = message(db, service, "human" if staff else "buyer", body.content)
+    attachments = _attachments_for_message(db, service, body.attachment_refs)
+    if body.use_images and not attachments:
+        attachments = _legacy_visual_attachments(db, service)
+    attachment_refs = [item.id for item in attachments]
+    visual_attachments = [
+        item for item in attachments if item.mime.startswith(VISUAL_MIME_PREFIXES)
+    ]
+    if body.use_images and visual_attachments and not get_settings().llm_vision:
+        raise HTTPException(409, "当前未启用图片或视频理解")
+    msg = message(
+        db,
+        service,
+        "human" if staff else "buyer",
+        body.content,
+        attachment_refs=attachment_refs,
+    )
     service.status = "waiting_user" if staff else "in_progress"
     service.next_action = "查看工作人员回复并反馈" if staff else "等待处理，可继续补充材料"
     if not staff:
-        if body.use_images and not get_settings().llm_vision:
-            raise HTTPException(409, "当前未启用图片理解")
-        enqueue(db, service, msg, body.use_images)
-        if re.search(r"人工|工作人员|投诉|冒烟|起火|触电|smoke|electric shock", body.content, re.I):
-            request_handoff(db, service, "等待工作人员接手；问题和材料已保留")
+        enqueue(db, service, msg, body.use_images and bool(visual_attachments))
     event(db, service, auth.owner, "message", "工作人员已回复" if staff else "已补充信息")
     record_command(db, key, fingerprint, service)
     db.commit()
     return detail_dto(db, service, auth)
 
 
+@router.post("/services/{ref}/start-analysis")
+def start_analysis(
+    ref: str,
+    body: StartAnalysis,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    owner_only(service, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    check_version(service, body.expected_version)
+    if service.status == "closed":
+        raise HTTPException(409, "服务已结束")
+    msg = db.get(Message, body.message_id)
+    if not msg or msg.session_id != service.id or msg.role != "buyer":
+        raise HTTPException(422, "待分析消息不存在或不属于当前服务")
+    if db.scalar(select(Job.id).where(Job.message_id == msg.id)):
+        raise HTTPException(409, "该消息已经开始分析")
+    attachments = _attachments_for_message(db, service, body.attachment_refs)
+    visual_attachments = [
+        item for item in attachments if item.mime.startswith(VISUAL_MIME_PREFIXES)
+    ]
+    if body.use_images and visual_attachments and not get_settings().llm_vision:
+        raise HTTPException(409, "当前未启用图片或视频理解")
+    msg.attachment_refs = [item.id for item in attachments]
+    enqueue(db, service, msg, body.use_images and bool(visual_attachments))
+    service.status = "in_progress"
+    service.next_action = "正在分析本轮问题与材料"
+    event(
+        db,
+        service,
+        auth.owner,
+        "analysis_started",
+        "已提交本轮问题与材料进行分析",
+    )
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return detail_dto(db, service, auth)
+
+
 @router.post("/messages/{message_id}/speech-renders", response_model=SpeechRenderView)
-def create_speech_render(message_id: str, db: DB, auth: Auth):
+def create_speech_render(
+    message_id: str,
+    db: DB,
+    auth: Auth,
+    segment: Annotated[int, Query(ge=0)] = 0,
+):
     item = db.get(Message, message_id)
     service = db.get(Service, item.session_id) if item else None
     if not item or not service:
         raise HTTPException(404, "消息不存在或当前账号无权访问")
     get_service(db, service.service_ref, auth)
     try:
-        return render_message(item)
+        return render_message(item, segment)
     except SpeechError as exc:
-        status = 409 if exc.code == "SPEECH_SOURCE_NOT_ALLOWED" else 422
+        status = (
+            409
+            if exc.code == "SPEECH_SOURCE_NOT_ALLOWED"
+            else 404
+            if exc.code == "SPEECH_SEGMENT_NOT_FOUND"
+            else 422
+        )
         if exc.code in {
             "SPEECH_NOT_CONFIGURED",
             "SPEECH_PROVIDER_UNAVAILABLE",
@@ -322,11 +468,17 @@ def create_transcription(
 ):
     settings = get_settings()
     if not settings.asr_configured:
-        raise HTTPException(503, {"code": "ASR_NOT_CONFIGURED", "message": "云端语音识别服务尚未配置"})
+        raise HTTPException(
+            503,
+            {"code": "ASR_NOT_CONFIGURED", "message": "云端语音识别服务尚未配置"},
+        )
     try:
         audio_bytes = file.file.read()
     except Exception as exc:
-        raise HTTPException(422, {"code": "ASR_AUDIO_READ_FAILED", "message": "无法读取录音文件"}) from exc
+        raise HTTPException(
+            422,
+            {"code": "ASR_AUDIO_READ_FAILED", "message": "无法读取录音文件"},
+        ) from exc
     try:
         return transcribe(audio_bytes, file.content_type or "audio/webm")
     except TranscriptionError as exc:
@@ -525,8 +677,10 @@ async def upload(
             and any(box in data for box in (b"moov", b"mdat"))
         ):
             mime = "video/mp4"
+            validate_video_bytes(data, ".mp4")
         elif data.startswith(b"\x1a\x45\xdf\xa3") and b"webm" in data[:4096].lower():
             mime = "video/webm"
+            validate_video_bytes(data, ".webm")
         else:
             with Image.open(io.BytesIO(data)) as img:
                 if img.width * img.height > 25_000_000:
@@ -542,6 +696,7 @@ async def upload(
         PdfReadError,
         UnidentifiedImageError,
         Image.DecompressionBombError,
+        MediaPreparationError,
     ) as exc:
         raise HTTPException(
             415, "支持有效的 JPG、PNG、WebP、MP4、WebM 或非加密 PDF"
@@ -656,7 +811,7 @@ async def stream(ref: str, request: Request, db: DB, auth: Auth):
                     }
                     yield f"id: {cursor}\nevent: changed\ndata: {json.dumps(payload)}\n\n"
             yield ": heartbeat\n\n"
-            await asyncio.sleep(2)
+            await asyncio.sleep(get_settings().event_poll_interval_seconds)
 
     return StreamingResponse(
         events(),
@@ -669,7 +824,7 @@ async def stream(ref: str, request: Request, db: DB, auth: Auth):
 def queue(db: DB, auth: Auth):
     seller(auth, db)
     return [
-        summary_dto(db, s)
+        staff_summary_dto(db, s)
         for s in db.scalars(
             select(Service).order_by(Service.updated_at.desc()).limit(300),
         )

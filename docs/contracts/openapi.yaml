@@ -591,6 +591,86 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/start-analysis:
+    post:
+      summary: Start Analysis
+      operationId: start_analysis_api_v1_services__ref__start_analysis_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartAnalysis'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/messages/{message_id}/speech-renders:
     post:
       summary: Create Speech Render
@@ -602,6 +682,14 @@ paths:
         schema:
           type: string
           title: Message Id
+      - name: segment
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+          title: Segment
       - name: X-CSRF-Token
         in: header
         required: true
@@ -728,6 +816,80 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/transcriptions:
+    post:
+      summary: Create Transcription
+      operationId: create_transcription_api_v1_transcriptions_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_create_transcription_api_v1_transcriptions_post'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
   /api/v1/services/{ref}/actions:
     post:
       summary: Service Action
@@ -3029,6 +3191,92 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/cases/{case_id}/sandbox-transition:
+    post:
+      summary: Transition Sandbox Case
+      operationId: transition_sandbox_case_api_v1_services__ref__cases__case_id__sandbox_transition_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: case_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Case Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SandboxCaseTransition'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/cases/{case_id}/submit:
     post:
       summary: Submit External Case
@@ -3797,6 +4045,17 @@ components:
       - url
       - created_at
       title: AttachmentView
+    Body_create_transcription_api_v1_transcriptions_post:
+      properties:
+        file:
+          type: string
+          contentMediaType: application/octet-stream
+          title: File
+          description: 录音文件，支持 webm/wav/mp4/ogg/mpeg，≤10 MB
+      type: object
+      required:
+      - file
+      title: Body_create_transcription_api_v1_transcriptions_post
     Body_upload_api_v1_services__ref__attachments_post:
       properties:
         file:
@@ -3890,6 +4149,7 @@ components:
           type: string
           enum:
           - assisted
+          - sandbox
           - external
           title: Integration Mode
         action_type:
@@ -3903,6 +4163,10 @@ components:
           - type: string
           - type: 'null'
           title: Latest Note
+        reviewer_owned:
+          type: boolean
+          title: Reviewer Owned
+          default: false
       type: object
       required:
       - id
@@ -4198,6 +4462,11 @@ components:
             type: object
           type: array
           title: Citations
+        attachment_refs:
+          items:
+            type: string
+          type: array
+          title: Attachment Refs
         created_at:
           type: string
           format: date-time
@@ -4217,11 +4486,17 @@ components:
           maxLength: 8000
           minLength: 2
           title: Content
-        product:
-          type: string
-          maxLength: 80
-          title: Product
-          default: ''
+        product_id:
+          anyOf:
+          - type: string
+            maxLength: 160
+            minLength: 1
+          - type: 'null'
+          title: Product Id
+        defer_analysis:
+          type: boolean
+          title: Defer Analysis
+          default: false
       additionalProperties: false
       type: object
       required:
@@ -4320,7 +4595,10 @@ components:
           title: Materials
         integration_mode:
           type: string
-          const: assisted
+          enum:
+          - assisted
+          - sandbox
+          - external
           title: Integration Mode
       type: object
       required:
@@ -4367,6 +4645,14 @@ components:
           - type: string
           - type: 'null'
           title: Policy Source Id
+        dealer_authorization:
+          type: string
+          enum:
+          - directory
+          - authorized
+          - unauthorized
+          title: Dealer Authorization
+          default: directory
         verification_note:
           type: string
           maxLength: 1000
@@ -4683,6 +4969,40 @@ components:
       - stop_condition
       - source_id
       title: SOPStep
+    SandboxCaseTransition:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        case_id:
+          type: string
+          title: Case Id
+        case_version:
+          type: integer
+          minimum: 1.0
+          title: Case Version
+        transition:
+          type: string
+          enum:
+          - start_fulfillment
+          - complete
+          - reject
+          title: Transition
+        note:
+          type: string
+          maxLength: 2000
+          minLength: 5
+          title: Note
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - case_id
+      - case_version
+      - transition
+      - note
+      title: SandboxCaseTransition
     SatisfactionInput:
       properties:
         expected_version:
@@ -4723,6 +5043,12 @@ components:
           type: boolean
           title: Use Images
           default: false
+        attachment_refs:
+          items:
+            type: string
+          type: array
+          maxItems: 8
+          title: Attachment Refs
       additionalProperties: false
       type: object
       required:
@@ -4935,6 +5261,19 @@ components:
         cached:
           type: boolean
           title: Cached
+        text:
+          type: string
+          maxLength: 1000
+          minLength: 1
+          title: Text
+        segment_index:
+          type: integer
+          minimum: 0.0
+          title: Segment Index
+        segment_count:
+          type: integer
+          minimum: 1.0
+          title: Segment Count
       type: object
       required:
       - media_id
@@ -4943,7 +5282,37 @@ components:
       - source
       - format
       - cached
+      - text
+      - segment_index
+      - segment_count
       title: SpeechRenderView
+    StartAnalysis:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        message_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Message Id
+        attachment_refs:
+          items:
+            type: string
+          type: array
+          maxItems: 8
+          title: Attachment Refs
+        use_images:
+          type: boolean
+          title: Use Images
+          default: true
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - message_id
+      title: StartAnalysis
     StepFeedback:
       properties:
         expected_version:
@@ -5009,6 +5378,27 @@ components:
       - version
       - origin
       title: TaskView
+    TranscriptionView:
+      properties:
+        draft_id:
+          type: string
+          pattern: ^[0-9a-f]{32}$
+          title: Draft Id
+        text:
+          type: string
+          maxLength: 8000
+          minLength: 1
+          title: Text
+        status:
+          type: string
+          const: ready
+          title: Status
+      type: object
+      required:
+      - draft_id
+      - text
+      - status
+      title: TranscriptionView
   securitySchemes:
     sessionCookie:
       type: apiKey

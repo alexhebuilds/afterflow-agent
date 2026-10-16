@@ -113,8 +113,21 @@ def event(
     )
 
 
-def message(db: Session, service: Service, role: str, content: str, citations=None) -> Message:
-    msg = Message(session_id=service.id, role=role, content=content, citations=citations or [])
+def message(
+    db: Session,
+    service: Service,
+    role: str,
+    content: str,
+    citations=None,
+    attachment_refs=None,
+) -> Message:
+    msg = Message(
+        session_id=service.id,
+        role=role,
+        content=content,
+        citations=citations or [],
+        attachment_refs=attachment_refs or [],
+    )
     db.add(msg)
     db.flush()
     return msg
@@ -162,6 +175,27 @@ def summary_dto(db: Session, service: Service) -> dict:
     }
 
 
+def emotion_dto(service: Service) -> dict:
+    state = service.agent_state.get("emotion") or {}
+    assessment = state.get("assessment") or {}
+    strategy = state.get("strategy") or {}
+    return {
+        "level": assessment.get("level", "neutral"),
+        "labels": assessment.get("labels", []),
+        "urgency": assessment.get("urgency", "normal"),
+        "transition": state.get("transition", "initial"),
+        "strategy": strategy.get("code", "standard"),
+        "queue_priority": strategy.get("queue_priority", 20),
+        "turn": state.get("turn", 0),
+        "effective_turn": state.get("effective_turn", 0),
+        "adjustment_lag_turns": state.get("adjustment_lag_turns", 0),
+    }
+
+
+def staff_summary_dto(db: Session, service: Service) -> dict:
+    return {**summary_dto(db, service), "emotion": emotion_dto(service)}
+
+
 def detail_dto(db: Session, service: Service, auth: Login) -> dict:
     staff = is_seller(auth, db)
     tasks = db.scalars(select(Task).where(Task.session_id == service.id).order_by(Task.created_at))
@@ -173,7 +207,11 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
             Message.id,
         )
     )
-    attachments = db.scalars(select(Attachment).where(Attachment.session_id == service.id))
+    attachments = db.scalars(
+        select(Attachment)
+        .where(Attachment.session_id == service.id)
+        .order_by(Attachment.created_at, Attachment.id)
+    )
     query = select(Event).where(Event.session_id == service.id)
     if not staff:
         query = query.where(Event.private.is_(False))
@@ -186,6 +224,7 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
                 "role": m.role,
                 "content": m.content,
                 "citations": m.citations,
+                "attachment_refs": m.attachment_refs,
                 "created_at": m.created_at,
             }
             for m in messages
@@ -252,7 +291,7 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
         else None
     )
     response = service.agent_state.get("response") or {}
-    result["emotion_tone"] = response.get("emotion_tone", "neutral")
+    result["emotion_tone"] = response.get("emotion_tone", "neutral") if staff else "neutral"
     if result["action_card"]:
         result["action_card"] = {k: v for k, v in result["action_card"].items() if k != "token"}
     cases = list(db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id)))
@@ -266,6 +305,7 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
             "action_type": c.snapshot["action_type"],
             "summary": c.snapshot["summary"],
             "latest_note": c.result.get("note"),
+            "reviewer_owned": bool(staff and c.reviewer == auth.user_id),
         }
         for c in cases
     ]
@@ -277,6 +317,8 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
         assignee = db.get(User, service.assignee) if service.assignee else None
         result["staff"] = {
             "summary": {k: v for k, v in service.summary.items() if k != "rating"},
+            "emotion": emotion_dto(service),
+            "service_context": service.agent_state.get("service_context", {}),
             "assignee": assignee.name if assignee else None,
             "assignee_id": service.assignee,
             "lease_until": service.lease_until,

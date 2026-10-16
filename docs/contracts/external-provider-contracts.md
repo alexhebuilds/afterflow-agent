@@ -1,8 +1,8 @@
 # TraceWeave 外部 Provider 合同
 
-> 版本：v1.0
+> 版本：v1.1
 > 状态：Implemented（本地契约与故障测试通过；供应方环境待验收）
-> 最后更新：2026-10-13
+> 最后更新：2026-10-16
 > 上游：[L3 业务闭环与外部系统集成设计](../专项设计与开发指南/04-业务与接口/L3业务闭环与外部系统集成设计.md)
 > 关联：[OpenAPI](openapi.yaml)、[内部合同](agent.schema.json)、[后端运行说明](../../backend/README.md)
 >
@@ -15,8 +15,10 @@
 | `ORDER_INTEGRATION_MODE` | `sandbox` | 读取已导入的赛事虚拟订单 |
 | `ORDER_INTEGRATION_MODE` | `external` | 调用本文的外部订单接口 |
 | `ORDER_INTEGRATION_MODE` | `disabled` | 返回明确不可用，不回退到沙箱 |
-| `CASE_API_BASE_URL` 为空 | - | 业务单保持 `assisted`，不调用外部系统 |
-| `CASE_API_BASE_URL` 非空 | - | 工作人员可显式提交和同步外部业务单 |
+| `CASE_INTEGRATION_MODE` | `sandbox`（默认） | 适用补发/换货走同后端赛事沙箱，持久化受理与受控履约；不调用生产系统 |
+| `CASE_INTEGRATION_MODE` | `assisted` | 持久化人工登记；退款政策缺失也只能登记待审核诉求 |
+| `CASE_API_BASE_URL` 为空 | - | 不调用外部供应方；业务行为由上述实际模式决定，不能一概写成 assisted |
+| `CASE_API_BASE_URL` 非空 | - | 获授权工作人员可显式提交和同步外部业务单；未验收不得宣称生产可用 |
 
 模式由服务端配置。客户端、模型和 Prompt 均不能选择环境或覆盖 Base URL。
 
@@ -164,5 +166,5 @@ X-Request-ID: <tool_run_id>
 5. 限流、熔断、重启、数据库瞬断和供应方不可用时无重复副作用。
 6. 每个业务类型的完成谓词由业务方书面确认，不能共用一个泛化 `completed`。
 
-未完成上述验收时，健康接口必须继续报告 `orders_mode=sandbox/unavailable` 或
-`cases_mode=assisted`，页面也必须保持相同口径。
+未完成上述验收时，健康接口必须继续报告 `orders_mode=sandbox/unavailable` 和
+`cases_mode=sandbox/assisted` 中的实际降级模式，页面也必须保持相同口径；不得报告 `live`。

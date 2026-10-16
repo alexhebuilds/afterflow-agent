@@ -19,10 +19,13 @@ interface RunArchive {
   run_id: string
   mode: string
   read_only: boolean
+  replay_contract: {
+    schema_version: string; execution_allowed: boolean; source: string; snapshot_count: number
+  }
   attempts: Record<string, unknown>[]
   nodes: {
     attempt_id: string; sequence: number; node: string; stage: string; status: string
-    state_ref: string | null; state_sha256: string | null; error_code: string | null
+    state_ref: Record<string, any>; state_sha256: string | null; error_code: string | null
     started_at: string; finished_at: string | null
   }[]
   tool_runs: {
@@ -47,7 +50,11 @@ const archive = ref<RunArchive>()
 const error = ref('')
 const loading = ref(true)
 const tab = ref<'timeline' | 'decisions' | 'tools'>('timeline')
+const selectedNodeKey = ref('')
 const runId = computed(() => String(route.params.run_id))
+const selectedNode = computed(() => archive.value?.nodes.find(node =>
+  `${node.attempt_id}-${node.sequence}` === selectedNodeKey.value,
+))
 const shortHash = (value?: string | null) => value ? `${value.slice(0, 12)}…${value.slice(-8)}` : '—'
 const formatTime = (value?: string | null) => value
   ? new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'medium' }).format(new Date(value))
@@ -56,7 +63,11 @@ const formatTime = (value?: string | null) => value
 async function load() {
   loading.value = true
   error.value = ''
-  try { archive.value = await api<RunArchive>(`/staff/runs/${runId.value}/archive`) }
+  try {
+    archive.value = await api<RunArchive>(`/staff/runs/${runId.value}/archive`)
+    const latest = archive.value.nodes.at(-1)
+    selectedNodeKey.value = latest ? `${latest.attempt_id}-${latest.sequence}` : ''
+  }
   catch (e) { error.value = (e as Error).message }
   finally { loading.value = false }
 }
@@ -101,14 +112,29 @@ onMounted(load)
       </nav>
 
       <section v-if="tab === 'timeline'" class="archive-panel">
-        <header><div><h2>公共阶段时间线</h2><p>仅显示节点状态、时间和内容摘要引用。</p></div></header>
-        <ol v-if="archive.nodes.length" class="archive-timeline">
-          <li v-for="node in archive.nodes" :key="`${node.attempt_id}-${node.sequence}`">
-            <i :class="node.status" />
-            <div><span>{{ node.stage }}</span><h3>{{ node.node }}</h3><p>{{ formatTime(node.started_at) }} → {{ formatTime(node.finished_at) }}</p><small v-if="node.error_code">错误码：{{ node.error_code }}</small></div>
-            <button v-if="node.state_sha256" class="hash-button" title="复制状态 SHA-256" @click="copyHash(node.state_sha256)"><Clipboard :size="13" />{{ shortHash(node.state_sha256) }}</button>
-          </li>
-        </ol>
+        <header><div><h2>公共阶段时间线</h2><p>选择节点查看当时写入的脱敏状态快照；回放不会重新执行。</p></div><span>{{ archive.replay_contract.snapshot_count }} 个快照</span></header>
+        <div v-if="archive.nodes.length" class="archive-replay-layout">
+          <ol class="archive-timeline">
+            <li v-for="node in archive.nodes" :key="`${node.attempt_id}-${node.sequence}`" :class="{ selected: selectedNodeKey === `${node.attempt_id}-${node.sequence}` }">
+              <i :class="node.status" />
+              <button class="archive-node-main" @click="selectedNodeKey = `${node.attempt_id}-${node.sequence}`"><span>{{ node.stage }}</span><h3>{{ node.node }}</h3><p>{{ formatTime(node.started_at) }} → {{ formatTime(node.finished_at) }}</p><small v-if="node.error_code">错误码：{{ node.error_code }}</small></button>
+              <button v-if="node.state_sha256" class="hash-button" title="复制状态 SHA-256" @click.stop="copyHash(node.state_sha256)"><Clipboard :size="13" />{{ shortHash(node.state_sha256) }}</button>
+            </li>
+          </ol>
+          <aside v-if="selectedNode" class="archive-snapshot" aria-live="polite">
+            <header><div><span>RECORDED STATE</span><h3>{{ selectedNode.node }}</h3></div><span :class="{ verified: selectedNode.state_ref.snapshot_verified }">{{ selectedNode.state_ref.snapshot_verified ? '哈希一致' : '旧版摘要' }}</span></header>
+            <dl>
+              <div><dt>状态 Schema</dt><dd>{{ selectedNode.state_ref.schema_version || 'legacy' }}</dd></div>
+              <div><dt>证据版本</dt><dd>{{ selectedNode.state_ref.input_version ?? '—' }}</dd></div>
+              <div><dt>产品绑定</dt><dd>{{ selectedNode.state_ref.normalized_request?.pn || '未确认' }}<small v-if="selectedNode.state_ref.normalized_request?.product_id">{{ selectedNode.state_ref.normalized_request.product_id }}</small></dd></div>
+              <div><dt>意图数量</dt><dd>{{ selectedNode.state_ref.normalized_request?.intent_count ?? 0 }}</dd></div>
+              <div><dt>对话行为</dt><dd>{{ selectedNode.state_ref.understanding?.dialogue_act || '—' }}</dd></div>
+              <div><dt>下一动作</dt><dd>{{ selectedNode.state_ref.response?.next_action || '—' }}</dd></div>
+            </dl>
+            <div class="archive-snapshot-hashes"><span>规范输入<button class="hash-button" @click="copyHash(selectedNode.state_ref.normalized_request?.input_hash)"><Clipboard :size="13" />{{ shortHash(selectedNode.state_ref.normalized_request?.input_hash) }}</button></span><span>状态快照<button class="hash-button" @click="copyHash(selectedNode.state_ref.graph_state_sha256)"><Clipboard :size="13" />{{ shortHash(selectedNode.state_ref.graph_state_sha256) }}</button></span></div>
+            <div v-if="selectedNode.state_ref.understanding?.intents?.length" class="archive-intents"><span v-for="intent in selectedNode.state_ref.understanding.intents" :key="`${intent.intent}-${intent.action}`">{{ intent.intent }}<small v-if="intent.action && intent.action !== 'none'"> · {{ intent.action }}</small></span></div>
+          </aside>
+        </div>
         <p v-else class="empty">本次运行没有可回放的节点记录。</p>
       </section>
 

@@ -1,8 +1,8 @@
 # API、身份权限与持久化设计
 
-> 版本：v2.0
+> 版本：v2.2
 > 状态：Active（完整目标合同；已落地的原型范围见下方实现说明）
-> 最后更新：2026-10-11
+> 最后更新：2026-10-16
 > 文档层级：L2 服务端详细设计
 > 上游：[系统总体设计](../../范围与总体设计/系统总体设计.md)
 > 下游：FastAPI Router、Pydantic/OpenAPI、SQLAlchemy/Alembic、授权依赖、事件与 Worker
@@ -11,9 +11,11 @@
 >
 > 文档职责：定义目标 REST 合同、身份与对象授权、关系模型、约束、迁移和事务边界。本文端点均为本系统设计，不是已确认的安克生产接口。
 
-### 当前实现说明（2026-10-11）
+### 当前实现说明（实现证据截至 2026-10-15）
 
-旧内存 API 已删除，实际 Router 为 `backend/app/api/live.py`。当前 `/api` 提供三类身份 `visitor/buyer/seller`、Cookie/CSRF、买家自助注册、管理命令开通工作人员、明确访客绑定、服务/附件对象授权、PostgreSQL/Alembic、幂等与行锁、人工租约、持续 SSE 及持久模型任务。`/docs` 与代码为当前接口事实来源。
+旧内存 API 已删除，实际 Router 为 `backend/app/api/live.py`。当前标准入口 `/api/v1` 提供三类身份 `visitor/buyer/seller`、Cookie/CSRF、买家自助注册、管理命令开通工作人员、明确访客绑定、服务/附件对象授权、PostgreSQL/Alembic、幂等与行锁、人工租约、持续 SSE 及持久模型任务；旧 `/api` 同等鉴权兼容。`/docs` 与生成合同为当前接口事实来源。
+
+`POST /api/v1/services` 使用受控 `product_id`，拒绝自由 `product` 和未定义字段；有首轮附件时传 `defer_analysis=true`，上传后由 `/services/{ref}/start-analysis` 启动原消息。后续消息使用 `attachment_refs`；缺引用且 `use_images=true` 的请求仍有最新两项视觉材料兼容回退，不能承诺任何请求均禁止跨消息取图。
 
 这是单组织实现：所有工作人员可查看队列/维护知识，回复和订单授权要求有效接管；未实现 OIDC、多租户/店铺/队列授权与独立审批。版本使用请求体 `expected_version`，冲突返回 409；详情读取全部消息。SSE 已提供 `schema_version/audience/payload` 的 `changed` 信封，仍驱动快照重取。运行时代码保留 `visitor/seller`，目标 `guest/staff` 的显式映射待冻结。
 
@@ -153,13 +155,10 @@ Worker 使用独立服务凭据，只能在指定任务范围内读取数据、�
 | `GET /sessions/{sid}/attachments/{id}` | 无 | 扫描/处理状态与允许的预览信息 |
 | `POST /sessions/{sid}/attachments/{id}/download-grants` | 用途 | 短时、绑定对象的下载授权；每次验归属 |
 | `DELETE /sessions/{sid}/attachments/{id}` | 版本 | 删除/撤销申请；影响当前证据则使方案失效 |
-| `POST /sessions/{sid}/media/transcriptions` | 音频 `attachment_id/locale` | `202 operation_id`；转写只形成可编辑草稿，不自动发送 |
-| `POST /messages/{message_id}/speech-renders` | 当前实现无客户端文本输入；目标可扩展受控语音与速率偏好 | 当前同步返回 `200 media_id/url/status=ready/source=api_tts`；只渲染当前主体可见的 `ai/human/system` 已落库文本 |
+| `POST /sessions/{sid}/media/transcriptions` | 目标音频 `attachment_id/locale`；当前为 `/transcriptions` 音频上传 | 转写本身不建消息；普通模式草稿确认，显式连续模式由前端自动提交同一消息接口 |
+| `POST /messages/{message_id}/speech-renders?segment={index}` | 无客户端朗读正文；分句序号默认 0 | 当前同步返回 `200 media_id/url/status/source/text/segment_index/segment_count`；只渲染可见 `ai/human/system` 已落库分句，越界返回 422 |
 | `GET /speech-renders/{media_id}` | 无 | 每次校验媒体关联消息及服务归属，返回缓存 WAV；`private, no-store`，不暴露供应方临时 URL |
 | `POST /messages/{message_id}/avatar-renders` | 已批准形象与语言配置 | `202 media_id`；不改变消息或业务状态 |
-| `POST /sessions/{sid}/live-video-sessions` | `handoff_id/consent_version` | `201 video_session_id/status`；仅人工接管已受理且用户已同意 |
-| `POST /live-video-sessions/{video_id}/join-tokens` | 目标设备、媒体能力 | 当前主体和角色的短时单次加入凭据，不返回 TURN 长期密钥 |
-| `POST /live-video-sessions/{video_id}/terminations` | 结束原因、`expected_version` | `202 operation_id`；幂等结束媒体会话并停止凭据续签，不关闭业务会话 |
 | `POST /sessions/{sid}/order-verifications` | `order_reference/verification_proof/purpose` | `202 verification_id/order_access_status`；不能用订单号枚举详情 |
 | `GET /sessions/{sid}/order-verifications/{id}` | 无 | `order_access_status`；成功时返回限用途、限时的 `order_access_grant_id` |
 | `POST /sessions/{sid}/order-lookups` | `order_reference/order_access_grant_id` | `order_lookup_status=found/not_found/error/not_checked`；无有效授权统一返回 `order_access_status=verification_required`，不查询也不泄漏订单存在性 |
@@ -174,13 +173,15 @@ Worker 使用独立服务凭据，只能在指定任务范围内读取数据、�
 | `POST /cases/{cid}/confirmation-challenges` | `proposal_id/proposal_version/proposal_hash` | 仅在审批通过或无需审批时签发当前所有者的 `confirmation_id/token/expires_at`；旧 challenge 失效 |
 | `POST /cases/{cid}/confirmations` | `proposal_id/proposal_version/confirmation_token/proposal_hash` | `202 operation_id/case_status=recorded`，绑定当前所有者 |
 | `POST /cases/{cid}/cancellations` | `reason` | `202 operation_id`；已提交时等待外部取消结果 |
-
-当前 TTS 适配器使用 `model/provider/voice/text` 内容哈希复用音频，用
-`message_id + audio_key` 生成授权媒体 ID；磁盘 sidecar 只保存消息、会话和音频缓存引用。
-供应方返回的临时 URL 仅由后端拉取并校验 WAV，浏览器不接触模型密钥。未配置返回
-`SPEECH_NOT_CONFIGURED`，供应方或网络异常返回 `SPEECH_PROVIDER_UNAVAILABLE`；前端可明确
-回退浏览器朗读，但不能把回退标为云端 TTS。缓存清理与保留期任务仍须在数据生命周期阶段补齐。
 | `GET /cases/{cid}/history` | 游标 | 用户可见的状态变更和来源说明 |
+
+当前 TTS 音频缓存哈希输入为版本 3、`provider/model/voice/rate/pitch/volume/instruction/format/sample_rate/text`；
+授权媒体 ID 的哈希输入为版本 3、`message_id/segment_index/audio_key`。
+sidecar 保存关联消息、服务、分句序号/总数与音频缓存及供应方参数；规范分句文本通过渲染响应返回。分句生成仍等待完整回复落库，不代表 token 流式回复。
+供应方返回的临时 URL 仅由后端拉取并校验 Content-Type、WAV 和大小，浏览器不接触模型
+密钥。DashScope 直连使用独立 TTS 密钥。未配置返回 `SPEECH_NOT_CONFIGURED`，供应方或
+网络异常返回 `SPEECH_PROVIDER_UNAVAILABLE`；自动播报不得切换异音色，手动朗读可明确
+回退浏览器语音，但不能把回退标为云端 TTS。缓存清理与保留期任务仍须在数据生命周期阶段补齐。
 
 确认 token 只通过当前用户的 challenge 响应交付，不进入 SSE、审计、日志或 URL。买家页面临时保留到确认/过期，刷新后重新申请，不从只存摘要的数据库“找回”明文。审批未通过时签发或消费确认返回 `409 approval_required`。订单验证与最终确认的要求见[L3 设计](./L3业务闭环与外部系统集成设计.md)。
 
@@ -295,7 +296,7 @@ checking_policy/preparing_next_step/waiting_user/waiting_human/finished`；
 
 ### 4.6 我的服务与沟通记录读取
 
-以下为 v3 体验配套的完整目标合同，尚未冻结 OpenAPI。当前原型通过 `/api/services` 和 `/api/services/{ref}` 实现授权列表与详情，未实现这里的分页/游标和字段合同。“我的服务”是会话及其任务/业务单的买家聚合投影，本阶段一项服务对应一个会话。
+以下为 v3 体验配套的完整目标合同，尚未全部冻结到 OpenAPI。当前通过 `/api/v1/services` 和 `/api/v1/services/{ref}` 实现授权列表与详情，旧 `/api` 为兼容入口；未实现这里的分页/游标和完整字段合同。“我的服务”是买家聚合投影，本阶段一项服务对应一个会话。
 
 | 方法与路径（均加 `/api/v1`） | 输入 | 输出 / 约束 |
 |---|---|---|
@@ -366,7 +367,7 @@ Inbox、幂等表、审计、订单访问授权、队列授权、知识版本与
 | `messages` | session、sender、client_message_id、sequence_no、content、delivery_status | `(tenant_id,session_id,client_message_id)`（非空）、`(tenant_id,session_id,sequence_no)` |
 | `session_summaries` | session、用途/角色、version、covered_through_sequence_no、source_refs、摘要、失效状态 | `(tenant_id,session_id,purpose,version)`；派生缓存，可重建，不替代消息和领域事实 |
 | `attachments/evidence` | session、对象键、摘要、扫描状态、保留期、来源定位/证据版本 | 对象键唯一；复合外键防跨会话挂载 |
-| `media_jobs/live_video_sessions` | session/message、类型、状态、同意版本、参与角色、凭据过期、录制策略 | 活动视频会话唯一；媒体凭据仅存摘要；默认 `recording=disabled` |
+| `media_jobs` | session/message/attachment、媒体类型、处理状态、缓存键、时间点证据与失败码 | 关联对象逐次鉴权；不包含真人视频会话、通话凭据或录制策略 |
 | `agent_runs/run_attempts/task_records` | session、输入消息、run/version/status/cancel_version/public_stage、各 attempt/lease/失败码、graph/schema/plan 版本、计划引用、共享预算、automation_outcome、audit_cursor | 每消息至多一个逻辑主运行、其下多次尝试；每会话至多一个活动 AI 主运行；取消/失败后重试不复制消息或领域任务 |
 | `agent_delegations/delegation_dependencies` | parent_run、session、service_task、agent_role/version、task_kind、input_hash/证据版本、控制/父租约版本、状态、deadline、budget/checkpoint/result 引用；依赖结果及版本 | `(tenant_id,parent_run_id,service_task_id,agent_role,task_kind,input_hash)` 唯一；复合外键确保同会话任务/结果；依赖无环由服务校验；待领取/到期索引 |
 | `delegation_attempts/agent_results` | 委派、attempt_no、lease_epoch/expiry、Provider/Prompt/Schema 版本、结果引用/候选、用量、错误；唯一生效结果 | 尝试序号唯一、各次历史留存；每委派至多一个已接纳结果；只接受当前租约/输入/控制版本，迟到结果只留尝试审计 |
@@ -463,7 +464,6 @@ LangGraph 的 Checkpointer 使用生产持久化实现；thread ID 由服务端�
 | `service_context_changed` | `changed_fields/reason_codes/version` | agent |
 | `queue_item_changed` | `queue_item_id/priority/assignee_id/lease_expires_at/sla_status/version` | agent |
 | `media_job_changed` | `media_id/media_type/status/failure_code` | buyer、agent |
-| `live_video_status_changed` | `video_session_id/status/participant_roles/recording_status/version` | buyer、agent |
 | `run_archive_ready` | `run_id/archive_id/manifest_version/redaction_level/content_sha256` | agent |
 | `heartbeat` | `server_time` | buyer、agent |
 
@@ -528,3 +528,9 @@ Task 更新不得覆盖人工排队或接管。应用回滚后未结新案件转
 当前后端已测试基础归属、CSRF、接管、幂等、附件隔离、真实进程重启与事件恢复；上述完整矩阵的多租户、权益竞争、外部回调、删除/备份和合同兼容仍待验收。
 
 参考：[RFC 9457 Problem Details](https://www.rfc-editor.org/rfc/rfc9457.html)、[RFC 9700 OAuth 2.0 Security BCP](https://www.rfc-editor.org/rfc/rfc9700.html)、[AWS Transactional Outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)、[LangGraph Durable Execution](https://docs.langchain.com/oss/python/langgraph/durable-execution)。
+
+## 10. 2026-10-16 当前实现核查
+
+[全模块评估](../../验证与运行/系统全模块技术与架构评估报告-2026-10-16.md)确认 I04 外部调用早于命令校验、I05 买家 citations 含内部检索字段、I06 公开目录返回 private 文档元数据、I09 Knowledge 缺禁止自批约束、I11 状态字段宽松导致枚举漂移。工作台“我处理中”还缺归属投影（I07）。
+
+本专项的身份、最小投影、命令先验证、独立审批与严格状态合同继续有效；生成检查通过仅证明代码与制品一致。修复按评估 W3/W4/W5 执行，加入缺头上游零调用、匿名/买家字段白名单、私有目录不可见、禁止自批、跨员工归属和非法枚举反例；不把本机单组织验证扩大为多租户或生产权限已通过。

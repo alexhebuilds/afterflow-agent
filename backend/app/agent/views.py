@@ -32,6 +32,7 @@ class MessageView(BaseModel):
     role: Literal["buyer", "ai", "human", "system"]
     content: str
     citations: list[dict]
+    attachment_refs: list[str] = Field(default_factory=list)
     created_at: datetime
 
 
@@ -58,7 +59,7 @@ class ProposalReview(BaseModel):
     address_summary: str
     sn_summary: str | None
     materials: list[str]
-    integration_mode: Literal["assisted"]
+    integration_mode: Literal["assisted", "sandbox", "external"]
 
 
 class ChallengeView(BaseModel):
@@ -94,10 +95,11 @@ class CaseView(BaseModel):
     case_ref: str
     status: str
     version: int
-    integration_mode: Literal["assisted", "external"]
+    integration_mode: Literal["assisted", "sandbox", "external"]
     action_type: str
     summary: str
     latest_note: str | None = None
+    reviewer_owned: bool = False
 
 
 class ServiceSummaryView(BaseModel):
@@ -113,6 +115,27 @@ class ServiceSummaryView(BaseModel):
     automation_outcome: str | None
     handoff_status: str
     conversation_status: str
+
+
+class EmotionView(BaseModel):
+    level: Literal["neutral", "dissatisfied", "enraged", "complaint_risk"]
+    labels: list[Literal["dissatisfaction", "rage", "complaint_risk"]]
+    urgency: Literal["normal", "medium", "high", "critical"]
+    transition: Literal["initial", "steady", "escalated", "deescalated"]
+    strategy: Literal[
+        "standard",
+        "comfort_first",
+        "rapid_resolution",
+        "escalation_alert",
+    ]
+    queue_priority: int = Field(ge=0, le=100)
+    turn: int = Field(ge=0)
+    effective_turn: int = Field(ge=0)
+    adjustment_lag_turns: Literal[0] = 0
+
+
+class StaffServiceSummaryView(ServiceSummaryView):
+    emotion: EmotionView
 
 
 class ServiceView(ServiceSummaryView):

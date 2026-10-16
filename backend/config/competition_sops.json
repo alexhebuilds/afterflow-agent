@@ -1,0 +1,151 @@
+{
+  "schema_version": "competition-sops.v1",
+  "manifest_version": "2026-10-15.1",
+  "scope": "competition_sandbox_review_required",
+  "provenance": "Normalized competition Q&A records with runtime_eligible=true. This manifest is not a production policy publication.",
+  "sops": [
+    {
+      "id": "competition-sop-t2080-e4-v1",
+      "product": "T2080",
+      "title": "[赛事沙箱] S1 Pro E4 侧刷异常排障",
+      "symptoms": ["E4", "侧刷异常", "side brush error", "side brush abnormal"],
+      "source_ids": ["knowledge-7ee68e3725162ccb"],
+      "countries": [],
+      "channels": [],
+      "steps": [
+        {
+          "instruction": "取下机器人污水箱，将机器人翻转，拆下侧刷并清除缠绕的异物。",
+          "expected_observation": "侧刷及其转轴周围无毛发、线材或其他异物缠绕。",
+          "stop_condition": "无法安全翻转设备、部件破损或存在液体渗入时停止操作。",
+          "source_id": "knowledge-7ee68e3725162ccb",
+          "next_by_result": {
+            "not_resolved": 1,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "重新安装侧刷和污水箱，按一次启动/暂停键，观察设备是否恢复。",
+          "expected_observation": "E4 提示消失且侧刷能够正常转动。",
+          "stop_condition": "出现异响、焦味或部件松脱时立即停止。",
+          "source_id": "knowledge-7ee68e3725162ccb",
+          "next_by_result": {
+            "not_resolved": "complete",
+            "unsafe": "handoff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "competition-sop-t2080-charge-v1",
+      "product": "T2080",
+      "title": "[赛事沙箱] S1 Pro 无法充电排障",
+      "symptoms": ["无法充电", "不能充电", "充电失败", "unable to charge", "charging failed"],
+      "source_ids": ["knowledge-7485e88b719b113f"],
+      "countries": [],
+      "channels": [],
+      "steps": [
+        {
+          "instruction": "确认基站已通电，并检查屏幕及水箱内部指示灯是否亮起。",
+          "expected_observation": "基站指示灯正常亮起。",
+          "stop_condition": "电源线、插座或基站出现破损、发热、焦味时停止。",
+          "source_id": "knowledge-7485e88b719b113f",
+          "next_by_result": {
+            "not_resolved": 1,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "若基站未通电，确认后部电源线插紧，并在安全前提下更换插座测试。",
+          "expected_observation": "基站恢复供电，指示灯亮起。",
+          "stop_condition": "插座或电源线异常时停止，不继续通电测试。",
+          "source_id": "knowledge-7485e88b719b113f",
+          "next_by_result": {
+            "not_resolved": 2,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "断开设备操作后，擦拭机器人和基站的充电触点，确保表面无污渍。",
+          "expected_observation": "两侧充电触点清洁、无明显异物。",
+          "stop_condition": "触点破损、腐蚀或有液体时停止。",
+          "source_id": "knowledge-7485e88b719b113f",
+          "next_by_result": {
+            "not_resolved": 3,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "将机器人正确放回基站并保持触点接触，等待 5 分钟后观察是否开始充电。",
+          "expected_observation": "设备显示正在充电或电量开始上升。",
+          "stop_condition": "设备出现异常发热、异响或焦味时立即停止。",
+          "source_id": "knowledge-7485e88b719b113f",
+          "next_by_result": {
+            "not_resolved": "complete",
+            "unsafe": "handoff"
+          }
+        }
+      ]
+    },
+    {
+      "id": "competition-sop-t2080-leak-v1",
+      "product": "T2080",
+      "title": "[赛事沙箱] S1 Pro 拖地漏水排障",
+      "symptoms": ["漏水", "污水滴落", "地面有污水", "leaking water", "dirty water leakage"],
+      "source_ids": ["knowledge-d5c35ae920b5dd56"],
+      "countries": [],
+      "channels": [],
+      "steps": [
+        {
+          "instruction": "水平抬起机器人，观察污水箱底部的污渍和漏水位置。",
+          "expected_observation": "能够确认漏水或污渍的大致区域。",
+          "stop_condition": "设备持续大量漏水或无法安全抬起时停止。",
+          "source_id": "knowledge-d5c35ae920b5dd56",
+          "next_by_result": {
+            "not_resolved": 1,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "打开磁吸上盖，检查污水箱两端红色卡扣是否扣紧、污水箱与机器人之间是否有缝隙。",
+          "expected_observation": "两端卡扣到位且污水箱安装无明显缝隙。",
+          "stop_condition": "卡扣或箱体破损时停止。",
+          "source_id": "knowledge-d5c35ae920b5dd56",
+          "next_by_result": {
+            "not_resolved": 2,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "取出污水箱，检查上方是否积水，并清洁污水箱内部水槽和密封圈。",
+          "expected_observation": "水槽和密封圈洁净、无明显异物。",
+          "stop_condition": "密封圈破损或内部出现无法处理的积水时停止。",
+          "source_id": "knowledge-d5c35ae920b5dd56",
+          "next_by_result": {
+            "not_resolved": 3,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "检查回充传感器镜片及注水接口附近是否凸起、破损或有异物。",
+          "expected_observation": "镜片和接口无凸起、破损或异物。",
+          "stop_condition": "发现结构破损时停止。",
+          "source_id": "knowledge-d5c35ae920b5dd56",
+          "next_by_result": {
+            "not_resolved": 4,
+            "unsafe": "handoff"
+          }
+        },
+        {
+          "instruction": "转动滚筒拖布并清除可见异物，重新安装后短时测试是否仍漏水。",
+          "expected_observation": "短时测试中不再出现污水滴落。",
+          "stop_condition": "测试时继续大量漏水、异响或部件卡滞时立即停止。",
+          "source_id": "knowledge-d5c35ae920b5dd56",
+          "next_by_result": {
+            "not_resolved": "complete",
+            "unsafe": "handoff"
+          }
+        }
+      ]
+    }
+  ]
+}

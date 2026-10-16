@@ -1,16 +1,18 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, MoreVertical, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2 } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { useSpeech } from './speech'
 import { api, apiUrl, ApiError, usePortal } from './store'
 import { date, label, type ServiceDetail } from './types'
+import { useVoice } from './voice'
 const props = defineProps<{ serviceRef: string; staff?: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
 const portal = usePortal()
 const speech = useSpeech()
+const voice = useVoice()
 const service = ref<ServiceDetail>()
 const draft = ref('')
 const tab = ref('conversation')
@@ -19,10 +21,19 @@ const confirming = ref(false)
 const error = ref('')
 const connection = ref('connecting')
 const useImages = ref(false)
+const pendingAttachmentRefs = ref<string[]>([])
 const uploadStatus = ref('')
 const failedUpload = ref<File>()
 const messageLimit = ref(30)
 const messageQuery = ref('')
+const autoSpeechKey = 'traceweave:auto-speech'
+const autoSpeechEnabled = ref(localStorage.getItem(autoSpeechKey) !== 'false')
+const handsFreeEnabled = ref(false)
+const handsFreeAvailable = computed(() =>
+  !props.staff
+  && !!portal.capabilities?.ai
+  && !!portal.capabilities?.asr
+  && !!portal.capabilities?.speech)
 const note = ref('')
 const facts = ref('')
 const tried = ref('')
@@ -65,9 +76,38 @@ const hasEarlierMessages = computed(() =>
 const serviceSpeechActive = computed(() =>
   speech.status !== 'idle'
   && !!service.value?.messages.some(message => message.id === speech.activeId))
+const pendingAttachments = computed(() => {
+  const refs = new Set(pendingAttachmentRefs.value)
+  return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
+})
+const pendingVisualAttachments = computed(() =>
+  pendingAttachments.value.filter(item =>
+    item.mime.startsWith('image/') || item.mime.startsWith('video/')))
+const voiceBlocksComposer = computed(() => voice.isRecording || voice.isProcessing)
+const voiceHint = computed(() => {
+  const endpoint = Number.isInteger(voice.endpointSeconds)
+    ? String(voice.endpointSeconds)
+    : voice.endpointSeconds.toFixed(1)
+  if (voice.status === 'recording') {
+    return voice.silenceRemaining
+      ? `检测到停顿，约 ${voice.silenceRemaining} 秒后自动${handsFreeEnabled.value ? '发送' : '结束'}`
+      : `正在录音 ${voice.recordingSeconds}s；说完后静音 ${endpoint} 秒自动${handsFreeEnabled.value ? '发送' : '结束'}`
+  }
+  if (voice.status === 'silence_detected') return '录音已结束，正在准备转写'
+  if (voice.status === 'transcribing') return '正在转写，完成后可在输入框修改'
+  if (voice.status === 'reviewing') {
+    return handsFreeEnabled.value
+      ? '转写已完成，正在自动发送'
+      : '转写已填入输入框，请确认或修改后发送'
+  }
+  if (voice.status === 'submitting') return '正在发送已确认的语音草稿'
+  return voice.error
+})
 const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => {
   if (ended.value) return 'success'
-  if (busy.value || ['pending', 'running'].includes(service.value?.run?.run_status ?? '')) {
+  if (voice.isRecording) return 'listening'
+  if (voice.isProcessing || busy.value
+    || ['pending', 'running'].includes(service.value?.run?.run_status ?? '')) {
     return 'thinking'
   }
   if (composerFocused.value) return 'listening'
@@ -85,6 +125,52 @@ let stream: EventSource | undefined
 let generation = 0
 let refreshing = false
 let needsRefresh = false
+let messageBaselineReady = false
+let pendingAutoSpeech: ServiceDetail['messages'][number] | undefined
+const knownMessageIds = new Set<string>()
+
+function speakNewReply(
+  message: ServiceDetail['messages'][number],
+  current: number,
+) {
+  if (
+    current !== generation
+    || props.staff
+    || !autoSpeechEnabled.value
+    || document.visibilityState !== 'visible'
+    || !service.value?.messages.some(item => item.id === message.id)
+  ) return
+  if (voice.status === 'submitting') {
+    pendingAutoSpeech = message
+    return
+  }
+  if (voice.status !== 'idle') return
+  void speech.speakMessage(
+    message.id,
+    message.content,
+    !!portal.capabilities?.speech,
+    { allowBrowserFallback: false },
+  )
+}
+
+function acceptService(value: ServiceDetail, current: number) {
+  const newReplies = messageBaselineReady
+    ? value.messages.filter(message =>
+        !knownMessageIds.has(message.id) && ['ai', 'human', 'system'].includes(message.role))
+    : []
+  value.messages.forEach(message => knownMessageIds.add(message.id))
+  messageBaselineReady = true
+  service.value = value
+  const latestReply = newReplies.at(-1)
+  if (latestReply) speakNewReply(latestReply, current)
+}
+
+function flushPendingSpeech(current: number) {
+  const message = pendingAutoSpeech
+  pendingAutoSpeech = undefined
+  if (message) speakNewReply(message, current)
+}
+
 async function refresh() {
   if (refreshing) { needsRefresh = true; return }
   const current = generation
@@ -92,7 +178,7 @@ async function refresh() {
   try {
     const value = await api<ServiceDetail>(`/services/${props.serviceRef}`)
     if (current !== generation || (service.value && service.value.version > value.version)) return
-    service.value = value
+    acceptService(value, current)
     if (!summaryDirty.value) {
       facts.value = value.staff?.summary.facts ?? ''
       tried.value = value.staff?.summary.tried ?? ''
@@ -112,9 +198,13 @@ async function refresh() {
   }
 }
 watch(() => props.serviceRef, async () => {
+  handsFreeEnabled.value = false
   speech.stop()
+  voice.cancel()
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
+  pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
+  knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
   if (!props.staff) {
     try {
@@ -142,7 +232,56 @@ watch(draft, value => {
   if (value) localStorage.setItem(messageDraftKey.value, JSON.stringify({ text: value, at: Date.now() }))
   else localStorage.removeItem(messageDraftKey.value)
 })
-onBeforeUnmount(() => { generation++; stream?.close(); speech.stop() })
+watch(autoSpeechEnabled, enabled => {
+  localStorage.setItem(autoSpeechKey, String(enabled))
+  if (!enabled) speech.stop()
+})
+watch(() => voice.status, async status => {
+  if (
+    handsFreeEnabled.value
+    && (status === 'error' || (status === 'idle' && !!voice.error))
+  ) {
+    handsFreeEnabled.value = false
+    return
+  }
+  if (props.staff || status !== 'reviewing' || !voice.draftText.trim()) return
+  draft.value = voice.draftText.trim()
+  if (handsFreeEnabled.value) {
+    await nextTick()
+    if (voice.status === 'reviewing' && draft.value.trim() === voice.draftText.trim()) {
+      void send()
+    }
+    return
+  }
+  document.querySelector<HTMLTextAreaElement>(`#reply-${props.serviceRef}`)?.focus()
+})
+watch(() => speech.status, (status, previous) => {
+  if (!handsFreeEnabled.value) return
+  if (status === 'error') {
+    handsFreeEnabled.value = false
+    voice.cancel()
+    portal.notify('连续语音已暂停，请检查语音服务后重试')
+    return
+  }
+  if (
+    status === 'idle'
+    && ['preparing', 'playing', 'paused'].includes(previous)
+    && service.value?.can_reply
+    && !ended.value
+  ) {
+    window.setTimeout(() => {
+      if (
+        handsFreeEnabled.value
+        && voice.status === 'idle'
+        && speech.status === 'idle'
+        && !busy.value
+      ) {
+        void voice.startRecording({ endpointSilenceMs: 1_200 })
+      }
+    }, 200)
+  }
+})
+onBeforeUnmount(() => { generation++; stream?.close(); speech.stop(); voice.cancel() })
 
 async function run(path: string, body: unknown): Promise<boolean> {
   if (busy.value) return false
@@ -151,7 +290,7 @@ async function run(path: string, body: unknown): Promise<boolean> {
   try {
     const result = await api<ServiceDetail>(`/services/${props.serviceRef}/${path}`, 'POST', body)
     if (current !== generation) return false
-    if (!service.value || result.version >= service.value.version) service.value = result
+    if (!service.value || result.version >= service.value.version) acceptService(result, current)
     emit('changed')
     return true
   } catch (e) {
@@ -168,7 +307,7 @@ async function run(path: string, body: unknown): Promise<boolean> {
             const retry = await api<ServiceDetail>(`/services/${props.serviceRef}/messages`, 'POST',
               { ...(body as Record<string, unknown>), expected_version: service.value.version })
             if (current !== generation) return false
-            if (retry.version >= service.value.version) service.value = retry
+            if (retry.version >= service.value.version) acceptService(retry, current)
             error.value = ''; emit('changed'); return true
           } catch (retryError) {
             error.value = (retryError as Error).message
@@ -248,29 +387,72 @@ async function externalCase(id: string, version: number, operation: 'submit' | '
   await run(`cases/${id}/${operation}`, { expected_version: service.value!.version,
     case_id: id, case_version: version })
 }
+async function sandboxCase(id: string, version: number,
+  transition: 'start_fulfillment' | 'complete' | 'reject') {
+  await run(`cases/${id}/sandbox-transition`, { expected_version: service.value!.version,
+    case_id: id, case_version: version, transition,
+    note: reviewNote.value || (transition === 'complete'
+      ? '赛事沙箱已核验履约完成回执'
+      : '赛事沙箱已核验当前办理状态') })
+}
 async function send() {
-  if (!draft.value.trim()) return
+  if (!draft.value.trim() || voiceBlocksComposer.value) return
+  const current = generation
+  const voiceDraft = voice.status === 'reviewing'
+  if (voiceDraft) voice.confirm()
   const ok = await run('messages', {
-    content: draft.value, expected_version: service.value!.version, use_images: useImages.value,
+    content: draft.value.trim(), expected_version: service.value!.version, use_images: useImages.value,
+    attachment_refs: pendingAttachmentRefs.value,
   })
   if (ok) {
     draft.value = ''
     localStorage.removeItem(messageDraftKey.value)
     useImages.value = false
+    pendingAttachmentRefs.value = []
+    if (voiceDraft) voice.cancel()
+    flushPendingSpeech(current)
+  } else if (voiceDraft) {
+    pendingAutoSpeech = undefined
+    voice.submissionFailed()
   }
 }
 async function uploadFiles(files: File[]) {
   for (const file of files.slice(0, 4)) {
     uploadStatus.value = `正在上传 ${file.name}`
+    const known = new Set(service.value?.attachments.map(item => item.id) ?? [])
     const form = new FormData(); form.set('file', file)
     if (!await run('attachments', form)) {
       failedUpload.value = file
       uploadStatus.value = `${file.name} 上传失败`
       return
     }
+    const uploaded = service.value?.attachments.find(item => !known.has(item.id))
+    if (uploaded && !pendingAttachmentRefs.value.includes(uploaded.id)) {
+      pendingAttachmentRefs.value.push(uploaded.id)
+      if (
+        portal.capabilities?.vision
+        && (uploaded.mime.startsWith('image/') || uploaded.mime.startsWith('video/'))
+      ) useImages.value = true
+    }
   }
   failedUpload.value = undefined
   uploadStatus.value = files.length ? `已上传 ${Math.min(files.length, 4)} 个材料` : ''
+}
+function messageAttachments(message: ServiceDetail['messages'][number]) {
+  const refs = new Set(message.attachment_refs)
+  return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
+}
+function messageSpeechParts(message: ServiceDetail['messages'][number]) {
+  if (speech.activeId !== message.id || !speech.activeText) {
+    return [{ text: message.content, active: false }]
+  }
+  const offset = message.content.indexOf(speech.activeText)
+  if (offset < 0) return [{ text: message.content, active: false }]
+  return [
+    { text: message.content.slice(0, offset), active: false },
+    { text: speech.activeText, active: true },
+    { text: message.content.slice(offset + speech.activeText.length), active: false },
+  ].filter(part => part.text)
 }
 async function upload(event: Event) {
   const input = event.target as HTMLInputElement
@@ -296,6 +478,34 @@ function composerKeydown(event: KeyboardEvent) {
   if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return
   event.preventDefault()
   void send()
+}
+function toggleVoice() {
+  if (voice.isRecording) {
+    voice.stopRecording()
+    return
+  }
+  if (voice.isProcessing) return
+  speech.stop()
+  void voice.startRecording({
+    endpointSilenceMs: handsFreeEnabled.value ? 1_200 : 3_000,
+  })
+}
+function toggleHandsFree() {
+  if (!handsFreeEnabled.value) {
+    voice.cancel()
+    speech.stop()
+    return
+  }
+  if (!handsFreeAvailable.value) {
+    handsFreeEnabled.value = false
+    portal.notify('连续语音需要同时启用 AI、语音识别和云端朗读')
+    return
+  }
+  autoSpeechEnabled.value = true
+  speech.stop()
+  voice.cancel()
+  portal.notify('连续语音已开启，说完停顿约 1.2 秒后会自动发送')
+  void voice.startRecording({ endpointSilenceMs: 1_200 })
 }
 function scrollToLatest() {
   document.querySelector('.composer')?.scrollIntoView({ behavior: 'smooth', block: 'end' })
@@ -358,7 +568,8 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       <div v-if="error" class="error" role="alert">{{ error }}</div>
       <div v-if="service.run && !ended" class="run-progress" aria-live="polite">
         <span>{{ service.handoff ? '等待工作人员' : label(service.run.public_stage) }}</span>
-        <span v-if="staff && service.emotion_tone && service.emotion_tone !== 'neutral'" class="badge emotion" :class="service.emotion_tone">{{ ({ at_risk: '投诉风险', angry: '强烈不满', frustrated: '焦急不安' } as Record<string, string>)[service.emotion_tone] }}</span>
+        <span v-if="staff && service.emotion_tone && service.emotion_tone !== 'neutral'" class="badge emotion" :class="service.emotion_tone">{{ ({ at_risk: '投诉风险', angry: '暴怒', frustrated: '不满' } as Record<string, string>)[service.emotion_tone] }}</span>
+        <span v-if="staff && ['high', 'critical'].includes(service.staff?.emotion.urgency ?? '')" class="badge urgency">{{ service.staff?.emotion.urgency === 'critical' ? '高危紧急' : '紧急' }}</span>
         <span v-if="service.handoff" class="badge handoff-queued">{{ ({ queued: '排队中', active: '处理中', completed: '已完成' } as Record<string, string>)[service.handoff_status] || service.handoff_status }}</span>
         <div class="button-row">
           <button v-if="!staff && ['pending', 'running'].includes(service.run.run_status)" class="text-link" :disabled="busy" @click="runControl('cancel-run')">停止本轮处理</button>
@@ -417,7 +628,17 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       <article v-for="item in service.cases" :key="item.id" class="task-card">
         <div class="section-heading"><h3>{{ label(item.action_type) }}</h3><span class="badge">{{ label(item.status) }}</span></div>
         <p>{{ item.summary }}</p><p v-if="item.latest_note" class="resolution">工作人员办理反馈：{{ item.latest_note }}</p><p class="quiet">{{ item.case_ref }} · {{ label(item.status) }} · {{ label(item.integration_mode) }}</p>
-        <div v-if="staff && !ended" class="button-row"><button v-if="item.status === 'recorded'" class="button small" :disabled="busy" @click="reviewCase(item.id, item.version, 'claim')">领取办理任务</button><button v-if="portal.capabilities?.cases && ['human_reviewing', 'manual_review'].includes(item.status)" class="button primary small" :disabled="busy" @click="externalCase(item.id, item.version, 'submit')">提交外部办理</button><button v-if="portal.capabilities?.cases && item.integration_mode === 'external' && ['accepted', 'in_progress'].includes(item.status)" class="button small" :disabled="busy" @click="externalCase(item.id, item.version, 'sync')">同步外部状态</button><button class="text-link" :disabled="busy || !reviewNote.trim()" @click="reviewCase(item.id, item.version, 'request_material')">要求补充材料</button><button class="text-link" :disabled="busy || !reviewNote.trim()" @click="reviewCase(item.id, item.version, 'reject')">记录审核拒绝</button><button class="text-link" :disabled="busy" @click="reviewCase(item.id, item.version, 'release')">交回办理队列</button></div>
+        <div v-if="staff && !ended" class="button-row">
+          <button v-if="(item.status === 'recorded' || item.integration_mode === 'sandbox' && item.status === 'accepted') && !item.reviewer_owned" class="button small" :disabled="busy" @click="reviewCase(item.id, item.version, 'claim')">领取办理任务</button>
+          <button v-if="portal.capabilities?.cases && ['human_reviewing', 'manual_review'].includes(item.status)" class="button primary small" :disabled="busy" @click="externalCase(item.id, item.version, 'submit')">提交外部办理</button>
+          <button v-if="portal.capabilities?.cases && item.integration_mode === 'external' && ['accepted', 'in_progress'].includes(item.status)" class="button small" :disabled="busy" @click="externalCase(item.id, item.version, 'sync')">同步外部状态</button>
+          <button v-if="item.integration_mode === 'sandbox' && item.reviewer_owned && item.status === 'accepted'" class="button primary small" :disabled="busy" @click="sandboxCase(item.id, item.version, 'start_fulfillment')">开始沙箱履约</button>
+          <button v-if="item.integration_mode === 'sandbox' && item.reviewer_owned && item.status === 'in_progress'" class="button primary small" :disabled="busy" @click="sandboxCase(item.id, item.version, 'complete')">确认沙箱完成</button>
+          <button v-if="item.reviewer_owned" class="text-link" :disabled="busy || !reviewNote.trim()" @click="reviewCase(item.id, item.version, 'request_material')">要求补充材料</button>
+          <button v-if="item.reviewer_owned && item.integration_mode !== 'sandbox'" class="text-link" :disabled="busy || !reviewNote.trim()" @click="reviewCase(item.id, item.version, 'reject')">记录审核拒绝</button>
+          <button v-if="item.reviewer_owned && item.integration_mode === 'sandbox' && ['accepted', 'in_progress'].includes(item.status)" class="text-link" :disabled="busy" @click="sandboxCase(item.id, item.version, 'reject')">拒绝沙箱办理</button>
+          <button v-if="item.reviewer_owned" class="text-link" :disabled="busy" @click="reviewCase(item.id, item.version, 'release')">交回办理队列</button>
+        </div>
       </article>
       <details v-if="!staff && !ended" class="task-card">
         <summary>更正已提供的信息</summary>
@@ -446,7 +667,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <button class="icon-button" aria-label="刷新服务" @click="refresh"><RefreshCw :size="15" /></button>
       </div>
       <div v-if="serviceSpeechActive" class="speech-player" role="status" aria-live="polite">
-        <span><Volume2 :size="16" /><span><strong>{{ speechStatusLabel }}</strong><small>{{ speech.source === 'api_tts' ? '云端 TTS' : '本机朗读' }}{{ speech.energyAvailable ? ' · 实时音频能量' : '' }}</small></span><span v-if="speech.energyAvailable" class="speech-energy" aria-hidden="true"><i v-for="factor in [0.7, 1, 0.82, 0.58, 0.9]" :key="factor" :style="{ height: `${4 + speech.energy * 18 * factor}px` }" /></span></span>
+        <span><Volume2 :size="16" /><span><strong>{{ speechStatusLabel }}</strong><small>{{ speech.source === 'api_tts' ? '云端 TTS' : '本机朗读' }}{{ speech.segmentCount > 1 ? ` · ${speech.segmentIndex + 1}/${speech.segmentCount} 句` : '' }}{{ speech.energyAvailable ? ' · 实时音频能量' : '' }}</small></span><span v-if="speech.energyAvailable" class="speech-energy" aria-hidden="true"><i v-for="factor in [0.7, 1, 0.82, 0.58, 0.9]" :key="factor" :style="{ height: `${4 + speech.energy * 18 * factor}px` }" /></span></span>
         <div>
           <button v-if="speech.status === 'playing'" type="button" class="icon-button" aria-label="暂停朗读" title="暂停朗读" @click="speech.pause"><Pause :size="15" /></button>
           <button v-if="speech.status === 'paused'" type="button" class="icon-button" aria-label="继续朗读" title="继续朗读" @click="speech.resume"><Play :size="15" /></button>
@@ -457,20 +678,38 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <div class="message-tools">
           <button v-if="hasEarlierMessages" class="text-link" @click="messageLimit += 30">加载更早消息</button>
           <label v-if="staff"><span class="sr-only">查找沟通记录</span><input v-model="messageQuery" placeholder="查找沟通记录"></label>
+          <template v-else>
+            <label class="auto-speech-toggle" title="新回复完成后自动朗读"><input v-model="autoSpeechEnabled" type="checkbox" :disabled="handsFreeEnabled">自动朗读新回复</label>
+            <label class="auto-speech-toggle hands-free-toggle" :title="handsFreeAvailable ? '停说约 1.2 秒后自动发送；回答结束后继续倾听' : '需要同时启用 AI、语音识别和云端朗读'"><input v-model="handsFreeEnabled" type="checkbox" :disabled="!handsFreeAvailable" @change="toggleHandsFree">连续语音</label>
+          </template>
           <button v-if="service.messages.length > 8" class="text-link" @click="scrollToLatest">回到最新</button>
         </div>
         <ol class="messages" aria-label="沟通记录">
           <li v-for="m in visibleMessages" :key="m.id" class="message" :class="m.role">
             <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time><button v-if="m.role !== 'buyer'" class="icon-button" :aria-label="speech.activeId === m.id && speech.status === 'playing' ? '暂停这条回复' : speech.activeId === m.id && speech.status === 'paused' ? '继续这条回复' : speech.activeId === m.id && speech.status === 'preparing' ? '取消准备朗读' : '朗读这条回复'" :title="speech.activeId === m.id ? speechStatusLabel : '朗读这条回复'" @click="toggleSpeech(m)"><LoaderCircle v-if="speech.activeId === m.id && speech.status === 'preparing'" class="spin" :size="14" /><Pause v-else-if="speech.activeId === m.id && speech.status === 'playing'" :size="14" /><Play v-else-if="speech.activeId === m.id && speech.status === 'paused'" :size="14" /><Volume2 v-else :size="14" /></button></div>
-            <p>{{ m.content }}</p>
+            <p :class="{ 'speech-synced-text': speech.activeId === m.id && !!speech.activeText }"><span v-for="(part, index) in messageSpeechParts(m)" :key="index" :class="{ active: part.active }">{{ part.text }}</span></p>
+            <div v-if="messageAttachments(m).length" class="message-attachments">
+              <a v-for="item in messageAttachments(m)" :key="item.id" :href="item.url" target="_blank" rel="noopener">
+                <img v-if="item.mime.startsWith('image/')" :src="item.url" :alt="item.name">
+                <FileUp v-else :size="14" />
+                <span>{{ item.name }}</span>
+              </a>
+            </div>
             <details v-if="m.citations.length" class="citations"><summary>查看参考资料 · {{ m.citations.length }}</summary><a v-for="source in m.citations" :key="source.id" :href="source.url" target="_blank" rel="noopener noreferrer"><span>{{ source.title }}{{ source.page ? ` · 第 ${source.page} 页` : '' }} <ArrowUpRight :size="13" /></span><small>{{ source.content.slice(0, 220) }}…</small></a></details>
           </li>
         </ol>
         <form v-if="!ended" class="composer" @submit.prevent="send">
           <label class="sr-only" :for="`reply-${serviceRef}`">{{ staff ? '回复买家' : '补充问题或反馈结果' }}</label>
-          <textarea :id="`reply-${serviceRef}`" v-model="draft" rows="3" maxlength="8000" :disabled="staff && !service.can_reply" :placeholder="staff && !service.can_reply ? '接管服务后可以回复买家' : '补充问题或反馈处理结果…'" required @focus="composerFocused = true" @blur="composerFocused = false" @keydown="composerKeydown" @paste="pasteFiles" @dragover.prevent @drop.prevent="dropFiles" />
-          <label v-if="!staff && portal.capabilities?.vision && service.attachments.some(a => a.mime.startsWith('image/'))" class="check-label"><input v-model="useImages" type="checkbox"> 将最新图片交给 AI 分析（会发送至模型服务）</label>
-          <div class="composer-bottom"><label v-if="!staff" class="file-button"><FileUp :size="17" /> 添加材料<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" :disabled="busy" @change="upload"></label><span class="quiet">{{ uploadStatus || (staff ? '回复对买家可见；Enter 发送，Shift+Enter 换行' : '可粘贴或拖入材料；Enter 发送，Shift+Enter 换行') }}</span><button v-if="failedUpload" type="button" class="text-link" :disabled="busy" @click="retryUpload">重试上传</button><button class="button primary small" :disabled="busy || !draft.trim() || !service.can_reply"><Send :size="15" />{{ busy ? '提交中…' : '发送' }}</button></div>
+          <textarea :id="`reply-${serviceRef}`" v-model="draft" rows="3" maxlength="8000" :disabled="(staff && !service.can_reply) || (!staff && voiceBlocksComposer)" :placeholder="staff && !service.can_reply ? '接管服务后可以回复买家' : '补充问题或反馈处理结果…'" required @focus="composerFocused = true" @blur="composerFocused = false" @keydown="composerKeydown" @paste="pasteFiles" @dragover.prevent @drop.prevent="dropFiles" />
+          <label v-if="!staff && portal.capabilities?.vision && pendingVisualAttachments.length" class="check-label"><input v-model="useImages" type="checkbox"> 分析本轮新上传的图片或视频</label>
+          <div class="composer-bottom">
+            <label v-if="!staff" class="file-button"><FileUp :size="17" /> 添加材料<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" :disabled="busy" @change="upload"></label>
+            <button v-if="!staff" type="button" class="voice-composer-button icon-button" :class="{ active: voice.isRecording, reviewing: voice.status === 'reviewing' }" :disabled="busy || voice.isProcessing || !service.can_reply || !portal.capabilities?.asr" :aria-label="voice.isRecording ? '停止录音' : voice.status === 'reviewing' ? '重新录制' : '语音输入'" :title="portal.capabilities?.asr ? (voice.isRecording ? '停止录音' : '语音输入') : '语音识别暂不可用'" @click="toggleVoice"><Mic :size="16" /></button>
+            <span class="quiet" :class="{ 'voice-status-text': voice.active || voice.error }">{{ voiceHint || uploadStatus || (staff ? '回复对买家可见；Enter 发送，Shift+Enter 换行' : '可粘贴或拖入材料；Enter 发送，Shift+Enter 换行') }}</span>
+            <button v-if="!staff && voice.status === 'reviewing'" type="button" class="icon-button voice-cancel-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="14" /></button>
+            <button v-if="failedUpload" type="button" class="text-link" :disabled="busy" @click="retryUpload">重试上传</button>
+            <button class="button primary small" :disabled="busy || voiceBlocksComposer || !draft.trim() || !service.can_reply"><Send :size="15" />{{ busy || voice.status === 'submitting' ? '提交中…' : '发送' }}</button>
+          </div>
         </form>
       </div>
       <div v-else-if="tab === 'materials'" class="materials">

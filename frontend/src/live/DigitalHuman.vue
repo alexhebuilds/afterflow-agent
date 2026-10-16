@@ -69,15 +69,18 @@ const statusLabel = computed(() => {
     welcome: '欢迎',
   }[visualState.value]
 })
-const caption = computed(() => ({
-  idle: '随时陪你确认问题',
-  listening: '正在听你描述问题',
-  thinking: '正在整理清晰的下一步',
-  speaking: '正在为你讲解处理建议',
-  comforting: '已经记录，会陪你继续处理',
-  success: '问题顺利解决',
-  welcome: '很高兴为你服务',
-})[visualState.value])
+const caption = computed(() => {
+  if (speechState.value && speech.activeText) return speech.activeText
+  return {
+    idle: '随时陪你确认问题',
+    listening: '正在听你描述问题',
+    thinking: '正在整理清晰的下一步',
+    speaking: '正在为你讲解处理建议',
+    comforting: '已经记录，会陪你继续处理',
+    success: '问题顺利解决',
+    welcome: '很高兴为你服务',
+  }[visualState.value]
+})
 const welcomeButtonLabel = computed(() => {
   if (welcomeStatus.value === 'playing') return '暂停小序欢迎语'
   if (welcomeStatus.value === 'paused') return '继续小序欢迎语'

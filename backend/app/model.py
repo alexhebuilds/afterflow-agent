@@ -6,10 +6,15 @@ from datetime import timedelta
 
 from sqlalchemy import or_, select
 
-from app.agent.domain import cancel_runs, confirmed_product, invalidate_product
+from app.agent.domain import (
+    cancel_runs,
+    confirmed_product,
+    invalidate_product,
+    request_handoff,
+)
 from app.agent.graph import execute_graph
 from app.agent.provider import ProviderError
-from app.agent.runtime import BudgetExceeded, Runtime, StaleRun
+from app.agent.runtime import BudgetExceeded, Runtime, StaleRun, hydrate_graph_state
 from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
 from app.knowledge import retrieve
@@ -33,7 +38,6 @@ def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> Non
     )
     db.add(job)
     db.flush()
-    from app.agent.domain import request_handoff
     from app.agent.graph import local_understanding
 
     signal = local_understanding(msg.content)
@@ -92,6 +96,7 @@ async def run_one() -> bool:
             job.state = "superseded"
             return True
         recovery = {}
+        recovery_state = None
         if job.current_attempt_id:
             old = db.get(RunAttempt, job.current_attempt_id)
             if (
@@ -102,6 +107,7 @@ async def run_one() -> bool:
                 and service.agent_state.get("understanding")
             ):
                 recovery = old.recovery
+                recovery_state = hydrate_graph_state(old, service, job)
             if old and old.status == "running":
                 old.status = "superseded"
                 old.finished_at = now()
@@ -133,10 +139,20 @@ async def run_one() -> bool:
         }
         if recovery:
             initial.update(
-                {
+                recovery_state
+                or {
                     "resume_from": "dispatch",
                     "understanding": service.agent_state["understanding"],
+                    "normalized_request": service.agent_state.get("normalized_request", {}),
                     "stop": False,
+                }
+            )
+            initial.update(
+                {
+                    "session_id": service.id,
+                    "run_id": job.id,
+                    "attempt_id": attempt.id,
+                    "source_message_id": job.message_id,
                 }
             )
         event(
@@ -193,6 +209,7 @@ async def run_one() -> bool:
                 attempt.manifest = runtime.manifest(db, attempt.status)
             return True
         attempt = db.get(RunAttempt, runtime.attempt_id)
+        pending_handoff = None
         if failed:
             answer = "AI 暂时无法完成处理。消息和进度已保存，可以重试此轮处理或请求工作人员协助。"
             citations = []
@@ -205,14 +222,26 @@ async def run_one() -> bool:
             answer = response["content"]
             citations = service.agent_state.get("citations", [])
             service.next_action = answer
+            pending_handoff = service.agent_state.get("pending_handoff")
         configured = bool(get_settings().llm_api_key and get_settings().llm_model)
         message(db, service, "system" if failed or not configured else "ai", answer, citations)
-        service.status = "waiting_user"
-        service.conversation_status = "waiting_user"
         job.state = "failed" if failed else "completed"
-        job.public_stage = "finished" if failed else "waiting_user"
         attempt.status = job.state
         attempt.finished_at = now()
+        if pending_handoff and not failed:
+            request_handoff(
+                db,
+                service,
+                pending_handoff["reason"],
+                preserve_job_id=job.id,
+                clear_response=False,
+            )
+            service.agent_state = {**service.agent_state, "pending_handoff": None}
+            job.public_stage = "waiting_human"
+        else:
+            service.status = "waiting_user"
+            service.conversation_status = "waiting_user"
+            job.public_stage = "finished" if failed else "waiting_user"
         attempt.manifest = runtime.manifest(db, job.state)
         event(
             db,
@@ -250,7 +279,7 @@ async def worker() -> None:
             log.exception("Graph worker unavailable")
             worked = False
         if not worked:
-            await asyncio.sleep(1)
+            await asyncio.sleep(get_settings().worker_poll_interval_seconds)
 
 
 def expire_human_leases():

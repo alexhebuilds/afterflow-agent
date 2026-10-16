@@ -1,0 +1,261 @@
+import hashlib
+import io
+import json
+import subprocess
+from types import SimpleNamespace
+from uuid import uuid4
+
+import pytest
+from PIL import Image
+from pydantic import ValidationError
+from sqlalchemy import select
+
+from app.agent.parts import assess_part_evidence
+from app.agent.schemas import VisualEvidence, VisualRegion
+from app.config import get_settings
+from app.db import Job, SessionLocal
+from app.media import VisualInput, ffmpeg_executable, prepare_visual_inputs
+from app.visual_catalog import retrieve_visual_product_candidates
+
+
+def identify(client):
+    identity = client.get("/api/auth/me").json()
+    client.headers["X-CSRF-Token"] = identity["csrf"]
+
+
+def post(client, path, body):
+    return client.post(
+        path,
+        json=body,
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+
+
+def png_bytes(color: str) -> bytes:
+    output = io.BytesIO()
+    Image.new("RGB", (32, 24), color).save(output, format="PNG")
+    return output.getvalue()
+
+
+def upload(client, service, name, data):
+    response = client.post(
+        f"/api/services/{service['service_ref']}/attachments",
+        files={"file": (name, data, "image/png")},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_first_turn_waits_for_uploads_and_binds_selected_attachments(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    monkeypatch.setattr(get_settings(), "llm_vision", True)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "请识别图片中的产品和破损位置", "defer_analysis": True},
+    ).json()
+    assert created["run"] is None
+
+    first = upload(client, created, "first.png", png_bytes("red"))
+    first_id = first["attachments"][-1]["id"]
+    second = upload(client, first, "second.png", png_bytes("blue"))
+    second_id = second["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": second["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [second_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+    body = started.json()
+    assert body["messages"][0]["attachment_refs"] == [second_id]
+    with SessionLocal() as db:
+        job = db.scalar(select(Job).where(Job.message_id == created["messages"][0]["id"]))
+        assert job and job.use_images is True
+
+    other = post(
+        client,
+        "/api/services",
+        {"content": "另一个服务"},
+    ).json()
+    rejected = post(
+        client,
+        f"/api/services/{other['service_ref']}/messages",
+        {
+            "content": "不要串用上一项服务的图",
+            "expected_version": other["version"],
+            "attachment_refs": [first_id],
+            "use_images": False,
+        },
+    )
+    assert rejected.status_code == 422
+
+
+def test_short_video_is_sampled_with_source_timestamps(tmp_path, monkeypatch):
+    upload_dir = tmp_path / "uploads"
+    media_dir = tmp_path / "media"
+    upload_dir.mkdir()
+    monkeypatch.setattr(get_settings(), "upload_dir", str(upload_dir))
+    monkeypatch.setattr(get_settings(), "media_cache_dir", str(media_dir))
+    attachment_id = str(uuid4())
+    path = upload_dir / attachment_id
+    subprocess.run(
+        [
+            ffmpeg_executable(),
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "color=c=blue:s=96x64:d=4",
+            "-pix_fmt",
+            "yuv420p",
+            "-f",
+            "mp4",
+            "-y",
+            str(path),
+        ],
+        check=True,
+    )
+    attachment = SimpleNamespace(
+        id=attachment_id,
+        mime="video/mp4",
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+    )
+    prepared = prepare_visual_inputs([attachment])
+    assert not prepared.issues
+    assert len(prepared.inputs) == 2
+    assert all(item.source_attachment_id == attachment_id for item in prepared.inputs)
+    assert [item.frame_index for item in prepared.inputs] == [0, 1]
+    assert [item.timestamp_ms for item in prepared.inputs] == [1000, 3000]
+
+
+def test_missing_part_requires_trusted_bom_and_complete_views(tmp_path, monkeypatch):
+    observations = [
+        VisualEvidence(
+            observation_id=f"visual-{index}",
+            attachment_ref="attachment-1",
+            observation_type="part_presence",
+            description="安装位置清晰可见，未看到侧刷",
+            quality="clear",
+            part_id="side_brush",
+            presence="absent",
+            coverage="full",
+            view_label=view,
+            confidence_bps=9000,
+        )
+        for index, view in enumerate(["underside_overview", "side_brush_mount"])
+    ]
+    fail_closed = assess_part_evidence("T2080", observations, missing_claimed=True)
+    assert fail_closed["missing_confirmed"] is False
+    assert fail_closed["requires_clarification"] is True
+    assert "MANIFEST_IDENTIFICATION_ONLY" in fail_closed["reason_codes"]
+
+    manifest = tmp_path / "parts.json"
+    manifest.write_text(
+        json.dumps(
+            {
+                "schema_version": "part-manifest.v1",
+                "manifest_version": "test-official-v1",
+                "provenance": "Test-only trusted fixture",
+                "products": [
+                    {
+                        "product_number": "T2080",
+                        "trust": "official_bom",
+                        "parts": [
+                            {
+                                "part_id": "side_brush",
+                                "name": "侧刷",
+                                "aliases": [],
+                                "expected": True,
+                                "required_views": [
+                                    "underside_overview",
+                                    "side_brush_mount",
+                                ],
+                            }
+                        ],
+                    }
+                ],
+            },
+            ensure_ascii=False,
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(get_settings(), "part_manifest_path", str(manifest))
+    confirmed = assess_part_evidence("T2080", observations, missing_claimed=True)
+    assert confirmed["missing_confirmed"] is True
+    assert confirmed["requires_clarification"] is False
+    unsafe = assess_part_evidence(
+        "UNKNOWN",
+        [
+            VisualEvidence(
+                observation_id="visual-safety",
+                attachment_ref="attachment-1",
+                observation_type="safety_hazard",
+                description="可见烧蚀痕迹",
+                damage_type="burn",
+                severity="safety",
+            )
+        ],
+    )
+    assert unsafe["safety_hazard"] is True
+
+
+def test_visual_region_rejects_coordinates_outside_image():
+    with pytest.raises(ValidationError):
+        VisualRegion(x_bps=9000, y_bps=0, width_bps=2000, height_bps=1000)
+
+
+def test_catalog_visual_retrieval_returns_ranked_candidates(tmp_path, monkeypatch):
+    image_root = tmp_path / "catalog"
+    product_images = image_root / "product_images"
+    product_images.mkdir(parents=True)
+    profiles = []
+    for product_number, color in (("RED1", "red"), ("BLUE1", "blue")):
+        path = product_images / f"{product_number}.png"
+        path.write_bytes(png_bytes(color))
+        profiles.append(
+            {
+                "product_id": f"id-{product_number}",
+                "product_name": f"{color} product",
+                "model_number": product_number,
+                "first_category": "test",
+                "images": [
+                    {
+                        "relative_path": f"product_images/{product_number}.png",
+                        "media_type": "image/png",
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                        "bytes": path.stat().st_size,
+                    }
+                ],
+            }
+        )
+    profile_path = tmp_path / "profiles.json"
+    profile_path.write_text(json.dumps(profiles), encoding="utf-8")
+    query_path = tmp_path / "query.png"
+    query_path.write_bytes(png_bytes("red"))
+    monkeypatch.setattr(get_settings(), "product_catalog_path", str(profile_path))
+    monkeypatch.setattr(get_settings(), "product_asset_root", str(image_root))
+    candidates = retrieve_visual_product_candidates(
+        [
+            VisualInput(
+                id="query",
+                source_attachment_id="attachment-query",
+                path=query_path,
+                mime="image/png",
+                sha256=hashlib.sha256(query_path.read_bytes()).hexdigest(),
+            )
+        ],
+        limit=2,
+    )
+    assert [item.product_number for item in candidates] == ["RED1", "BLUE1"]
+    assert candidates[0].score_kind == "rank_score"
+    assert candidates[0].evidence_refs == ["attachment-query"]

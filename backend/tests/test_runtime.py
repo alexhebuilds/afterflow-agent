@@ -12,6 +12,7 @@ from contextlib import contextmanager
 from datetime import timedelta
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -19,10 +20,42 @@ from sqlalchemy import select
 from test_api import act, create, identify, post, source
 
 from app.agent.graph import conversation_history
+from app.agent.runtime import checkpoint_snapshot, hydrate_graph_state
 from app.agent.schemas import IntentCandidate, Understanding
 from app.config import get_settings
 from app.db import Job, Message, Service, SessionLocal, now
 from app.model import run_one
+
+
+def test_checkpoint_hydration_verifies_hash_and_identity():
+    graph_state = {
+        "session_id": "service-1",
+        "run_id": "run-1",
+        "attempt_id": "attempt-1",
+        "source_message_id": "message-1",
+        "understanding": {"intents": [{"intent": "usage"}]},
+        "normalized_request": {"input_hash": "a" * 64},
+        "delegation_refs": ["old-delegation"],
+    }
+    attempt = SimpleNamespace(
+        checkpoint=checkpoint_snapshot(
+            "understand",
+            {"safe_after": "understand"},
+            graph_state,
+            3,
+        )
+    )
+    service = SimpleNamespace(id="service-1", evidence_version=3)
+    job = SimpleNamespace(id="run-1", message_id="message-1")
+    restored = hydrate_graph_state(attempt, service, job)
+    assert restored["understanding"] == graph_state["understanding"]
+    assert restored["normalized_request"] == graph_state["normalized_request"]
+    assert restored["resume_from"] == "dispatch"
+    assert "attempt_id" not in restored
+    assert "delegation_refs" not in restored
+
+    attempt.checkpoint["graph_state"]["session_id"] = "tampered"
+    assert hydrate_graph_state(attempt, service, job) is None
 
 
 @pytest.mark.parametrize("mode", ["answer", "bad_citation", "handoff", "lease_reclaimed"])
@@ -272,7 +305,7 @@ def test_background_graph_and_rapid_messages_keep_http_responsive(client, tmp_pa
                 "/api/services",
                 {
                     "content": "T8D04 无法重新连接",
-                    "product": "eufy S1 Pro Breast Pump · T8D04",
+                    "product_id": "a08J1000000Y0BHIA0",
                 },
             )
             assert response.status_code == 201

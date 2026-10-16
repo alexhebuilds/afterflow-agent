@@ -72,6 +72,30 @@ def find_product(identifier: str) -> dict[str, Any] | None:
     return None
 
 
+def controlled_product_context(product: dict[str, Any]) -> dict[str, Any]:
+    product_id = str(product["product_id"])
+    profile_payload = json.dumps(
+        product,
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode()
+    profile_version = hashlib.sha256(profile_payload).hexdigest()
+    return {
+        "product_id": product_id,
+        "pn": str(product.get("model_number") or "").strip().upper() or None,
+        "product_name": str(product.get("product_name") or product_id),
+        "category_path": [
+            str(item) for item in (product.get("category_path") or []) if item
+        ][:8],
+        "profile_version": profile_version,
+        "source_page_ref": product.get("source_product_url")
+        or product.get("detail_page_url"),
+        "evidence_ref": f"catalog:{product_id}:{profile_version[:16]}",
+        "binding_kind": "controlled_catalog",
+    }
+
+
 def product_dto(product: dict[str, Any], include_resources: bool = False) -> dict[str, Any]:
     product_id = str(product["product_id"])
     try:

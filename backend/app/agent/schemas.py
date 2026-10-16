@@ -3,9 +3,10 @@
 from datetime import UTC, datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 ConfidenceBps = Annotated[int, Field(ge=0, le=10000)]
+ScoreKind = Literal["rank_score", "model_confidence", "calibrated_probability"]
 
 Intent = Literal[
     "troubleshoot",
@@ -18,6 +19,16 @@ Intent = Literal[
     "unknown",
 ]
 EmotionTier = Literal["neutral", "frustrated", "angry", "at_risk"]
+EmotionLevel = Literal["neutral", "dissatisfied", "enraged", "complaint_risk"]
+EmotionSignal = Literal["dissatisfaction", "rage", "complaint_risk"]
+UrgencyLevel = Literal["normal", "medium", "high", "critical"]
+EmotionTransition = Literal["initial", "steady", "escalated", "deescalated"]
+EmotionStrategyCode = Literal[
+    "standard",
+    "comfort_first",
+    "rapid_resolution",
+    "escalation_alert",
+]
 DialogueAct = Literal[
     "greeting",
     "thanks",
@@ -44,22 +55,192 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class EmotionDimensions(Strict):
+    dissatisfaction_bps: ConfidenceBps = 0
+    rage_bps: ConfidenceBps = 0
+    complaint_risk_bps: ConfidenceBps = 0
+
+
+class EmotionAssessment(Strict):
+    schema_version: Literal["emotion-assessment.v1"] = "emotion-assessment.v1"
+    level: EmotionLevel = "neutral"
+    dimensions: EmotionDimensions = Field(default_factory=EmotionDimensions)
+    labels: list[EmotionSignal] = Field(default_factory=list, max_length=3)
+    urgency: UrgencyLevel = "normal"
+    evidence: list[str] = Field(default_factory=list, max_length=12)
+    classifier_version: str = Field(min_length=3, max_length=80)
+
+
+class EmotionStrategy(Strict):
+    code: EmotionStrategyCode
+    response_priority: int = Field(ge=0, le=100)
+    queue_priority: int = Field(ge=0, le=100)
+    max_clarification_questions: int = Field(ge=0, le=2)
+    preserve_context: Literal[True] = True
+    handoff_required: bool = False
+
+
+class EmotionState(Strict):
+    schema_version: Literal["emotion-state.v1"] = "emotion-state.v1"
+    assessment: EmotionAssessment
+    previous_level: EmotionLevel | None = None
+    transition: EmotionTransition
+    strategy: EmotionStrategy
+    turn: int = Field(ge=1)
+    effective_turn: int = Field(ge=1)
+    adjustment_lag_turns: Literal[0] = 0
+    history: list[dict] = Field(default_factory=list, max_length=50)
+
+
 class IntentCandidate(Strict):
     intent: Intent
     action: Literal["none", "replenishment", "replacement", "refund"] = "none"
+    request_item_id: str | None = Field(default=None, max_length=64)
+    route_key: str | None = Field(default=None, max_length=80)
     confidence_bps: ConfidenceBps = 5000
+    score_kind: ScoreKind = "model_confidence"
+    calibration_version: str | None = Field(default=None, max_length=80)
+    priority: int = Field(default=50, ge=0, le=100)
+    evidence_refs: list[str] = Field(default_factory=list, max_length=12)
+    key_fields: dict[str, str] = Field(default_factory=dict)
+    dependencies: list[str] = Field(default_factory=list, max_length=12)
+    missing_fields: list[str] = Field(default_factory=list, max_length=12)
+
+
+class ProductCandidate(Strict):
+    product_number: str = Field(min_length=2, max_length=80)
+    product_id: str | None = Field(default=None, max_length=160)
+    product_name: str = Field(min_length=1, max_length=200)
+    category: str = Field(default="", max_length=120)
+    confidence_bps: ConfidenceBps
+    score_kind: Literal["rank_score"] = "rank_score"
+    matched_terms: list[str] = Field(default_factory=list, max_length=12)
+    evidence_refs: list[str] = Field(default_factory=list, max_length=12)
+
+
+class VisualProductCandidate(ProductCandidate):
+    retrieval_version: str = Field(min_length=3, max_length=80)
+    visual_cues: list[str] = Field(default_factory=list, max_length=12)
+
+
+class ProductResolution(Strict):
+    status: Literal["resolved", "needs_clarification", "no_match"]
+    product_number: str | None = Field(default=None, max_length=80)
+    reason_codes: list[str] = Field(default_factory=list, max_length=12)
+    candidate_product_numbers: list[str] = Field(default_factory=list, max_length=20)
+
+
+class FaultCandidate(Strict):
+    fault_type: str = Field(min_length=2, max_length=120)
+    label: str = Field(min_length=1, max_length=120)
+    confidence_bps: ConfidenceBps
+    score_kind: Literal["rank_score"] = "rank_score"
+    matched_terms: list[str] = Field(default_factory=list, max_length=12)
+    evidence_refs: list[str] = Field(default_factory=list, max_length=12)
+
+
+class RouteDecision(Strict):
+    schema_version: Literal["route-decision.v1"] = "route-decision.v1"
+    rules_version: str = Field(min_length=1, max_length=80)
+    request_item_id: str = Field(min_length=1, max_length=64)
+    intent: Intent
+    route_key: str = Field(min_length=1, max_length=80)
+    route_id: str = Field(min_length=1, max_length=80)
+    status: Literal["routed", "needs_input", "manual_review"]
+    service_path: str = Field(min_length=1, max_length=120)
+    region_id: str | None = Field(default=None, max_length=80)
+    order_lookup_status: Literal[
+        "found",
+        "not_found",
+        "error",
+        "verification_required",
+        "not_checked",
+    ]
+    dealer_authorization: Literal[
+        "authorized",
+        "unauthorized",
+        "ambiguous",
+        "unknown",
+        "not_checked",
+    ]
+    reason_codes: list[str] = Field(default_factory=list, max_length=12)
+    required_fields: list[str] = Field(default_factory=list, max_length=12)
+
+
+class VisualRegion(Strict):
+    x_bps: ConfidenceBps
+    y_bps: ConfidenceBps
+    width_bps: ConfidenceBps
+    height_bps: ConfidenceBps
+
+    @model_validator(mode="after")
+    def within_image(self):
+        if self.x_bps + self.width_bps > 10000 or self.y_bps + self.height_bps > 10000:
+            raise ValueError("visual region must stay within normalized image bounds")
+        return self
 
 
 class VisualObservation(Strict):
+    observation_type: Literal[
+        "fault_area",
+        "error_code",
+        "product_identity",
+        "safety_hazard",
+        "material",
+        "damage",
+        "part_presence",
+        "package_contents",
+        "unclear",
+    ] = "fault_area"
     region_label: str = Field(default="", max_length=80)
     description: str = Field(min_length=2, max_length=800)
+    quality: Literal["clear", "unclear", "target_missing", "unreadable"] = "clear"
+    visible_text: str | None = Field(default=None, max_length=300)
+    product_number: str | None = Field(default=None, max_length=80)
+    part_id: str | None = Field(default=None, max_length=100)
+    part_name: str | None = Field(default=None, max_length=160)
+    damage_type: Literal[
+        "none",
+        "crack",
+        "dent",
+        "scratch",
+        "breakage",
+        "deformation",
+        "corrosion",
+        "leak",
+        "burn",
+        "contamination",
+        "missing",
+        "unknown",
+    ] = "none"
+    severity: Literal["none", "cosmetic", "functional", "safety", "unknown"] = "none"
+    presence: Literal["present", "absent", "not_visible", "uncertain"] = "uncertain"
+    coverage: Literal["full", "partial", "detail", "unknown"] = "unknown"
+    view_label: str | None = Field(default=None, max_length=80)
+    attachment_index: int = Field(default=0, ge=0, le=7)
+    region: VisualRegion | None = None
     confidence_bps: ConfidenceBps = 5000
+
+
+class VisualEvidence(VisualObservation):
+    observation_id: str = Field(min_length=8, max_length=80)
+    attachment_ref: str = Field(min_length=1, max_length=80)
+    frame_index: int | None = Field(default=None, ge=0, le=7)
+    media_timestamp_ms: int | None = Field(default=None, ge=0, le=60000)
 
 
 class Understanding(Strict):
     intents: list[IntentCandidate] = Field(min_length=1, max_length=8)
+    rules_version: str = Field(default="", max_length=80)
     dialogue_act: DialogueAct = "unknown"
     product_candidate: str | None = Field(default=None, max_length=80)
+    product_candidates: list[ProductCandidate] = Field(default_factory=list, max_length=20)
+    visual_product_candidates: list[VisualProductCandidate] = Field(
+        default_factory=list,
+        max_length=20,
+    )
+    product_resolution: ProductResolution | None = None
+    fault_candidates: list[FaultCandidate] = Field(default_factory=list, max_length=20)
     symptom: str = Field(default="", max_length=2000)
     order_ref: str | None = Field(default=None, max_length=64)
     country: str | None = Field(default=None, max_length=20)
@@ -70,9 +251,66 @@ class Understanding(Strict):
     emotion_tier: EmotionTier = "neutral"
     locale: Literal["zh-CN", "en"] = "zh-CN"
     observations: list[str] = Field(default_factory=list, max_length=12)
-    visual_observations: list[VisualObservation] = Field(default_factory=list, max_length=6)
+    visual_observations: list[VisualObservation] = Field(default_factory=list, max_length=12)
     missing_info: list[str] = Field(default_factory=list, max_length=8)
     field_confidences_bps: dict[str, ConfidenceBps] = Field(default_factory=dict)
+
+
+class NormalizedFact(Strict):
+    field: Literal[
+        "product",
+        "symptom",
+        "order_ref",
+        "country",
+        "seller",
+        "sn",
+        "visual_observation",
+    ]
+    raw_value: str = Field(min_length=1, max_length=2000)
+    normalized_value: str = Field(min_length=1, max_length=2000)
+    status: Literal["confirmed", "inferred", "conflict"]
+    evidence_refs: list[str] = Field(min_length=1, max_length=12)
+
+
+class ControlledProductContext(Strict):
+    product_id: str = Field(min_length=1, max_length=160)
+    pn: str | None = Field(default=None, max_length=80)
+    product_name: str = Field(min_length=1, max_length=200)
+    category_path: list[str] = Field(default_factory=list, max_length=8)
+    profile_version: str = Field(min_length=8, max_length=80)
+    source_page_ref: str | None = Field(default=None, max_length=1000)
+    evidence_ref: str = Field(min_length=8, max_length=240)
+    binding_kind: Literal["controlled_catalog"] = "controlled_catalog"
+
+
+class NormalizedRequest(Strict):
+    schema_version: Literal["normalized-request.v1"] = "normalized-request.v1"
+    rules_version: str = Field(default="", max_length=80)
+    source_message_id: str
+    attachment_refs: list[str] = Field(default_factory=list, max_length=8)
+    input_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
+    locale: Literal["zh-CN", "en"] = "zh-CN"
+    objective: str = Field(min_length=1, max_length=2000)
+    dialogue_act: DialogueAct = "unknown"
+    intents: list[IntentCandidate] = Field(min_length=1, max_length=8)
+    product_candidates: list[ProductCandidate] = Field(default_factory=list, max_length=20)
+    visual_product_candidates: list[VisualProductCandidate] = Field(
+        default_factory=list,
+        max_length=20,
+    )
+    product_resolution: ProductResolution | None = None
+    fault_candidates: list[FaultCandidate] = Field(default_factory=list, max_length=20)
+    visual_evidence: list[VisualEvidence] = Field(default_factory=list, max_length=12)
+    route_decisions: list[RouteDecision] = Field(default_factory=list, max_length=8)
+    facts: list[NormalizedFact] = Field(default_factory=list, max_length=24)
+    product_context: ControlledProductContext | None = None
+    retrieval_queries: list[str] = Field(default_factory=list, max_length=4)
+    tool_parameter_candidates: dict[str, str] = Field(default_factory=dict)
+    clarification_fields: list[str] = Field(default_factory=list, max_length=12)
+    safety: bool = False
+    human_requested: bool = False
+    emotion_tier: EmotionTier = "neutral"
+    emotion: EmotionAssessment | None = None
 
 
 class OrderInput(Strict):
@@ -139,6 +377,22 @@ class OrderResult(Strict):
     observed_at: str
 
 
+class DiagnosticHypothesis(Strict):
+    hypothesis_id: str = Field(min_length=8, max_length=80)
+    title: str = Field(min_length=2, max_length=240)
+    product: str = Field(min_length=1, max_length=80)
+    symptom_summary: str = Field(min_length=1, max_length=1000)
+    sop_refs: list[str] = Field(default_factory=list, max_length=8)
+    status: Literal["open", "supported", "ruled_out", "needs_expert"] = "open"
+    supporting_evidence_refs: list[str] = Field(default_factory=list, max_length=20)
+    contradicting_evidence_refs: list[str] = Field(default_factory=list, max_length=20)
+    unverified_conditions: list[str] = Field(default_factory=list, max_length=20)
+    rank_score: ConfidenceBps = 0
+    score_kind: Literal["rank_score", "calibrated_probability"] = "rank_score"
+    calibration_version: str | None = Field(default=None, max_length=80)
+    next_test_ids: list[str] = Field(default_factory=list, max_length=10)
+
+
 class KnowledgeResult(Strict):
     agent_role: Literal["knowledge"] = "knowledge"
     status: Literal["supported", "no_answer", "error"]
@@ -147,6 +401,13 @@ class KnowledgeResult(Strict):
     sop_id: str | None = None
     step_index: int | None = None
     source_ids: list[str] = Field(default_factory=list)
+    hypotheses: list[DiagnosticHypothesis] = Field(default_factory=list, max_length=8)
+    retrieval_mode: str = Field(default="", max_length=120)
+    vector_kind: str = Field(default="", max_length=120)
+    index_version: str = Field(default="", max_length=120)
+    support_threshold_bps: ConfidenceBps = 0
+    candidate_count: int = Field(default=0, ge=0)
+    rejected_unsupported: int = Field(default=0, ge=0)
 
 
 class RuleDecision(Strict):
@@ -214,6 +475,7 @@ class ResponseState(Strict):
     ]
     locale: Literal["zh-CN", "en"] = "zh-CN"
     emotion_tone: EmotionTier = "neutral"
+    emotion_strategy: EmotionStrategyCode = "standard"
     question_id: str | None = None
     next_action: Literal[
         "none",
@@ -296,6 +558,14 @@ class CaseReview(Strict):
     case_id: str
     case_version: int = Field(ge=1)
     action: Literal["claim", "request_material", "reject", "release"]
+    note: str = Field(min_length=5, max_length=2000)
+
+
+class SandboxCaseTransition(Strict):
+    expected_version: int = Field(ge=1)
+    case_id: str
+    case_version: int = Field(ge=1)
+    transition: Literal["start_fulfillment", "complete", "reject"]
     note: str = Field(min_length=5, max_length=2000)
 
 
@@ -395,6 +665,7 @@ class PurchaseVerification(Strict):
     purchase_date: str
     warranty_end_date: str | None = None
     policy_source_id: str | None = None
+    dealer_authorization: Literal["directory", "authorized", "unauthorized"] = "directory"
     verification_note: str = Field(min_length=5, max_length=1000)
 
 

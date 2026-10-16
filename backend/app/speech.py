@@ -7,6 +7,7 @@ import hashlib
 import ipaddress
 import json
 import os
+import re
 import threading
 from contextlib import contextmanager
 from pathlib import Path
@@ -18,6 +19,14 @@ from app.config import Settings, get_settings
 from app.db import Message
 
 MAX_AUDIO_BYTES = 20 * 1024 * 1024
+ALLOWED_AUDIO_CONTENT_TYPES = {
+    "application/octet-stream",
+    "audio/wav",
+    "audio/wave",
+    "audio/x-wav",
+}
+SENTENCE_BOUNDARY = re.compile(r"(?<=[。！？!?；;\n])")
+CLAUSE_BOUNDARY = re.compile(r"(?<=[，,、：:])")
 
 
 class SpeechError(RuntimeError):
@@ -30,6 +39,44 @@ class SpeechError(RuntimeError):
 def _digest(value: object) -> str:
     raw = json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     return hashlib.sha256(raw.encode()).hexdigest()
+
+
+def _join_segment(left: str, right: str) -> str:
+    separator = " " if left[-1:].isascii() and right[:1].isascii() else ""
+    return f"{left}{separator}{right}"
+
+
+def speech_segments(text: str, max_characters: int) -> list[str]:
+    normalized = text.strip()
+    if not normalized:
+        return []
+    atoms: list[str] = []
+    for sentence in SENTENCE_BOUNDARY.split(normalized):
+        sentence = sentence.strip()
+        if not sentence:
+            continue
+        clauses = [sentence] if len(sentence) <= max_characters else CLAUSE_BOUNDARY.split(sentence)
+        for clause in clauses:
+            clause = clause.strip()
+            if not clause:
+                continue
+            atoms.extend(
+                clause[offset : offset + max_characters]
+                for offset in range(0, len(clause), max_characters)
+            )
+
+    segments: list[str] = []
+    current = ""
+    for atom in atoms:
+        candidate = _join_segment(current, atom) if current else atom
+        if current and len(candidate) > max_characters:
+            segments.append(current)
+            current = atom
+        else:
+            current = candidate
+    if current:
+        segments.append(current)
+    return segments
 
 
 def _cache_paths(settings: Settings, audio_key: str, media_id: str) -> tuple[Path, Path, Path]:
@@ -86,8 +133,10 @@ def _audio_url(raw: str) -> str:
     value = raw.strip()
     if value and "://" not in value:
         value = f"https://{value}"
+    elif value.startswith("http://"):
+        value = f"https://{value.removeprefix('http://')}"
     parsed = urlparse(value)
-    if parsed.scheme != "https" or not parsed.hostname:
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
         raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务返回了无效音频地址")
     if parsed.hostname.lower() == "localhost":
         raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务返回了无效音频地址")
@@ -109,9 +158,34 @@ def _download_audio(client: httpx.Client, url: str) -> bytes:
         with client.stream("GET", current, follow_redirects=False) as response:
             if response.is_redirect:
                 location = response.headers.get("location", "")
+                if not location:
+                    raise SpeechError(
+                        "SPEECH_PROVIDER_INVALID_RESPONSE",
+                        "语音服务返回了无效音频地址",
+                    )
                 current = _audio_url(urljoin(str(response.url), location))
                 continue
             response.raise_for_status()
+            content_type = response.headers.get("content-type", "").split(";", 1)[0].lower()
+            if content_type not in ALLOWED_AUDIO_CONTENT_TYPES:
+                raise SpeechError(
+                    "SPEECH_PROVIDER_INVALID_RESPONSE",
+                    "语音服务返回了无效音频类型",
+                )
+            content_length = response.headers.get("content-length")
+            if content_length:
+                try:
+                    declared_size = int(content_length)
+                except ValueError as exc:
+                    raise SpeechError(
+                        "SPEECH_PROVIDER_INVALID_RESPONSE",
+                        "语音服务返回了无效音频长度",
+                    ) from exc
+                if declared_size > MAX_AUDIO_BYTES:
+                    raise SpeechError(
+                        "SPEECH_AUDIO_TOO_LARGE",
+                        "语音服务返回的音频超过大小限制",
+                    )
             for chunk in response.iter_bytes():
                 size += len(chunk)
                 if size > MAX_AUDIO_BYTES:
@@ -124,52 +198,86 @@ def _download_audio(client: httpx.Client, url: str) -> bytes:
     raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务音频地址重定向次数过多")
 
 
+def _provider_headers(settings: Settings) -> dict[str, str]:
+    headers = {
+        "Authorization": f"Bearer {settings.effective_tts_api_key}",
+        "Content-Type": "application/json",
+    }
+    if settings.tts_provider != "dashscope":
+        headers["x-model-provider"] = settings.tts_provider
+    return headers
+
+
+def _provider_payload(text: str, settings: Settings) -> dict:
+    audio_input: dict[str, object] = {
+        "text": text,
+        "voice": settings.tts_voice,
+        "format": "wav",
+        "sample_rate": 24000,
+        "rate": settings.tts_rate,
+        "pitch": settings.tts_pitch,
+        "volume": settings.tts_volume,
+    }
+    if instruction := settings.tts_instruction.strip():
+        audio_input["instruction"] = instruction
+    return {"model": settings.tts_model, "input": audio_input}
+
+
+def _response_audio(response: httpx.Response, client: httpx.Client, settings: Settings) -> bytes:
+    try:
+        payload = response.json()
+        output = payload["output"]
+        if not isinstance(output, dict):
+            raise TypeError
+        if settings.tts_provider == "dashscope" and output.get("finish_reason") != "stop":
+            raise ValueError
+        audio = output["audio"]
+        if not isinstance(audio, dict):
+            raise TypeError
+        encoded = str(audio.get("data") or "").strip()
+        url = str(audio.get("url") or "").strip()
+    except (KeyError, TypeError, ValueError) as exc:
+        raise SpeechError(
+            "SPEECH_PROVIDER_INVALID_RESPONSE",
+            "语音服务返回了无效响应",
+        ) from exc
+
+    if encoded:
+        try:
+            return base64.b64decode(encoded, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise SpeechError(
+                "SPEECH_PROVIDER_INVALID_RESPONSE",
+                "语音服务返回了无效音频数据",
+            ) from exc
+    if url:
+        return _download_audio(client, url)
+    raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务未返回音频")
+
+
 def _provider_audio(text: str, settings: Settings) -> bytes:
     try:
         with httpx.Client(timeout=settings.tts_timeout) as client:
             response = client.post(
                 settings.tts_api_url,
-                headers={
-                    "Authorization": f"Bearer {settings.effective_tts_api_key}",
-                    "Content-Type": "application/json",
-                    "x-model-provider": settings.tts_provider,
-                },
-                json={
-                    "model": settings.tts_model,
-                    "input": {
-                        "text": text,
-                        "voice": settings.tts_voice,
-                        "format": "wav",
-                        "sample_rate": 24000,
-                    },
-                },
+                headers=_provider_headers(settings),
+                json=_provider_payload(text, settings),
             )
             response.raise_for_status()
-            audio = response.json()["output"]["audio"]
-            encoded = str(audio.get("data") or "").strip()
-            if encoded:
-                try:
-                    data = base64.b64decode(encoded, validate=True)
-                except (binascii.Error, ValueError) as exc:
-                    raise SpeechError(
-                        "SPEECH_PROVIDER_INVALID_RESPONSE",
-                        "语音服务返回了无效音频数据",
-                    ) from exc
-            else:
-                data = _download_audio(client, str(audio.get("url") or ""))
+            data = _response_audio(response, client, settings)
     except SpeechError:
         raise
-    except (httpx.HTTPError, KeyError, TypeError, ValueError) as exc:
+    except (httpx.HTTPError, TypeError, ValueError) as exc:
         raise SpeechError(
             "SPEECH_PROVIDER_UNAVAILABLE",
-            "云端语音服务暂不可用，可继续使用文字或浏览器朗读",
+            "云端语音服务暂不可用，可继续使用文字",
         ) from exc
     if not _valid_wav(data):
         raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务未返回有效 WAV 音频")
     return data
 
 
-def render_message(message: Message) -> dict:
+def render_message(message: Message, segment_index: int = 0) -> dict:
     settings = get_settings()
     if not settings.tts_configured:
         raise SpeechError(
@@ -183,32 +291,50 @@ def render_message(message: Message) -> dict:
             "SPEECH_TEXT_TOO_LONG",
             f"单次云端朗读最多支持 {settings.tts_max_characters} 个字符",
         )
+    segments = speech_segments(message.content, settings.tts_segment_characters)
+    if segment_index >= len(segments):
+        raise SpeechError("SPEECH_SEGMENT_NOT_FOUND", "语音分句不存在")
+    segment_text = segments[segment_index]
 
     audio_key = _digest(
         {
-            "version": 1,
+            "version": 3,
             "model": settings.tts_model,
             "provider": settings.tts_provider,
             "voice": settings.tts_voice,
+            "rate": settings.tts_rate,
+            "pitch": settings.tts_pitch,
+            "volume": settings.tts_volume,
+            "instruction": settings.tts_instruction.strip(),
             "format": "wav",
             "sample_rate": 24000,
-            "text": message.content,
+            "text": segment_text,
         }
     )
-    media_id = _digest({"version": 1, "message_id": message.id, "audio_key": audio_key})
+    media_id = _digest(
+        {
+            "version": 3,
+            "message_id": message.id,
+            "segment_index": segment_index,
+            "audio_key": audio_key,
+        }
+    )
     audio_path, metadata_path, lock_path = _cache_paths(settings, audio_key, media_id)
     cached = False
     with _exclusive_lock(lock_path):
         if _valid_wav_file(audio_path):
             cached = True
         else:
-            _atomic_write(audio_path, _provider_audio(message.content, settings))
+            _atomic_write(audio_path, _provider_audio(segment_text, settings))
         metadata = {
-            "version": 1,
+            "version": 3,
             "media_id": media_id,
             "message_id": message.id,
             "session_id": message.session_id,
             "audio_key": audio_key,
+            "segment_index": segment_index,
+            "segment_count": len(segments),
+            "provider": settings.tts_provider,
             "model": settings.tts_model,
             "voice": settings.tts_voice,
             "format": "wav",
@@ -224,6 +350,9 @@ def render_message(message: Message) -> dict:
         "source": "api_tts",
         "format": "wav",
         "cached": cached,
+        "text": segment_text,
+        "segment_index": segment_index,
+        "segment_count": len(segments),
     }
 
 
@@ -237,7 +366,16 @@ def cached_render(media_id: str) -> tuple[dict, Path] | None:
         metadata = json.loads(metadata_path.read_text())
         audio_key = metadata["audio_key"]
         expected = _digest(
-            {"version": 1, "message_id": metadata["message_id"], "audio_key": audio_key}
+            {
+                "version": metadata["version"],
+                "message_id": metadata["message_id"],
+                **(
+                    {"segment_index": metadata["segment_index"]}
+                    if metadata["version"] == 3
+                    else {}
+                ),
+                "audio_key": audio_key,
+            }
         )
     except (OSError, json.JSONDecodeError, KeyError, TypeError):
         return None

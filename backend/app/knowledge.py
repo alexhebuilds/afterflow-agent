@@ -1,5 +1,6 @@
 """Real lexical retrieval over ingested text; metadata-only links are never evidence."""
 
+import hashlib
 import math
 import re
 import unicodedata
@@ -19,8 +20,15 @@ PRODUCT_ALIASES = (
     ("e25", {"T2353"}),
     ("omni c20", {"T2280"}),
     ("c20", {"T2280"}),
-    ("s1 pro", {"T2080", "T8D04"}),
+    ("bottle washer s1 pro", {"T6010"}),
+    ("洗瓶机 s1 pro", {"T6010"}),
+    ("s1 pro", {"T2080", "T8D04", "T6010"}),
 )
+RETRIEVAL_INDEX_VERSION = "published-content.local-hybrid.v1"
+RETRIEVAL_MODE = "bm25+local_feature_hashing+rrf+deterministic_rerank"
+VECTOR_KIND = "local_feature_hashing_not_learned_embedding"
+RRF_K = 60
+SUPPORT_THRESHOLD_BPS = 1200
 
 
 def tokens(value: str) -> list[str]:
@@ -40,13 +48,39 @@ def product_numbers(value: str) -> set[str]:
         return {"T2080"}
     if "s1 pro" in normalized and any(s in normalized for s in ("吸奶", "breast", "pump")):
         return {"T8D04"}
+    if "s1 pro" in normalized and any(s in normalized for s in ("洗瓶", "bottle washer")):
+        return {"T6010"}
     for alias, numbers in PRODUCT_ALIASES:
         if alias in normalized:
             return numbers
     return set()
 
 
-def retrieve(db: Session, query: str, limit: int = 5, product: str = "") -> list[dict]:
+def _hashing_vector(value: str, dimensions: int = 256) -> Counter:
+    vector = Counter()
+    for term in tokens(value):
+        digest = hashlib.blake2b(term.encode(), digest_size=8).digest()
+        feature = int.from_bytes(digest, "big") % dimensions
+        vector[feature] += 1.0
+    return vector
+
+
+def _cosine(left: Counter, right: Counter) -> float:
+    if not left or not right:
+        return 0.0
+    numerator = sum(value * right.get(key, 0.0) for key, value in left.items())
+    denominator = math.sqrt(sum(value * value for value in left.values())) * math.sqrt(
+        sum(value * value for value in right.values())
+    )
+    return numerator / denominator if denominator else 0.0
+
+
+def retrieve_with_diagnostics(
+    db: Session,
+    query: str,
+    limit: int = 5,
+    product: str = "",
+) -> dict:
     requested_products = product_numbers(product)
     rows = [
         {
@@ -92,12 +126,20 @@ def retrieve(db: Session, query: str, limit: int = 5, product: str = "") -> list
                 }
             )
     if not rows:
-        return []
+        return {
+            "sources": [],
+            "retrieval_mode": RETRIEVAL_MODE,
+            "vector_kind": VECTOR_KIND,
+            "index_version": RETRIEVAL_INDEX_VERSION,
+            "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
+            "candidate_count": 0,
+            "rejected_unsupported": 0,
+        }
     terms = set(tokens(query))
     counts = [Counter(tokens(r["content"])) for r in rows]
-    average = sum(sum(c.values()) for c in counts) / len(counts)
+    average = max(1.0, sum(sum(c.values()) for c in counts) / len(counts))
     frequencies = {t: sum(t in c for c in counts) for t in terms}
-    scored = []
+    bm25_scores = {}
     for row, count in zip(rows, counts, strict=True):
         score = 0.0
         for term in terms:
@@ -108,8 +150,86 @@ def retrieve(db: Session, query: str, limit: int = 5, product: str = "") -> list
                 )
                 score += idf * tf * 2.2 / (tf + 1.2 * (0.25 + 0.75 * sum(count.values()) / average))
         if score > 0:
-            scored.append((score, row))
-    return [row for _, row in sorted(scored, key=lambda x: x[0], reverse=True)[:limit]]
+            bm25_scores[row["id"]] = score
+    query_vector = _hashing_vector(query)
+    vector_scores = {
+        row["id"]: _cosine(query_vector, _hashing_vector(row["content"]))
+        for row in rows
+    }
+    bm25_rank = {
+        source_id: index
+        for index, (source_id, _) in enumerate(
+            sorted(bm25_scores.items(), key=lambda item: (-item[1], item[0])),
+            start=1,
+        )
+    }
+    vector_rank = {
+        source_id: index
+        for index, (source_id, score) in enumerate(
+            sorted(vector_scores.items(), key=lambda item: (-item[1], item[0])),
+            start=1,
+        )
+        if score > 0
+    }
+    by_id = {row["id"]: row for row in rows}
+    candidates = set(bm25_rank) | set(vector_rank)
+    scored = []
+    for source_id in candidates:
+        row = by_id[source_id]
+        rrf_score = sum(
+            1 / (RRF_K + rank)
+            for rank in (bm25_rank.get(source_id), vector_rank.get(source_id))
+            if rank is not None
+        )
+        row_terms = set(tokens(row["content"]))
+        coverage = len(terms.intersection(row_terms)) / max(1, len(terms))
+        cosine = vector_scores.get(source_id, 0.0)
+        product_match = (
+            not requested_products
+            or not row["product_numbers"]
+            or bool(requested_products.intersection(row["product_numbers"]))
+        )
+        support_bps = int(
+            min(1.0, 0.65 * coverage + 0.35 * cosine) * 10000
+        ) if product_match else 0
+        rerank_score = rrf_score + 0.20 * coverage + 0.15 * cosine
+        enriched = {
+            **row,
+            "retrieval": {
+                "mode": RETRIEVAL_MODE,
+                "vector_kind": VECTOR_KIND,
+                "index_version": RETRIEVAL_INDEX_VERSION,
+                "bm25_score": round(bm25_scores.get(source_id, 0.0), 8),
+                "vector_cosine": round(cosine, 8),
+                "rrf_score": round(rrf_score, 8),
+                "rerank_score": round(rerank_score, 8),
+            },
+            "support_bps": support_bps,
+            "support_status": (
+                "supported" if support_bps >= SUPPORT_THRESHOLD_BPS else "insufficient"
+            ),
+        }
+        scored.append((rerank_score, source_id, enriched))
+    ranked = [
+        row
+        for _, _, row in sorted(scored, key=lambda item: (-item[0], item[1]))
+    ]
+    supported = [
+        row for row in ranked if row["support_bps"] >= SUPPORT_THRESHOLD_BPS
+    ][:limit]
+    return {
+        "sources": supported,
+        "retrieval_mode": RETRIEVAL_MODE,
+        "vector_kind": VECTOR_KIND,
+        "index_version": RETRIEVAL_INDEX_VERSION,
+        "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
+        "candidate_count": len(ranked),
+        "rejected_unsupported": len(ranked) - len(supported),
+    }
+
+
+def retrieve(db: Session, query: str, limit: int = 5, product: str = "") -> list[dict]:
+    return retrieve_with_diagnostics(db, query, limit, product)["sources"]
 
 
 def document_dto(db: Session, doc: Document) -> dict:

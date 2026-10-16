@@ -77,4 +77,4 @@ with SessionLocal.begin() as db:
         purchase_date="2026-01-01", warranty_end_date="2027-01-01",
         tracking_number="E2E-PACKAGE-ONLY", tracking_status="in transit",
     ))
-uvicorn.run("app.main:app", host="127.0.0.1", port=8002)
+uvicorn.run("app.main:app", host="127.0.0.1", port=int(os.environ.get("E2E_PORT", "8002")))

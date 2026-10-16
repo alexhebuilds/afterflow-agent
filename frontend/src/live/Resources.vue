@@ -245,7 +245,7 @@ watch(
             <h1>{{ product.product_name }}</h1>
             <p>{{ product.description || '查看该产品适用的官方说明书与支持文章，发起服务时会自动携带产品型号和当前问题。' }}</p>
             <small>支持资料 {{ visibleDocuments.length }} 篇 · 说明书 {{ manuals.length }} · 支持文章 {{ articles.length }}</small>
-            <div class="button-row"><RouterLink :to="{ path: '/support/start', query: { issue: productIssue } }" class="button primary"><MessageSquarePlus :size="16" />设备遇到问题</RouterLink><a v-if="product.source_product_url" :href="product.source_product_url" target="_blank" rel="noopener noreferrer" class="button"><BookOpen :size="16" />官方产品页</a></div>
+            <div class="button-row"><RouterLink :to="{ path: '/support/start', query: { issue: productIssue, product_id: product.product_id } }" class="button primary"><MessageSquarePlus :size="16" />问问这个产品</RouterLink><a v-if="product.source_product_url" :href="product.source_product_url" target="_blank" rel="noopener noreferrer" class="button"><BookOpen :size="16" />官方产品页</a></div>
           </div>
         </section>
         <nav class="product-tabs" aria-label="产品资料分类"><span class="active">概览</span><RouterLink :to="{ path: '/support/manuals', query: { q: product.model_number || product.product_name } }">说明书</RouterLink><RouterLink :to="{ path: '/support/search', query: { q: product.model_number || product.product_name } }">支持文章</RouterLink></nav>

@@ -4,8 +4,8 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from app.config import get_settings
 from app.asr import transcribe
+from app.config import get_settings
 
 
 def wav_fixture() -> bytes:
@@ -66,7 +66,7 @@ def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
         # Access protected _asr_configured via property
         assert settings.asr_configured is True
 
-        result = transcribe(wav_fixture(), "audio/webm")
+        result = transcribe(wav_fixture(), "audio/webm;codecs=opus")
         assert result["status"] == "ready"
         assert result["text"] == "扫地机器人充不上电"
         assert len(result["draft_id"]) == 32
@@ -76,7 +76,7 @@ def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
 
         try:
             transcribe(b"", "audio/webm")
-            assert False, "should have raised"
+            raise AssertionError("should have raised")
         except TranscriptionError as exc:
             assert exc.code == "ASR_AUDIO_INVALID"
 

@@ -1,11 +1,13 @@
 /// <reference types="node" />
 
+import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
-async function createService(page: Page, content: string, product = '') {
-  await page.goto('/support/start')
-  if (product) await page.getByLabel('产品', { exact: true }).selectOption(product)
+async function createService(page: Page, content: string, productId = '') {
+  await page.goto(productId
+    ? `/support/start?product_id=${encodeURIComponent(productId)}`
+    : '/support/start')
   await page.getByLabel('设备遇到了什么情况？').fill(content)
   await page.getByRole('button', { name: '开始处理', exact: true }).click()
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
@@ -20,6 +22,8 @@ async function login(page: Page, email: string, password: string) {
 }
 async function mockBrowserSpeech(page: Page) {
   await page.addInitScript(() => {
+    const speechLog = window as Window & { __traceSpeechCount?: number }
+    speechLog.__traceSpeechCount = 0
     class MockUtterance {
       text: string
       lang = ''
@@ -37,6 +41,7 @@ async function mockBrowserSpeech(page: Page) {
       paused: false,
       speak(value: MockUtterance) {
         current = value
+        speechLog.__traceSpeechCount = (speechLog.__traceSpeechCount ?? 0) + 1
         this.speaking = true
         this.paused = false
         setTimeout(() => value.onstart?.(), 0)
@@ -74,15 +79,269 @@ async function mockBrowserSpeech(page: Page) {
   })
 }
 
+async function mockVoiceInput(page: Page, autoSilence = false) {
+  await page.addInitScript(({ autoSilence }: { autoSilence: boolean }) => {
+    let analyserSession = 0
+    class MockMediaRecorder {
+      static isTypeSupported() { return true }
+      state: 'inactive' | 'recording' | 'paused' = 'inactive'
+      mimeType = 'audio/webm;codecs=opus'
+      ondataavailable: ((event: BlobEvent) => void) | null = null
+      onerror: ((event: Event) => void) | null = null
+      onstop: (() => void) | null = null
+      constructor(_stream: MediaStream, _options?: MediaRecorderOptions) {}
+      start() {
+        this.state = 'recording'
+        setTimeout(() => this.ondataavailable?.({
+          data: new Blob([new Uint8Array(640)], { type: this.mimeType }),
+        } as BlobEvent), 0)
+      }
+      stop() {
+        if (this.state === 'inactive') return
+        this.state = 'inactive'
+        this.ondataavailable?.({
+          data: new Blob([new Uint8Array(640)], { type: this.mimeType }),
+        } as BlobEvent)
+        setTimeout(() => this.onstop?.(), 0)
+      }
+    }
+    class MockAudioContext {
+      createMediaStreamSource() { return { connect: () => undefined } }
+      createAnalyser() {
+        const session = analyserSession++
+        let frames = 0
+        return {
+          fftSize: 128,
+          smoothingTimeConstant: 0.6,
+          frequencyBinCount: 64,
+          getByteFrequencyData: (values: Uint8Array) => {
+            frames++
+            values.fill(!autoSilence || (session === 0 && frames <= 6) ? 20 : 0)
+          },
+          disconnect: () => undefined,
+        }
+      }
+      close() { return Promise.resolve() }
+    }
+    Object.defineProperty(window, 'MediaRecorder', {
+      configurable: true,
+      value: MockMediaRecorder,
+    })
+    Object.defineProperty(window, 'AudioContext', {
+      configurable: true,
+      value: MockAudioContext,
+    })
+    Object.defineProperty(navigator, 'mediaDevices', {
+      configurable: true,
+      value: {
+        getUserMedia: async () => ({
+          getTracks: () => [{ stop: () => undefined }],
+        }),
+      },
+    })
+  }, { autoSilence })
+  await page.route('**/api/v1/health', async route => {
+    const response = await route.fetch()
+    const body = await response.json()
+    body.capabilities.asr = true
+    body.capabilities.asr_mode = 'api'
+    await route.fulfill({ response, json: body })
+  })
+}
+
+async function mockCloudAudio(page: Page) {
+  await page.addInitScript(() => {
+    class MockAudio {
+      src: string
+      preload = ''
+      ended = false
+      onplaying: (() => void) | null = null
+      onpause: (() => void) | null = null
+      onended: (() => void) | null = null
+      onerror: (() => void) | null = null
+      private timer: number | undefined
+      constructor(src = '') { this.src = src }
+      play() {
+        this.ended = false
+        window.clearTimeout(this.timer)
+        window.setTimeout(() => this.onplaying?.(), 10)
+        this.timer = window.setTimeout(() => {
+          this.ended = true
+          this.onended?.()
+        }, 450)
+        return Promise.resolve()
+      }
+      pause() {
+        window.clearTimeout(this.timer)
+        if (!this.ended) this.onpause?.()
+      }
+      removeAttribute(name: string) { if (name === 'src') this.src = '' }
+      load() {}
+    }
+    Object.defineProperty(window, 'Audio', {
+      configurable: true,
+      value: MockAudio,
+    })
+  })
+  await page.route('**/api/v1/health', async route => {
+    const response = await route.fetch()
+    const body = await response.json()
+    body.capabilities.ai = true
+    body.capabilities.asr = true
+    body.capabilities.asr_mode = 'api'
+    body.capabilities.speech = true
+    body.capabilities.speech_mode = 'api'
+    await route.fulfill({ response, json: body })
+  })
+}
+
+test('voice transcription stays editable and only sends after confirmation', async ({ page }) => {
+  await mockVoiceInput(page)
+  const uploadedSizes: number[] = []
+  let transcriptionCount = 0
+  let createRequests = 0
+  let messageRequests = 0
+  await page.route('**/api/v1/transcriptions', async route => {
+    uploadedSizes.push(route.request().postDataBuffer()?.byteLength ?? 0)
+    transcriptionCount++
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        draft_id: `draft-${transcriptionCount}`,
+        text: transcriptionCount === 1 ? '首页语音草稿' : '服务详情语音草稿',
+        status: 'ready',
+      }),
+    })
+  })
+  page.on('request', request => {
+    if (request.method() !== 'POST') return
+    if (/\/api\/v1\/services$/.test(request.url())) createRequests++
+    if (/\/api\/v1\/services\/[^/]+\/messages$/.test(request.url())) messageRequests++
+  })
+
+  await page.goto('/support/start')
+  await page.getByRole('button', { name: '语音输入', exact: true }).click()
+  await expect(page.locator('.digital-human-window:visible')).toHaveAttribute(
+    'data-avatar-state',
+    'listening',
+  )
+  await page.waitForTimeout(120)
+  await page.getByRole('button', { name: /正在录音/ }).click()
+  await expect(page.getByLabel('设备遇到了什么情况？')).toHaveValue('首页语音草稿')
+  await expect(page.getByText('转写已填入输入框，请确认或修改后再开始处理。')).toBeVisible()
+  expect(createRequests).toBe(0)
+  expect(uploadedSizes[0]).toBeGreaterThan(1_000)
+
+  await page.getByLabel('设备遇到了什么情况？').fill('首页语音草稿，已由用户确认')
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.locator('.message.buyer').last()).toContainText('首页语音草稿，已由用户确认')
+  expect(createRequests).toBe(1)
+
+  await page.getByRole('button', { name: '语音输入', exact: true }).click()
+  await page.waitForTimeout(120)
+  await page.getByRole('button', { name: '停止录音', exact: true }).click()
+  await expect(page.getByLabel('补充问题或反馈结果')).toHaveValue('服务详情语音草稿')
+  await expect(page.getByText('转写已填入输入框，请确认或修改后发送')).toBeVisible()
+  expect(messageRequests).toBe(0)
+  expect(uploadedSizes[1]).toBeGreaterThan(1_000)
+
+  await page.getByLabel('补充问题或反馈结果').fill('服务详情语音草稿，已由用户确认')
+  await page.getByRole('button', { name: '发送', exact: true }).click()
+  await expect(page.locator('.message.buyer').last()).toContainText(
+    '服务详情语音草稿，已由用户确认',
+  )
+  expect(messageRequests).toBeGreaterThanOrEqual(1)
+})
+
+test('continuous voice auto-sends and plays sentence-synchronized captions', async ({ page }) => {
+  await mockVoiceInput(page, true)
+  await mockCloudAudio(page)
+  let messageRequests = 0
+  const renderedSegments: number[] = []
+  page.on('request', request => {
+    if (
+      request.method() === 'POST'
+      && /\/api\/v1\/services\/[^/]+\/messages$/.test(request.url())
+    ) messageRequests++
+  })
+  await page.route('**/api/v1/transcriptions', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        draft_id: 'continuous-voice-draft',
+        text: '连续语音自动发送的问题',
+        status: 'ready',
+      }),
+    })
+  })
+  await page.route('**/api/v1/services/*/events', async route => {
+    await route.fulfill({
+      status: 200,
+      contentType: 'text/event-stream',
+      body: ': isolated continuous-voice test\n\n',
+    })
+  })
+  await page.route('**/api/v1/messages/*/speech-renders?segment=*', async route => {
+    const segment = Number(new URL(route.request().url()).searchParams.get('segment') ?? 0)
+    renderedSegments.push(segment)
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        media_id: String(segment).padStart(64, 'a'),
+        url: `/mock-audio/${segment}.wav`,
+        status: 'ready',
+        source: 'api_tts',
+        format: 'wav',
+        cached: false,
+        text: segment === 0
+          ? 'AI 回复暂不可用。'
+          : '你的问题已保存，可查看检索到的官方资料，或请求工作人员协助。',
+        segment_index: segment,
+        segment_count: 2,
+      }),
+    })
+  })
+
+  await createService(page, '验收：连续语音数字人')
+  await page.getByLabel('连续语音').check()
+  await expect(page.locator('.service-digital-human')).toHaveAttribute(
+    'data-avatar-state',
+    'listening',
+  )
+  await expect(page.locator('.message.buyer').last()).toContainText(
+    '连续语音自动发送的问题',
+    { timeout: 5000 },
+  )
+  expect(messageRequests).toBeGreaterThanOrEqual(1)
+
+  const caption = page.locator('.service-digital-human .digital-human-caption small')
+  const highlightedText = page.locator('.speech-synced-text > span.active')
+  await expect(caption).toHaveText('AI 回复暂不可用。')
+  await expect(highlightedText).toHaveText('AI 回复暂不可用。')
+  await expect(caption).toContainText('你的问题已保存', { timeout: 3000 })
+  await expect(highlightedText).toContainText('你的问题已保存', { timeout: 3000 })
+  await expect.poll(() => renderedSegments).toEqual([0, 1])
+  await expect(page.locator('.service-digital-human')).toHaveAttribute(
+    'data-avatar-state',
+    'listening',
+    { timeout: 3000 },
+  )
+})
+
 test('real guest services persist across reload, stay isolated, and attach real files', async ({ page, browser }) => {
   await mockBrowserSpeech(page)
   const ref = await createService(
     page,
     '验收：S1 Pro 清洁后无法重新连接',
-    'eufy S1 Pro Robot Vacuum · T2080',
+    'a085g00000GjKGLAA3',
   )
-  await expect(page.getByText('eufy S1 Pro 扫地机器人 · T2080 / 服务记录')).toBeVisible()
+  await expect(page.getByText('eufy S1 Pro · T2080 / 服务记录')).toBeVisible()
   await expect(page.getByText(/AI 回复暂不可用/)).toBeVisible()
+  await page.getByLabel('自动朗读新回复').uncheck()
   const unavailableReply = page.locator('.message.system').filter({ hasText: 'AI 回复暂不可用' })
   await unavailableReply.getByRole('button', { name: '朗读这条回复' }).click()
   await expect(page.locator('.speech-player')).toContainText('本机朗读')
@@ -103,7 +362,7 @@ test('real guest services persist across reload, stay isolated, and attach real 
   await expect(page.locator('.messages')).toContainText('已试过重新绑定，问题依旧')
   await page.locator('input[type=file]').setInputFiles({
     name: 'fault.mp4', mimeType: 'video/mp4',
-    buffer: Buffer.from('\u0000\u0000\u0000\u0018ftypisom\u0000\u0000\u0002\u0000isomiso2\u0000\u0000\u0000\bmdat', 'binary'),
+    buffer: readFileSync(new URL('../../public/digital-human/xiaoxu-idle.mp4', import.meta.url)),
   })
   await page.getByRole('button', { name: /材料 1/ }).click()
   await expect(page.getByRole('link', { name: /fault.mp4/ })).toBeVisible()
@@ -120,9 +379,40 @@ test('real guest services persist across reload, stay isolated, and attach real 
   await outsider.close()
 })
 
+test('new service uploads evidence before starting first-turn analysis', async ({ page }) => {
+  const requestOrder: string[] = []
+  let startPayload: { attachment_refs?: string[]; message_id?: string } = {}
+  page.on('request', request => {
+    if (request.method() !== 'POST') return
+    const path = new URL(request.url()).pathname
+    if (/\/api\/v1\/services$/.test(path)) requestOrder.push('create')
+    else if (/\/attachments$/.test(path)) requestOrder.push('upload')
+    else if (/\/start-analysis$/.test(path)) {
+      requestOrder.push('start')
+      startPayload = request.postDataJSON()
+    }
+  })
+  await page.goto('/support/start')
+  await page.getByLabel('设备遇到了什么情况？').fill('图中产品外壳破损，请帮我核实')
+  await page.locator('.issue-upload input[type=file]').setInputFiles({
+    name: 'damage.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC',
+      'base64',
+    ),
+  })
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
+  expect(requestOrder.slice(0, 3)).toEqual(['create', 'upload', 'start'])
+  expect(startPayload.message_id).toBeTruthy()
+  expect(startPayload.attachment_refs).toHaveLength(1)
+})
+
 test('real worker takeover, reply via SSE, buyer confirmation, closure and rating', async ({ page, browser }) => {
   const ref = await createService(page, '验收：需要工作人员指导清洁')
-  await expect(page.locator('.next-action')).toContainText('等待工作人员接手')
+  await expect(page.getByText('已进入人工服务流程')).toBeVisible()
   const context = await browser.newContext()
   const staff = await context.newPage()
   await login(staff, 'worker@e2e.test', 'e2e-only-password')
@@ -322,7 +612,7 @@ test('published SOP issues one step, persists feedback and closes resolved task'
   await context.close()
 })
 
-test('authorized replenishment confirms materials and creates assisted human registration', async ({ page, browser }) => {
+test('authorized replenishment reaches a verified competition sandbox completion', async ({ page, browser }) => {
   const ref = await createService(page, 'T2080 包裹物流需要补发')
   await expect(page.getByRole('heading', { name: '补充当前所需信息' })).toBeVisible()
   await page.locator('input[type=file]').setInputFiles({
@@ -355,21 +645,27 @@ test('authorized replenishment confirms materials and creates assisted human reg
   await expect(page.locator('.proposal-review')).toContainText('上海市 ***')
   await expect(page.locator('.proposal-review')).toContainText('purchase-proof.png')
   await page.getByRole('button', { name: '确认登记信息' }).click()
-  await expect(page.locator('.service-panel')).toContainText('LOCAL-CASE-')
-  await expect(page.locator('.service-panel')).toContainText('已登记待办理')
-  await expect(page.locator('.next-action')).toContainText('信息已登记')
+  await expect(page.locator('.service-panel')).toContainText('SANDBOX-CASE-')
+  await expect(page.locator('.service-panel')).toContainText('赛事沙箱')
+  await expect(page.locator('.next-action')).toContainText('赛事沙箱已受理')
   await staff.reload()
   await staff.getByRole('button', { name: '领取办理任务' }).click()
-  await expect(page.locator('.service-panel')).toContainText('工作人员审核中')
-  await staff.getByLabel('核验与办理说明').fill('请补充包裹信息的购买凭证')
-  await staff.getByRole('button', { name: '要求补充材料' }).click()
-  await expect(page.getByText('工作人员办理反馈：请补充包裹信息的购买凭证', { exact: true })).toBeVisible()
+  await staff.getByRole('button', { name: '开始沙箱履约' }).click()
+  await expect(page.locator('.next-action')).toContainText('正在履约')
+  await staff.getByRole('button', { name: '确认沙箱完成' }).click()
+  await expect(page.locator('.service-panel')).toContainText('已完成')
+  await expect(page.locator('.next-action')).toContainText('沙箱已完成')
   await context.close()
 })
 
 test('greeting continues into a contextual problem and updates the service title', async ({ page }) => {
-  await createService(page, '你好', 'eufy S1 Pro Robot Vacuum · T2080')
+  await mockBrowserSpeech(page)
+  await createService(page, '你好', 'a085g00000GjKGLAA3')
   await expect(page.locator('.messages')).toContainText('你好，我是小序', { timeout: 10000 })
+  await page.reload()
+  await expect(page.locator('.messages')).toContainText('你好，我是小序', { timeout: 10000 })
+  expect(await page.evaluate(() =>
+    (window as Window & { __traceSpeechCount?: number }).__traceSpeechCount)).toBe(0)
 
   const issue = 'T2080 充不上电，指示灯一直闪红灯'
   await page.getByLabel('补充问题或反馈结果').fill(issue)
@@ -378,4 +674,40 @@ test('greeting continues into a contextual problem and updates the service title
   await expect(page.locator('.detail-title h1')).toHaveText(issue, { timeout: 10000 })
   await expect(page.locator('.message.buyer')).toHaveCount(2)
   await expect(page.locator('.message.buyer').last()).toContainText(issue)
+  await expect(page.getByText('小序语音尚未配置，已保留文字内容')).toBeVisible()
+  expect(await page.evaluate(() =>
+    (window as Window & { __traceSpeechCount?: number }).__traceSpeechCount)).toBe(0)
+  await page.getByRole('button', { name: '刷新服务', exact: true }).last().click()
+  await page.waitForTimeout(200)
+  expect(await page.evaluate(() =>
+    (window as Window & { __traceSpeechCount?: number }).__traceSpeechCount)).toBe(0)
+  await page.getByLabel('自动朗读新回复').uncheck()
+  await expect(page.locator('.speech-player')).toHaveCount(0)
+})
+
+test('recorded replay exposes verified snapshots without re-execution controls', async ({ page, browser }) => {
+  const ref = await createService(page, 'T2080 怎么清洁滤网')
+  await expect(page.locator('.messages')).toContainText('官方资料', { timeout: 10000 })
+  await expect.poll(async () => {
+    const response = await page.request.get(`/api/v1/services/${ref}`)
+    return (await response.json()).run?.run_status
+  }).toBe('completed')
+  const context = await browser.newContext()
+  const staff = await context.newPage()
+  await login(staff, 'worker@e2e.test', 'e2e-only-password')
+  await expect(staff).toHaveURL(/\/agent$/)
+  await staff.goto(`/agent?service=${ref}`)
+  const archiveHref = await staff.getByRole('link', { name: '查看运行归档' }).getAttribute('href')
+  await staff.goto(archiveHref!)
+  await expect(staff.getByText('RECORDED STATE')).toBeVisible()
+  await expect(staff.getByText('哈希一致')).toBeVisible()
+  await expect(staff.getByText('规范输入')).toBeVisible()
+  await expect(staff.getByRole('button', { name: /重新执行/ })).toHaveCount(0)
+  await staff.screenshot({ path: '/tmp/traceweave-run-archive-desktop.png', fullPage: true })
+  await staff.setViewportSize({ width: 390, height: 844 })
+  await staff.reload()
+  await expect(staff.getByText('RECORDED STATE')).toBeVisible()
+  expect(await staff.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  await staff.screenshot({ path: '/tmp/traceweave-run-archive-mobile.png', fullPage: true })
+  await context.close()
 })

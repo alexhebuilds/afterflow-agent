@@ -15,6 +15,8 @@ os.environ["DATABASE_URL"] = os.environ.get(
 os.environ["LLM_API_KEY"] = ""
 os.environ["LLM_MODEL"] = ""
 os.environ["APP_ENV"] = "test"
+os.environ["WORKER_ENABLED"] = "false"
+os.environ["CASE_INTEGRATION_MODE"] = "assisted"
 if not os.environ["DATABASE_URL"].rsplit("/", 1)[-1].endswith("_test"):
     raise RuntimeError("TEST_DATABASE_URL database name must end in _test")
 

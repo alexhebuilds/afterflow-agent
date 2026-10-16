@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     database_url: str = "postgresql+psycopg:///traceweave"
     upload_dir: str = "var/uploads"
+    media_cache_dir: str = "var/media"
     knowledge_dir: str = "var/knowledge"
     competition_data_dir: str = "var/competition/normalized"
     catalog_path: str = "data/reference/eufy_service/s1_pro.json"
@@ -22,6 +23,12 @@ class Settings(BaseSettings):
         "data/reference/eufy_service/full_catalog/resources.json"
     )
     product_asset_root: str = "data/reference/eufy_service/full_catalog"
+    understanding_rules_path: str = "config/understanding_rules.json"
+    competition_sop_manifest_path: str = "config/competition_sops.json"
+    part_manifest_path: str = "config/part_manifests.json"
+    worker_enabled: bool = True
+    worker_poll_interval_seconds: float = Field(default=0.25, ge=0.05, le=5)
+    event_poll_interval_seconds: float = Field(default=0.5, ge=0.1, le=10)
     cookie_secure: bool = False
     session_days: int = 14
     llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
@@ -33,16 +40,20 @@ class Settings(BaseSettings):
     llm_retry_base_seconds: float = Field(default=0.2, ge=0, le=10)
     tts_enabled: bool = False
     tts_api_url: str = (
-        "https://ai-router-cn-pub.anker-in.com/"
-        "openai_passthrough/services/audio/tts/SpeechSynthesizer"
+        "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"
     )
     tts_api_key: str = ""
-    tts_model: str = "hackathon/v_model/qwen-audio-3.0-tts-flash"
-    tts_provider: str = "dashscope_audio"
-    tts_voice: str = "longanhuan_v3.6"
+    tts_model: str = "qwen-audio-3.0-tts-flash"
+    tts_provider: str = "dashscope"
+    tts_voice: str = ""
+    tts_rate: float = Field(default=0.92, ge=0.5, le=2.0)
+    tts_pitch: float = Field(default=1.0, ge=0.5, le=2.0)
+    tts_volume: int = Field(default=75, ge=0, le=100)
+    tts_instruction: str = Field(default="", max_length=500)
     tts_timeout: float = Field(default=30, gt=0, le=120)
     tts_cache_dir: str = "var/speech"
     tts_max_characters: int = Field(default=4000, ge=100, le=10000)
+    tts_segment_characters: int = Field(default=90, ge=20, le=300)
     asr_enabled: bool = False
     asr_api_url: str = (
         "https://ai-router-cn-pub.anker-in.com/"
@@ -57,6 +68,8 @@ class Settings(BaseSettings):
     order_api_token: str = ""
     case_api_base_url: str = ""
     case_api_token: str = ""
+    case_integration_mode: Literal["assisted", "sandbox"] = "sandbox"
+    case_sandbox_manifest_version: str = "competition-case-sandbox.v1"
     tool_timeout: float = Field(default=10, gt=0, le=300)
     tool_max_attempts: int = Field(default=3, ge=1, le=10)
     tool_retry_base_seconds: float = Field(default=0.1, ge=0, le=10)
@@ -89,6 +102,8 @@ class Settings(BaseSettings):
 
     @property
     def effective_tts_api_key(self) -> str:
+        if self.tts_provider == "dashscope":
+            return self.tts_api_key
         return self.tts_api_key or self.llm_api_key
 
     @property

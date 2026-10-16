@@ -20,13 +20,36 @@ class Credentials(Input):
 
 class NewService(Input):
     content: str = Field(min_length=2, max_length=8000)
-    product: str = Field(default="", max_length=80)
+    product_id: str | None = Field(default=None, min_length=1, max_length=160)
+    defer_analysis: bool = False
 
 
 class Send(Input):
     content: str = Field(min_length=1, max_length=8000)
     expected_version: int = Field(ge=1)
     use_images: bool = False
+    attachment_refs: list[str] = Field(default_factory=list, max_length=8)
+
+    @field_validator("attachment_refs")
+    @classmethod
+    def unique_attachment_refs(cls, value: list[str]) -> list[str]:
+        if any(not item or len(item) > 36 for item in value) or len(set(value)) != len(value):
+            raise ValueError("attachment_refs must contain unique attachment ids")
+        return value
+
+
+class StartAnalysis(Input):
+    expected_version: int = Field(ge=1)
+    message_id: str = Field(min_length=1, max_length=36)
+    attachment_refs: list[str] = Field(default_factory=list, max_length=8)
+    use_images: bool = True
+
+    @field_validator("attachment_refs")
+    @classmethod
+    def unique_attachment_refs(cls, value: list[str]) -> list[str]:
+        if any(not item or len(item) > 36 for item in value) or len(set(value)) != len(value):
+            raise ValueError("attachment_refs must contain unique attachment ids")
+        return value
 
 
 class SpeechRenderView(BaseModel):
@@ -36,6 +59,9 @@ class SpeechRenderView(BaseModel):
     source: Literal["api_tts"]
     format: Literal["wav"]
     cached: bool
+    text: str = Field(min_length=1, max_length=1000)
+    segment_index: int = Field(ge=0)
+    segment_count: int = Field(ge=1)
 
 
 class TranscriptionView(BaseModel):

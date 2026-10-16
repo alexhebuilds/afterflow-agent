@@ -1,0 +1,95 @@
+{
+  "schema_version": "part-manifest.v1",
+  "manifest_version": "2026.10.15.1",
+  "provenance": "Public catalog component vocabulary only. It is not an official box-contents declaration.",
+  "products": [
+    {
+      "product_number": "T2080",
+      "trust": "identification_only",
+      "parts": [
+        {
+          "part_id": "side_brush",
+          "name": "侧刷",
+          "aliases": ["边刷", "side brush"],
+          "expected": false,
+          "required_views": ["underside_overview", "side_brush_mount"]
+        },
+        {
+          "part_id": "rolling_mop",
+          "name": "滚筒拖布",
+          "aliases": ["滚刷", "滚筒", "roller mop"],
+          "expected": false,
+          "required_views": ["underside_overview", "roller_mount"]
+        },
+        {
+          "part_id": "dirty_water_tank",
+          "name": "污水箱",
+          "aliases": ["污水盒", "dirty water tank"],
+          "expected": false,
+          "required_views": ["base_overview", "tank_bay"]
+        },
+        {
+          "part_id": "clean_water_tank",
+          "name": "净水箱",
+          "aliases": ["清水箱", "clean water tank"],
+          "expected": false,
+          "required_views": ["base_overview", "tank_bay"]
+        }
+      ]
+    },
+    {
+      "product_number": "T8D04",
+      "trust": "identification_only",
+      "parts": [
+        {
+          "part_id": "collection_cup",
+          "name": "集乳杯",
+          "aliases": ["奶杯", "collection cup"],
+          "expected": false,
+          "required_views": ["parts_overview", "cup_mount"]
+        },
+        {
+          "part_id": "flange",
+          "name": "乳房罩",
+          "aliases": ["喇叭罩", "flange"],
+          "expected": false,
+          "required_views": ["parts_overview", "front_view"]
+        },
+        {
+          "part_id": "valve",
+          "name": "阀门",
+          "aliases": ["鸭嘴阀", "valve"],
+          "expected": false,
+          "required_views": ["parts_overview", "valve_mount"]
+        }
+      ]
+    },
+    {
+      "product_number": "T6010",
+      "trust": "identification_only",
+      "parts": [
+        {
+          "part_id": "wash_basket",
+          "name": "清洗篮",
+          "aliases": ["篮筐", "wash basket"],
+          "expected": false,
+          "required_views": ["chamber_overview", "basket_mount"]
+        },
+        {
+          "part_id": "water_tank",
+          "name": "水箱",
+          "aliases": ["储水箱", "water tank"],
+          "expected": false,
+          "required_views": ["rear_overview", "tank_bay"]
+        },
+        {
+          "part_id": "detergent_container",
+          "name": "清洁剂盒",
+          "aliases": ["洗涤剂盒", "detergent container"],
+          "expected": false,
+          "required_views": ["top_overview", "detergent_bay"]
+        }
+      ]
+    }
+  ]
+}

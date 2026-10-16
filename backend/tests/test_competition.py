@@ -14,7 +14,7 @@ from app.db import (
     SandboxOrderLine,
     SessionLocal,
 )
-from app.knowledge import retrieve
+from app.knowledge import retrieve, retrieve_with_diagnostics
 from app.main import app
 
 
@@ -160,6 +160,17 @@ def test_import_and_read_only_integration_boundaries(client, tmp_path):
         assert db.get(Document, "knowledge-invisible") is None
         passages = retrieve(db, "filter fully dry", product="eufy S1 Pro T2080")
         assert passages[0]["id"] == "knowledge-visible:1"
+        diagnostics = retrieve_with_diagnostics(
+            db,
+            "filter fully dry",
+            product="eufy S1 Pro T2080",
+        )
+        assert diagnostics["retrieval_mode"].startswith("bm25+local_feature_hashing")
+        assert diagnostics["vector_kind"] == "local_feature_hashing_not_learned_embedding"
+        assert diagnostics["sources"][0]["support_status"] == "supported"
+        assert diagnostics["sources"][0]["retrieval"]["rrf_score"] > 0
+        assert diagnostics["sources"][0]["retrieval"]["rerank_score"] > 0
+        assert retrieve(db, "martian teleport feature", product="eufy S1 Pro T2080") == []
         assert retrieve(db, "filter fully dry", product="Breast Pump S1 Pro T8D04") == []
 
     identify(client, "buyer")
@@ -169,11 +180,11 @@ def test_import_and_read_only_integration_boundaries(client, tmp_path):
         "/api/services",
         {
             "content": "The S1 Pro breast pump will not reconnect",
-            "product": "eufy S1 Pro Breast Pump · T8D04",
+            "product_id": "a08J1000000Y0BHIA0",
         },
     )
     assert service.status_code == 201
-    assert service.json()["product"] == "eufy S1 Pro Breast Pump · T8D04"
+    assert service.json()["product"] == "Wearable Breast Pump S1 Pro · T8D04"
 
     staff = TestClient(app)
     identify(staff, "seller")

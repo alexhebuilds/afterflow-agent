@@ -9,7 +9,6 @@ from sqlalchemy import select
 
 from app.agent.audit import append_decision_event, verify_chain
 from app.agent.domain import (
-    PRODUCTS,
     TERMINAL,
     cancel_runs,
     commit_proposal,
@@ -17,6 +16,7 @@ from app.agent.domain import (
     facts,
     grant_for,
     invalidate_product,
+    known_product,
     put_fact,
     request_handoff,
     sha,
@@ -34,6 +34,7 @@ from app.agent.schemas import (
     PurchaseVerification,
     RulePackageCreate,
     RunControl,
+    SandboxCaseTransition,
     SatisfactionInput,
     SOPPublish,
     StepFeedback,
@@ -41,6 +42,7 @@ from app.agent.schemas import (
 from app.agent.tools import ToolExecutionError, execute_case_tool
 from app.agent.views import ChallengeView
 from app.auth import DB, Auth, seller
+from app.config import get_settings
 from app.db import (
     SOP,
     Attachment,
@@ -104,9 +106,22 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
     data = body.value
     source_id = f"command:{key}"
     if body.field == "product":
-        if data not in PRODUCTS:
+        if not known_product(data):
             raise HTTPException(422, "请从确认的产品型号中选择")
         invalidate_product(db, service, data, source_id)
+        conflict = facts(db, service).get("visual_product_conflict")
+        if conflict and conflict.status == "conflict":
+            put_fact(
+                db,
+                service,
+                "visual_product_conflict",
+                None,
+                source_id,
+                kind="user_confirmation",
+                status="missing",
+                confidence_bps=0,
+                confidence_method="visual-text-conflict-resolved.v1",
+            )
     elif body.field == "received":
         if data not in {"received", "not_received"}:
             raise HTTPException(422, "请明确反馈是否收到")
@@ -201,10 +216,46 @@ def feedback(ref: str, body: StepFeedback, request: Request, db: DB, auth: Auth)
         state["issued_step_id"] = None
     elif configured_next == "handoff":
         request_handoff(db, service, "已按排障规则转交工作人员继续处理")
+    feedback_ref = f"command:{key}"
+    updated_hypotheses = []
+    for hypothesis in state.get("diagnostic_hypotheses", []):
+        if sop.id not in hypothesis.get("sop_refs", []):
+            updated_hypotheses.append(hypothesis)
+            continue
+        item = {**hypothesis}
+        next_tests = [
+            test_id for test_id in item.get("next_test_ids", []) if test_id != body.step_id
+        ]
+        if body.result == "resolved":
+            item["status"] = "supported"
+            item["supporting_evidence_refs"] = list(
+                dict.fromkeys([*item.get("supporting_evidence_refs", []), feedback_ref])
+            )[-20:]
+            item["unverified_conditions"] = []
+        elif body.result == "not_resolved":
+            item["contradicting_evidence_refs"] = list(
+                dict.fromkeys([*item.get("contradicting_evidence_refs", []), feedback_ref])
+            )[-20:]
+            item["status"] = "needs_expert" if state.get("sop_exhausted") else "open"
+            if not state.get("sop_exhausted") and state.get("step_index", 0) < len(sop.steps):
+                next_tests.append(
+                    f"{sop.id}:{sop.version}:{state['step_index']}"
+                )
+        elif body.result == "unsafe":
+            item["status"] = "needs_expert"
+        else:
+            item["unverified_conditions"] = list(
+                dict.fromkeys(
+                    [*item.get("unverified_conditions", []), "当前步骤尚未执行"]
+                )
+            )[-20:]
+        item["next_test_ids"] = list(dict.fromkeys(next_tests))[:10]
+        updated_hypotheses.append(item)
+    state["diagnostic_hypotheses"] = updated_hypotheses
     task.state = state
     task.version += 1
     put_fact(
-        db, service, "diagnosis", {"task_id": task.id, "feedback": body.result}, f"command:{key}"
+        db, service, "diagnosis", {"task_id": task.id, "feedback": body.result}, feedback_ref
     )
     msg = message(
         db,
@@ -285,7 +336,7 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
         return detail_dto(db, service, auth)
     require_controller(service, auth)
     proof = db.get(Attachment, body.proof_id)
-    if not proof or proof.session_id != service.id or body.product not in PRODUCTS:
+    if not proof or proof.session_id != service.id or not known_product(body.product):
         raise HTTPException(422, "凭证或产品无效")
     try:
         purchased = date.fromisoformat(body.purchase_date)
@@ -302,12 +353,23 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
         or body.product not in policy_source.product_numbers
     ):
         raise HTTPException(422, "保修截止日期必须绑定核验过的产品政策来源")
-    channel_status = dealer_status(db, body.country, body.seller_name)
+    directory_status = dealer_status(db, body.country, body.seller_name)
+    channel_status = (
+        directory_status
+        if body.dealer_authorization == "directory"
+        else body.dealer_authorization
+    )
     payload = {
         "product": body.product,
         "country": body.country.upper(),
         "seller": body.seller_name,
         "dealer_status": channel_status,
+        "directory_status": directory_status,
+        "authorization_source": (
+            "dealer_directory"
+            if body.dealer_authorization == "directory"
+            else "staff_verified"
+        ),
         "purchase_date": body.purchase_date,
         "warranty_end_date": body.warranty_end_date,
         "policy_source_id": body.policy_source_id,
@@ -435,6 +497,69 @@ def control(ref: str, body: RunControl, request: Request, db: DB, auth: Auth):
     )
 
 
+def replay_state_ref(value):
+    if not isinstance(value, dict):
+        return {}
+    graph_state = value.get("graph_state")
+    if not isinstance(graph_state, dict):
+        return {
+            "schema_version": value.get("schema_version", "legacy-node-state.v1"),
+            "fields": sorted(value),
+        }
+    understanding = graph_state.get("understanding") or {}
+    normalized = graph_state.get("normalized_request") or {}
+    product_context = normalized.get("product_context") or {}
+    response = graph_state.get("response") or {}
+    recorded_hash = value.get("graph_state_sha256")
+    return {
+        "schema_version": value.get("schema_version"),
+        "node": value.get("node"),
+        "input_version": value.get("input_version"),
+        "recorded_at": value.get("at"),
+        "graph_state_sha256": recorded_hash,
+        "snapshot_verified": bool(recorded_hash and recorded_hash == sha(graph_state)),
+        "fields": sorted(graph_state),
+        "understanding": {
+            "dialogue_act": understanding.get("dialogue_act"),
+            "intents": [
+                {
+                    "intent": item.get("intent"),
+                    "action": item.get("action"),
+                    "score_kind": item.get("score_kind"),
+                }
+                for item in understanding.get("intents", [])
+            ],
+            "product_candidate": understanding.get("product_candidate"),
+            "safety": understanding.get("safety", False),
+            "human_requested": understanding.get("human_requested", False),
+            "locale": understanding.get("locale"),
+        },
+        "normalized_request": {
+            "schema_version": normalized.get("schema_version"),
+            "input_hash": normalized.get("input_hash"),
+            "rules_version": normalized.get("rules_version"),
+            "product_id": product_context.get("product_id"),
+            "pn": product_context.get("pn"),
+            "intent_count": len(normalized.get("intents", [])),
+            "clarification_fields": normalized.get("clarification_fields", []),
+            "objective_sha256": sha(normalized.get("objective", ""))
+            if normalized.get("objective")
+            else None,
+        },
+        "delegation_count": len(graph_state.get("delegation_refs", [])),
+        "result_count": len(graph_state.get("result_refs", [])),
+        "response": {
+            "response_type": response.get("response_type"),
+            "next_action": response.get("next_action"),
+            "public_stage": response.get("public_stage"),
+            "evidence_count": len(response.get("evidence_refs", [])),
+            "content_sha256": sha(response.get("content", ""))
+            if response.get("content")
+            else None,
+        },
+    }
+
+
 @router.get("/services/{ref}/runs/{run_id}/archive")
 def archive(ref: str, run_id: str, db: DB, auth: Auth):
     seller(auth, db)
@@ -493,6 +618,12 @@ def archive(ref: str, run_id: str, db: DB, auth: Auth):
         "run_id": run_id,
         "mode": "verified_recorded_replay",
         "read_only": True,
+        "replay_contract": {
+            "schema_version": "recorded-replay.v1",
+            "execution_allowed": False,
+            "source": "persisted_node_snapshots",
+            "snapshot_count": len(nodes),
+        },
         "attempts": [a.manifest for a in attempts if a.manifest],
         "nodes": [
             {
@@ -501,7 +632,7 @@ def archive(ref: str, run_id: str, db: DB, auth: Auth):
                 "node": node.node,
                 "stage": node.stage,
                 "status": node.status,
-                "state_ref": node.state_ref,
+                "state_ref": replay_state_ref(node.state_ref),
                 "state_sha256": node.state_sha256,
                 "error_code": node.error_code,
                 "started_at": node.started_at,
@@ -586,13 +717,18 @@ def case_review(ref: str, body: CaseReview, request: Request, db: DB, auth: Auth
         if case.reviewer and case.reviewer != auth.user_id:
             raise HTTPException(409, "办理任务已由其他工作人员领取")
         case.reviewer = auth.user_id
-        case.status = "human_reviewing"
+        if case.integration_mode != "sandbox":
+            case.status = "human_reviewing"
     else:
         if case.reviewer != auth.user_id:
             raise HTTPException(409, "请先领取办理任务")
         if body.action == "release":
             case.reviewer = None
-            case.status = "recorded"
+            case.status = (
+                case.result.get("provider_status", "accepted")
+                if case.integration_mode == "sandbox"
+                else "recorded"
+            )
         elif body.action == "reject":
             case.status = "rejected"
             task = db.get(Task, case.task_id)
@@ -610,6 +746,135 @@ def case_review(ref: str, body: CaseReview, request: Request, db: DB, auth: Auth
     }
     case.version += 1
     return finish(db, service, auth, key, fingerprint, "case_review", "工作人员已更新办理审核结果")
+
+
+@router.post("/services/{ref}/cases/{case_id}/sandbox-transition")
+def transition_sandbox_case(
+    ref: str,
+    case_id: str,
+    body: SandboxCaseTransition,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    service, key, fingerprint, previous = begin(
+        ref, body, request, db, auth, buyer=False
+    )
+    if previous:
+        return detail_dto(db, service, auth)
+    case = db.get(ServiceCase, case_id)
+    if (
+        not case
+        or case.id != body.case_id
+        or case.session_id != service.id
+        or case.version != body.case_version
+    ):
+        raise HTTPException(409, "赛事沙箱办理单已更新")
+    if case.integration_mode != "sandbox":
+        raise HTTPException(409, "当前办理单不是赛事沙箱模式")
+    if case.reviewer != auth.user_id:
+        raise HTTPException(409, "请先领取办理任务")
+    transitions = {
+        ("accepted", "start_fulfillment"): "in_progress",
+        ("in_progress", "complete"): "completed",
+        ("accepted", "reject"): "rejected",
+        ("in_progress", "reject"): "rejected",
+    }
+    target = transitions.get((case.status, body.transition))
+    if not target:
+        raise HTTPException(409, "赛事沙箱状态转换不合法")
+    timestamp = now()
+    event_id = "sandbox-event-" + sha(
+        [
+            case.id,
+            case.version,
+            case.status,
+            target,
+            body.note,
+            get_settings().case_sandbox_manifest_version,
+        ]
+    )[:24]
+    operation = db.scalar(
+        select(CaseOperation).where(CaseOperation.case_id == case.id)
+    )
+    if not operation:
+        raise HTTPException(409, "赛事沙箱缺少持久化操作记录")
+    transition_event = {
+        "provider_event_id": event_id,
+        "event_type": body.transition,
+        "from_status": case.status,
+        "status": target,
+        "note": body.note,
+        "actor": auth.user_id,
+        "verified_at": timestamp.isoformat(),
+        "sandbox_manifest_version": get_settings().case_sandbox_manifest_version,
+    }
+    history = list(operation.confirmation.get("events", []))
+    operation.status = target
+    operation.confirmation = {
+        **operation.confirmation,
+        "events": [*history, transition_event],
+    }
+    case.status = target
+    case.result = {
+        **case.result,
+        "provider_status": target,
+        "provider_event_id": event_id,
+        "verified_at": timestamp.isoformat(),
+        "fulfillment_ref": f"FUL-{case.case_ref}",
+        "sandbox_manifest_version": get_settings().case_sandbox_manifest_version,
+        "note": body.note,
+    }
+    case.version += 1
+    task = db.get(Task, case.task_id)
+    if target == "completed":
+        task.status = "completed"
+        task.resolution = "赛事沙箱完成事件已核验"
+        service.handoff = False
+        service.handoff_status = "completed"
+        service.status = "in_progress"
+        service.conversation_status = "open"
+        service.next_action = "换货赛事沙箱已完成，可查看办理回执"
+        service.automation_outcome = "sandbox_fulfilled"
+    elif target == "rejected":
+        task.status = "rejected"
+        task.resolution = "赛事沙箱已拒绝办理"
+        service.handoff = False
+        service.handoff_status = "completed"
+        service.status = "in_progress"
+        service.conversation_status = "open"
+        service.next_action = "赛事沙箱已返回拒绝结果，可请求工作人员复核"
+        service.automation_outcome = "sandbox_rejected"
+    else:
+        task.status = "waiting_external"
+        service.status = "waiting_external"
+        service.conversation_status = "waiting_external"
+        service.next_action = "换货赛事沙箱正在履约"
+        service.automation_outcome = "sandbox_in_progress"
+    task.version += 1
+    append_decision_event(
+        db,
+        service.id,
+        "sandbox_case_transition",
+        {
+            "case_id": case.id,
+            "case_ref": case.case_ref,
+            "provider_event_id": event_id,
+            "from_status": transition_event["from_status"],
+            "status": target,
+            "sandbox_manifest_version": get_settings().case_sandbox_manifest_version,
+        },
+        actor=auth.user_id,
+    )
+    return finish(
+        db,
+        service,
+        auth,
+        key,
+        fingerprint,
+        "sandbox_case_transition",
+        "赛事沙箱办理状态已核验",
+    )
 
 
 async def execute_external_case(
@@ -754,7 +1019,7 @@ async def sync_external_case(
 @router.post("/staff/sops")
 def publish_sop(body: SOPPublish, db: DB, auth: Auth):
     seller(auth, db)
-    if body.product not in PRODUCTS:
+    if not known_product(body.product):
         raise HTTPException(422, "产品型号不在当前支持范围")
     sources = [db.get(Document, source_id) for source_id in body.source_ids]
     if any(
@@ -838,7 +1103,7 @@ def create_rule_package(body: RulePackageCreate, db: DB, auth: Auth):
     seller(auth, db)
     if body.effective_to and body.effective_to <= body.effective_from:
         raise HTTPException(422, "规则失效时间必须晚于生效时间")
-    if any(product not in PRODUCTS for product in body.products):
+    if any(not known_product(product) for product in body.products):
         raise HTTPException(422, "规则包含不受支持的产品型号")
     payload = body.model_dump(mode="json")
     item = RulePackage(

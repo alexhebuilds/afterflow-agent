@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0",
+  "assessment_date": "2026-10-16",
+  "repository": {
+    "path": "/Users/bytedance/anker",
+    "git_head": "81a91dd726d792059f7bfceb22261c3269fe2131",
+    "worktree": "dirty_before_assessment",
+    "reproducibility_note": "Git HEAD alone does not reproduce the assessed implementation. Use the file SHA-256 values below; pre-existing worktree changes were preserved."
+  },
+  "scope": {
+    "module_count": 36,
+    "design_dimensions_per_module": 5,
+    "implementation_dimensions_per_module": 6,
+    "design_dimension_entries": 180,
+    "implementation_dimension_entries": 216,
+    "problem_category_entries": 36,
+    "recommendation_entries": 36,
+    "l1_task_ids_covered": [
+      "P00",
+      "P01",
+      "P02",
+      "P03",
+      "D10",
+      "D11",
+      "D12",
+      "K20",
+      "K21",
+      "K22",
+      "K23",
+      "A30",
+      "A31",
+      "A32",
+      "A33",
+      "A34",
+      "A35",
+      "A36",
+      "A37",
+      "A38",
+      "A39",
+      "A42",
+      "F40",
+      "F41",
+      "F42",
+      "F43",
+      "F44",
+      "F45",
+      "F46",
+      "F47",
+      "F48",
+      "F49",
+      "F50",
+      "F51",
+      "C60",
+      "C61",
+      "C62",
+      "Q50",
+      "Q51",
+      "Q52",
+      "Q53",
+      "Q54",
+      "Q55",
+      "A40",
+      "A41",
+      "B70"
+    ],
+    "archive_excluded": true
+  },
+  "current_issue_counts": {
+    "total": 20,
+    "high": 8,
+    "medium": 11,
+    "low": 1
+  },
+  "target_gap_counts": {
+    "total": 19,
+    "not_implemented": 6,
+    "partially_implemented": 3,
+    "to_optimize": 7,
+    "blocked_by_data": 1,
+    "blocked_by_authorization": 1,
+    "implemented_pending_external_validation": 1
+  },
+  "validation": {
+    "environment": {
+      "os": "macOS",
+      "python": "3.12.13",
+      "postgresql": "16.14",
+      "database_isolation": "All evidence-bearing runs used dedicated names ending in _test or _e2e. One excluded, aborted delivery-script audit accidentally touched the local default database; see assessment_operation_incident."
+    },
+    "backend_pytest": {
+      "result": "passed",
+      "passed": 89,
+      "warnings": 2,
+      "duration_seconds": 93.78,
+      "database": "traceweave_architecture_20261016_test"
+    },
+    "playwright": {
+      "result": "passed",
+      "passed": 11,
+      "browser": "Chromium",
+      "duration_seconds": 47.9,
+      "database": "traceweave_architecture_20261016_e2e",
+      "ports": {
+        "backend": 18162,
+        "frontend": 15176
+      }
+    },
+    "data_unittest": {
+      "result": "passed",
+      "passed": 9,
+      "duration_seconds": 0.22
+    },
+    "ruff": {
+      "result": "passed",
+      "scope": "backend app/tests/migrations/scripts, root scripts, and the delivered reproduction script"
+    },
+    "contracts": {
+      "result": "passed",
+      "message": "Contracts checked"
+    },
+    "frontend_local_build": {
+      "result": "passed",
+      "typescript": "vue-tsc",
+      "bundler": "Vite 8.3.0",
+      "modules_transformed": 1910,
+      "font_bytes": 17805476
+    },
+    "alembic": {
+      "result": "passed",
+      "head": "d91a7c3e5f20",
+      "check": "No new upgrade operations detected"
+    },
+    "assessment_operation_incident": {
+      "occurred_at": "2026-10-16T12:00:00+08:00",
+      "detected_and_stopped_before": "2026-10-16T12:05:00+08:00",
+      "cause": "A reproduction-script import reordering loaded application modules before the test environment was bound.",
+      "affected_database": "traceweave",
+      "observed_after_stop": {
+        "sessions": 1,
+        "messages": 3,
+        "users": 1,
+        "model_jobs": 2,
+        "service_cases": 0,
+        "remaining_rows": "synthetic architecture fixture data"
+      },
+      "recovery_action": "None. The scene was preserved; the available before-bounded-agent.dump is dated 2026-10-11 and was not applied.",
+      "evidence_use": "excluded",
+      "preventive_change": "The delivered script sets both DATABASE_URL and TEST_DATABASE_URL to a random _test database and validates the suffix before any application import.",
+      "final_safe_run": {
+        "database": "traceweave_architecture_repro_4f935e27bf37_test",
+        "duration_seconds": 13.81,
+        "result": "passed",
+        "default_database_counts_changed": false
+      }
+    },
+    "docker_build_context_probe": {
+      "scope": "isolated build-context reproduction and COPY manifest inspection; no container startup claim",
+      "frontend_exit_code": 2,
+      "frontend_error": "src/live/types.ts cannot resolve ../../../docs/contracts/generated/typescript/agent",
+      "backend_missing_assets": [
+        "backend/config/understanding_rules.json",
+        "backend/config/competition_sops.json",
+        "backend/config/part_manifests.json",
+        "data/reference/eufy_service/full_catalog/product_profiles.json",
+        "data/reference/eufy_service/full_catalog/resources.json"
+      ]
+    }
+  },
+  "reproduced_checks": {
+    "I01": {
+      "http_status": 200,
+      "conversation_status": "closed",
+      "case_status": "recorded",
+      "task_statuses": [
+        "completed",
+        "waiting_external"
+      ]
+    },
+    "I02": {
+      "http_status": 200,
+      "action": "refund",
+      "integration_mode": "sandbox",
+      "case_status": "accepted"
+    },
+    "I03": {
+      "integration_mode": "external",
+      "case_status": "human_reviewing",
+      "submit_http_status": 409,
+      "problem_code": "STATE_CONFLICT"
+    },
+    "I04": {
+      "provider_scope": "isolated_http_protocol_mock",
+      "http_status": 400,
+      "problem_code": "INVALID_REQUEST",
+      "upstream_call_count": 1,
+      "upstream_path": "/cases",
+      "upstream_received_tool_idempotency_key": true,
+      "local_case_status": "human_reviewing",
+      "tool_status": "completed"
+    },
+    "I05": {
+      "http_status": 200,
+      "citation_count": 1,
+      "citation_fields": [
+        "content",
+        "document_id",
+        "id",
+        "page",
+        "product_numbers",
+        "retrieval",
+        "sha256",
+        "support_bps",
+        "support_status",
+        "title",
+        "url"
+      ]
+    },
+    "I06": {
+      "http_status": 200,
+      "private_metadata_returned": true
+    },
+    "I07": {
+      "handoff_status_after_takeover": "accepted",
+      "frontend_owned_filter_matches": false,
+      "ownership_fields": []
+    },
+    "I08": {
+      "input_request_items": 2,
+      "normalized_request_items": 1,
+      "remaining_request_item_ids": [
+        "usage-line-1"
+      ]
+    },
+    "I12": {
+      "supported_without_limit": 7,
+      "returned_top5": 5,
+      "reported_rejected_unsupported": 2,
+      "actual_unsupported": 0
+    },
+    "I17": {
+      "我没有投诉，只是想知道怎么清洁滤网": "complaint_risk",
+      "我不生气，不用投诉": "complaint_risk"
+    }
+  },
+  "retrieval_probe": {
+    "scope": "local single-client benchmark over public snapshot; first 1400 characters per non-empty article; not the application runtime index and not a production SLA",
+    "source_sha256": "466365ed2cf27bc2704ea739bbe1e1e35a173cb273e475d064e7d79ec11f743d",
+    "documents": 3704,
+    "chunks": 3704,
+    "query": "clean filter",
+    "without_product_filter": {
+      "milliseconds": [
+        801.582,
+        763.996,
+        764.801,
+        767.415,
+        760.186
+      ],
+      "median_ms": 764.801,
+      "candidate_count": 1667
+    },
+    "with_product_T2080": {
+      "milliseconds": [
+        111.193,
+        137.814,
+        138.263,
+        125.909,
+        81.4
+      ],
+      "median_ms": 125.909,
+      "candidate_count": 67
+    },
+    "resource_projection": {
+      "documents": 25,
+      "additional_sql_queries": 25
+    }
+  },
+  "sha256": {
+    "backend/app/api/agent.py": "992cf62644af92fe06e76f2a483ec05f3875d6f64f01c810e9bade67747fedcd",
+    "backend/app/agent/domain.py": "6b59fa7835fa2c186af4f0e589e5fe7b0b3acbe27efa139a155e6e6986e27eb7",
+    "backend/app/agent/graph.py": "b1fa67ee99c48a98bfc2ffda8c3ebded133c4538096ee7b211c08d3f364cc606",
+    "backend/app/knowledge.py": "cbebc3ca25546c37c5d4a89aa94e76c3527e93c9f0b93e9f0ea4a0518e53b871",
+    "backend/app/agent/runtime.py": "9f1729d5941d4cdacab8a481b37848d55d95cb67a57b4aaf8c9cdcbccf59acf8",
+    "backend/app/api/live.py": "ec5d65a8ff2ee432b3e600e2c3fed14809720f5664422aae2edbc0718feeeed2",
+    "backend/app/service.py": "cdb712d8a818a0454698592e6c0868abfd3549a9b95673cfb4144fa4f0c72e93",
+    "backend/app/agent/tools.py": "24a9e260211efd90829ee69e26496aedd516da0c59ef022e1944bcc56880b32c",
+    "frontend/src/live/Workbench.vue": "8f366d7102db3ace12d7c42ee7eb693eadb82aa063b8608125e7dd3871cdfcab",
+    "backend/Dockerfile": "17e1e86bb306dcb36b4a559cc38d692a48d203eb245df50980dab27b8aba07ec",
+    "frontend/Dockerfile": "93409b9fdd7ba6ba40d3158ea2e0e467f8ec8fe30795f192b9080a4cf0122437",
+    "data/reference/eufy_service/full_catalog/articles.ndjson": "466365ed2cf27bc2704ea739bbe1e1e35a173cb273e475d064e7d79ec11f743d",
+    "docs/验证与运行/系统全模块技术与架构评估报告-2026-10-16.md": "9784226b448678376858525b7954e34ea338b5111f212bc52d2b3088b562c519",
+    "docs/验证与运行/系统全模块技术与架构评估-模块详表-2026-10-16.md": "0d4a992ae1732c6fd14b829d9a720a4899129b89abcdd29c1f0c41ebbadc0508",
+    "docs/验证与运行/系统架构评估复现-2026-10-16.py": "a1d9820e96408c452255973c9a7755a0abc880fa5b261c7a286e55b3e8ab14f3"
+  }
+}
