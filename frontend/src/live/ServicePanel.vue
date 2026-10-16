@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, Clock, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, MoreVertical, Package, Play, RefreshCw, Send, ShieldCheck, Video, Volume2, VolumeX, X } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Copy, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, Package, Play, Quote, RefreshCw, Send, ShieldCheck, ThumbsDown, ThumbsUp, Video, Volume2, VolumeX, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { prepareImage } from './image-upload'
@@ -19,7 +19,6 @@ const service = ref<ServiceDetail>()
 const standards = ref<ServiceStandards>()
 const draft = ref('')
 const sideTab = ref<'progress' | 'files'>('progress')
-const selectedRecommendationId = ref('')
 const busy = ref(false)
 const confirming = ref(false)
 const error = ref('')
@@ -91,6 +90,9 @@ const dealerForm = ref({
 })
 const correctionField = ref('product')
 const correctionValue = ref('')
+const copiedMessageId = ref('')
+const messageReactions = ref<Record<string, 'up' | 'down'>>({})
+const otherMaterialOpen = ref(false)
 const ended = computed(() => service.value?.status === 'closed')
 const serviceProduct = ref<ProductSummary | null>(null)
 const serviceProductRequests = new Map<string, Promise<ProductSummary | null>>()
@@ -162,29 +164,9 @@ const canCloseService = computed(() => {
     || service.value.action_card?.kind === 'satisfaction'
     || /确认.*问题.*解决|问题是否解决|可以结束/.test(service.value.next_action)
 })
-const recommendationCandidates = computed(() => {
-  if (!service.value || ended.value || awaitingFirstAnalysis.value) return []
-  const latestBuyer = [...service.value.messages].reverse()
-    .find(item => item.role === 'buyer')?.content.trim() ?? ''
-  const nextAction = service.value.next_action.trim().replace(/[。！？!?]+$/, '')
-  const greetingOnly = /^(你好|您好|hello|hi)[!！,.，。 ]*$/i.test(latestBuyer)
-  const candidates = greetingOnly
-    ? [
-        { label: '标准版', text: '您好，我是小序。请告诉我产品型号和遇到的现象；如果暂时不确定型号，也可以先描述问题。' },
-        { label: '简洁版', text: '您好，请描述一下设备遇到的问题，型号暂时不确定也没关系。' },
-      ]
-    : [
-        { label: '标准版', text: nextAction ? `当前建议是：${nextAction}。完成后请告诉我结果，我会继续协助。` : '请补充产品型号和具体现象，已有记录和材料会保留在这项服务中。' },
-        { label: '简洁版', text: nextAction ? `${nextAction}，完成后请反馈结果。` : '请补充产品型号和具体现象，我会继续处理。' },
-      ]
-  return candidates.map((candidate, index) => ({
-    ...candidate,
-    id: `${service.value!.service_ref}:${index}`,
-  }))
-})
-const selectedRecommendation = computed(() =>
-  recommendationCandidates.value.find(item => item.id === selectedRecommendationId.value)
-  ?? recommendationCandidates.value[0])
+const latestAssistantMessageId = computed(() =>
+  [...(service.value?.messages ?? [])].reverse()
+    .find(message => message.role === 'ai')?.id ?? '')
 const pendingAttachments = computed(() => {
   const refs = new Set(pendingAttachmentRefs.value)
   return service.value?.attachments.filter(item => refs.has(item.id)) ?? []
@@ -502,10 +484,70 @@ function resourceKindLabel(source: Citation) {
   return '支持文章'
 }
 
-function selectRecommendation(id: string) {
-  selectedRecommendationId.value = id
-  const candidate = recommendationCandidates.value.find(item => item.id === id)
-  if (candidate) draft.value = candidate.text
+function publicReasoningSummary(message: ServiceDetail['messages'][number]) {
+  const chinese = /[\u3400-\u9fff]/.test(message.content)
+  if (message.citations.length) {
+    return chinese
+      ? `已结合当前会话中确认的产品信息，并核对 ${message.citations.length} 项官方资料后整理回复。`
+      : `Checked the confirmed product context and ${message.citations.length} official source${message.citations.length > 1 ? 's' : ''} before preparing this answer.`
+  }
+  return chinese
+    ? '已根据当前会话中确认的信息和服务状态整理回复。'
+    : 'Prepared this answer from the confirmed conversation context and service status.'
+}
+
+function suggestedQuestions(message: ServiceDetail['messages'][number]) {
+  if (
+    props.staff
+    || ended.value
+    || service.value?.action_card
+    || message.id !== latestAssistantMessageId.value
+  ) return []
+  return /[\u3400-\u9fff]/.test(message.content)
+    ? ['请给出下一步具体操作', message.citations.length ? '查看这次回答引用的官方资料' : '我还需要补充哪些信息？', '如果仍未解决，下一步怎么办？']
+    : ['Show me the next step', message.citations.length ? 'Show the official sources for this answer' : 'What information should I provide?', 'What should I do if this does not resolve the issue?']
+}
+
+function useSuggestedQuestion(text: string) {
+  draft.value = text
+  requestAnimationFrame(() => {
+    const input = document.querySelector<HTMLTextAreaElement>(`#reply-${props.serviceRef}`)
+    input?.focus()
+    input?.setSelectionRange(input.value.length, input.value.length)
+  })
+}
+
+async function copyMessage(message: ServiceDetail['messages'][number]) {
+  try {
+    await navigator.clipboard.writeText(message.content)
+  } catch {
+    const textarea = document.createElement('textarea')
+    textarea.value = message.content
+    textarea.style.position = 'fixed'
+    textarea.style.opacity = '0'
+    document.body.appendChild(textarea)
+    textarea.select()
+    document.execCommand('copy')
+    textarea.remove()
+  }
+  copiedMessageId.value = message.id
+  window.setTimeout(() => {
+    if (copiedMessageId.value === message.id) copiedMessageId.value = ''
+  }, 1600)
+}
+
+function setMessageReaction(messageId: string, reaction: 'up' | 'down') {
+  const next = { ...messageReactions.value }
+  if (next[messageId] === reaction) delete next[messageId]
+  else next[messageId] = reaction
+  messageReactions.value = next
+}
+
+function revealCitations(messageId: string) {
+  const details = document.getElementById(`message-citations-${messageId}`) as HTMLDetailsElement | null
+  if (!details) return
+  details.open = true
+  details.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
 }
 
 function activateSideTab(tab: 'progress' | 'files', event?: KeyboardEvent) {
@@ -661,7 +703,8 @@ async function refresh() {
 }
 watch(() => props.serviceRef, async () => {
   sideTab.value = 'progress'
-  selectedRecommendationId.value = ''
+  otherMaterialOpen.value = false
+  messageReactions.value = {}
   speech.stop()
   voice.cancel()
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
@@ -710,11 +753,6 @@ watch(autoSpeechEnabled, enabled => {
   localStorage.setItem(autoSpeechKey, String(enabled))
   if (!enabled) speech.stop()
 })
-watch(recommendationCandidates, candidates => {
-  if (!candidates.some(item => item.id === selectedRecommendationId.value)) {
-    selectedRecommendationId.value = candidates[0]?.id ?? ''
-  }
-}, { immediate: true })
 watch(() => voice.status, async status => {
   if (props.staff || status !== 'reviewing' || !voice.draftText.trim()) return
   draft.value = voice.draftText.trim()
@@ -908,7 +946,10 @@ async function submitMaterial(value = materialValue.value) {
     error.value = ''
     submitted = await submit()
   }
-  if (submitted) materialValue.value = ''
+  if (submitted) {
+    materialValue.value = ''
+    otherMaterialOpen.value = false
+  }
 }
 async function submitDealerIntake() {
   const card = service.value?.action_card
@@ -1126,13 +1167,15 @@ async function propose() {
 <template>
   <section v-if="service" class="service-panel" :class="{ 'staff-panel': staff }">
     <div class="service-main">
-      <div class="detail-heading">
-        <RouterLink v-if="!staff" to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
-        <img v-if="!staff && serviceProductImage" class="detail-product-image" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)">
+      <div v-if="staff" class="detail-heading">
         <div class="detail-title"><div class="eyebrow">{{ service.product }} / 服务记录</div><h1>{{ service.title }}</h1><p class="quiet">{{ date(service.created_at) }} 发起 · {{ date(service.updated_at) }} 更新</p></div>
-        <div class="detail-heading-actions">
+        <span class="badge" :class="service.status">{{ label(service.status) }}</span>
+      </div>
+      <header v-else class="conversation-heading">
+        <RouterLink to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
+        <div><span>eufy 服务助手</span><h1>你好</h1></div>
+        <div class="conversation-heading-actions">
           <button
-            v-if="!staff"
             type="button"
             class="icon-button conversation-sound-toggle"
             :class="{ active: autoSpeechEnabled }"
@@ -1144,10 +1187,8 @@ async function propose() {
             <Volume2 v-if="autoSpeechEnabled" :size="18" />
             <VolumeX v-else :size="18" />
           </button>
-          <span class="badge" :class="service.status">{{ label(service.status) }}</span>
-          <details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="sideTab = 'files'">查看文件</button><button type="button" @click="sideTab = 'progress'">查看处理情况</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details>
         </div>
-      </div>
+      </header>
       <article v-if="firstTurnTransferActive" class="first-turn-transfer" aria-live="polite" aria-busy="true">
         <span class="first-turn-transfer-icon" aria-hidden="true"><LoaderCircle class="spin" :size="22" /></span>
         <div class="first-turn-transfer-copy">
@@ -1197,14 +1238,14 @@ async function propose() {
         <dl><div><dt>已交接消息</dt><dd>{{ service.messages.length }} 条</dd></div><div><dt>已交接材料</dt><dd>{{ service.attachments.length }} 份</dd></div><div><dt>当前状态</dt><dd>{{ label(service.handoff_status) }}</dd></div></dl>
         <p>你可以继续补充信息，工作人员会在同一服务中回复。当前没有可信等待时长，因此不显示预计接入时间。</p>
       </article>
-      <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card" :class="[`action-${service.action_card.kind}`, { 'required-action-card': service.action_card.kind === 'field' }]">
+      <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card completion-card" :class="[`action-${service.action_card.kind}`, { 'required-action-card': service.action_card.kind === 'field' }]">
         <template v-if="service.action_card.kind === 'field'">
           <template v-if="service.action_card.field === 'product' && service.action_card.options?.length">
             <h3>请选择与你设备一致的产品</h3>
             <p>我们根据图片和问题描述找到了以下候选。确认产品后，会继续分析故障。</p>
             <div class="identify-cards product-choice-cards" role="group" aria-label="产品候选">
               <button
-                v-for="option in service.action_card.options"
+                v-for="option in service.action_card.options.slice(0, 3)"
                 :key="option.value"
                 type="button"
                 class="identify-card product-choice-card"
@@ -1234,7 +1275,7 @@ async function propose() {
             <p>选择设备所属大类后，系统只会在该范围内调用视觉模型识别具体产品。</p>
             <div class="button-row" role="group" aria-label="产品大类">
               <button
-                v-for="option in service.action_card.options"
+                v-for="option in service.action_card.options.slice(0, 3)"
                 :key="option.value"
                 type="button"
                 class="button small"
@@ -1246,7 +1287,7 @@ async function propose() {
           <template v-else>
           <h3>{{ service.action_card.question || '补充当前所需信息' }}</h3>
           <div v-if="service.action_card.options?.length" class="button-row">
-            <button v-for="option in service.action_card.options" :key="option.value" class="button small" :disabled="busy" @click="submitMaterial(String(option.value))">{{ option.label }}</button>
+            <button v-for="option in service.action_card.options.slice(0, 3)" :key="option.value" class="button small" :disabled="busy" @click="submitMaterial(String(option.value))">{{ option.label }}</button>
           </div>
           <div v-else-if="service.action_card.field === 'received'" class="button-row">
             <button class="button small" :disabled="busy" @click="submitMaterial('not_received')">尚未收到</button><button class="button small" :disabled="busy" @click="submitMaterial('received')">已经收到</button>
@@ -1256,9 +1297,17 @@ async function propose() {
             <label :for="`material-${serviceRef}`">当前所需信息</label>
             <select v-if="['purchase_proof', 'fault_evidence'].includes(service.action_card.field!)" :id="`material-${serviceRef}`" v-model="materialValue" required><option value="" disabled>选择已上传材料</option><option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option></select>
             <input v-else :id="`material-${serviceRef}`" v-model="materialValue" required maxlength="400" :placeholder="service.action_card.field === 'address' ? '例如：上海市 ***，或已保存地址引用' : '填写当前确认信息'">
-            <button class="button primary small" :disabled="busy">确认并继续</button>
+            <button type="submit" class="icon-button completion-submit" :disabled="busy || !materialValue.trim()" aria-label="确认并继续"><ArrowRight :size="16" /></button>
           </form>
           </template>
+          <div v-if="service.action_card.options?.length" class="completion-other">
+            <button type="button" class="text-link" :aria-expanded="otherMaterialOpen" @click="otherMaterialOpen = !otherMaterialOpen">其他</button>
+            <form v-if="otherMaterialOpen" @submit.prevent="submitMaterial()">
+              <label class="sr-only" :for="`material-other-${serviceRef}`">输入其他信息</label>
+              <input :id="`material-other-${serviceRef}`" v-model="materialValue" required maxlength="400" placeholder="输入其他信息">
+              <button type="submit" class="icon-button" :disabled="busy || !materialValue.trim()" aria-label="提交其他信息"><ArrowRight :size="16" /></button>
+            </form>
+          </div>
         </template>
         <template v-else-if="service.action_card.kind === 'dealer'">
           <h3>{{ service.action_card.title || '核对购买渠道信息' }}</h3>
@@ -1315,7 +1364,7 @@ async function propose() {
           <p class="form-hint">确认后登记以上材料，等待工作人员审核办理。</p><button class="button primary small" :disabled="busy || confirming" @click="confirmCase">确认登记信息</button>
         </template>
       </article>
-      <article v-if="!staff && service.action_card?.kind === 'satisfaction' && !ended" class="task-card action-card action-satisfaction">
+      <article v-if="!staff && service.action_card?.kind === 'satisfaction' && !ended" class="task-card action-card completion-card action-satisfaction">
         <h3>服务评价</h3>
         <div class="button-row">
           <button v-for="option in service.action_card.options" :key="option.value" class="button small" :disabled="busy" @click="submitSatisfaction(Number(option.value))">{{ option.label }}</button>
@@ -1358,7 +1407,7 @@ async function propose() {
         <p class="standards-fallback">{{ standards.manual_policy.when_unavailable }}</p>
         <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
       </details>
-      <div class="tabs detail-tabs">
+      <div v-if="staff" class="tabs detail-tabs">
         <span class="detail-tab-current">沟通记录</span>
         <button class="icon-button" aria-label="刷新服务" @click="refresh"><RefreshCw :size="15" /></button>
       </div>
@@ -1371,6 +1420,10 @@ async function propose() {
         <ol class="messages" aria-label="沟通记录">
           <li v-for="m in visibleMessages" :key="m.id" class="message" :class="[m.role, { streaming: isStreamingMessage(m) }]">
             <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time></div>
+            <details v-if="!staff && m.role === 'ai'" class="message-reasoning">
+              <summary>思考过程</summary>
+              <p>{{ publicReasoningSummary(m) }}</p>
+            </details>
             <template v-if="staff && m.translation">
               <p class="translation-primary">{{ m.translation.direction === 'to_zh' ? m.translation.translated : m.translation.original }}</p>
               <p v-if="m.translation.status === 'ok'" class="translation-original" dir="auto"><Languages :size="13" /><span>{{ m.translation.direction === 'to_zh' ? m.translation.original : m.translation.translated }}</span><small>{{ m.translation.direction === 'to_zh' ? m.translation.source_lang : m.translation.target_lang }}</small></p>
@@ -1387,7 +1440,7 @@ async function propose() {
                 <span>{{ item.name }}</span>
               </a>
             </div>
-            <details v-if="m.citations.length" class="citations">
+            <details v-if="m.citations.length" :id="`message-citations-${m.id}`" class="citations">
               <summary><BookOpen :size="14" />官方文档与视频 · {{ m.citations.length }}</summary>
               <div class="citation-list">
                 <article v-for="source in m.citations" :key="source.id" class="citation-card" :class="{ video: source.kind === 'video' }">
@@ -1409,6 +1462,19 @@ async function propose() {
                 </article>
               </div>
             </details>
+            <div v-if="!staff && m.role === 'ai' && !isStreamingMessage(m)" class="message-response-actions" aria-label="回复操作">
+              <button type="button" class="icon-button" :aria-label="copiedMessageId === m.id ? '已复制' : '复制回复'" :title="copiedMessageId === m.id ? '已复制' : '复制'" @click="copyMessage(m)"><Check v-if="copiedMessageId === m.id" :size="15" /><Copy v-else :size="15" /></button>
+              <button type="button" class="icon-button" :class="{ active: messageReactions[m.id] === 'up' }" aria-label="赞同回复" :aria-pressed="messageReactions[m.id] === 'up'" title="赞同" @click="setMessageReaction(m.id, 'up')"><ThumbsUp :size="15" /></button>
+              <button type="button" class="icon-button" :class="{ active: messageReactions[m.id] === 'down' }" aria-label="不赞同回复" :aria-pressed="messageReactions[m.id] === 'down'" title="不赞同" @click="setMessageReaction(m.id, 'down')"><ThumbsDown :size="15" /></button>
+              <button type="button" class="icon-button" :disabled="!m.citations.length" aria-label="查看回复引用" title="引用" @click="revealCitations(m.id)"><Quote :size="15" /></button>
+            </div>
+            <div v-if="suggestedQuestions(m).length" class="message-followups" aria-label="继续提问">
+              <button v-for="suggestion in suggestedQuestions(m)" :key="suggestion" type="button" @click="useSuggestedQuestion(suggestion)"><span>{{ suggestion }}</span><ArrowRight :size="14" /></button>
+            </div>
+            <div v-if="!staff && m.id === latestAssistantMessageId && !ended && !service.action_card" class="message-service-actions">
+              <button type="button" class="text-link" :disabled="busy || service.handoff" @click="action('handoff')"><Headphones :size="14" />{{ service.handoff ? '已请求工作人员协助' : '请求工作人员协助' }}</button>
+              <button v-if="canCloseService" type="button" class="text-link" :disabled="busy" @click="action('close')"><Check :size="14" />确认问题已解决</button>
+            </div>
           </li>
           <li v-if="assistantProcessing" class="message ai assistant-processing" aria-live="polite" aria-busy="true">
             <div class="message-author"><strong>AI 助手</strong><time>处理中</time></div>
@@ -1427,31 +1493,6 @@ async function propose() {
         <section v-if="!firstTurnTransferActive && awaitingFirstAnalysis" class="next-action analysis-recovery-panel">
           <div><strong>这项服务尚未开始分析</strong><span>已有问题和材料会继续保留。</span></div>
           <button class="button primary small" :disabled="busy" @click="startDeferredAnalysis">{{ service.attachments.length ? '使用已上传材料开始分析' : '直接开始分析' }}</button>
-        </section>
-        <section v-else-if="!staff && !ended && recommendationCandidates.length" class="recommendation-panel" aria-labelledby="recommendation-title">
-          <header>
-            <div><span>AI 建议</span><h2 id="recommendation-title">推荐回复</h2></div>
-            <small>选择后可在输入框中继续编辑</small>
-          </header>
-          <div class="recommendation-list" role="radiogroup" aria-label="推荐回复候选">
-            <button
-              v-for="candidate in recommendationCandidates"
-              :key="candidate.id"
-              type="button"
-              class="recommendation-option"
-              :class="{ selected: selectedRecommendation?.id === candidate.id }"
-              role="radio"
-              :aria-checked="selectedRecommendation?.id === candidate.id"
-              @click="selectRecommendation(candidate.id)"
-            >
-              <strong>{{ candidate.label }}</strong>
-              <span>{{ candidate.text }}</span>
-            </button>
-          </div>
-          <footer>
-            <button class="button small" :disabled="busy || service.handoff" @click="action('handoff')"><Headphones :size="16" />{{ service.handoff ? '已请求工作人员协助' : '请求工作人员协助' }}</button>
-            <button class="text-link" :disabled="busy || !canCloseService" @click="action('close')"><Check :size="15" />确认问题已解决</button>
-          </footer>
         </section>
         <form v-if="!ended" class="composer" @submit.prevent="send">
           <label class="sr-only" :for="`reply-${serviceRef}`">{{ staff ? '回复买家' : '补充问题或反馈结果' }}</label>
@@ -1515,19 +1556,7 @@ async function propose() {
             </form>
             <button class="text-link" :disabled="busy" @click="runControl('revoke-order-access')">撤回订单查询授权</button>
           </details>
-          <section class="context-timeline">
-            <div class="section-heading"><h2>查看进度</h2><span>{{ progressTimeline.length }} 个节点</span></div>
-            <ol>
-              <li v-for="item in progressTimeline" :key="item.id" :class="item.state" :aria-current="item.state === 'active' ? 'step' : undefined">
-                <span class="timeline-marker" aria-hidden="true">
-                  <Check v-if="item.state === 'done'" :size="14" :stroke-width="2.5" />
-                  <LoaderCircle v-else-if="item.state === 'active'" class="spin" :size="15" :stroke-width="2.5" />
-                  <Clock v-else :size="14" :stroke-width="2" />
-                </span>
-                <div class="timeline-copy"><div class="timeline-meta"><strong>{{ item.stateLabel }}</strong><time v-if="item.createdAt">{{ date(item.createdAt) }}</time></div><p>{{ item.detail }}</p></div>
-              </li>
-            </ol>
-          </section>
+          <section class="context-timeline"><div class="section-heading"><h2>查看进度</h2><span>{{ progressTimeline.length }} 个节点</span></div><ol><li v-for="item in progressTimeline" :key="item.id" :class="item.state"><i aria-hidden="true" /><div><span>{{ item.stateLabel }}</span><time v-if="item.createdAt">{{ date(item.createdAt) }}</time><p>{{ item.detail }}</p></div></li></ol></section>
           <section v-if="standards" class="service-standards">
             <details>
               <summary><ShieldCheck :size="16" />服务标准与红线</summary>
