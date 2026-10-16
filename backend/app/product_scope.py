@@ -285,10 +285,18 @@ def scope_from_visual_categories(
     )
 
 
-def compact_scope_catalog(scope: ProductScope) -> list[dict[str, str | None]]:
-    if not scope.product_numbers:
+def compact_scope_catalog(
+    scope: ProductScope,
+    product_numbers: Iterable[str] | None = None,
+) -> list[dict[str, str | None]]:
+    requested = (
+        tuple(item.strip().upper() for item in product_numbers if item)
+        if product_numbers is not None
+        else scope.product_numbers
+    )
+    if not requested:
         return []
-    allowed = set(scope.product_numbers)
+    allowed = set(scope.product_numbers) & set(requested)
     try:
         return [
             {

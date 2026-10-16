@@ -23,6 +23,9 @@ dependencies = [
   "langgraph>=0.2.60,<1.0",
   "chromadb>=1.0,<2.0",
   "sentence-transformers>=3.0,<6.0",
+  "numpy>=1.26,<3.0",
+  "torch>=2.2,<3.0",
+  "transformers>=4.45,<6.0",
 ]
 
 [project.optional-dependencies]

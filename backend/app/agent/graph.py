@@ -837,6 +837,7 @@ async def execute_graph(runtime, initial):
             local_visual_candidates = (
                 retrieve_visual_product_candidates(
                     images,
+                    limit=8,
                     categories=product_scope.categories,
                     product_numbers=product_scope.product_numbers,
                 )
@@ -946,7 +947,12 @@ async def execute_graph(runtime, initial):
                         ],
                         "product_scope": {
                             **product_scope.prompt_payload(),
-                            "catalog": compact_scope_catalog(product_scope),
+                            "catalog": compact_scope_catalog(
+                                product_scope,
+                                (item.product_number for item in local_visual_candidates)
+                                if product_scope.status == "category"
+                                else product_scope.product_numbers,
+                            ),
                         },
                     },
                     runtime,
@@ -981,7 +987,12 @@ async def execute_graph(runtime, initial):
             ]
         scoped_catalog = {
             str(item.get("product_number") or "").upper(): item
-            for item in compact_scope_catalog(product_scope)
+            for item in compact_scope_catalog(
+                product_scope,
+                (item.product_number for item in local_visual_candidates)
+                if product_scope.status == "category"
+                else product_scope.product_numbers,
+            )
             if item.get("product_number")
         }
         validated_model_candidates = []

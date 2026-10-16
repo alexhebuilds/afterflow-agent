@@ -6,6 +6,7 @@ import subprocess
 from types import SimpleNamespace
 from uuid import uuid4
 
+import numpy as np
 import pytest
 from PIL import Image
 from pydantic import ValidationError
@@ -406,6 +407,10 @@ def test_image_only_uses_category_model_then_scoped_product_model(client, monkey
     assert model_calls[0][3]["profile"] == "category"
     assert model_calls[1][3]["profile"] == "understanding"
     assert model_calls[1][1]["product_scope"]["categories"] == ["RoboVac"]
+    assert [item["product_number"] for item in model_calls[1][1]["product_scope"]["catalog"]] == [
+        "T2080"
+    ]
+    assert retrieval_calls[0]["limit"] == 8
     assert retrieval_calls[0]["categories"] == ("RoboVac",)
     assert "T2080" in retrieval_calls[0]["product_numbers"]
     actual = client.get(f"/api/services/{created['service_ref']}").json()
@@ -766,6 +771,7 @@ def test_catalog_visual_retrieval_returns_ranked_candidates(tmp_path, monkeypatc
     query_path.write_bytes(png_bytes("red"))
     monkeypatch.setattr(get_settings(), "product_catalog_path", str(profile_path))
     monkeypatch.setattr(get_settings(), "product_asset_root", str(image_root))
+    monkeypatch.setattr(get_settings(), "visual_embedding_enabled", False)
     candidates = retrieve_visual_product_candidates(
         [
             VisualInput(
@@ -797,3 +803,58 @@ def test_catalog_visual_retrieval_returns_ranked_candidates(tmp_path, monkeypatc
         product_numbers=("BLUE1",),
     )
     assert [item.product_number for item in scoped] == ["BLUE1"]
+
+
+def test_catalog_visual_embedding_retrieval_uses_cosine_top_k(tmp_path, monkeypatch):
+    profiles = [
+        {
+            "product_id": "id-near",
+            "product_name": "near product",
+            "model_number": "NEAR1",
+            "first_category": "test",
+            "images": [],
+        },
+        {
+            "product_id": "id-far",
+            "product_name": "far product",
+            "model_number": "FAR1",
+            "first_category": "test",
+            "images": [],
+        },
+    ]
+    profile_path = tmp_path / "profiles.json"
+    profile_path.write_text(json.dumps(profiles), encoding="utf-8")
+    query_path = tmp_path / "query.png"
+    query_path.write_bytes(png_bytes("red"))
+    settings = get_settings()
+    monkeypatch.setattr(settings, "product_catalog_path", str(profile_path))
+    monkeypatch.setattr(settings, "visual_embedding_enabled", True)
+    monkeypatch.setattr(
+        "app.visual_catalog._catalog_embedding_index",
+        lambda: {
+            "NEAR1": np.asarray([1.0, 0.0], dtype=np.float32),
+            "FAR1": np.asarray([0.0, 1.0], dtype=np.float32),
+        },
+    )
+    monkeypatch.setattr(
+        "app.visual_catalog._encode_image_paths",
+        lambda _paths: np.asarray([[0.9, 0.1]], dtype=np.float32),
+    )
+
+    candidates = retrieve_visual_product_candidates(
+        [
+            VisualInput(
+                id="query",
+                source_attachment_id="attachment-query",
+                path=query_path,
+                mime="image/png",
+                sha256=hashlib.sha256(query_path.read_bytes()).hexdigest(),
+            )
+        ],
+        limit=2,
+        categories=("test",),
+    )
+
+    assert [item.product_number for item in candidates] == ["NEAR1", "FAR1"]
+    assert candidates[0].retrieval_version == "catalog-dinov2-small.v1"
+    assert candidates[0].visual_cues == ["catalog_visual_embedding_similarity"]
