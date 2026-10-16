@@ -244,11 +244,11 @@ def _product_rules(rules: UnderstandingRules) -> list[ProductRule]:
                 # PN here prevents fuzzy matching a broad category word such as
                 # "RoboVac" against dozens of product names.
                 aliases=[product_number],
-                context_terms=[
-                    str(item)
-                    for item in (profile.get("category_path") or [])
-                    if item
-                ][:40],
+                # Catalog products resolve by explicit PN/name only. Broad
+                # category terms (category_path) must not raise dozens of
+                # candidates for a single generic word; curated overrides own
+                # category-level clarification.
+                context_terms=[],
             )
         )
     return merged
@@ -295,6 +295,11 @@ def _product_candidates(
                     matched.append(alias)
         if score and context_matches:
             score = min(10000, score + 1800)
+            matched.extend(context_matches)
+        elif context_matches:
+            # 大类词命中：以候选阈值分入围该类目所有型号，产品卡不再
+            # 回退到无关产品（例如扫地机提问却给出吸奶器候选）。
+            score = rules.thresholds.product_candidate_bps
             matched.extend(context_matches)
         if score < rules.thresholds.product_candidate_bps:
             continue

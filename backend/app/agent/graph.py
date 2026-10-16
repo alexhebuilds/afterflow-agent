@@ -11,7 +11,6 @@ from sqlalchemy import select
 from app.agent.behavior_contract import behavior_contract_ref, validate_response_behavior
 from app.agent.dealer_skill import DEALER_REQUIRED_FIELDS, build_dealer_intake_card
 from app.agent.domain import (
-    PRODUCTS,
     TERMINAL,
     create_proposal,
     evaluate,
@@ -2729,9 +2728,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         candidate_numbers = (
             (understanding.get("product_resolution") or {}).get("candidate_product_numbers", [])
             or visual_candidate_numbers
-            or list(PRODUCTS)
         )
-        options = product_options(candidate_numbers)
+        options = product_options(candidate_numbers) if candidate_numbers else {}
         return response(
             (
                 "The image search produced possible products, but it cannot confirm a model. "
