@@ -350,8 +350,6 @@ details summary { color: #466c81; font-size: 12px; padding: 12px 0; cursor: poin
 .context-task strong { display: block; padding-right: 80px; font-size: 12px; }
 .context-task .badge { position: absolute; top: 11px; right: 0; }
 .context-task p { margin-top: 6px; font-size: 11px; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.buyer-context-panel .context-privacy { display: flex; gap: 9px; border-bottom: 0; color: #638092; }
-.buyer-context-panel .context-privacy p { margin: 0; }
 .staff-panel .service-main { padding: 28px; min-width: 0; }
 .staff-panel .detail-heading h1 { font-size: 20px; }
 .staff-inspector { border-left: 1px solid #dfe6e9; padding: 26px 20px; background: #fff; }
@@ -1770,7 +1768,6 @@ main.immersive,
 .buyer-context-panel h2 { margin-bottom: 10px; font-size: 12px; color: var(--tw-secondary); }
 .buyer-context-panel section > p { color: var(--tw-text); font-size: 12px; }
 .context-task { padding: 10px 0; }
-.buyer-context-panel .context-privacy { background: var(--tw-subtle); margin: 0 -4px 16px; padding: 13px; border-radius: 6px; }
 
 /* Worker surface: Pixso Frame3508. */
 .staff-header {
@@ -5212,7 +5209,26 @@ select { border-radius: 4px; }
   order: 4;
   overflow-y: auto;
 }
-.context-tab-panel .context-task { padding: 12px 0; }
+.context-actions-section > h2 { font-size: 13px; }
+.context-tab-panel .context-task {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--tw-border);
+  border-left: 3px solid var(--tw-brand);
+  border-radius: 7px;
+  background: #f8fbfc;
+}
+.context-tab-panel .context-task.in_progress {
+  border-color: #ead6b4;
+  border-left-color: var(--tw-warning);
+  background: var(--tw-warning-soft);
+}
+.context-tab-panel .context-task.completed {
+  border-color: #c5dfd1;
+  border-left-color: var(--tw-success);
+  background: var(--tw-success-soft);
+}
+.context-tab-panel .context-task.cancelled { opacity: .72; }
 .context-tab-panel .context-task > div {
   display: flex;
   align-items: flex-start;
@@ -5222,14 +5238,20 @@ select { border-radius: 4px; }
 .context-tab-panel .context-task > div > strong {
   min-width: 0;
   padding: 0;
+  font-size: 12px;
+  line-height: 1.45;
 }
 .context-tab-panel .context-task .badge {
   position: static;
   flex: 0 0 auto;
 }
 .context-tab-panel .context-task p {
+  margin-top: 6px;
   display: block;
   overflow: visible;
+  color: var(--tw-secondary);
+  font-size: 11px;
+  line-height: 1.55;
   -webkit-line-clamp: unset;
   line-clamp: unset;
 }
@@ -5240,37 +5262,59 @@ select { border-radius: 4px; }
   gap: 10px;
 }
 .context-correction {
-  margin: 0;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--tw-border);
+  margin: 12px 0 4px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--tw-border-strong);
+  border-radius: 7px;
+  background: var(--tw-surface);
 }
 .context-correction > summary {
-  padding: 0;
-  display: flex;
+  min-height: 58px;
+  padding: 10px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  justify-content: space-between;
+  gap: 9px;
   color: var(--tw-secondary);
-  font-size: 11px;
-  font-weight: 600;
 }
+.context-correction > summary:hover { background: var(--tw-subtle); }
 .context-correction > summary::after {
   content: "+";
-  color: var(--tw-tertiary);
-  font-size: 16px;
-  font-weight: 400;
+  color: var(--tw-brand);
+  font-size: 18px;
+  font-weight: 500;
+}
+.context-correction[open] > summary {
+  border-bottom: 1px solid var(--tw-border);
+  background: var(--tw-subtle);
 }
 .context-correction[open] > summary::after { content: "−"; }
-.context-correction > p {
-  margin-top: 10px;
+.context-correction-label { min-width: 0; display: flex; align-items: center; gap: 9px; }
+.context-correction-label > svg { flex: 0 0 auto; color: var(--tw-brand); }
+.context-correction-label strong,
+.context-correction-label small { display: block; }
+.context-correction-label strong { color: var(--tw-text); font-size: 11px; line-height: 1.4; }
+.context-correction-label small { margin-top: 2px; color: var(--tw-tertiary); font-size: 9px; font-weight: 400; }
+.context-correction-optional {
+  padding: 2px 6px;
+  border-radius: 8px;
+  background: var(--tw-subtle);
+  color: var(--tw-tertiary);
+  font-size: 9px;
+  font-weight: 500;
+}
+.context-correction > .context-correction-help {
+  margin: 10px 12px 0;
   color: var(--tw-tertiary);
   font-size: 9px;
   line-height: 1.6;
 }
-.context-correction form { margin-top: 10px; }
+.context-correction form { margin: 10px 12px 0; }
 .context-correction label { font-size: 10px; }
 .context-correction select,
 .context-correction input { margin-top: 4px; font-size: 10px; }
-.context-correction > .text-link { margin-top: 10px; }
+.context-correction > .text-link { margin: 10px 12px 12px; }
 
 @media (max-width: 760px) {
   .service-panel:not(.staff-panel) > .service-main > .required-action-card {

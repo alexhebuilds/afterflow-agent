@@ -1528,10 +1528,10 @@ async function propose() {
         <div v-if="sideTab === 'progress'" id="context-progress-panel" class="context-tab-panel" role="tabpanel" aria-labelledby="context-progress-tab" tabindex="0">
           <div class="context-product-card"><img v-if="serviceProductImage" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)"><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
           <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
-          <section>
+          <section class="context-actions-section">
             <h2>处理事项</h2>
             <div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div>
-            <article v-for="task in service.tasks" :key="task.id" class="context-task">
+            <article v-for="task in service.tasks" :key="task.id" class="context-task" :class="task.status">
               <div><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span></div>
               <p>{{ task.detail }}</p>
               <p v-if="task.resolution" class="resolution">处理结果：{{ task.resolution }}</p>
@@ -1540,15 +1540,18 @@ async function propose() {
                 <button v-if="!['completed', 'cancelled'].includes(task.status)" class="text-link" :disabled="busy" @click="action('cancel_task', { task_id: task.id })">取消方案</button>
               </div>
             </article>
-            <article v-for="item in service.cases" :key="item.id" class="context-task">
+            <article v-for="item in service.cases" :key="item.id" class="context-task" :class="item.status">
               <div><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span></div>
               <p>{{ item.summary }}</p>
               <p v-if="item.latest_note" class="resolution">工作人员办理反馈：{{ item.latest_note }}</p>
             </article>
           </section>
           <details v-if="!ended" class="context-correction">
-            <summary>更正已提供的信息</summary>
-            <p>产品、订单或收货信息有误时可在这里更正；保存后会重新核验办理条件。</p>
+            <summary>
+              <span class="context-correction-label"><RefreshCw :size="15" /><span><strong>更正已提供的信息</strong><small>产品、订单或收货信息有误时使用</small></span></span>
+              <span class="context-correction-optional">可选</span>
+            </summary>
+            <p class="context-correction-help">保存后会重新核验办理条件。</p>
             <form class="stack" @submit.prevent="correctMaterial">
               <label>需要更正的信息<select v-model="correctionField"><option value="product">产品型号</option><option value="order_ref">订单编号</option><option value="sn">序列号 SN</option><option value="country">购买国家</option><option value="seller">购买商家</option><option value="address">脱敏收货地址</option></select></label>
               <label>更正后的内容<input v-model="correctionValue" required maxlength="400" :placeholder="correctionField === 'product' ? '例如 T2080' : correctionField === 'address' ? '上海市 ***' : '填写确认后的信息'"></label>
@@ -1580,7 +1583,6 @@ async function propose() {
               <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
             </details>
           </section>
-          <section class="context-privacy"><ShieldCheck :size="17" /><p>仅展示买家可见状态；内部备注、规则和审计信息不会在这里出现。</p></section>
         </div>
         <div v-else id="context-files-panel" class="context-tab-panel context-files" role="tabpanel" aria-labelledby="context-files-tab" tabindex="0">
           <header><div><h2>当前会话文件</h2><p>附件与本次回复引用的官方资料</p></div><span>{{ currentFileCount }}</span></header>
