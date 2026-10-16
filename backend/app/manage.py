@@ -15,6 +15,7 @@ from app.auth import hash_password
 from app.competition import import_dataset
 from app.config import get_settings
 from app.db import Chunk, Document, SessionLocal, User
+from app.official_knowledge import import_official_knowledge
 
 ROOT = Path(__file__).resolve().parents[2]
 MANUAL_URL = (
@@ -117,12 +118,34 @@ def import_competition(path_value: str | None = None) -> None:
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
+def import_eufy_official_knowledge(
+    path_value: str | None = None,
+    *,
+    sync_vectors: bool = True,
+) -> None:
+    path = Path(path_value or get_settings().official_knowledge_dir)
+    if not path.is_absolute():
+        path = ROOT / path
+    with SessionLocal.begin() as db:
+        report = import_official_knowledge(db, path)
+    if sync_vectors:
+        from app.vector_store import stats, sync_all
+
+        vector_report = sync_all()
+        report["vector_sync"] = {**vector_report, **stats()}
+    else:
+        report["vector_sync"] = {
+            "status": "skipped",
+            "required_before_semantic_retrieval": True,
+        }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
 def vector_sync() -> None:
     """全量重建向量库 published 集合（清空后按 PG 重写），并打印三集合状态。"""
     from app.vector_store import stats, sync_all
 
-    with SessionLocal.begin() as db:
-        report = sync_all(db)
+    report = sync_all()
     print(json.dumps({**report, **stats()}, ensure_ascii=False, indent=2))
 
 
@@ -135,12 +158,20 @@ def main() -> None:
     sub.add_parser("ingest").add_argument("--catalog-only", action="store_true")
     competition = sub.add_parser("import-competition")
     competition.add_argument("--path")
+    official = sub.add_parser("import-official-knowledge")
+    official.add_argument("--path")
+    official.add_argument("--skip-vector-sync", action="store_true")
     sub.add_parser("vector-sync")
     args = parser.parse_args()
     if args.command == "ingest":
         ingest(args.catalog_only)
     elif args.command == "import-competition":
         import_competition(args.path)
+    elif args.command == "import-official-knowledge":
+        import_eufy_official_knowledge(
+            args.path,
+            sync_vectors=not args.skip_vector_sync,
+        )
     elif args.command == "vector-sync":
         vector_sync()
     else:

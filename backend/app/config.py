@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     product_catalog_path: str = "data/reference/eufy_service/full_catalog/product_profiles.json"
     product_resource_path: str = "data/reference/eufy_service/full_catalog/resources.json"
     product_asset_root: str = "data/reference/eufy_service/full_catalog"
+    official_knowledge_dir: str = "data/reference/eufy_service/full_catalog"
     understanding_rules_path: str = "config/understanding_rules.json"
     competition_sop_manifest_path: str = "config/competition_sops.json"
     part_manifest_path: str = "config/part_manifests.json"
