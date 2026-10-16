@@ -772,6 +772,11 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
     )
     record_command(db, key, fingerprint, service)
     db.commit()
+    if action == "close":
+        # 服务结束点：若 agent 曾因检索知识失败转人工，结束后自动沉淀工单
+        from app.agent.ticket_deposit import trigger_deposit_after_close
+
+        trigger_deposit_after_close(service.id)
     return detail_dto(db, service, auth)
 
 

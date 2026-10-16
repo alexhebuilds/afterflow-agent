@@ -44,6 +44,7 @@ from app.agent.ticket_deposit import (
     revoke_ticket_deposit,
     run_ticket_deposit,
     ticket_deposit_status,
+    trigger_deposit_after_close,
 )
 from app.agent.tools import ToolExecutionError, execute_case_tool
 from app.agent.views import ChallengeView, TicketDepositView
@@ -446,11 +447,14 @@ def satisfaction(ref: str, body: SatisfactionInput, request: Request, db: DB, au
     service.status = "closed"
     service.next_action = "服务已结束，记录可随时查询"
     service.agent_state = {**service.agent_state, "action_card": None, "response": None}
-    return finish(
+    result = finish(
         db, service, auth, key, fingerprint,
         "satisfaction_recorded",
         f"感谢您的评分！您的 {'好评' if body.score >= 4 else '反馈'} 帮助我们持续改进。",
     )
+    # 服务权威结束点：若 agent 曾因检索知识失败转人工，结束后自动沉淀工单
+    trigger_deposit_after_close(service.id)
+    return result
 
 
 def _deposit_replay(service) -> dict:
