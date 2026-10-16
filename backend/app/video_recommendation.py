@@ -117,12 +117,23 @@ def installation_preference_unclear(query: str) -> bool:
     return not any(_contains_term(query, term) for term in SELF_GUIDED_TERMS)
 
 
-def _tasks(value: str) -> set[str]:
-    return {
+def _tasks(value: str, *, resource_title: bool = False) -> set[str]:
+    tasks = {
         task
         for task, terms in TASK_TERMS.items()
         if any(_contains_term(value, term) for term in terms)
     }
+    normalized = _normalized(value)
+    if (
+        resource_title
+        and "eufy clean app" in normalized
+        and not any(
+            _contains_term(value, term)
+            for term in ("清洁", "维护", "cleaning", "maintenance")
+        )
+    ):
+        tasks.discard("cleaning")
+    return tasks
 
 
 def _strict_product(product_id: str) -> dict[str, Any] | None:
@@ -163,7 +174,7 @@ def _product_resources(
 
 
 def _task_score(query_tasks: set[str], title: str) -> int:
-    title_tasks = _tasks(title)
+    title_tasks = _tasks(title, resource_title=True)
     return max(
         (
             RELATED_TASKS[query_task].get(title_task, 0)
@@ -270,7 +281,7 @@ def recommend_official_documents(
     fallback_manuals = []
     for resource in _product_resources(product, {"download", "article"}):
         title = str(resource.get("title") or "")
-        title_tasks = _tasks(title)
+        title_tasks = _tasks(title, resource_title=True)
         if (
             "installation" in query_tasks
             and "app_control" in title_tasks
