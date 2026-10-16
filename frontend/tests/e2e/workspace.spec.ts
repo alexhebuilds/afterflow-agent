@@ -400,7 +400,7 @@ test('real buyer services persist across reload, stay isolated, and attach real 
     name: 'fault.mp4', mimeType: 'video/mp4',
     buffer: readFileSync(new URL('../../public/digital-human/xiaoxu-idle.mp4', import.meta.url)),
   })
-  await page.getByRole('button', { name: /材料 1/ }).click()
+  await page.getByRole('tab', { name: /文件 1/ }).click()
   await expect(page.getByRole('link', { name: /fault.mp4/ })).toBeVisible()
   const download = await page.getByRole('link', { name: /fault.mp4/ }).getAttribute('href')
   expect((await page.request.get(download!)).status()).toBe(200)
@@ -792,7 +792,7 @@ test('authorized replenishment reaches a verified competition sandbox completion
     name: 'purchase-proof.png', mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC', 'base64'),
   })
-  await expect(page.getByRole('button', { name: /材料 1/ })).toBeVisible()
+  await expect(page.getByRole('tab', { name: /文件 1/ })).toBeVisible()
   const context = await browser.newContext()
   const staff = await context.newPage()
   await login(staff, 'worker@e2e.test', 'e2e-only-password')
@@ -935,8 +935,15 @@ test('service detail exposes grounded manuals and buyer-safe red lines', async (
   await desktopStandards.getByText('服务标准与红线').click()
   await expect(desktopStandards.getByText('排障必须有手册依据')).toBeVisible()
   await expect(page.locator('.citations summary')).toContainText('官方文档与视频')
+  const filesTab = page.getByRole('tab', { name: /文件/ })
+  await filesTab.click()
+  await expect(filesTab).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel', { name: /文件/ })).toContainText('官方资料')
+  await filesTab.press('ArrowLeft')
+  await expect(page.getByRole('tab', { name: '处理情况' })).toHaveAttribute('aria-selected', 'true')
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(page.locator('.service-standards-mobile summary')).toBeVisible()
+  await expect(page.locator('.buyer-context-panel')).toBeVisible()
+  await expect(page.locator('.service-digital-human')).toBeVisible()
 })
 
 test('confirmed S1 Pro service shows official Wi-Fi video without treating it as steps', async ({ page }) => {

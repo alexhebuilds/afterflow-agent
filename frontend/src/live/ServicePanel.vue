@@ -4,7 +4,7 @@ import { RouterLink } from 'vue-router'
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, MoreVertical, Package, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Video, Volume2, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
-import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
+import { prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, apiUrl, ApiError, usePortal, type ApiRequestOptions } from './store'
 import { date, label, type ProductSummary, type ServiceDetail, type ServiceStandards } from './types'
@@ -17,7 +17,8 @@ const voice = useVoice()
 const service = ref<ServiceDetail>()
 const standards = ref<ServiceStandards>()
 const draft = ref('')
-const tab = ref('conversation')
+const sideTab = ref<'progress' | 'files'>('progress')
+const selectedRecommendationId = ref('')
 const busy = ref(false)
 const confirming = ref(false)
 const error = ref('')
@@ -87,6 +88,40 @@ const visibleMessages = computed(() => {
 })
 const hasEarlierMessages = computed(() =>
   visibleMessages.value.length < (service.value?.messages.length ?? 0) && !messageQuery.value.trim())
+const terminalStates = new Set(['completed', 'rejected', 'cancelled'])
+const canCloseService = computed(() => {
+  if (!service.value || props.staff || ended.value || service.value.handoff) return false
+  if (['pending', 'running'].includes(service.value.run?.run_status ?? '')) return false
+  if (service.value.tasks.some(item => !terminalStates.has(item.status))) return false
+  if (service.value.cases.some(item => !terminalStates.has(item.status))) return false
+  return service.value.tasks.some(item => item.status === 'completed')
+    || service.value.cases.some(item => item.status === 'completed')
+    || service.value.action_card?.kind === 'satisfaction'
+    || /确认.*问题.*解决|问题是否解决|可以结束/.test(service.value.next_action)
+})
+const recommendationCandidates = computed(() => {
+  if (!service.value || ended.value || awaitingFirstAnalysis.value) return []
+  const latestBuyer = [...service.value.messages].reverse()
+    .find(item => item.role === 'buyer')?.content.trim() ?? ''
+  const nextAction = service.value.next_action.trim().replace(/[。！？!?]+$/, '')
+  const greetingOnly = /^(你好|您好|hello|hi)[!！,.，。 ]*$/i.test(latestBuyer)
+  const candidates = greetingOnly
+    ? [
+        { label: '标准版', text: '您好，我是小序。请告诉我产品型号和遇到的现象；如果暂时不确定型号，也可以先描述问题。' },
+        { label: '简洁版', text: '您好，请描述一下设备遇到的问题，型号暂时不确定也没关系。' },
+      ]
+    : [
+        { label: '标准版', text: nextAction ? `当前建议是：${nextAction}。完成后请告诉我结果，我会继续协助。` : '请补充产品型号和具体现象，已有记录和材料会保留在这项服务中。' },
+        { label: '简洁版', text: nextAction ? `${nextAction}，完成后请反馈结果。` : '请补充产品型号和具体现象，我会继续处理。' },
+      ]
+  return candidates.map((candidate, index) => ({
+    ...candidate,
+    id: `${service.value!.service_ref}:${index}`,
+  }))
+})
+const selectedRecommendation = computed(() =>
+  recommendationCandidates.value.find(item => item.id === selectedRecommendationId.value)
+  ?? recommendationCandidates.value[0])
 const serviceSpeechActive = computed(() =>
   speech.status !== 'idle'
   && !!service.value?.messages.some(message => message.id === speech.activeId))
@@ -197,6 +232,68 @@ function markCitationImageUnavailable(source: Citation) {
   }
 }
 
+function normalizedResourceUrl(value?: string | null) {
+  if (!value) return ''
+  try {
+    const url = new URL(value)
+    url.hash = ''
+    url.hostname = url.hostname.toLowerCase()
+    url.pathname = url.pathname.replace(/\/+$/, '') || '/'
+    return url.toString()
+  } catch {
+    return value.trim().replace(/\/+$/, '')
+  }
+}
+
+const conversationResources = computed(() => {
+  const seen = new Set<string>()
+  const result: Citation[] = []
+  for (const message of service.value?.messages ?? []) {
+    for (const source of message.citations ?? []) {
+      if (!source.official && !['manual', 'article', 'video'].includes(source.kind ?? '')) continue
+      const url = citationPageUrl(source) || source.download_url || source.video_url
+      const key = source.id
+        ? `id:${source.id}`
+        : normalizedResourceUrl(url)
+          ? `url:${normalizedResourceUrl(url)}`
+          : ''
+      if (!key || seen.has(key)) continue
+      seen.add(key)
+      result.push(source)
+    }
+  }
+  return result
+})
+
+const currentFileCount = computed(() =>
+  (service.value?.attachments.length ?? 0) + conversationResources.value.length)
+
+function resourceKindLabel(source: Citation) {
+  if (source.kind === 'video') return '官方支持视频'
+  if (/quick start|快速入门|入门指南/i.test(source.title)) return '快速入门指南'
+  if (source.kind === 'manual') return '说明书'
+  return '支持文章'
+}
+
+function selectRecommendation(id: string) {
+  selectedRecommendationId.value = id
+  const candidate = recommendationCandidates.value.find(item => item.id === id)
+  if (candidate) draft.value = candidate.text
+}
+
+function activateSideTab(tab: 'progress' | 'files', event?: KeyboardEvent) {
+  sideTab.value = tab
+  if (!event) return
+  const tabs = Array.from(
+    (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>('[role="tab"]') ?? [],
+  )
+  const index = tabs.indexOf(event.currentTarget as HTMLElement)
+  const next = event.key === 'ArrowRight' || event.key === 'ArrowDown'
+    ? (index + 1) % tabs.length
+    : (index - 1 + tabs.length) % tabs.length
+  tabs[next]?.focus()
+}
+
 function requestProductChoice(value: string | number) {
   const key = String(value)
   const existing = productChoiceRequests.get(key)
@@ -292,6 +389,8 @@ async function refresh() {
 }
 watch(() => props.serviceRef, async () => {
   handsFreeEnabled.value = false
+  sideTab.value = 'progress'
+  selectedRecommendationId.value = ''
   speech.stop()
   voice.cancel()
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
@@ -336,6 +435,11 @@ watch(autoSpeechEnabled, enabled => {
   localStorage.setItem(autoSpeechKey, String(enabled))
   if (!enabled) speech.stop()
 })
+watch(recommendationCandidates, candidates => {
+  if (!candidates.some(item => item.id === selectedRecommendationId.value)) {
+    selectedRecommendationId.value = candidates[0]?.id ?? ''
+  }
+}, { immediate: true })
 watch(() => voice.status, async status => {
   if (
     handsFreeEnabled.value
@@ -757,7 +861,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <RouterLink v-if="!staff" to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
         <img v-if="!staff && isS1Product" class="detail-product-image" src="/pixso/product-s1-scene.png" alt="">
         <div class="detail-title"><div class="eyebrow">{{ service.product }} / 服务记录</div><h1>{{ service.title }}</h1><p class="quiet">{{ date(service.created_at) }} 发起 · {{ date(service.updated_at) }} 更新</p></div>
-        <div class="detail-heading-actions"><span class="badge" :class="service.status">{{ label(service.status) }}</span><details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="tab = 'materials'">查看材料</button><button type="button" @click="tab = 'progress'">查看处理进度</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details></div>
+        <div class="detail-heading-actions"><span class="badge" :class="service.status">{{ label(service.status) }}</span><details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="sideTab = 'files'">查看文件</button><button type="button" @click="sideTab = 'progress'">查看处理情况</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details></div>
       </div>
       <div v-if="!staff" class="buyer-progress">
         <div class="mobile-next">下一步：{{ service.next_action }}</div>
@@ -925,7 +1029,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
       </details>
       <div class="tabs detail-tabs">
-        <button v-for="item in [{ key: 'conversation', title: '沟通记录' }, { key: 'materials', title: `材料 ${service.attachments.length || ''}` }, { key: 'progress', title: '处理进度' }]" :key="item.key" :class="{ active: tab === item.key }" @click="tab = item.key">{{ item.title }}</button>
+        <span class="detail-tab-current">沟通记录</span>
         <span class="live-status" :class="connection"><i />{{ connection === 'connected' ? '实时更新' : connection === 'expired' ? '登录过期' : '正在重连' }}</span>
         <button class="icon-button" aria-label="刷新服务" @click="refresh"><RefreshCw :size="15" /></button>
       </div>
@@ -937,7 +1041,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <button type="button" class="icon-button" aria-label="停止朗读" title="停止朗读" @click="speech.stop"><Square :size="14" /></button>
         </div>
       </div>
-      <div v-if="tab === 'conversation'" class="conversation">
+      <div class="conversation">
         <div class="message-tools">
           <button v-if="hasEarlierMessages" class="text-link" @click="messageLimit += 30">加载更早消息</button>
           <label v-if="staff"><span class="sr-only">查找沟通记录</span><input v-model="messageQuery" placeholder="查找沟通记录"></label>
@@ -957,7 +1061,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             </template>
             <p v-else :class="{ 'speech-synced-text': speech.activeId === m.id && !!speech.activeText }"><span v-for="(part, index) in messageSpeechParts(m)" :key="index" :class="{ active: part.active }">{{ part.text }}</span></p>
             <div v-if="messageAttachments(m).length" class="message-attachments">
-              <a v-for="item in messageAttachments(m)" :key="item.id" :href="item.url" target="_blank" rel="noopener">
+              <a v-for="item in messageAttachments(m)" :key="item.id" :href="item.url" target="_blank" rel="noopener noreferrer">
                 <img v-if="item.mime.startsWith('image/')" :src="item.url" :alt="item.name">
                 <FileUp v-else :size="14" />
                 <span>{{ item.name }}</span>
@@ -987,6 +1091,31 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             </details>
           </li>
         </ol>
+        <section v-if="!staff && !ended && recommendationCandidates.length" class="recommendation-panel" aria-labelledby="recommendation-title">
+          <header>
+            <div><span>AI 建议</span><h2 id="recommendation-title">推荐回复</h2></div>
+            <small>选择后可在输入框中继续编辑</small>
+          </header>
+          <div class="recommendation-list" role="radiogroup" aria-label="推荐回复候选">
+            <button
+              v-for="candidate in recommendationCandidates"
+              :key="candidate.id"
+              type="button"
+              class="recommendation-option"
+              :class="{ selected: selectedRecommendation?.id === candidate.id }"
+              role="radio"
+              :aria-checked="selectedRecommendation?.id === candidate.id"
+              @click="selectRecommendation(candidate.id)"
+            >
+              <strong>{{ candidate.label }}</strong>
+              <span>{{ candidate.text }}</span>
+            </button>
+          </div>
+          <footer>
+            <button class="button small" :disabled="busy || service.handoff" @click="action('handoff')"><Headphones :size="16" />{{ service.handoff ? '已请求工作人员协助' : '请求工作人员协助' }}</button>
+            <button class="text-link" :disabled="busy || !canCloseService" @click="action('close')"><Check :size="15" />确认问题已解决</button>
+          </footer>
+        </section>
         <form v-if="!ended" class="composer" @submit.prevent="send">
           <label class="sr-only" :for="`reply-${serviceRef}`">{{ staff ? '回复买家' : '补充问题或反馈结果' }}</label>
           <textarea :id="`reply-${serviceRef}`" v-model="draft" rows="3" maxlength="8000" :disabled="(staff && !service.can_reply) || (!staff && voiceBlocksComposer)" :placeholder="staff && !service.can_reply ? '接管服务后可以回复买家' : '补充问题或反馈处理结果…'" required @focus="composerFocused = true" @blur="composerFocused = false" @keydown="composerKeydown" @paste="pasteFiles" @dragover.prevent @drop.prevent="dropFiles" />
@@ -1007,34 +1136,65 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           </div>
         </form>
       </div>
-      <div v-else-if="tab === 'materials'" class="materials">
-        <div class="section-heading"><p>图片、故障短片、购买凭证及其他相关资料</p><label v-if="!ended && !staff" class="file-button button small"><FileUp :size="16" /> 上传材料<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" :disabled="busy" @change="upload"></label></div>
-        <p class="form-hint">支持 JPG、PNG、WebP、PDF、MP4、WebM；每个文件不超过 {{ MAX_UPLOAD_MB }} MB。上传成功不表示已识别或核验。</p>
-        <p v-if="uploadStatus" class="upload-status" role="status">{{ uploadStatus }} <button v-if="failedUpload" class="text-link" @click="retryUpload">重试</button></p>
-        <div v-if="!service.attachments.length" class="empty">还没有上传材料。</div>
-        <a v-for="a in service.attachments" :key="a.id" :href="a.url" class="attachment-row" target="_blank" rel="noopener"><img v-if="a.mime.startsWith('image/')" :src="a.url" :alt="a.name"><FileUp v-else :size="19" /><span>{{ a.name }}<small>{{ Math.ceil(a.size / 1024) }} KB · {{ date(a.created_at) }}</small></span><ArrowUpRight :size="17" /></a>
-      </div>
-      <ol v-else class="timeline"><li v-for="e in service.events" :key="e.id"><time>{{ date(e.created_at) }}</time><p>{{ e.detail }}</p></li></ol>
       <div v-if="ended && !staff" class="rating"><p>{{ service.rating ? `你的评价：${service.rating} / 5` : '这次服务体验如何？' }}</p><button v-for="n in 5" :key="n" class="button small" :class="{ primary: service.rating === n }" :disabled="busy" @click="action('rate', { rating: n })">{{ n }} 分</button></div>
     </div>
-    <aside v-if="!staff" class="buyer-context-panel" aria-label="服务上下文">
-      <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" :suspend-media="suspendDigitalHumanMedia" />
-      <div class="context-heading"><div><div class="eyebrow">SERVICE CONTEXT</div><h2>服务上下文</h2></div><span class="badge" :class="service.status">{{ label(service.status) }}</span></div>
-      <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
-      <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
-      <section><h2>处理事项</h2><div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div><article v-for="task in service.tasks" :key="task.id" class="context-task"><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span><p>{{ task.resolution || task.detail }}</p></article><article v-for="item in service.cases" :key="item.id" class="context-task"><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span><p>{{ item.summary }}</p></article></section>
-      <section v-if="standards" class="service-standards">
-        <details>
-          <summary><ShieldCheck :size="16" />服务标准与红线</summary>
-          <p class="standards-intro">{{ standards.manual_policy.summary }}</p>
-          <ul>
-            <li v-for="rule in standards.rules" :key="rule.id"><strong>{{ rule.title }}</strong><span>{{ rule.summary }}</span></li>
-          </ul>
-          <p class="standards-fallback">{{ standards.manual_policy.when_unavailable }}</p>
-          <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
-        </details>
+    <aside v-if="!staff" class="buyer-context-panel" aria-label="辅助工作区">
+      <div class="assistant-video-pane">
+        <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" :suspend-media="suspendDigitalHumanMedia" />
+      </div>
+      <section class="context-tabs-shell">
+        <div class="context-tabs" role="tablist" aria-label="辅助工作区">
+          <button id="context-progress-tab" type="button" role="tab" :aria-selected="sideTab === 'progress'" aria-controls="context-progress-panel" :tabindex="sideTab === 'progress' ? 0 : -1" @click="sideTab = 'progress'" @keydown.left.prevent="activateSideTab('files', $event)" @keydown.right.prevent="activateSideTab('files', $event)">处理情况</button>
+          <button id="context-files-tab" type="button" role="tab" :aria-selected="sideTab === 'files'" aria-controls="context-files-panel" :tabindex="sideTab === 'files' ? 0 : -1" @click="sideTab = 'files'" @keydown.left.prevent="activateSideTab('progress', $event)" @keydown.right.prevent="activateSideTab('progress', $event)">文件 <span v-if="currentFileCount">{{ currentFileCount }}</span></button>
+        </div>
+        <div v-if="sideTab === 'progress'" id="context-progress-panel" class="context-tab-panel" role="tabpanel" aria-labelledby="context-progress-tab" tabindex="0">
+          <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
+          <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
+          <section><h2>处理事项</h2><div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div><article v-for="task in service.tasks" :key="task.id" class="context-task"><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span><p>{{ task.resolution || task.detail }}</p></article><article v-for="item in service.cases" :key="item.id" class="context-task"><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span><p>{{ item.summary }}</p></article></section>
+          <section class="context-timeline"><div class="section-heading"><h2>查看进度</h2><span>{{ service.events.length }} 个节点</span></div><ol><li v-for="event in service.events" :key="event.id"><i aria-hidden="true" /><div><time>{{ date(event.created_at) }}</time><p>{{ event.detail }}</p></div></li></ol></section>
+          <section v-if="standards" class="service-standards">
+            <details>
+              <summary><ShieldCheck :size="16" />服务标准与红线</summary>
+              <p class="standards-intro">{{ standards.manual_policy.summary }}</p>
+              <ul>
+                <li v-for="rule in standards.rules" :key="rule.id"><strong>{{ rule.title }}</strong><span>{{ rule.summary }}</span></li>
+              </ul>
+              <p class="standards-fallback">{{ standards.manual_policy.when_unavailable }}</p>
+              <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
+            </details>
+          </section>
+          <section class="context-privacy"><ShieldCheck :size="17" /><p>仅展示买家可见状态；内部备注、规则和审计信息不会在这里出现。</p></section>
+        </div>
+        <div v-else id="context-files-panel" class="context-tab-panel context-files" role="tabpanel" aria-labelledby="context-files-tab" tabindex="0">
+          <header><div><h2>当前会话文件</h2><p>附件与本次回复引用的官方资料</p></div><span>{{ currentFileCount }}</span></header>
+          <section v-if="service.attachments.length" class="context-file-group">
+            <h3>用户附件</h3>
+            <a v-for="attachment in service.attachments" :key="attachment.id" :href="attachment.url" class="context-attachment" target="_blank" rel="noopener noreferrer">
+              <img v-if="attachment.mime.startsWith('image/')" :src="attachment.url" :alt="attachment.name">
+              <span v-else class="context-file-icon"><FileUp :size="18" /></span>
+              <span><strong>{{ attachment.name }}</strong><small>{{ attachment.mime }} · {{ Math.ceil(attachment.size / 1024) }} KB</small></span>
+              <ArrowUpRight :size="15" />
+            </a>
+          </section>
+          <section v-if="conversationResources.length" class="context-file-group">
+            <h3>官方资料</h3>
+            <article v-for="source in conversationResources" :key="source.id || normalizedResourceUrl(citationPageUrl(source))" class="context-resource-card">
+              <div v-if="source.kind === 'video'" class="context-resource-media">
+                <img v-if="citationImageAvailable(source)" :src="source.thumbnail_url!" :alt="`${source.title} 视频缩略图`" loading="lazy" @error="markCitationImageUnavailable(source)">
+                <span v-else><Video :size="19" />官方支持视频</span>
+              </div>
+              <div><small>{{ resourceKindLabel(source) }}{{ source.language ? ` · ${source.language}` : '' }}</small><strong>{{ source.title }}</strong></div>
+              <footer>
+                <a v-if="citationPageUrl(source)" :href="citationPageUrl(source) || undefined" target="_blank" rel="noopener noreferrer">{{ source.kind === 'video' ? '查看官方页面' : '查看官方文档' }} <ArrowUpRight :size="13" /></a>
+                <a v-if="source.download_url" :href="source.download_url" target="_blank" rel="noopener noreferrer"><Download :size="13" />下载原文</a>
+                <a v-if="source.video_url" :href="source.video_url" target="_blank" rel="noopener noreferrer"><Play :size="13" />播放官方视频</a>
+              </footer>
+            </article>
+          </section>
+          <div v-if="!currentFileCount" class="context-files-empty"><FileUp :size="22" /><strong>当前会话还没有文件</strong><span>上传附件或收到官方资料引用后会显示在这里。</span></div>
+          <RouterLink :to="{ path: '/support/search', query: { q: service.product } }" class="context-all-resources" @click="portal.rememberService(serviceRef)">查看全部产品资料 <ArrowUpRight :size="14" /></RouterLink>
+        </div>
       </section>
-      <section class="context-privacy"><ShieldCheck :size="17" /><p>仅展示买家可见状态；内部备注、规则和审计信息不会在这里出现。</p></section>
     </aside>
     <aside v-if="staff" class="staff-inspector">
       <details v-if="service.staff?.handoff_package" open><summary>人工交接包与 SLA</summary>
