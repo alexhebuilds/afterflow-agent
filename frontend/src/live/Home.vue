@@ -45,7 +45,7 @@ const serviceQuery = ref('')
 const pendingFiles = ref<File[]>([])
 const pendingPreviewUrls = ref<string[]>([])
 const preparingFiles = ref(false)
-const submitStage = ref<'idle' | 'creating'>('idle')
+const submitStage = ref<'idle' | 'creating' | 'opening'>('idle')
 const composerFocused = ref(false)
 const loginPromptOpen = ref(false)
 const loginPromptCancel = ref<HTMLButtonElement>()
@@ -90,6 +90,7 @@ const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => 
 const submitLabel = computed(() => {
   if (preparingFiles.value) return '正在优化图片…'
   if (submitStage.value === 'creating') return '正在创建服务…'
+  if (submitStage.value === 'opening') return '正在打开服务…'
   if (busy.value || voice.status === 'submitting') return '正在保存…'
   return isVisitor.value ? '登录后开始处理' : '开始处理'
 })
@@ -152,7 +153,7 @@ async function create(): Promise<boolean> {
   }
   const voiceDraft = voice.status === 'reviewing'
   if (voiceDraft) voice.confirm()
-  busy.value = true; error.value = ''
+  busy.value = true; error.value = ''; portal.notice = ''
   let serviceRef = ''
   try {
     submitStage.value = 'creating'
@@ -171,15 +172,18 @@ async function create(): Promise<boolean> {
         version: service.version,
       })
     }
+    // The destination workspace owns upload and analysis startup. This prevents
+    // the source component's teardown from interrupting a large request. Keep
+    // the source form intact while the lazy route resolves so the transition
+    // never flashes an empty composer before the workspace can render.
+    submitStage.value = 'opening'
+    await router.push(`/support/services/${serviceRef}`)
     draft.value = ''
     sessionStorage.removeItem(draftKey)
     pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
     pendingPreviewUrls.value = []
     pendingFiles.value = []
     if (voiceDraft) voice.cancel()
-    // The destination workspace owns upload and analysis startup. This prevents
-    // the source component's teardown from interrupting a large request.
-    await router.push(`/support/services/${serviceRef}`)
     return true
   } catch (e) {
     const message = (e as Error).message
@@ -300,11 +304,11 @@ onBeforeUnmount(() => voice.cancel())
         <p class="home-intro">描述你遇到的问题，迹序会陪你一步步确认产品、排查故障、核验订单与质保，并在需要时转接人工客服。</p>
         <form class="issue-composer" @submit.prevent="create">
           <label class="sr-only" for="new-question">设备遇到了什么情况？</label>
-          <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" :minlength="pendingFiles.length ? 0 : 2" :required="!pendingFiles.length" placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。也可只上传图片，由 AI 分析。" :disabled="portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
+          <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" :minlength="pendingFiles.length ? 0 : 2" :required="!pendingFiles.length" placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。也可只上传图片，由 AI 分析。" :disabled="busy || portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
           <div v-if="pendingFiles.length" class="issue-previews" aria-label="待上传图片">
             <figure v-for="(file, index) in pendingFiles" :key="`${file.name}-${file.lastModified}`">
               <img :src="pendingPreviewUrls[index]" :alt="file.name">
-              <button type="button" :aria-label="`移除 ${file.name}`" @click="removePending(index)"><X :size="14" /></button>
+              <button type="button" :aria-label="`移除 ${file.name}`" :disabled="busy" @click="removePending(index)"><X :size="14" /></button>
               <figcaption>{{ file.name }}</figcaption>
             </figure>
           </div>

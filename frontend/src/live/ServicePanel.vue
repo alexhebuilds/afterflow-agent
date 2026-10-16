@@ -6,7 +6,7 @@ import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
-import { api, apiUrl, ApiError, usePortal, type ApiRequestOptions } from './store'
+import { api, apiUrl, ApiError, usePortal, type ApiRequestOptions, type PendingFirstTurn } from './store'
 import { date, label, type ProductSummary, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const props = defineProps<{ serviceRef: string; staff?: boolean }>()
@@ -26,6 +26,8 @@ const pendingAttachmentRefs = ref<string[]>([])
 const uploadStatus = ref('')
 const failedUpload = ref<File>()
 const firstTurnFailed = ref(false)
+const firstTurnTask = ref<PendingFirstTurn>()
+const firstTurnTransferActive = ref(false)
 const messageLimit = ref(30)
 const messageQuery = ref('')
 const autoSpeechKey = 'traceweave:auto-speech'
@@ -99,6 +101,16 @@ const awaitingFirstAnalysis = computed(() =>
   !props.staff
   && !service.value?.run
   && service.value?.next_action === '上传本轮材料后开始分析')
+const firstTurnProgressStage = computed(() =>
+  uploadStatus.value.includes('启动分析') || uploadStatus.value.includes('分析已启动')
+    ? 'analysis'
+    : 'upload')
+const loadingTitle = computed(() => firstTurnTask.value
+  ? '正在打开服务记录'
+  : '正在读取服务记录')
+const loadingDescription = computed(() => firstTurnTask.value
+  ? `问题已安全保存。服务记录读取完成后，将上传 ${firstTurnTask.value.files.length} 份材料并自动开始分析。`
+  : '正在同步沟通记录、材料和最新处理进度，请稍候。')
 const buyerMilestones = computed(() => {
   const status = service.value?.status ?? 'open'
   const closed = status === 'closed'
@@ -346,6 +358,8 @@ watch(() => props.serviceRef, async () => {
   purchase.value = { ...purchase.value, product: '' }
   dealerCardId.value = ''
   firstTurnFailed.value = false
+  firstTurnTask.value = portal.pendingFirstTurn(props.serviceRef)
+  firstTurnTransferActive.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
   if (!props.staff) {
@@ -430,10 +444,12 @@ watch(() => speech.status, (status, previous) => {
 onBeforeUnmount(() => { generation++; stream?.close(); speech.stop(); voice.cancel() })
 
 async function processPendingFirstTurn() {
-  const task = portal.pendingFirstTurn(props.serviceRef)
+  const task = firstTurnTask.value ?? portal.pendingFirstTurn(props.serviceRef)
   if (!task || busy.value || !service.value) return
+  firstTurnTask.value = task
   const current = generation
   busy.value = true
+  firstTurnTransferActive.value = true
   firstTurnFailed.value = false
   error.value = ''
   try {
@@ -481,7 +497,11 @@ async function processPendingFirstTurn() {
     uploadStatus.value = file ? `${file.name} 上传失败` : '分析启动失败'
     firstTurnFailed.value = true
   } finally {
-    if (current === generation) busy.value = false
+    if (current === generation) {
+      busy.value = false
+      firstTurnTransferActive.value = false
+      if (!portal.pendingFirstTurn(props.serviceRef)) firstTurnTask.value = undefined
+    }
   }
 }
 
@@ -798,6 +818,27 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <li v-for="item in buyerMilestones" :key="item.label" :class="item.state"><i />{{ item.label }}</li>
         </ol>
       </div>
+      <article v-if="firstTurnTransferActive" class="first-turn-transfer" aria-live="polite" aria-busy="true">
+        <span class="first-turn-transfer-icon" aria-hidden="true"><LoaderCircle class="spin" :size="22" /></span>
+        <div class="first-turn-transfer-copy">
+          <div class="eyebrow">服务记录已建立</div>
+          <h2>{{ uploadStatus || '正在准备本轮材料' }}</h2>
+          <p>请保留此页面。材料上传完成后会自动开始分析，无需再次提交。</p>
+          <ol class="first-turn-transfer-steps" aria-label="本轮处理进度">
+            <li class="done"><Check :size="13" /> 已建立服务</li>
+            <li :class="firstTurnProgressStage === 'analysis' ? 'done' : 'active'">
+              <Check v-if="firstTurnProgressStage === 'analysis'" :size="13" />
+              <LoaderCircle v-else class="spin" :size="13" />
+              上传材料
+            </li>
+            <li :class="firstTurnProgressStage === 'analysis' ? 'active' : 'pending'">
+              <LoaderCircle v-if="firstTurnProgressStage === 'analysis'" class="spin" :size="13" />
+              <i v-else aria-hidden="true" />
+              启动分析
+            </li>
+          </ol>
+        </div>
+      </article>
       <div v-if="staff" class="control-bar">
         <span>{{ service.staff?.lease_active ? `${service.staff.assignee} 正在处理` : '当前无人持有接管权' }}<small v-if="service.staff?.lease_active"> · 接管至 {{ date(service.staff.lease_until!) }}</small></span>
         <template v-if="!ended">
@@ -805,7 +846,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <template v-else><button class="button small" :disabled="busy" @click="action('renew')">续期</button><button class="button small" :disabled="busy" @click="action('release')">交回队列</button></template>
         </template>
       </div>
-      <div class="next-action">
+      <div v-if="!firstTurnTransferActive" class="next-action">
         <div class="eyebrow">{{ ended ? '处理结果' : '下一步' }}</div>
         <h2>{{ service.next_action }}</h2>
         <div v-if="!staff && !ended" class="button-row">
@@ -976,7 +1017,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <button v-if="item.reviewer_owned" class="text-link" :disabled="busy" @click="reviewCase(item.id, item.version, 'release')">交回办理队列</button>
         </div>
       </article>
-      <details v-if="!staff && !ended" class="task-card">
+      <details v-if="!staff && !ended && !firstTurnTransferActive" class="task-card">
         <summary>更正已提供的信息</summary>
         <form class="stack" @submit.prevent="correctMaterial">
           <label>需要更正的信息<select v-model="correctionField"><option value="product">产品型号</option><option value="order_ref">订单编号</option><option value="sn">序列号 SN</option><option value="country">购买国家</option><option value="seller">购买商家</option><option value="purchase_date">购买日期</option><option value="address">脱敏收货地址</option></select></label>
@@ -1034,7 +1075,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             <details v-if="m.citations.length" class="citations"><summary>查看参考资料 · {{ m.citations.length }}</summary><a v-for="source in m.citations" :key="source.id" :href="source.url" target="_blank" rel="noopener noreferrer"><span>{{ source.title }}{{ source.page ? ` · 第 ${source.page} 页` : '' }} <ArrowUpRight :size="13" /></span><small>{{ source.content.slice(0, 220) }}…</small></a></details>
           </li>
         </ol>
-        <form v-if="!ended" class="composer" @submit.prevent="send">
+        <form v-if="!ended && !firstTurnTransferActive" class="composer" @submit.prevent="send">
           <label class="sr-only" :for="`reply-${serviceRef}`">{{ staff ? '回复买家' : '补充问题或反馈结果' }}</label>
           <textarea :id="`reply-${serviceRef}`" v-model="draft" rows="3" maxlength="8000" :disabled="(staff && !service.can_reply) || (!staff && voiceBlocksComposer)" :placeholder="staff && !service.can_reply ? '接管服务后可以回复买家' : '补充问题或反馈处理结果…'" required @focus="composerFocused = true" @blur="composerFocused = false" @keydown="composerKeydown" @paste="pasteFiles" @dragover.prevent @drop.prevent="dropFiles" />
           <label v-if="!staff && portal.capabilities?.vision && pendingVisualAttachments.length" class="check-label"><input v-model="useImages" type="checkbox"> 分析本轮新上传的图片或视频</label>
@@ -1044,7 +1085,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             <span class="quiet" :class="{ 'voice-status-text': voice.active || voice.error }">{{ voiceHint || uploadStatus || (staff ? '回复对买家可见；Enter 发送，Shift+Enter 换行' : '可粘贴或拖入材料；Enter 发送，Shift+Enter 换行') }}</span>
             <button v-if="!staff && voice.status === 'reviewing'" type="button" class="icon-button voice-cancel-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="14" /></button>
             <button v-if="failedUpload" type="button" class="text-link" :disabled="busy" @click="retryUpload">重试上传</button>
-            <button class="button primary small" :disabled="busy || voiceBlocksComposer || !draft.trim() || !service.can_reply"><Send :size="15" />{{ busy || voice.status === 'submitting' ? '提交中…' : '发送' }}</button>
+            <button class="button primary small" :disabled="busy || voiceBlocksComposer || !draft.trim() || !service.can_reply"><Send :size="15" />{{ voice.status === 'submitting' ? '提交中…' : '发送' }}</button>
           </div>
         </form>
       </div>
@@ -1107,5 +1148,33 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
     </aside>
   </section>
   <div v-else-if="error" class="empty"><h2>无法读取这项服务</h2><p role="alert">{{ error }}</p><button class="button" @click="refresh">重新读取</button></div>
-  <div v-else class="empty" role="status">正在读取服务…</div>
+  <section v-else class="service-loading-shell" aria-labelledby="service-loading-title" aria-busy="true">
+    <div class="service-loading-main">
+      <header class="service-loading-header">
+        <RouterLink to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
+        <div><span>迹序 AI Support</span><strong>服务工作区</strong></div>
+        <span class="service-loading-status"><LoaderCircle class="spin" :size="14" /> 正在同步</span>
+      </header>
+      <div class="service-loading-content">
+        <div class="service-loading-card" role="status" aria-live="polite">
+          <span class="service-loading-mark" aria-hidden="true"><LoaderCircle class="spin" :size="25" /></span>
+          <div class="eyebrow">服务已建立</div>
+          <h1 id="service-loading-title">{{ loadingTitle }}</h1>
+          <p>{{ loadingDescription }}</p>
+          <ol class="service-loading-steps" aria-label="服务准备进度">
+            <li class="done"><span><Check :size="14" /></span><div><strong>问题已记录</strong><small>内容已保存到本次服务</small></div></li>
+            <li class="active"><span><LoaderCircle class="spin" :size="14" /></span><div><strong>读取服务记录</strong><small>同步状态、沟通记录与材料</small></div></li>
+            <li><span>3</span><div><strong>{{ firstTurnTask ? '上传并分析材料' : '恢复处理进度' }}</strong><small>{{ firstTurnTask ? '读取完成后自动继续' : '显示最新的下一步' }}</small></div></li>
+          </ol>
+          <div v-if="firstTurnTask?.files.length" class="service-loading-files" aria-label="待上传材料">
+            <span v-for="file in firstTurnTask.files" :key="`${file.name}-${file.lastModified}`"><FileUp :size="14" />{{ file.name }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <aside class="service-loading-aside" aria-label="服务读取说明">
+      <div class="service-loading-assistant"><span aria-hidden="true">序</span><div><strong>小序正在准备服务工作区</strong><p>页面打开后，你可以查看沟通记录、材料和实时处理进度。</p></div></div>
+      <div class="service-loading-note"><ShieldCheck :size="18" /><p>仅加载本次服务的买家可见信息；内部备注、规则和审计内容不会显示。</p></div>
+    </aside>
+  </section>
 </template>
