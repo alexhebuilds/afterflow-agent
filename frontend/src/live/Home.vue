@@ -22,6 +22,7 @@ import {
 } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
+import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, usePortal } from './store'
 import { date, label, type ServiceDetail } from './types'
@@ -119,7 +120,10 @@ watch(draft, value => {
 })
 watch([filter, serviceQuery, serviceSort], () => { servicePage.value = 1 })
 async function create(): Promise<boolean> {
-  if (busy.value || voice.isRecording || voice.isProcessing || draft.value.trim().length < 2) {
+  const described = draft.value.trim().length >= 2
+  // 纯图片提交时补默认描述，满足后端 content 最少 2 字符；图片会经 use_images 交给 AI 分析
+  const content = draft.value.trim() || '我上传了图片，请帮我分析设备的问题。'
+  if (busy.value || voice.isRecording || voice.isProcessing || (!described && !pendingFiles.value.length)) {
     return false
   }
   const voiceDraft = voice.status === 'reviewing'
@@ -127,7 +131,7 @@ async function create(): Promise<boolean> {
   busy.value = true; error.value = ''
   try {
     let service = await api<ServiceDetail>('/services', 'POST', {
-      content: draft.value.trim(),
+      content,
       product_id: productId.value,
       defer_analysis: true,
     })
@@ -187,19 +191,34 @@ function focusIssue() {
   input?.focus()
   input?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
-function chooseFiles(event: Event) {
+async function chooseFiles(event: Event) {
   const input = event.target as HTMLInputElement
   const allowed = new Set(['image/jpeg', 'image/png', 'image/webp'])
+  const allowedExtensions = new Set(['jpg', 'jpeg', 'png', 'webp'])
   const selected = Array.from(input.files ?? []).slice(0, 4)
-  const invalid = selected.find(file => !allowed.has(file.type) || file.size > 10 * 1024 * 1024)
-  if (invalid) {
-    portal.notify(`${invalid.name} 不是支持的图片格式，或超过 10 MB`)
+  const unsupported = selected.find(file => {
+    // 部分浏览器或文件管理器不上报、或错报 MIME，扩展名命中同样放行，真实格式由后端按内容校验
+    const extension = file.name.split('.').pop()?.toLowerCase() ?? ''
+    return !allowed.has(file.type) && !allowedExtensions.has(extension)
+  })
+  if (unsupported) {
+    portal.notify(`${unsupported.name} 不是支持的图片格式（仅支持 JPG、PNG、WebP）`)
     input.value = ''
     return
   }
+  const prepared = await Promise.all(selected.map(prepareImage))
+  const tooLarge = prepared.find(file => file.size > MAX_UPLOAD_BYTES)
+  if (tooLarge) {
+    portal.notify(`${tooLarge.name} 超过 ${MAX_UPLOAD_MB} MB，请压缩后再上传`)
+    input.value = ''
+    return
+  }
+  if (prepared.some((file, index) => file !== selected[index])) {
+    portal.notify('超限图片已自动压缩后加入待上传列表')
+  }
   pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
-  pendingFiles.value = selected
-  pendingPreviewUrls.value = selected.map(file => URL.createObjectURL(file))
+  pendingFiles.value = prepared
+  pendingPreviewUrls.value = prepared.map(file => URL.createObjectURL(file))
 }
 function removePending(index: number) {
   URL.revokeObjectURL(pendingPreviewUrls.value[index])
@@ -238,7 +257,7 @@ onBeforeUnmount(() => voice.cancel())
         <p class="home-intro">描述你遇到的问题，迹序会陪你一步步确认产品、排查故障、核验订单与质保，并在需要时转接人工客服。</p>
         <form class="issue-composer" @submit.prevent="create">
           <label class="sr-only" for="new-question">设备遇到了什么情况？</label>
-          <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" minlength="2" required placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。" :disabled="portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
+          <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" :minlength="pendingFiles.length ? 0 : 2" :required="!pendingFiles.length" placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。也可只上传图片，由 AI 分析。" :disabled="portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
           <div v-if="pendingFiles.length" class="issue-previews" aria-label="待上传图片">
             <figure v-for="(file, index) in pendingFiles" :key="`${file.name}-${file.lastModified}`">
               <img :src="pendingPreviewUrls[index]" :alt="file.name">
@@ -274,7 +293,7 @@ onBeforeUnmount(() => voice.cancel())
                 <small v-if="!portal.capabilities?.asr">（暂不可用）</small>
               </template>
             </button>
-            <button class="button primary" :disabled="busy || voice.isRecording || voice.isProcessing || draft.trim().length < 2 || portal.identity?.role === 'seller'">{{ busy || voice.status === 'submitting' ? '正在保存…' : '开始处理' }}</button>
+            <button class="button primary" :disabled="busy || voice.isRecording || voice.isProcessing || (draft.trim().length < 2 && !pendingFiles.length) || portal.identity?.role === 'seller'">{{ busy || voice.status === 'submitting' ? '正在保存…' : '开始处理' }}</button>
           </div>
           <p v-if="voice.status === 'reviewing'" class="voice-review" role="status"><Check :size="14" />转写已填入输入框，请确认或修改后再开始处理。<button type="button" class="icon-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="13" /></button></p>
           <p v-else-if="voice.error" class="error" role="alert">{{ voice.error }}</p>

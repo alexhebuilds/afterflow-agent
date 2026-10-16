@@ -4,6 +4,7 @@ import { RouterLink } from 'vue-router'
 import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
+import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, apiUrl, ApiError, usePortal } from './store'
 import { date, label, type ServiceDetail } from './types'
@@ -417,7 +418,8 @@ async function send() {
   }
 }
 async function uploadFiles(files: File[]) {
-  for (const file of files.slice(0, 4)) {
+  const prepared = await Promise.all(files.slice(0, 4).map(prepareImage))
+  for (const file of prepared) {
     uploadStatus.value = `正在上传 ${file.name}`
     const known = new Set(service.value?.attachments.map(item => item.id) ?? [])
     const form = new FormData(); form.set('file', file)
@@ -436,7 +438,7 @@ async function uploadFiles(files: File[]) {
     }
   }
   failedUpload.value = undefined
-  uploadStatus.value = files.length ? `已上传 ${Math.min(files.length, 4)} 个材料` : ''
+  uploadStatus.value = prepared.length ? `已上传 ${prepared.length} 个材料` : ''
 }
 function messageAttachments(message: ServiceDetail['messages'][number]) {
   const refs = new Set(message.attachment_refs)
@@ -714,7 +716,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       </div>
       <div v-else-if="tab === 'materials'" class="materials">
         <div class="section-heading"><p>图片、故障短片、购买凭证及其他相关资料</p><label v-if="!ended && !staff" class="file-button button small"><FileUp :size="16" /> 上传材料<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" :disabled="busy" @change="upload"></label></div>
-        <p class="form-hint">支持 JPG、PNG、WebP、PDF、MP4、WebM；每个文件不超过 10 MB。上传成功不表示已识别或核验。</p>
+        <p class="form-hint">支持 JPG、PNG、WebP、PDF、MP4、WebM；每个文件不超过 {{ MAX_UPLOAD_MB }} MB。上传成功不表示已识别或核验。</p>
         <p v-if="uploadStatus" class="upload-status" role="status">{{ uploadStatus }} <button v-if="failedUpload" class="text-link" @click="retryUpload">重试</button></p>
         <div v-if="!service.attachments.length" class="empty">还没有上传材料。</div>
         <a v-for="a in service.attachments" :key="a.id" :href="a.url" class="attachment-row" target="_blank" rel="noopener"><img v-if="a.mime.startsWith('image/')" :src="a.url" :alt="a.name"><FileUp v-else :size="19" /><span>{{ a.name }}<small>{{ Math.ceil(a.size / 1024) }} KB · {{ date(a.created_at) }}</small></span><ArrowUpRight :size="17" /></a>

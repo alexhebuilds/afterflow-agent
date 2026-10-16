@@ -656,14 +656,17 @@ def propose(ref: str, body: Proposal, request: Request, db: DB, auth: Auth):
     return detail_dto(db, service, auth)
 
 
+MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024
+
+
 @router.post("/services/{ref}/attachments")
 async def upload(
     ref: str, request: Request, db: DB, auth: Auth, file: Annotated[UploadFile, File()]
 ):
-    data = await file.read(10 * 1024 * 1024 + 1)
+    data = await file.read(MAX_ATTACHMENT_BYTES + 1)
     await file.close()
-    if not data or len(data) > 10 * 1024 * 1024:
-        raise HTTPException(413, "请选择不超过 10 MB 的附件")
+    if not data or len(data) > MAX_ATTACHMENT_BYTES:
+        raise HTTPException(413, f"请选择不超过 {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB 的附件")
     mime = ""
     try:
         if data.startswith(b"%PDF-"):
