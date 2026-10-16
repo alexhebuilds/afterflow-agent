@@ -23,6 +23,9 @@ dependencies = [
   "langgraph>=0.2.60,<1.0",
   "chromadb>=1.0,<2.0",
   "sentence-transformers>=3.0,<6.0",
+  "dashscope>=1.25,<2.0",
+  "certifi>=2025.1.31",
+  "websocket-client>=1.8,<2.0",
 ]
 
 [project.optional-dependencies]

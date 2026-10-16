@@ -104,6 +104,8 @@ class IntentCandidate(Strict):
     evidence_refs: list[str] = Field(default_factory=list, max_length=12)
     key_fields: dict[str, str] = Field(default_factory=dict)
     dependencies: list[str] = Field(default_factory=list, max_length=12)
+    depends_on_request_item_ids: list[str] = Field(default_factory=list, max_length=12)
+    mutex_group: str | None = Field(default=None, max_length=80)
     missing_fields: list[str] = Field(default_factory=list, max_length=12)
 
 
@@ -190,6 +192,10 @@ class VisualObservation(Strict):
         "damage",
         "part_presence",
         "package_contents",
+        "motion",
+        "state_transition",
+        "intermittent_fault",
+        "audio_event",
         "unclear",
     ] = "fault_area"
     region_label: str = Field(default="", max_length=80)
@@ -219,7 +225,22 @@ class VisualObservation(Strict):
     view_label: str | None = Field(default=None, max_length=80)
     attachment_index: int = Field(default=0, ge=0, le=7)
     region: VisualRegion | None = None
+    start_timestamp_ms: int | None = Field(default=None, ge=0, le=60000)
+    end_timestamp_ms: int | None = Field(default=None, ge=0, le=60000)
+    motion_phase: str | None = Field(default=None, max_length=120)
+    audio_cue: str | None = Field(default=None, max_length=200)
+    causal_relation: str | None = Field(default=None, max_length=300)
     confidence_bps: ConfidenceBps = 5000
+
+    @model_validator(mode="after")
+    def valid_time_range(self):
+        if (
+            self.start_timestamp_ms is not None
+            and self.end_timestamp_ms is not None
+            and self.end_timestamp_ms < self.start_timestamp_ms
+        ):
+            raise ValueError("visual observation end must not precede start")
+        return self
 
 
 class VisualEvidence(VisualObservation):

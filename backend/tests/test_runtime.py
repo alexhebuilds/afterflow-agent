@@ -252,7 +252,15 @@ def test_query_support_reaches_model_and_degrades_when_provider_fails(
     ]
     received = []
 
-    async def failing_structured(schema, _instruction, data, _runtime, images=(), videos=()):
+    async def failing_structured(
+        schema,
+        _instruction,
+        data,
+        _runtime,
+        images=(),
+        videos=(),
+        **_kwargs,
+    ):
         assert schema is Understanding
         assert not images
         assert not videos

@@ -13,7 +13,10 @@ from contextlib import contextmanager
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
+import certifi
+import dashscope
 import httpx
+from dashscope.audio.tts_v2 import AudioFormat, SpeechSynthesizer
 
 from app.config import Settings, get_settings
 from app.db import Message, Service, SessionLocal
@@ -27,6 +30,12 @@ ALLOWED_AUDIO_CONTENT_TYPES = {
 }
 SENTENCE_BOUNDARY = re.compile(r"(?<=[。！？!?；;\n])")
 CLAUSE_BOUNDARY = re.compile(r"(?<=[，,、：:])")
+DASHSCOPE_LOCK = threading.Lock()
+
+# websocket-client does not automatically use certifi on every Python/macOS
+# installation. Preserve an operator-supplied CA bundle and otherwise use the
+# maintained Mozilla trust store rather than disabling TLS verification.
+os.environ.setdefault("WEBSOCKET_CLIENT_CA_BUNDLE", certifi.where())
 
 
 class SpeechError(RuntimeError):
@@ -257,6 +266,43 @@ def _provider_payload(text: str, settings: Settings, style: str = "standard") ->
     return {"model": settings.tts_model, "input": audio_input}
 
 
+def _dashscope_ws_audio(text: str, settings: Settings, style: str) -> bytes:
+    effective = _effective_speech_settings(settings, style)
+    instruction = str(effective["instruction"])[:128] or None
+    try:
+        # The SDK keeps its API key in module state. Serialize the small critical
+        # section so requests using different configured credentials cannot race.
+        with DASHSCOPE_LOCK:
+            previous_key = dashscope.api_key
+            dashscope.api_key = settings.effective_tts_api_key
+            try:
+                synthesizer = SpeechSynthesizer(
+                    model=settings.tts_model,
+                    voice=settings.tts_voice,
+                    format=AudioFormat.WAV_24000HZ_MONO_16BIT,
+                    volume=settings.tts_volume,
+                    speech_rate=effective["rate"],
+                    pitch_rate=effective["pitch"],
+                    instruction=instruction,
+                    language_hints=["zh", "en"],
+                    url=settings.tts_api_url,
+                )
+                data = synthesizer.call(
+                    text,
+                    timeout_millis=round(settings.tts_timeout * 1000),
+                )
+            finally:
+                dashscope.api_key = previous_key
+    except Exception as exc:
+        raise SpeechError(
+            "SPEECH_PROVIDER_UNAVAILABLE",
+            "云端语音服务暂不可用，可继续使用文字",
+        ) from exc
+    if not isinstance(data, bytes):
+        raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务未返回音频")
+    return data
+
+
 def _response_audio(response: httpx.Response, client: httpx.Client, settings: Settings) -> bytes:
     try:
         payload = response.json()
@@ -290,6 +336,11 @@ def _response_audio(response: httpx.Response, client: httpx.Client, settings: Se
 
 
 def _provider_audio(text: str, settings: Settings, style: str = "standard") -> bytes:
+    if settings.tts_provider == "dashscope_ws":
+        data = _dashscope_ws_audio(text, settings, style)
+        if not _valid_wav(data):
+            raise SpeechError("SPEECH_PROVIDER_INVALID_RESPONSE", "语音服务未返回有效 WAV 音频")
+        return data
     try:
         with httpx.Client(timeout=settings.tts_timeout) as client:
             response = client.post(

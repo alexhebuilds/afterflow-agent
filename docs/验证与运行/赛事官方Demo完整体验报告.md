@@ -101,6 +101,9 @@ TraceWeave 已在 2026-10-16 将对应原则改写为
 `traceweave-agent-service-behavior@1.0.0`：按 Prompt profile 注入模型，并在回复
 落库前校验单追问、排障引用、人工等待和方案候选状态；业务资格仍由现有
 State、Rule、Tool、Gate 和发送权决定，不照搬 Demo 的模拟政策。
+当前产品另提供 `GET /api/v1/service-standards` 安全投影：买家可在服务详情查看
+“服务标准与红线”，工作人员可核对合同版本与 SHA；消息引用统一标为“手册与官方依据”。
+该投影不返回 Prompt 正文或内部 `instruction`，也不替代运行时门控。
 
 ![岗位说明书七条行为规范](../assets/official-demo-review/job-instructions.jpg)
 

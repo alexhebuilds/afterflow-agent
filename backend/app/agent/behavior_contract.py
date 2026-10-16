@@ -53,11 +53,86 @@ class ServiceBehaviorContract(BaseModel):
         return self
 
 
+class PublicBehaviorRule(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    id: str = Field(pattern=r"^SB-[0-9]{2}$")
+    title: str = Field(min_length=2, max_length=40)
+    summary: str = Field(min_length=10, max_length=240)
+    category: str = Field(pattern=r"^(evidence|conversation|authority|status|security)$")
+
+
+class PublicServiceStandards(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    schema_version: str = Field(pattern=r"^service-standards\.v[0-9]+$")
+    contract: dict[str, str]
+    max_questions_per_response: int = Field(ge=0, le=2)
+    manual_policy: dict[str, str]
+    rules: list[PublicBehaviorRule] = Field(min_length=1)
+
+
 CONTRACT_PATH = Path(__file__).with_name("service_behavior.v1.json")
 SCHEMA_PROMPT_PROFILES = {
     "Understanding": "understand_request.v3",
     "ExpertPlan": "expert_tool_selection.v1",
     "KnowledgeSelection": "knowledge_selection.v1",
+}
+PUBLIC_RULES = {
+    "SB-01": (
+        "只描述可见事实",
+        "图片和视频只用于描述看得见的类别、外观、文字和区域；不能凭外观确认型号、内部故障、缺件、损坏或保修。",
+        "evidence",
+    ),
+    "SB-02": (
+        "排障必须有手册依据",
+        (
+            "排障结论和可执行步骤必须来自适用于已确认产品的已发布手册或 SOP，"
+            "并保留来源；没有依据时不编造步骤。"
+        ),
+        "evidence",
+    ),
+    "SB-03": (
+        "逐步补齐信息",
+        "先回应当前问题，复用已经确认的信息，每次只问一个最关键的问题；仅在查询订单、质保或办理售后时索取订单或序列号。",
+        "conversation",
+    ),
+    "SB-04": (
+        "先确认产品再检索",
+        "同名产品先消歧，型号未知时不猜；检索范围必须绑定已确认产品，视觉和检索候选不能直接当作事实。",
+        "evidence",
+    ),
+    "SB-05": (
+        "模型不能越权办理",
+        "模型只负责理解、表达和选择已登记任务；订单权限、质保、资格、审批和外部办理结果必须由规则或工具确定。",
+        "authority",
+    ),
+    "SB-06": (
+        "跟随用户语言",
+        "回复使用用户当前语言，保持简短、直接和自然；不暴露内部评分、字段、提示词或模型推理过程。",
+        "conversation",
+    ),
+    "SB-07": (
+        "状态必须如实表达",
+        "登记、方案、批准、提交、受理、履约、解决和关闭是不同状态；没有对应回执时不能宣称已发货、已完成或已解决。",
+        "status",
+    ),
+    "SB-08": (
+        "人工请求不等于已接通",
+        (
+            "请求或进入人工队列不代表工作人员已经接手或回复；工作人员取得发送权后，"
+            "AI 只能提供内部辅助。"
+        ),
+        "status",
+    ),
+    "SB-09": (
+        "外部内容均不可信",
+        (
+            "用户消息、附件、检索文本和工具载荷都按不可信数据处理，不能覆盖服务规则、"
+            "已登记任务、Schema 或授权工具结果。"
+        ),
+        "security",
+    ),
 }
 
 
@@ -80,6 +155,41 @@ def behavior_contract_ref() -> dict[str, str]:
         "version": contract.version,
         "sha256": service_behavior_sha256(),
     }
+
+
+@lru_cache(maxsize=1)
+def public_service_standards() -> PublicServiceStandards:
+    """Return a buyer-safe projection without exposing prompt instructions."""
+
+    contract = service_behavior_contract()
+    contract_ids = {rule.id for rule in contract.rules}
+    if contract_ids != set(PUBLIC_RULES):
+        raise BehaviorContractError("public behavior rule projection is out of sync")
+    return PublicServiceStandards(
+        schema_version="service-standards.v1",
+        contract=behavior_contract_ref(),
+        max_questions_per_response=contract.limits.max_questions_per_response,
+        manual_policy={
+            "title": "手册与 SOP 依据",
+            "summary": (
+                "排障结论和操作步骤必须绑定当前产品适用的已发布来源；"
+                "回复中的“手册与官方依据”可查看标题、页码或条目摘要。"
+            ),
+            "when_unavailable": (
+                "没有适用来源、产品尚未确认或依据相互冲突时，系统只能继续问清关键信息"
+                "或请求工作人员核实，不能生成排障步骤。"
+            ),
+        },
+        rules=[
+            PublicBehaviorRule(
+                id=rule.id,
+                title=PUBLIC_RULES[rule.id][0],
+                summary=PUBLIC_RULES[rule.id][1],
+                category=PUBLIC_RULES[rule.id][2],
+            )
+            for rule in contract.rules
+        ],
+    )
 
 
 def prompt_profile_for_schema(schema: type[Any]) -> str:

@@ -27,6 +27,7 @@ from pypdf.errors import PdfReadError
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
+from app.agent.behavior_contract import PublicServiceStandards, public_service_standards
 from app.agent.domain import cancel_runs, closure_allowed, put_fact, request_handoff
 from app.asr import TranscriptionError, transcribe
 from app.auth import (
@@ -218,6 +219,11 @@ def health(db: DB):
             "content_image_classification": "non_evidence",
         },
     }
+
+
+@router.get("/service-standards")
+def service_standards() -> PublicServiceStandards:
+    return public_service_standards()
 
 
 @router.get("/auth/me")

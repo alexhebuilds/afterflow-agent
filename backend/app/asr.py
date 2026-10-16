@@ -2,9 +2,15 @@
 
 import base64
 import binascii
+import json
+import subprocess
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from uuid import uuid4
 
+import certifi
 import httpx
+import imageio_ffmpeg
+import websocket
 
 from app.audio_emotion import analyze_acoustics
 from app.config import get_settings
@@ -18,6 +24,141 @@ PROVIDER_FORMATS = {
     "audio/ogg": "ogg",
     "audio/mpeg": "mp3",
 }
+
+
+def _event(event_type: str, **values) -> str:
+    return json.dumps(
+        {"event_id": f"event_{uuid4().hex}", "type": event_type, **values},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+
+
+def _realtime_url(base_url: str, model: str) -> str:
+    parts = urlsplit(base_url)
+    query = dict(parse_qsl(parts.query, keep_blank_values=True))
+    query["model"] = model
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(query), parts.fragment))
+
+
+def _pcm16(audio_bytes: bytes) -> bytes:
+    command = [
+        imageio_ffmpeg.get_ffmpeg_exe(),
+        "-hide_banner",
+        "-loglevel",
+        "error",
+        "-i",
+        "pipe:0",
+        "-ac",
+        "1",
+        "-ar",
+        "16000",
+        "-f",
+        "s16le",
+        "pipe:1",
+    ]
+    completed = subprocess.run(
+        command,
+        input=audio_bytes,
+        capture_output=True,
+        check=False,
+        timeout=12,
+    )
+    if completed.returncode or not completed.stdout:
+        raise TranscriptionError("ASR_AUDIO_INVALID", "录音无法解码，请重新录制")
+    return completed.stdout
+
+
+def _receive_json(connection) -> dict:
+    payload = connection.recv()
+    if not isinstance(payload, str):
+        raise TranscriptionError("ASR_PROVIDER_INVALID_RESPONSE", "语音服务返回了无效响应")
+    try:
+        return json.loads(payload)
+    except json.JSONDecodeError as exc:
+        raise TranscriptionError(
+            "ASR_PROVIDER_INVALID_RESPONSE", "语音服务返回了无效响应"
+        ) from exc
+
+
+def _raise_realtime_error(data: dict) -> None:
+    if data.get("type") in {"error", "session.error"}:
+        raise TranscriptionError(
+            "ASR_PROVIDER_UNAVAILABLE",
+            "云端语音识别服务暂不可用，可继续使用文字输入",
+        )
+
+
+def _realtime_transcribe(audio_bytes: bytes) -> str:
+    settings = get_settings()
+    connection = None
+    try:
+        connection = websocket.create_connection(
+            _realtime_url(settings.asr_api_url, settings.asr_model),
+            header=[
+                f"Authorization: Bearer {settings.effective_asr_api_key}",
+                "OpenAI-Beta: realtime=v1",
+            ],
+            sslopt={"ca_certs": certifi.where()},
+            timeout=settings.asr_timeout,
+        )
+        connection.send(
+            _event(
+                "session.update",
+                session={
+                    "modalities": ["text"],
+                    "input_audio_format": "pcm",
+                    "sample_rate": 16000,
+                    "input_audio_transcription": {"language": "zh"},
+                    "turn_detection": None,
+                },
+            )
+        )
+        for _ in range(8):
+            ready = _receive_json(connection)
+            _raise_realtime_error(ready)
+            if ready.get("type") == "session.updated":
+                break
+        else:
+            raise TranscriptionError(
+                "ASR_PROVIDER_INVALID_RESPONSE", "语音服务未确认会话配置"
+            )
+
+        pcm = _pcm16(audio_bytes)
+        for offset in range(0, len(pcm), 3200):
+            connection.send(
+                _event(
+                    "input_audio_buffer.append",
+                    audio=base64.b64encode(pcm[offset : offset + 3200]).decode(),
+                )
+            )
+        connection.send(_event("input_audio_buffer.commit"))
+        connection.send(_event("session.finish"))
+
+        transcript = ""
+        for _ in range(256):
+            data = _receive_json(connection)
+            _raise_realtime_error(data)
+            if data.get("type") == "conversation.item.input_audio_transcription.completed":
+                transcript = str(data.get("transcript") or data.get("text") or "").strip()
+            if data.get("type") == "session.finished":
+                break
+        if not transcript:
+            raise TranscriptionError(
+                "ASR_EMPTY_RESULT",
+                "语音服务未返回识别结果，可尝试重新录音或使用文字输入",
+            )
+        return transcript
+    except TranscriptionError:
+        raise
+    except (OSError, ValueError, websocket.WebSocketException, subprocess.SubprocessError) as exc:
+        raise TranscriptionError(
+            "ASR_PROVIDER_UNAVAILABLE",
+            "云端语音识别服务暂不可用，可继续使用文字输入",
+        ) from exc
+    finally:
+        if connection is not None:
+            connection.close()
 
 
 class TranscriptionError(RuntimeError):
@@ -41,6 +182,8 @@ def _audio_parameters(audio_bytes: bytes, mime_type: str) -> dict[str, str | int
 
 def _provider_transcribe(audio_bytes: bytes, mime_type: str) -> str:
     settings = get_settings()
+    if settings.asr_provider == "dashscope_realtime":
+        return _realtime_transcribe(audio_bytes)
     encoded = base64.b64encode(audio_bytes).decode()
     data_url = f"data:{mime_type};base64,{encoded}"
     try:

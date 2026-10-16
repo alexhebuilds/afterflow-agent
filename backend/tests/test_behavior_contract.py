@@ -6,6 +6,7 @@ from app.agent.behavior_contract import (
     BehaviorContractError,
     behavior_contract_ref,
     compile_structured_prompt,
+    public_service_standards,
     service_behavior_contract,
     validate_response_behavior,
 )
@@ -44,6 +45,21 @@ def test_contract_is_versioned_and_prompt_profiles_are_resolved():
     assert "SB-07:" not in prompt
     assert '"title": "Understanding"' in prompt
     assert prompt.endswith("Registered task instruction:\nExtract the current request.")
+
+
+def test_public_projection_covers_contract_without_exposing_prompt_instructions():
+    contract = service_behavior_contract()
+    projection = public_service_standards().model_dump()
+
+    assert projection["schema_version"] == "service-standards.v1"
+    assert projection["contract"] == behavior_contract_ref()
+    assert projection["max_questions_per_response"] == 1
+    assert {item["id"] for item in projection["rules"]} == {
+        rule.id for rule in contract.rules
+    }
+    assert projection["manual_policy"]["when_unavailable"]
+    assert "instruction" not in str(projection)
+    assert "Return ONLY JSON" not in str(projection)
 
 
 def test_response_gate_enforces_one_question_and_handoff_visibility():

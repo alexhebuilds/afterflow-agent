@@ -57,6 +57,7 @@ def retrieve_with_diagnostics(
             "id": c.id,
             "document_id": d.id,
             "title": d.title,
+            "kind": d.kind,
             "url": (
                 f"{d.url}#row={c.page}" if d.kind == "competition_qa" else f"{d.url}#page={c.page}"
             ),
@@ -89,6 +90,7 @@ def retrieve_with_diagnostics(
                     "id": k.id,
                     "document_id": source.id,
                     "title": k.title,
+                    "kind": source.kind,
                     "url": source.url,
                     "page": None,
                     "content": f"适用条件：{k.conditions}\n{k.answer}",

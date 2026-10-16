@@ -185,6 +185,7 @@ def test_import_and_read_only_integration_boundaries(client, tmp_path, monkeypat
         "knowledge_excluded": 1,
         "query_examples_indexed": 1,
         "query_index_version": "query-examples.test.v1",
+        "error_codes_indexed": 0,
         "tickets_imported": 0,
         "attachments_imported": 0,
         "mode": "read_only_competition_sandbox",

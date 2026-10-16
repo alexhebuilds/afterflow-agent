@@ -163,6 +163,10 @@ class IntentCandidate(BaseModel):
     evidence_refs: List[str] | None = Field(None, max_length=12, title='Evidence Refs')
     key_fields: Dict[str, str] | None = Field(None, title='Key Fields')
     dependencies: List[str] | None = Field(None, max_length=12, title='Dependencies')
+    depends_on_request_item_ids: List[str] | None = Field(
+        None, max_length=12, title='Depends On Request Item Ids'
+    )
+    mutex_group: constr(max_length=80) | None = Field(None, title='Mutex Group')
     missing_fields: List[str] | None = Field(
         None, max_length=12, title='Missing Fields'
     )
@@ -308,6 +312,10 @@ class ObservationType(StrEnum):
     damage = 'damage'
     part_presence = 'part_presence'
     package_contents = 'package_contents'
+    motion = 'motion'
+    state_transition = 'state_transition'
+    intermittent_fault = 'intermittent_fault'
+    audio_event = 'audio_event'
     unclear = 'unclear'
 
 
@@ -376,6 +384,17 @@ class VisualObservation(BaseModel):
     view_label: constr(max_length=80) | None = Field(None, title='View Label')
     attachment_index: conint(ge=0, le=7) | None = Field(0, title='Attachment Index')
     region: VisualRegion | None = None
+    start_timestamp_ms: conint(ge=0, le=60000) | None = Field(
+        None, title='Start Timestamp Ms'
+    )
+    end_timestamp_ms: conint(ge=0, le=60000) | None = Field(
+        None, title='End Timestamp Ms'
+    )
+    motion_phase: constr(max_length=120) | None = Field(None, title='Motion Phase')
+    audio_cue: constr(max_length=200) | None = Field(None, title='Audio Cue')
+    causal_relation: constr(max_length=300) | None = Field(
+        None, title='Causal Relation'
+    )
     confidence_bps: conint(ge=0, le=10000) | None = Field(5000, title='Confidence Bps')
 
 
@@ -400,6 +419,17 @@ class VisualEvidence(BaseModel):
     view_label: constr(max_length=80) | None = Field(None, title='View Label')
     attachment_index: conint(ge=0, le=7) | None = Field(0, title='Attachment Index')
     region: VisualRegion | None = None
+    start_timestamp_ms: conint(ge=0, le=60000) | None = Field(
+        None, title='Start Timestamp Ms'
+    )
+    end_timestamp_ms: conint(ge=0, le=60000) | None = Field(
+        None, title='End Timestamp Ms'
+    )
+    motion_phase: constr(max_length=120) | None = Field(None, title='Motion Phase')
+    audio_cue: constr(max_length=200) | None = Field(None, title='Audio Cue')
+    causal_relation: constr(max_length=300) | None = Field(
+        None, title='Causal Relation'
+    )
     confidence_bps: conint(ge=0, le=10000) | None = Field(5000, title='Confidence Bps')
     observation_id: constr(min_length=8, max_length=80) = Field(
         ..., title='Observation Id'
@@ -1229,6 +1259,13 @@ class SatisfactionInput(BaseModel):
     nps_score: NpsScore | None = Field('passive', title='Nps Score')
 
 
+class TicketDepositInput(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    supplements: Dict[str, str] | None = Field(None, title='Supplements')
+
+
 class RunStatus(StrEnum):
     pending = 'pending'
     running = 'running'
@@ -1409,6 +1446,24 @@ class StaffServiceSummaryView(BaseModel):
     emotion: EmotionView
 
 
+class CareItemView(BaseModel):
+    service_ref: str = Field(..., title='Service Ref')
+    title: str = Field(..., title='Title')
+    kind: str | None = Field(None, title='Kind')
+    status: str | None = Field(None, title='Status')
+    handoff_status: str | None = Field(None, title='Handoff Status')
+    created_at: str | None = Field(None, title='Created At')
+    updated_at: str | None = Field(None, title='Updated At')
+
+
+class CareCardView(BaseModel):
+    open_tasks: List[CareItemView] | None = Field(None, title='Open Tasks')
+    recent_resolutions: List[CareItemView] | None = Field(
+        None, title='Recent Resolutions'
+    )
+    follow_ups: List[CareItemView] | None = Field(None, title='Follow Ups')
+
+
 class DigitalHumanState(StrEnum):
     idle = 'idle'
     comforting = 'comforting'
@@ -1439,10 +1494,30 @@ class ServiceView(BaseModel):
     digital_human_state: DigitalHumanState | None = Field(
         'idle', title='Digital Human State'
     )
+    care_card: CareCardView | None = None
     cases: List[CaseView] = Field(..., title='Cases')
     case_status: str = Field(..., title='Case Status')
     approval_status: str = Field(..., title='Approval Status')
     staff: Dict[str, Any] | None = Field(None, title='Staff')
+
+
+class TicketDepositView(BaseModel):
+    status: str = Field(..., title='Status')
+    reason: str | None = Field('', title='Reason')
+    session_id: str | None = Field(None, title='Session Id')
+    service_ref: str | None = Field(None, title='Service Ref')
+    screen: Dict[str, Any] | None = Field(None, title='Screen')
+    ticket_count: int | None = Field(0, title='Ticket Count')
+    tickets: List[Dict[str, Any]] | None = Field(None, title='Tickets')
+    skipped: List[Dict[str, Any]] | None = Field(None, title='Skipped')
+    missing_fields: List[str] | None = Field(None, title='Missing Fields')
+    redaction_summary: Dict[str, Any] | None = Field(None, title='Redaction Summary')
+    persisted: Dict[str, Any] | None = Field(None, title='Persisted')
+    documents: List[Dict[str, Any]] | None = Field(None, title='Documents')
+    document_ids: List[str] | None = Field(None, title='Document Ids')
+    visibility: str | None = Field(None, title='Visibility')
+    vector_moved: bool | None = Field(None, title='Vector Moved')
+    updated_at: str | None = Field(None, title='Updated At')
 
 
 class ChangePayload(BaseModel):

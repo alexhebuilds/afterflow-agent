@@ -64,6 +64,28 @@ def test_multi_demand_ids_and_routes_are_independent():
     assert {item.region_id for item in normalized.route_decisions} == {"north_america"}
 
 
+def test_same_intent_action_keeps_independent_request_items():
+    parsed = local_understanding("T2080 两个独立房间都需要设置清洁计划")
+    candidate = parsed.intents[0]
+    parsed.intents = [
+        candidate.model_copy(update={"key_fields": {"room": "living"}}),
+        candidate.model_copy(update={"key_fields": {"room": "bedroom"}}),
+    ]
+
+    normalized = normalize_request(
+        parsed,
+        source_message_id="message-two-rooms",
+        content="T2080 两个独立房间都需要设置清洁计划",
+    )
+
+    assert len(normalized.intents) == 2
+    assert len({item.request_item_id for item in normalized.intents}) == 2
+    assert [item.key_fields["room"] for item in normalized.intents] == [
+        "living",
+        "bedroom",
+    ]
+
+
 def test_route_boundaries_keep_not_found_separate_from_dealer_authorization():
     candidate = analyze_text("T2080 我要退款").intents[0].model_copy(
         update={"request_item_id": "request-1"}

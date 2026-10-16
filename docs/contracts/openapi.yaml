@@ -58,6 +58,61 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/service-standards:
+    get:
+      summary: Service Standards
+      operationId: service_standards_api_v1_service_standards_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PublicServiceStandards'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/auth/me:
     get:
       summary: Me
@@ -318,6 +373,205 @@ paths:
           type: string
           minLength: 8
           maxLength: 100
+  /api/v1/preferences:
+    get:
+      summary: Read Preferences
+      operationId: read_preferences_api_v1_preferences_get
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+    put:
+      summary: Write Preference
+      operationId: write_preference_api_v1_preferences_put
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreferenceInput'
+        required: true
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+  /api/v1/preferences/{key}:
+    delete:
+      summary: Delete Preference
+      operationId: delete_preference_api_v1_preferences__key__delete
+      parameters:
+      - name: key
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Key
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services:
     get:
       summary: List Services
@@ -3027,6 +3281,224 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/ticket-deposit/run:
+    post:
+      summary: Ticket Deposit Run
+      operationId: ticket_deposit_run_api_v1_services__ref__ticket_deposit_run_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        content:
+          application/json:
+            schema:
+              anyOf:
+              - $ref: '#/components/schemas/TicketDepositInput'
+              - type: 'null'
+              title: Body
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketDepositView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/ticket-deposit/revoke:
+    post:
+      summary: Ticket Deposit Revoke
+      operationId: ticket_deposit_revoke_api_v1_services__ref__ticket_deposit_revoke_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketDepositView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/ticket-deposit:
+    get:
+      summary: Ticket Deposit View
+      operationId: ticket_deposit_view_api_v1_services__ref__ticket_deposit_get
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketDepositView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/resume-ai:
     post:
       summary: Control
@@ -4373,6 +4845,64 @@ components:
       required:
       - file
       title: Body_upload_api_v1_services__ref__attachments_post
+    CareCardView:
+      properties:
+        open_tasks:
+          items:
+            $ref: '#/components/schemas/CareItemView'
+          type: array
+          title: Open Tasks
+        recent_resolutions:
+          items:
+            $ref: '#/components/schemas/CareItemView'
+          type: array
+          title: Recent Resolutions
+        follow_ups:
+          items:
+            $ref: '#/components/schemas/CareItemView'
+          type: array
+          title: Follow Ups
+      type: object
+      title: CareCardView
+      description: 会话启动时的业务记录关怀快照；买家侧投影，不含内部判断。
+    CareItemView:
+      properties:
+        service_ref:
+          type: string
+          title: Service Ref
+        title:
+          type: string
+          title: Title
+        kind:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Kind
+        status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Status
+        handoff_status:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Handoff Status
+        created_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Created At
+        updated_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Updated At
+      type: object
+      required:
+      - service_ref
+      - title
+      title: CareItemView
     CaseConfirmation:
       properties:
         expected_version:
@@ -4895,6 +5425,30 @@ components:
       required:
       - content
       title: NewService
+    PreferenceInput:
+      properties:
+        key:
+          type: string
+          enum:
+          - language
+          - region
+          - recent_product
+          title: Key
+        value:
+          additionalProperties: true
+          type: object
+          maxProperties: 10
+          title: Value
+        consent:
+          type: boolean
+          title: Consent
+      additionalProperties: false
+      type: object
+      required:
+      - key
+      - value
+      - consent
+      title: PreferenceInput
     Problem:
       properties:
         type:
@@ -5003,6 +5557,70 @@ components:
       - materials
       - integration_mode
       title: ProposalReview
+    PublicBehaviorRule:
+      properties:
+        id:
+          type: string
+          pattern: ^SB-[0-9]{2}$
+          title: Id
+        title:
+          type: string
+          maxLength: 40
+          minLength: 2
+          title: Title
+        summary:
+          type: string
+          maxLength: 240
+          minLength: 10
+          title: Summary
+        category:
+          type: string
+          pattern: ^(evidence|conversation|authority|status|security)$
+          title: Category
+      additionalProperties: false
+      type: object
+      required:
+      - id
+      - title
+      - summary
+      - category
+      title: PublicBehaviorRule
+    PublicServiceStandards:
+      properties:
+        schema_version:
+          type: string
+          pattern: ^service-standards\.v[0-9]+$
+          title: Schema Version
+        contract:
+          additionalProperties:
+            type: string
+          type: object
+          title: Contract
+        max_questions_per_response:
+          type: integer
+          maximum: 2.0
+          minimum: 0.0
+          title: Max Questions Per Response
+        manual_policy:
+          additionalProperties:
+            type: string
+          type: object
+          title: Manual Policy
+        rules:
+          items:
+            $ref: '#/components/schemas/PublicBehaviorRule'
+          type: array
+          minItems: 1
+          title: Rules
+      additionalProperties: false
+      type: object
+      required:
+      - schema_version
+      - contract
+      - max_questions_per_response
+      - manual_policy
+      - rules
+      title: PublicServiceStandards
     PurchaseVerification:
       properties:
         expected_version:
@@ -5598,6 +6216,10 @@ components:
           - comforting
           title: Digital Human State
           default: idle
+        care_card:
+          anyOf:
+          - $ref: '#/components/schemas/CareCardView'
+          - type: 'null'
         cases:
           items:
             $ref: '#/components/schemas/CaseView'
@@ -5795,6 +6417,100 @@ components:
       - version
       - origin
       title: TaskView
+    TicketDepositInput:
+      properties:
+        supplements:
+          additionalProperties:
+            type: string
+          type: object
+          title: Supplements
+      additionalProperties: false
+      type: object
+      title: TicketDepositInput
+      description: 工单沉淀 run 提交体：调用方补充事实（如已确认 PN），值为字符串，多值用换行分隔。
+    TicketDepositView:
+      properties:
+        status:
+          type: string
+          title: Status
+        reason:
+          type: string
+          title: Reason
+          default: ''
+        session_id:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Session Id
+        service_ref:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Service Ref
+        screen:
+          additionalProperties: true
+          type: object
+          title: Screen
+        ticket_count:
+          type: integer
+          title: Ticket Count
+          default: 0
+        tickets:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Tickets
+        skipped:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Skipped
+        missing_fields:
+          items:
+            type: string
+          type: array
+          title: Missing Fields
+        redaction_summary:
+          additionalProperties: true
+          type: object
+          title: Redaction Summary
+        persisted:
+          additionalProperties: true
+          type: object
+          title: Persisted
+        documents:
+          items:
+            additionalProperties: true
+            type: object
+          type: array
+          title: Documents
+        document_ids:
+          items:
+            type: string
+          type: array
+          title: Document Ids
+        visibility:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Visibility
+        vector_moved:
+          anyOf:
+          - type: boolean
+          - type: 'null'
+          title: Vector Moved
+        updated_at:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Updated At
+      type: object
+      required:
+      - status
+      title: TicketDepositView
+      description: 工单沉淀节点响应投影：子图执行结果、沉淀状态快照或幂等重放。
     TranscriptionView:
       properties:
         draft_id:

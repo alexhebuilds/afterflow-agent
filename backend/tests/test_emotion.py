@@ -157,6 +157,10 @@ def test_complaint_risk_replies_before_handoff_and_prioritizes_queue(client):
     assert emotion["urgency"] == "high"
     assert emotion["strategy"] == "escalation_alert"
     assert emotion["queue_priority"] == 100
+    assert detail["staff"]["handoff_package"]["priority"] == 100
+    assert detail["staff"]["handoff_package"]["pending_tasks"]
+    assert detail["staff"]["handoff_sla"]["first_response_due_at"]
+    assert detail["staff"]["handoff_sla"]["resolution_due_at"]
     queued = staff.get("/api/staff/services").json()
     item = next(row for row in queued if row["service_ref"] == service["service_ref"])
     assert item["emotion"]["queue_priority"] == 100

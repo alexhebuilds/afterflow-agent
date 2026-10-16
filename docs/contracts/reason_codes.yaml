@@ -25,6 +25,9 @@ codes:
 - code: ASR_NOT_CONFIGURED
   audience: staff
   deprecated: false
+- code: ASR_PROVIDER_INVALID_RESPONSE
+  audience: staff
+  deprecated: false
 - code: ASR_PROVIDER_UNAVAILABLE
   audience: staff
   deprecated: false
@@ -80,6 +83,9 @@ codes:
   audience: staff
   deprecated: false
 - code: DELIVERED_NO_REPLENISHMENT
+  audience: staff
+  deprecated: false
+- code: DEPOSIT_MODEL_BUDGET_EXCEEDED
   audience: staff
   deprecated: false
 - code: EXPERT_FAILED
@@ -145,6 +151,18 @@ codes:
 - code: MISSING_
   audience: staff
   deprecated: false
+- code: MISSING_PRODUCT_PN
+  audience: staff
+  deprecated: false
+- code: MISSING_REQUIRED_FIELDS
+  audience: staff
+  deprecated: false
+- code: MISSING_RESOLUTION_STEPS
+  audience: staff
+  deprecated: false
+- code: MISSING_SYMPTOM
+  audience: staff
+  deprecated: false
 - code: 'MODEL_CAPABILITY_UNSUPPORTED:'
   audience: staff
   deprecated: false
@@ -155,6 +173,12 @@ codes:
   audience: staff
   deprecated: false
 - code: NOT_FOUND
+  audience: staff
+  deprecated: false
+- code: NO_DEPOSITABLE_TICKET
+  audience: staff
+  deprecated: false
+- code: NO_HUMAN_ANSWER
   audience: staff
   deprecated: false
 - code: ORDER_ACCESS_REQUIRED
@@ -185,6 +209,9 @@ codes:
   audience: staff
   deprecated: false
 - code: PART_NOT_IN_MANIFEST
+  audience: staff
+  deprecated: false
+- code: PERMISSION_SCOPE_ONLY
   audience: staff
   deprecated: false
 - code: PRODUCT_CANDIDATES_AMBIGUOUS
@@ -233,6 +260,9 @@ codes:
   audience: staff
   deprecated: false
 - code: REQUIRED_VIEWS_OR_COVERAGE_INCOMPLETE
+  audience: staff
+  deprecated: false
+- code: RESPONSE_CONTRACT_INVALID
   audience: staff
   deprecated: false
 - code: SAFETY_HUMAN_REQUIRED
@@ -338,6 +368,9 @@ codes:
   audience: staff
   deprecated: false
 - code: WARRANTY_UNKNOWN
+  audience: staff
+  deprecated: false
+- code: WEBSOCKET_CLIENT_CA_BUNDLE
   audience: staff
   deprecated: false
 - code: '[\W_]+'

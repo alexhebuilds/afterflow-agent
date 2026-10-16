@@ -44,7 +44,7 @@ def test_preferences_buyer_lifecycle(client):
 
 
 def test_preferences_visitor_and_consent_guards(client):
-    identify(client)
+    identify(client, role="visitor")
     assert client.get("/api/v1/preferences").status_code == 403, "访客不能使用偏好记忆"
     put = client.put(
         "/api/v1/preferences",

@@ -77,6 +77,33 @@ def test_emotion_style_changes_prosody_without_overriding_provider_configuration
     assert "平静" in escalation["instruction"]
 
 
+def test_dashscope_websocket_tts_uses_direct_key_voice_and_wav(monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "tts_provider", "dashscope_ws")
+    monkeypatch.setattr(settings, "tts_api_key", "direct-tts-test-key")
+    monkeypatch.setattr(settings, "tts_api_url", "wss://example.invalid/api-ws/v1/inference")
+    monkeypatch.setattr(settings, "tts_model", "qwen-audio-3.0-tts-flash")
+    monkeypatch.setattr(settings, "tts_voice", "longanhuan_v3.6")
+    observed = {}
+
+    class FakeSynthesizer:
+        def __init__(self, **kwargs):
+            observed.update(kwargs)
+
+        def call(self, text, timeout_millis):
+            observed["text"] = text
+            observed["timeout_millis"] = timeout_millis
+            return wav_fixture()
+
+    monkeypatch.setattr("app.speech.SpeechSynthesizer", FakeSynthesizer)
+    assert _provider_audio("请先检查设备电源。", settings, "comfort_first") == wav_fixture()
+    assert observed["model"] == "qwen-audio-3.0-tts-flash"
+    assert observed["voice"] == "longanhuan_v3.6"
+    assert observed["url"] == "wss://example.invalid/api-ws/v1/inference"
+    assert observed["speech_rate"] == round(settings.tts_rate * 0.92, 3)
+    assert "共情" in observed["instruction"]
+
+
 def test_tts_render_is_authenticated_cached_and_fails_closed(client, tmp_path, monkeypatch):
     requests: list[dict] = []
     audio = wav_fixture()

@@ -6,7 +6,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from test_api import identify
 
-from app.asr import transcribe
+from app.asr import _realtime_transcribe, transcribe
 from app.config import get_settings
 
 
@@ -54,6 +54,58 @@ class Provider(BaseHTTPRequestHandler):
         return
 
 
+def test_dashscope_realtime_asr_uses_manual_pcm_session(monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "asr_provider", "dashscope_realtime")
+    monkeypatch.setattr(settings, "asr_api_url", "wss://example.invalid/api-ws/v1/realtime")
+    monkeypatch.setattr(settings, "asr_api_key", "direct-asr-test-key")
+    monkeypatch.setattr(settings, "asr_model", "qwen3-asr-flash-realtime")
+    monkeypatch.setattr("app.asr._pcm16", lambda _: b"\x01\x02" * 2000)
+
+    class Connection:
+        def __init__(self):
+            self.sent = []
+            self.responses = iter(
+                [
+                    json.dumps({"type": "session.created"}),
+                    json.dumps({"type": "session.updated"}),
+                    json.dumps(
+                        {
+                            "type": "conversation.item.input_audio_transcription.completed",
+                            "transcript": "扫地机器人充不上电",
+                        }
+                    ),
+                    json.dumps({"type": "session.finished"}),
+                ]
+            )
+
+        def send(self, payload):
+            self.sent.append(json.loads(payload))
+
+        def recv(self):
+            return next(self.responses)
+
+        def close(self):
+            return None
+
+    connection = Connection()
+    observed = {}
+
+    def connect(url, header, sslopt, timeout):
+        observed.update(url=url, header=header, sslopt=sslopt, timeout=timeout)
+        return connection
+
+    monkeypatch.setattr("app.asr.websocket.create_connection", connect)
+    assert _realtime_transcribe(b"encoded-audio") == "扫地机器人充不上电"
+    assert observed["url"].endswith("?model=qwen3-asr-flash-realtime")
+    assert "OpenAI-Beta: realtime=v1" in observed["header"]
+    assert observed["sslopt"]["ca_certs"].endswith("cacert.pem")
+    assert connection.sent[0]["session"]["turn_detection"] is None
+    assert connection.sent[-2]["type"] == "input_audio_buffer.commit"
+    assert connection.sent[-1]["type"] == "session.finish"
+    assert sum(item["type"] == "input_audio_buffer.append" for item in connection.sent) == 2
+
+
 def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
     requests: list[dict] = []
 
@@ -77,6 +129,7 @@ def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
     monkeypatch.setattr(settings, "asr_enabled", True)
     monkeypatch.setattr(settings, "asr_api_url", f"http://127.0.0.1:{server.server_port}")
     monkeypatch.setattr(settings, "asr_api_key", "asr-test-key")
+    monkeypatch.setattr(settings, "asr_provider", "dashscope_audio")
 
     try:
         # Access protected _asr_configured via property

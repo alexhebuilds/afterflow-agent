@@ -7,7 +7,7 @@ import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, apiUrl, ApiError, usePortal, type ApiRequestOptions } from './store'
-import { date, label, type ProductSummary, type ServiceDetail } from './types'
+import { date, label, type ProductSummary, type ServiceDetail, type ServiceStandards } from './types'
 import { useVoice } from './voice'
 const props = defineProps<{ serviceRef: string; staff?: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -15,6 +15,7 @@ const portal = usePortal()
 const speech = useSpeech()
 const voice = useVoice()
 const service = ref<ServiceDetail>()
+const standards = ref<ServiceStandards>()
 const draft = ref('')
 const tab = ref('conversation')
 const busy = ref(false)
@@ -141,6 +142,15 @@ let pendingAutoSpeech: ServiceDetail['messages'][number] | undefined
 const knownMessageIds = new Set<string>()
 const productChoiceRequests = new Map<string, Promise<ProductSummary | null>>()
 
+async function loadServiceStandards() {
+  if (standards.value) return
+  try {
+    standards.value = await api<ServiceStandards>('/service-standards')
+  } catch {
+    // The support workflow remains usable if the explanatory projection is unavailable.
+  }
+}
+
 function productChoice(value: string | number) {
   return productChoices.value[String(value)]
 }
@@ -266,6 +276,7 @@ watch(() => props.serviceRef, async () => {
   firstTurnFailed.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
+  void loadServiceStandards()
   if (!props.staff) {
     try {
       const saved = JSON.parse(localStorage.getItem(messageDraftKey.value) || 'null')
@@ -798,6 +809,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <template v-else-if="service.action_card.kind === 'step'">
           <h3>当前排障步骤</h3><p>{{ service.action_card.instruction }}</p>
           <p class="quiet">观察：{{ service.action_card.expected_observation }}</p><p class="form-hint">停止条件：{{ service.action_card.stop_condition }}</p>
+          <p class="grounding-note"><BookOpen :size="14" />该步骤必须来自本轮回复下方列出的已发布手册或 SOP 依据。</p>
           <div class="button-row"><button class="button primary small" :disabled="busy" @click="feedback('resolved')">已恢复</button><button class="button small" :disabled="busy" @click="feedback('not_resolved')">仍未恢复</button><button class="text-link" :disabled="busy" @click="feedback('not_tried')">尚未尝试</button><button class="text-link" :disabled="busy" @click="feedback('unsafe')">无法安全执行</button></div>
         </template>
         <template v-else-if="service.action_card.kind === 'proposal'">
@@ -856,6 +868,15 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <form v-if="staff && service.can_reply && task.kind === 'troubleshoot' && task.status === 'in_progress'" class="inline-form" @submit.prevent="action('resolve_task', { task_id: task.id, text: note })"><input v-model="note" aria-label="排障结果说明" placeholder="填写已核实的排障结果" required><button class="button small" :disabled="busy">记录完成</button></form>
         </article>
       </div>
+      <details v-if="!staff && standards" class="task-card service-standards service-standards-mobile">
+        <summary><ShieldCheck :size="16" />服务标准与红线</summary>
+        <p class="standards-intro">{{ standards.manual_policy.summary }}</p>
+        <ul>
+          <li v-for="rule in standards.rules" :key="rule.id"><strong>{{ rule.title }}</strong><span>{{ rule.summary }}</span></li>
+        </ul>
+        <p class="standards-fallback">{{ standards.manual_policy.when_unavailable }}</p>
+        <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
+      </details>
       <div class="tabs detail-tabs">
         <button v-for="item in [{ key: 'conversation', title: '沟通记录' }, { key: 'materials', title: `材料 ${service.attachments.length || ''}` }, { key: 'progress', title: '处理进度' }]" :key="item.key" :class="{ active: tab === item.key }" @click="tab = item.key">{{ item.title }}</button>
         <span class="live-status" :class="connection"><i />{{ connection === 'connected' ? '实时更新' : connection === 'expired' ? '登录过期' : '正在重连' }}</span>
@@ -890,7 +911,14 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
                 <span>{{ item.name }}</span>
               </a>
             </div>
-            <details v-if="m.citations.length" class="citations"><summary>查看参考资料 · {{ m.citations.length }}</summary><a v-for="source in m.citations" :key="source.id" :href="source.url" target="_blank" rel="noopener noreferrer"><span>{{ source.title }}{{ source.page ? ` · 第 ${source.page} 页` : '' }} <ArrowUpRight :size="13" /></span><small>{{ source.content.slice(0, 220) }}…</small></a></details>
+            <details v-if="m.citations.length" class="citations">
+              <summary><BookOpen :size="14" />手册与官方依据 · {{ m.citations.length }}</summary>
+              <a v-for="source in m.citations" :key="source.id" :href="source.url" target="_blank" rel="noopener noreferrer">
+                <span>{{ source.title }}{{ source.page ? ` · 第 ${source.page} 页` : '' }} <ArrowUpRight :size="13" /></span>
+                <small>{{ source.content ? `${source.content.slice(0, 220)}${source.content.length > 220 ? '…' : ''}` : '已核验发布来源；当前步骤引用该来源。' }}</small>
+                <code v-if="staff && source.sha256">SHA-256 {{ source.sha256.slice(0, 12) }}…</code>
+              </a>
+            </details>
           </li>
         </ol>
         <form v-if="!ended" class="composer" @submit.prevent="send">
@@ -923,9 +951,27 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
       <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
       <section><h2>处理事项</h2><div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div><article v-for="task in service.tasks" :key="task.id" class="context-task"><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span><p>{{ task.resolution || task.detail }}</p></article><article v-for="item in service.cases" :key="item.id" class="context-task"><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span><p>{{ item.summary }}</p></article></section>
+      <section v-if="standards" class="service-standards">
+        <details>
+          <summary><ShieldCheck :size="16" />服务标准与红线</summary>
+          <p class="standards-intro">{{ standards.manual_policy.summary }}</p>
+          <ul>
+            <li v-for="rule in standards.rules" :key="rule.id"><strong>{{ rule.title }}</strong><span>{{ rule.summary }}</span></li>
+          </ul>
+          <p class="standards-fallback">{{ standards.manual_policy.when_unavailable }}</p>
+          <small>合同 v{{ standards.contract.version }} · {{ standards.contract.sha256.slice(0, 12) }}…</small>
+        </details>
+      </section>
       <section class="context-privacy"><ShieldCheck :size="17" /><p>仅展示买家可见状态；内部备注、规则和审计信息不会在这里出现。</p></section>
     </aside>
     <aside v-if="staff" class="staff-inspector">
+      <details v-if="service.staff?.handoff_package" open><summary>人工交接包与 SLA</summary>
+        <p><strong>{{ service.staff.handoff_package.reason }}</strong></p>
+        <p class="quiet">交接包 v{{ service.staff.handoff_package.version }} · 优先级 {{ service.staff.handoff_package.priority }} · 证据 v{{ service.staff.handoff_package.evidence_version }}</p>
+        <p v-if="service.staff.handoff_sla" class="quiet">首响应截止 {{ date(service.staff.handoff_sla.first_response_due_at) }} · 解决截止 {{ date(service.staff.handoff_sla.resolution_due_at) }}<template v-if="service.staff.handoff_sla.first_responded_at"> · 已于 {{ date(service.staff.handoff_sla.first_responded_at) }} 首响</template></p>
+        <p v-for="item in service.staff.handoff_package.pending_tasks" :key="item.id" class="quiet">待办 {{ label(item.kind) }} · {{ label(item.status) }}<template v-if="item.missing_fields.length"> · 缺 {{ item.missing_fields.join('、') }}</template></p>
+        <p v-if="!service.staff.handoff_package.pending_tasks.length" class="quiet">没有未决 Agent 任务</p>
+      </details>
       <details open><summary>证据与业务核验</summary>
         <p v-for="item in service.staff?.evidence" :key="item.field" class="quiet">{{ item.field }} · {{ item.status }} · {{ (item.confidence_bps / 100).toFixed(0) }}% · v{{ item.version }}</p>
         <form @submit.prevent="grantOrder"><label>核验订单编号<input v-model="orderRef" required maxlength="64"></label><label>归属核验凭证<select v-model="proofId" required><option value="" disabled>选择材料</option><option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option></select></label><label>核验与办理说明<textarea v-model="reviewNote" required minlength="5" rows="3" /></label><p class="form-hint">办理反馈会显示给买家。</p><button class="button small full" :disabled="busy || !service.can_reply">确认归属并签发查询授权</button></form>
@@ -936,6 +982,12 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <p v-for="gate in service.staff?.gate_decisions" :key="gate.id" class="quiet">门控 {{ gate.risk }} · {{ gate.decision }} · {{ (gate.score_bps / 100).toFixed(0) }} / {{ (gate.threshold_bps / 100).toFixed(0) }}%</p>
         <p v-for="tool in service.staff?.tool_runs" :key="tool.id" class="quiet">工具 {{ tool.tool_id }} · {{ tool.status }} · {{ tool.duration_ms ?? 0 }} ms</p>
         <p v-for="rule in service.staff?.rule_runs" :key="rule.id" class="quiet">规则 {{ rule.policy_version }} · {{ rule.status }} · {{ rule.reason_codes.join('、') }}</p>
+      </details>
+      <details v-if="standards" class="staff-standards"><summary>服务行为合同</summary>
+        <p class="form-hint">{{ standards.contract.contract_id }}@{{ standards.contract.version }}</p>
+        <code>SHA-256 {{ standards.contract.sha256 }}</code>
+        <p class="form-hint">每条对外回复最多 {{ standards.max_questions_per_response }} 个关键问题；排障步骤无已发布来源时必须失败关闭。</p>
+        <p v-for="rule in standards.rules" :key="rule.id" class="quiet"><strong>{{ rule.id }} · {{ rule.title }}</strong><br>{{ rule.summary }}</p>
       </details>
       <details><summary>渠道购买与保修核验</summary>
         <form class="stack" @submit.prevent="verifyPurchase">

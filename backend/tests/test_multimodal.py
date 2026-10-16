@@ -390,6 +390,52 @@ def test_short_video_is_sampled_with_source_timestamps(tmp_path, monkeypatch):
     assert [item.timestamp_ms for item in prepared.inputs] == [1000, 3000]
 
 
+def test_video_scene_changes_and_audio_track_are_prepared(tmp_path, monkeypatch):
+    upload_dir = tmp_path / "uploads"
+    media_dir = tmp_path / "media"
+    upload_dir.mkdir()
+    monkeypatch.setattr(get_settings(), "upload_dir", str(upload_dir))
+    monkeypatch.setattr(get_settings(), "media_cache_dir", str(media_dir))
+    attachment_id = str(uuid4())
+    path = upload_dir / attachment_id
+    subprocess.run(
+        [
+            ffmpeg_executable(),
+            "-v",
+            "error",
+            "-f",
+            "lavfi",
+            "-i",
+            "testsrc2=size=96x64:rate=10:duration=6",
+            "-f",
+            "lavfi",
+            "-i",
+            "sine=frequency=880:sample_rate=16000:duration=6",
+            "-shortest",
+            "-pix_fmt",
+            "yuv420p",
+            "-f",
+            "mp4",
+            "-y",
+            str(path),
+        ],
+        check=True,
+    )
+    attachment = SimpleNamespace(
+        id=attachment_id,
+        mime="video/mp4",
+        sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+    )
+
+    prepared = prepare_visual_inputs([attachment])
+
+    assert not prepared.issues
+    assert prepared.video_tracks[0].selection_mode == "adaptive_scene_change"
+    assert prepared.video_tracks[0].audio_path is not None
+    assert prepared.video_tracks[0].audio_path.read_bytes()[:4] == b"RIFF"
+    assert all(item.selection_reason == "adaptive_scene_change" for item in prepared.inputs)
+
+
 def test_missing_part_requires_trusted_bom_and_complete_views(tmp_path, monkeypatch):
     observations = [
         VisualEvidence(

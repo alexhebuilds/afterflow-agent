@@ -81,6 +81,7 @@ def source():
                 url="https://service.eufy.com/",
                 kind="manual",
                 sha256="a" * 64,
+                product_numbers=["T2080"],
             )
         )
         db.flush()
@@ -97,6 +98,12 @@ def source():
 def test_real_health_and_legacy_routes_are_removed(client):
     assert client.get("/api/health").json()["storage"] == "postgresql"
     assert client.get("/api/health").json()["capabilities"]["ai"] is False
+    standards = client.get("/api/service-standards").json()
+    assert standards["schema_version"] == "service-standards.v1"
+    assert standards["max_questions_per_response"] == 1
+    assert len(standards["rules"]) == 9
+    assert "instruction" not in standards["rules"][0]
+    assert standards["manual_policy"]["when_unavailable"]
     assert post(client, "/api/chat/send", {}).status_code == 404
     assert post(client, "/api/action/confirm", {}).status_code == 404
 

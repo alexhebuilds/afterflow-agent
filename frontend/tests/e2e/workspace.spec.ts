@@ -855,6 +855,18 @@ test('greeting continues into a contextual problem and updates the service title
   await expect(page.locator('.speech-player')).toHaveCount(0)
 })
 
+test('service detail exposes grounded manuals and buyer-safe red lines', async ({ page }) => {
+  await createService(page, 'T2080 怎么清洁滤网')
+  await expect(page.locator('.messages')).toContainText('官方资料', { timeout: 10000 })
+  const desktopStandards = page.locator('.buyer-context-panel .service-standards')
+  await expect(desktopStandards.getByText('服务标准与红线')).toBeVisible()
+  await desktopStandards.getByText('服务标准与红线').click()
+  await expect(desktopStandards.getByText('排障必须有手册依据')).toBeVisible()
+  await expect(page.locator('.citations summary')).toContainText('手册与官方依据')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(page.locator('.service-standards-mobile summary')).toBeVisible()
+})
+
 test('recorded replay exposes verified snapshots without re-execution controls', async ({ page, browser }) => {
   const ref = await createService(page, 'T2080 怎么清洁滤网')
   await expect(page.locator('.messages')).toContainText('官方资料', { timeout: 10000 })

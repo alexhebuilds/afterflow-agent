@@ -94,6 +94,8 @@ class Settings(BaseSettings):
     asr_provider: str = "dashscope_audio"
     asr_timeout: float = Field(default=30, gt=0, le=120)
     video_direct_enabled: bool = False
+    video_understanding_mode: Literal["frames", "direct", "hybrid"] = "frames"
+    video_audio_asr_enabled: bool = False
     image_generation_enabled: bool = False
     image_generation_api_url: str = (
         "https://ai-router-cn-pub.anker-in.com/v1/images/generations"
@@ -114,6 +116,8 @@ class Settings(BaseSettings):
     tool_retry_base_seconds: float = Field(default=0.1, ge=0, le=10)
     tool_circuit_failure_threshold: int = Field(default=5, ge=1, le=100)
     tool_circuit_window_seconds: int = Field(default=60, ge=1, le=3600)
+    handoff_first_response_minutes: int = Field(default=15, ge=1, le=1440)
+    handoff_resolution_minutes: int = Field(default=240, ge=5, le=10080)
     gate_informational_threshold_bps: int = Field(default=7000, ge=0, le=10000)
     gate_guidance_threshold_bps: int = Field(default=8500, ge=0, le=10000)
     gate_transactional_threshold_bps: int = Field(default=9000, ge=0, le=10000)
@@ -141,12 +145,14 @@ class Settings(BaseSettings):
 
     @property
     def effective_tts_api_key(self) -> str:
-        if self.tts_provider == "dashscope":
+        if self.tts_provider in {"dashscope", "dashscope_ws"}:
             return self.tts_api_key
         return self.tts_api_key or self.llm_api_key
 
     @property
     def effective_asr_api_key(self) -> str:
+        if self.asr_provider == "dashscope_realtime":
+            return self.asr_api_key
         return self.asr_api_key or self.llm_api_key
 
     @property

@@ -872,6 +872,73 @@ def request_handoff(
     preserve_job_id=None,
     clear_response=True,
 ):
+    settings = get_settings()
+    timestamp = now()
+    evidence = facts(db, service)
+    packages = list(service.agent_state.get("handoff_packages") or [])[-19:]
+    package = {
+        "id": f"handoff-{uid()}",
+        "version": len(packages) + 1,
+        "reason": reason,
+        "priority": (
+            ((service.agent_state.get("emotion") or {}).get("strategy") or {}).get(
+                "queue_priority", 20
+            )
+        ),
+        "facts": {
+            status: [
+                {
+                    "field": item.field,
+                    "value": item.value,
+                    "source_refs": [source.get("id") for source in item.sources],
+                }
+                for item in evidence.values()
+                if item.status == status
+            ]
+            for status in ("confirmed", "inferred", "conflict", "missing")
+        },
+        "pending_tasks": [
+            {
+                "id": task.id,
+                "request_item_id": task.state.get("request_item_id"),
+                "kind": task.kind,
+                "status": task.status,
+                "missing_fields": task.state.get("missing_fields", []),
+            }
+            for task in db.scalars(
+                select(Task).where(
+                    Task.session_id == service.id,
+                    Task.status.not_in(TERMINAL),
+                )
+            )
+        ],
+        "business_states": [
+            {"case_ref": case.case_ref, "status": case.status}
+            for case in db.scalars(
+                select(ServiceCase).where(ServiceCase.session_id == service.id)
+            )
+        ],
+        "attachment_refs": list(
+            dict.fromkeys(
+                source.get("id")
+                for item in evidence.values()
+                for source in item.sources
+                if source.get("id")
+            )
+        )[:40],
+        "evidence_version": service.evidence_version,
+        "created_at": timestamp.isoformat(),
+    }
+    sla = service.agent_state.get("handoff_sla") or {
+        "first_response_due_at": (
+            timestamp + timedelta(minutes=settings.handoff_first_response_minutes)
+        ).isoformat(),
+        "resolution_due_at": (
+            timestamp + timedelta(minutes=settings.handoff_resolution_minutes)
+        ).isoformat(),
+        "first_responded_at": None,
+        "escalation_level": 0,
+    }
     service.handoff = True
     service.handoff_status = "queued"
     service.controller_epoch += 1
@@ -883,6 +950,9 @@ def request_handoff(
         **service.agent_state,
         "response": None if clear_response else service.agent_state.get("response"),
         "handoff_reason": reason,
+        "handoff_packages": [*packages, package],
+        "active_handoff_package": package,
+        "handoff_sla": sla,
     }
     cancel_runs(db, service, exclude_job_id=preserve_job_id)
 

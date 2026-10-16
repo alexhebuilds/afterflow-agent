@@ -72,7 +72,7 @@ LLM_UNDERSTAND_MAX_ATTEMPTS=1
 
 填入实际密钥和该账号可用的模型名。接口需支持 Chat Completions 的 JSON 输出；视觉模型另设 `LLM_VISION=true`。理解节点单独使用低延迟的 `LLM_UNDERSTAND_MODEL`，只调用一次；12 秒内超时或返回非法 Schema 时立即使用确定性意图、故障、情绪和安全规则继续本轮，不让 Provider 异常使整单失败。新前端图片和视频按 `Message.attachment_refs` 绑定本轮消息；缺引用且 `use_images=true` 的新请求，以及缺引用的旧视觉作业，仍可回退读取本服务最新两项视觉材料。首页使用“建单暂缓 -> 上传 -> 启动分析”，避免首轮先于附件执行。PDF 保存供人工查看。
 
-视频由 `imageio-ffmpeg` 自带的 FFmpeg 校验，单段最长 60 秒，在 20 秒处理预算内均匀抽取最多 6 帧；帧证据保留源附件、帧序号和毫秒时间戳。公开产品图库只生成 `rank_score` 候选，不能自动确认型号。`config/part_manifests.json` 当前仅提供部件识别词表，不是官方装箱清单；缺件只有在 `official_bom`、预期部件及全部要求视角同时成立时才可标记为确认，否则定向补拍并进入人工复核。真实 VLM 质量仍以独立金标验收为准。
+视频由 `imageio-ffmpeg` 自带的 FFmpeg 校验，单段最长 60 秒，在 20 秒预算内按场景变化选择最多 6 帧，无明显变化时回退均匀抽帧；帧证据保留源附件、选择原因、帧序号和毫秒时间戳。开启 `VIDEO_AUDIO_ASR_ENABLED` 后提取 16 kHz 单声道音轨并送入已配置 ASR；`VIDEO_UNDERSTANDING_MODE=frames/direct/hybrid` 控制抽帧、Nova 直传或双路候选。模型可输出有时间范围的运动、状态变化、间歇故障和声画对应观察，但单帧不得推断隐藏机械原因。`config/part_manifests.json` 当前仍只是部件识别词表，不是官方 BOM。
 
 `app/agent/graph.py` 实现 LangGraph 协调主图和订单、知识、规则专业子图。理解、专家计划/验证和回复采用严格 JSON Schema；独立订单/知识查询最多两路并行，共享 24 次转换、8 次模型和 8 次工具预算。理解节点只读取同一服务、当前源消息之前最近 12 条公开消息（总计最多 6000 字且最新优先）、最多 5 个当前任务摘要和已确认事实，用于问候/致谢识别、指代消解及省略式补充续接。纯寒暄直接进入回复节点并保留当前动作卡，不重复调用专家；首个有效问题会替换“你好”等无意义服务标题。历史文本不能升级为订单、质保或资格事实。专业节点只收到授权的委派输入。
 
@@ -107,11 +107,11 @@ Worker 在独立线程/事件循环执行，避免同步数据库行锁阻塞 HT
 
 ```dotenv
 TTS_ENABLED=true
-TTS_PROVIDER=dashscope_audio
-TTS_API_URL=https://ai-router-cn-pub.anker-in.com/openai_passthrough/services/audio/tts/SpeechSynthesizer
-TTS_API_KEY=
-TTS_MODEL=hackathon/v_model/qwen-audio-3.0-tts-flash
-TTS_VOICE=REPLACE_WITH_GATEWAY_SUPPORTED_VOICE
+TTS_PROVIDER=dashscope_ws
+TTS_API_URL=wss://maas.qianwenaiapi.com/api-ws/v1/inference
+TTS_API_KEY=REPLACE_WITH_DEDICATED_TTS_KEY
+TTS_MODEL=qwen-audio-3.0-tts-flash
+TTS_VOICE=longanhuan_v3.6
 TTS_RATE=0.92
 TTS_PITCH=1.0
 TTS_VOLUME=75
@@ -121,10 +121,10 @@ TTS_SEGMENT_CHARACTERS=90
 TTS_ENROLLMENT_API_URL=https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization
 ```
 
-主办方网关模式固定发送 `x-model-provider: dashscope_audio`；`TTS_API_KEY` 为空时复用
-`LLM_API_KEY`。`TTS_VOICE` 必须填写网关实际支持的音色。百炼直连仍为兼容模式：将
-`TTS_PROVIDER` 改为 `dashscope` 并填写独立的百炼 URL、模型和 `TTS_API_KEY`，该模式不会
-复用 `LLM_API_KEY`。如业务空间使用专属域名，合成和复刻地址必须属于同一地域；复刻音色的
+`dashscope_ws` 使用 DashScope Python SDK 直连 WebSocket，只接受独立 `TTS_API_KEY`，
+不会复用 `LLM_API_KEY`。旧主办方 HTTP 网关仍可使用 `dashscope_audio`，该兼容模式才允许
+空 `TTS_API_KEY` 时复用 LLM Key。`TTS_VOICE` 必须是目标模型实际支持的音色。如业务空间
+使用专属域名，合成和复刻地址必须属于同一地域；复刻音色的
 `target_model` 必须与直连模式的 `TTS_MODEL` 完全相同。
 
 先将 `frontend/public/digital-human/xiaoxu-welcome.mp3` 放到临时、受控的公网 HTTPS
@@ -152,13 +152,16 @@ WebM/WAV/MP4/OGG/MPEG 音频。接口只返回草稿，不直接创建消息。�
 
 ```dotenv
 ASR_ENABLED=true
-ASR_API_URL=https://ai-router-cn-pub.anker-in.com/openai_passthrough/services/aigc/multimodal-generation/generate
-ASR_API_KEY=
-ASR_MODEL=hackathon/v_model/qwen-audio-3.0-asr-flash
-ASR_PROVIDER=dashscope_audio
+ASR_API_URL=wss://dashscope.aliyuncs.com/api-ws/v1/realtime
+ASR_API_KEY=REPLACE_WITH_DEDICATED_ASR_KEY
+ASR_MODEL=qwen3-asr-flash-realtime
+ASR_PROVIDER=dashscope_realtime
 ```
 
-`ASR_API_KEY` 为空时仍可复用服务端 `LLM_API_KEY`。`capabilities.asr/speech=true`
+`dashscope_realtime` 将浏览器录音经 FFmpeg 解码为 16 kHz 单声道 PCM，通过
+`session.update -> input_audio_buffer.append -> commit -> session.finish` 完成识别；该模式
+要求独立 `ASR_API_KEY`。旧 HTTP 网关模式仍可复用服务端 `LLM_API_KEY`。
+`capabilities.asr/speech=true`
 只表示配置完整，不代表供应方实时健康。TTS 失败返回可判别的
 `SPEECH_PROVIDER_UNAVAILABLE`；自动播报不会切换成不同的浏览器音色，只保留文字并提示，
 用户手动点击朗读时才允许明确切换到本机朗读。播放器支持自动播报新公开回复、持久关闭、
@@ -167,9 +170,10 @@ ASR_PROVIDER=dashscope_audio
 倾听、思考、说话、安抚、完成及固定欢迎语。固定欢迎语使用同源音轨实现素材级唇形同步，
 任意回复仅切换通用说话循环；当前不宣称 token 流式或音素级同步。
 
-ASR 不再把所有上传伪报为 WAV/16 kHz：WebM/WAV/MP4/OGG/MPEG 分别映射真实格式，
-WAV 从 RIFF 头读取采样率，压缩格式不发送猜测采样率。当前主办方密钥实网返回 ASR 403、
-TTS 400（缺 `dashscope_audio` Provider 配置）；代码启用不等于供应方验证成功。
+旧 HTTP ASR 不再把所有上传伪报为 WAV/16 kHz：WebM/WAV/MP4/OGG/MPEG 分别映射真实格式，
+WAV 从 RIFF 头读取采样率，压缩格式不发送猜测采样率。2026-10-16 直连冒烟已用 TTS
+生成有效 WAV，并由实时 ASR 准确回识同一句中文；该单样本只证明链路可用，不代表噪声、
+并发、限流、时延或生产容量验收。
 
 帮助文档、演示和宣传生图使用新增卖家接口 `/api/v1/content-images/generations`。
 配置 `IMAGE_GENERATION_ENABLED/IMAGE_GENERATION_API_URL/IMAGE_GENERATION_API_KEY/

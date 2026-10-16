@@ -57,6 +57,7 @@ from app.agent.schemas import (
 )
 from app.agent.tools import build_diagnostic_hypotheses, execute_agent_tool
 from app.agent.understanding import analyze_text, enrich_understanding, resolve_routes
+from app.asr import TranscriptionError, transcribe
 from app.care import care_card_greeting
 from app.catalog import CatalogUnavailable
 from app.config import get_settings
@@ -302,12 +303,8 @@ def normalize_request(
         "unknown": 0,
     }
     intents = []
-    seen_intents = set()
-    for candidate in parsed.intents:
-        intent_key = (candidate.intent, candidate.action)
-        if intent_key in seen_intents:
-            continue
-        seen_intents.add(intent_key)
+    seen_request_ids = set()
+    for occurrence, candidate in enumerate(parsed.intents):
         dependencies = candidate.dependencies or requirements[candidate.intent]
         missing = candidate.missing_fields or [
             field for field in dependencies if not available.get(field)
@@ -328,17 +325,23 @@ def normalize_request(
             }.items()
             if value
         }
+        request_item_id = candidate.request_item_id or sha(
+            {
+                "source_message_id": source_message_id,
+                "occurrence": occurrence,
+                "intent": candidate.intent,
+                "action": candidate.action,
+                "key_fields": candidate.key_fields,
+                "evidence_refs": evidence_refs,
+            }
+        )
+        if request_item_id in seen_request_ids:
+            continue
+        seen_request_ids.add(request_item_id)
         intents.append(
             candidate.model_copy(
                 update={
-                    "request_item_id": candidate.request_item_id
-                    or sha(
-                        {
-                            "source_message_id": source_message_id,
-                            "intent": candidate.intent,
-                            "action": candidate.action,
-                        }
-                    ),
+                    "request_item_id": request_item_id,
                     "route_key": candidate.route_key or "unclassified",
                     "score_kind": score_kind,
                     "calibration_version": calibration_version,
@@ -693,15 +696,55 @@ async def execute_graph(runtime, initial):
         images = list(prepared_media.inputs)
         media_issues = list(prepared_media.issues)
         settings = get_settings()
+        video_contexts = []
+        for track in prepared_media.video_tracks:
+            context = {
+                "attachment_ref": track.source_attachment_id,
+                "duration_ms": track.duration_ms,
+                "frame_selection": track.selection_mode,
+                "sampled_frames": [
+                    {
+                        "attachment_index": index,
+                        "timestamp_ms": item.timestamp_ms,
+                        "selection_reason": item.selection_reason,
+                    }
+                    for index, item in enumerate(images)
+                    if item.source_attachment_id == track.source_attachment_id
+                ],
+                "audio_status": "not_available",
+            }
+            if (
+                settings.video_audio_asr_enabled
+                and settings.asr_configured
+                and track.audio_path
+            ):
+                try:
+                    audio_result = await asyncio.to_thread(
+                        transcribe,
+                        track.audio_path.read_bytes(),
+                        "audio/wav",
+                    )
+                    context.update(
+                        audio_status="transcribed",
+                        audio_transcript=audio_result["text"][:4000],
+                        voice_acoustic=audio_result.get("voice_acoustic", {}),
+                    )
+                except (OSError, TranscriptionError):
+                    context["audio_status"] = "transcription_failed"
+            video_contexts.append(context)
+        direct_requested = settings.video_understanding_mode in {"direct", "hybrid"}
         direct_videos = (
             [item for item in media_items if item.mime.startswith("video/")]
-            if settings.video_direct_enabled and settings.llm_video_model
+            if (direct_requested or settings.video_direct_enabled)
+            and settings.llm_video_model
             else []
         )
         direct_video_ids = {item.id for item in direct_videos}
-        model_images = [
-            item for item in images if item.source_attachment_id not in direct_video_ids
-        ]
+        model_images = (
+            [item for item in images if item.source_attachment_id not in direct_video_ids]
+            if settings.video_understanding_mode == "direct"
+            else images
+        )
         try:
             local_visual_candidates = retrieve_visual_product_candidates(images)
         except (CatalogUnavailable, OSError):
@@ -773,7 +816,12 @@ async def execute_graph(runtime, initial):
                     "attachment_index, region_label, normalized region coordinates, quality, "
                     "visible_text, product_number only when visibly readable, part_id, part_name, "
                     "damage_type, severity, presence, coverage, view_label, and a factual "
-                    "description. Video inputs are sampled frames in chronological order. Mark "
+                    "description. Video inputs are sampled frames in chronological order. Use "
+                    "video_context timestamps and audio transcript to report motion, state "
+                    "transitions, intermittent faults, and sound/action alignment. Populate "
+                    "start_timestamp_ms/end_timestamp_ms and causal_relation only when supported "
+                    "by multiple ordered observations; do not infer hidden mechanics or causality "
+                    "from a single frame. Mark "
                     "absent only when the expected part location and complete required view are "
                     "visible; otherwise use not_visible or uncertain. Mark unclear, "
                     "target_missing, or unreadable instead of guessing. Populate missing_info "
@@ -788,6 +836,7 @@ async def execute_graph(runtime, initial):
                         "confirmed_facts": known,
                         "understanding_support": query_examples,
                         "voice_acoustic": voice_acoustic,
+                        "video_context": video_contexts,
                         "visual_catalog_candidates": [
                             item.model_dump() for item in local_visual_candidates
                         ],
@@ -1199,7 +1248,7 @@ async def execute_graph(runtime, initial):
                     (
                         t
                         for t in active_tasks(db, service)
-                        if t.kind == candidate.intent and t.state.get("action") == candidate.action
+                        if t.state.get("request_item_id") == candidate.request_item_id
                     ),
                     None,
                 )
@@ -1219,12 +1268,28 @@ async def execute_graph(runtime, initial):
                             )
                         )[-20:],
                         "dependencies": candidate.dependencies,
+                        "depends_on_request_item_ids": candidate.depends_on_request_item_ids,
+                        "mutex_group": candidate.mutex_group,
                         "missing_fields": candidate.missing_fields,
                         "score_kind": candidate.score_kind,
                         "route_key": candidate.route_key,
                         "route_decision": route.model_dump() if route else None,
                     }
                     existing.version += 1
+                    dependency_tasks = {
+                        item.state.get("request_item_id"): item
+                        for item in active_tasks(db, service)
+                    }
+                    dependencies_complete = all(
+                        dependency_tasks.get(request_id)
+                        and dependency_tasks[request_id].status == "completed"
+                        for request_id in candidate.depends_on_request_item_ids
+                    )
+                    existing.status = (
+                        "in_progress"
+                        if not candidate.missing_fields and dependencies_complete
+                        else "blocked"
+                    )
                 elif not existing:
                     db.add(
                         Task(
@@ -1239,12 +1304,21 @@ async def execute_graph(runtime, initial):
                                 "policy": "政策核验",
                             }[candidate.intent],
                             detail=normalized.objective,
-                            status="in_progress",
+                            status=(
+                                "blocked"
+                                if candidate.missing_fields
+                                or candidate.depends_on_request_item_ids
+                                else "in_progress"
+                            ),
                             state={
                                 "action": candidate.action,
                                 "request_item_id": candidate.request_item_id,
                                 "intent_evidence_refs": candidate.evidence_refs,
                                 "dependencies": candidate.dependencies,
+                                "depends_on_request_item_ids": (
+                                    candidate.depends_on_request_item_ids
+                                ),
+                                "mutex_group": candidate.mutex_group,
                                 "missing_fields": candidate.missing_fields,
                                 "score_kind": candidate.score_kind,
                                 "route_key": candidate.route_key,

@@ -30,7 +30,19 @@ export interface ServiceSummary {
 }
 export interface Passage {
   id: string; document_id: string; title: string; url: string; page: number | null
-  content: string; sha256: string; product_numbers: string[]
+  content: string; sha256: string; product_numbers: string[]; kind?: string
+}
+export interface ServiceStandards {
+  schema_version: 'service-standards.v1'
+  contract: { contract_id: string; version: string; sha256: string }
+  max_questions_per_response: number
+  manual_policy: { title: string; summary: string; when_unavailable: string }
+  rules: {
+    id: string
+    title: string
+    summary: string
+    category: 'evidence' | 'conversation' | 'authority' | 'status' | 'security'
+  }[]
 }
 export interface IdentifyCandidate {
   product_id: string; name: string; model: string; category: string; confidence_bps: number
@@ -62,6 +74,19 @@ export interface ServiceDetail extends ServiceSummary {
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
     emotion: NonNullable<ServiceSummary['emotion']>
+    handoff_package?: {
+      id: string; version: number; reason: string; priority: number; created_at: string
+      evidence_version: number
+      facts: Record<string, { field: string; value: Record<string, unknown>; source_refs: string[] }[]>
+      pending_tasks: { id: string; request_item_id?: string; kind: string; status: string;
+        missing_fields: string[] }[]
+      business_states: { case_ref: string; status: string }[]
+      attachment_refs: string[]
+    } | null
+    handoff_sla?: {
+      first_response_due_at: string; resolution_due_at: string
+      first_responded_at: string | null; escalation_level: number
+    } | null
     assignee: string | null; assignee_id: string | null; lease_until: string | null; lease_active: boolean
     evidence: { field: string; status: string; version: number; confidence_bps: number;
       confidence_method: string; source_refs: string[] }[]

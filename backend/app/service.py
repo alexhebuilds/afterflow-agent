@@ -338,6 +338,8 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
             "summary": {k: v for k, v in service.summary.items() if k != "rating"},
             "emotion": emotion_dto(service),
             "service_context": service.agent_state.get("service_context", {}),
+            "handoff_package": service.agent_state.get("active_handoff_package"),
+            "handoff_sla": service.agent_state.get("handoff_sla"),
             "assignee": assignee.name if assignee else None,
             "assignee_id": service.assignee,
             "lease_until": service.lease_until,
@@ -455,3 +457,7 @@ def takeover(service: Service, auth: Login) -> None:
     service.controller_epoch += 1
     service.status = "in_progress"
     service.next_action = "工作人员正在处理，可以继续补充信息"
+    sla = dict(service.agent_state.get("handoff_sla") or {})
+    if sla and not sla.get("first_responded_at"):
+        sla["first_responded_at"] = now().isoformat()
+        service.agent_state = {**service.agent_state, "handoff_sla": sla}
