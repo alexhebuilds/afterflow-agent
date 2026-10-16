@@ -77,6 +77,7 @@ SCHEMA_PROMPT_PROFILES = {
     "Understanding": "understand_request.v3",
     "ExpertPlan": "expert_tool_selection.v1",
     "KnowledgeSelection": "knowledge_selection.v1",
+    "QAAcceptance": "grounded_answer.v1",
 }
 PUBLIC_RULES = {
     "SB-01": (

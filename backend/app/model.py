@@ -20,6 +20,7 @@ from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
 from app.knowledge import retrieve
+from app.response_language import localize_response
 from app.service import active_lease, event, message
 from app.video_recommendation import (
     installation_preference_unclear,
@@ -222,6 +223,8 @@ async def run_one() -> bool:
         if result.get("stop"):
             archive_stopped(runtime)
             return True
+        if result.get("response"):
+            result["response"] = await localize_response(result["response"])
     except StaleRun:
         archive_stopped(runtime)
         return True
@@ -263,9 +266,10 @@ async def run_one() -> bool:
             service.next_action = "重试此轮处理，或请求工作人员协助"
             service.agent_state = {**service.agent_state, "action_card": None, "response": None}
         else:
-            response = service.agent_state.get("response")
+            response = result.get("response") or service.agent_state.get("response")
             if not response:
                 return True
+            service.agent_state = {**service.agent_state, "response": response}
             answer = response["content"]
             citations = service.agent_state.get("citations", [])
             service.next_action = answer

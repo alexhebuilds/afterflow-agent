@@ -357,3 +357,27 @@ async def candidate_text(
         )
     except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
         raise ProviderError("PROVIDER_ERROR") from exc
+
+
+async def plain_text(
+    prompt: str,
+    data: str,
+    *,
+    role: ModelRole = "translate",
+    max_tokens: int = 1200,
+    timeout: float | None = None,
+) -> ProviderResult:
+    """Run a bounded free-text call for response localization."""
+
+    try:
+        return await _call(
+            prompt=prompt,
+            parts=[{"type": "text", "text": data}],
+            role=role,
+            required="text",
+            max_tokens=max_tokens,
+            structured_output=False,
+            timeout=timeout,
+        )
+    except (httpx.HTTPError, KeyError, ValueError, TypeError) as exc:
+        raise ProviderError("PROVIDER_ERROR") from exc

@@ -70,6 +70,12 @@ class Settings(BaseSettings):
     # burns the whole completion budget before emitting any content).
     llm_identify_model: str = "hackathon/v_model/nova-pro"
     llm_identify_timeout: float = Field(default=12, gt=0, le=120)
+    # Non-Chinese/English replies use a small, bounded localization call only after
+    # the grounded response has been selected.
+    llm_translate_model: str = "hackathon/v_model/deepseek-v4.1-flash"
+    llm_translate_protocol: Literal["openai", "anthropic"] | None = None
+    llm_translate_timeout: float = Field(default=12, gt=0, le=120)
+    llm_translate_max_attempts: int = Field(default=2, ge=1, le=3)
     tts_enabled: bool = False
     tts_api_url: str = (
         "https://ai-router-cn-pub.anker-in.com/"

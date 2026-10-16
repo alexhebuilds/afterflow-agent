@@ -288,6 +288,13 @@ class Understanding(Strict):
     human_requested: bool = False
     emotion_tier: EmotionTier = "neutral"
     locale: Literal["zh-CN", "en"] = "zh-CN"
+    response_language: str = Field(
+        default="zh-CN",
+        min_length=2,
+        max_length=35,
+        pattern=r"^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$",
+        description="BCP-47 language of the user's current message.",
+    )
     observations: list[str] = Field(default_factory=list, max_length=12)
     visual_observations: list[VisualObservation] = Field(default_factory=list, max_length=12)
     missing_info: list[str] = Field(default_factory=list, max_length=8)
@@ -329,6 +336,7 @@ class NormalizedRequest(Strict):
     attachment_refs: list[str] = Field(default_factory=list, max_length=8)
     input_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
     locale: Literal["zh-CN", "en"] = "zh-CN"
+    response_language: str = Field(default="zh-CN", min_length=2, max_length=35)
     objective: str = Field(min_length=1, max_length=2000)
     dialogue_act: DialogueAct = "unknown"
     intents: list[IntentCandidate] = Field(min_length=1, max_length=8)
@@ -576,6 +584,7 @@ class ResponseState(Strict):
         "escalation",
     ]
     locale: Literal["zh-CN", "en"] = "zh-CN"
+    response_language: str = Field(default="zh-CN", min_length=2, max_length=35)
     emotion_tone: EmotionTier = "neutral"
     emotion_strategy: EmotionStrategyCode = "standard"
     question_id: str | None = None

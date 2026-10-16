@@ -8,7 +8,15 @@ from typing import Literal
 from app.config import Settings
 
 Protocol = Literal["openai", "anthropic"]
-ModelRole = Literal["primary", "review", "classify", "long_context", "vision", "video"]
+ModelRole = Literal[
+    "primary",
+    "review",
+    "classify",
+    "long_context",
+    "vision",
+    "video",
+    "translate",
+]
 Capability = Literal["text", "vision", "video", "audio_in", "audio_out", "image_out"]
 
 
@@ -112,6 +120,7 @@ ROLE_MODEL_FIELDS: dict[ModelRole, str] = {
     "long_context": "llm_long_context_model",
     "vision": "llm_vision_model",
     "video": "llm_video_model",
+    "translate": "llm_translate_model",
 }
 ROLE_PROTOCOL_FIELDS: dict[ModelRole, str] = {
     role: f"llm_{role}_protocol" for role in ROLE_MODEL_FIELDS

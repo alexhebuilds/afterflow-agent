@@ -1,6 +1,6 @@
 {
   "contract_id": "traceweave-agent-service-behavior",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "limits": {
     "max_questions_per_response": 1
   },
@@ -67,6 +67,13 @@
     "knowledge_selection.v1": [
       "SB-02",
       "SB-04",
+      "SB-09"
+    ],
+    "grounded_answer.v1": [
+      "SB-02",
+      "SB-04",
+      "SB-06",
+      "SB-07",
       "SB-09"
     ],
     "candidate_analysis.v1": [
