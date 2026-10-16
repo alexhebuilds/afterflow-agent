@@ -7,7 +7,6 @@ import {
   CircleUserRound,
   ClipboardList,
   House,
-  Languages,
   LogOut,
   Package,
   Search,
@@ -50,7 +49,6 @@ async function logout() {
       </template>
     </nav>
     <div class="identity">
-      <RouterLink v-if="!workbench" to="/support/contact#preferences" class="language"><Languages :size="14" /> 地区与语言</RouterLink>
       <RouterLink v-if="portal.identity?.role === 'seller' && !workbench" to="/agent" class="text-link">工作人员端 <ArrowUpRight :size="14" /></RouterLink>
       <RouterLink v-if="portal.identity?.role === 'visitor'" to="/login" class="guest-avatar" aria-label="登录或注册"><CircleUserRound :size="24" /></RouterLink>
       <RouterLink v-if="portal.identity?.role === 'visitor'" to="/login" class="button small">登录 / 注册</RouterLink>
