@@ -4456,7 +4456,7 @@ select { border-radius: 4px; }
 .service-panel:not(.staff-panel) {
   height: 100svh;
   min-height: 620px;
-  grid-template-columns: minmax(620px, 68fr) minmax(340px, 32fr);
+  grid-template-columns: minmax(0, 3fr) minmax(400px, 2fr);
   align-items: stretch;
   overflow: hidden;
 }
