@@ -26,6 +26,9 @@ dependencies = [
   "dashscope>=1.25,<2.0",
   "certifi>=2025.1.31",
   "websocket-client>=1.8,<2.0",
+  "numpy>=1.26,<3.0",
+  "torch>=2.2,<3.0",
+  "transformers>=4.45,<6.0",
 ]
 
 [project.optional-dependencies]

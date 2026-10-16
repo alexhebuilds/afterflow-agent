@@ -1065,6 +1065,7 @@ async def identify_product(
     auth: Auth,
     files: Annotated[list[UploadFile] | None, File()] = None,
     extra_text: Annotated[str, Form()] = "",
+    product_category: Annotated[str | None, Form()] = None,
     upload_tokens: Annotated[list[str] | None, Form()] = None,
 ):
     files = files or []
@@ -1121,7 +1122,15 @@ async def identify_product(
             )
             staged_uploads.append(staged)
             created_uploads.append(staged)
-        result = await identify_products([item.path for item in staged_uploads], extra_text)
+        result = (
+            await identify_products(
+                [item.path for item in staged_uploads],
+                extra_text,
+                product_category,
+            )
+            if product_category
+            else await identify_products([item.path for item in staged_uploads], extra_text)
+        )
         result["uploads"] = [item.public_view() for item in staged_uploads]
         succeeded = True
         return result

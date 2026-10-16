@@ -135,6 +135,7 @@ class Intent(StrEnum):
 
 class Action(StrEnum):
     none = 'none'
+    repair = 'repair'
     replenishment = 'replenishment'
     replacement = 'replacement'
     refund = 'refund'
@@ -169,6 +170,24 @@ class IntentCandidate(BaseModel):
     mutex_group: constr(max_length=80) | None = Field(None, title='Mutex Group')
     missing_fields: List[str] | None = Field(
         None, max_length=12, title='Missing Fields'
+    )
+
+
+class ProductCategoryCandidate(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    category: constr(min_length=1, max_length=120) = Field(..., title='Category')
+    confidence_bps: conint(ge=0, le=10000) = Field(..., title='Confidence Bps')
+    visual_cues: List[str] | None = Field(None, max_length=8, title='Visual Cues')
+
+
+class ProductCategoryClassification(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    candidates: List[ProductCategoryCandidate] | None = Field(
+        None, max_length=3, title='Candidates'
     )
 
 
@@ -490,6 +509,9 @@ class Understanding(BaseModel):
     order_ref: constr(max_length=64) | None = Field(None, title='Order Ref')
     country: constr(max_length=20) | None = Field(None, title='Country')
     seller: constr(max_length=200) | None = Field(None, title='Seller')
+    purchase_date: constr(pattern=r'^\d{4}-\d{2}-\d{2}$', max_length=10) | None = Field(
+        None, title='Purchase Date'
+    )
     sn: constr(max_length=100) | None = Field(None, title='Sn')
     safety: bool | None = Field(False, title='Safety')
     human_requested: bool | None = Field(False, title='Human Requested')
@@ -511,6 +533,7 @@ class FieldModel(StrEnum):
     order_ref = 'order_ref'
     country = 'country'
     seller = 'seller'
+    purchase_date = 'purchase_date'
     sn = 'sn'
     visual_observation = 'visual_observation'
 
@@ -783,6 +806,25 @@ class KnowledgeResult(BaseModel):
 
 
 class Status6(StrEnum):
+    valid = 'valid'
+    expired = 'expired'
+    unknown = 'unknown'
+
+
+class WarrantyDecision(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    status: Status6 = Field(..., title='Status')
+    reason_codes: List[str] = Field(..., title='Reason Codes')
+    evaluated_on: str = Field(..., title='Evaluated On')
+    purchase_date: str | None = Field(None, title='Purchase Date')
+    warranty_end_date: str | None = Field(None, title='Warranty End Date')
+    policy_source_id: str | None = Field(None, title='Policy Source Id')
+    evidence_refs: List[str] | None = Field(None, title='Evidence Refs')
+
+
+class Status7(StrEnum):
     eligible = 'eligible'
     blocked = 'blocked'
     needs_input = 'needs_input'
@@ -794,7 +836,7 @@ class RuleDecision(BaseModel):
         extra='forbid',
     )
     agent_role: Literal['rule'] = Field('rule', title='Agent Role')
-    status: Status6 = Field(..., title='Status')
+    status: Status7 = Field(..., title='Status')
     action: Action = Field(..., title='Action')
     reason_codes: List[str] = Field(..., title='Reason Codes')
     missing_fields: List[str] | None = Field(None, title='Missing Fields')
@@ -803,6 +845,7 @@ class RuleDecision(BaseModel):
         'competition-after-sales.v1', title='Policy Version'
     )
     rule_package_id: str | None = Field(None, title='Rule Package Id')
+    warranty: WarrantyDecision | None = None
 
 
 class Risk(StrEnum):
@@ -832,7 +875,7 @@ class GateResult(BaseModel):
     calibration_version: str = Field(..., title='Calibration Version')
 
 
-class Status7(StrEnum):
+class Status8(StrEnum):
     completed = 'completed'
     needs_input = 'needs_input'
     conflict = 'conflict'
@@ -851,7 +894,7 @@ class AgentResult(BaseModel):
     parent_run_id: str = Field(..., title='Parent Run Id')
     input_hash: str = Field(..., title='Input Hash')
     input_evidence_version: int = Field(..., title='Input Evidence Version')
-    status: Status7 = Field(..., title='Status')
+    status: Status8 = Field(..., title='Status')
     result: OrderResult | KnowledgeResult | RuleDecision = Field(
         ..., discriminator='agent_role', title='Result'
     )
@@ -881,6 +924,46 @@ class KnowledgeSelection(BaseModel):
     )
     source_ids: List[str] = Field(..., max_length=5, title='Source Ids')
     sop_id: str | None = Field(None, title='Sop Id')
+
+
+class ClarificationOption(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    value: constr(min_length=1, max_length=120) = Field(..., title='Value')
+    label: constr(min_length=1, max_length=200) = Field(..., title='Label')
+
+
+class Field1(StrEnum):
+    symptom = 'symptom'
+    error_code = 'error_code'
+    part = 'part'
+    other = 'other'
+
+
+class ClarificationRequest(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    schema_version: Literal['clarify.v1'] = Field('clarify.v1', title='Schema Version')
+    needs_clarification: bool | None = Field(False, title='Needs Clarification')
+    field: Field1 | None = Field(None, title='Field')
+    question: constr(min_length=2, max_length=300) | None = Field(
+        None, title='Question'
+    )
+    options: List[ClarificationOption] | None = Field(
+        None, max_length=8, title='Options'
+    )
+    reason: constr(max_length=200) | None = Field(None, title='Reason')
+
+
+class QAAcceptance(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    matches: bool = Field(..., title='Matches')
+    confidence_bps: conint(ge=0, le=10000) = Field(..., title='Confidence Bps')
+    answer: constr(min_length=1, max_length=4000) = Field(..., title='Answer')
 
 
 class ResponseType(StrEnum):
@@ -961,17 +1044,23 @@ class ResponseState(BaseModel):
     public_stage: PublicStage = Field(..., title='Public Stage')
 
 
-class Field1(StrEnum):
+class Field2(StrEnum):
     product = 'product'
+    product_category = 'product_category'
     order_ref = 'order_ref'
     line_id = 'line_id'
     received = 'received'
     country = 'country'
     seller = 'seller'
+    purchase_date = 'purchase_date'
     sn = 'sn'
     address = 'address'
     purchase_proof = 'purchase_proof'
     fault_evidence = 'fault_evidence'
+    symptom = 'symptom'
+    error_code = 'error_code'
+    part = 'part'
+    other = 'other'
 
 
 class MaterialInput(BaseModel):
@@ -979,7 +1068,7 @@ class MaterialInput(BaseModel):
         extra='forbid',
     )
     expected_version: conint(ge=1) = Field(..., title='Expected Version')
-    field: Field1 = Field(..., title='Field')
+    field: Field2 = Field(..., title='Field')
     value: constr(min_length=1, max_length=400) = Field(..., title='Value')
     redacted: bool | None = Field(False, title='Redacted')
 
@@ -1011,6 +1100,22 @@ class GrantInput(BaseModel):
     verification_note: constr(min_length=5, max_length=1000) = Field(
         ..., title='Verification Note'
     )
+
+
+class DealerIntakeInput(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    card_id: constr(min_length=1, max_length=36) = Field(..., title='Card Id')
+    country: constr(min_length=2, max_length=20) = Field(..., title='Country')
+    seller_name: constr(min_length=1, max_length=200) = Field(..., title='Seller Name')
+    purchase_date: constr(
+        pattern=r'^\d{4}-\d{2}-\d{2}$', min_length=10, max_length=10
+    ) = Field(..., title='Purchase Date')
+    proof_id: constr(min_length=1, max_length=36) = Field(..., title='Proof Id')
+    remember_region: bool | None = Field(False, title='Remember Region')
+    remember_product: bool | None = Field(False, title='Remember Product')
 
 
 class CaseConfirmation(BaseModel):
@@ -1197,7 +1302,7 @@ class ExternalCaseSync(BaseModel):
     case_version: conint(ge=1) = Field(..., title='Case Version')
 
 
-class Status8(StrEnum):
+class Status9(StrEnum):
     accepted = 'accepted'
     in_progress = 'in_progress'
     completed = 'completed'
@@ -1211,7 +1316,7 @@ class ExternalCaseResult(BaseModel):
     external_case_ref: constr(min_length=1, max_length=120) = Field(
         ..., title='External Case Ref'
     )
-    status: Status8 = Field(..., title='Status')
+    status: Status9 = Field(..., title='Status')
     provider_event_id: constr(max_length=160) | None = Field(
         None, title='Provider Event Id'
     )
@@ -1353,8 +1458,50 @@ class ActionOption(BaseModel):
     package: str | None = Field(None, title='Package')
 
 
+class Name(StrEnum):
+    product = 'product'
+    order_ref = 'order_ref'
+    country = 'country'
+    seller = 'seller'
+    purchase_date = 'purchase_date'
+    purchase_proof = 'purchase_proof'
+
+
+class InputType(StrEnum):
+    readonly = 'readonly'
+    country = 'country'
+    text = 'text'
+    date = 'date'
+    attachment = 'attachment'
+
+
+class Status10(StrEnum):
+    confirmed = 'confirmed'
+    suggested = 'suggested'
+    missing = 'missing'
+
+
+class Source(StrEnum):
+    current_service = 'current_service'
+    extracted = 'extracted'
+    saved_preference = 'saved_preference'
+    missing = 'missing'
+
+
+class DealerCardField(BaseModel):
+    name: Name = Field(..., title='Name')
+    label: str = Field(..., title='Label')
+    input_type: InputType = Field(..., title='Input Type')
+    value: str | None = Field(None, title='Value')
+    status: Status10 = Field(..., title='Status')
+    source: Source = Field(..., title='Source')
+    required: bool | None = Field(False, title='Required')
+    editable: bool | None = Field(True, title='Editable')
+
+
 class Kind(StrEnum):
     field = 'field'
+    dealer = 'dealer'
     step = 'step'
     proposal = 'proposal'
     satisfaction = 'satisfaction'
@@ -1363,7 +1510,13 @@ class Kind(StrEnum):
 class ActionCard(BaseModel):
     id: str = Field(..., title='Id')
     kind: Kind = Field(..., title='Kind')
+    title: str | None = Field(None, title='Title')
     field: str | None = Field(None, title='Field')
+    question: str | None = Field(None, title='Question')
+    fields: List[DealerCardField] | None = Field(None, title='Fields')
+    missing_fields: List[str] | None = Field(None, title='Missing Fields')
+    can_remember: bool | None = Field(False, title='Can Remember')
+    memory_notice: str | None = Field(None, title='Memory Notice')
     options: List[ActionOption] | None = Field(None, title='Options')
     task_id: str | None = Field(None, title='Task Id')
     step_id: str | None = Field(None, title='Step Id')

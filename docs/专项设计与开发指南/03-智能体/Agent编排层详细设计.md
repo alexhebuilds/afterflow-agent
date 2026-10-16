@@ -1,6 +1,6 @@
 # Agent 编排层详细设计
 
-> 版本：v3.4
+> 版本：v3.5
 > 状态：Active（完整目标；当前持久模型 Worker 的实际范围见第 15 节）
 > 最后更新：2026-10-16
 > 文档层级：L2 模块详细设计
@@ -149,9 +149,9 @@ flowchart TD
 
 以下节点必须写入 Checkpoint 后中断：
 
-- `clarify`：等待用户补充。
+- `clarify`：等待用户补充。（已实现：2026-10-16，`clarify.v1`；理解层 `missing_info` 与检索层 `no_answer` 双触发，前端选项卡片/填空卡，材料提交后从 `dispatch` 安全恢复）
 - `troubleshoot`：等待步骤反馈。
-- `collect_dealer_evidence`：等待国家、卖家或凭证。
+- `collect_dealer_evidence`：官方订单明确 `not_found` 后显示复合信息卡，等待买家核对国家、卖家、购买日期和凭证；查询 `error` 不进入该节点。
 - `request_approval`：等待与当前 `proposal_hash` 绑定的审批结果。
 - `request_user_confirmation`：等待绑定方案版本的业务确认。
 - `escalate`：等待客服接管。
@@ -698,7 +698,7 @@ class TaskPlan(TypedDict):
 | 结果 | 行为 |
 |---|---|
 | 高置信且无冲突 | 进入下一节点 |
-| 中置信且可由一个问题补齐 | 进入 `clarify` |
+| 中置信且可由一个问题补齐 | 进入 `clarify`（已实现：模型驱动最小追问，见 2.2 与 5.1） |
 | 低置信、无答案或来源冲突 | 进入 `escalate` |
 | 规则输入缺失 | 补证或人工复核 |
 | 明确人工请求或安全风险 | 立即进入 `escalate` |
@@ -719,14 +719,16 @@ class TaskPlan(TypedDict):
 | 节点 | 输入 | 输出 | 失败路径 | Prompt ID |
 |---|---|---|---|---|
 | `input_guard` | 消息、附件、身份 | 清洗结果、风险标记 | 拒绝输入或人工 | 无 |
+| `classify_product_category`（`understand` 内部阶段） | 纯图片、受控大类枚举 | 最多 3 个大类候选及视觉线索；清晰胜出时形成品类范围 | 低置信、候选过近或 Provider 失败则显示大类卡 | `candidate_analysis.v1` |
 | `understand_request` | 当前输入、受限近期消息、当前任务摘要、确认事实、附件观察 | 对话行为、意图候选、候选事实、证据状态、服务信号 | `clarify` / `escalate` | `understand_request.v3` |
 | `register_service_tasks` | 请求项、意图候选、当前任务引用 | 持久 `service_task` 引用与版本 | 冲突则 hydrate 后重算 | 无 |
-| `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1` |
+| `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1`（已实现 2026-10-16） |
 | `service_boundary` | 产品、意图、风险 | 边界状态、原因码 | 人工或正确渠道 | 无 |
 
 规则：
 
 - `S1 Pro` 证据不足时不得只凭“不吸”确定品类。
+- 纯图片先用第一次视觉调用只判断受控大类；大类范围成立后，第二次视觉调用只能在该类目录中排序具体相似产品。第一次结果不可靠时才要求用户选择大类，且续接必须复用原图。
 - 确认后使用实际品类与 PN：扫地机器人为 `T2080`，吸奶器为 `T8D04`；
   赛事其他产品按已核实映射处理，不能统一改写为扫地机器人。
 - 服务信号可以影响回复、队列优先级、最短处理路径和接管时机，但不能改变服务资格或跳过强制安全步骤。
@@ -764,7 +766,7 @@ class TaskPlan(TypedDict):
 | `validate_shipping_action` | 行级轨迹、用户收货确认、冻结政策 | 补发候选/阻断原因 | 未显示送达且确认未收到才继续；不以在保替代物流条件 |
 | `prepare_manual_refund_review` | 退款诉求、已收集证据、政策缺口 | 待人工审核的登记目标 | 不推断退款金额、资格或退件条件 |
 | `collect_case_evidence` | 具体动作材料规则与缺失字段 | 定向追问与 `waiting_user` | 不重复索取有效材料，不在缺材料时提交 |
-| `collect_dealer_evidence` | 缺失字段 | 国家、卖家、凭证候选 | 最多两轮 |
+| `collect_dealer_evidence` | 当前服务证据、已授权地区/最近产品偏好、缺失字段 | 产品/订单上下文及国家、卖家、购买日期、凭证复合卡 | 仅由 `not_found` 进入；当前服务事实优先，推断/偏好只作待确认预填；一次提交后再分别核验经销商和质保 |
 | `validate_dealer` | 国家、卖家、购买时间、`dealer_directory_version` | 授权状态、分数、原因码 | 确定性规则 |
 | `check_warranty` | 产品、渠道、购买时间、`warranty_policy_version` | 质保状态、到期日、原因码 | 不使用授权状态代替 |
 | `handle_out_of_warranty` | 质保结论、生效政策 | 用户可见说明、可用付费路径或人工复核 | 不承诺免费服务 |
@@ -783,6 +785,8 @@ class TaskPlan(TypedDict):
 | `escalate` | 原因、状态摘要、服务信号 | 人工交接记录 | 区分确认、推断、缺失和冲突事实 |
 | `finish_seller_referred` | 未授权结论、基础建议 | `seller_referred` | 不承诺官方寄修/补单 |
 | `closure_gate` | hydrate 后的全部 service_tasks、业务单、未决操作与交接 | 可关闭/继续等待 | 不以登记、审批或升级作为关闭理由 |
+
+`collect_dealer_evidence` 的记忆读取顺序固定为：当前服务已确认证据、当前服务推断/材料提取候选、买家明确授权的 `region/recent_product`、空缺字段。卡片提交将国家、卖家、购买日期和凭证引用写入当前服务证据并保留来源；只有地区和最近产品可在独立勾选后写入跨服务偏好。订单号、卖家、日期、凭证、SN、地址、授权/质保/诊断结论不得进入长期偏好。
 | `request_satisfaction` | 已提交的 closed 事件 | 最终评价邀请 | 按关闭版本去重；失败不改变业务 |
 
 ## 6. 条件边
@@ -1197,6 +1201,14 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 等口语可以命中审核词“充电失败”。风险门控按 `informational/guidance/transactional/safety`
 分级保存 `GateDecision`；数值高分不能覆盖冲突、未确认事实或不可信来源。
 
+质保计算现输出结构化 `WarrantyDecision`，保留 `valid/expired/unknown`、稳定原因码、
+业务日期、购买/截止日期、政策来源和证据引用，并嵌入 `RuleDecision/RuleRun`。规则 reducer
+与回复节点按当前 `run_id + evidence_version + action` 复用同一结果，方案创建继续使用同一
+事务内已核验决策；规则专家固定调用确定性资格流水线，不再调用模型选择同义规则工具。
+寄修已进入理解动作枚举，但当前缺少完整资格、费用、寄送责任和维修协议政策，因此只保存
+质保结果并转人工，不生成自动寄修方案或 RMA。目标态的独立 `validate_dealer/check_warranty`
+工具信封及完整 `handle_out_of_warranty` 付费路径仍未完成。
+
 统一 Tool Gateway 已实现截止时间、分类重试、指数退避、失败窗口熔断、强类型结果和持久
 幂等。订单支持 `sandbox/external/disabled`，业务单支持显式外部提交和状态同步；只有
 `provider_event_id + verified_at` 齐全的完成事件可使任务完成。未配置供应方地址和 Token
@@ -1204,7 +1216,11 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 [外部 Provider 合同](../../contracts/external-provider-contracts.md)。
 
 当前仍不支持从任意 LangGraph 内部节点直接 hydrate；恢复点限定在已验证的安全边界。
-有限分支 SOP 尚未形成完整故障假设图和信息增益追问。外部订单/业务单 Adapter 尚未在授权
+模型驱动最小追问已实现：理解层缺 `missing_info`、检索层对 `no_answer` 排障结果判定可补问
+时，由 `ClarificationRequest` 结构化输出生成单轮最小追问（field 限定 `symptom/error_code/part/other`，
+轮数复用 `max_clarification_questions`），前端出选项卡片或填空卡，材料提交后从 `dispatch`
+恢复；确定性 `decide_response.question()` 固定字段路径保持不变。有限分支 SOP 尚未形成完整
+故障假设图，信息增益启发式仍待校准。外部订单/业务单 Adapter 尚未在授权
 供应方沙箱验证，回调 Inbox、补偿 Saga、独立业务审批、学习型 Embedding/重排、全面语言和正式模型/视觉
 对照仍待完成。机器合同已导出但完整 P03 未冻结，验证范围见
 [验收手册 §20](../../验证与运行/验收场景与运行手册.md#20-当前可执行范围)。

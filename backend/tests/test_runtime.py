@@ -32,6 +32,7 @@ from app.db import (
     QueryExampleProduct,
     Service,
     SessionLocal,
+    Task,
     now,
 )
 from app.model import run_one
@@ -127,6 +128,77 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
             assert actual["messages"][-1]["citations"] == []
         else:
             assert len(actual["messages"]) == 1
+    finally:
+        server.shutdown()
+        server.server_close()
+        thread.join(timeout=3)
+
+
+@pytest.mark.parametrize(
+    "acceptance,expected_ai",
+    [
+        ({"matches": True, "confidence_bps": 8000, "answer": "请等待滤网完全干燥，再重新安装滤网。"}, True),
+        ({"matches": False, "confidence_bps": 2000, "answer": "资料与问题不符。"}, False),
+    ],
+)
+def test_troubleshoot_qa_acceptance_decides_handoff(
+    client, monkeypatch, acceptance, expected_ai
+):
+    source()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "local-protocol-test")
+    monkeypatch.setattr(settings, "llm_model", "local-protocol-test")
+    monkeypatch.setattr(settings, "llm_understand_model", "local-protocol-test")
+
+    class Provider(BaseHTTPRequestHandler):
+        def log_message(self, *_args):
+            pass
+
+        def do_POST(self):  # noqa: N802
+            payload = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            prompt = payload["messages"][0]["content"]
+            if '"intents"' in prompt:
+                answer = {"intents": [{"intent": "troubleshoot"}], "symptom": "滤网清洁"}
+            elif '"tool_id"' in prompt:
+                answer = {"tool_id": "retrieve_knowledge"}
+            elif '"source_ids"' in prompt:
+                answer = {"source_ids": ["official-manual:1"]}
+            else:
+                answer = acceptance
+            body = json.dumps(
+                {"choices": [{"message": {"content": json.dumps(answer, ensure_ascii=False)}}]}
+            ).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    monkeypatch.setattr(
+        settings, "llm_base_url", f"http://127.0.0.1:{server.server_port}/v1"
+    )
+    try:
+        identify(client)
+        service = create(client, "T2080 滤网清洁后怎么处理？")
+        assert asyncio.run(run_one())
+        actual = client.get(f"/api/services/{service['service_ref']}").json()
+        assert actual["messages"][-1]["role"] == ("ai" if expected_ai else "buyer")
+        if expected_ai:
+            assert "滤网完全干燥" in actual["messages"][-1]["content"]
+            assert actual["messages"][-1]["citations"][0]["id"] == "official-manual:1"
+            assert actual["handoff"] is False
+            with SessionLocal() as db:
+                diagnostic = db.scalar(
+                    select(Task).where(Task.kind == "troubleshoot")
+                )
+                assert diagnostic.status == "completed"
+                assert diagnostic.state["qa_answered"] is True
+        else:
+            assert actual["handoff"] is True
+            assert actual["handoff_status"] == "queued"
     finally:
         server.shutdown()
         server.server_close()

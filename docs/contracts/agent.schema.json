@@ -255,6 +255,7 @@
           "default": "none",
           "enum": [
             "none",
+            "repair",
             "replenishment",
             "replacement",
             "refund"
@@ -382,6 +383,53 @@
         "intent"
       ],
       "title": "IntentCandidate",
+      "type": "object"
+    },
+    "ProductCategoryCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "category": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "visual_cues": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "title": "Visual Cues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "category",
+        "confidence_bps"
+      ],
+      "title": "ProductCategoryCandidate",
+      "type": "object"
+    },
+    "ProductCategoryClassification": {
+      "additionalProperties": false,
+      "description": "Vision-only broad category ranking; never confirms a concrete product.",
+      "properties": {
+        "candidates": {
+          "items": {
+            "$ref": "#/$defs/ProductCategoryCandidate"
+          },
+          "maxItems": 3,
+          "title": "Candidates",
+          "type": "array"
+        }
+      },
+      "title": "ProductCategoryClassification",
       "type": "object"
     },
     "ProductCandidate": {
@@ -1498,6 +1546,20 @@
           "default": null,
           "title": "Seller"
         },
+        "purchase_date": {
+          "anyOf": [
+            {
+              "maxLength": 10,
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchase Date"
+        },
         "sn": {
           "anyOf": [
             {
@@ -1591,6 +1653,7 @@
             "order_ref",
             "country",
             "seller",
+            "purchase_date",
             "sn",
             "visual_observation"
           ],
@@ -2001,6 +2064,7 @@
         "action": {
           "enum": [
             "none",
+            "repair",
             "replenishment",
             "replacement",
             "refund"
@@ -2538,6 +2602,81 @@
       "title": "KnowledgeResult",
       "type": "object"
     },
+    "WarrantyDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "valid",
+            "expired",
+            "unknown"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "reason_codes": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Reason Codes",
+          "type": "array"
+        },
+        "evaluated_on": {
+          "title": "Evaluated On",
+          "type": "string"
+        },
+        "purchase_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchase Date"
+        },
+        "warranty_end_date": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Warranty End Date"
+        },
+        "policy_source_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Policy Source Id"
+        },
+        "evidence_refs": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Refs",
+          "type": "array"
+        }
+      },
+      "required": [
+        "status",
+        "reason_codes",
+        "evaluated_on"
+      ],
+      "title": "WarrantyDecision",
+      "type": "object"
+    },
     "RuleDecision": {
       "additionalProperties": false,
       "properties": {
@@ -2560,6 +2699,7 @@
         "action": {
           "enum": [
             "none",
+            "repair",
             "replenishment",
             "replacement",
             "refund"
@@ -2604,6 +2744,17 @@
           ],
           "default": null,
           "title": "Rule Package Id"
+        },
+        "warranty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WarrantyDecision"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
         }
       },
       "required": [
@@ -2823,6 +2974,129 @@
       "title": "KnowledgeSelection",
       "type": "object"
     },
+    "ClarificationOption": {
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "value",
+        "label"
+      ],
+      "title": "ClarificationOption",
+      "type": "object"
+    },
+    "ClarificationRequest": {
+      "additionalProperties": false,
+      "description": "Model-driven minimal clarification (clarify.v1): one question per turn.\n\nfield is intentionally limited to free-text completion fields only.\nProduct/order/dealer fields stay on the deterministic question() paths.",
+      "properties": {
+        "schema_version": {
+          "const": "clarify.v1",
+          "default": "clarify.v1",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "needs_clarification": {
+          "default": false,
+          "title": "Needs Clarification",
+          "type": "boolean"
+        },
+        "field": {
+          "anyOf": [
+            {
+              "enum": [
+                "symptom",
+                "error_code",
+                "part",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Field"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/ClarificationOption"
+          },
+          "maxItems": 8,
+          "title": "Options",
+          "type": "array"
+        },
+        "reason": {
+          "anyOf": [
+            {
+              "maxLength": 200,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reason"
+        }
+      },
+      "title": "ClarificationRequest",
+      "type": "object"
+    },
+    "QAAcceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "matches": {
+          "title": "Matches",
+          "type": "boolean"
+        },
+        "confidence_bps": {
+          "maximum": 10000,
+          "minimum": 0,
+          "title": "Confidence Bps",
+          "type": "integer"
+        },
+        "answer": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Answer",
+          "type": "string"
+        }
+      },
+      "required": [
+        "matches",
+        "confidence_bps",
+        "answer"
+      ],
+      "title": "QAAcceptance",
+      "type": "object"
+    },
     "ResponseState": {
       "additionalProperties": false,
       "properties": {
@@ -2987,15 +3261,21 @@
         "field": {
           "enum": [
             "product",
+            "product_category",
             "order_ref",
             "line_id",
             "received",
             "country",
             "seller",
+            "purchase_date",
             "sn",
             "address",
             "purchase_proof",
-            "fault_evidence"
+            "fault_evidence",
+            "symptom",
+            "error_code",
+            "part",
+            "other"
           ],
           "title": "Field",
           "type": "string"
@@ -3088,6 +3368,67 @@
         "verification_note"
       ],
       "title": "GrantInput",
+      "type": "object"
+    },
+    "DealerIntakeInput": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "card_id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "title": "Card Id",
+          "type": "string"
+        },
+        "country": {
+          "maxLength": 20,
+          "minLength": 2,
+          "title": "Country",
+          "type": "string"
+        },
+        "seller_name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Seller Name",
+          "type": "string"
+        },
+        "purchase_date": {
+          "maxLength": 10,
+          "minLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "title": "Purchase Date",
+          "type": "string"
+        },
+        "proof_id": {
+          "maxLength": 36,
+          "minLength": 1,
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "remember_region": {
+          "default": false,
+          "title": "Remember Region",
+          "type": "boolean"
+        },
+        "remember_product": {
+          "default": false,
+          "title": "Remember Product",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "expected_version",
+        "card_id",
+        "country",
+        "seller_name",
+        "purchase_date",
+        "proof_id"
+      ],
+      "title": "DealerIntakeInput",
       "type": "object"
     },
     "CaseConfirmation": {
@@ -3606,6 +3947,7 @@
           "propertyNames": {
             "enum": [
               "none",
+              "repair",
               "replenishment",
               "replacement",
               "refund"
@@ -4214,6 +4556,87 @@
       "title": "ActionOption",
       "type": "object"
     },
+    "DealerCardField": {
+      "properties": {
+        "name": {
+          "enum": [
+            "product",
+            "order_ref",
+            "country",
+            "seller",
+            "purchase_date",
+            "purchase_proof"
+          ],
+          "title": "Name",
+          "type": "string"
+        },
+        "label": {
+          "title": "Label",
+          "type": "string"
+        },
+        "input_type": {
+          "enum": [
+            "readonly",
+            "country",
+            "text",
+            "date",
+            "attachment"
+          ],
+          "title": "Input Type",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "status": {
+          "enum": [
+            "confirmed",
+            "suggested",
+            "missing"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "current_service",
+            "extracted",
+            "saved_preference",
+            "missing"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "title": "Required",
+          "type": "boolean"
+        },
+        "editable": {
+          "default": true,
+          "title": "Editable",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name",
+        "label",
+        "input_type",
+        "status",
+        "source"
+      ],
+      "title": "DealerCardField",
+      "type": "object"
+    },
     "ActionCard": {
       "properties": {
         "id": {
@@ -4223,12 +4646,25 @@
         "kind": {
           "enum": [
             "field",
+            "dealer",
             "step",
             "proposal",
             "satisfaction"
           ],
           "title": "Kind",
           "type": "string"
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Title"
         },
         "field": {
           "anyOf": [
@@ -4241,6 +4677,49 @@
           ],
           "default": null,
           "title": "Field"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/DealerCardField"
+          },
+          "title": "Fields",
+          "type": "array"
+        },
+        "missing_fields": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Missing Fields",
+          "type": "array"
+        },
+        "can_remember": {
+          "default": false,
+          "title": "Can Remember",
+          "type": "boolean"
+        },
+        "memory_notice": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Memory Notice"
         },
         "options": {
           "items": {

@@ -1,10 +1,10 @@
 """Interactive product identification from user-uploaded images.
 
-Two-stage pipeline on top of the existing catalog and vision provider:
-1. Local visual retrieval (dHash + histogram) over verified catalog images.
-2. A single vision-model call that OCRs the device, reads category cues and
-   ranks the local candidates. OCR model numbers are cross-checked against
-   the catalog afterwards; anything the model invents is dropped.
+Category-first pipeline on top of the existing catalog and vision provider:
+1. Resolve an exact product or product category from user text/confirmation.
+2. For a pure image, let a small vision call classify only the broad category.
+3. Retrieve local visual candidates only inside that controlled scope.
+4. Let a second vision-model call OCR the device and rank only those candidates.
 
 The result is either auto-confirmed (high confidence) or a shortlist meant
 for a card picker with a free-text supplement box.
@@ -24,6 +24,12 @@ from pydantic import BaseModel, Field
 from app.catalog import CatalogUnavailable, find_product, product_profiles
 from app.config import get_settings
 from app.media import VisualInput
+from app.product_scope import (
+    catalog_categories,
+    category_options,
+    resolve_product_scope,
+    scope_from_visual_categories,
+)
 from app.visual_catalog import retrieve_visual_product_candidates
 
 AUTO_CONFIRM_BPS = 8500
@@ -54,6 +60,21 @@ _IDENTIFY_PROMPT = (
     "product type. Use the image only to supplement details or resolve text ambiguity."
 )
 
+_CATEGORY_PROMPT = (
+    "Classify only the broad eufy product category visible in the user photos. "
+    "Identify the primary powered host device or system being serviced, even when the user "
+    "holds a detached part in the foreground. Treat brushes, covers, filters, cables, trays, "
+    "and other detachable parts as clues to the host device, not as Accessories, whenever a "
+    "host device or its base is visible anywhere in the image. Choose Accessories only when "
+    "no host device is visible and the accessory itself is clearly the support target. "
+    "Return ONLY compact JSON: "
+    '{"ranking": [{"category": string, "confidence_bps": 0-10000, '
+    '"visual_cues": [string]}]}. '
+    "Return at most three ranked entries and use category values ONLY from the allowed "
+    "category list. Do not identify a concrete model. visual_cues must be directly visible "
+    "shape or component evidence. Return an empty ranking when no supported product is visible."
+)
+
 
 class IdentifyCandidate(BaseModel):
     product_id: str
@@ -70,6 +91,49 @@ class ProductIdentification(BaseModel):
     product_category: str | None = None
     features: list[str] = Field(default_factory=list)
     candidates: list[IdentifyCandidate] = Field(default_factory=list)
+
+
+class ProductCategoryIdentification(BaseModel):
+    ranking: list[dict[str, Any]] = Field(default_factory=list)
+
+
+async def _vlm_category(inputs: list[VisualInput]) -> ProductCategoryIdentification:
+    """First lightweight vision call: classify a broad controlled category only."""
+
+    settings = get_settings()
+    content: list[dict[str, Any]] = [
+        {
+            "type": "text",
+            "text": _CATEGORY_PROMPT
+            + "\nAllowed categories: "
+            + json.dumps(
+                [{"value": key, "label": label} for key, label in category_options().items()],
+                ensure_ascii=False,
+            ),
+        }
+    ]
+    for item in inputs:
+        data = base64.b64encode(item.path.read_bytes()).decode()
+        content.append(
+            {"type": "image_url", "image_url": {"url": f"data:image/jpeg;base64,{data}"}}
+        )
+    payload = {
+        "model": settings.llm_identify_model,
+        "temperature": 0,
+        "max_tokens": 512,
+        "response_format": {"type": "json_object"},
+        "messages": [{"role": "user", "content": content}],
+    }
+    async with httpx.AsyncClient(trust_env=False) as client:
+        response = await client.post(
+            f"{settings.llm_base_url.rstrip('/')}/chat/completions",
+            headers={"Authorization": f"Bearer {settings.llm_api_key}"},
+            json=payload,
+            timeout=settings.llm_identify_timeout,
+        )
+        response.raise_for_status()
+        raw = response.json()["choices"][0]["message"]["content"] or ""
+    return ProductCategoryIdentification.model_validate(json.loads(raw))
 
 
 async def _vlm_identify(
@@ -205,9 +269,7 @@ def _merged_candidates(
         product_id = str(entry["product_id"])
         local_score = local_confidence.get(product_id, 0)
         confidence = (
-            LOCAL_DUPLICATE_BPS
-            if local_score >= LOCAL_DUPLICATE_BPS
-            else candidate.confidence_bps
+            LOCAL_DUPLICATE_BPS if local_score >= LOCAL_DUPLICATE_BPS else candidate.confidence_bps
         )
         merged[product_id] = IdentifyCandidate(
             product_id=product_id,
@@ -256,9 +318,7 @@ def _merged_candidates(
     for model, product_id in text_matches.items():
         if product_id in merged:
             hit = merged[product_id]
-            merged[product_id] = hit.model_copy(
-                update={"confidence_bps": SUPPLEMENT_MATCH_BPS}
-            )
+            merged[product_id] = hit.model_copy(update={"confidence_bps": SUPPLEMENT_MATCH_BPS})
         else:
             entry = _catalog_entry(product_id) if product_id else None
             if not entry:
@@ -295,7 +355,7 @@ def _merged_candidates(
 
 
 async def identify_products(
-    image_paths: list[Path], extra_text: str = ""
+    image_paths: list[Path], extra_text: str = "", product_category: str | None = None
 ) -> dict[str, Any]:
     """Identify the product shown in the given images.
 
@@ -311,12 +371,71 @@ async def identify_products(
             "observed_text": None,
             "product_category": None,
         }
+    explicit_hits = _model_number_hits(extra_text)
+    explicit_product_number = next(iter(explicit_hits), None) if len(explicit_hits) == 1 else None
+    scope = resolve_product_scope(
+        extra_text,
+        resolved_product_number=explicit_product_number,
+        confirmed_category=product_category,
+    )
+    if scope.status == "exact_product":
+        entry = _catalog_entry(scope.product_numbers[0])
+        if entry:
+            for item in inputs:
+                if item.path.name.endswith("-small.jpg"):
+                    item.path.unlink(missing_ok=True)
+            candidate = IdentifyCandidate(
+                product_id=str(entry.get("product_id") or ""),
+                name=str(entry.get("product_name") or scope.product_numbers[0]),
+                model=scope.product_numbers[0],
+                category=str(entry.get("first_category") or ""),
+                confidence_bps=SUPPLEMENT_MATCH_BPS,
+            )
+            return {
+                "status": "auto",
+                "candidates": [candidate.model_dump()],
+                "observed_text": None,
+                "product_category": candidate.category,
+                "category_options": [],
+            }
+    configured = bool(settings.llm_api_key and settings.llm_identify_model)
+    if scope.status == "needs_category" and configured:
+        try:
+            category_result = await _vlm_category(inputs)
+            allowed = set(catalog_categories())
+            scope = scope_from_visual_categories(
+                (
+                    str(item.get("category") or ""),
+                    int(item.get("confidence_bps") or 0),
+                )
+                for item in category_result.ranking
+                if str(item.get("category") or "") in allowed
+            )
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            pass
+    if scope.status == "needs_category":
+        for item in inputs:
+            if item.path.name.endswith("-small.jpg"):
+                item.path.unlink(missing_ok=True)
+        return {
+            "status": "category",
+            "candidates": [],
+            "observed_text": None,
+            "product_category": None,
+            "category_options": [
+                {"value": key, "label": label} for key, label in category_options().items()
+            ],
+        }
     try:
-        local = retrieve_visual_product_candidates(inputs, limit=LOCAL_CANDIDATE_LIMIT)
+        local = retrieve_visual_product_candidates(
+            inputs,
+            limit=LOCAL_CANDIDATE_LIMIT,
+            categories=scope.categories,
+            product_numbers=scope.product_numbers,
+        )
         local_confidence = {
             item.product_id: item.confidence_bps for item in local if item.product_id
         }
-        configured = bool(settings.llm_api_key and settings.llm_identify_model)
         parsed = ProductIdentification()
         if configured:
             try:
@@ -354,5 +473,6 @@ async def identify_products(
         "status": status,
         "candidates": [item.model_dump() for item in candidates],
         "observed_text": parsed.observed_text,
-        "product_category": parsed.product_category,
+        "product_category": scope.categories[0] if len(scope.categories) == 1 else None,
+        "category_options": [],
     }

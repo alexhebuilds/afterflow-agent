@@ -85,12 +85,9 @@ def controlled_product_context(product: dict[str, Any]) -> dict[str, Any]:
         "product_id": product_id,
         "pn": str(product.get("model_number") or "").strip().upper() or None,
         "product_name": str(product.get("product_name") or product_id),
-        "category_path": [
-            str(item) for item in (product.get("category_path") or []) if item
-        ][:8],
+        "category_path": [str(item) for item in (product.get("category_path") or []) if item][:8],
         "profile_version": profile_version,
-        "source_page_ref": product.get("source_product_url")
-        or product.get("detail_page_url"),
+        "source_page_ref": product.get("source_product_url") or product.get("detail_page_url"),
         "evidence_ref": f"catalog:{product_id}:{profile_version[:16]}",
         "binding_kind": "controlled_catalog",
     }
@@ -100,9 +97,7 @@ def product_dto(product: dict[str, Any], include_resources: bool = False) -> dic
     product_id = str(product["product_id"])
     try:
         _product_image_asset(product)
-        image_url = (
-            f"/api/v1/products/{urllib.parse.quote(product_id, safe='')}/image"
-        )
+        image_url = f"/api/v1/products/{urllib.parse.quote(product_id, safe='')}/image"
     except ProductImageUnavailable:
         image_url = None
     dto = {
@@ -128,9 +123,7 @@ def product_dto(product: dict[str, Any], include_resources: bool = False) -> dic
             *resource_ids.get("articles", []),
         ]
         dto["resources"] = [
-            resource_dto(by_id[item_id])
-            for item_id in ordered_ids
-            if item_id in by_id
+            resource_dto(by_id[item_id]) for item_id in ordered_ids if item_id in by_id
         ]
     return dto
 
@@ -180,9 +173,7 @@ def search_products(query: str, category: str, offset: int, limit: int) -> dict[
         )
     )
     return {
-        "products": [
-            product_dto(product) for product in matches[offset : offset + limit]
-        ],
+        "products": [product_dto(product) for product in matches[offset : offset + limit]],
         "total": len(matches),
         "offset": offset,
         "limit": limit,
@@ -230,12 +221,42 @@ def _verified_sha256(path_value: str, modified_ns: int, expected_sha: str) -> bo
 
 
 def product_image(product: dict[str, Any]) -> tuple[Path, str]:
-    path, media_type, expected_sha = _product_image_asset(product)
-    try:
-        modified_ns = path.stat().st_mtime_ns
-        verified = _verified_sha256(str(path), modified_ns, expected_sha)
-    except OSError as exc:
-        raise ProductImageUnavailable("本地产品图片不可读") from exc
-    if not verified:
-        raise ProductImageUnavailable("本地产品图片校验失败")
+    images = product_images(product)
+    if not images:
+        raise ProductImageUnavailable("该产品没有已入库的本地图片")
+    path, media_type, _ = images[0]
     return path, media_type
+
+
+def product_images(product: dict[str, Any]) -> tuple[tuple[Path, str, str], ...]:
+    """Return every verified local catalog image for one product."""
+
+    root = _resolved(get_settings().product_asset_root).resolve()
+    image_root = (root / "product_images").resolve()
+    verified_images = []
+    for asset in product.get("images") or []:
+        if not isinstance(asset, dict):
+            continue
+        relative_path = str(asset.get("relative_path") or "")
+        media_type = str(asset.get("media_type") or "")
+        expected_sha = str(asset.get("sha256") or "")
+        expected_bytes = asset.get("bytes")
+        if (
+            not relative_path
+            or media_type not in IMAGE_MEDIA_TYPES
+            or not SHA256_PATTERN.fullmatch(expected_sha)
+            or not isinstance(expected_bytes, int)
+        ):
+            continue
+        path = (root / relative_path).resolve()
+        try:
+            path.relative_to(image_root)
+            stat = path.stat()
+        except (OSError, ValueError):
+            continue
+        if not path.is_file() or stat.st_size != expected_bytes:
+            continue
+        if not _verified_sha256(str(path), stat.st_mtime_ns, expected_sha):
+            continue
+        verified_images.append((path, media_type, expected_sha))
+    return tuple(verified_images)

@@ -19,13 +19,15 @@ class Settings(BaseSettings):
     embedding_model_path: str = "app/models/bge-m3"
     embedding_device: str = "cuda"
     embedding_batch_size: int = 16
+    visual_embedding_enabled: bool = True
+    visual_embedding_model: str = "facebook/dinov2-small"
+    visual_embedding_device: str = "cuda"
+    visual_embedding_batch_size: int = Field(default=32, ge=1, le=128)
+    visual_embedding_local_files_only: bool = True
+    visual_embedding_cache_dir: str = "var/visual_catalog"
     catalog_path: str = "data/reference/eufy_service/s1_pro.json"
-    product_catalog_path: str = (
-        "data/reference/eufy_service/full_catalog/product_profiles.json"
-    )
-    product_resource_path: str = (
-        "data/reference/eufy_service/full_catalog/resources.json"
-    )
+    product_catalog_path: str = "data/reference/eufy_service/full_catalog/product_profiles.json"
+    product_resource_path: str = "data/reference/eufy_service/full_catalog/resources.json"
     product_asset_root: str = "data/reference/eufy_service/full_catalog"
     understanding_rules_path: str = "config/understanding_rules.json"
     competition_sop_manifest_path: str = "config/competition_sops.json"
@@ -97,9 +99,7 @@ class Settings(BaseSettings):
     video_understanding_mode: Literal["frames", "direct", "hybrid"] = "frames"
     video_audio_asr_enabled: bool = False
     image_generation_enabled: bool = False
-    image_generation_api_url: str = (
-        "https://ai-router-cn-pub.anker-in.com/v1/images/generations"
-    )
+    image_generation_api_url: str = "https://ai-router-cn-pub.anker-in.com/v1/images/generations"
     image_generation_api_key: str = ""
     image_generation_model: str = "hackathon/v_model/doubao-seedream-5-0-pro"
     image_generation_timeout: float = Field(default=120, gt=0, le=300)

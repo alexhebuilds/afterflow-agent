@@ -11,12 +11,21 @@ from PIL import Image
 from sqlalchemy import func, select
 from test_api import act, create, identify, post, source
 
-from app.agent.domain import delivery_status, facts, sha, warranty_status
+from app.agent.domain import (
+    delivery_status,
+    evaluate_warranty,
+    facts,
+    put_fact,
+    sha,
+    warranty_status,
+)
 from app.config import get_settings
 from app.db import (
     CaseOperation,
     CaseProposal,
+    CustomerPreference,
     Delegation,
+    RuleRun,
     RunAttempt,
     SandboxOrder,
     SandboxOrderLine,
@@ -66,7 +75,7 @@ def upload_image(client, service):
     return response.json()
 
 
-def order_fixture(delivery="in transit"):
+def order_fixture(delivery="in transit", warranty_end="2027-01-01"):
     with SessionLocal.begin() as db:
         db.add(
             SandboxOrder(
@@ -83,15 +92,20 @@ def order_fixture(delivery="in transit"):
                 source_row=2,
                 sku="T2080",
                 purchase_date="2026-01-01",
-                warranty_end_date="2027-01-01",
+                warranty_end_date=warranty_end,
                 tracking_number="fixture-package",
                 tracking_status=delivery,
             )
         )
 
 
-def authorized_service(client, content="T2080 包裹物流需要补发", delivery="in transit"):
-    order_fixture(delivery)
+def authorized_service(
+    client,
+    content="T2080 包裹物流需要补发",
+    delivery="in transit",
+    warranty_end="2027-01-01",
+):
+    order_fixture(delivery, warranty_end)
     identify(client)
     service = process(client, create(client, content))
     service = upload_image(client, service)
@@ -533,6 +547,53 @@ def test_warranty_boundary_unknown_and_expired():
     assert warranty_status(line, date(2026, 10, 11)) == "valid"
     assert warranty_status(line, date(2026, 10, 12)) == "expired"
     assert warranty_status({**line, "purchase_date": None}) == "unknown"
+    decision = evaluate_warranty(line, date(2026, 10, 12), evidence_refs=["order-1"])
+    assert decision.status == "expired"
+    assert decision.reason_codes == ["WARRANTY_EXPIRED"]
+    assert decision.evidence_refs == ["order-1"]
+
+
+def test_policy_warranty_result_is_structured_and_reused(client):
+    service, _staff, _proof_id = authorized_service(client, "T2080 保修核验")
+    assert "仍在保修期内" in service["next_action"]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        task = db.scalar(
+            select(Task).where(Task.session_id == stored.id, Task.kind == "policy")
+        )
+        assert task.state["rule"]["warranty"]["status"] == "valid"
+        assert task.state["rule"]["warranty"]["reason_codes"] == ["WARRANTY_VALID"]
+        # One rule run before order access and one after verified lookup. The response
+        # renderer must reuse the second result instead of recording it again.
+        assert (
+            db.scalar(select(func.count()).select_from(RuleRun).where(RuleRun.task_id == task.id))
+            == 2
+        )
+
+
+def test_repair_request_preserves_warranty_and_routes_to_staff(client):
+    service, _staff, _proof_id = authorized_service(client, "T2080 申请寄修")
+    assert service["handoff"] is True
+    assert "寄修" in service["next_action"]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        task = db.scalar(
+            select(Task).where(Task.session_id == stored.id, Task.kind == "after_sales")
+        )
+        assert task.state["action"] == "repair"
+        assert task.state["rule"]["warranty"]["status"] == "valid"
+        assert task.state["rule"]["reason_codes"] == ["REPAIR_POLICY_REVIEW_REQUIRED"]
+
+
+def test_expired_policy_result_explains_the_safe_next_step(client):
+    service, _staff, _proof_id = authorized_service(
+        client,
+        "T2080 保修核验",
+        warranty_end="2026-01-02",
+    )
+    assert "超过保修截止日期" in service["next_action"]
+    assert "工作人员评估可用方案" in service["next_action"]
+    assert service["handoff"] is False
 
 
 def publish_fixture_sop(staff):
@@ -910,3 +971,110 @@ def test_channel_purchase_keeps_unknown_warranty_and_dealer_separate(client):
     service = process(client, service)
     assert "无法核实" in service["next_action"]
     assert not any(t["status"] == "completed" for t in service["tasks"])
+
+
+def test_dealer_card_prefills_service_evidence_and_only_remembers_allowed_preferences(client):
+    identity = identify(client)
+    preference = client.put(
+        "/api/preferences",
+        json={"key": "region", "value": {"country": "US"}, "consent": True},
+    )
+    assert preference.status_code == 200, preference.text
+    service = process(client, create(client, "T2080 我要申请换货"))
+    service = process(client, material(client, service, "order_ref", "missing-order"))
+    service = upload_image(client, service)
+    proof_id = service["attachments"][0]["id"]
+    with SessionLocal.begin() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        put_fact(
+            db,
+            stored,
+            "seller",
+            "Fixture Dealer",
+            "fixture:invoice",
+            kind="model_inference",
+            status="inferred",
+        )
+        put_fact(
+            db,
+            stored,
+            "purchase_date",
+            "2026-01-01",
+            "fixture:invoice",
+            kind="model_inference",
+            status="inferred",
+        )
+
+    staff = TestClient(app)
+    identify(staff, "seller")
+    service = act(staff, service, "takeover").json()
+    granted = post(
+        staff,
+        f"/api/services/{service['service_ref']}/order-grants",
+        {
+            "expected_version": service["version"],
+            "order_ref": "missing-order",
+            "proof_id": proof_id,
+            "verification_note": "已核对测试购买凭证与当前买家主体一致",
+        },
+    )
+    assert granted.status_code == 200, granted.text
+    service = granted.json()
+    resumed = post(
+        staff,
+        f"/api/services/{service['service_ref']}/resume-ai",
+        {
+            "expected_version": service["version"],
+            "run_id": service["run"]["run_id"],
+            "expected_run_version": service["run"]["run_version"],
+        },
+    )
+    assert resumed.status_code == 200, resumed.text
+    service = process(client, resumed.json())
+
+    card = service["action_card"]
+    assert card["kind"] == "dealer"
+    fields = {item["name"]: item for item in card["fields"]}
+    assert fields["product"]["value"] == "T2080"
+    assert fields["product"]["status"] == "confirmed"
+    assert fields["order_ref"]["value"] == "missing-order"
+    assert fields["country"]["value"] == "US"
+    assert fields["country"]["status"] == "suggested"
+    assert fields["country"]["source"] == "saved_preference"
+    assert fields["seller"]["value"] == "Fixture Dealer"
+    assert fields["seller"]["status"] == "suggested"
+    assert fields["purchase_date"]["value"] == "2026-01-01"
+    assert fields["purchase_date"]["status"] == "suggested"
+    assert fields["purchase_proof"]["value"] == proof_id
+    assert fields["purchase_proof"]["status"] == "confirmed"
+
+    confirmed = post(
+        client,
+        f"/api/services/{service['service_ref']}/dealer-intake",
+        {
+            "expected_version": service["version"],
+            "card_id": card["id"],
+            "country": "US",
+            "seller_name": "Fixture Dealer",
+            "purchase_date": "2026-01-01",
+            "proof_id": proof_id,
+            "remember_region": True,
+            "remember_product": True,
+        },
+    )
+    assert confirmed.status_code == 200, confirmed.text
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        stored_facts = facts(db, stored)
+        for field in ("country", "seller", "purchase_date", "purchase_proof"):
+            assert stored_facts[field].status == "confirmed"
+        preferences = {
+            item.key: item.value
+            for item in db.scalars(
+                select(CustomerPreference).where(CustomerPreference.owner == identity["user_id"])
+            )
+        }
+        assert preferences == {
+            "region": {"country": "US"},
+            "recent_product": {"product_number": "T2080"},
+        }

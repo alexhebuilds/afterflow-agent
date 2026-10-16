@@ -2728,6 +2728,88 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/dealer-intake:
+    post:
+      summary: Dealer Intake
+      description: Confirm a dealer card into current-service evidence, with optional
+        narrow preferences.
+      operationId: dealer_intake_api_v1_services__ref__dealer_intake_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DealerIntakeInput'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/step-feedback:
     post:
       summary: Feedback
@@ -4683,15 +4765,45 @@ components:
           type: string
           enum:
           - field
+          - dealer
           - step
           - proposal
           - satisfaction
           title: Kind
+        title:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Title
         field:
           anyOf:
           - type: string
           - type: 'null'
           title: Field
+        question:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Question
+        fields:
+          items:
+            $ref: '#/components/schemas/DealerCardField'
+          type: array
+          title: Fields
+        missing_fields:
+          items:
+            type: string
+          type: array
+          title: Missing Fields
+        can_remember:
+          type: boolean
+          title: Can Remember
+          default: false
+        memory_notice:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Memory Notice
         options:
           items:
             $ref: '#/components/schemas/ActionOption'
@@ -4826,6 +4938,11 @@ components:
           type: string
           title: Extra Text
           default: ''
+        product_category:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Product Category
         upload_tokens:
           anyOf:
           - items:
@@ -5152,6 +5269,116 @@ components:
       - email
       - password
       title: Credentials
+    DealerCardField:
+      properties:
+        name:
+          type: string
+          enum:
+          - product
+          - order_ref
+          - country
+          - seller
+          - purchase_date
+          - purchase_proof
+          title: Name
+        label:
+          type: string
+          title: Label
+        input_type:
+          type: string
+          enum:
+          - readonly
+          - country
+          - text
+          - date
+          - attachment
+          title: Input Type
+        value:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Value
+        status:
+          type: string
+          enum:
+          - confirmed
+          - suggested
+          - missing
+          title: Status
+        source:
+          type: string
+          enum:
+          - current_service
+          - extracted
+          - saved_preference
+          - missing
+          title: Source
+        required:
+          type: boolean
+          title: Required
+          default: false
+        editable:
+          type: boolean
+          title: Editable
+          default: true
+      type: object
+      required:
+      - name
+      - label
+      - input_type
+      - status
+      - source
+      title: DealerCardField
+    DealerIntakeInput:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        card_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Card Id
+        country:
+          type: string
+          maxLength: 20
+          minLength: 2
+          title: Country
+        seller_name:
+          type: string
+          maxLength: 200
+          minLength: 1
+          title: Seller Name
+        purchase_date:
+          type: string
+          maxLength: 10
+          minLength: 10
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          title: Purchase Date
+        proof_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Proof Id
+        remember_region:
+          type: boolean
+          title: Remember Region
+          default: false
+        remember_product:
+          type: boolean
+          title: Remember Product
+          default: false
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - card_id
+      - country
+      - seller_name
+      - purchase_date
+      - proof_id
+      title: DealerIntakeInput
     EventView:
       properties:
         id:
@@ -5333,15 +5560,21 @@ components:
           type: string
           enum:
           - product
+          - product_category
           - order_ref
           - line_id
           - received
           - country
           - seller
+          - purchase_date
           - sn
           - address
           - purchase_proof
           - fault_evidence
+          - symptom
+          - error_code
+          - part
+          - other
           title: Field
         value:
           type: string
@@ -5759,6 +5992,7 @@ components:
           propertyNames:
             enum:
             - none
+            - repair
             - replenishment
             - replacement
             - refund

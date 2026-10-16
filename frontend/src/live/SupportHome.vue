@@ -74,11 +74,8 @@ function markImageUnavailable(product?: ProductSummary) {
 }
 
 function featuredTagline(product: ProductSummary) {
-  if (product.product_name.includes('S1 Pro')) return '新一代地面清洁体验'
-  if (product.product_name.includes('X10 Pro Omni')) return '一体式免手清洁'
-  if (product.product_name.includes('Omni C20')) return '紧凑机身，强劲清洁'
-  if (product.product_name.includes('E20')) return '一机多用，灵活清洁'
-  return '为日常清洁提供可靠支持'
+  if (product.description) return product.description.length > 40 ? `${product.description.slice(0, 40)}…` : product.description
+  return product.second_category || product.first_category || '查看官方支持资料'
 }
 
 onMounted(async () => {

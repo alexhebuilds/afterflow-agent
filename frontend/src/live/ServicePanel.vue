@@ -52,11 +52,50 @@ const failedProductImages = ref<string[]>([])
 const orderRef = ref('')
 const proofId = ref('')
 const reviewNote = ref('')
-const purchase = ref({ product: 'T2080', country: '', seller_name: '', purchase_date: '',
+const purchase = ref({ product: '', country: '', seller_name: '', purchase_date: '',
   warranty_end_date: '', policy_source_id: '' })
+const dealerCardId = ref('')
+const dealerForm = ref({
+  country: '',
+  seller_name: '',
+  purchase_date: '',
+  proof_id: '',
+  remember_region: false,
+  remember_product: false,
+})
 const correctionField = ref('product')
 const correctionValue = ref('')
 const ended = computed(() => service.value?.status === 'closed')
+const serviceProduct = ref<ProductSummary | null>(null)
+const serviceProductRequests = new Map<string, Promise<ProductSummary | null>>()
+// service.product 形如「eufy S1 Pro 扫地机器人 · T2080」，取最后一个 · 之后的 PN
+function pnFromProductTitle(title: string) {
+  const trimmed = title.trim()
+  const idx = trimmed.lastIndexOf('·')
+  return (idx >= 0 ? trimmed.slice(idx + 1) : trimmed).trim()
+}
+function requestServiceProduct(title: string) {
+  const key = pnFromProductTitle(title).toUpperCase()
+  if (!key) return Promise.resolve(null)
+  const existing = serviceProductRequests.get(key)
+  if (existing) return existing
+  const request = api<ProductSummary>(`/products/${encodeURIComponent(key)}`)
+    .then(product => {
+      // 仅当返回产品与当前服务的 PN 一致时才更新，避免切换服务后旧请求覆盖
+      const currentPn = pnFromProductTitle(service.value?.product ?? '').toUpperCase()
+      if (product.model_number?.toUpperCase() === currentPn) serviceProduct.value = product
+      return product
+    })
+    .catch(() => {
+      serviceProductRequests.delete(key)
+      return null
+    })
+  serviceProductRequests.set(key, request)
+  return request
+}
+const serviceProductImage = computed(() =>
+  serviceProduct.value?.image_url && !failedProductImages.value.includes(serviceProduct.value.product_id)
+    ? serviceProduct.value.image_url : null)
 const awaitingFirstAnalysis = computed(() =>
   !props.staff
   && !service.value?.run
@@ -70,7 +109,6 @@ const buyerMilestones = computed(() => {
     { label: '服务已结束', state: closed ? 'done' : 'pending' },
   ]
 })
-const isS1Product = computed(() => /T2080|S1 Pro/i.test(service.value?.product ?? ''))
 const messageDraftKey = computed(() => `traceweave:service-draft:${props.serviceRef}`)
 const visibleMessages = computed(() => {
   const messages = service.value?.messages ?? []
@@ -196,6 +234,38 @@ async function hydrateProductChoices(value: ServiceDetail, current: number) {
   productChoices.value = { ...productChoices.value, ...Object.fromEntries(entries) }
 }
 
+function dealerCardField(name: string) {
+  return service.value?.action_card?.fields?.find(item => item.name === name)
+}
+
+function dealerFieldValue(name: string) {
+  return dealerCardField(name)?.value || ''
+}
+
+function dealerFieldStatus(name: string) {
+  const field = dealerCardField(name)
+  if (!field) return ''
+  if (field.status === 'confirmed') return '本服务已确认'
+  if (field.source === 'saved_preference') return '来自已授权偏好，请核对'
+  if (field.status === 'suggested') return '从本轮材料或描述提取，请核对'
+  return '待补充'
+}
+
+function hydrateDealerCard(value: ServiceDetail) {
+  const card = value.action_card
+  if (card?.kind !== 'dealer' || dealerCardId.value === card.id) return
+  const fieldValue = (name: string) => card.fields?.find(item => item.name === name)?.value || ''
+  dealerCardId.value = card.id
+  dealerForm.value = {
+    country: fieldValue('country'),
+    seller_name: fieldValue('seller'),
+    purchase_date: fieldValue('purchase_date'),
+    proof_id: fieldValue('purchase_proof'),
+    remember_region: false,
+    remember_product: false,
+  }
+}
+
 function speakNewReply(
   message: ServiceDetail['messages'][number],
   current: number,
@@ -228,7 +298,16 @@ function acceptService(value: ServiceDetail, current: number) {
   value.messages.forEach(message => knownMessageIds.add(message.id))
   messageBaselineReady = true
   service.value = value
+  if (value.product) {
+    void requestServiceProduct(value.product).then(product => {
+      // 核验表单预填真实 PN；产品未识别（如「待识别产品」）时留空由工作人员填写
+      if (product?.model_number && !purchase.value.product) {
+        purchase.value.product = product.model_number
+      }
+    })
+  }
   void hydrateProductChoices(value, current)
+  hydrateDealerCard(value)
   const latestReply = newReplies.at(-1)
   if (latestReply) speakNewReply(latestReply, current)
 }
@@ -273,6 +352,9 @@ watch(() => props.serviceRef, async () => {
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
   productChoices.value = {}; failedProductImages.value = []
+  serviceProduct.value = null
+  purchase.value = { ...purchase.value, product: '' }
+  dealerCardId.value = ''
   firstTurnFailed.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
@@ -498,6 +580,15 @@ async function submitMaterial(value = materialValue.value) {
   if (await run('materials', { expected_version: service.value!.version, field, value,
     redacted: field === 'address' })) materialValue.value = ''
 }
+async function submitDealerIntake() {
+  const card = service.value?.action_card
+  if (!card || card.kind !== 'dealer') return
+  await run('dealer-intake', {
+    expected_version: service.value!.version,
+    card_id: card.id,
+    ...dealerForm.value,
+  })
+}
 async function feedback(result: string) {
   const card = service.value!.action_card!
   await run('step-feedback', { expected_version: service.value!.version,
@@ -708,7 +799,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
     <div class="service-main">
       <div class="detail-heading">
         <RouterLink v-if="!staff" to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
-        <img v-if="!staff && isS1Product" class="detail-product-image" src="/pixso/product-s1-scene.png" alt="">
+        <img v-if="!staff && serviceProductImage" class="detail-product-image" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)">
         <div class="detail-title"><div class="eyebrow">{{ service.product }} / 服务记录</div><h1>{{ service.title }}</h1><p class="quiet">{{ date(service.created_at) }} 发起 · {{ date(service.updated_at) }} 更新</p></div>
         <div class="detail-heading-actions"><span class="badge" :class="service.status">{{ label(service.status) }}</span><details v-if="!staff" class="service-actions"><summary class="icon-button" aria-label="更多服务操作"><MoreVertical :size="17" /></summary><div><button type="button" @click="refresh">刷新服务</button><button type="button" @click="tab = 'materials'">查看材料</button><button type="button" @click="tab = 'progress'">查看处理进度</button><RouterLink :to="{ path: '/support/search', query: { q: service.product } }" @click="portal.rememberService(serviceRef)"><BookOpen :size="14" />查找相关资料</RouterLink></div></details></div>
       </div>
@@ -789,8 +880,22 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
               </button>
             </div>
           </template>
+          <template v-else-if="service.action_card.field === 'product_category' && service.action_card.options?.length">
+            <h3>先确认产品大类</h3>
+            <p>选择设备所属大类后，系统只会在该范围内调用视觉模型识别具体产品。</p>
+            <div class="button-row" role="group" aria-label="产品大类">
+              <button
+                v-for="option in service.action_card.options"
+                :key="option.value"
+                type="button"
+                class="button small"
+                :disabled="busy"
+                @click="submitMaterial(String(option.value))"
+              >{{ option.label }}</button>
+            </div>
+          </template>
           <template v-else>
-          <h3>补充当前所需信息</h3>
+          <h3>{{ service.action_card.question || '补充当前所需信息' }}</h3>
           <div v-if="service.action_card.options?.length" class="button-row">
             <button v-for="option in service.action_card.options" :key="option.value" class="button small" :disabled="busy" @click="submitMaterial(String(option.value))">{{ option.label }}</button>
           </div>
@@ -805,6 +910,42 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             <button class="button primary small" :disabled="busy">确认并继续</button>
           </form>
           </template>
+        </template>
+        <template v-else-if="service.action_card.kind === 'dealer'">
+          <h3>{{ service.action_card.title || '核对购买渠道信息' }}</h3>
+          <p>{{ service.action_card.summary }}</p>
+          <dl class="dealer-prefill-summary">
+            <div><dt>产品</dt><dd>{{ dealerFieldValue('product') || '待确认' }}<small>{{ dealerFieldStatus('product') }}</small></dd></div>
+            <div><dt>订单</dt><dd>{{ dealerFieldValue('order_ref') || '官方系统未找到' }}<small>{{ dealerFieldStatus('order_ref') }}</small></dd></div>
+          </dl>
+          <form class="dealer-intake-form" @submit.prevent="submitDealerIntake">
+            <label>购买国家或地区
+              <input v-model.trim="dealerForm.country" required minlength="2" maxlength="20" placeholder="例如 US">
+              <small>{{ dealerFieldStatus('country') }}</small>
+            </label>
+            <label>购买商家
+              <input v-model.trim="dealerForm.seller_name" required maxlength="200" placeholder="填写发票或订单上的商家名称">
+              <small>{{ dealerFieldStatus('seller') }}</small>
+            </label>
+            <label>购买日期
+              <input v-model="dealerForm.purchase_date" type="date" required>
+              <small>{{ dealerFieldStatus('purchase_date') }}</small>
+            </label>
+            <label>购买凭证
+              <select v-model="dealerForm.proof_id" required>
+                <option value="" disabled>选择本服务已上传的材料</option>
+                <option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option>
+              </select>
+              <small>{{ dealerFieldStatus('purchase_proof') }}</small>
+            </label>
+            <fieldset v-if="service.action_card.can_remember" class="dealer-memory-options">
+              <legend>可选的跨服务偏好</legend>
+              <label><input v-model="dealerForm.remember_region" type="checkbox"> 记住购买地区</label>
+              <label><input v-model="dealerForm.remember_product" type="checkbox"> 记住最近产品</label>
+            </fieldset>
+            <p class="form-hint dealer-memory-notice">{{ service.action_card.memory_notice }}</p>
+            <button class="button primary small" :disabled="busy">确认信息并继续核验</button>
+          </form>
         </template>
         <template v-else-if="service.action_card.kind === 'step'">
           <h3>当前排障步骤</h3><p>{{ service.action_card.instruction }}</p>
@@ -850,7 +991,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       <details v-if="!staff && !ended" class="task-card">
         <summary>更正已提供的信息</summary>
         <form class="stack" @submit.prevent="correctMaterial">
-          <label>需要更正的信息<select v-model="correctionField"><option value="product">产品型号</option><option value="order_ref">订单编号</option><option value="sn">序列号 SN</option><option value="country">购买国家</option><option value="seller">购买商家</option><option value="address">脱敏收货地址</option></select></label>
+          <label>需要更正的信息<select v-model="correctionField"><option value="product">产品型号</option><option value="order_ref">订单编号</option><option value="sn">序列号 SN</option><option value="country">购买国家</option><option value="seller">购买商家</option><option value="purchase_date">购买日期</option><option value="address">脱敏收货地址</option></select></label>
           <label>更正后的内容<input v-model="correctionValue" required maxlength="400" :placeholder="correctionField === 'product' ? '例如 T2080' : correctionField === 'address' ? '上海市 ***' : '填写确认后的信息'"></label>
           <p class="form-hint">更正后会重新核验办理条件。</p><button class="button small" :disabled="busy">保存更正</button>
         </form>
@@ -948,7 +1089,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
     <aside v-if="!staff" class="buyer-context-panel" aria-label="服务上下文">
       <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" :suspend-media="suspendDigitalHumanMedia" />
       <div class="context-heading"><div><div class="eyebrow">SERVICE CONTEXT</div><h2>服务上下文</h2></div><span class="badge" :class="service.status">{{ label(service.status) }}</span></div>
-      <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
+      <div class="context-product-card"><img v-if="serviceProductImage" :src="serviceProductImage" :alt="serviceProduct?.product_name ? `${serviceProduct.product_name} 产品图` : ''" @error="serviceProduct && markProductChoiceImageUnavailable(serviceProduct.product_id)"><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
       <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
       <section><h2>处理事项</h2><div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div><article v-for="task in service.tasks" :key="task.id" class="context-task"><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span><p>{{ task.resolution || task.detail }}</p></article><article v-for="item in service.cases" :key="item.id" class="context-task"><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span><p>{{ item.summary }}</p></article></section>
       <section v-if="standards" class="service-standards">

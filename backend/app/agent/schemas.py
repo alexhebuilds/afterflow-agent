@@ -94,7 +94,7 @@ class EmotionState(Strict):
 
 class IntentCandidate(Strict):
     intent: Intent
-    action: Literal["none", "replenishment", "replacement", "refund"] = "none"
+    action: Literal["none", "repair", "replenishment", "replacement", "refund"] = "none"
     request_item_id: str | None = Field(default=None, max_length=64)
     route_key: str | None = Field(default=None, max_length=80)
     confidence_bps: ConfidenceBps = 5000
@@ -107,6 +107,18 @@ class IntentCandidate(Strict):
     depends_on_request_item_ids: list[str] = Field(default_factory=list, max_length=12)
     mutex_group: str | None = Field(default=None, max_length=80)
     missing_fields: list[str] = Field(default_factory=list, max_length=12)
+
+
+class ProductCategoryCandidate(Strict):
+    category: str = Field(min_length=1, max_length=120)
+    confidence_bps: ConfidenceBps
+    visual_cues: list[str] = Field(default_factory=list, max_length=8)
+
+
+class ProductCategoryClassification(Strict):
+    """Vision-only broad category ranking; never confirms a concrete product."""
+
+    candidates: list[ProductCategoryCandidate] = Field(default_factory=list, max_length=3)
 
 
 class ProductCandidate(Strict):
@@ -266,6 +278,11 @@ class Understanding(Strict):
     order_ref: str | None = Field(default=None, max_length=64)
     country: str | None = Field(default=None, max_length=20)
     seller: str | None = Field(default=None, max_length=200)
+    purchase_date: str | None = Field(
+        default=None,
+        max_length=10,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
     sn: str | None = Field(default=None, max_length=100)
     safety: bool = False
     human_requested: bool = False
@@ -284,6 +301,7 @@ class NormalizedFact(Strict):
         "order_ref",
         "country",
         "seller",
+        "purchase_date",
         "sn",
         "visual_observation",
     ]
@@ -350,7 +368,7 @@ class KnowledgeInput(Strict):
 
 class RuleInput(Strict):
     agent_role: Literal["rule"] = "rule"
-    action: Literal["none", "replenishment", "replacement", "refund"]
+    action: Literal["none", "repair", "replenishment", "replacement", "refund"]
     task_id: str
 
 
@@ -450,15 +468,26 @@ class KnowledgeResult(Strict):
         return self
 
 
+class WarrantyDecision(Strict):
+    status: Literal["valid", "expired", "unknown"]
+    reason_codes: list[str]
+    evaluated_on: str
+    purchase_date: str | None = None
+    warranty_end_date: str | None = None
+    policy_source_id: str | None = None
+    evidence_refs: list[str] = Field(default_factory=list)
+
+
 class RuleDecision(Strict):
     agent_role: Literal["rule"] = "rule"
     status: Literal["eligible", "blocked", "needs_input", "manual_review"]
-    action: Literal["none", "replenishment", "replacement", "refund"]
+    action: Literal["none", "repair", "replenishment", "replacement", "refund"]
     reason_codes: list[str]
     missing_fields: list[str] = Field(default_factory=list)
     evidence_refs: list[str] = Field(default_factory=list)
     policy_version: str = "competition-after-sales.v1"
     rule_package_id: str | None = None
+    warranty: WarrantyDecision | None = None
 
 
 class GateResult(Strict):
@@ -504,6 +533,32 @@ class KnowledgeSelection(Strict):
     sop_id: str | None = None
 
 
+class ClarificationOption(Strict):
+    value: str = Field(min_length=1, max_length=120)
+    label: str = Field(min_length=1, max_length=200)
+
+
+class ClarificationRequest(Strict):
+    """Model-driven minimal clarification (clarify.v1): one question per turn.
+
+    field is intentionally limited to free-text completion fields only.
+    Product/order/dealer fields stay on the deterministic question() paths.
+    """
+
+    schema_version: Literal["clarify.v1"] = "clarify.v1"
+    needs_clarification: bool = False
+    field: Literal["symptom", "error_code", "part", "other"] | None = None
+    question: str | None = Field(default=None, min_length=2, max_length=300)
+    options: list[ClarificationOption] = Field(default_factory=list, max_length=8)
+    reason: str | None = Field(default=None, max_length=200)
+
+
+class QAAcceptance(Strict):
+    matches: bool
+    confidence_bps: ConfidenceBps
+    answer: str = Field(min_length=1, max_length=4000)
+
+
 class ResponseState(Strict):
     content: str = Field(min_length=1, max_length=16000)
     response_type: Literal[
@@ -544,15 +599,21 @@ class MaterialInput(Strict):
     expected_version: int = Field(ge=1)
     field: Literal[
         "product",
+        "product_category",
         "order_ref",
         "line_id",
         "received",
         "country",
         "seller",
+        "purchase_date",
         "sn",
         "address",
         "purchase_proof",
         "fault_evidence",
+        "symptom",
+        "error_code",
+        "part",
+        "other",
     ]
     value: str = Field(min_length=1, max_length=400)
     # Address input is a redacted summary/reference, never a raw shipping address.
@@ -571,6 +632,21 @@ class GrantInput(Strict):
     order_ref: str = Field(min_length=1, max_length=64)
     proof_id: str
     verification_note: str = Field(min_length=5, max_length=1000)
+
+
+class DealerIntakeInput(Strict):
+    expected_version: int = Field(ge=1)
+    card_id: str = Field(min_length=1, max_length=36)
+    country: str = Field(min_length=2, max_length=20)
+    seller_name: str = Field(min_length=1, max_length=200)
+    purchase_date: str = Field(
+        min_length=10,
+        max_length=10,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
+    proof_id: str = Field(min_length=1, max_length=36)
+    remember_region: bool = False
+    remember_product: bool = False
 
 
 class CaseConfirmation(Strict):
@@ -672,7 +748,7 @@ class RulePackageCreate(Strict):
     effective_from: datetime = Field(default_factory=lambda: datetime.now(UTC))
     effective_to: datetime | None = None
     rules: dict[
-        Literal["none", "replenishment", "replacement", "refund"],
+        Literal["none", "repair", "replenishment", "replacement", "refund"],
         RuleActionConfig,
     ] = Field(min_length=1)
 
