@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Copy, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, Package, Play, Quote, RefreshCw, Send, ShieldCheck, ThumbsDown, ThumbsUp, Video, Volume2, VolumeX, X } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, Clock, Copy, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, Package, Play, Quote, RefreshCw, Send, ShieldCheck, ThumbsDown, ThumbsUp, Video, Volume2, VolumeX, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { prepareImage } from './image-upload'
@@ -1556,7 +1556,19 @@ async function propose() {
             </form>
             <button class="text-link" :disabled="busy" @click="runControl('revoke-order-access')">撤回订单查询授权</button>
           </details>
-          <section class="context-timeline"><div class="section-heading"><h2>查看进度</h2><span>{{ progressTimeline.length }} 个节点</span></div><ol><li v-for="item in progressTimeline" :key="item.id" :class="item.state"><i aria-hidden="true" /><div><span>{{ item.stateLabel }}</span><time v-if="item.createdAt">{{ date(item.createdAt) }}</time><p>{{ item.detail }}</p></div></li></ol></section>
+          <section class="context-timeline">
+            <div class="section-heading"><h2>查看进度</h2><span>{{ progressTimeline.length }} 个节点</span></div>
+            <ol>
+              <li v-for="item in progressTimeline" :key="item.id" :class="item.state" :aria-current="item.state === 'active' ? 'step' : undefined">
+                <span class="timeline-marker" aria-hidden="true">
+                  <Check v-if="item.state === 'done'" :size="14" :stroke-width="2.5" />
+                  <LoaderCircle v-else-if="item.state === 'active'" class="spin" :size="15" :stroke-width="2.5" />
+                  <Clock v-else :size="14" :stroke-width="2" />
+                </span>
+                <div class="timeline-copy"><div class="timeline-meta"><strong>{{ item.stateLabel }}</strong><time v-if="item.createdAt">{{ date(item.createdAt) }}</time></div><p>{{ item.detail }}</p></div>
+              </li>
+            </ol>
+          </section>
           <section v-if="standards" class="service-standards">
             <details>
               <summary><ShieldCheck :size="16" />服务标准与红线</summary>
