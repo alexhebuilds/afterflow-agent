@@ -5624,3 +5624,26 @@ select { border-radius: 4px; }
     gap: 4px !important;
   }
 }
+
+/* Keep native single-select arrows consistently inset across the application. */
+select:not([multiple]) {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23677880' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 12px 8px;
+}
+
+/* This control already renders a separate ChevronDown icon. */
+.service-sort select {
+  padding-right: 36px;
+  background-image: none;
+}
+
+/* Preserve the compact underline control while reserving arrow clearance. */
+.compact-completion-card .completion-inline-form select {
+  padding-right: 28px;
+  background-position: right 8px center;
+}
