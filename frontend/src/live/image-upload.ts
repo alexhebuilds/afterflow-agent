@@ -1,9 +1,10 @@
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 export const MAX_UPLOAD_MB = MAX_UPLOAD_BYTES / (1024 * 1024)
 
-// 长边上限：兼顾排障取证所需清晰度与模型/接口可接受的体积
-const MAX_EDGE = 2560
-const QUALITY_STEPS = [0.86, 0.7, 0.55]
+// 识别端最终使用 800px 输入；浏览器先压到 1600px，兼顾后续人工查看和上传速度。
+const MAX_EDGE = 1600
+const TARGET_UPLOAD_BYTES = 4 * 1024 * 1024
+const QUALITY_STEPS = [0.82, 0.68, 0.52]
 
 function rename(file: File, blob: Blob) {
   const extension = blob.type.replace('image/', '') || 'webp'
@@ -23,11 +24,11 @@ async function encode(canvas: HTMLCanvasElement, quality: number) {
 }
 
 /**
- * 超过上传上限的图片在前端等比缩小并转码为 WebP，用户无需手动压缩。
+ * 尺寸或体积偏大的图片在前端等比缩小并转码为 WebP，用户无需手动压缩。
  * 无法解码（如 HEIC）或压缩后仍超限时原样返回，由后续校验给出提示。
  */
 export async function prepareImage(file: File): Promise<File> {
-  if (!file.type.startsWith('image/') || file.size <= MAX_UPLOAD_BYTES) return file
+  if (!file.type.startsWith('image/')) return file
   let bitmap: ImageBitmap
   try {
     bitmap = await createImageBitmap(file)
@@ -35,6 +36,9 @@ export async function prepareImage(file: File): Promise<File> {
     return file
   }
   try {
+    if (Math.max(bitmap.width, bitmap.height) <= MAX_EDGE && file.size <= TARGET_UPLOAD_BYTES) {
+      return file
+    }
     const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height))
     const canvas = document.createElement('canvas')
     canvas.width = Math.max(1, Math.round(bitmap.width * scale))
@@ -44,7 +48,7 @@ export async function prepareImage(file: File): Promise<File> {
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
     for (const quality of QUALITY_STEPS) {
       const blob = await encode(canvas, quality)
-      if (blob && blob.size <= MAX_UPLOAD_BYTES) return rename(file, blob)
+      if (blob && blob.size <= TARGET_UPLOAD_BYTES) return rename(file, blob)
     }
     return file
   } finally {

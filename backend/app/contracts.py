@@ -52,6 +52,10 @@ class StartAnalysis(Input):
         return value
 
 
+class StagedAttachment(Input):
+    token: str = Field(min_length=40, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+
+
 class SpeechRenderView(BaseModel):
     media_id: str = Field(pattern=r"^[0-9a-f]{64}$")
     url: str

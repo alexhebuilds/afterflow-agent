@@ -385,7 +385,9 @@ test('new service uploads evidence before starting first-turn analysis', async (
   page.on('request', request => {
     if (request.method() !== 'POST') return
     const path = new URL(request.url()).pathname
-    if (/\/api\/v1\/services$/.test(path)) requestOrder.push('create')
+    if (/\/products\/identify$/.test(path)) requestOrder.push('identify')
+    else if (/\/api\/v1\/services$/.test(path)) requestOrder.push('create')
+    else if (/\/attachments\/staged$/.test(path)) requestOrder.push('promote')
     else if (/\/attachments$/.test(path)) requestOrder.push('upload')
     else if (/\/start-analysis$/.test(path)) {
       requestOrder.push('start')
@@ -402,10 +404,12 @@ test('new service uploads evidence before starting first-turn analysis', async (
       'base64',
     ),
   })
-  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  const start = page.getByRole('button', { name: '开始处理', exact: true })
+  await expect(start).toBeEnabled({ timeout: 20_000 })
+  await start.click()
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
   await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
-  expect(requestOrder.slice(0, 3)).toEqual(['create', 'upload', 'start'])
+  expect(requestOrder.slice(0, 4)).toEqual(['identify', 'create', 'promote', 'start'])
   expect(startPayload.message_id).toBeTruthy()
   expect(startPayload.attachment_refs).toHaveLength(1)
 })

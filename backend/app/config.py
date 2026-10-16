@@ -42,7 +42,7 @@ class Settings(BaseSettings):
     # interactive picker stays fast (qwen-max on this router always reasons and
     # burns the whole completion budget before emitting any content).
     llm_identify_model: str = "hackathon/v_model/nova-pro"
-    llm_identify_timeout: float = Field(default=30, gt=0, le=120)
+    llm_identify_timeout: float = Field(default=12, gt=0, le=120)
     tts_enabled: bool = False
     tts_api_url: str = (
         "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"

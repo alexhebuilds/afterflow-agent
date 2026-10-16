@@ -40,6 +40,7 @@ export interface ProductIdentification {
   candidates: IdentifyCandidate[]
   observed_text: string | null
   product_category: string | null
+  uploads: { token: string; name: string; mime: string; size: number }[]
 }
 export interface ServiceDetail extends ServiceSummary {
   messages: {

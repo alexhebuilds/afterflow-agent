@@ -292,6 +292,85 @@ def test_real_upload_content_validation_and_download_authorization(client):
     assert len(replay.json()["attachments"]) == 1
 
 
+def test_product_identification_upload_is_reused_as_owner_bound_attachment(
+    client, monkeypatch
+):
+    identify(client)
+    content = io.BytesIO()
+    Image.new("RGB", (8, 8), "white").save(content, format="PNG")
+    data = content.getvalue()
+
+    async def fake_identify(paths, extra_text=""):
+        assert [path.read_bytes() for path in paths] == [data]
+        return {
+            "status": "none",
+            "candidates": [],
+            "observed_text": None,
+            "product_category": None,
+        }
+
+    monkeypatch.setattr("app.api.live.identify_products", fake_identify)
+    response = client.post(
+        "/api/products/identify",
+        files={"files": ("evidence.png", data, "image/png")},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert response.status_code == 200, response.text
+    staged = response.json()["uploads"]
+    assert len(staged) == 1
+    assert staged[0]["name"] == "evidence.png"
+    assert "path" not in staged[0]
+
+    # A supplement-only retry reuses the staged bytes instead of uploading again.
+    retry = client.post(
+        "/api/products/identify",
+        data={"upload_tokens": staged[0]["token"], "extra_text": "T2080"},
+        headers={"Idempotency-Key": str(uuid4())},
+    )
+    assert retry.status_code == 200, retry.text
+    assert retry.json()["uploads"] == staged
+
+    outsider = TestClient(app)
+    identify(outsider)
+    outsider_service = post(
+        outsider,
+        "/api/services",
+        {"content": "外部账号服务", "defer_analysis": True},
+    ).json()
+    denied = post(
+        outsider,
+        f"/api/services/{outsider_service['service_ref']}/attachments/staged",
+        {"token": staged[0]["token"]},
+    )
+    assert denied.status_code == 404
+
+    service = post(
+        client,
+        "/api/services",
+        {"content": "图片中的设备损坏", "defer_analysis": True},
+    ).json()
+    promoted = post(
+        client,
+        f"/api/services/{service['service_ref']}/attachments/staged",
+        {"token": staged[0]["token"]},
+    )
+    assert promoted.status_code == 200, promoted.text
+    attachment = promoted.json()["attachments"][0]
+    assert client.get(attachment["url"]).content == data
+
+    second_service = post(
+        client,
+        "/api/services",
+        {"content": "另一项图片问题", "defer_analysis": True},
+    ).json()
+    consumed = post(
+        client,
+        f"/api/services/{second_service['service_ref']}/attachments/staged",
+        {"token": staged[0]["token"]},
+    )
+    assert consumed.status_code == 404
+
+
 def test_fault_video_upload_accepts_decodable_mp4_and_rejects_fake_files(client, tmp_path):
     identify(client)
     service = create(client)

@@ -2,7 +2,6 @@ import asyncio
 import hashlib
 import io
 import json
-import tempfile
 import unicodedata
 from collections import defaultdict, deque
 from datetime import timedelta
@@ -62,6 +61,7 @@ from app.contracts import (
     Proposal,
     Send,
     SpeechRenderView,
+    StagedAttachment,
     StartAnalysis,
     TranscriptionView,
 )
@@ -107,6 +107,13 @@ from app.service import (
     takeover,
 )
 from app.speech import SpeechError, cached_render, render_message
+from app.staged_uploads import (
+    StagedUpload,
+    StagedUploadUnavailable,
+    discard_staged_upload,
+    resolve_staged_upload,
+    stage_upload,
+)
 
 router = APIRouter()
 attempts: dict[str, deque] = defaultdict(deque)
@@ -754,6 +761,57 @@ async def upload(
     return detail_dto(db, service, auth)
 
 
+@router.post("/services/{ref}/attachments/staged")
+def attach_staged(
+    ref: str, body: StagedAttachment, request: Request, db: DB, auth: Auth
+):
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    owner_only(service, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    if service.status == "closed":
+        raise HTTPException(409, "服务已结束")
+    if (
+        db.scalar(
+            select(func.count()).select_from(Attachment).where(Attachment.session_id == service.id)
+        )
+        >= 12
+    ):
+        raise HTTPException(409, "每项服务最多保存 12 个附件")
+    try:
+        staged = resolve_staged_upload(body.token, auth.owner)
+    except StagedUploadUnavailable as exc:
+        raise HTTPException(404, "图片暂存已失效，请重新选择图片") from exc
+    item = Attachment(
+        session_id=service.id,
+        name=staged.name,
+        mime=staged.mime,
+        size=staged.size,
+        sha256=staged.sha256,
+    )
+    db.add(item)
+    db.flush()
+    folder = Path(get_settings().upload_dir)
+    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+    target = folder / item.id
+    try:
+        staged.path.replace(target)
+    except FileNotFoundError as exc:
+        raise HTTPException(409, "图片暂存已被使用，请重新选择图片") from exc
+    target.chmod(0o600)
+    event(db, service, auth.owner, "attachment", f"已上传材料：{item.name}")
+    record_command(db, key, fingerprint, service)
+    try:
+        db.commit()
+    except Exception:
+        if target.is_file() and not staged.path.exists():
+            target.replace(staged.path)
+        raise
+    discard_staged_upload(staged, include_data=False)
+    return detail_dto(db, service, auth)
+
+
 @router.get("/services/{ref}/attachments/{attachment_id}")
 def download(ref: str, attachment_id: str, db: DB, auth: Auth):
     service = get_service(db, ref, auth)
@@ -873,21 +931,36 @@ def resources(db: DB, q: str = Query(default="", max_length=500), kind: str = ""
 @router.post("/products/identify")
 async def identify_product(
     auth: Auth,
-    files: Annotated[list[UploadFile], File()],
+    files: Annotated[list[UploadFile] | None, File()] = None,
     extra_text: Annotated[str, Form()] = "",
+    upload_tokens: Annotated[list[str] | None, Form()] = None,
 ):
-    if not files:
+    files = files or []
+    upload_tokens = upload_tokens or []
+    if bool(files) == bool(upload_tokens):
         raise HTTPException(422, "请提供至少一张图片")
-    if len(files) > 4:
+    if max(len(files), len(upload_tokens)) > 4:
         raise HTTPException(422, "每次最多识别 4 张图片")
-    temp_paths: list[Path] = []
+    staged_uploads: list[StagedUpload] = []
+    created_uploads: list[StagedUpload] = []
+    succeeded = False
     try:
+        if upload_tokens:
+            try:
+                staged_uploads = [
+                    resolve_staged_upload(token, auth.owner) for token in upload_tokens
+                ]
+            except StagedUploadUnavailable as exc:
+                raise HTTPException(404, "图片暂存已失效，请重新选择图片") from exc
         for upload in files:
-            data = await upload.read(MAX_ATTACHMENT_BYTES + 1)
-            await upload.close()
+            try:
+                data = await upload.read(MAX_ATTACHMENT_BYTES + 1)
+            finally:
+                await upload.close()
             if not data or len(data) > MAX_ATTACHMENT_BYTES:
                 raise HTTPException(
-                    413, f"请选择不超过 {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB 的附件"
+                    413,
+                    f"请选择不超过 {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB 的附件",
                 )
             try:
                 with Image.open(io.BytesIO(data)) as img:
@@ -908,13 +981,22 @@ async def identify_product(
             suffix = Path(upload.filename or "").suffix.lower()
             if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
                 suffix = ""
-            with tempfile.NamedTemporaryFile(suffix=suffix, delete=False) as tmp:
-                tmp.write(data)
-                temp_paths.append(Path(tmp.name))
-        return await identify_products(temp_paths, extra_text)
+            staged = stage_upload(
+                auth.owner,
+                Path(upload.filename or f"图片{suffix}").name,
+                mime,
+                data,
+            )
+            staged_uploads.append(staged)
+            created_uploads.append(staged)
+        result = await identify_products([item.path for item in staged_uploads], extra_text)
+        result["uploads"] = [item.public_view() for item in staged_uploads]
+        succeeded = True
+        return result
     finally:
-        for path in temp_paths:
-            path.unlink(missing_ok=True)
+        if not succeeded:
+            for item in created_uploads:
+                discard_staged_upload(item)
 
 
 @router.get("/products")

@@ -24,7 +24,7 @@ import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
-import { api, usePortal } from './store'
+import { ApiError, api, usePortal } from './store'
 import { date, label, type ProductIdentification, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const portal = usePortal()
@@ -47,8 +47,11 @@ const pendingFiles = ref<File[]>([])
 const pendingPreviewUrls = ref<string[]>([])
 const identifyState = ref<'idle' | 'running' | 'done' | 'failed'>('idle')
 const identifyResult = ref<ProductIdentification | null>(null)
+const stagedUploads = ref<ProductIdentification['uploads']>([])
 const identifySupplement = ref('')
 const selectedProductId = ref('')
+const preparingFiles = ref(false)
+const submitStage = ref<'idle' | 'creating' | 'uploading' | 'starting'>('idle')
 let identifySeq = 0
 const composerFocused = ref(false)
 const draftKey = 'traceweave:new-service-draft'
@@ -86,6 +89,15 @@ const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => 
   if (voice.isRecording) return 'listening'
   if (voice.isProcessing || busy.value) return 'thinking'
   return composerFocused.value ? 'listening' : 'idle'
+})
+const submitLabel = computed(() => {
+  if (preparingFiles.value) return '正在优化图片…'
+  if (identifyState.value === 'running') return '正在识别图片…'
+  if (submitStage.value === 'creating') return '正在创建服务…'
+  if (submitStage.value === 'uploading') return '正在保存材料…'
+  if (submitStage.value === 'starting') return '正在启动分析…'
+  if (busy.value || voice.status === 'submitting') return '正在保存…'
+  return '开始处理'
 })
 const traceSteps = computed(() => latest.value
   ? [
@@ -128,34 +140,62 @@ async function create(): Promise<boolean> {
   const described = draft.value.trim().length >= 2
   // 纯图片提交时补默认描述，满足后端 content 最少 2 字符；图片会经 use_images 交给 AI 分析
   const content = draft.value.trim() || '我上传了图片，请帮我分析设备的问题。'
-  if (busy.value || voice.isRecording || voice.isProcessing || (!described && !pendingFiles.value.length)) {
+  if (busy.value || preparingFiles.value || identifyState.value === 'running' || voice.isRecording || voice.isProcessing || (!described && !pendingFiles.value.length)) {
     return false
   }
   const voiceDraft = voice.status === 'reviewing'
   if (voiceDraft) voice.confirm()
   busy.value = true; error.value = ''
   try {
+    submitStage.value = 'creating'
     let service = await api<ServiceDetail>('/services', 'POST', {
       content,
       product_id: selectedProductId.value || productId.value,
       defer_analysis: true,
     })
     const attachmentRefs: string[] = []
-    for (const file of pendingFiles.value) {
-      const form = new FormData()
-      form.set('file', file)
+    submitStage.value = pendingFiles.value.length ? 'uploading' : 'starting'
+    const reusable = stagedUploads.value.length === pendingFiles.value.length
+    for (const [index, file] of pendingFiles.value.entries()) {
       try {
         const known = new Set(service.attachments.map(item => item.id))
-        service = await api<ServiceDetail>(
-          `/services/${service.service_ref}/attachments`,
-          'POST',
-          form,
-        )
+        if (reusable) {
+          service = await api<ServiceDetail>(
+            `/services/${service.service_ref}/attachments/staged`,
+            'POST',
+            { token: stagedUploads.value[index].token },
+          )
+        } else {
+          const form = new FormData()
+          form.set('file', file)
+          service = await api<ServiceDetail>(
+            `/services/${service.service_ref}/attachments`,
+            'POST',
+            form,
+          )
+        }
         const uploaded = service.attachments.find(item => !known.has(item.id))
         if (uploaded) attachmentRefs.push(uploaded.id)
       }
-      catch (e) { portal.notify(`${file.name} 上传失败：${(e as Error).message}`) }
+      catch (e) {
+        // 暂存恰好过期时才回退为直接上传；其他错误保持停止，避免重复附件。
+        if (reusable && e instanceof ApiError && e.status === 404) {
+          const form = new FormData()
+          form.set('file', file)
+          const known = new Set(service.attachments.map(item => item.id))
+          service = await api<ServiceDetail>(
+            `/services/${service.service_ref}/attachments`,
+            'POST',
+            form,
+          )
+          const uploaded = service.attachments.find(item => !known.has(item.id))
+          if (uploaded) attachmentRefs.push(uploaded.id)
+          continue
+        }
+        throw new Error(`${file.name} 上传失败，分析尚未开始：${(e as Error).message}`)
+      }
     }
+    submitStage.value = 'starting'
     service = await api<ServiceDetail>(
       `/services/${service.service_ref}/start-analysis`,
       'POST',
@@ -171,6 +211,7 @@ async function create(): Promise<boolean> {
     pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
     pendingPreviewUrls.value = []
     pendingFiles.value = []
+    stagedUploads.value = []
     if (voiceDraft) voice.cancel()
     await router.push(`/support/services/${service.service_ref}`)
     return true
@@ -179,7 +220,7 @@ async function create(): Promise<boolean> {
     if (voiceDraft) voice.submissionFailed()
     return false
   }
-  finally { busy.value = false }
+  finally { busy.value = false; submitStage.value = 'idle' }
 }
 async function claim() {
   try { await portal.claim() } catch (e) { portal.notify((e as Error).message) }
@@ -198,18 +239,24 @@ function focusIssue() {
 }
 async function runIdentify(supplement = '') {
   if (!pendingFiles.value.length) {
-    identifyState.value = 'idle'; identifyResult.value = null; selectedProductId.value = ''
+    identifyState.value = 'idle'; identifyResult.value = null; stagedUploads.value = []; selectedProductId.value = ''
     return
   }
   const seq = ++identifySeq
   identifyState.value = 'running'; identifyResult.value = null; selectedProductId.value = ''
   try {
     const form = new FormData()
-    for (const file of pendingFiles.value) form.append('files', file)
+    const reusable = stagedUploads.value.length === pendingFiles.value.length
+    if (reusable) {
+      for (const upload of stagedUploads.value) form.append('upload_tokens', upload.token)
+    } else {
+      for (const file of pendingFiles.value) form.append('files', file)
+    }
     form.append('extra_text', supplement)
     const result = await api<ProductIdentification>('/products/identify', 'POST', form)
     if (seq !== identifySeq) return
     identifyResult.value = result
+    stagedUploads.value = result.uploads
     identifyState.value = 'done'
     selectedProductId.value = result.status === 'auto' && result.candidates.length
       ? result.candidates[0].product_id
@@ -238,7 +285,17 @@ async function chooseFiles(event: Event) {
     input.value = ''
     return
   }
-  const prepared = await Promise.all(selected.map(prepareImage))
+  preparingFiles.value = true
+  identifySeq++
+  stagedUploads.value = []
+  identifyResult.value = null
+  selectedProductId.value = ''
+  let prepared: File[]
+  try {
+    prepared = await Promise.all(selected.map(prepareImage))
+  } finally {
+    preparingFiles.value = false
+  }
   const tooLarge = prepared.find(file => file.size > MAX_UPLOAD_BYTES)
   if (tooLarge) {
     portal.notify(`${tooLarge.name} 超过 ${MAX_UPLOAD_MB} MB，请压缩后再上传`)
@@ -246,7 +303,7 @@ async function chooseFiles(event: Event) {
     return
   }
   if (prepared.some((file, index) => file !== selected[index])) {
-    portal.notify('超限图片已自动压缩后加入待上传列表')
+    portal.notify('图片已自动优化后加入待上传列表')
   }
   pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
   pendingFiles.value = prepared
@@ -257,9 +314,12 @@ function removePending(index: number) {
   URL.revokeObjectURL(pendingPreviewUrls.value[index])
   pendingFiles.value.splice(index, 1)
   pendingPreviewUrls.value.splice(index, 1)
+  if (stagedUploads.value.length) stagedUploads.value.splice(index, 1)
   if (!pendingFiles.value.length) {
-    identifyState.value = 'idle'; identifyResult.value = null; selectedProductId.value = ''
+    identifyState.value = 'idle'; identifyResult.value = null; stagedUploads.value = []; selectedProductId.value = ''
     identifySeq++
+  } else {
+    void runIdentify(identifySupplement.value.trim())
   }
 }
 function toggleVoice() {
@@ -336,7 +396,7 @@ onBeforeUnmount(() => voice.cancel())
             </template>
           </div>
           <div class="issue-actions">
-            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || portal.identity?.role === 'seller'" @change="chooseFiles"></label>
+            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || preparingFiles || identifyState === 'running' || portal.identity?.role === 'seller'" @change="chooseFiles"></label>
             <button
               type="button"
               class="issue-muted"
@@ -363,7 +423,7 @@ onBeforeUnmount(() => voice.cancel())
                 <small v-if="!portal.capabilities?.asr">（暂不可用）</small>
               </template>
             </button>
-            <button class="button primary" :disabled="busy || voice.isRecording || voice.isProcessing || (draft.trim().length < 2 && !pendingFiles.length) || portal.identity?.role === 'seller'">{{ busy || voice.status === 'submitting' ? '正在保存…' : '开始处理' }}</button>
+            <button class="button primary" :disabled="busy || preparingFiles || identifyState === 'running' || voice.isRecording || voice.isProcessing || (draft.trim().length < 2 && !pendingFiles.length) || portal.identity?.role === 'seller'">{{ submitLabel }}</button>
           </div>
           <p v-if="voice.status === 'reviewing'" class="voice-review" role="status"><Check :size="14" />转写已填入输入框，请确认或修改后再开始处理。<button type="button" class="icon-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="13" /></button></p>
           <p v-else-if="voice.error" class="error" role="alert">{{ voice.error }}</p>
