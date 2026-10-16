@@ -13,7 +13,7 @@ from sqlalchemy import select
 
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError
-from app.agent.schemas import VisualEvidence, VisualRegion
+from app.agent.schemas import VisualEvidence, VisualProductCandidate, VisualRegion
 from app.agent.sop_seed import load_competition_sop_manifest, seed_competition_sops
 from app.config import get_settings
 from app.db import Document, Evidence, Job, Service, SessionLocal, User
@@ -261,6 +261,73 @@ def test_actionable_text_bypasses_failed_visual_gate_and_starts_sop(
             )
         )
         assert clarification.value["value"]["blocking"] is False
+
+
+def test_image_only_unknown_product_returns_visual_candidate_cards_before_retake(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates",
+        lambda _images: [
+            VisualProductCandidate(
+                product_number="T2080",
+                product_id="a085g00000GjKGLAA3",
+                product_name="eufy S1 Pro",
+                category="RoboVac",
+                confidence_bps=7200,
+                evidence_refs=["visual-attachment"],
+                retrieval_version="catalog-test.v1",
+                visual_cues=["catalog_image_similarity"],
+            ),
+            VisualProductCandidate(
+                product_number="T6010",
+                product_id="a08e2000008jEi9AAE",
+                product_name="eufy Bottle Washer S1 Pro",
+                category="Kitchen",
+                confidence_bps=6800,
+                evidence_refs=["visual-attachment"],
+                retrieval_version="catalog-test.v1",
+                visual_cues=["catalog_image_similarity"],
+            ),
+        ],
+    )
+
+    created = post(
+        client,
+        "/api/services",
+        {"content": "我上传了图片，请帮我分析设备的问题。", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "device.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+
+    assert asyncio.run(run_one())
+    with SessionLocal() as db:
+        service = db.scalar(
+            select(Service).where(Service.service_ref == created["service_ref"])
+        )
+        assert service and service.product == "待识别产品"
+        card = service.agent_state["action_card"]
+        assert card["field"] == "product"
+        assert [item["value"] for item in card["options"]] == ["T2080", "T6010"]
+        assert "请选择实际产品" in service.agent_state["response"]["content"]
+        assert "补拍" not in service.agent_state["response"]["content"]
 
 
 def test_explicit_text_model_outranks_conflicting_visual_match():

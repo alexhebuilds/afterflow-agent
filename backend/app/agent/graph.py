@@ -1939,6 +1939,51 @@ def decide_response(db, service, understanding):
             },
         )
 
+    # Product identity comes before fault-area evidence. An image-only turn may
+    # legitimately be too weak for diagnosis while still producing useful
+    # catalog matches. Show those matches as selectable product cards instead
+    # of asking for a fault close-up before the product is even established.
+    if not pn:
+        visual_catalog = evidence.get("visual_catalog_candidates")
+        visual_candidate_numbers = []
+        if visual_catalog and visual_catalog.status == "inferred":
+            visual_candidate_numbers = [
+                item.get("product_number")
+                for item in visual_catalog.value.get("value", {}).get("candidates", [])
+                if item.get("product_number")
+            ]
+        candidate_numbers = (
+            (understanding.get("product_resolution") or {}).get(
+                "candidate_product_numbers", []
+            )
+            or visual_candidate_numbers
+        )
+        options = product_options(candidate_numbers) if candidate_numbers else {}
+        if options:
+            return response(
+                (
+                    "The image search produced possible products, but it cannot confirm a "
+                    "model. Select the actual product."
+                    if locale == "en" and visual_candidate_numbers
+                    else "图片外观检索只能给出候选，不能确认型号。请选择实际产品。"
+                    if visual_candidate_numbers
+                    else EN_FIELD_QUESTIONS["product"]
+                    if locale == "en"
+                    else FIELD_QUESTIONS["product"]
+                ),
+                {
+                    "id": uid(),
+                    "kind": "field",
+                    "field": "product",
+                    "options": [
+                        {"value": key, "label": title}
+                        for key, title in options.items()
+                    ],
+                },
+                kind="clarification",
+                tone=emotion_tier,
+            )
+
     part_clarification = evidence.get("visual_part_clarification")
     if part_clarification and part_clarification.status == "inferred":
         payload = part_clarification.value.get("value", {})
