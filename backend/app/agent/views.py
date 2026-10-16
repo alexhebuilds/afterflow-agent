@@ -178,7 +178,7 @@ class CareItemView(BaseModel):
     service_ref: str
     title: str
     kind: str | None = None
-    status: ServiceStatus | None = None
+    status: ServiceStatus | TaskStatus | None = None
     handoff_status: HandoffStatus | None = None
     created_at: str | None = None
     updated_at: str | None = None

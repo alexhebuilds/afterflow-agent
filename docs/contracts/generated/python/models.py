@@ -517,6 +517,18 @@ class Understanding(BaseModel):
     human_requested: bool | None = Field(False, title='Human Requested')
     emotion_tier: EmotionTier | None = Field('neutral', title='Emotion Tier')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: (
+        constr(
+            pattern=r'^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$',
+            min_length=2,
+            max_length=35,
+        )
+        | None
+    ) = Field(
+        'zh-CN',
+        description="BCP-47 language of the user's current message.",
+        title='Response Language',
+    )
     observations: List[str] | None = Field(None, max_length=12, title='Observations')
     visual_observations: List[VisualObservation] | None = Field(
         None, max_length=12, title='Visual Observations'
@@ -597,6 +609,9 @@ class NormalizedRequest(BaseModel):
     )
     input_hash: constr(pattern=r'^[0-9a-f]{64}$') = Field(..., title='Input Hash')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: constr(min_length=2, max_length=35) | None = Field(
+        'zh-CN', title='Response Language'
+    )
     objective: constr(min_length=1, max_length=2000) = Field(..., title='Objective')
     dialogue_act: DialogueAct | None = Field('unknown', title='Dialogue Act')
     intents: List[IntentCandidate] = Field(
@@ -651,7 +666,9 @@ class KnowledgeInput(BaseModel):
     )
     agent_role: Literal['knowledge'] = Field('knowledge', title='Agent Role')
     product: str = Field(..., title='Product')
+    product_id: constr(max_length=160) | None = Field(None, title='Product Id')
     query: constr(max_length=2000) = Field(..., title='Query')
+    locale: Locale | None = Field('zh-CN', title='Locale')
     tried_step_ids: List[str] | None = Field(None, title='Tried Step Ids')
 
 
@@ -789,6 +806,7 @@ class KnowledgeResult(BaseModel):
     found: bool | None = Field(False, title='Found')
     product: str = Field(..., title='Product')
     sources: List[Dict[str, Any]] | None = Field(None, title='Sources')
+    resources: List[Dict[str, Any]] | None = Field(None, title='Resources')
     sop_id: str | None = Field(None, title='Sop Id')
     step_index: int | None = Field(None, title='Step Index')
     source_ids: List[str] | None = Field(None, title='Source Ids')
@@ -1026,6 +1044,9 @@ class ResponseState(BaseModel):
     content: constr(min_length=1, max_length=16000) = Field(..., title='Content')
     response_type: ResponseType = Field(..., title='Response Type')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: constr(min_length=2, max_length=35) | None = Field(
+        'zh-CN', title='Response Language'
+    )
     emotion_tone: EmotionTone | None = Field('neutral', title='Emotion Tone')
     emotion_strategy: EmotionStrategy1 | None = Field(
         'standard', title='Emotion Strategy'
@@ -1360,6 +1381,9 @@ class SatisfactionInput(BaseModel):
         extra='forbid',
     )
     expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    invitation_id: constr(min_length=1, max_length=36) = Field(
+        ..., title='Invitation Id'
+    )
     score: conint(ge=1, le=5) = Field(..., title='Score')
     nps_score: NpsScore | None = Field('passive', title='Nps Score')
 
@@ -1388,12 +1412,31 @@ class RunView(BaseModel):
     public_stage: PublicStage = Field(..., title='Public Stage')
 
 
+class Status10(StrEnum):
+    pending = 'pending'
+    blocked = 'blocked'
+    in_progress = 'in_progress'
+    completed = 'completed'
+    rejected = 'rejected'
+    cancelled = 'cancelled'
+
+
+class Phase(StrEnum):
+    awaiting_confirmation = 'awaiting_confirmation'
+    troubleshooting = 'troubleshooting'
+    waiting_external = 'waiting_external'
+    completed = 'completed'
+    rejected = 'rejected'
+    cancelled = 'cancelled'
+
+
 class TaskView(BaseModel):
     id: str = Field(..., title='Id')
     kind: str = Field(..., title='Kind')
     title: str = Field(..., title='Title')
     detail: str = Field(..., title='Detail')
-    status: str = Field(..., title='Status')
+    status: Status10 = Field(..., title='Status')
+    phase: Phase | None = Field(None, title='Phase')
     resolution: str = Field(..., title='Resolution')
     version: int = Field(..., title='Version')
     origin: str = Field(..., title='Origin')
@@ -1475,7 +1518,7 @@ class InputType(StrEnum):
     attachment = 'attachment'
 
 
-class Status10(StrEnum):
+class Status11(StrEnum):
     confirmed = 'confirmed'
     suggested = 'suggested'
     missing = 'missing'
@@ -1493,7 +1536,7 @@ class DealerCardField(BaseModel):
     label: str = Field(..., title='Label')
     input_type: InputType = Field(..., title='Input Type')
     value: str | None = Field(None, title='Value')
-    status: Status10 = Field(..., title='Status')
+    status: Status11 = Field(..., title='Status')
     source: Source = Field(..., title='Source')
     required: bool | None = Field(False, title='Required')
     editable: bool | None = Field(True, title='Editable')
@@ -1530,10 +1573,25 @@ class ActionCard(BaseModel):
     review: ProposalReview | None = None
 
 
+class Status12(StrEnum):
+    draft = 'draft'
+    awaiting_approval = 'awaiting_approval'
+    awaiting_user_confirmation = 'awaiting_user_confirmation'
+    recorded = 'recorded'
+    human_reviewing = 'human_reviewing'
+    submitting = 'submitting'
+    accepted = 'accepted'
+    in_progress = 'in_progress'
+    completed = 'completed'
+    rejected = 'rejected'
+    cancelled = 'cancelled'
+    manual_review = 'manual_review'
+
+
 class CaseView(BaseModel):
     id: str = Field(..., title='Id')
     case_ref: str = Field(..., title='Case Ref')
-    status: str = Field(..., title='Status')
+    status: Status12 = Field(..., title='Status')
     version: int = Field(..., title='Version')
     integration_mode: IntegrationMode = Field(..., title='Integration Mode')
     action_type: str = Field(..., title='Action Type')
@@ -1542,20 +1600,55 @@ class CaseView(BaseModel):
     reviewer_owned: bool | None = Field(False, title='Reviewer Owned')
 
 
+class Status13(StrEnum):
+    open = 'open'
+    waiting_user = 'waiting_user'
+    waiting_human = 'waiting_human'
+    waiting_external = 'waiting_external'
+    in_progress = 'in_progress'
+    closed = 'closed'
+
+
+class AutomationOutcome(StrEnum):
+    resolved = 'resolved'
+    case_submitted = 'case_submitted'
+    seller_referred = 'seller_referred'
+    escalated = 'escalated'
+
+
+class HandoffStatus(StrEnum):
+    none = 'none'
+    requested = 'requested'
+    queued = 'queued'
+    accepted = 'accepted'
+    released = 'released'
+    cancelled = 'cancelled'
+
+
+class ConversationStatus(StrEnum):
+    open = 'open'
+    waiting_user = 'waiting_user'
+    waiting_human = 'waiting_human'
+    waiting_external = 'waiting_external'
+    closed = 'closed'
+
+
 class ServiceSummaryView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
     product: str = Field(..., title='Product')
-    status: str = Field(..., title='Status')
+    status: Status13 = Field(..., title='Status')
     next_action: str = Field(..., title='Next Action')
     latest_reply: str | None = Field(None, title='Latest Reply')
     version: int = Field(..., title='Version')
     created_at: AwareDatetime = Field(..., title='Created At')
     updated_at: AwareDatetime = Field(..., title='Updated At')
     handoff: bool = Field(..., title='Handoff')
-    automation_outcome: str | None = Field(..., title='Automation Outcome')
-    handoff_status: str = Field(..., title='Handoff Status')
-    conversation_status: str = Field(..., title='Conversation Status')
+    automation_outcome: AutomationOutcome | None = Field(
+        ..., title='Automation Outcome'
+    )
+    handoff_status: HandoffStatus = Field(..., title='Handoff Status')
+    conversation_status: ConversationStatus = Field(..., title='Conversation Status')
 
 
 class Transition2(StrEnum):
@@ -1588,25 +1681,36 @@ class StaffServiceSummaryView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
     product: str = Field(..., title='Product')
-    status: str = Field(..., title='Status')
+    status: Status13 = Field(..., title='Status')
     next_action: str = Field(..., title='Next Action')
     latest_reply: str | None = Field(None, title='Latest Reply')
     version: int = Field(..., title='Version')
     created_at: AwareDatetime = Field(..., title='Created At')
     updated_at: AwareDatetime = Field(..., title='Updated At')
     handoff: bool = Field(..., title='Handoff')
-    automation_outcome: str | None = Field(..., title='Automation Outcome')
-    handoff_status: str = Field(..., title='Handoff Status')
-    conversation_status: str = Field(..., title='Conversation Status')
+    automation_outcome: AutomationOutcome | None = Field(
+        ..., title='Automation Outcome'
+    )
+    handoff_status: HandoffStatus = Field(..., title='Handoff Status')
+    conversation_status: ConversationStatus = Field(..., title='Conversation Status')
     emotion: EmotionView
+
+
+class Status16(StrEnum):
+    pending = 'pending'
+    blocked = 'blocked'
+    in_progress = 'in_progress'
+    completed = 'completed'
+    rejected = 'rejected'
+    cancelled = 'cancelled'
 
 
 class CareItemView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
     kind: str | None = Field(None, title='Kind')
-    status: str | None = Field(None, title='Status')
-    handoff_status: str | None = Field(None, title='Handoff Status')
+    status: Status13 | Status16 | None = Field(None, title='Status')
+    handoff_status: HandoffStatus | None = Field(None, title='Handoff Status')
     created_at: str | None = Field(None, title='Created At')
     updated_at: str | None = Field(None, title='Updated At')
 
@@ -1619,25 +1723,59 @@ class CareCardView(BaseModel):
     follow_ups: List[CareItemView] | None = Field(None, title='Follow Ups')
 
 
+class Status17(StrEnum):
+    open = 'open'
+    waiting_user = 'waiting_user'
+    waiting_human = 'waiting_human'
+    waiting_external = 'waiting_external'
+    in_progress = 'in_progress'
+    closed = 'closed'
+
+
 class DigitalHumanState(StrEnum):
     idle = 'idle'
     comforting = 'comforting'
+
+
+class CaseStatus(StrEnum):
+    draft = 'draft'
+    awaiting_approval = 'awaiting_approval'
+    awaiting_user_confirmation = 'awaiting_user_confirmation'
+    recorded = 'recorded'
+    human_reviewing = 'human_reviewing'
+    submitting = 'submitting'
+    accepted = 'accepted'
+    in_progress = 'in_progress'
+    completed = 'completed'
+    rejected = 'rejected'
+    cancelled = 'cancelled'
+    manual_review = 'manual_review'
+
+
+class ApprovalStatus(StrEnum):
+    not_required = 'not_required'
+    pending = 'pending'
+    approved = 'approved'
+    rejected = 'rejected'
+    expired = 'expired'
 
 
 class ServiceView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
     product: str = Field(..., title='Product')
-    status: str = Field(..., title='Status')
+    status: Status17 = Field(..., title='Status')
     next_action: str = Field(..., title='Next Action')
     latest_reply: str | None = Field(None, title='Latest Reply')
     version: int = Field(..., title='Version')
     created_at: AwareDatetime = Field(..., title='Created At')
     updated_at: AwareDatetime = Field(..., title='Updated At')
     handoff: bool = Field(..., title='Handoff')
-    automation_outcome: str | None = Field(..., title='Automation Outcome')
-    handoff_status: str = Field(..., title='Handoff Status')
-    conversation_status: str = Field(..., title='Conversation Status')
+    automation_outcome: AutomationOutcome | None = Field(
+        ..., title='Automation Outcome'
+    )
+    handoff_status: HandoffStatus = Field(..., title='Handoff Status')
+    conversation_status: ConversationStatus = Field(..., title='Conversation Status')
     messages: List[MessageView] = Field(..., title='Messages')
     tasks: List[TaskView] = Field(..., title='Tasks')
     attachments: List[AttachmentView] = Field(..., title='Attachments')
@@ -1652,8 +1790,8 @@ class ServiceView(BaseModel):
     )
     care_card: CareCardView | None = None
     cases: List[CaseView] = Field(..., title='Cases')
-    case_status: str = Field(..., title='Case Status')
-    approval_status: str = Field(..., title='Approval Status')
+    case_status: CaseStatus | str = Field(..., title='Case Status')
+    approval_status: ApprovalStatus = Field(..., title='Approval Status')
     staff: Dict[str, Any] | None = Field(None, title='Staff')
 
 
