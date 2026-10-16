@@ -5566,12 +5566,12 @@ select { border-radius: 4px; }
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
-.compact-completion-card .completion-inline-form {
+.service-panel:not(.staff-panel) .compact-completion-card .completion-inline-form {
   width: 100%;
   margin-top: 7px;
   display: grid !important;
-  grid-template-columns: max-content minmax(180px, 280px) 30px;
-  justify-content: start;
+  grid-template-columns: max-content minmax(180px, 280px) 30px !important;
+  justify-content: start !important;
   align-items: center !important;
   gap: 6px !important;
 }
@@ -5619,8 +5619,8 @@ select { border-radius: 4px; }
     width: calc(100% - 24px);
     padding: 10px 12px;
   }
-  .compact-completion-card .completion-inline-form {
-    grid-template-columns: max-content minmax(56px, 1fr) 30px;
+  .service-panel:not(.staff-panel) .compact-completion-card .completion-inline-form {
+    grid-template-columns: max-content minmax(56px, 1fr) 30px !important;
     gap: 4px !important;
   }
 }
