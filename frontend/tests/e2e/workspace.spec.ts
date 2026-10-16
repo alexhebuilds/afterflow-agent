@@ -407,6 +407,12 @@ test('real buyer services persist across reload, stay isolated, and attach real 
   await createService(page, '验收：另一项独立的问题')
   await page.goto('/support/services')
   await expect(page.locator('.service-row')).toHaveCount(2)
+  await expect(page.locator('.service-tools > .service-sort')).toHaveCount(1)
+  expect(await page.locator('.service-tools > .service-sort').evaluate(
+    element => element === element.parentElement?.firstElementChild,
+  )).toBe(true)
+  await expect(page.getByRole('navigation', { name: '服务列表分页' })).toContainText('第 1–2 条，共 2 条')
+  await expect(page.getByRole('button', { name: '第 1 页' })).toHaveAttribute('aria-current', 'page')
   const outsider = await browser.newContext()
   const hidden = await outsider.newPage()
   await hidden.goto(`/support/services/${ref}`)

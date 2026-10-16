@@ -1830,8 +1830,8 @@ main.immersive,
   min-height: 64px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: flex-start;
+  gap: 12px;
 }
 .service-tools .tabs {
   margin: 0;
@@ -1855,6 +1855,7 @@ main.immersive,
 }
 .service-search {
   width: 280px;
+  margin-left: auto;
   min-height: 38px;
   padding: 0 13px;
   display: flex;
@@ -1969,7 +1970,7 @@ main.immersive,
   .service-index-page > .section-heading p { display: block; font-size: 11px; }
   .service-index-page > .section-heading .button { margin-top: 2px; padding: 7px 10px; font-size: 11px; }
   .service-tools { display: block; }
-  .service-tools .tabs { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 5px; overflow-x: auto; }
+  .service-tools .tabs { width: 100%; margin-top: 10px; display: grid; grid-template-columns: repeat(4, minmax(max-content, 1fr)); gap: 5px; overflow-x: auto; }
   .service-tools .tabs button { padding: 7px 9px; font-size: 10px; }
   .service-search { width: 100%; margin: 10px 0 14px; }
   .service-index-page .service-row {
@@ -1983,6 +1984,8 @@ main.immersive,
   .service-summary { margin-top: 12px; grid-template-columns: 1fr; gap: 8px; }
   .service-summary p { font-size: 11px; }
   .service-open { margin-top: 12px; justify-content: flex-end; font-size: 11px; }
+  .service-pagination { align-items: flex-start; flex-direction: column; }
+  .service-page-buttons { width: 100%; justify-content: flex-end; }
   .auth-page {
     width: 100%;
     min-height: calc(100vh - 136px);
@@ -3984,9 +3987,66 @@ select { border-radius: 4px; }
 .queue-controls > label { margin-top: 7px; display: block; }
 .queue-controls select { min-height: 30px; padding: 4px 8px; font-size: 10px; }
 .queue-handoff { margin-left: 7px; color: var(--tw-brand); font-size: 9px; }
-.service-sort select { min-height: 36px; padding: 6px 30px 6px 9px; font-size: 11px; }
-.service-pagination { min-height: 52px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
-.service-pagination span { color: var(--tw-secondary); font-size: 11px; }
+.service-sort {
+  width: 168px;
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+.service-sort select {
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 36px 6px 11px;
+  appearance: none;
+  border-color: var(--tw-border);
+  background: var(--tw-surface);
+  font-size: 11px;
+  cursor: pointer;
+}
+.service-sort select:hover { border-color: var(--tw-border-strong); }
+.service-sort select:focus-visible { outline: 3px solid rgba(15, 114, 165, .18); outline-offset: 1px; }
+.service-sort-icon {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  pointer-events: none;
+  color: var(--tw-tertiary);
+  transform: translateY(-50%);
+}
+.service-pagination {
+  min-height: 58px;
+  margin-top: 12px;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--tw-border);
+}
+.service-pagination-summary { color: var(--tw-secondary); font-size: 11px; }
+.service-page-buttons { display: flex; align-items: center; gap: 5px; }
+.service-pagination .icon-button,
+.service-page-number {
+  width: 32px;
+  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid var(--tw-border);
+  border-radius: 5px;
+  background: var(--tw-surface);
+  color: var(--tw-secondary);
+  font-size: 11px;
+}
+.service-page-number:hover,
+.service-pagination .icon-button:hover:not(:disabled) { border-color: var(--tw-border-strong); color: var(--tw-brand); }
+.service-page-number:focus-visible,
+.service-pagination .icon-button:focus-visible { outline: 3px solid rgba(15, 114, 165, .18); outline-offset: 1px; }
+.service-page-number.active {
+  border-color: var(--tw-brand);
+  background: var(--tw-brand);
+  color: #fff;
+}
+.service-pagination .icon-button:disabled { opacity: .4; cursor: not-allowed; }
 .home-page:not(.service-index-page) .issue-composer { min-height: 150px; }
 .home-page:not(.service-index-page) .issue-composer textarea { height: 62px; min-height: 62px; }
 .digital-human-window {
