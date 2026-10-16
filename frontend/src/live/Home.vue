@@ -143,15 +143,17 @@ async function create(): Promise<boolean> {
     const service = await api<ServiceDetail>('/services', 'POST', {
       content,
       product_id: productId.value || null,
-      defer_analysis: true,
+      defer_analysis: files.length > 0,
     })
     serviceRef = service.service_ref
     portal.rememberService(serviceRef)
-    portal.stageFirstTurn(serviceRef, {
-      files,
-      messageId: service.messages.find(item => item.role === 'buyer')!.id,
-      version: service.version,
-    })
+    if (files.length) {
+      portal.stageFirstTurn(serviceRef, {
+        files,
+        messageId: service.messages.find(item => item.role === 'buyer')!.id,
+        version: service.version,
+      })
+    }
     draft.value = ''
     sessionStorage.removeItem(draftKey)
     pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))

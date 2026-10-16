@@ -381,11 +381,15 @@ test('real guest services persist across reload, stay isolated, and attach real 
 
 test('new service navigates before uploading and starting first-turn image analysis', async ({ page }) => {
   const requests: { kind: string; pagePath: string }[] = []
+  let createPayload: { defer_analysis?: boolean } = {}
   let startPayload: { attachment_refs?: string[]; message_id?: string } = {}
   page.on('request', request => {
     if (request.method() !== 'POST') return
     const path = new URL(request.url()).pathname
-    if (/\/api\/v1\/services$/.test(path)) requests.push({ kind: 'create', pagePath: new URL(page.url()).pathname })
+    if (/\/api\/v1\/services$/.test(path)) {
+      requests.push({ kind: 'create', pagePath: new URL(page.url()).pathname })
+      createPayload = request.postDataJSON()
+    }
     else if (/\/products\/identify$/.test(path)) requests.push({ kind: 'identify', pagePath: new URL(page.url()).pathname })
     else if (/\/attachments$/.test(path)) requests.push({ kind: 'upload', pagePath: new URL(page.url()).pathname })
     else if (/\/start-analysis$/.test(path)) {
@@ -411,10 +415,44 @@ test('new service navigates before uploading and starting first-turn image analy
   await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
   await expect(page.getByText('eufy Bottle Washer S1 Pro · T6010 / 服务记录')).toBeVisible()
   expect(requests.map(item => item.kind)).toEqual(['create', 'upload', 'start'])
+  expect(createPayload.defer_analysis).toBe(true)
   expect(requests[0].pagePath).toBe('/support/start')
   expect(requests.slice(1).every(item => /\/support\/services\/[\w-]+$/.test(item.pagePath))).toBe(true)
   expect(startPayload.message_id).toBeTruthy()
   expect(startPayload.attachment_refs).toHaveLength(1)
+})
+
+test('text-only service starts analysis immediately without waiting for materials', async ({ page }) => {
+  let createPayload: { defer_analysis?: boolean } = {}
+  page.on('request', request => {
+    if (request.method() === 'POST' && /\/api\/v1\/services$/.test(new URL(request.url()).pathname)) {
+      createPayload = request.postDataJSON()
+    }
+  })
+  await page.goto('/support/start')
+  await page.getByLabel('设备遇到了什么情况？').fill('T2080 充不上电，指示灯持续闪烁')
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.getByRole('heading', { name: '上传本轮材料后开始分析' })).toHaveCount(0)
+  expect(createPayload.defer_analysis).toBe(false)
+})
+
+test('an interrupted deferred service can be started from its detail page', async ({ page }) => {
+  await page.goto('/support/start')
+  const identity = await (await page.request.get('/api/v1/auth/me')).json()
+  const response = await page.request.post('/api/v1/services', {
+    headers: {
+      'X-CSRF-Token': identity.csrf,
+      'Idempotency-Key': `e2e-deferred-${Date.now()}`,
+    },
+    data: { content: 'T2080 待恢复的首轮分析', product_id: null, defer_analysis: true },
+  })
+  expect(response.status()).toBe(201)
+  const service = await response.json()
+  await page.goto(`/support/services/${service.service_ref}`)
+  await expect(page.getByRole('button', { name: '直接开始分析' })).toBeVisible()
+  await page.getByRole('button', { name: '直接开始分析' }).click()
+  await expect(page.getByRole('heading', { name: '上传本轮材料后开始分析' })).toHaveCount(0)
 })
 
 test('first-turn upload timeout stays retryable in the service workspace', async ({ page }) => {

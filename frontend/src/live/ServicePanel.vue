@@ -54,6 +54,10 @@ const purchase = ref({ product: 'T2080', country: '', seller_name: '', purchase_
 const correctionField = ref('product')
 const correctionValue = ref('')
 const ended = computed(() => service.value?.status === 'closed')
+const awaitingFirstAnalysis = computed(() =>
+  !props.staff
+  && !service.value?.run
+  && service.value?.next_action === '上传本轮材料后开始分析')
 const buyerMilestones = computed(() => {
   const status = service.value?.status ?? 'open'
   const closed = status === 'closed'
@@ -345,6 +349,28 @@ async function processPendingFirstTurn() {
   }
 }
 
+async function startDeferredAnalysis() {
+  if (!service.value || !awaitingFirstAnalysis.value) return
+  const firstBuyerMessage = service.value.messages.find(item => item.role === 'buyer')
+  if (!firstBuyerMessage) return
+  const attachmentRefs = pendingAttachmentRefs.value.length
+    ? [...pendingAttachmentRefs.value]
+    : service.value.attachments.map(item => item.id)
+  const visualRefs = new Set(service.value.attachments
+    .filter(item => item.mime.startsWith('image/') || item.mime.startsWith('video/'))
+    .map(item => item.id))
+  if (await run('start-analysis', {
+    expected_version: service.value.version,
+    message_id: firstBuyerMessage.id,
+    attachment_refs: attachmentRefs,
+    use_images: !!portal.capabilities?.vision && attachmentRefs.some(ref => visualRefs.has(ref)),
+  })) {
+    pendingAttachmentRefs.value = []
+    useImages.value = false
+    uploadStatus.value = attachmentRefs.length ? '材料已上传，分析已启动' : '分析已启动'
+  }
+}
+
 async function run(path: string, body: unknown): Promise<boolean> {
   if (busy.value) return false
   const current = generation
@@ -622,6 +648,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <div class="eyebrow">{{ ended ? '处理结果' : '下一步' }}</div>
         <h2>{{ service.next_action }}</h2>
         <div v-if="!staff && !ended" class="button-row">
+          <button v-if="awaitingFirstAnalysis" class="button primary small" :disabled="busy" @click="startDeferredAnalysis">{{ service.attachments.length ? '使用已上传材料开始分析' : '直接开始分析' }}</button>
           <button v-if="!service.handoff" class="button small" :disabled="busy" @click="action('handoff')"><Headphones :size="16" /> 请求工作人员协助</button>
           <span v-else class="quiet">已进入人工服务流程</span>
           <button class="text-link" :disabled="busy" @click="action('close')"><Check :size="15" /> 确认问题已解决</button>
