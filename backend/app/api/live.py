@@ -57,6 +57,7 @@ from app.catalog import (
     find_product,
     product_dto,
     product_image,
+    search_catalog_resources,
     search_products,
 )
 from app.competition import normalize_dealer_name
@@ -1056,6 +1057,7 @@ def resources(db: DB, q: str = Query(default="", max_length=500), kind: str = ""
         docs = [d for d in docs if q.casefold() in d.title.casefold()]
     return {
         "documents": [document_dto(db, d) for d in docs],
+        "resources": search_catalog_resources(q, kind),
         "passages": retrieve(db, q) if q else [],
     }
 

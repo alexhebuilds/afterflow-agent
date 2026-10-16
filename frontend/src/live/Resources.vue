@@ -118,8 +118,8 @@ async function search() {
           `/products?q=${encodeURIComponent(query.value)}&offset=${section.value === 'products' ? productOffset.value : 0}&limit=${section.value === 'products' ? 24 : 6}`,
         )
     const resourceRequest = section.value === 'products'
-      ? Promise.resolve<{ documents: Document[]; passages: Passage[] }>({ documents: [], passages: [] })
-      : api<{ documents: Document[]; passages: Passage[] }>(
+      ? Promise.resolve<{ resources: Document[]; passages: Passage[] }>({ resources: [], passages: [] })
+      : api<{ resources: Document[]; passages: Passage[] }>(
           `/resources?q=${encodeURIComponent(query.value)}&kind=${encodeURIComponent(kind.value)}`,
         )
     const [productData, resourceData] = await Promise.all([productRequest, resourceRequest])
@@ -127,7 +127,7 @@ async function search() {
     product.value = undefined
     products.value = productData.products
     productTotal.value = productData.total
-    documents.value = resourceData.documents
+    documents.value = resourceData.resources
     passages.value = resourceData.passages
   } catch (e) {
     error.value = (e as Error).message
