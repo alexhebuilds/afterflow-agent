@@ -25,6 +25,7 @@ from app.agent.runtime import checkpoint_snapshot, hydrate_graph_state
 from app.agent.schemas import IntentCandidate, Understanding
 from app.config import get_settings
 from app.db import (
+    Chunk,
     Document,
     Job,
     Message,
@@ -137,14 +138,41 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
 @pytest.mark.parametrize(
     "acceptance,expected_ai",
     [
-        ({"matches": True, "confidence_bps": 8000, "answer": "请等待滤网完全干燥，再重新安装滤网。"}, True),
+        (
+            {
+                "matches": True,
+                "confidence_bps": 8000,
+                "answer": "请等待滤网完全干燥，再重新安装滤网。",
+            },
+            True,
+        ),
         ({"matches": False, "confidence_bps": 2000, "answer": "资料与问题不符。"}, False),
     ],
 )
 def test_troubleshoot_qa_acceptance_decides_handoff(
     client, monkeypatch, acceptance, expected_ai
 ):
-    source()
+    # 知识源带 product_numbers，否则会被 T2080 产品过滤排除（与 source() 夹具不同）。
+    with SessionLocal.begin() as db:
+        db.add(
+            Document(
+                id="official-manual",
+                title="官方测试说明书片段",
+                url="https://service.eufy.com/",
+                kind="manual",
+                sha256="a" * 64,
+                product_numbers=["T2080"],
+            )
+        )
+        db.flush()
+        db.add(
+            Chunk(
+                id="official-manual:1",
+                document_id="official-manual",
+                page=1,
+                content="清洁滤网后，应等待滤网完全干燥，再重新安装滤网。",
+            )
+        )
     settings = get_settings()
     monkeypatch.setattr(settings, "llm_api_key", "local-protocol-test")
     monkeypatch.setattr(settings, "llm_model", "local-protocol-test")

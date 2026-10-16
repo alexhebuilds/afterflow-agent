@@ -433,10 +433,46 @@ test('ambiguous product candidates render as catalog cards and continue after se
 })
 
 test('new service navigates before uploading and starting first-turn image analysis', async ({ page }) => {
+  const viewportWidth = Number(process.env.E2E_VIEWPORT_WIDTH ?? 0)
+  if (viewportWidth) {
+    await page.setViewportSize({
+      width: viewportWidth,
+      height: Number(process.env.E2E_VIEWPORT_HEIGHT ?? 844),
+    })
+  }
+  await ensureBuyer(page)
   const requests: { kind: string; pagePath: string }[] = []
   const serviceRequestOrder: string[] = []
+  const browserErrors: string[] = []
+  const failedRequests: string[] = []
   let createPayload: { defer_analysis?: boolean } = {}
   let startPayload: { attachment_refs?: string[]; message_id?: string } = {}
+  let delayedFirstRead = false
+  let delayedWorkspaceModule = false
+  page.on('pageerror', error => browserErrors.push(error.message))
+  page.on('requestfailed', request => {
+    const failure = request.failure()?.errorText ?? 'failed'
+    // Route changes and digital-human state changes intentionally replace the
+    // active video source, which Chromium reports as an aborted media request.
+    if (request.resourceType() === 'media' && failure === 'net::ERR_ABORTED') return
+    failedRequests.push(`${request.method()} ${request.url()}: ${failure}`)
+  })
+  await page.route(/\/src\/live\/ServicePage\.vue(?:\?.*)?$/, async route => {
+    delayedWorkspaceModule = true
+    await new Promise(resolve => setTimeout(resolve, 900))
+    await route.continue()
+  })
+  await page.route(/\/api\/v1\/services\/[^/]+$/, async route => {
+    if (route.request().method() === 'GET' && !delayedFirstRead) {
+      delayedFirstRead = true
+      await new Promise(resolve => setTimeout(resolve, 900))
+    }
+    await route.continue()
+  })
+  await page.route(/\/api\/v1\/services\/[^/]+\/attachments$/, async route => {
+    await new Promise(resolve => setTimeout(resolve, 700))
+    await route.continue()
+  })
   page.on('request', request => {
     const path = new URL(request.url()).pathname
     if (/\/support\/services\/[\w-]+$/.test(new URL(page.url()).pathname) && path.endsWith('.mp4')) {
@@ -471,9 +507,27 @@ test('new service navigates before uploading and starting first-turn image analy
   await expect(start).toBeEnabled({ timeout: 20_000 })
   expect(requests).toEqual([])
   await start.click()
+  await expect(page.getByRole('button', { name: '正在打开服务…', exact: true })).toBeVisible()
+  await expect(page.locator('.issue-previews')).toContainText('damage.png')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/, { timeout: 25_000 })
+  await expect(page.getByRole('heading', { name: '正在打开服务记录' })).toBeVisible()
+  await expect(page.locator('.service-loading-files')).toContainText('damage.png')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  await expect(page.locator('.first-turn-transfer')).toContainText('正在上传 damage.png')
+  await expect(page.locator('.next-action')).toHaveCount(0)
+  await expect(page.locator('form.composer')).toHaveCount(0)
+  await expect(page.locator('.toast')).toHaveCount(0)
+  await expect(page.getByText('更正已提供的信息')).toHaveCount(0)
+  const transferBox = await page.locator('.first-turn-transfer').boundingBox()
+  const buyerMessageBox = await page.locator('.message.buyer').boundingBox()
+  expect(transferBox).not.toBeNull()
+  expect(buyerMessageBox).not.toBeNull()
+  expect(transferBox!.y).toBeGreaterThanOrEqual(buyerMessageBox!.y + buyerMessageBox!.height)
   await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
-  await expect(page.getByText('eufy Bottle Washer S1 Pro · T6010 / 服务记录')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'T6010 图中产品外壳破损，请帮我核实' })).toBeVisible()
+  await expect(page.locator('.next-action')).toBeVisible()
+  await expect(page.locator('form.composer')).toBeVisible()
   expect(requests.map(item => item.kind)).toEqual(['create', 'upload', 'start'])
   expect(createPayload.defer_analysis).toBe(true)
   expect(requests[0].pagePath).toBe('/support/start')
@@ -484,6 +538,9 @@ test('new service navigates before uploading and starting first-turn image analy
   const videoIndex = serviceRequestOrder.indexOf('video')
   expect(uploadIndex).toBeGreaterThanOrEqual(0)
   expect(videoIndex === -1 || uploadIndex < videoIndex).toBe(true)
+  expect(delayedWorkspaceModule).toBe(true)
+  expect(browserErrors).toEqual([])
+  expect(failedRequests).toEqual([])
 })
 
 test('image-only service keeps the selected file readable after navigation', async ({ page }) => {
