@@ -10,7 +10,16 @@ from pathlib import Path
 from time import monotonic
 from typing import Annotated
 
-from fastapi import APIRouter, File, HTTPException, Query, Request, Response, UploadFile
+from fastapi import (
+    APIRouter,
+    File,
+    Form,
+    HTTPException,
+    Query,
+    Request,
+    Response,
+    UploadFile,
+)
 from fastapi.responses import FileResponse, StreamingResponse
 from PIL import Image, UnidentifiedImageError
 from pypdf import PdfReader
@@ -33,6 +42,13 @@ from app.auth import (
     require_buyer,
     seller,
 )
+from app.care import (
+    PREFERENCE_KEYS,
+    active_preferences,
+    build_care_card,
+    revoke_preference,
+    upsert_preference,
+)
 from app.catalog import (
     CatalogUnavailable,
     ProductImageUnavailable,
@@ -52,15 +68,18 @@ from app.contracts import (
     KnowledgeAction,
     KnowledgeInput,
     NewService,
+    PreferenceInput,
     Proposal,
     Send,
     SpeechRenderView,
+    StagedAttachment,
     StartAnalysis,
     TranscriptionView,
 )
 from app.db import (
     Attachment,
     AuthorizedDealer,
+    CustomerPreference,
     Document,
     Event,
     GateDecision,
@@ -89,6 +108,7 @@ from app.media import (
     video_backend_available,
 )
 from app.model import enqueue
+from app.product_identify import identify_products
 from app.service import (
     check_version,
     command,
@@ -104,6 +124,13 @@ from app.service import (
     takeover,
 )
 from app.speech import SpeechError, cached_render, render_message
+from app.staged_uploads import (
+    StagedUpload,
+    StagedUploadUnavailable,
+    discard_staged_upload,
+    resolve_staged_upload,
+    stage_upload,
+)
 
 router = APIRouter()
 attempts: dict[str, deque] = defaultdict(deque)
@@ -258,6 +285,62 @@ def claim(db: DB, auth: Auth):
     return {"ok": True}
 
 
+def _preference_view(item: CustomerPreference) -> dict:
+    return {
+        "key": item.key,
+        "value": item.value,
+        "version": item.version,
+        "consent_at": item.consent_at.isoformat(),
+        "expires_at": item.expires_at.isoformat(),
+        "revoked": item.revoked,
+    }
+
+
+@router.get("/preferences")
+def read_preferences(db: DB, auth: Auth):
+    if not auth.user_id:
+        raise HTTPException(403, "登录买家后可启用偏好记忆")
+    if is_seller(auth, db):
+        raise HTTPException(403, "偏好记忆仅面向买家账号")
+    active_preferences(db, auth.owner)
+    db.commit()
+    rows = db.scalars(
+        select(CustomerPreference).where(
+            CustomerPreference.owner == auth.owner,
+            CustomerPreference.key.in_(PREFERENCE_KEYS),
+            CustomerPreference.revoked.is_(False),
+        )
+    )
+    return [_preference_view(item) for item in rows if item.expires_at > now()]
+
+
+@router.put("/preferences")
+def write_preference(body: PreferenceInput, db: DB, auth: Auth):
+    if not auth.user_id:
+        raise HTTPException(403, "登录买家后可启用偏好记忆")
+    if is_seller(auth, db):
+        raise HTTPException(403, "偏好记忆仅面向买家账号")
+    if not body.consent:
+        raise HTTPException(422, "保存偏好需要明确授权")
+    item = upsert_preference(db, auth.owner, body.key, body.value, None)
+    db.commit()
+    return _preference_view(item)
+
+
+@router.delete("/preferences/{key}")
+def delete_preference(key: str, db: DB, auth: Auth):
+    if not auth.user_id:
+        raise HTTPException(403, "登录买家后可启用偏好记忆")
+    if is_seller(auth, db):
+        raise HTTPException(403, "偏好记忆仅面向买家账号")
+    if key not in PREFERENCE_KEYS:
+        raise HTTPException(404, "偏好项不存在")
+    if not revoke_preference(db, auth.owner, key):
+        raise HTTPException(404, "偏好项不存在或已撤回")
+    db.commit()
+    return {"ok": True}
+
+
 @router.get("/services")
 def list_services(db: DB, auth: Auth):
     require_buyer(auth, db)
@@ -296,7 +379,10 @@ def create_service(body: NewService, request: Request, db: DB, auth: Auth):
         title=body.content[:60],
         product=product_name,
         summary={},
-        agent_state={"product_context": product_context} if product_context else {},
+        agent_state={
+            **({"product_context": product_context} if product_context else {}),
+            "care_card": build_care_card(db, auth.owner),
+        },
     )
     db.add(service)
     db.flush()
@@ -714,14 +800,17 @@ def propose(ref: str, body: Proposal, request: Request, db: DB, auth: Auth):
     return detail_dto(db, service, auth)
 
 
+MAX_ATTACHMENT_BYTES = 25 * 1024 * 1024
+
+
 @router.post("/services/{ref}/attachments")
 async def upload(
     ref: str, request: Request, db: DB, auth: Auth, file: Annotated[UploadFile, File()]
 ):
-    data = await file.read(10 * 1024 * 1024 + 1)
+    data = await file.read(MAX_ATTACHMENT_BYTES + 1)
     await file.close()
-    if not data or len(data) > 10 * 1024 * 1024:
-        raise HTTPException(413, "请选择不超过 10 MB 的附件")
+    if not data or len(data) > MAX_ATTACHMENT_BYTES:
+        raise HTTPException(413, f"请选择不超过 {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB 的附件")
     mime = ""
     try:
         if data.startswith(b"%PDF-"):
@@ -795,6 +884,57 @@ async def upload(
     except Exception:
         path.unlink(missing_ok=True)
         raise
+    return detail_dto(db, service, auth)
+
+
+@router.post("/services/{ref}/attachments/staged")
+def attach_staged(
+    ref: str, body: StagedAttachment, request: Request, db: DB, auth: Auth
+):
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    owner_only(service, auth)
+    if previous:
+        return detail_dto(db, service, auth)
+    if service.status == "closed":
+        raise HTTPException(409, "服务已结束")
+    if (
+        db.scalar(
+            select(func.count()).select_from(Attachment).where(Attachment.session_id == service.id)
+        )
+        >= 12
+    ):
+        raise HTTPException(409, "每项服务最多保存 12 个附件")
+    try:
+        staged = resolve_staged_upload(body.token, auth.owner)
+    except StagedUploadUnavailable as exc:
+        raise HTTPException(404, "图片暂存已失效，请重新选择图片") from exc
+    item = Attachment(
+        session_id=service.id,
+        name=staged.name,
+        mime=staged.mime,
+        size=staged.size,
+        sha256=staged.sha256,
+    )
+    db.add(item)
+    db.flush()
+    folder = Path(get_settings().upload_dir)
+    folder.mkdir(parents=True, exist_ok=True, mode=0o700)
+    target = folder / item.id
+    try:
+        staged.path.replace(target)
+    except FileNotFoundError as exc:
+        raise HTTPException(409, "图片暂存已被使用，请重新选择图片") from exc
+    target.chmod(0o600)
+    event(db, service, auth.owner, "attachment", f"已上传材料：{item.name}")
+    record_command(db, key, fingerprint, service)
+    try:
+        db.commit()
+    except Exception:
+        if target.is_file() and not staged.path.exists():
+            target.replace(staged.path)
+        raise
+    discard_staged_upload(staged, include_data=False)
     return detail_dto(db, service, auth)
 
 
@@ -912,6 +1052,77 @@ def resources(db: DB, q: str = Query(default="", max_length=500), kind: str = ""
         "documents": [document_dto(db, d) for d in docs],
         "passages": retrieve(db, q) if q else [],
     }
+
+
+@router.post("/products/identify")
+async def identify_product(
+    auth: Auth,
+    files: Annotated[list[UploadFile] | None, File()] = None,
+    extra_text: Annotated[str, Form()] = "",
+    upload_tokens: Annotated[list[str] | None, Form()] = None,
+):
+    files = files or []
+    upload_tokens = upload_tokens or []
+    if bool(files) == bool(upload_tokens):
+        raise HTTPException(422, "请提供至少一张图片")
+    if max(len(files), len(upload_tokens)) > 4:
+        raise HTTPException(422, "每次最多识别 4 张图片")
+    staged_uploads: list[StagedUpload] = []
+    created_uploads: list[StagedUpload] = []
+    succeeded = False
+    try:
+        if upload_tokens:
+            try:
+                staged_uploads = [
+                    resolve_staged_upload(token, auth.owner) for token in upload_tokens
+                ]
+            except StagedUploadUnavailable as exc:
+                raise HTTPException(404, "图片暂存已失效，请重新选择图片") from exc
+        for upload in files:
+            try:
+                data = await upload.read(MAX_ATTACHMENT_BYTES + 1)
+            finally:
+                await upload.close()
+            if not data or len(data) > MAX_ATTACHMENT_BYTES:
+                raise HTTPException(
+                    413,
+                    f"请选择不超过 {MAX_ATTACHMENT_BYTES // (1024 * 1024)} MB 的附件",
+                )
+            try:
+                with Image.open(io.BytesIO(data)) as img:
+                    if img.width * img.height > 25_000_000:
+                        raise ValueError()
+                    mime = Image.MIME.get(img.format, "")
+                    img.verify()
+                if mime not in {"image/jpeg", "image/png", "image/webp"}:
+                    raise ValueError()
+            except (
+                ValueError,
+                SyntaxError,
+                OSError,
+                UnidentifiedImageError,
+                Image.DecompressionBombError,
+            ) as exc:
+                raise HTTPException(415, "支持有效的 JPG、PNG 或 WebP 图片") from exc
+            suffix = Path(upload.filename or "").suffix.lower()
+            if suffix not in {".jpg", ".jpeg", ".png", ".webp"}:
+                suffix = ""
+            staged = stage_upload(
+                auth.owner,
+                Path(upload.filename or f"图片{suffix}").name,
+                mime,
+                data,
+            )
+            staged_uploads.append(staged)
+            created_uploads.append(staged)
+        result = await identify_products([item.path for item in staged_uploads], extra_text)
+        result["uploads"] = [item.public_view() for item in staged_uploads]
+        succeeded = True
+        return result
+    finally:
+        if not succeeded:
+            for item in created_uploads:
+                discard_staged_upload(item)
 
 
 @router.get("/products")

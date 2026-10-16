@@ -47,10 +47,14 @@ def ingest(catalog_only: bool = False) -> None:
                         kind=kind,
                         language=item.get("manual_language", item.get("language", "")),
                         product_numbers=["T2080"],
+                        product_category="robovac",
                     )
                     db.add(old)
-                elif "T2080" not in old.product_numbers:
-                    old.product_numbers = [*old.product_numbers, "T2080"]
+                else:
+                    if "T2080" not in old.product_numbers:
+                        old.product_numbers = [*old.product_numbers, "T2080"]
+                    if not old.product_category:
+                        old.product_category = "robovac"
     if catalog_only:
         print("官方资料目录已导入")
         return
@@ -113,6 +117,15 @@ def import_competition(path_value: str | None = None) -> None:
     print(json.dumps(report, ensure_ascii=False, indent=2))
 
 
+def vector_sync() -> None:
+    """全量重建向量库 published 集合（清空后按 PG 重写），并打印三集合状态。"""
+    from app.vector_store import stats, sync_all
+
+    with SessionLocal.begin() as db:
+        report = sync_all(db)
+    print(json.dumps({**report, **stats()}, ensure_ascii=False, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -122,11 +135,14 @@ def main() -> None:
     sub.add_parser("ingest").add_argument("--catalog-only", action="store_true")
     competition = sub.add_parser("import-competition")
     competition.add_argument("--path")
+    sub.add_parser("vector-sync")
     args = parser.parse_args()
     if args.command == "ingest":
         ingest(args.catalog_only)
     elif args.command == "import-competition":
         import_competition(args.path)
+    elif args.command == "vector-sync":
+        vector_sync()
     else:
         password = getpass.getpass("工作人员密码（至少 10 位）: ")
         if len(password) < 10 or password != getpass.getpass("再次输入密码: "):

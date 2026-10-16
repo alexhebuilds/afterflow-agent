@@ -692,3 +692,9 @@ class SatisfactionInput(Strict):
     expected_version: int = Field(ge=1)
     score: int = Field(ge=1, le=5)
     nps_score: Literal["promoter", "passive", "detractor"] = "passive"
+
+
+class TicketDepositInput(Strict):
+    """工单沉淀 run 提交体：调用方补充事实（如已确认 PN），值为字符串，多值用换行分隔。"""
+
+    supplements: dict[str, str] = Field(default_factory=dict)

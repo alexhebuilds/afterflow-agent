@@ -66,6 +66,7 @@ KNOWLEDGE_HEADERS = (
     "PDT",
 )
 DEALER_HEADERS = ("country", "seller")
+
 ORDER_REF = re.compile(r"Anker\d{3}", re.IGNORECASE)
 URL_REF = re.compile(r"(?:https?://|mailto:)[^\s<>\"']+")
 PLACEHOLDERS = {"", "/", "-", "n/a", "none", "用户未提供需询问"}
@@ -418,6 +419,7 @@ def parse_knowledge(sheet: Worksheet) -> list[dict[str, Any]]:
     records = []
     for row in populated_rows(sheet, len(KNOWLEDGE_HEADERS)):
         values = [text(sheet.cell(row, column).value) for column in range(1, 11)]
+        category_path = values[:3]
         visible = values[7].casefold() == "visible"
         published = values[6].casefold() == "published"
         title = values[3]
@@ -427,7 +429,7 @@ def parse_knowledge(sheet: Worksheet) -> list[dict[str, Any]]:
                 "source_sheet": sheet.title,
                 "source_row": row,
                 "domain": knowledge_domain(values[0]),
-                "category_path": values[:3],
+                "category_path": category_path,
                 "title": title,
                 "content": values[4],
                 "source_type": values[5],

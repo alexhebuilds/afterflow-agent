@@ -69,6 +69,10 @@ class StartAnalysis(Input):
         return value
 
 
+class StagedAttachment(Input):
+    token: str = Field(min_length=40, max_length=64, pattern=r"^[A-Za-z0-9_-]+$")
+
+
 class SpeechRenderView(BaseModel):
     media_id: str = Field(pattern=r"^[0-9a-f]{64}$")
     url: str
@@ -149,3 +153,18 @@ class KnowledgeAction(Input):
     action: Literal["review", "check", "publish", "reject", "rollback"]
     expected_version: int
     reason: str = Field(min_length=2, max_length=2000)
+
+
+class PreferenceInput(Input):
+    key: Literal["language", "region", "recent_product"]
+    value: dict = Field(max_length=10)
+    consent: bool
+
+
+class PreferenceView(BaseModel):
+    key: str
+    value: dict
+    version: int
+    consent_at: str
+    expires_at: str
+    revoked: bool

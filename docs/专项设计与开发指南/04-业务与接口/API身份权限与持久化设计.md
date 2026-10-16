@@ -17,6 +17,8 @@
 
 `POST /api/v1/services` 使用受控 `product_id`，拒绝自由 `product` 和未定义字段；有首轮附件时传 `defer_analysis=true`，上传后由 `/services/{ref}/start-analysis` 启动原消息。后续消息使用 `attachment_refs`；缺引用且 `use_images=true` 的请求仍有最新两项视觉材料兼容回退，不能承诺任何请求均禁止跨消息取图。
 
+纯文字首次求助使用 `defer_analysis=false`，由 `POST /services` 建档并直接启动分析；有图片时才使用 `defer_analysis=true`，创建持久记录并跳转详情页，再通过 `POST /services/{ref}/attachments` 保存图片，最后调用 `start-analysis`。异常中断且尚无运行的记录可在详情页显式重发 `start-analysis`。图片和产品理解均发生在跳转后的首轮任务中。`POST /products/identify` 及 30 分钟主体绑定暂存令牌继续作为显式产品识别合同，`POST /services/{ref}/attachments/staged` 可将其一次性转为服务附件，但不再是首页首次求助的前置步骤。任何附件失败都不得继续调用 `start-analysis`。
+
 这是单组织实现：所有工作人员可查看队列/维护知识，回复和订单授权要求有效接管；未实现 OIDC、多租户/店铺/队列授权与独立审批。版本使用请求体 `expected_version`，冲突返回 409；详情读取全部消息。SSE 已提供 `schema_version/audience/payload` 的 `changed` 信封，仍驱动快照重取。运行时代码保留 `visitor/seller`，目标 `guest/staff` 的显式映射待冻结。
 
 `app/api/agent.py` 已提供 `/api/v1/services/{ref}` 下的材料、步骤反馈、授权/撤销、购买核验、确认 challenge、登记、取消/重试/交 AI、业务审核与运行归档，旧 `/api` 同等鉴权兼容。确认令牌仅在买家点击时签发，只存摘要；确认事务校验主体、版本、时效、快照 SHA、规则及权益，创建业务单、操作和人工队列。地址目前只接收带 `***` 的摘要，未实现加密地址资源；独立审批、完整履约回执、分页、生命周期和兼容门禁待完成。启动及验证见[后端说明](../../../backend/README.md)。

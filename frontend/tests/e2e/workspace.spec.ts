@@ -415,22 +415,50 @@ test('real buyer services persist across reload, stay isolated, and attach real 
   await outsider.close()
 })
 
-test('new service uploads evidence before starting first-turn analysis', async ({ page }) => {
-  await ensureBuyer(page)
-  const requestOrder: string[] = []
+test('ambiguous product candidates render as catalog cards and continue after selection', async ({ page }) => {
+  await createService(page, 'S1 Pro 坏了，查保修，我想退款')
+
+  await expect(page.getByRole('heading', { name: '请选择与你设备一致的产品' }))
+    .toBeVisible({ timeout: 20_000 })
+  const choices = page.locator('.product-choice-card')
+  await expect.poll(() => choices.count()).toBeGreaterThanOrEqual(2)
+  const s1Pro = choices.filter({ hasText: 'T2080' })
+  await expect(s1Pro).toContainText('eufy S1 Pro')
+  await expect(s1Pro).toContainText('确认这是我的设备')
+  await expect(s1Pro.locator('img')).toBeVisible()
+
+  await s1Pro.click()
+  await expect(page.getByText('eufy S1 Pro · T2080 / 服务记录')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '请选择与你设备一致的产品' })).toHaveCount(0)
+})
+
+test('new service navigates before uploading and starting first-turn image analysis', async ({ page }) => {
+  const requests: { kind: string; pagePath: string }[] = []
+  const serviceRequestOrder: string[] = []
+  let createPayload: { defer_analysis?: boolean } = {}
   let startPayload: { attachment_refs?: string[]; message_id?: string } = {}
   page.on('request', request => {
-    if (request.method() !== 'POST') return
     const path = new URL(request.url()).pathname
-    if (/\/api\/v1\/services$/.test(path)) requestOrder.push('create')
-    else if (/\/attachments$/.test(path)) requestOrder.push('upload')
+    if (/\/support\/services\/[\w-]+$/.test(new URL(page.url()).pathname) && path.endsWith('.mp4')) {
+      serviceRequestOrder.push('video')
+    }
+    if (request.method() !== 'POST') return
+    if (/\/api\/v1\/services$/.test(path)) {
+      requests.push({ kind: 'create', pagePath: new URL(page.url()).pathname })
+      createPayload = request.postDataJSON()
+    }
+    else if (/\/products\/identify$/.test(path)) requests.push({ kind: 'identify', pagePath: new URL(page.url()).pathname })
+    else if (/\/attachments$/.test(path)) {
+      requests.push({ kind: 'upload', pagePath: new URL(page.url()).pathname })
+      serviceRequestOrder.push('upload')
+    }
     else if (/\/start-analysis$/.test(path)) {
-      requestOrder.push('start')
+      requests.push({ kind: 'start', pagePath: new URL(page.url()).pathname })
       startPayload = request.postDataJSON()
     }
   })
   await page.goto('/support/start')
-  await page.getByLabel('设备遇到了什么情况？').fill('图中产品外壳破损，请帮我核实')
+  await page.getByLabel('设备遇到了什么情况？').fill('T6010 图中产品外壳破损，请帮我核实')
   await page.locator('.issue-upload input[type=file]').setInputFiles({
     name: 'damage.png',
     mimeType: 'image/png',
@@ -439,12 +467,102 @@ test('new service uploads evidence before starting first-turn analysis', async (
       'base64',
     ),
   })
-  await page.getByRole('button', { name: '开始处理', exact: true }).click()
-  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  const start = page.getByRole('button', { name: '开始处理', exact: true })
+  await expect(start).toBeEnabled({ timeout: 20_000 })
+  expect(requests).toEqual([])
+  await start.click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/, { timeout: 25_000 })
   await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
-  expect(requestOrder.slice(0, 3)).toEqual(['create', 'upload', 'start'])
+  await expect(page.getByText('eufy Bottle Washer S1 Pro · T6010 / 服务记录')).toBeVisible()
+  expect(requests.map(item => item.kind)).toEqual(['create', 'upload', 'start'])
+  expect(createPayload.defer_analysis).toBe(true)
+  expect(requests[0].pagePath).toBe('/support/start')
+  expect(requests.slice(1).every(item => /\/support\/services\/[\w-]+$/.test(item.pagePath))).toBe(true)
   expect(startPayload.message_id).toBeTruthy()
   expect(startPayload.attachment_refs).toHaveLength(1)
+  const uploadIndex = serviceRequestOrder.indexOf('upload')
+  const videoIndex = serviceRequestOrder.indexOf('video')
+  expect(uploadIndex).toBeGreaterThanOrEqual(0)
+  expect(videoIndex === -1 || uploadIndex < videoIndex).toBe(true)
+})
+
+test('image-only service keeps the selected file readable after navigation', async ({ page }) => {
+  await page.goto('/support/start')
+  await page.locator('.issue-upload input[type=file]').setInputFiles({
+    name: 'image-only.webp',
+    mimeType: 'image/webp',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC',
+      'base64',
+    ),
+  })
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.locator('.message.buyer')).toContainText('我上传了图片，请帮我分析设备的问题。')
+  await expect(page.locator('.message.buyer .message-attachments')).toContainText('image-only.webp')
+  await expect(page.getByText('材料已上传，分析已启动')).toBeVisible()
+})
+
+test('text-only service starts analysis immediately without waiting for materials', async ({ page }) => {
+  let createPayload: { defer_analysis?: boolean } = {}
+  page.on('request', request => {
+    if (request.method() === 'POST' && /\/api\/v1\/services$/.test(new URL(request.url()).pathname)) {
+      createPayload = request.postDataJSON()
+    }
+  })
+  await page.goto('/support/start')
+  await page.getByLabel('设备遇到了什么情况？').fill('T2080 充不上电，指示灯持续闪烁')
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.getByRole('heading', { name: '上传本轮材料后开始分析' })).toHaveCount(0)
+  expect(createPayload.defer_analysis).toBe(false)
+})
+
+test('an interrupted deferred service can be started from its detail page', async ({ page }) => {
+  await page.goto('/support/start')
+  const identity = await (await page.request.get('/api/v1/auth/me')).json()
+  const response = await page.request.post('/api/v1/services', {
+    headers: {
+      'X-CSRF-Token': identity.csrf,
+      'Idempotency-Key': `e2e-deferred-${Date.now()}`,
+    },
+    data: { content: 'T2080 待恢复的首轮分析', product_id: null, defer_analysis: true },
+  })
+  expect(response.status()).toBe(201)
+  const service = await response.json()
+  await page.goto(`/support/services/${service.service_ref}`)
+  await expect(page.getByRole('button', { name: '直接开始分析' })).toBeVisible()
+  await page.getByRole('button', { name: '直接开始分析' }).click()
+  await expect(page.getByRole('heading', { name: '上传本轮材料后开始分析' })).toHaveCount(0)
+})
+
+test('first-turn upload timeout stays retryable in the service workspace', async ({ page }) => {
+  let uploadAttempts = 0
+  await page.route(/\/api\/v1\/services\/[^/]+\/attachments$/, async route => {
+    uploadAttempts++
+    if (uploadAttempts === 1) {
+      await route.fulfill({ status: 408, contentType: 'text/html', body: '<h1>408 Request Time-out</h1>' })
+      return
+    }
+    await route.continue()
+  })
+  await page.goto('/support/start')
+  await page.getByLabel('设备遇到了什么情况？').fill('T6010 图片显示设备外壳损坏')
+  await page.locator('.issue-upload input[type=file]').setInputFiles({
+    name: 'timeout.webp',
+    mimeType: 'image/webp',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC',
+      'base64',
+    ),
+  })
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.getByRole('alert')).toContainText('图片上传超时，请检查网络后重试。服务记录已保留。')
+  await page.getByRole('button', { name: '重试上传并开始分析' }).click()
+  await expect(page.locator('.message.buyer .message-attachments')).toContainText('timeout.webp')
+  await expect(page.getByText('材料已上传，分析已启动')).toBeVisible()
+  expect(uploadAttempts).toBe(2)
 })
 
 test('real worker takeover, reply via SSE, buyer confirmation, closure and rating', async ({ page, browser }) => {
@@ -558,12 +676,14 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   await expect(digitalHumanImage).toBeVisible()
   expect(await digitalHumanImage.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
   await expect(digitalHuman).toHaveAttribute('data-avatar-state', 'idle')
+  await expect(digitalHuman.locator('video')).toHaveCount(1)
   const idleVideo = digitalHuman.locator('video[data-state="idle"]')
   await expect.poll(() => idleVideo.evaluate(video => (video as HTMLVideoElement).readyState)).toBeGreaterThanOrEqual(2)
   expect(await idleVideo.evaluate(video => (video as HTMLVideoElement).videoWidth)).toBe(1280)
   await page.getByRole('button', { name: '播放小序欢迎语' }).click()
   await expect(digitalHuman.locator('header small')).toHaveText('同步欢迎语')
   await expect(digitalHuman).toHaveAttribute('data-avatar-state', 'welcome')
+  await expect(digitalHuman.locator('video')).toHaveCount(1)
   await expect(digitalHuman).toHaveClass(/is-speaking/)
   const welcomeVideo = digitalHuman.locator('video[data-state="welcome"]')
   await expect.poll(() => welcomeVideo.evaluate(video => (video as HTMLVideoElement).duration)).toBeGreaterThan(5)

@@ -57,6 +57,7 @@ from app.agent.schemas import (
 )
 from app.agent.tools import build_diagnostic_hypotheses, execute_agent_tool
 from app.agent.understanding import analyze_text, enrich_understanding, resolve_routes
+from app.care import care_card_greeting
 from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import (
@@ -131,6 +132,31 @@ EN_FIELD_QUESTIONS = {
     "fault_evidence": "Upload a relevant photo, then select that attachment.",
     "diagnosis": "Complete the applicable official troubleshooting steps and report the result.",
 }
+
+
+_VISUAL_DEPENDENT_REQUEST = re.compile(
+    r"(?:看|识别|分析|检查).{0,6}(?:图|图片|照片|画面)|"
+    r"(?:图|图片|照片|画面)(?:中|里|上|显示|可见)|"
+    r"(?:破损|裂纹|开裂|凹陷|划痕|烧蚀|焦黑|缺件|少件)|"
+    r"(?:look|identify|analy[sz]e|check).{0,12}(?:image|photo|picture)|"
+    r"(?:damage|crack|dent|scratch|burn mark|missing part)",
+    re.I,
+)
+
+
+def visual_clarification_required(understanding: dict) -> bool:
+    """Only block on an unusable image when the request actually depends on it."""
+    symptom = str(understanding.get("symptom") or "")
+    if _VISUAL_DEPENDENT_REQUEST.search(symptom):
+        return True
+    if understanding.get("fault_candidates"):
+        return False
+    return not any(
+        item.get("intent") in {"usage", "logistics", "after_sales", "policy"}
+        for item in understanding.get("intents", [])
+    )
+
+
 EN_RESPONSES = {
     "当前信息仍无法核实，已请求工作人员协助。": (
         "The information still cannot be verified. Staff assistance has been requested."
@@ -184,6 +210,7 @@ class GraphState(TypedDict, total=False):
     result_refs: list[str]
     response: dict
     stop: bool
+    awaiting_product_confirmation: bool
     resume_from: str
 
 
@@ -498,7 +525,21 @@ def active_tasks(db, service):
     )
 
 
-def conversation_history(db, service, source_message_id, limit=12, max_chars=6000):
+def conversation_history(
+    db,
+    service,
+    source_message_id,
+    limit=12,
+    max_chars=6000,
+    tail_limit=20,
+    tail_max_chars=1200,
+):
+    """短期记忆窗口：预算内最近消息原文 + 更早消息的确定性摘要。
+
+    摘要覆盖"消息条数超出 limit 或字符预算超出 max_chars"而被窗口
+    挤出的消息，是对原文的截断压缩（不生成新内容，不新增期限与保
+    证），保证长会话头部的故障描述不会随窗口滚动而消失。
+    """
     source = db.get(Message, source_message_id)
     if not source or source.session_id != service.id:
         return []
@@ -510,19 +551,49 @@ def conversation_history(db, service, source_message_id, limit=12, max_chars=600
                 Message.created_at < source.created_at,
             )
             .order_by(Message.created_at.desc(), Message.id.desc())
-            .limit(limit)
+            .limit(limit + tail_limit)
         )
     )
-    newest_first = []
+    window_candidates = rows[:limit]
+    tail_candidates = rows[limit:]
+    window_budget = (
+        max_chars - tail_max_chars if tail_candidates else max_chars
+    )
+    window_rows = []
     used = 0
-    for item in rows:
+    for item in window_candidates:
         content = item.content.strip()[:1200]
         if not content:
             continue
-        remaining = max_chars - used
+        remaining = window_budget - used
         if remaining <= 0:
             break
         content = content[:remaining]
+        window_rows.append((item, content))
+        used += len(content)
+    # 预算截断后未进窗口的候选（较新）与窗口外的更早消息一起降级进摘要；
+    # 列表保持时间倒序，遍历时取反即为会话头部优先。
+    summary_sources = window_candidates[len(window_rows) :] + tail_candidates
+    tail_text = ""
+    if summary_sources:
+        # 条目越多每行配额越小，保证尽可能多的被挤出消息留下痕迹。
+        per_line = min(160, max(40, tail_max_chars // len(summary_sources)))
+        lines = []
+        used = 0
+        for item in reversed(summary_sources):  # 会话头部优先保留。
+            content = item.content.strip()[:per_line]
+            if not content:
+                continue
+            remaining = tail_max_chars - used
+            if remaining <= 0:
+                break
+            content = content[:remaining]
+            lines.append(f"{'用户' if item.role == 'buyer' else '客服'}：{content}")
+            used += len(lines[-1])
+        if lines:
+            tail_text = f"[更早对话摘要] {'；'.join(lines)}"[:tail_max_chars]
+    newest_first = []
+    for item, content in window_rows:
         newest_first.append(
             {
                 "role": "user" if item.role == "buyer" else "assistant",
@@ -530,12 +601,26 @@ def conversation_history(db, service, source_message_id, limit=12, max_chars=600
                 "content": content,
             }
         )
-        used += len(content)
-    return list(reversed(newest_first))
+    history = list(reversed(newest_first))
+    if tail_text:
+        history.insert(
+            0,
+            {
+                "role": "assistant",
+                "source_role": "summary",
+                "content": tail_text,
+            },
+        )
+    return history
 
 
 async def execute_graph(runtime, initial):
-    configured = bool(get_settings().llm_api_key and get_settings().llm_model)
+    settings = get_settings()
+    configured = bool(settings.llm_api_key and settings.llm_model)
+    understanding_configured = bool(
+        settings.llm_api_key
+        and (settings.llm_understand_model or settings.llm_model)
+    )
 
     async def understand(state):
         runtime.checkpoint(
@@ -566,6 +651,12 @@ async def execute_graph(runtime, initial):
                 }
                 for task in active_tasks(db, service)[-5:]
             ]
+            care_card = service.agent_state.get("care_card") or {}
+            care_context = {
+                key: care_card.get(key)
+                for key in ("open_tasks", "recent_resolutions", "follow_ups")
+                if care_card.get(key)
+            }
             media_items = []
             if job.use_images:
                 attachment_refs = list(msg.attachment_refs or [])
@@ -632,9 +723,16 @@ async def execute_graph(runtime, initial):
                 )
         query_examples = query_support["examples"]
         parsed = apply_query_support(local, query_examples)
+        understanding_source = "deterministic"
+        deterministic_product_clarification = bool(
+            not images
+            and local.product_resolution.status == "needs_clarification"
+            and local.product_resolution.candidate_product_numbers
+        )
         # Obvious emergency/user-human requests never wait for a model.
         if (
-            configured
+            understanding_configured
+            and not deterministic_product_clarification
             and not local.safety
             and not local.human_requested
             and local.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
@@ -664,9 +762,13 @@ async def execute_graph(runtime, initial):
                     "speaking rate alone. Respect negation, quotations, hypothetical examples, "
                     "and informational questions. voice_acoustic is an unverified aggregate "
                     "arousal hint only: it may support, but never independently establish anger, "
-                    "complaint risk, safety risk, urgency, or a business action. Product "
-                    "candidates/OCR observations are inferred "
-                    "only. Do not confirm order ownership. For images: report only directly "
+                    "complaint risk, safety risk, urgency, or a business action. "
+                    "care_context lists prior open requests, recent resolutions, and human-handoff "
+                    "follow-ups from other services. It is the only cross-session care source: "
+                    "state only facts present in it, anchor references to service_ref and "
+                    "timestamps, and never fabricate familiarity. Product candidates/OCR "
+                    "observations are inferred only. Do not confirm order ownership. For images: "
+                    "report only directly "
                     "visible facts. For each observation populate observation_type, "
                     "attachment_index, region_label, normalized region coordinates, quality, "
                     "visible_text, product_number only when visibly readable, part_id, part_name, "
@@ -682,6 +784,7 @@ async def execute_graph(runtime, initial):
                         "message": content,
                         "conversation_history": history,
                         "active_tasks": task_context,
+                        "care_context": care_context,
                         "confirmed_facts": known,
                         "understanding_support": query_examples,
                         "voice_acoustic": voice_acoustic,
@@ -692,9 +795,15 @@ async def execute_graph(runtime, initial):
                     runtime,
                     images=model_images if settings.llm_vision else [],
                     videos=direct_videos,
+                    profile="understanding",
                 )
+                understanding_source = "model_and_deterministic"
             except ProviderError:
                 parsed = apply_query_support(local, query_examples)
+                # The deterministic parser already covers intent, product, fault,
+                # safety, explicit human requests and emotion. A slow or malformed
+                # provider response must not fail the entire customer turn.
+                understanding_source = "deterministic_fallback"
         parsed = enrich_understanding(parsed, content)
         parsed = apply_query_support(parsed, query_examples)
         parsed.visual_product_candidates = local_visual_candidates
@@ -952,6 +1061,9 @@ async def execute_graph(runtime, initial):
                             "attachment_refs": visual_attachment_refs(images)
                             or [item.attachment_ref for item in media_issues],
                             "quality_codes": qualities or media_codes or ["no_observation"],
+                            "blocking": visual_clarification_required(
+                                parsed.model_dump()
+                            ),
                         },
                         (
                             visual_attachment_ref(images[0])
@@ -1024,6 +1136,9 @@ async def execute_graph(runtime, initial):
                     confidence_method="visual-text-conflict-resolved.v1",
                 )
             current_evidence = facts(db, service)
+            awaiting_product_confirmation = not bool(
+                value(current_evidence, "product")
+            )
             emotion_state = advance_emotion_state(
                 service.agent_state.get("emotion"),
                 emotion,
@@ -1148,7 +1263,10 @@ async def execute_graph(runtime, initial):
                 "emotion": emotion_state.model_dump(),
                 "service_context": {
                     "rules_version": normalized.rules_version,
-                    "routes": [item.model_dump() for item in normalized.route_decisions],
+                    "understanding_source": understanding_source,
+                    "routes": [
+                        item.model_dump() for item in normalized.route_decisions
+                    ],
                 },
             }
             if parsed.safety or parsed.human_requested:
@@ -1165,20 +1283,30 @@ async def execute_graph(runtime, initial):
                     "stop": True,
                     "understanding": parsed.model_dump(),
                     "normalized_request": normalized.model_dump(),
+                    "understanding_source": understanding_source,
                 }
         result = {
             "understanding": parsed.model_dump(),
             "normalized_request": normalized.model_dump(),
+            "understanding_source": understanding_source,
             "stop": False,
+            "awaiting_product_confirmation": awaiting_product_confirmation,
         }
         runtime.complete(
             "understand",
             {
                 "understanding_sha256": sha(parsed.model_dump()),
                 "normalized_request_sha256": sha(normalized.model_dump()),
+                "understanding_source": understanding_source,
                 "stop": False,
+                "awaiting_product_confirmation": awaiting_product_confirmation,
             },
-            recovery={"resume_from": "dispatch", "safe_after": "understand"},
+            recovery={
+                "resume_from": (
+                    "respond" if awaiting_product_confirmation else "dispatch"
+                ),
+                "safe_after": "understand",
+            },
             graph_state={**state, **result},
         )
         return result
@@ -1526,19 +1654,20 @@ async def execute_graph(runtime, initial):
     graph.add_conditional_edges(
         START,
         lambda state: state.get("resume_from", "understand"),
-        {"understand": "understand", "dispatch": "dispatch"},
+        {"understand": "understand", "dispatch": "dispatch", "respond": "respond"},
     )
     graph.add_conditional_edges(
         "understand",
         lambda state: (
             END
             if state.get("stop")
-            else (
-                "respond"
-                if state["understanding"].get("dialogue_act")
+            else "respond"
+            if (
+                state.get("awaiting_product_confirmation")
+                or state["understanding"].get("dialogue_act")
                 in {"greeting", "thanks", "acknowledgement"}
-                else "dispatch"
             )
+            else "dispatch"
         ),
     )
     graph.add_edge("dispatch", "reduce")
@@ -1892,6 +2021,51 @@ def decide_response(db, service, understanding):
             },
         )
 
+    # Product identity comes before fault-area evidence. An image-only turn may
+    # legitimately be too weak for diagnosis while still producing useful
+    # catalog matches. Show those matches as selectable product cards instead
+    # of asking for a fault close-up before the product is even established.
+    if not pn:
+        visual_catalog = evidence.get("visual_catalog_candidates")
+        visual_candidate_numbers = []
+        if visual_catalog and visual_catalog.status == "inferred":
+            visual_candidate_numbers = [
+                item.get("product_number")
+                for item in visual_catalog.value.get("value", {}).get("candidates", [])
+                if item.get("product_number")
+            ]
+        candidate_numbers = (
+            (understanding.get("product_resolution") or {}).get(
+                "candidate_product_numbers", []
+            )
+            or visual_candidate_numbers
+        )
+        options = product_options(candidate_numbers) if candidate_numbers else {}
+        if options:
+            return response(
+                (
+                    "The image search produced possible products, but it cannot confirm a "
+                    "model. Select the actual product."
+                    if locale == "en" and visual_candidate_numbers
+                    else "图片外观检索只能给出候选，不能确认型号。请选择实际产品。"
+                    if visual_candidate_numbers
+                    else EN_FIELD_QUESTIONS["product"]
+                    if locale == "en"
+                    else FIELD_QUESTIONS["product"]
+                ),
+                {
+                    "id": uid(),
+                    "kind": "field",
+                    "field": "product",
+                    "options": [
+                        {"value": key, "label": title}
+                        for key, title in options.items()
+                    ],
+                },
+                kind="clarification",
+                tone=emotion_tier,
+            )
+
     part_clarification = evidence.get("visual_part_clarification")
     if part_clarification and part_clarification.status == "inferred":
         payload = part_clarification.value.get("value", {})
@@ -1910,20 +2084,26 @@ def decide_response(db, service, understanding):
     visual_clarification = evidence.get("visual_clarification")
     if visual_clarification and visual_clarification.status == "inferred":
         payload = visual_clarification.value.get("value", {})
-        return response(
-            payload.get(
-                "prompt",
-                "当前图片无法形成可核验的区域证据，请补拍故障部位。",
-            ),
-            {
-                "id": uid(),
-                "kind": "field",
-                "field": "fault_evidence",
-                "options": [],
-            },
-            kind="clarification",
-            next_action="provide_evidence",
-        )
+        blocking = payload.get("blocking")
+        if blocking is None:
+            # Old evidence rows did not record this decision. Re-evaluate them from
+            # the current turn so a later actionable text description can proceed.
+            blocking = visual_clarification_required(understanding)
+        if blocking:
+            return response(
+                payload.get(
+                    "prompt",
+                    "当前图片无法形成可核验的区域证据，请补拍故障部位。",
+                ),
+                {
+                    "id": uid(),
+                    "kind": "field",
+                    "field": "fault_evidence",
+                    "options": [],
+                },
+                kind="clarification",
+                next_action="provide_evidence",
+            )
 
     if dialogue_act in {"greeting", "thanks", "acknowledgement"} and tasks:
         card = service.agent_state.get("action_card")
@@ -1960,6 +2140,7 @@ def decide_response(db, service, understanding):
         return response(content, card, next_action=previous_next_action)
 
     if dialogue_act == "greeting":
+        care_prefix = care_card_greeting(service.agent_state.get("care_card"), locale)
         if locale == "en":
             content = (
                 f"Hello, I'm Xiaoxu. I have this service linked to {service.product}. "
@@ -1976,6 +2157,8 @@ def decide_response(db, service, understanding):
                 else "你好，我是小序。请告诉我产品型号和遇到的现象；"
                 "如果暂时不确定型号，也可以先描述问题。"
             )
+        if care_prefix:
+            content = f"{care_prefix}{content}"
         return response(content)
     if dialogue_act == "thanks":
         return response(

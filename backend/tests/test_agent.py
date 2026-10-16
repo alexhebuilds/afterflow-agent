@@ -185,6 +185,28 @@ def test_product_disambiguation_and_multi_intent_persistence(client):
         )
 
 
+def test_product_disambiguation_fast_path_skips_models_and_specialists(
+    client, monkeypatch
+):
+    identify(client, "buyer")
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-test-key")
+    monkeypatch.setattr(settings, "llm_model", "configured-test-model")
+    calls = []
+
+    async def unexpected_model_call(*args, **kwargs):
+        calls.append((args, kwargs))
+        raise AssertionError("product clarification must not wait for a model")
+
+    monkeypatch.setattr("app.agent.graph.structured", unexpected_model_call)
+    service = process(client, create(client, "S1 Pro 坏了，查保修，我想退款"))
+
+    assert service["action_card"]["field"] == "product"
+    assert calls == []
+    with SessionLocal() as db:
+        assert db.scalar(select(func.count()).select_from(Delegation)) == 0
+
+
 def test_controlled_product_context_compiles_normalized_request(client):
     identify(client)
     response = post(

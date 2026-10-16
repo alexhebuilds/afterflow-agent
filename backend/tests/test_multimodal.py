@@ -1,3 +1,4 @@
+import asyncio
 import hashlib
 import io
 import json
@@ -12,10 +13,18 @@ from sqlalchemy import select
 from test_api import identify
 
 from app.agent.parts import assess_part_evidence
-from app.agent.schemas import VisualEvidence, VisualRegion
+from app.agent.provider import ProviderError
+from app.agent.schemas import VisualEvidence, VisualProductCandidate, VisualRegion
+from app.agent.sop_seed import load_competition_sop_manifest, seed_competition_sops
 from app.config import get_settings
-from app.db import Job, SessionLocal
+from app.db import Document, Evidence, Job, Service, SessionLocal, User
 from app.media import VisualInput, ffmpeg_executable, prepare_visual_inputs
+from app.model import run_one
+from app.product_identify import (
+    IdentifyCandidate,
+    ProductIdentification,
+    _merged_candidates,
+)
 from app.visual_catalog import retrieve_visual_product_candidates
 
 
@@ -41,6 +50,48 @@ def upload(client, service, name, data):
     )
     assert response.status_code == 200, response.text
     return response.json()
+
+
+def seed_reviewed_competition_sops():
+    manifest, _ = load_competition_sop_manifest()
+    creator = User(
+        id="multimodal-sop-creator",
+        email="multimodal-sop-creator@test.invalid",
+        name="Multimodal SOP Creator",
+        password="not-used",
+        role="seller",
+    )
+    reviewer = User(
+        id="multimodal-sop-reviewer",
+        email="multimodal-sop-reviewer@test.invalid",
+        name="Multimodal SOP Reviewer",
+        password="not-used",
+        role="seller",
+    )
+    source_products = {
+        source_id: item.product
+        for item in manifest.sops
+        for source_id in item.source_ids
+    }
+    with SessionLocal.begin() as db:
+        db.add_all([creator, reviewer])
+        db.add_all(
+            [
+                Document(
+                    id=source_id,
+                    title=f"Competition source {source_id}",
+                    url=f"competition://fixture/{source_id}",
+                    kind="competition_qa",
+                    language="en",
+                    sha256="a" * 64,
+                    product_numbers=[product],
+                    visibility="public",
+                )
+                for source_id, product in source_products.items()
+            ]
+        )
+    with SessionLocal.begin() as db:
+        seed_competition_sops(db, creator.id, reviewer.id)
 
 
 def test_first_turn_waits_for_uploads_and_binds_selected_attachments(
@@ -93,6 +144,211 @@ def test_first_turn_waits_for_uploads_and_binds_selected_attachments(
         },
     )
     assert rejected.status_code == 422
+
+
+def test_understanding_provider_failure_falls_back_for_angry_image_turn(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates", lambda _images: []
+    )
+    calls = []
+
+    async def fail_understanding(
+        _schema, _instruction, _data, _runtime, images=(), **kwargs
+    ):
+        calls.append((list(images), kwargs))
+        raise ProviderError("PROVIDER_OR_SCHEMA_ERROR")
+
+    monkeypatch.setattr("app.agent.graph.structured", fail_understanding)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "T2080 你们产品怎么这么垃圾", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "angry.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+
+    assert asyncio.run(run_one())
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    assert actual["run"]["run_status"] == "completed"
+    assert calls and len(calls[0][0]) == 1
+    assert calls[0][1]["profile"] == "understanding"
+    with SessionLocal() as db:
+        service = db.scalar(
+            select(Service).where(Service.service_ref == created["service_ref"])
+        )
+        assert service
+        assert service.agent_state["emotion"]["assessment"]["level"] == "enraged"
+        assert (
+            service.agent_state["service_context"]["understanding_source"]
+            == "deterministic_fallback"
+        )
+
+
+def test_actionable_text_bypasses_failed_visual_gate_and_starts_sop(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    seed_reviewed_competition_sops()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates", lambda _images: []
+    )
+
+    created = post(
+        client,
+        "/api/services",
+        {
+            "content": "扫地机器人 S1 Pro 充不上电，指示灯闪烁",
+            "defer_analysis": True,
+        },
+    ).json()
+    uploaded = upload(client, created, "charging.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+
+    assert asyncio.run(run_one())
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    assert actual["product"].endswith("T2080")
+    assert actual["action_card"]["kind"] == "step"
+    assert actual["next_action"] == "确认基站已通电，并检查屏幕及水箱内部指示灯是否亮起。"
+    assert "当前图片无法形成可核验的区域证据" not in actual["messages"][-1]["content"]
+
+    with SessionLocal() as db:
+        service = db.scalar(
+            select(Service).where(Service.service_ref == created["service_ref"])
+        )
+        clarification = db.scalar(
+            select(Evidence).where(
+                Evidence.session_id == service.id,
+                Evidence.field == "visual_clarification",
+            )
+        )
+        assert clarification.value["value"]["blocking"] is False
+
+
+def test_image_only_unknown_product_returns_visual_candidate_cards_before_retake(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates",
+        lambda _images: [
+            VisualProductCandidate(
+                product_number="T2080",
+                product_id="a085g00000GjKGLAA3",
+                product_name="eufy S1 Pro",
+                category="RoboVac",
+                confidence_bps=7200,
+                evidence_refs=["visual-attachment"],
+                retrieval_version="catalog-test.v1",
+                visual_cues=["catalog_image_similarity"],
+            ),
+            VisualProductCandidate(
+                product_number="T6010",
+                product_id="a08e2000008jEi9AAE",
+                product_name="eufy Bottle Washer S1 Pro",
+                category="Kitchen",
+                confidence_bps=6800,
+                evidence_refs=["visual-attachment"],
+                retrieval_version="catalog-test.v1",
+                visual_cues=["catalog_image_similarity"],
+            ),
+        ],
+    )
+
+    created = post(
+        client,
+        "/api/services",
+        {"content": "我上传了图片，请帮我分析设备的问题。", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "device.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+
+    assert asyncio.run(run_one())
+    with SessionLocal() as db:
+        service = db.scalar(
+            select(Service).where(Service.service_ref == created["service_ref"])
+        )
+        assert service and service.product == "待识别产品"
+        card = service.agent_state["action_card"]
+        assert card["field"] == "product"
+        assert [item["value"] for item in card["options"]] == ["T2080", "T6010"]
+        assert "请选择实际产品" in service.agent_state["response"]["content"]
+        assert "补拍" not in service.agent_state["response"]["content"]
+
+
+def test_explicit_text_model_outranks_conflicting_visual_match():
+    bottle_washer_id = "a08e2000008jEi9AAE"
+    parsed = ProductIdentification(
+        candidates=[
+            IdentifyCandidate(
+                product_id=bottle_washer_id,
+                name="",
+                model="",
+                category="",
+                confidence_bps=9950,
+            )
+        ]
+    )
+
+    candidates = _merged_candidates(
+        parsed,
+        {bottle_washer_id: 9999},
+        "文字说明：我的设备型号是 T2080，无法充电",
+    )
+
+    assert candidates[0].model == "T2080"
+    assert candidates[0].confidence_bps == 10000
+    assert candidates[0].confidence_bps - candidates[1].confidence_bps >= 400
 
 
 def test_short_video_is_sampled_with_source_timestamps(tmp_path, monkeypatch):

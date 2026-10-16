@@ -32,6 +32,16 @@ export interface Passage {
   id: string; document_id: string; title: string; url: string; page: number | null
   content: string; sha256: string; product_numbers: string[]
 }
+export interface IdentifyCandidate {
+  product_id: string; name: string; model: string; category: string; confidence_bps: number
+}
+export interface ProductIdentification {
+  status: 'auto' | 'choice' | 'none'
+  candidates: IdentifyCandidate[]
+  observed_text: string | null
+  product_category: string | null
+  uploads: { token: string; name: string; mime: string; size: number }[]
+}
 export interface ServiceDetail extends ServiceSummary {
   messages: {
     id: string; role: string; content: string; citations: Passage[]

@@ -1262,6 +1262,86 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/attachments/staged:
+    post:
+      summary: Attach Staged
+      operationId: attach_staged_api_v1_services__ref__attachments_staged_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StagedAttachment'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/attachments/{attachment_id}:
     get:
       summary: Download
@@ -1568,6 +1648,78 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/products/identify:
+    post:
+      summary: Identify Product
+      operationId: identify_product_api_v1_products_identify_post
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Body_identify_product_api_v1_products_identify_post'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+      parameters:
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
   /api/v1/products:
     get:
       summary: Products
@@ -4188,6 +4340,29 @@ components:
       required:
       - file
       title: Body_create_transcription_api_v1_transcriptions_post
+    Body_identify_product_api_v1_products_identify_post:
+      properties:
+        files:
+          anyOf:
+          - items:
+              type: string
+              contentMediaType: application/octet-stream
+            type: array
+          - type: 'null'
+          title: Files
+        extra_text:
+          type: string
+          title: Extra Text
+          default: ''
+        upload_tokens:
+          anyOf:
+          - items:
+              type: string
+            type: array
+          - type: 'null'
+          title: Upload Tokens
+      type: object
+      title: Body_identify_product_api_v1_products_identify_post
     Body_upload_api_v1_services__ref__attachments_post:
       properties:
         file:
@@ -5515,6 +5690,19 @@ components:
       - segment_index
       - segment_count
       title: SpeechRenderView
+    StagedAttachment:
+      properties:
+        token:
+          type: string
+          maxLength: 64
+          minLength: 40
+          pattern: ^[A-Za-z0-9_-]+$
+          title: Token
+      additionalProperties: false
+      type: object
+      required:
+      - token
+      title: StagedAttachment
     StartAnalysis:
       properties:
         expected_version:

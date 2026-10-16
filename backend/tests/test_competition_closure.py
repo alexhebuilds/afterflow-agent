@@ -4,6 +4,7 @@ from types import SimpleNamespace
 
 from sqlalchemy import select
 
+from app.agent.domain import find_sops
 from app.agent.graph import normalize_request
 from app.agent.schemas import IntentCandidate, Understanding, VisualObservation, VisualRegion
 from app.agent.sop_seed import (
@@ -117,8 +118,16 @@ def test_competition_sop_manifest_requires_two_staff_and_is_idempotent():
     with SessionLocal.begin() as db:
         second = seed_competition_sops(db, creator.id, reviewer.id)
         rows = list(db.scalars(select(SOP).order_by(SOP.id)))
+        colloquial_matches = find_sops(
+            db,
+            "T2080",
+            "扫地机器人 S1 Pro 充不上电，指示灯闪烁",
+        )
     assert first["created"] == len(manifest.sops)
     assert second["existing"] == len(manifest.sops)
     assert first["manifest_sha256"] == manifest_sha256
     assert all(row.state == "published" for row in rows)
     assert all(row.published_by != row.reviewed_by for row in rows)
+    assert [item.id for item in colloquial_matches] == [
+        "competition-sop-t2080-charge-v1"
+    ]

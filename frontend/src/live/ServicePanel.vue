@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Package, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
+import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
-import { api, apiUrl, ApiError, usePortal } from './store'
-import { date, label, type ServiceDetail } from './types'
+import { api, apiUrl, ApiError, usePortal, type ApiRequestOptions } from './store'
+import { date, label, type ProductSummary, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const props = defineProps<{ serviceRef: string; staff?: boolean }>()
 const emit = defineEmits<{ changed: [] }>()
@@ -24,6 +25,7 @@ const useImages = ref(false)
 const pendingAttachmentRefs = ref<string[]>([])
 const uploadStatus = ref('')
 const failedUpload = ref<File>()
+const firstTurnFailed = ref(false)
 const messageLimit = ref(30)
 const messageQuery = ref('')
 const autoSpeechKey = 'traceweave:auto-speech'
@@ -44,6 +46,8 @@ const proposal = ref({ kind: 'troubleshoot', title: '', detail: '' })
 const transferTo = ref('')
 const members = ref<{ id: string; name: string }[]>([])
 const materialValue = ref('')
+const productChoices = ref<Record<string, ProductSummary | null>>({})
+const failedProductImages = ref<string[]>([])
 const orderRef = ref('')
 const proofId = ref('')
 const reviewNote = ref('')
@@ -52,6 +56,10 @@ const purchase = ref({ product: 'T2080', country: '', seller_name: '', purchase_
 const correctionField = ref('product')
 const correctionValue = ref('')
 const ended = computed(() => service.value?.status === 'closed')
+const awaitingFirstAnalysis = computed(() =>
+  !props.staff
+  && !service.value?.run
+  && service.value?.next_action === '上传本轮材料后开始分析')
 const buyerMilestones = computed(() => {
   const status = service.value?.status ?? 'open'
   const closed = status === 'closed'
@@ -84,6 +92,8 @@ const pendingVisualAttachments = computed(() =>
   pendingAttachments.value.filter(item =>
     item.mime.startsWith('image/') || item.mime.startsWith('video/')))
 const voiceBlocksComposer = computed(() => voice.isRecording || voice.isProcessing)
+const suspendDigitalHumanMedia = computed(() =>
+  busy.value && !!portal.pendingFirstTurn(props.serviceRef))
 const voiceHint = computed(() => {
   const endpoint = Number.isInteger(voice.endpointSeconds)
     ? String(voice.endpointSeconds)
@@ -129,6 +139,52 @@ let needsRefresh = false
 let messageBaselineReady = false
 let pendingAutoSpeech: ServiceDetail['messages'][number] | undefined
 const knownMessageIds = new Set<string>()
+const productChoiceRequests = new Map<string, Promise<ProductSummary | null>>()
+
+function productChoice(value: string | number) {
+  return productChoices.value[String(value)]
+}
+
+function productChoiceCategory(value: string | number) {
+  const choice = productChoice(value)
+  return choice?.second_category || choice?.first_category || '产品支持'
+}
+
+function productChoiceImageAvailable(value: string | number) {
+  const choice = productChoice(value)
+  return Boolean(choice?.image_url && !failedProductImages.value.includes(String(value)))
+}
+
+function markProductChoiceImageUnavailable(value: string | number) {
+  const key = String(value)
+  if (!failedProductImages.value.includes(key)) {
+    failedProductImages.value = [...failedProductImages.value, key]
+  }
+}
+
+function requestProductChoice(value: string | number) {
+  const key = String(value)
+  const existing = productChoiceRequests.get(key)
+  if (existing) return existing
+  const request = api<ProductSummary>(`/products/${encodeURIComponent(key)}`)
+    .catch(() => {
+      productChoiceRequests.delete(key)
+      return null
+    })
+  productChoiceRequests.set(key, request)
+  return request
+}
+
+async function hydrateProductChoices(value: ServiceDetail, current: number) {
+  const card = value.action_card
+  if (card?.kind !== 'field' || card.field !== 'product' || !card.options?.length) return
+  const entries = await Promise.all(card.options.map(async option => [
+    String(option.value),
+    await requestProductChoice(option.value),
+  ] as const))
+  if (current !== generation || service.value?.service_ref !== value.service_ref) return
+  productChoices.value = { ...productChoices.value, ...Object.fromEntries(entries) }
+}
 
 function speakNewReply(
   message: ServiceDetail['messages'][number],
@@ -162,6 +218,7 @@ function acceptService(value: ServiceDetail, current: number) {
   value.messages.forEach(message => knownMessageIds.add(message.id))
   messageBaselineReady = true
   service.value = value
+  void hydrateProductChoices(value, current)
   const latestReply = newReplies.at(-1)
   if (latestReply) speakNewReply(latestReply, current)
 }
@@ -205,6 +262,8 @@ watch(() => props.serviceRef, async () => {
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
+  productChoices.value = {}; failedProductImages.value = []
+  firstTurnFailed.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
   if (!props.staff) {
@@ -218,6 +277,10 @@ watch(() => props.serviceRef, async () => {
   await refresh()
   if (current !== generation || !service.value) return
   emit('changed')
+  if (!props.staff && portal.pendingFirstTurn(props.serviceRef)) {
+    await processPendingFirstTurn()
+    if (current !== generation || !service.value) return
+  }
   stream = new EventSource(apiUrl(`/services/${props.serviceRef}/events`))
   stream.onopen = () => { connection.value = 'connected' }
   stream.onerror = () => { connection.value = 'reconnecting' }
@@ -284,12 +347,99 @@ watch(() => speech.status, (status, previous) => {
 })
 onBeforeUnmount(() => { generation++; stream?.close(); speech.stop(); voice.cancel() })
 
-async function run(path: string, body: unknown): Promise<boolean> {
+async function processPendingFirstTurn() {
+  const task = portal.pendingFirstTurn(props.serviceRef)
+  if (!task || busy.value || !service.value) return
+  const current = generation
+  busy.value = true
+  firstTurnFailed.value = false
+  error.value = ''
+  try {
+    while (task.nextFileIndex < task.files.length) {
+      const file = task.files[task.nextFileIndex]
+      uploadStatus.value = `正在上传 ${file.name}（${Math.max(1, Math.ceil(file.size / 1024))} KB）`
+      const known = new Set(service.value.attachments.map(item => item.id))
+      const form = new FormData()
+      form.set('file', file)
+      const result = await api<ServiceDetail>(
+        `/services/${props.serviceRef}/attachments`,
+        'POST',
+        form,
+        { timeoutMs: 90_000 },
+      )
+      task.version = result.version
+      const uploaded = result.attachments.find(item => !known.has(item.id))
+      if (uploaded) task.attachmentRefs.push(uploaded.id)
+      task.nextFileIndex++
+      if (current !== generation) return
+      acceptService(result, current)
+    }
+    uploadStatus.value = '材料已上传，正在启动分析'
+    const result = await api<ServiceDetail>(
+      `/services/${props.serviceRef}/start-analysis`,
+      'POST',
+      {
+        expected_version: task.version,
+        message_id: task.messageId,
+        attachment_refs: task.attachmentRefs,
+        use_images: !!portal.capabilities?.vision && task.attachmentRefs.length > 0,
+      },
+    )
+    portal.clearFirstTurn(props.serviceRef)
+    if (current !== generation) return
+    acceptService(result, current)
+    uploadStatus.value = task.files.length ? '材料已上传，分析已启动' : '分析已启动'
+    emit('changed')
+  } catch (e) {
+    if (current !== generation) return
+    const file = task.files[task.nextFileIndex]
+    error.value = file
+      ? `${file.name} 上传失败，分析尚未开始：${(e as Error).message}`
+      : `分析启动失败：${(e as Error).message}`
+    uploadStatus.value = file ? `${file.name} 上传失败` : '分析启动失败'
+    firstTurnFailed.value = true
+  } finally {
+    if (current === generation) busy.value = false
+  }
+}
+
+async function startDeferredAnalysis() {
+  if (!service.value || !awaitingFirstAnalysis.value) return
+  const firstBuyerMessage = service.value.messages.find(item => item.role === 'buyer')
+  if (!firstBuyerMessage) return
+  const attachmentRefs = pendingAttachmentRefs.value.length
+    ? [...pendingAttachmentRefs.value]
+    : service.value.attachments.map(item => item.id)
+  const visualRefs = new Set(service.value.attachments
+    .filter(item => item.mime.startsWith('image/') || item.mime.startsWith('video/'))
+    .map(item => item.id))
+  if (await run('start-analysis', {
+    expected_version: service.value.version,
+    message_id: firstBuyerMessage.id,
+    attachment_refs: attachmentRefs,
+    use_images: !!portal.capabilities?.vision && attachmentRefs.some(ref => visualRefs.has(ref)),
+  })) {
+    pendingAttachmentRefs.value = []
+    useImages.value = false
+    uploadStatus.value = attachmentRefs.length ? '材料已上传，分析已启动' : '分析已启动'
+  }
+}
+
+async function run(
+  path: string,
+  body: unknown,
+  options: ApiRequestOptions = {},
+): Promise<boolean> {
   if (busy.value) return false
   const current = generation
   busy.value = true; error.value = ''
   try {
-    const result = await api<ServiceDetail>(`/services/${props.serviceRef}/${path}`, 'POST', body)
+    const result = await api<ServiceDetail>(
+      `/services/${props.serviceRef}/${path}`,
+      'POST',
+      body,
+      options,
+    )
     if (current !== generation) return false
     if (!service.value || result.version >= service.value.version) acceptService(result, current)
     emit('changed')
@@ -419,11 +569,18 @@ async function send() {
   }
 }
 async function uploadFiles(files: File[]) {
-  for (const file of files.slice(0, 4)) {
-    uploadStatus.value = `正在上传 ${file.name}`
+  let prepared: File[]
+  try {
+    prepared = await Promise.all(files.slice(0, 4).map(prepareImage))
+  } catch {
+    error.value = '材料读取失败，请重新选择后再试'
+    return
+  }
+  for (const file of prepared) {
+    uploadStatus.value = `正在上传 ${file.name}（${Math.max(1, Math.ceil(file.size / 1024))} KB）`
     const known = new Set(service.value?.attachments.map(item => item.id) ?? [])
     const form = new FormData(); form.set('file', file)
-    if (!await run('attachments', form)) {
+    if (!await run('attachments', form, { timeoutMs: 90_000 })) {
       failedUpload.value = file
       uploadStatus.value = `${file.name} 上传失败`
       return
@@ -438,7 +595,7 @@ async function uploadFiles(files: File[]) {
     }
   }
   failedUpload.value = undefined
-  uploadStatus.value = files.length ? `已上传 ${Math.min(files.length, 4)} 个材料` : ''
+  uploadStatus.value = prepared.length ? `已上传 ${prepared.length} 个材料` : ''
 }
 function messageAttachments(message: ServiceDetail['messages'][number]) {
   const refs = new Set(message.attachment_refs)
@@ -561,13 +718,17 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <div class="eyebrow">{{ ended ? '处理结果' : '下一步' }}</div>
         <h2>{{ service.next_action }}</h2>
         <div v-if="!staff && !ended" class="button-row">
+          <button v-if="awaitingFirstAnalysis" class="button primary small" :disabled="busy" @click="startDeferredAnalysis">{{ service.attachments.length ? '使用已上传材料开始分析' : '直接开始分析' }}</button>
           <button v-if="!service.handoff" class="button small" :disabled="busy" @click="action('handoff')"><Headphones :size="16" /> 请求工作人员协助</button>
           <span v-else class="quiet">已进入人工服务流程</span>
           <button class="text-link" :disabled="busy" @click="action('close')"><Check :size="15" /> 确认问题已解决</button>
         </div>
         <RouterLink v-if="ended && !staff" to="/support/start" class="text-link">有新问题？发起新服务 <ArrowUpRight :size="15" /></RouterLink>
       </div>
-      <div v-if="error" class="error" role="alert">{{ error }}</div>
+      <div v-if="error" class="error" role="alert">
+        {{ error }}
+        <button v-if="firstTurnFailed" type="button" class="text-link" :disabled="busy" @click="processPendingFirstTurn">重试上传并开始分析</button>
+      </div>
       <div v-if="service.run && !ended" class="run-progress" aria-live="polite">
         <span>{{ service.handoff ? '等待工作人员' : label(service.run.public_stage) }}</span>
         <span v-if="staff && service.emotion_tone && service.emotion_tone !== 'neutral'" class="badge emotion" :class="service.emotion_tone">{{ ({ at_risk: '投诉风险', angry: '暴怒', frustrated: '不满' } as Record<string, string>)[service.emotion_tone] }}</span>
@@ -587,6 +748,37 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       </article>
       <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card" :class="`action-${service.action_card.kind}`">
         <template v-if="service.action_card.kind === 'field'">
+          <template v-if="service.action_card.field === 'product' && service.action_card.options?.length">
+            <h3>请选择与你设备一致的产品</h3>
+            <p>我们根据图片和问题描述找到了以下候选。确认产品后，会继续分析故障。</p>
+            <div class="identify-cards product-choice-cards" role="group" aria-label="产品候选">
+              <button
+                v-for="option in service.action_card.options"
+                :key="option.value"
+                type="button"
+                class="identify-card product-choice-card"
+                :aria-label="`选择产品：${option.label}`"
+                :disabled="busy"
+                @click="submitMaterial(String(option.value))"
+              >
+                <img
+                  v-if="productChoiceImageAvailable(option.value)"
+                  :src="productChoice(option.value)!.image_url!"
+                  :alt="`${productChoice(option.value)?.product_name || option.label} 产品图`"
+                  loading="lazy"
+                  @error="markProductChoiceImageUnavailable(option.value)"
+                >
+                <span v-else class="product-choice-placeholder" aria-hidden="true"><Package :size="26" /></span>
+                <span class="identify-card-body">
+                  <strong>{{ productChoice(option.value)?.product_name || option.label }}</strong>
+                  <small>型号 {{ productChoice(option.value)?.model_number || option.value }}</small>
+                  <small>{{ productChoiceCategory(option.value) }}</small>
+                  <em>确认这是我的设备</em>
+                </span>
+              </button>
+            </div>
+          </template>
+          <template v-else>
           <h3>补充当前所需信息</h3>
           <div v-if="service.action_card.options?.length" class="button-row">
             <button v-for="option in service.action_card.options" :key="option.value" class="button small" :disabled="busy" @click="submitMaterial(String(option.value))">{{ option.label }}</button>
@@ -601,6 +793,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
             <input v-else :id="`material-${serviceRef}`" v-model="materialValue" required maxlength="400" :placeholder="service.action_card.field === 'address' ? '例如：上海市 ***，或已保存地址引用' : '填写当前确认信息'">
             <button class="button primary small" :disabled="busy">确认并继续</button>
           </form>
+          </template>
         </template>
         <template v-else-if="service.action_card.kind === 'step'">
           <h3>当前排障步骤</h3><p>{{ service.action_card.instruction }}</p>
@@ -716,7 +909,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       </div>
       <div v-else-if="tab === 'materials'" class="materials">
         <div class="section-heading"><p>图片、故障短片、购买凭证及其他相关资料</p><label v-if="!ended && !staff" class="file-button button small"><FileUp :size="16" /> 上传材料<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" :disabled="busy" @change="upload"></label></div>
-        <p class="form-hint">支持 JPG、PNG、WebP、PDF、MP4、WebM；每个文件不超过 10 MB。上传成功不表示已识别或核验。</p>
+        <p class="form-hint">支持 JPG、PNG、WebP、PDF、MP4、WebM；每个文件不超过 {{ MAX_UPLOAD_MB }} MB。上传成功不表示已识别或核验。</p>
         <p v-if="uploadStatus" class="upload-status" role="status">{{ uploadStatus }} <button v-if="failedUpload" class="text-link" @click="retryUpload">重试</button></p>
         <div v-if="!service.attachments.length" class="empty">还没有上传材料。</div>
         <a v-for="a in service.attachments" :key="a.id" :href="a.url" class="attachment-row" target="_blank" rel="noopener"><img v-if="a.mime.startsWith('image/')" :src="a.url" :alt="a.name"><FileUp v-else :size="19" /><span>{{ a.name }}<small>{{ Math.ceil(a.size / 1024) }} KB · {{ date(a.created_at) }}</small></span><ArrowUpRight :size="17" /></a>
@@ -725,7 +918,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
       <div v-if="ended && !staff" class="rating"><p>{{ service.rating ? `你的评价：${service.rating} / 5` : '这次服务体验如何？' }}</p><button v-for="n in 5" :key="n" class="button small" :class="{ primary: service.rating === n }" :disabled="busy" @click="action('rate', { rating: n })">{{ n }} 分</button></div>
     </div>
     <aside v-if="!staff" class="buyer-context-panel" aria-label="服务上下文">
-      <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" />
+      <DigitalHuman class="service-digital-human" variant="service" :state="digitalHumanState" :suspend-media="suspendDigitalHumanMedia" />
       <div class="context-heading"><div><div class="eyebrow">SERVICE CONTEXT</div><h2>服务上下文</h2></div><span class="badge" :class="service.status">{{ label(service.status) }}</span></div>
       <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
       <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>

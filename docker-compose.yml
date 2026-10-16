@@ -31,6 +31,9 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
       LLM_VISION: ${LLM_VISION:-false}
+      LLM_UNDERSTAND_MODEL: ${LLM_UNDERSTAND_MODEL:-hackathon/v_model/nova-pro}
+      LLM_UNDERSTAND_TIMEOUT: ${LLM_UNDERSTAND_TIMEOUT:-12}
+      LLM_UNDERSTAND_MAX_ATTEMPTS: ${LLM_UNDERSTAND_MAX_ATTEMPTS:-1}
       TTS_ENABLED: ${TTS_ENABLED:-false}
       TTS_API_URL: ${TTS_API_URL:-https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer}
       TTS_API_KEY: ${TTS_API_KEY:-}

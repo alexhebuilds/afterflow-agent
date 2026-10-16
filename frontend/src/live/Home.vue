@@ -22,6 +22,7 @@ import {
 } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
+import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, usePortal } from './store'
 import { date, label, type ServiceDetail } from './types'
@@ -32,8 +33,7 @@ const voice = useVoice()
 const route = useRoute()
 const router = useRouter()
 const draft = ref('')
-const defaultProductId = 'a085g00000GjKGLAA3'
-const productId = ref(defaultProductId)
+const productId = ref('')
 const busy = ref(false)
 const loading = ref(true)
 const error = ref('')
@@ -44,6 +44,8 @@ const servicePageSize = 10
 const serviceQuery = ref('')
 const pendingFiles = ref<File[]>([])
 const pendingPreviewUrls = ref<string[]>([])
+const preparingFiles = ref(false)
+const submitStage = ref<'idle' | 'creating'>('idle')
 const composerFocused = ref(false)
 const loginPromptOpen = ref(false)
 const loginPromptCancel = ref<HTMLButtonElement>()
@@ -85,6 +87,12 @@ const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => 
   if (voice.isProcessing || busy.value) return 'thinking'
   return composerFocused.value ? 'listening' : 'idle'
 })
+const submitLabel = computed(() => {
+  if (preparingFiles.value) return '正在优化图片…'
+  if (submitStage.value === 'creating') return '正在创建服务…'
+  if (busy.value || voice.status === 'submitting') return '正在保存…'
+  return isVisitor.value ? '登录后开始处理' : '开始处理'
+})
 const traceSteps = computed(() => latest.value
   ? [
       { title: '已记录', detail: date(latest.value.created_at), state: 'done' },
@@ -115,7 +123,7 @@ async function load() {
 onMounted(() => {
   productId.value = typeof route.query.product_id === 'string'
     ? route.query.product_id.slice(0, 160)
-    : defaultProductId
+    : ''
   if (typeof route.query.issue === 'string') draft.value = route.query.issue.slice(0, 8000)
   else draft.value = sessionStorage.getItem(draftKey)?.slice(0, 8000) ?? ''
   void load()
@@ -135,59 +143,52 @@ async function create(): Promise<boolean> {
     portal.notify('请使用买家账号发起服务')
     return false
   }
-  if (busy.value || voice.isRecording || voice.isProcessing || draft.value.trim().length < 2) {
+  const described = draft.value.trim().length >= 2
+  const files = [...pendingFiles.value]
+  // 纯图片提交时补默认描述，满足后端 content 最少 2 字符；图片会经 use_images 交给 AI 分析
+  const content = draft.value.trim() || '我上传了图片，请帮我分析设备的问题。'
+  if (busy.value || preparingFiles.value || voice.isRecording || voice.isProcessing || (!described && !files.length)) {
     return false
   }
   const voiceDraft = voice.status === 'reviewing'
   if (voiceDraft) voice.confirm()
   busy.value = true; error.value = ''
+  let serviceRef = ''
   try {
-    let service = await api<ServiceDetail>('/services', 'POST', {
-      content: draft.value.trim(),
-      product_id: productId.value,
-      defer_analysis: true,
+    submitStage.value = 'creating'
+    const service = await api<ServiceDetail>('/services', 'POST', {
+      content,
+      product_id: productId.value || null,
+      defer_analysis: files.length > 0,
       voice_context: voiceDraft ? voice.voiceAcoustic : null,
     })
-    const attachmentRefs: string[] = []
-    for (const file of pendingFiles.value) {
-      const form = new FormData()
-      form.set('file', file)
-      try {
-        const known = new Set(service.attachments.map(item => item.id))
-        service = await api<ServiceDetail>(
-          `/services/${service.service_ref}/attachments`,
-          'POST',
-          form,
-        )
-        const uploaded = service.attachments.find(item => !known.has(item.id))
-        if (uploaded) attachmentRefs.push(uploaded.id)
-      }
-      catch (e) { portal.notify(`${file.name} 上传失败：${(e as Error).message}`) }
+    serviceRef = service.service_ref
+    portal.rememberService(serviceRef)
+    if (files.length) {
+      portal.stageFirstTurn(serviceRef, {
+        files,
+        messageId: service.messages.find(item => item.role === 'buyer')!.id,
+        version: service.version,
+      })
     }
-    service = await api<ServiceDetail>(
-      `/services/${service.service_ref}/start-analysis`,
-      'POST',
-      {
-        expected_version: service.version,
-        message_id: service.messages.find(item => item.role === 'buyer')!.id,
-        attachment_refs: attachmentRefs,
-        use_images: !!portal.capabilities?.vision && attachmentRefs.length > 0,
-      },
-    )
     draft.value = ''
     sessionStorage.removeItem(draftKey)
     pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
     pendingPreviewUrls.value = []
     pendingFiles.value = []
     if (voiceDraft) voice.cancel()
-    await router.push(`/support/services/${service.service_ref}`)
+    // The destination workspace owns upload and analysis startup. This prevents
+    // the source component's teardown from interrupting a large request.
+    await router.push(`/support/services/${serviceRef}`)
     return true
   } catch (e) {
-    error.value = (e as Error).message
+    const message = (e as Error).message
+    if (serviceRef) portal.notify(message)
+    else error.value = message
     if (voiceDraft) voice.submissionFailed()
     return false
   }
-  finally { busy.value = false }
+  finally { busy.value = false; submitStage.value = 'idle' }
 }
 async function claim() {
   try { await portal.claim() } catch (e) { portal.notify((e as Error).message) }
@@ -223,19 +224,44 @@ async function goToLogin() {
   loginPromptOpen.value = false
   await router.push({ path: '/login', query: { redirect: route.fullPath } })
 }
-function chooseFiles(event: Event) {
+async function chooseFiles(event: Event) {
   const input = event.target as HTMLInputElement
   const allowed = new Set(['image/jpeg', 'image/png', 'image/webp'])
+  const allowedExtensions = new Set(['jpg', 'jpeg', 'png', 'webp'])
   const selected = Array.from(input.files ?? []).slice(0, 4)
-  const invalid = selected.find(file => !allowed.has(file.type) || file.size > 10 * 1024 * 1024)
-  if (invalid) {
-    portal.notify(`${invalid.name} 不是支持的图片格式，或超过 10 MB`)
+  const unsupported = selected.find(file => {
+    // 部分浏览器或文件管理器不上报、或错报 MIME，扩展名命中同样放行，真实格式由后端按内容校验
+    const extension = file.name.split('.').pop()?.toLowerCase() ?? ''
+    return !allowed.has(file.type) && !allowedExtensions.has(extension)
+  })
+  if (unsupported) {
+    portal.notify(`${unsupported.name} 不是支持的图片格式（仅支持 JPG、PNG、WebP）`)
     input.value = ''
     return
   }
+  preparingFiles.value = true
+  let prepared: File[]
+  try {
+    prepared = await Promise.all(selected.map(prepareImage))
+  } catch {
+    portal.notify('图片读取失败，请重新选择后再试')
+    input.value = ''
+    return
+  } finally {
+    preparingFiles.value = false
+  }
+  const tooLarge = prepared.find(file => file.size > MAX_UPLOAD_BYTES)
+  if (tooLarge) {
+    portal.notify(`${tooLarge.name} 超过 ${MAX_UPLOAD_MB} MB，请压缩后再上传`)
+    input.value = ''
+    return
+  }
+  if (prepared.some((file, index) => file !== selected[index])) {
+    portal.notify('图片已自动优化后加入待上传列表')
+  }
   pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
-  pendingFiles.value = selected
-  pendingPreviewUrls.value = selected.map(file => URL.createObjectURL(file))
+  pendingFiles.value = prepared
+  pendingPreviewUrls.value = prepared.map(file => URL.createObjectURL(file))
 }
 function removePending(index: number) {
   URL.revokeObjectURL(pendingPreviewUrls.value[index])
@@ -274,7 +300,7 @@ onBeforeUnmount(() => voice.cancel())
         <p class="home-intro">描述你遇到的问题，迹序会陪你一步步确认产品、排查故障、核验订单与质保，并在需要时转接人工客服。</p>
         <form class="issue-composer" @submit.prevent="create">
           <label class="sr-only" for="new-question">设备遇到了什么情况？</label>
-          <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" minlength="2" required placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。" :disabled="portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
+          <textarea id="new-question" v-model="draft" rows="3" maxlength="8000" :minlength="pendingFiles.length ? 0 : 2" :required="!pendingFiles.length" placeholder="描述你遇到的问题，例如：扫地机器人 S1 Pro 充不上电，指示灯闪烁。也可只上传图片，由 AI 分析。" :disabled="portal.identity?.role === 'seller'" @focus="composerFocused = true" @blur="composerFocused = false" />
           <div v-if="pendingFiles.length" class="issue-previews" aria-label="待上传图片">
             <figure v-for="(file, index) in pendingFiles" :key="`${file.name}-${file.lastModified}`">
               <img :src="pendingPreviewUrls[index]" :alt="file.name">
@@ -283,7 +309,7 @@ onBeforeUnmount(() => voice.cancel())
             </figure>
           </div>
           <div class="issue-actions">
-            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || !isBuyer" @change="chooseFiles"></label>
+            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || preparingFiles || !isBuyer" @change="chooseFiles"></label>
             <button
               type="button"
               class="issue-muted"
@@ -310,7 +336,7 @@ onBeforeUnmount(() => voice.cancel())
                 <small v-if="!portal.capabilities?.asr">（暂不可用）</small>
               </template>
             </button>
-            <button class="button primary" :disabled="busy || voice.isRecording || voice.isProcessing || draft.trim().length < 2 || portal.identity?.role === 'seller'">{{ busy || voice.status === 'submitting' ? '正在保存…' : isVisitor ? '登录后开始处理' : '开始处理' }}</button>
+            <button class="button primary" :disabled="busy || preparingFiles || voice.isRecording || voice.isProcessing || (draft.trim().length < 2 && !pendingFiles.length) || portal.identity?.role === 'seller'">{{ submitLabel }}</button>
           </div>
           <p v-if="voice.status === 'reviewing'" class="voice-review" role="status"><Check :size="14" />转写已填入输入框，请确认或修改后再开始处理。<button type="button" class="icon-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="13" /></button></p>
           <p v-else-if="voice.error" class="error" role="alert">{{ voice.error }}</p>
@@ -318,7 +344,7 @@ onBeforeUnmount(() => voice.cancel())
           <p v-if="portal.identity?.role === 'seller'" class="form-hint">你正在使用工作人员账号，请进入服务处理工作台。</p>
           <p v-else-if="isVisitor" class="form-hint">浏览产品和帮助资料无需登录；发起处理、上传材料和查看服务记录需要登录买家账号。</p>
         </form>
-        <DigitalHuman class="mobile-digital-human" :state="digitalHumanState" @focus="focusIssue" />
+        <DigitalHuman class="mobile-digital-human" :state="digitalHumanState" :suspend-media="busy || preparingFiles" @focus="focusIssue" />
         <div class="common-issues">
           <span>常见问题</span>
           <div>
@@ -335,7 +361,7 @@ onBeforeUnmount(() => voice.cancel())
         </div>
       </div>
       <aside class="home-aside" aria-label="数字服务助手与服务轨迹">
-        <DigitalHuman :state="digitalHumanState" @focus="focusIssue" />
+        <DigitalHuman :state="digitalHumanState" :suspend-media="busy || preparingFiles" @focus="focusIssue" />
         <div class="trace-card">
           <h2>服务有迹可循</h2>
           <p>{{ latest ? `最近更新：${latest.title}` : '示例：一次售后服务的状态推进' }}</p>

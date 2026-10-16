@@ -15,6 +15,10 @@ class Settings(BaseSettings):
     media_cache_dir: str = "var/media"
     knowledge_dir: str = "var/knowledge"
     competition_data_dir: str = "var/competition/normalized"
+    vector_store_dir: str = "var/vector_store"
+    embedding_model_path: str = "app/models/bge-m3"
+    embedding_device: str = "cuda"
+    embedding_batch_size: int = 16
     catalog_path: str = "data/reference/eufy_service/s1_pro.json"
     product_catalog_path: str = (
         "data/reference/eufy_service/full_catalog/product_profiles.json"
@@ -51,6 +55,18 @@ class Settings(BaseSettings):
     llm_timeout: float = Field(default=45, gt=0, le=300)
     llm_max_attempts: int = Field(default=3, ge=1, le=5)
     llm_retry_base_seconds: float = Field(default=0.2, ge=0, le=10)
+    # Understanding is latency-sensitive and has a deterministic fallback. Keep it
+    # on a fast multimodal model with one bounded attempt instead of inheriting the
+    # slower retry policy used by planning and answer generation.
+    llm_understand_model: str = "hackathon/v_model/nova-pro"
+    llm_understand_timeout: float = Field(default=12, gt=0, le=120)
+    llm_understand_max_attempts: int = Field(default=1, ge=1, le=2)
+    llm_understand_max_tokens: int = Field(default=1800, ge=256, le=4096)
+    # Product identification uses a separate non-thinking vision model so the
+    # interactive picker stays fast (qwen-max on this router always reasons and
+    # burns the whole completion budget before emitting any content).
+    llm_identify_model: str = "hackathon/v_model/nova-pro"
+    llm_identify_timeout: float = Field(default=12, gt=0, le=120)
     tts_enabled: bool = False
     tts_api_url: str = (
         "https://ai-router-cn-pub.anker-in.com/"

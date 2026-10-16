@@ -9,6 +9,7 @@ from urllib.parse import quote
 import httpx
 from sqlalchemy import func, select, text
 
+from app import vector_store
 from app.agent.audit import append_decision_event
 from app.agent.domain import evaluate, find_sops, grant_for, lookup_order, sha
 from app.agent.schemas import (
@@ -20,7 +21,7 @@ from app.agent.schemas import (
 )
 from app.config import get_settings
 from app.db import Service, ServiceCase, SessionLocal, Task, ToolRun, now
-from app.knowledge import retrieve_with_diagnostics
+from app.knowledge import SUPPORT_THRESHOLD_BPS, retrieve_with_diagnostics
 
 
 class ToolExecutionError(RuntimeError):
@@ -118,6 +119,73 @@ def build_diagnostic_hypotheses(product: str, query: str, sources: list[dict], s
     return hypotheses
 
 
+HYBRID_RETRIEVAL_MODE = "bm25+bge-m3+rrf"
+HYBRID_VECTOR_KIND = "bge-m3-chroma"
+HYBRID_INDEX_VERSION = "published-content.bm25.bge-m3.hybrid.v1"
+RRF_K = 60
+
+
+def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
+    """混合检索：BM25（词汇）与 bge-m3 + Chroma（语义）两路召回后按 RRF 融合。
+
+    向量库不可用时降级为纯 BM25，不影响知识检索主链路。
+    """
+    lexical = retrieve_with_diagnostics(db, query, limit=limit, product=product)
+    try:
+        semantic = vector_store.query(query, limit=limit, product=product)
+    except Exception:
+        semantic = []
+    merged: dict[str, dict] = {}
+    for rank, source in enumerate(lexical["sources"], start=1):
+        merged[str(source["id"])] = {"_rrf": 1.0 / (RRF_K + rank), "source": source}
+    for rank, source in enumerate(semantic, start=1):
+        key = str(source["id"])
+        cosine = source.get("score", 0.0)
+        if key in merged:
+            merged[key]["_rrf"] += 1.0 / (RRF_K + rank)
+            retrieval = merged[key]["source"]["retrieval"]
+            retrieval.update(
+                {
+                    "mode": HYBRID_RETRIEVAL_MODE,
+                    "vector_kind": HYBRID_VECTOR_KIND,
+                    "index_version": HYBRID_INDEX_VERSION,
+                    "vector_cosine": round(cosine, 8),
+                }
+            )
+            continue
+        support_bps = int(min(1.0, cosine) * 10000)
+        source["confidence"] = round(support_bps / 10000, 4)
+        source["retrieval"] = {
+            "mode": HYBRID_RETRIEVAL_MODE,
+            "vector_kind": HYBRID_VECTOR_KIND,
+            "index_version": HYBRID_INDEX_VERSION,
+            "bm25_score": 0.0,
+            "vector_cosine": round(cosine, 8),
+            "rrf_score": round(1.0 / (RRF_K + rank), 8),
+            "rerank_score": round(1.0 / (RRF_K + rank) + 0.15 * cosine, 8),
+        }
+        source["support_bps"] = support_bps
+        source["support_status"] = (
+            "supported" if support_bps >= SUPPORT_THRESHOLD_BPS else "insufficient"
+        )
+        merged[key] = {"_rrf": 1.0 / (RRF_K + rank), "source": source}
+    ranked = sorted(
+        merged.values(),
+        key=lambda item: (-item["_rrf"], str(item["source"]["id"])),
+    )
+    sources = [item["source"] for item in ranked[:limit]]
+    return {
+        "found": bool(sources),
+        "sources": sources,
+        "retrieval_mode": HYBRID_RETRIEVAL_MODE,
+        "vector_kind": HYBRID_VECTOR_KIND,
+        "index_version": HYBRID_INDEX_VERSION,
+        "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
+        "candidate_count": len(ranked),
+        "rejected_unsupported": 0,
+    }
+
+
 async def _external_order(binding) -> OrderResult:
     settings = get_settings()
     with SessionLocal() as db:
@@ -195,7 +263,7 @@ async def _execute(binding, tool_id: str):
         if tool_id != "retrieve_knowledge":
             raise ToolExecutionError("TOOL_ROLE_MISMATCH")
         with SessionLocal() as db:
-            retrieval = retrieve_with_diagnostics(
+            retrieval = _hybrid_retrieve(
                 db,
                 binding.task_input.query,
                 product=binding.task_input.product,

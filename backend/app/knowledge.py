@@ -6,7 +6,7 @@ import unicodedata
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.db import Chunk, Document, Knowledge
+from app.db import Chunk, Document, ErrorCode, Knowledge
 from app.local_retrieval import rank_local_hybrid
 from app.local_retrieval import tokens as tokens
 
@@ -21,7 +21,6 @@ PRODUCT_ALIASES = (
     ("c20", {"T2280"}),
     ("bottle washer s1 pro", {"T6010"}),
     ("洗瓶机 s1 pro", {"T6010"}),
-    ("s1 pro", {"T2080", "T8D04", "T6010"}),
 )
 RETRIEVAL_INDEX_VERSION = "published-content.local-hybrid.v1"
 RETRIEVAL_MODE = "bm25+local_feature_hashing+rrf+deterministic_rerank"
@@ -70,8 +69,7 @@ def retrieve_with_diagnostics(
             select(Chunk, Document).join(Document).where(Document.visibility == "public")
         )
         if not requested_products
-        or not d.product_numbers
-        or requested_products.intersection(d.product_numbers)
+        or (d.product_numbers and requested_products.intersection(d.product_numbers))
     ]
     for k in db.scalars(select(Knowledge).where(Knowledge.state == "published")):
         source = db.get(Document, k.source_ids[0])
@@ -80,8 +78,10 @@ def retrieve_with_diagnostics(
             and source.visibility == "public"
             and (
                 not requested_products
-                or not source.product_numbers
-                or requested_products.intersection(source.product_numbers)
+                or (
+                    source.product_numbers
+                    and requested_products.intersection(source.product_numbers)
+                )
             )
         ):
             rows.append(
@@ -134,7 +134,7 @@ def retrieve_with_diagnostics(
                 "rerank_score": round(rerank_score, 8),
             },
             "support_bps": support_bps,
-            "confidence": support_bps / 10000,
+            "confidence": round(support_bps / 10000, 4),
             "score_kind": "rank_score",
             "support_status": (
                 "supported" if support_bps >= SUPPORT_THRESHOLD_BPS else "insufficient"
@@ -160,6 +160,27 @@ def retrieve_with_diagnostics(
 
 def retrieve(db: Session, query: str, limit: int = 5, product: str = "") -> list[dict]:
     return retrieve_with_diagnostics(db, query, limit, product)["sources"]
+
+
+def normalize_error_code(code: str) -> str:
+    """归一化错误码：去空白、转大写，支撑精确匹配。"""
+    return unicodedata.normalize("NFKC", code).replace(" ", "").upper()
+
+
+def lookup_error_code(db: Session, code: str) -> dict | None:
+    """按错误码精确查找释义与关联知识；未收录返回 None（不走向量兜底）。"""
+    row = db.get(ErrorCode, normalize_error_code(code))
+    if row is None:
+        return None
+    return {
+        "code": row.code,
+        "code_family": row.code_family,
+        "meaning": row.meaning,
+        "product_category": row.product_category,
+        "product_numbers": row.product_numbers,
+        "knowledge_ids": row.knowledge_ids,
+        "source_rows": row.source_rows,
+    }
 
 
 def document_dto(db: Session, doc: Document) -> dict:

@@ -343,6 +343,9 @@ class Runtime:
             "checkpoint_sha256": sha(attempt.checkpoint) if attempt.checkpoint else None,
             "prompt_versions": ["understand.v1", "expert-plan.v1", "knowledge-select.v1"],
             "model": settings.llm_model or "unconfigured",
+            "understanding_model": (
+                settings.llm_understand_model or settings.llm_model or "unconfigured"
+            ),
             "policy_version": POLICY,
             "policy_sha256": POLICY_SHA,
             "rule_packages_sha256": sha(
@@ -389,6 +392,11 @@ class Runtime:
                     "app_env": settings.app_env,
                     "vision": settings.llm_vision,
                     "model": settings.llm_model or "unconfigured",
+                    "understanding_model": (
+                        settings.llm_understand_model
+                        or settings.llm_model
+                        or "unconfigured"
+                    ),
                     "order_mode": settings.order_integration_mode,
                     "order_configured": bool(settings.order_api_base_url),
                     "case_configured": bool(settings.case_api_base_url),

@@ -66,7 +66,6 @@ def _prepared_image(item, settings: Settings) -> dict:
         "image_url": {"url": f"data:image/jpeg;base64,{encoded}"},
     }
 
-
 def _prepared_video(item, settings: Settings) -> dict:
     data = _item_path(item, settings).read_bytes()
     if not data or len(data) > 25 * 1024 * 1024:
@@ -191,6 +190,7 @@ async def _call(
     explicit_model: str | None = None,
     explicit_protocol: Protocol | None = None,
     candidate_only: bool = False,
+    timeout: float | None = None,
 ) -> ProviderResult:
     settings = get_settings()
     if explicit_model:
@@ -211,7 +211,10 @@ async def _call(
     if protocol == "anthropic":
         headers["anthropic-version"] = "2023-06-01"
     started = monotonic()
-    async with httpx.AsyncClient(timeout=settings.llm_timeout) as client:
+    async with httpx.AsyncClient(
+        timeout=timeout or settings.llm_timeout,
+        trust_env=False,
+    ) as client:
         response = await client.post(
             _endpoint(settings, protocol),
             headers=headers,
@@ -265,9 +268,19 @@ async def structured(
     videos=(),
     *,
     role: ModelRole | None = None,
+    profile: str = "default",
 ):
     settings = get_settings()
-    attempts = max(1, settings.llm_max_attempts)
+    if profile == "understanding":
+        explicit_model = settings.llm_understand_model or settings.llm_model
+        timeout = settings.llm_understand_timeout
+        attempts = max(1, settings.llm_understand_max_attempts)
+        max_tokens = settings.llm_understand_max_tokens
+    else:
+        explicit_model = None
+        timeout = settings.llm_timeout
+        attempts = max(1, settings.llm_max_attempts)
+        max_tokens = 1800
     prepared_images = [_prepared_image(item, settings) for item in images]
     prepared_videos = [_prepared_video(item, settings) for item in videos]
     selected_role: ModelRole = role or (
@@ -289,8 +302,10 @@ async def structured(
                 parts=parts,
                 role=selected_role,
                 required=required,
-                max_tokens=1800,
+                max_tokens=max_tokens,
                 structured_output=True,
+                explicit_model=explicit_model,
+                timeout=timeout,
             )
             parsed = schema.model_validate_json(result.content)
             _runtime_usage(runtime, result, prompt_profile=prompt_profile)

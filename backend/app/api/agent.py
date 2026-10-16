@@ -38,9 +38,15 @@ from app.agent.schemas import (
     SatisfactionInput,
     SOPPublish,
     StepFeedback,
+    TicketDepositInput,
+)
+from app.agent.ticket_deposit import (
+    revoke_ticket_deposit,
+    run_ticket_deposit,
+    ticket_deposit_status,
 )
 from app.agent.tools import ToolExecutionError, execute_case_tool
-from app.agent.views import ChallengeView
+from app.agent.views import ChallengeView, TicketDepositView
 from app.auth import DB, Auth, seller
 from app.config import get_settings
 from app.db import (
@@ -445,6 +451,78 @@ def satisfaction(ref: str, body: SatisfactionInput, request: Request, db: DB, au
         "satisfaction_recorded",
         f"感谢您的评分！您的 {'好评' if body.score >= 4 else '反馈'} 帮助我们持续改进。",
     )
+
+
+def _deposit_replay(service) -> dict:
+    snapshot = ticket_deposit_status(service.id)
+    if snapshot:
+        return snapshot
+    return {"status": "replayed", "service_ref": service.service_ref}
+
+
+def _deposit_guard(db, auth, ref):
+    """工单沉淀共用前置：staff 鉴权 + 无行锁服务定位。
+
+    不走 begin()：begin 会持有 service 行锁直到请求事务提交，而沉淀子图
+    在独立 SessionLocal 事务中更新同一行 agent_state，会造成互等死锁。
+    """
+    seller(auth, db)
+    service = get_service(db, ref, auth, lock=False)
+    return service
+
+
+@router.post(
+    "/services/{ref}/ticket-deposit/run", response_model=TicketDepositView
+)
+async def ticket_deposit_run(
+    ref: str,
+    request: Request,
+    db: DB,
+    auth: Auth,
+    body: TicketDepositInput | None = None,
+):
+    service = _deposit_guard(db, auth, ref)
+    supplements = (body.supplements if body else {}) or {}
+    key, fingerprint, previous = command(db, auth, request, {"supplements": supplements})
+    if previous:
+        return _deposit_replay(service)
+    payload = await run_ticket_deposit(
+        service.id, auth.user_id, supplements=supplements
+    )
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return payload
+
+
+@router.post(
+    "/services/{ref}/ticket-deposit/revoke", response_model=TicketDepositView
+)
+async def ticket_deposit_revoke(
+    ref: str, request: Request, db: DB, auth: Auth
+):
+    service = _deposit_guard(db, auth, ref)
+    snapshot = ticket_deposit_status(service.id)
+    if not snapshot:
+        raise HTTPException(404, "当前服务没有工单沉淀记录")
+    if snapshot.get("status") not in {"deposited", "partial"}:
+        raise HTTPException(409, "工单未处于已沉淀状态，无需回滚")
+    key, fingerprint, previous = command(db, auth, request, {})
+    if previous:
+        return _deposit_replay(service)
+    payload = await revoke_ticket_deposit(service.id, auth.user_id)
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return {**payload, "status": "revoked", "service_ref": service.service_ref}
+
+
+@router.get("/services/{ref}/ticket-deposit", response_model=TicketDepositView)
+def ticket_deposit_view(ref: str, db: DB, auth: Auth):
+    seller(auth, db)
+    service = get_service(db, ref, auth, lock=False)
+    snapshot = ticket_deposit_status(service.id)
+    if not snapshot:
+        return {"status": "none", "service_ref": service.service_ref}
+    return snapshot
 
 
 @router.post("/services/{ref}/cancel-run")

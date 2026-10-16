@@ -138,6 +138,24 @@ class StaffServiceSummaryView(ServiceSummaryView):
     emotion: EmotionView
 
 
+class CareItemView(BaseModel):
+    service_ref: str
+    title: str
+    kind: str | None = None
+    status: str | None = None
+    handoff_status: str | None = None
+    created_at: str | None = None
+    updated_at: str | None = None
+
+
+class CareCardView(BaseModel):
+    """会话启动时的业务记录关怀快照；买家侧投影，不含内部判断。"""
+
+    open_tasks: list[CareItemView] = Field(default_factory=list)
+    recent_resolutions: list[CareItemView] = Field(default_factory=list)
+    follow_ups: list[CareItemView] = Field(default_factory=list)
+
+
 class ServiceView(ServiceSummaryView):
     messages: list[MessageView]
     tasks: list[TaskView]
@@ -149,10 +167,32 @@ class ServiceView(ServiceSummaryView):
     action_card: ActionCard | None
     emotion_tone: str = "neutral"
     digital_human_state: Literal["idle", "comforting"] = "idle"
+    care_card: CareCardView | None = None
     cases: list[CaseView]
     case_status: str
     approval_status: str
     staff: dict | None = None
+
+
+class TicketDepositView(BaseModel):
+    """工单沉淀节点响应投影：子图执行结果、沉淀状态快照或幂等重放。"""
+
+    status: str
+    reason: str = ""
+    session_id: str | None = None
+    service_ref: str | None = None
+    screen: dict = Field(default_factory=dict)
+    ticket_count: int = 0
+    tickets: list[dict] = Field(default_factory=list)
+    skipped: list[dict] = Field(default_factory=list)
+    missing_fields: list[str] = Field(default_factory=list)
+    redaction_summary: dict = Field(default_factory=dict)
+    persisted: dict = Field(default_factory=dict)
+    documents: list[dict] = Field(default_factory=list)
+    document_ids: list[str] = Field(default_factory=list)
+    visibility: str | None = None
+    vector_moved: bool | None = None
+    updated_at: str | None = None
 
 
 class ChangePayload(BaseModel):
