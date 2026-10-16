@@ -41,6 +41,31 @@ def test_same_alias_requires_clarification_with_all_catalog_candidates():
     }
 
 
+@pytest.mark.parametrize(
+    "text",
+    [
+        "T2080 怎么安装",
+        "T2080 快速开始",
+        "T2080 怎么连接 Wi-Fi",
+        "T2080 怎么用 App 控制",
+        "T2080 怎么更换电池",
+        "T2080 多楼层怎么使用",
+    ],
+)
+def test_official_resource_tasks_route_to_usage(text):
+    result = local_understanding(text)
+
+    assert any(item.intent == "usage" for item in result.intents)
+    assert result.product_resolution.product_number == "T2080"
+
+
+def test_installation_service_request_routes_to_human_not_tutorial():
+    result = local_understanding("T2080 我不想自己安装，可以找人装吗？")
+
+    assert result.human_requested is True
+    assert any(item.intent == "human_request" for item in result.intents)
+
+
 def test_multi_demand_ids_and_routes_are_independent():
     parsed = local_understanding("T2080 查保修和物流，我还想退款")
     normalized = normalize_request(

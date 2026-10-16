@@ -362,7 +362,9 @@ class OrderInput(Strict):
 class KnowledgeInput(Strict):
     agent_role: Literal["knowledge"] = "knowledge"
     product: str
+    product_id: str | None = Field(default=None, max_length=160)
     query: str = Field(max_length=2000)
+    locale: Literal["zh-CN", "en"] = "zh-CN"
     tried_step_ids: list[str] = Field(default_factory=list)
 
 
@@ -438,6 +440,7 @@ class KnowledgeResult(Strict):
     found: bool = False
     product: str
     sources: list[dict] = Field(default_factory=list)
+    resources: list[dict] = Field(default_factory=list)
     sop_id: str | None = None
     step_index: int | None = None
     source_ids: list[str] = Field(default_factory=list)
@@ -455,7 +458,11 @@ class KnowledgeResult(Strict):
         if isinstance(data, dict) and "found" not in data:
             data = {
                 **data,
-                "found": bool(data.get("sources") or data.get("sop_id")),
+                "found": bool(
+                    data.get("sources")
+                    or data.get("resources")
+                    or data.get("sop_id")
+                ),
             }
         return data
 

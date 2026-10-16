@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
-import { ArrowLeft, ArrowUpRight, BookOpen, Check, FileUp, Headphones, LoaderCircle, Mic, MoreVertical, Package, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Volume2, X } from '@lucide/vue'
+import { ArrowLeft, ArrowUpRight, BookOpen, Check, Download, FileUp, Headphones, Languages, LoaderCircle, Mic, MoreVertical, Package, Pause, Play, RefreshCw, Send, ShieldCheck, Square, Video, Volume2, X } from '@lucide/vue'
 import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_MB, prepareImage } from './image-upload'
@@ -51,6 +51,7 @@ const members = ref<{ id: string; name: string }[]>([])
 const materialValue = ref('')
 const productChoices = ref<Record<string, ProductSummary | null>>({})
 const failedProductImages = ref<string[]>([])
+const failedCitationImages = ref<string[]>([])
 const orderRef = ref('')
 const proofId = ref('')
 const reviewNote = ref('')
@@ -126,7 +127,11 @@ const visibleMessages = computed(() => {
   const messages = service.value?.messages ?? []
   const term = messageQuery.value.trim().toLocaleLowerCase()
   const filtered = term
-    ? messages.filter(message => message.content.toLocaleLowerCase().includes(term))
+    ? messages.filter(message =>
+        message.content.toLocaleLowerCase().includes(term)
+        || (props.staff && !!message.translation
+          && (message.translation.original.toLocaleLowerCase().includes(term)
+            || message.translation.translated.toLocaleLowerCase().includes(term))))
     : messages
   return filtered.slice(-messageLimit.value)
 })
@@ -219,6 +224,26 @@ function markProductChoiceImageUnavailable(value: string | number) {
   const key = String(value)
   if (!failedProductImages.value.includes(key)) {
     failedProductImages.value = [...failedProductImages.value, key]
+  }
+}
+
+type Citation = ServiceDetail['messages'][number]['citations'][number]
+
+function citationPageUrl(source: Citation) {
+  return source.source_url || source.url
+}
+
+function citationImageAvailable(source: Citation) {
+  return Boolean(
+    source.kind === 'video'
+    && source.thumbnail_url
+    && !failedCitationImages.value.includes(source.id),
+  )
+}
+
+function markCitationImageUnavailable(source: Citation) {
+  if (!failedCitationImages.value.includes(source.id)) {
+    failedCitationImages.value = [...failedCitationImages.value, source.id]
   }
 }
 
@@ -363,7 +388,7 @@ watch(() => props.serviceRef, async () => {
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
-  productChoices.value = {}; failedProductImages.value = []
+  productChoices.value = {}; failedProductImages.value = []; failedCitationImages.value = []
   serviceProduct.value = null
   purchase.value = { ...purchase.value, product: '' }
   dealerCardId.value = ''
@@ -587,6 +612,28 @@ async function run(
 }
 async function action(action: string, values: Record<string, unknown> = {}) {
   return run('actions', { action, expected_version: service.value!.version, ...values })
+}
+const languageNames: Record<string, string> = {
+  'zh-cn': '中文', en: 'English', es: 'Español', ar: 'العربية', ja: '日本語',
+  de: 'Deutsch', fr: 'Français', pt: 'Português', nl: 'Nederlands', ko: '한국어',
+}
+const languageOptions = ['zh-CN', 'en', 'es', 'ar', 'ja', 'de', 'fr', 'pt', 'nl', 'ko']
+const languageDraft = ref('')
+watch(() => service.value?.buyer_language,
+  lang => { languageDraft.value = lang || 'zh-CN' }, { immediate: true })
+const languageChoices = computed(() => {
+  const current = service.value?.buyer_language
+  return current && !languageOptions.includes(current)
+    ? [current, ...languageOptions]
+    : languageOptions
+})
+function languageName(code?: string) {
+  if (!code) return '未知'
+  return languageNames[code.toLowerCase()] ?? code
+}
+async function changeBuyerLanguage() {
+  if (!languageDraft.value || languageDraft.value === service.value?.buyer_language) return
+  await action('set_language', { text: languageDraft.value })
 }
 async function runControl(operation: string) {
   const current = service.value?.run
@@ -1085,7 +1132,12 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <ol class="messages" aria-label="沟通记录">
           <li v-for="m in visibleMessages" :key="m.id" class="message" :class="m.role">
             <div class="message-author"><strong>{{ { buyer: '买家', ai: 'AI 助手', human: '工作人员', system: '服务提示' }[m.role] }}</strong><time>{{ date(m.created_at) }}</time><button v-if="m.role !== 'buyer'" class="icon-button" :aria-label="speech.activeId === m.id && speech.status === 'playing' ? '暂停这条回复' : speech.activeId === m.id && speech.status === 'paused' ? '继续这条回复' : speech.activeId === m.id && speech.status === 'preparing' ? '取消准备朗读' : '朗读这条回复'" :title="speech.activeId === m.id ? speechStatusLabel : '朗读这条回复'" @click="toggleSpeech(m)"><LoaderCircle v-if="speech.activeId === m.id && speech.status === 'preparing'" class="spin" :size="14" /><Pause v-else-if="speech.activeId === m.id && speech.status === 'playing'" :size="14" /><Play v-else-if="speech.activeId === m.id && speech.status === 'paused'" :size="14" /><Volume2 v-else :size="14" /></button></div>
-            <p :class="{ 'speech-synced-text': speech.activeId === m.id && !!speech.activeText }"><span v-for="(part, index) in messageSpeechParts(m)" :key="index" :class="{ active: part.active }">{{ part.text }}</span></p>
+            <template v-if="staff && m.translation">
+              <p class="translation-primary">{{ m.translation.direction === 'to_zh' ? m.translation.translated : m.translation.original }}</p>
+              <p v-if="m.translation.status === 'ok'" class="translation-original" dir="auto"><Languages :size="13" /><span>{{ m.translation.direction === 'to_zh' ? m.translation.original : m.translation.translated }}</span><small>{{ m.translation.direction === 'to_zh' ? m.translation.source_lang : m.translation.target_lang }}</small></p>
+              <p v-else class="translation-failed" role="alert">翻译失败，已向买家发送原文</p>
+            </template>
+            <p v-else :class="{ 'speech-synced-text': speech.activeId === m.id && !!speech.activeText }"><span v-for="(part, index) in messageSpeechParts(m)" :key="index" :class="{ active: part.active }">{{ part.text }}</span></p>
             <div v-if="messageAttachments(m).length" class="message-attachments">
               <a v-for="item in messageAttachments(m)" :key="item.id" :href="item.url" target="_blank" rel="noopener">
                 <img v-if="item.mime.startsWith('image/')" :src="item.url" :alt="item.name">
@@ -1094,12 +1146,26 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
               </a>
             </div>
             <details v-if="m.citations.length" class="citations">
-              <summary><BookOpen :size="14" />手册与官方依据 · {{ m.citations.length }}</summary>
-              <a v-for="source in m.citations" :key="source.id" :href="source.url" target="_blank" rel="noopener noreferrer">
-                <span>{{ source.title }}{{ source.page ? ` · 第 ${source.page} 页` : '' }} <ArrowUpRight :size="13" /></span>
-                <small>{{ source.content ? `${source.content.slice(0, 220)}${source.content.length > 220 ? '…' : ''}` : '已核验发布来源；当前步骤引用该来源。' }}</small>
-                <code v-if="staff && source.sha256">SHA-256 {{ source.sha256.slice(0, 12) }}…</code>
-              </a>
+              <summary><BookOpen :size="14" />官方文档与视频 · {{ m.citations.length }}</summary>
+              <div class="citation-list">
+                <article v-for="source in m.citations" :key="source.id" class="citation-card" :class="{ video: source.kind === 'video' }">
+                  <div v-if="source.kind === 'video'" class="citation-media">
+                    <img v-if="citationImageAvailable(source)" :src="source.thumbnail_url!" :alt="`${source.title} 视频缩略图`" loading="lazy" @error="markCitationImageUnavailable(source)">
+                    <div v-else class="citation-media-empty"><Video :size="20" /><span>官方视频</span></div>
+                  </div>
+                  <div class="citation-copy">
+                    <span class="citation-kind">{{ source.kind === 'video' ? '官方视频' : source.kind === 'manual' ? '官方文档' : '官方依据' }}{{ source.language ? ` · ${source.language}` : '' }}</span>
+                    <strong>{{ source.title }}{{ source.page ? ` · 第 ${source.page} 页` : '' }}</strong>
+                    <small>{{ source.kind === 'video' ? '视频仅作操作演示，不作为具体步骤依据。' : source.content ? `${source.content.slice(0, 220)}${source.content.length > 220 ? '…' : ''}` : '打开原文核对适用版本与操作条件。' }}</small>
+                    <div class="citation-actions">
+                      <a v-if="citationPageUrl(source)" :href="citationPageUrl(source) || undefined" target="_blank" rel="noopener noreferrer">{{ source.kind === 'video' ? '查看官方页面' : source.kind === 'manual' ? '查看官方文档' : '查看官方来源' }} <ArrowUpRight :size="13" /></a>
+                      <a v-if="source.download_url" :href="source.download_url" target="_blank" rel="noopener noreferrer"><Download :size="13" />下载原文</a>
+                      <a v-if="source.video_url" :href="source.video_url" target="_blank" rel="noopener noreferrer"><Play :size="13" />播放官方视频</a>
+                    </div>
+                    <code v-if="staff && source.sha256">SHA-256 {{ source.sha256.slice(0, 12) }}…</code>
+                  </div>
+                </article>
+              </div>
             </details>
           </li>
         </ol>
@@ -1108,6 +1174,12 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <textarea :id="`reply-${serviceRef}`" v-model="draft" rows="3" maxlength="8000" :disabled="(staff && !service.can_reply) || (!staff && voiceBlocksComposer)" :placeholder="staff && !service.can_reply ? '接管服务后可以回复买家' : '补充问题或反馈处理结果…'" required @focus="composerFocused = true" @blur="composerFocused = false" @keydown="composerKeydown" @paste="pasteFiles" @dragover.prevent @drop.prevent="dropFiles" />
           <label v-if="!staff && portal.capabilities?.vision && pendingVisualAttachments.length" class="check-label"><input v-model="useImages" type="checkbox"> 分析本轮新上传的图片或视频</label>
           <div class="composer-bottom">
+            <label v-if="staff" class="language-select" title="客户语言：坐席用中文回复，系统会自动翻译成该语言发给买家">
+              <Languages :size="15" />
+              <select v-model="languageDraft" aria-label="客户语言" :disabled="busy || !service.can_reply" @change="changeBuyerLanguage">
+                <option v-for="code in languageChoices" :key="code" :value="code">{{ languageName(code) }}</option>
+              </select>
+            </label>
             <label v-if="!staff" class="file-button"><FileUp :size="17" /> 添加材料<input type="file" multiple accept="image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm" :disabled="busy" @change="upload"></label>
             <button v-if="!staff" type="button" class="voice-composer-button icon-button" :class="{ active: voice.isRecording, reviewing: voice.status === 'reviewing' }" :disabled="busy || voice.isProcessing || !service.can_reply || !portal.capabilities?.asr" :aria-label="voice.isRecording ? '停止录音' : voice.status === 'reviewing' ? '重新录制' : '语音输入'" :title="portal.capabilities?.asr ? (voice.isRecording ? '停止录音' : '语音输入') : '语音识别暂不可用'" @click="toggleVoice"><Mic :size="16" /></button>
             <span class="quiet" :class="{ 'voice-status-text': voice.active || voice.error }">{{ voiceHint || uploadStatus || (staff ? '回复对买家可见；Enter 发送，Shift+Enter 换行' : '可粘贴或拖入材料；Enter 发送，Shift+Enter 换行') }}</span>

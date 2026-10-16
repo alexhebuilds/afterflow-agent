@@ -16,10 +16,16 @@ from app.agent.domain import (
 from app.agent.graph import execute_graph
 from app.agent.provider import ProviderError
 from app.agent.runtime import BudgetExceeded, Runtime, StaleRun, hydrate_graph_state
+from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
 from app.knowledge import retrieve
 from app.service import active_lease, event, message
+from app.video_recommendation import (
+    installation_preference_unclear,
+    recommend_official_documents,
+    recommend_official_videos,
+)
 
 log = logging.getLogger(__name__)
 
@@ -64,6 +70,42 @@ def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> Non
     settings = get_settings()
     if not (settings.llm_api_key and settings.llm_model):
         sources = retrieve(db, msg.content, 3, service.product)
+        product_context = service.agent_state.get("product_context") or {}
+        if (
+            pn
+            and product_context.get("pn") == pn
+            and product_context.get("product_id")
+            and not installation_preference_unclear(msg.content)
+        ):
+            locale = (
+                "zh-CN"
+                if any("\u4e00" <= char <= "\u9fff" for char in msg.content)
+                else "en"
+            )
+            try:
+                resources = [
+                    *recommend_official_documents(
+                        product_context["product_id"],
+                        msg.content,
+                        locale,
+                    ),
+                    *recommend_official_videos(
+                        product_context["product_id"],
+                        msg.content,
+                        locale,
+                    ),
+                ]
+            except CatalogUnavailable:
+                resources = []
+            known_ids = {
+                str(source.get("resource_id") or source.get("document_id") or "")
+                for source in sources
+            }
+            sources.extend(
+                resource
+                for resource in resources
+                if str(resource.get("id") or "") not in known_ids
+            )
         message(
             db,
             service,

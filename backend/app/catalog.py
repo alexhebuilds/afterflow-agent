@@ -121,6 +121,7 @@ def product_dto(product: dict[str, Any], include_resources: bool = False) -> dic
         ordered_ids = [
             *resource_ids.get("downloads", []),
             *resource_ids.get("articles", []),
+            *resource_ids.get("videos", []),
         ]
         dto["resources"] = [
             resource_dto(by_id[item_id]) for item_id in ordered_ids if item_id in by_id
@@ -130,16 +131,106 @@ def product_dto(product: dict[str, Any], include_resources: bool = False) -> dic
 
 def resource_dto(resource: dict[str, Any]) -> dict[str, Any]:
     resource_type = str(resource.get("resource_type") or "article")
+    source_url = _optional_text(resource.get("source_url"))
+    download_url = _optional_text(resource.get("download_url"))
+    video_url = _optional_text(resource.get("video_url"))
+    if resource_type == "download":
+        primary_url = download_url or source_url
+    elif resource_type == "video":
+        primary_url = source_url or video_url
+    else:
+        primary_url = source_url
     return {
         "id": resource.get("resource_id"),
         "title": resource.get("title") or "未命名官方资料",
-        "url": resource.get("source_url"),
+        "url": primary_url,
         "kind": "manual" if resource_type == "download" else resource_type,
+        "source_url": source_url,
+        "download_url": download_url,
+        "video_url": video_url,
+        "thumbnail_url": _optional_text(resource.get("thumbnail_url")),
         "language": resource.get("manual_language") or resource.get("language") or "",
+        "product_ids": [
+            str(product_id)
+            for product_id in (resource.get("product_ids") or [])
+            if product_id
+        ],
+        "official": True,
         "indexed": False,
         "sha256": "",
         "product_numbers": [],
         "visibility": "public",
+    }
+
+
+def _optional_text(value: Any) -> str | None:
+    text = str(value or "").strip()
+    return text or None
+
+
+def resource_metadata(
+    resource_id: str | None = None,
+    url: str | None = None,
+) -> dict[str, Any] | None:
+    resources = product_resources()
+    if resource_id and resource_id in resources:
+        return resource_dto(resources[resource_id])
+    normalized_url = str(url or "").split("#", 1)[0].strip()
+    if not normalized_url:
+        return None
+    for resource in resources.values():
+        if normalized_url in {
+            str(resource.get(field) or "").strip()
+            for field in ("source_url", "download_url", "video_url")
+        }:
+            return resource_dto(resource)
+    return None
+
+
+def enrich_resource_reference(
+    reference: dict[str, Any],
+    resource_id: str | None = None,
+) -> dict[str, Any]:
+    metadata = resource_metadata(
+        resource_id or reference.get("source_record_id"),
+        reference.get("url"),
+    )
+    if metadata:
+        return {
+            **reference,
+            "resource_id": metadata["id"],
+            "url": metadata["url"] or reference.get("url"),
+            "kind": metadata["kind"],
+            "source_url": metadata["source_url"],
+            "download_url": metadata["download_url"],
+            "video_url": metadata["video_url"],
+            "thumbnail_url": metadata["thumbnail_url"],
+            "language": metadata["language"] or reference.get("language", ""),
+            "product_ids": metadata["product_ids"] or reference.get("product_ids", []),
+            "official": True,
+        }
+    raw_url = _optional_text(reference.get("url"))
+    base_url = raw_url.split("#", 1)[0] if raw_url else None
+    parsed = urllib.parse.urlparse(base_url or "")
+    official = (
+        reference.get("source_layer") == "official"
+        or parsed.hostname == "service.eufy.com"
+        or bool(parsed.hostname and parsed.hostname.endswith(".eufy.com"))
+        or parsed.hostname == "salesforce-knowledge-download.s3.us-west-2.amazonaws.com"
+    )
+    download_url = None
+    if reference.get("kind") == "manual" and base_url:
+        if parsed.path.casefold().endswith(".pdf") or "knowledge-download" in (
+            parsed.hostname or ""
+        ):
+            download_url = base_url
+    return {
+        **reference,
+        "source_url": reference.get("source_url") or base_url,
+        "download_url": reference.get("download_url") or download_url,
+        "video_url": reference.get("video_url"),
+        "thumbnail_url": reference.get("thumbnail_url"),
+        "official": bool(reference.get("official") or official),
     }
 
 

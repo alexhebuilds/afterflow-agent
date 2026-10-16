@@ -6,6 +6,7 @@ import unicodedata
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.catalog import CatalogUnavailable, enrich_resource_reference
 from app.db import Chunk, Document, ErrorCode, Knowledge
 from app.local_retrieval import rank_local_hybrid
 from app.local_retrieval import tokens as tokens
@@ -73,8 +74,10 @@ def retrieve_with_diagnostics(
             "title": d.title,
             "kind": d.kind,
             "source_layer": d.source_layer,
+            "source_record_id": d.source_record_id,
             "knowledge_type": d.knowledge_type,
             "dataset_sha256": d.dataset_sha256,
+            "language": d.language,
             "url": citation_url(d, c.page),
             "page": c.page,
             "content": c.content,
@@ -90,6 +93,10 @@ def retrieve_with_diagnostics(
         if not requested_products
         or (d.product_numbers and requested_products.intersection(d.product_numbers))
     ]
+    try:
+        rows = [enrich_resource_reference(row) for row in rows]
+    except CatalogUnavailable:
+        pass
     for k in db.scalars(select(Knowledge).where(Knowledge.state == "published")):
         source = db.get(Document, k.source_ids[0])
         if (
@@ -103,16 +110,17 @@ def retrieve_with_diagnostics(
                 )
             )
         ):
-            rows.append(
-                {
+            row = {
                     "id": k.id,
                     "document_id": source.id,
                     "title": k.title,
                     "kind": source.kind,
                     "source_layer": "reviewed",
+                    "source_record_id": source.source_record_id,
                     "knowledge_type": source.knowledge_type,
                     "dataset_sha256": source.dataset_sha256,
                     "url": source.url,
+                    "language": source.language,
                     "page": None,
                     "content": f"适用条件：{k.conditions}\n{k.answer}",
                     "sha256": source.sha256,
@@ -121,7 +129,11 @@ def retrieve_with_diagnostics(
                     "product_numbers": source.product_numbers,
                     "_dedupe_key": f"knowledge:{k.id}",
                 }
-            )
+            try:
+                row = enrich_resource_reference(row)
+            except CatalogUnavailable:
+                pass
+            rows.append(row)
     if not rows:
         return {
             "found": False,
@@ -233,7 +245,7 @@ def lookup_error_code(db: Session, code: str) -> dict | None:
 
 def document_dto(db: Session, doc: Document) -> dict:
     indexed = db.scalar(select(Chunk.id).where(Chunk.document_id == doc.id).limit(1))
-    return {
+    result = {
         "id": doc.id,
         "title": doc.title,
         "url": doc.url,
@@ -256,6 +268,10 @@ def document_dto(db: Session, doc: Document) -> dict:
             doc.source_fetched_at.isoformat() if doc.source_fetched_at else None
         ),
     }
+    try:
+        return enrich_resource_reference(result, doc.source_record_id)
+    except CatalogUnavailable:
+        return result
 
 
 def checks(db: Session, item: Knowledge) -> dict:

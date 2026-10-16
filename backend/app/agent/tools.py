@@ -19,9 +19,14 @@ from app.agent.schemas import (
     OrderResult,
     RuleDecision,
 )
+from app.catalog import CatalogUnavailable, enrich_resource_reference
 from app.config import get_settings
 from app.db import Service, ServiceCase, SessionLocal, Task, ToolRun, now
 from app.knowledge import SUPPORT_THRESHOLD_BPS, retrieve_with_diagnostics
+from app.video_recommendation import (
+    recommend_official_documents,
+    recommend_official_videos,
+)
 
 
 class ToolExecutionError(RuntimeError):
@@ -139,6 +144,10 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
     for rank, source in enumerate(lexical["sources"], start=1):
         merged[str(source["id"])] = {"_rrf": 1.0 / (RRF_K + rank), "source": source}
     for rank, source in enumerate(semantic, start=1):
+        try:
+            source = enrich_resource_reference(source)
+        except CatalogUnavailable:
+            pass
         key = str(source["id"])
         cosine = source.get("score", 0.0)
         if key in merged:
@@ -276,12 +285,39 @@ async def _execute(binding, tool_id: str):
                 db.get(Service, binding.session_id),
             )
             task = db.get(Task, binding.service_task_id)
-            found = bool(retrieval["found"] or sops)
+            resources = []
+            if binding.task_input.product_id:
+                try:
+                    resources = [
+                        *recommend_official_documents(
+                            binding.task_input.product_id,
+                            binding.task_input.query,
+                            binding.task_input.locale,
+                        ),
+                        *recommend_official_videos(
+                            binding.task_input.product_id,
+                            binding.task_input.query,
+                            binding.task_input.locale,
+                        ),
+                    ]
+                except CatalogUnavailable:
+                    resources = []
+            source_resource_ids = {
+                str(source.get("resource_id") or source.get("document_id") or "")
+                for source in sources
+            }
+            resources = [
+                resource
+                for resource in resources
+                if str(resource.get("id") or "") not in source_resource_ids
+            ]
+            found = bool(retrieval["found"] or sops or resources)
             return KnowledgeResult(
                 status="supported" if found else "no_answer",
                 found=found,
                 product=binding.task_input.product,
                 sources=sources,
+                resources=resources,
                 sop_id=sops[0].id if sops else None,
                 source_ids=[source["id"] for source in sources],
                 hypotheses=build_diagnostic_hypotheses(

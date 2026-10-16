@@ -29,8 +29,10 @@ export interface ServiceSummary {
   }
 }
 export interface Passage {
-  id: string; document_id: string; title: string; url: string; page: number | null
+  id: string; document_id: string; title: string; url: string | null; page: number | null
   content: string; sha256: string; product_numbers: string[]; kind?: string
+  source_url?: string | null; download_url?: string | null; video_url?: string | null
+  thumbnail_url?: string | null; language?: string; product_ids?: string[]; official?: boolean
 }
 export interface ServiceStandards {
   schema_version: 'service-standards.v1'
@@ -55,10 +57,19 @@ export interface ProductIdentification {
   category_options?: { value: string; label: string }[]
   uploads: { token: string; name: string; mime: string; size: number }[]
 }
+export interface SeatTranslation {
+  direction: 'to_zh' | 'from_zh'
+  source_lang?: string
+  target_lang?: string
+  original: string
+  translated: string
+  engine: string
+  status: 'ok' | 'failed'
+}
 export interface ServiceDetail extends ServiceSummary {
   messages: {
     id: string; role: string; content: string; citations: Passage[]
-    attachment_refs: string[]; created_at: string
+    attachment_refs: string[]; created_at: string; translation?: SeatTranslation
   }[]
   tasks: { id: string; kind: string; title: string; detail: string; status: string; resolution: string; version: number; origin: string }[]
   attachments: { id: string; name: string; mime: string; size: number; url: string; created_at: string }[]
@@ -72,6 +83,7 @@ export interface ServiceDetail extends ServiceSummary {
   handoff_status: string
   cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null; reviewer_owned: boolean }[]
   case_status: string; approval_status: string
+  buyer_language?: string
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
     emotion: NonNullable<ServiceSummary['emotion']>
@@ -103,7 +115,9 @@ export interface ServiceDetail extends ServiceSummary {
   }
 }
 export interface Document {
-  id: string; title: string; url: string; kind: string; language: string; indexed: boolean
+  id: string; title: string; url: string | null; kind: string; language: string; indexed: boolean
+  source_url: string | null; download_url: string | null; video_url: string | null
+  thumbnail_url: string | null; product_ids: string[]; official: boolean
   sha256: string; product_numbers: string[]; visibility: string
 }
 export interface ProductSummary {
