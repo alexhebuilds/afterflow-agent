@@ -58,10 +58,19 @@ export interface ProductIdentification {
   category_options?: { value: string; label: string }[]
   uploads: { token: string; name: string; mime: string; size: number }[]
 }
+export interface SeatTranslation {
+  direction: 'to_zh' | 'from_zh'
+  source_lang?: string
+  target_lang?: string
+  original: string
+  translated: string
+  engine: string
+  status: 'ok' | 'failed'
+}
 export interface ServiceDetail extends ServiceSummary {
   messages: {
     id: string; role: string; content: string; citations: Passage[]
-    attachment_refs: string[]; created_at: string
+    attachment_refs: string[]; created_at: string; translation?: SeatTranslation
   }[]
   tasks: { id: string; kind: string; title: string; detail: string; status: string; resolution: string; version: number; origin: string }[]
   attachments: { id: string; name: string; mime: string; size: number; url: string; created_at: string }[]
@@ -75,6 +84,7 @@ export interface ServiceDetail extends ServiceSummary {
   handoff_status: string
   cases: { id: string; case_ref: string; status: string; version: number; integration_mode: string; action_type: string; summary: string; latest_note?: string | null; reviewer_owned: boolean }[]
   case_status: string; approval_status: string
+  buyer_language?: string
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
     emotion: NonNullable<ServiceSummary['emotion']>

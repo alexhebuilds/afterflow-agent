@@ -52,6 +52,13 @@ def test_s1_pro_task_matching_uses_competition_product(query, expected_title):
     assert result[0]["content"] == ""
 
 
+def test_cleaning_recommendations_do_not_treat_eufy_clean_app_as_maintenance():
+    result = recommend_official_videos(S1_PRO_PRODUCT_ID, "怎么清洁维护？", limit=8)
+
+    assert result
+    assert all("Control" not in item["title"] for item in result)
+
+
 def test_s1_pro_installation_prefers_installation_then_quick_start():
     result = recommend_official_videos(S1_PRO_PRODUCT_ID, "我不会安装")
 

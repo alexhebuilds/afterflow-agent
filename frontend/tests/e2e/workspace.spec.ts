@@ -394,14 +394,19 @@ test('real buyer services persist across reload, stay isolated, and attach real 
     name: 'fault.mp4', mimeType: 'video/mp4',
     buffer: readFileSync(new URL('../../public/digital-human/xiaoxu-idle.mp4', import.meta.url)),
   })
-  await page.getByRole('button', { name: /查看材料.*1 份/ }).click()
-  await expect(page.getByRole('complementary', { name: '工单材料' })).toBeVisible()
+  await page.getByRole('tab', { name: /文件 1/ }).click()
   await expect(page.getByRole('link', { name: /fault.mp4/ })).toBeVisible()
   const download = await page.getByRole('link', { name: /fault.mp4/ }).getAttribute('href')
   expect((await page.request.get(download!)).status()).toBe(200)
   await createService(page, '验收：另一项独立的问题')
   await page.goto('/support/services')
   await expect(page.locator('.service-row')).toHaveCount(2)
+  await expect(page.locator('.service-tools > .service-sort')).toHaveCount(1)
+  expect(await page.locator('.service-tools > .service-sort').evaluate(
+    element => element === element.parentElement?.firstElementChild,
+  )).toBe(true)
+  await expect(page.getByRole('navigation', { name: '服务列表分页' })).toContainText('第 1–2 条，共 2 条')
+  await expect(page.getByRole('button', { name: '第 1 页' })).toHaveAttribute('aria-current', 'page')
   const outsider = await browser.newContext()
   const hidden = await outsider.newPage()
   await hidden.goto(`/support/services/${ref}`)
@@ -705,7 +710,7 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await expect(staff.getByLabel('排障结果说明')).toBeVisible()
   await staff.getByLabel('排障结果说明').fill('买家确认重新安装后运行恢复，排障完成')
   await staff.getByRole('button', { name: '记录完成' }).click()
-  await expect(page.locator('.task-stack .task-card')).toContainText('排障完成')
+  await expect(page.locator('.buyer-context-panel .context-task')).toContainText('排障完成')
   await staff.getByRole('button', { name: '交回队列', exact: true }).click()
   await expect(page.locator('.handoff-summary')).toHaveCount(0)
   await page.getByRole('button', { name: '确认问题已解决' }).click()
@@ -880,13 +885,17 @@ test('published SOP issues one step, persists feedback and closes resolved task'
   await expect(reviewRow).toContainText('已发布')
 
   await createService(page, 'T2080 滤网故障')
-  await expect(page.getByRole('heading', { name: '当前排障步骤' })).toBeVisible({ timeout: 20_000 })
+  await expect(page.getByRole('heading', { name: '当前排障步骤' })).toBeVisible()
+  await expect(page.locator('.service-main').getByText('更正已提供的信息')).toHaveCount(0)
+  const correction = page.locator('.context-correction')
+  await correction.getByText('更正已提供的信息').click()
+  await expect(correction.getByLabel('需要更正的信息')).toBeVisible()
   await page.getByRole('button', { name: '已恢复', exact: true }).click()
-  await expect(page.locator('.task-stack')).toContainText('买家明确反馈排障后恢复')
+  await expect(page.locator('.buyer-context-panel .context-task')).toContainText('买家明确反馈排障后恢复')
   await expect(page.locator('.action-satisfaction')).toHaveCount(1)
   await expect(page.getByRole('button', { name: '确认登记信息' })).toHaveCount(0)
   await page.reload()
-  await expect(page.locator('.task-stack')).toContainText('买家明确反馈排障后恢复')
+  await expect(page.locator('.buyer-context-panel .context-task')).toContainText('买家明确反馈排障后恢复')
   await page.getByRole('button', { name: '非常满意', exact: true }).click()
   await expect(page.locator('.next-action')).toContainText('服务已结束')
   await reviewerContext.close()
@@ -900,7 +909,7 @@ test('authorized replenishment reaches a verified competition sandbox completion
     name: 'purchase-proof.png', mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC', 'base64'),
   })
-  await expect(page.getByRole('button', { name: /查看材料.*1 份/ })).toBeVisible()
+  await expect(page.getByRole('tab', { name: /文件 1/ })).toBeVisible()
   const context = await browser.newContext()
   const staff = await context.newPage()
   await login(staff, 'worker@e2e.test', 'e2e-only-password')
@@ -1252,8 +1261,32 @@ test('service detail exposes grounded manuals and buyer-safe red lines', async (
   await desktopStandards.getByText('服务标准与红线').click()
   await expect(desktopStandards.getByText('排障必须有手册依据')).toBeVisible()
   await expect(page.locator('.citations summary')).toContainText('官方文档与视频')
+  const filesTab = page.getByRole('tab', { name: /文件/ })
+  await filesTab.click()
+  await expect(filesTab).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('tabpanel', { name: /文件/ })).toContainText('官方资料')
+  await filesTab.press('ArrowLeft')
+  await expect(page.getByRole('tab', { name: '处理情况' })).toHaveAttribute('aria-selected', 'true')
   await page.setViewportSize({ width: 390, height: 844 })
-  await expect(page.locator('.service-standards-mobile summary')).toBeVisible()
+  await expect(page.locator('.buyer-context-panel')).toBeVisible()
+  await expect(page.locator('.service-digital-human')).toBeVisible()
+})
+
+test('confirmed S1 Pro service shows official Wi-Fi video without treating it as steps', async ({ page }) => {
+  await createService(
+    page,
+    'S1 Pro 怎么连接 Wi-Fi？',
+    'a085g00000GjKGLAA3',
+  )
+  const citations = page.locator('.citations').last()
+  await citations.locator('summary').click()
+  const video = citations.locator('.citation-card.video', {
+    hasText: 'How to Connect eufy Robot Vacuum Omni S1 Pro to Wi-Fi',
+  }).last()
+  await expect(video).toBeVisible()
+  await expect(video).toContainText('视频仅作操作演示')
+  await expect(video.getByRole('link', { name: '查看官方页面' })).toBeVisible()
+  await expect(video.getByRole('link', { name: '播放官方视频' })).toBeVisible()
 })
 
 test('confirmed S1 Pro service shows official Wi-Fi video without treating it as steps', async ({ page }) => {

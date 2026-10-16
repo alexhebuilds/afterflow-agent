@@ -5,6 +5,7 @@ import {
   ArrowRight,
   BookOpen,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   CircleAlert,
@@ -40,7 +41,7 @@ const error = ref('')
 const filter = ref('all')
 const serviceSort = ref('updated')
 const servicePage = ref(1)
-const servicePageSize = 10
+const servicePageSize = 6
 const serviceQuery = ref('')
 const pendingFiles = ref<File[]>([])
 const pendingPreviewUrls = ref<string[]>([])
@@ -75,6 +76,17 @@ const servicePages = computed(() => Math.max(1, Math.ceil(visible.value.length /
 const pagedServices = computed(() => {
   const start = (servicePage.value - 1) * servicePageSize
   return visible.value.slice(start, start + servicePageSize)
+})
+const servicePageNumbers = computed(() => {
+  const total = servicePages.value
+  const start = Math.max(1, Math.min(servicePage.value - 2, total - 4))
+  const end = Math.min(total, start + 4)
+  return Array.from({ length: end - start + 1 }, (_, index) => start + index)
+})
+const serviceRange = computed(() => {
+  if (!visible.value.length) return { start: 0, end: 0 }
+  const start = (servicePage.value - 1) * servicePageSize + 1
+  return { start, end: Math.min(start + servicePageSize - 1, visible.value.length) }
 })
 const needsAction = computed(() => portal.services.filter(s => s.status === 'waiting_user').length)
 const homeServiceRecords = computed(() => [...portal.services]
@@ -132,6 +144,15 @@ watch(draft, value => {
   else sessionStorage.removeItem(draftKey)
 })
 watch([filter, serviceQuery, serviceSort], () => { servicePage.value = 1 })
+watch(servicePages, pages => {
+  if (servicePage.value > pages) servicePage.value = pages
+})
+async function changeServicePage(page: number) {
+  servicePage.value = Math.min(Math.max(page, 1), servicePages.value)
+  await nextTick()
+  document.querySelector('.service-index-page .service-tools')
+    ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+}
 async function create(): Promise<boolean> {
   if (isVisitor.value) {
     await router.push({ path: '/login', query: { redirect: '/support/start' } })
@@ -392,10 +413,14 @@ onBeforeUnmount(() => voice.cancel())
         <RouterLink to="/support/start" class="button primary small"><Plus :size="16" />发起新问题</RouterLink>
       </div>
       <div class="service-tools">
+        <label class="service-sort">
+          <span class="sr-only">服务排序</span>
+          <select v-model="serviceSort"><option value="attention">需要我处理优先</option><option value="updated">最近更新</option><option value="created">最近创建</option></select>
+          <ChevronDown class="service-sort-icon" :size="15" aria-hidden="true" />
+        </label>
         <div class="tabs" role="group" aria-label="服务筛选">
           <button v-for="f in [{ id: 'active', title: '进行中' }, { id: 'waiting_user', title: `需要我处理 ${needsAction || ''}` }, { id: 'all', title: '全部' }, { id: 'closed', title: '已结束' }]" :key="f.id" :class="{ active: filter === f.id }" @click="filter = f.id">{{ f.title }}</button>
         </div>
-        <label class="service-sort"><span class="sr-only">服务排序</span><select v-model="serviceSort"><option value="attention">需要我处理优先</option><option value="updated">最近更新</option><option value="created">最近创建</option></select></label>
         <label class="service-search"><Search :size="16" /><span class="sr-only">搜索服务标题、产品或服务号</span><input v-model="serviceQuery" placeholder="搜索标题、产品或服务号"></label>
       </div>
       <div v-if="error" class="error" role="alert">{{ error }} <button class="text-link" @click="load">重试读取</button></div>
@@ -419,7 +444,14 @@ onBeforeUnmount(() => voice.cancel())
           <span class="service-open">{{ s.status === 'closed' ? '查看记录' : '查看进度' }} <ArrowRight :size="14" /></span>
         </RouterLink>
       </div>
-      <nav v-if="servicePages > 1" class="service-pagination" aria-label="服务列表分页"><button class="icon-button" :disabled="servicePage === 1" aria-label="上一页服务" @click="servicePage--"><ChevronLeft :size="16" /></button><span>{{ servicePage }} / {{ servicePages }}</span><button class="icon-button" :disabled="servicePage === servicePages" aria-label="下一页服务" @click="servicePage++"><ChevronRight :size="16" /></button></nav>
+      <nav v-if="visible.length" class="service-pagination" aria-label="服务列表分页">
+        <span class="service-pagination-summary">第 {{ serviceRange.start }}–{{ serviceRange.end }} 条，共 {{ visible.length }} 条</span>
+        <div class="service-page-buttons">
+          <button type="button" class="icon-button" :disabled="servicePage === 1" aria-label="上一页服务" @click="changeServicePage(servicePage - 1)"><ChevronLeft :size="16" /></button>
+          <button v-for="page in servicePageNumbers" :key="page" type="button" class="service-page-number" :class="{ active: servicePage === page }" :aria-current="servicePage === page ? 'page' : undefined" :aria-label="`第 ${page} 页`" @click="changeServicePage(page)">{{ page }}</button>
+          <button type="button" class="icon-button" :disabled="servicePage === servicePages" aria-label="下一页服务" @click="changeServicePage(servicePage + 1)"><ChevronRight :size="16" /></button>
+        </div>
+      </nav>
     </section>
     <Teleport to="body">
       <div v-if="loginPromptOpen" class="login-dialog-backdrop" role="presentation" @click.self="loginPromptOpen = false" @keydown.esc="loginPromptOpen = false">
