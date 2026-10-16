@@ -379,20 +379,17 @@ test('real guest services persist across reload, stay isolated, and attach real 
   await outsider.close()
 })
 
-test('new service uploads evidence before starting first-turn analysis', async ({ page }) => {
-  const requestOrder: string[] = []
+test('new service navigates before uploading and starting first-turn image analysis', async ({ page }) => {
+  const requests: { kind: string; pagePath: string }[] = []
   let startPayload: { attachment_refs?: string[]; message_id?: string } = {}
   page.on('request', request => {
     if (request.method() !== 'POST') return
     const path = new URL(request.url()).pathname
-    if (/\/products\/identify$/.test(path)) {
-      requestOrder.push('identify')
-    }
-    else if (/\/api\/v1\/services$/.test(path)) requestOrder.push('create')
-    else if (/\/attachments\/staged$/.test(path)) requestOrder.push('promote')
-    else if (/\/attachments$/.test(path)) requestOrder.push('upload')
+    if (/\/api\/v1\/services$/.test(path)) requests.push({ kind: 'create', pagePath: new URL(page.url()).pathname })
+    else if (/\/products\/identify$/.test(path)) requests.push({ kind: 'identify', pagePath: new URL(page.url()).pathname })
+    else if (/\/attachments$/.test(path)) requests.push({ kind: 'upload', pagePath: new URL(page.url()).pathname })
     else if (/\/start-analysis$/.test(path)) {
-      requestOrder.push('start')
+      requests.push({ kind: 'start', pagePath: new URL(page.url()).pathname })
       startPayload = request.postDataJSON()
     }
   })
@@ -408,15 +405,45 @@ test('new service uploads evidence before starting first-turn analysis', async (
   })
   const start = page.getByRole('button', { name: '开始处理', exact: true })
   await expect(start).toBeEnabled({ timeout: 20_000 })
-  expect(requestOrder).toEqual([])
-  await expect(page.getByText('正在根据图片识别产品…')).toHaveCount(0)
+  expect(requests).toEqual([])
   await start.click()
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/, { timeout: 25_000 })
   await expect(page.locator('.message.buyer .message-attachments')).toContainText('damage.png')
   await expect(page.getByText('eufy Bottle Washer S1 Pro · T6010 / 服务记录')).toBeVisible()
-  expect(requestOrder.slice(0, 4)).toEqual(['identify', 'create', 'promote', 'start'])
+  expect(requests.map(item => item.kind)).toEqual(['create', 'upload', 'start'])
+  expect(requests[0].pagePath).toBe('/support/start')
+  expect(requests.slice(1).every(item => /\/support\/services\/[\w-]+$/.test(item.pagePath))).toBe(true)
   expect(startPayload.message_id).toBeTruthy()
   expect(startPayload.attachment_refs).toHaveLength(1)
+})
+
+test('first-turn upload timeout stays retryable in the service workspace', async ({ page }) => {
+  let uploadAttempts = 0
+  await page.route(/\/api\/v1\/services\/[^/]+\/attachments$/, async route => {
+    uploadAttempts++
+    if (uploadAttempts === 1) {
+      await route.fulfill({ status: 408, contentType: 'text/html', body: '<h1>408 Request Time-out</h1>' })
+      return
+    }
+    await route.continue()
+  })
+  await page.goto('/support/start')
+  await page.getByLabel('设备遇到了什么情况？').fill('T6010 图片显示设备外壳损坏')
+  await page.locator('.issue-upload input[type=file]').setInputFiles({
+    name: 'timeout.webp',
+    mimeType: 'image/webp',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC',
+      'base64',
+    ),
+  })
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.getByRole('alert')).toContainText('图片上传超时，请检查网络后重试。服务记录已保留。')
+  await page.getByRole('button', { name: '重试上传并开始分析' }).click()
+  await expect(page.locator('.message.buyer .message-attachments')).toContainText('timeout.webp')
+  await expect(page.getByText('材料已上传，分析已启动')).toBeVisible()
+  expect(uploadAttempts).toBe(2)
 })
 
 test('real worker takeover, reply via SSE, buyer confirmation, closure and rating', async ({ page, browser }) => {

@@ -25,6 +25,7 @@ const useImages = ref(false)
 const pendingAttachmentRefs = ref<string[]>([])
 const uploadStatus = ref('')
 const failedUpload = ref<File>()
+const firstTurnFailed = ref(false)
 const messageLimit = ref(30)
 const messageQuery = ref('')
 const autoSpeechKey = 'traceweave:auto-speech'
@@ -205,6 +206,7 @@ watch(() => props.serviceRef, async () => {
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
   summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
+  firstTurnFailed.value = false
   knownMessageIds.clear(); messageBaselineReady = false; pendingAutoSpeech = undefined
   connection.value = 'connecting'
   if (!props.staff) {
@@ -218,6 +220,10 @@ watch(() => props.serviceRef, async () => {
   await refresh()
   if (current !== generation || !service.value) return
   emit('changed')
+  if (!props.staff && portal.pendingFirstTurn(props.serviceRef)) {
+    await processPendingFirstTurn()
+    if (current !== generation || !service.value) return
+  }
   stream = new EventSource(apiUrl(`/services/${props.serviceRef}/events`))
   stream.onopen = () => { connection.value = 'connected' }
   stream.onerror = () => { connection.value = 'reconnecting' }
@@ -283,6 +289,61 @@ watch(() => speech.status, (status, previous) => {
   }
 })
 onBeforeUnmount(() => { generation++; stream?.close(); speech.stop(); voice.cancel() })
+
+async function processPendingFirstTurn() {
+  const task = portal.pendingFirstTurn(props.serviceRef)
+  if (!task || busy.value || !service.value) return
+  const current = generation
+  busy.value = true
+  firstTurnFailed.value = false
+  error.value = ''
+  try {
+    while (task.nextFileIndex < task.files.length) {
+      const file = task.files[task.nextFileIndex]
+      uploadStatus.value = `正在上传 ${file.name}`
+      const known = new Set(service.value.attachments.map(item => item.id))
+      const form = new FormData()
+      form.set('file', file)
+      const result = await api<ServiceDetail>(
+        `/services/${props.serviceRef}/attachments`,
+        'POST',
+        form,
+      )
+      task.version = result.version
+      const uploaded = result.attachments.find(item => !known.has(item.id))
+      if (uploaded) task.attachmentRefs.push(uploaded.id)
+      task.nextFileIndex++
+      if (current !== generation) return
+      acceptService(result, current)
+    }
+    uploadStatus.value = '材料已上传，正在启动分析'
+    const result = await api<ServiceDetail>(
+      `/services/${props.serviceRef}/start-analysis`,
+      'POST',
+      {
+        expected_version: task.version,
+        message_id: task.messageId,
+        attachment_refs: task.attachmentRefs,
+        use_images: !!portal.capabilities?.vision && task.attachmentRefs.length > 0,
+      },
+    )
+    portal.clearFirstTurn(props.serviceRef)
+    if (current !== generation) return
+    acceptService(result, current)
+    uploadStatus.value = task.files.length ? '材料已上传，分析已启动' : '分析已启动'
+    emit('changed')
+  } catch (e) {
+    if (current !== generation) return
+    const file = task.files[task.nextFileIndex]
+    error.value = file
+      ? `${file.name} 上传失败，分析尚未开始：${(e as Error).message}`
+      : `分析启动失败：${(e as Error).message}`
+    uploadStatus.value = file ? `${file.name} 上传失败` : '分析启动失败'
+    firstTurnFailed.value = true
+  } finally {
+    if (current === generation) busy.value = false
+  }
+}
 
 async function run(path: string, body: unknown): Promise<boolean> {
   if (busy.value) return false
@@ -567,7 +628,10 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         </div>
         <RouterLink v-if="ended && !staff" to="/support/start" class="text-link">有新问题？发起新服务 <ArrowUpRight :size="15" /></RouterLink>
       </div>
-      <div v-if="error" class="error" role="alert">{{ error }}</div>
+      <div v-if="error" class="error" role="alert">
+        {{ error }}
+        <button v-if="firstTurnFailed" type="button" class="text-link" :disabled="busy" @click="processPendingFirstTurn">重试上传并开始分析</button>
+      </div>
       <div v-if="service.run && !ended" class="run-progress" aria-live="polite">
         <span>{{ service.handoff ? '等待工作人员' : label(service.run.public_stage) }}</span>
         <span v-if="staff && service.emotion_tone && service.emotion_tone !== 'neutral'" class="badge emotion" :class="service.emotion_tone">{{ ({ at_risk: '投诉风险', angry: '暴怒', frustrated: '不满' } as Record<string, string>)[service.emotion_tone] }}</span>

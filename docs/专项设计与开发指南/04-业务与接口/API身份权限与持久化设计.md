@@ -17,7 +17,7 @@
 
 `POST /api/v1/services` 使用受控 `product_id`，拒绝自由 `product` 和未定义字段；有首轮附件时传 `defer_analysis=true`，上传后由 `/services/{ref}/start-analysis` 启动原消息。后续消息使用 `attachment_refs`；缺引用且 `use_images=true` 的请求仍有最新两项视觉材料兼容回退，不能承诺任何请求均禁止跨消息取图。
 
-首页产品识别通过 `POST /products/identify` 上传图片，并返回绑定当前登录主体、30 分钟过期的随机暂存令牌；补充型号后重试只提交令牌，不重复传图片。建档后 `POST /services/{ref}/attachments/staged` 将暂存对象一次性转为该服务附件，跨主体访问和重复消费均返回不泄漏对象存在性的 `404`。暂存失效时前端可回退到既有附件上传端点；任何附件失败都不得继续调用 `start-analysis`。
+首页首次求助先调用 `POST /services` 创建持久记录并跳转详情页，再通过 `POST /services/{ref}/attachments` 保存图片，最后调用 `start-analysis`；图片和产品理解均发生在跳转后的首轮任务中。`POST /products/identify` 及 30 分钟主体绑定暂存令牌继续作为显式产品识别合同，`POST /services/{ref}/attachments/staged` 可将其一次性转为服务附件，但不再是首页首次求助的前置步骤。任何附件失败都不得继续调用 `start-analysis`。
 
 这是单组织实现：所有工作人员可查看队列/维护知识，回复和订单授权要求有效接管；未实现 OIDC、多租户/店铺/队列授权与独立审批。版本使用请求体 `expected_version`，冲突返回 409；详情读取全部消息。SSE 已提供 `schema_version/audience/payload` 的 `changed` 信封，仍驱动快照重取。运行时代码保留 `visitor/seller`，目标 `guest/staff` 的显式映射待冻结。
 

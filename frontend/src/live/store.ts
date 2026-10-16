@@ -2,11 +2,20 @@ import { ref } from 'vue'
 import { defineStore } from 'pinia'
 import type { Capabilities, Identity, ServiceSummary } from './types'
 
+export interface PendingFirstTurn {
+  files: File[]
+  messageId: string
+  version: number
+  attachmentRefs: string[]
+  nextFileIndex: number
+}
+
 export class ApiError extends Error {
   status: number
   constructor(status: number, text: string) { super(text); this.status = status }
 }
 const pending = new Map<string, string>()
+const pendingFirstTurns = new Map<string, PendingFirstTurn>()
 let csrf = ''
 const configuredBase = import.meta.env.VITE_API_BASE || '/api/v1'
 export const apiUrl = (path: string) => `${configuredBase.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
@@ -40,7 +49,12 @@ export async function api<T>(path: string, method = 'GET', body?: unknown): Prom
   if (response.status < 500) pending.delete(signature)
   if (!response.ok) {
     const detail = payload?.detail
-    throw new ApiError(response.status, typeof detail === 'string' ? detail : detail?.message ?? '请求未完成，请稍后重试')
+    const fallback = response.status === 408
+      ? '图片上传超时，请检查网络后重试。服务记录已保留。'
+      : response.status === 413
+        ? '图片文件过大，请压缩后重试。服务记录已保留。'
+        : '请求未完成，请稍后重试'
+    throw new ApiError(response.status, typeof detail === 'string' ? detail : detail?.message ?? fallback)
   }
   pending.delete(signature)
   return payload as T
@@ -70,6 +84,11 @@ export const usePortal = defineStore('portal', () => {
     returnServiceRef.value = ''
     sessionStorage.removeItem('traceweave:return-service')
   }
+  function stageFirstTurn(ref: string, task: Omit<PendingFirstTurn, 'attachmentRefs' | 'nextFileIndex'>) {
+    pendingFirstTurns.set(ref, { ...task, attachmentRefs: [], nextFileIndex: 0 })
+  }
+  function pendingFirstTurn(ref: string) { return pendingFirstTurns.get(ref) }
+  function clearFirstTurn(ref: string) { pendingFirstTurns.delete(ref) }
   async function refreshIdentity() {
     identity.value = await api<Identity>('/auth/me')
     csrf = identity.value.csrf
@@ -107,5 +126,6 @@ export const usePortal = defineStore('portal', () => {
     notify('访客期间的服务已绑定到当前账号')
   }
   return { identity, capabilities, services, returnServiceRef, notice, error, ready, boot, loadServices,
-    refreshIdentity, authenticate, logout, claim, rememberService, clearReturnService, notify }
+    refreshIdentity, authenticate, logout, claim, rememberService, clearReturnService, notify,
+    stageFirstTurn, pendingFirstTurn, clearFirstTurn }
 })

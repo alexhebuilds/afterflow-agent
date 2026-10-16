@@ -24,8 +24,8 @@ import DigitalHuman from './DigitalHuman.vue'
 import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
-import { ApiError, api, usePortal } from './store'
-import { date, label, type ProductIdentification, type ServiceDetail } from './types'
+import { api, usePortal } from './store'
+import { date, label, type ServiceDetail } from './types'
 import { useVoice } from './voice'
 const portal = usePortal()
 const speech = useSpeech()
@@ -44,14 +44,8 @@ const servicePageSize = 10
 const serviceQuery = ref('')
 const pendingFiles = ref<File[]>([])
 const pendingPreviewUrls = ref<string[]>([])
-const identifyState = ref<'idle' | 'running' | 'done' | 'failed'>('idle')
-const identifyResult = ref<ProductIdentification | null>(null)
-const stagedUploads = ref<ProductIdentification['uploads']>([])
-const identifySupplement = ref('')
-const selectedProductId = ref('')
 const preparingFiles = ref(false)
-const submitStage = ref<'idle' | 'creating' | 'uploading' | 'starting'>('idle')
-let identifySeq = 0
+const submitStage = ref<'idle' | 'creating'>('idle')
 const composerFocused = ref(false)
 const draftKey = 'traceweave:new-service-draft'
 const list = computed(() => route.path === '/support/services')
@@ -91,10 +85,7 @@ const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => 
 })
 const submitLabel = computed(() => {
   if (preparingFiles.value) return '正在优化图片…'
-  if (identifyState.value === 'running') return '正在识别图片…'
   if (submitStage.value === 'creating') return '正在创建服务…'
-  if (submitStage.value === 'uploading') return '正在保存材料…'
-  if (submitStage.value === 'starting') return '正在启动分析…'
   if (busy.value || voice.status === 'submitting') return '正在保存…'
   return '开始处理'
 })
@@ -137,90 +128,44 @@ watch(draft, value => {
 watch([filter, serviceQuery, serviceSort], () => { servicePage.value = 1 })
 async function create(): Promise<boolean> {
   const described = draft.value.trim().length >= 2
+  const files = [...pendingFiles.value]
   // 纯图片提交时补默认描述，满足后端 content 最少 2 字符；图片会经 use_images 交给 AI 分析
   const content = draft.value.trim() || '我上传了图片，请帮我分析设备的问题。'
-  if (busy.value || preparingFiles.value || identifyState.value === 'running' || voice.isRecording || voice.isProcessing || (!described && !pendingFiles.value.length)) {
+  if (busy.value || preparingFiles.value || voice.isRecording || voice.isProcessing || (!described && !files.length)) {
     return false
   }
   const voiceDraft = voice.status === 'reviewing'
   if (voiceDraft) voice.confirm()
   busy.value = true; error.value = ''
+  let serviceRef = ''
   try {
-    // Selecting a file only prepares a local preview. Product identification is
-    // part of the explicitly started workflow and must never run before this click.
-    if (pendingFiles.value.length && identifyState.value !== 'done') {
-      await runIdentify(draft.value.trim())
-    }
     submitStage.value = 'creating'
-    let service = await api<ServiceDetail>('/services', 'POST', {
+    const service = await api<ServiceDetail>('/services', 'POST', {
       content,
-      product_id: selectedProductId.value || productId.value || null,
+      product_id: productId.value || null,
       defer_analysis: true,
     })
-    const attachmentRefs: string[] = []
-    submitStage.value = pendingFiles.value.length ? 'uploading' : 'starting'
-    const reusable = stagedUploads.value.length === pendingFiles.value.length
-    for (const [index, file] of pendingFiles.value.entries()) {
-      try {
-        const known = new Set(service.attachments.map(item => item.id))
-        if (reusable) {
-          service = await api<ServiceDetail>(
-            `/services/${service.service_ref}/attachments/staged`,
-            'POST',
-            { token: stagedUploads.value[index].token },
-          )
-        } else {
-          const form = new FormData()
-          form.set('file', file)
-          service = await api<ServiceDetail>(
-            `/services/${service.service_ref}/attachments`,
-            'POST',
-            form,
-          )
-        }
-        const uploaded = service.attachments.find(item => !known.has(item.id))
-        if (uploaded) attachmentRefs.push(uploaded.id)
-      }
-      catch (e) {
-        // 暂存恰好过期时才回退为直接上传；其他错误保持停止，避免重复附件。
-        if (reusable && e instanceof ApiError && e.status === 404) {
-          const form = new FormData()
-          form.set('file', file)
-          const known = new Set(service.attachments.map(item => item.id))
-          service = await api<ServiceDetail>(
-            `/services/${service.service_ref}/attachments`,
-            'POST',
-            form,
-          )
-          const uploaded = service.attachments.find(item => !known.has(item.id))
-          if (uploaded) attachmentRefs.push(uploaded.id)
-          continue
-        }
-        throw new Error(`${file.name} 上传失败，分析尚未开始：${(e as Error).message}`)
-      }
-    }
-    submitStage.value = 'starting'
-    service = await api<ServiceDetail>(
-      `/services/${service.service_ref}/start-analysis`,
-      'POST',
-      {
-        expected_version: service.version,
-        message_id: service.messages.find(item => item.role === 'buyer')!.id,
-        attachment_refs: attachmentRefs,
-        use_images: !!portal.capabilities?.vision && attachmentRefs.length > 0,
-      },
-    )
+    serviceRef = service.service_ref
+    portal.rememberService(serviceRef)
+    portal.stageFirstTurn(serviceRef, {
+      files,
+      messageId: service.messages.find(item => item.role === 'buyer')!.id,
+      version: service.version,
+    })
     draft.value = ''
     sessionStorage.removeItem(draftKey)
     pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
     pendingPreviewUrls.value = []
     pendingFiles.value = []
-    stagedUploads.value = []
     if (voiceDraft) voice.cancel()
-    await router.push(`/support/services/${service.service_ref}`)
+    // The destination workspace owns upload and analysis startup. This prevents
+    // the source component's teardown from interrupting a large request.
+    await router.push(`/support/services/${serviceRef}`)
     return true
   } catch (e) {
-    error.value = (e as Error).message
+    const message = (e as Error).message
+    if (serviceRef) portal.notify(message)
+    else error.value = message
     if (voiceDraft) voice.submissionFailed()
     return false
   }
@@ -241,41 +186,6 @@ function focusIssue() {
   input?.focus()
   input?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
-async function runIdentify(supplement = '') {
-  if (!pendingFiles.value.length) {
-    identifyState.value = 'idle'; identifyResult.value = null; stagedUploads.value = []; selectedProductId.value = ''
-    return
-  }
-  const seq = ++identifySeq
-  identifyState.value = 'running'; identifyResult.value = null; selectedProductId.value = ''
-  try {
-    const form = new FormData()
-    const reusable = stagedUploads.value.length === pendingFiles.value.length
-    if (reusable) {
-      for (const upload of stagedUploads.value) form.append('upload_tokens', upload.token)
-    } else {
-      for (const file of pendingFiles.value) form.append('files', file)
-    }
-    form.append('extra_text', supplement)
-    const result = await api<ProductIdentification>('/products/identify', 'POST', form)
-    if (seq !== identifySeq) return
-    identifyResult.value = result
-    stagedUploads.value = result.uploads
-    identifyState.value = 'done'
-    selectedProductId.value = result.status === 'auto' && result.candidates.length
-      ? result.candidates[0].product_id
-      : ''
-  }
-  catch {
-    if (seq !== identifySeq) return
-    identifyState.value = 'failed'
-  }
-}
-async function reidentify() {
-  await runIdentify(
-    [draft.value.trim(), identifySupplement.value.trim()].filter(Boolean).join('\n'),
-  )
-}
 async function chooseFiles(event: Event) {
   const input = event.target as HTMLInputElement
   const allowed = new Set(['image/jpeg', 'image/png', 'image/webp'])
@@ -292,11 +202,6 @@ async function chooseFiles(event: Event) {
     return
   }
   preparingFiles.value = true
-  identifySeq++
-  identifyState.value = 'idle'
-  stagedUploads.value = []
-  identifyResult.value = null
-  selectedProductId.value = ''
   let prepared: File[]
   try {
     prepared = await Promise.all(selected.map(prepareImage))
@@ -320,11 +225,6 @@ function removePending(index: number) {
   URL.revokeObjectURL(pendingPreviewUrls.value[index])
   pendingFiles.value.splice(index, 1)
   pendingPreviewUrls.value.splice(index, 1)
-  identifySeq++
-  identifyState.value = 'idle'
-  identifyResult.value = null
-  stagedUploads.value = []
-  selectedProductId.value = ''
 }
 function toggleVoice() {
   if (voice.isRecording) { voice.stopRecording(); return }
@@ -366,41 +266,8 @@ onBeforeUnmount(() => voice.cancel())
               <figcaption>{{ file.name }}</figcaption>
             </figure>
           </div>
-          <div v-if="identifyState !== 'idle'" class="identify-panel">
-            <p v-if="identifyState === 'running'" class="identify-status" role="status"><PackageSearch :size="14" /> 正在根据图片识别产品…</p>
-            <p v-else-if="identifyState === 'failed'" class="identify-status" role="status"><CircleAlert :size="14" /> 图片识别暂不可用，可补充型号信息后重试。</p>
-            <template v-else-if="identifyResult">
-              <p class="identify-status" role="status">
-                <PackageSearch :size="14" />
-                {{ identifyResult.status === 'auto' ? '已识别产品（可点击更换）：' : '请选择你的产品：' }}
-              </p>
-              <div v-if="identifyResult.candidates.length" class="identify-cards">
-                <button
-                  v-for="candidate in identifyResult.candidates"
-                  :key="candidate.product_id"
-                  type="button"
-                  class="identify-card"
-                  :class="{ selected: candidate.product_id === selectedProductId }"
-                  @click="selectedProductId = candidate.product_id === selectedProductId ? '' : candidate.product_id"
-                >
-                  <img :src="`/api/v1/products/${candidate.product_id}/image`" :alt="candidate.name" loading="lazy">
-                  <span class="identify-card-body">
-                    <strong>{{ candidate.name }}</strong>
-                    <small>{{ candidate.model }}{{ candidate.category ? ` · ${candidate.category}` : '' }}</small>
-                    <em>匹配度 {{ Math.round(candidate.confidence_bps / 100) }}%</em>
-                  </span>
-                  <Check v-if="candidate.product_id === selectedProductId" :size="16" class="identify-check" />
-                </button>
-              </div>
-              <p v-else class="identify-status">未能从图片中识别出产品，请在下方补充型号信息。</p>
-              <div class="identify-supplement">
-                <input v-model="identifySupplement" maxlength="200" placeholder="补充型号或其他信息，如 T8140、eufyCam 2 Pro" @keydown.enter.prevent="reidentify">
-                <button type="button" class="button small" :disabled="!identifySupplement.trim()" @click="reidentify">重新识别</button>
-              </div>
-            </template>
-          </div>
           <div class="issue-actions">
-            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || preparingFiles || identifyState === 'running' || portal.identity?.role === 'seller'" @change="chooseFiles"></label>
+            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || preparingFiles || portal.identity?.role === 'seller'" @change="chooseFiles"></label>
             <button
               type="button"
               class="issue-muted"
@@ -427,7 +294,7 @@ onBeforeUnmount(() => voice.cancel())
                 <small v-if="!portal.capabilities?.asr">（暂不可用）</small>
               </template>
             </button>
-            <button class="button primary" :disabled="busy || preparingFiles || identifyState === 'running' || voice.isRecording || voice.isProcessing || (draft.trim().length < 2 && !pendingFiles.length) || portal.identity?.role === 'seller'">{{ submitLabel }}</button>
+            <button class="button primary" :disabled="busy || preparingFiles || voice.isRecording || voice.isProcessing || (draft.trim().length < 2 && !pendingFiles.length) || portal.identity?.role === 'seller'">{{ submitLabel }}</button>
           </div>
           <p v-if="voice.status === 'reviewing'" class="voice-review" role="status"><Check :size="14" />转写已填入输入框，请确认或修改后再开始处理。<button type="button" class="icon-button" aria-label="取消语音草稿状态" title="取消语音草稿状态" @click="voice.cancel"><X :size="13" /></button></p>
           <p v-else-if="voice.error" class="error" role="alert">{{ voice.error }}</p>

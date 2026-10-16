@@ -1,10 +1,10 @@
 export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 export const MAX_UPLOAD_MB = MAX_UPLOAD_BYTES / (1024 * 1024)
 
-// 识别端最终使用 800px 输入；浏览器先压到 1600px，兼顾后续人工查看和上传速度。
-const MAX_EDGE = 1600
-const TARGET_UPLOAD_BYTES = 4 * 1024 * 1024
-const QUALITY_STEPS = [0.82, 0.68, 0.52]
+// 识别端最终使用 800px 输入；首轮材料优先控制上传耗时，同时保留足够的人工查看清晰度。
+const MAX_EDGE = 1280
+const TARGET_UPLOAD_BYTES = 1536 * 1024
+const QUALITY_STEPS = [0.8, 0.65, 0.5]
 
 function rename(file: File, blob: Blob) {
   const extension = blob.type.replace('image/', '') || 'webp'
