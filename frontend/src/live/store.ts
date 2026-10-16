@@ -11,12 +11,21 @@ let csrf = ''
 const configuredBase = import.meta.env.VITE_API_BASE || '/api/v1'
 export const apiUrl = (path: string) => `${configuredBase.replace(/\/$/, '')}/${path.replace(/^\//, '')}`
 
+function requestId(): string {
+  try { return crypto.randomUUID() } catch { /* Fall back for non-secure HTTP contexts. */ }
+  const bytes = crypto.getRandomValues(new Uint8Array(16))
+  bytes[6] = (bytes[6] & 0x0f) | 0x40
+  bytes[8] = (bytes[8] & 0x3f) | 0x80
+  const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('')
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`
+}
+
 export async function api<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
   const form = body instanceof FormData
   const serialized = form ? body : body === undefined ? undefined : JSON.stringify(body)
   const signature = `${path}:${form ? [...body.entries()].map(([k, v]) => `${k}:${v instanceof File ? v.name + v.size + v.lastModified : v}`).join() : serialized}`
   let id = pending.get(signature)
-  if (method !== 'GET' && !id) { id = crypto.randomUUID(); pending.set(signature, id) }
+  if (method !== 'GET' && !id) { id = requestId(); pending.set(signature, id) }
   let response: Response
   try {
     response = await fetch(apiUrl(path), {
