@@ -4759,3 +4759,80 @@ select { border-radius: 4px; }
     grid-template-rows: auto minmax(420px, 1fr);
   }
 }
+
+/* Keep actionable input above the conversation; move status-only cards to the side panel. */
+.service-panel:not(.staff-panel) > .service-main > .required-action-card {
+  width: min(760px, calc(100% - 48px));
+  max-height: 250px;
+  margin: 12px auto;
+  padding: 14px 16px;
+  flex: 0 1 auto;
+  order: 4;
+  overflow-y: auto;
+}
+.context-tab-panel .context-task { padding: 12px 0; }
+.context-tab-panel .context-task > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+.context-tab-panel .context-task > div > strong {
+  min-width: 0;
+  padding: 0;
+}
+.context-tab-panel .context-task .badge {
+  position: static;
+  flex: 0 0 auto;
+}
+.context-tab-panel .context-task p {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+.context-task-actions {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.context-correction {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--tw-border);
+}
+.context-correction > summary {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--tw-secondary);
+  font-size: 11px;
+  font-weight: 600;
+}
+.context-correction > summary::after {
+  content: "+";
+  color: var(--tw-tertiary);
+  font-size: 16px;
+  font-weight: 400;
+}
+.context-correction[open] > summary::after { content: "−"; }
+.context-correction > p {
+  margin-top: 10px;
+  color: var(--tw-tertiary);
+  font-size: 9px;
+  line-height: 1.6;
+}
+.context-correction form { margin-top: 10px; }
+.context-correction label { font-size: 10px; }
+.context-correction select,
+.context-correction input { margin-top: 4px; font-size: 10px; }
+.context-correction > .text-link { margin-top: 10px; }
+
+@media (max-width: 760px) {
+  .service-panel:not(.staff-panel) > .service-main > .required-action-card {
+    width: calc(100% - 24px);
+    margin: 10px 12px;
+  }
+}

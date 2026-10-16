@@ -908,7 +908,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <dl><div><dt>已交接消息</dt><dd>{{ service.messages.length }} 条</dd></div><div><dt>已交接材料</dt><dd>{{ service.attachments.length }} 份</dd></div><div><dt>当前状态</dt><dd>{{ label(service.handoff_status) }}</dd></div></dl>
         <p>你可以继续补充信息，工作人员会在同一服务中回复。当前没有可信等待时长，因此不显示预计接入时间。</p>
       </article>
-      <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card" :class="`action-${service.action_card.kind}`">
+      <article v-if="!staff && service.action_card && service.action_card.kind !== 'satisfaction' && !ended" class="task-card action-card" :class="[`action-${service.action_card.kind}`, { 'required-action-card': service.action_card.kind === 'field' }]">
         <template v-if="service.action_card.kind === 'field'">
           <template v-if="service.action_card.field === 'product' && service.action_card.options?.length">
             <h3>请选择与你设备一致的产品</h3>
@@ -983,7 +983,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         </div>
         <p class="form-hint">您的评价帮助我们改进服务质量。</p>
       </article>
-      <article v-for="item in service.cases" :key="item.id" class="task-card">
+      <article v-for="item in staff ? service.cases : []" :key="item.id" class="task-card">
         <div class="section-heading"><h3>{{ label(item.action_type) }}</h3><span class="badge">{{ label(item.status) }}</span></div>
         <p>{{ item.summary }}</p><p v-if="item.latest_note" class="resolution">工作人员办理反馈：{{ item.latest_note }}</p><p class="quiet">{{ item.case_ref }} · {{ label(item.status) }} · {{ label(item.integration_mode) }}</p>
         <div v-if="staff && !ended" class="button-row">
@@ -998,16 +998,7 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
           <button v-if="item.reviewer_owned" class="text-link" :disabled="busy" @click="reviewCase(item.id, item.version, 'release')">交回办理队列</button>
         </div>
       </article>
-      <details v-if="!staff && !ended" class="task-card">
-        <summary>更正已提供的信息</summary>
-        <form class="stack" @submit.prevent="correctMaterial">
-          <label>需要更正的信息<select v-model="correctionField"><option value="product">产品型号</option><option value="order_ref">订单编号</option><option value="sn">序列号 SN</option><option value="country">购买国家</option><option value="seller">购买商家</option><option value="address">脱敏收货地址</option></select></label>
-          <label>更正后的内容<input v-model="correctionValue" required maxlength="400" :placeholder="correctionField === 'product' ? '例如 T2080' : correctionField === 'address' ? '上海市 ***' : '填写确认后的信息'"></label>
-          <p class="form-hint">更正后会重新核验办理条件。</p><button class="button small" :disabled="busy">保存更正</button>
-        </form>
-        <button class="text-link" :disabled="busy" @click="runControl('revoke-order-access')">撤回订单查询授权</button>
-      </details>
-      <div v-if="service.tasks.length" class="task-stack">
+      <div v-if="staff && service.tasks.length" class="task-stack">
         <article v-for="task in service.tasks" :key="task.id" class="task-card">
           <div class="section-heading"><h3>{{ task.title }}</h3><span class="badge" :class="task.status">{{ label(task.status) }}</span></div>
           <p class="preserve">{{ task.detail }}</p><p v-if="task.resolution" class="resolution">处理结果：{{ task.resolution }}</p>
@@ -1150,7 +1141,34 @@ function toggleSpeech(message: ServiceDetail['messages'][number]) {
         <div v-if="sideTab === 'progress'" id="context-progress-panel" class="context-tab-panel" role="tabpanel" aria-labelledby="context-progress-tab" tabindex="0">
           <div class="context-product-card"><img v-if="isS1Product" src="/pixso/product-s1-scene.png" alt=""><div><strong>{{ service.product }}</strong><span>{{ service.service_ref }}</span></div></div>
           <section><h2>当前状态</h2><span class="badge" :class="service.status">{{ label(service.status) }}</span><p>{{ service.next_action }}</p></section>
-          <section><h2>处理事项</h2><div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div><article v-for="task in service.tasks" :key="task.id" class="context-task"><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span><p>{{ task.resolution || task.detail }}</p></article><article v-for="item in service.cases" :key="item.id" class="context-task"><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span><p>{{ item.summary }}</p></article></section>
+          <section>
+            <h2>处理事项</h2>
+            <div v-if="!service.tasks.length && !service.cases.length" class="quiet">当前没有额外待办</div>
+            <article v-for="task in service.tasks" :key="task.id" class="context-task">
+              <div><strong>{{ task.title }}</strong><span class="badge" :class="task.status">{{ label(task.status) }}</span></div>
+              <p>{{ task.detail }}</p>
+              <p v-if="task.resolution" class="resolution">处理结果：{{ task.resolution }}</p>
+              <div v-if="!ended && task.origin !== 'agent'" class="context-task-actions">
+                <button v-if="task.status === 'awaiting_confirmation'" class="button primary small" :disabled="busy" @click="action('confirm', { task_id: task.id })">确认此方案</button>
+                <button v-if="!['completed', 'cancelled'].includes(task.status)" class="text-link" :disabled="busy" @click="action('cancel_task', { task_id: task.id })">取消方案</button>
+              </div>
+            </article>
+            <article v-for="item in service.cases" :key="item.id" class="context-task">
+              <div><strong>{{ label(item.action_type) }}</strong><span class="badge">{{ label(item.status) }}</span></div>
+              <p>{{ item.summary }}</p>
+              <p v-if="item.latest_note" class="resolution">工作人员办理反馈：{{ item.latest_note }}</p>
+            </article>
+          </section>
+          <details v-if="!ended" class="context-correction">
+            <summary>更正已提供的信息</summary>
+            <p>产品、订单或收货信息有误时可在这里更正；保存后会重新核验办理条件。</p>
+            <form class="stack" @submit.prevent="correctMaterial">
+              <label>需要更正的信息<select v-model="correctionField"><option value="product">产品型号</option><option value="order_ref">订单编号</option><option value="sn">序列号 SN</option><option value="country">购买国家</option><option value="seller">购买商家</option><option value="address">脱敏收货地址</option></select></label>
+              <label>更正后的内容<input v-model="correctionValue" required maxlength="400" :placeholder="correctionField === 'product' ? '例如 T2080' : correctionField === 'address' ? '上海市 ***' : '填写确认后的信息'"></label>
+              <button class="button small" :disabled="busy">保存并重新核验</button>
+            </form>
+            <button class="text-link" :disabled="busy" @click="runControl('revoke-order-access')">撤回订单查询授权</button>
+          </details>
           <section class="context-timeline"><div class="section-heading"><h2>查看进度</h2><span>{{ service.events.length }} 个节点</span></div><ol><li v-for="event in service.events" :key="event.id"><i aria-hidden="true" /><div><time>{{ date(event.created_at) }}</time><p>{{ event.detail }}</p></div></li></ol></section>
           <section v-if="standards" class="service-standards">
             <details>
