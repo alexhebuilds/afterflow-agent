@@ -121,6 +121,7 @@ const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => 
     return 'thinking'
   }
   if (composerFocused.value) return 'listening'
+  if (service.value?.digital_human_state === 'comforting') return 'comforting'
   if (service.value?.handoff || service.value?.status === 'waiting_external') return 'comforting'
   return 'idle'
 })
@@ -553,6 +554,7 @@ async function send() {
   const ok = await run('messages', {
     content: draft.value.trim(), expected_version: service.value!.version, use_images: useImages.value,
     attachment_refs: pendingAttachmentRefs.value,
+    voice_context: voiceDraft ? voice.voiceAcoustic : null,
   })
   if (ok) {
     draft.value = ''

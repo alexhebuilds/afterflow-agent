@@ -1,6 +1,6 @@
 # Agent 编排层详细设计
 
-> 版本：v3.2
+> 版本：v3.4
 > 状态：Active（完整目标；当前持久模型 Worker 的实际范围见第 15 节）
 > 最后更新：2026-10-16
 > 文档层级：L2 模块详细设计
@@ -200,8 +200,14 @@ ID、版本、白名单和预算均由 Harness 构造，模型只提出经校验
 业务 `service_task`、业务单和四轴状态不复用这套枚举。
 
 `OrderResult` 保存授权引用与订单/包裹/观察引用；`KnowledgeResult` 保存产品 PN、
-检索状态、来源及 SOP 候选；`RuleResult` 保存规则决策引用、允许/禁止动作与缺口。
+检索状态、`found`、来源及 SOP 候选；`RuleResult` 保存规则决策引用、允许/禁止动作与缺口。
 专业结果持久化后再发布结果引用。字符串摘要不能代替工具状态、规则记录或证据。
+
+`KnowledgeResult.found` 表示知识专家是否获得可用回答材料，等于“存在达到支持阈值的
+回答来源或命中已发布 SOP”；它必须与 `status=supported/no_answer` 一致。回答检索内部的
+`found` 只表示存在达到阈值的 `Document/Chunk` 来源，不包含 SOP。旧持久结果缺少该字段时
+仅按 `sources/sop_id` 兼容推导；新结果必须显式写入。来源的 `confidence` 是
+`support_bps / 10000` 的归一化排序分，不是校准概率，`score_kind` 固定为 `rank_score`。
 
 #### 2.3.2 依赖调度与汇总
 
@@ -942,7 +948,7 @@ def route_after_dealer(state: AgentState) -> str:
 
 原 `record_case/finish_case_recorded` 节点淘汰。API 负责校验并消费用户令牌，Graph 只持确认记录引用；命令服务重新核验身份、方案、审批和规则，不信任 Graph 传入的自由字典资格。执行和回执合同见[L3 设计](../04-业务与接口/L3业务闭环与外部系统集成设计.md)。
 
-旧 `/api/action/confirm` 的迁移适配层只能把上述结果投影为 `tracking_id=LOCAL-CASE-*`、`external_status=pending_human_confirmation`、`terminal_state=case_recorded`。该投影不回写 Agent State，不得生成 `TKT-*`，也不得触发完成文案或最终满意度。
+[冻结与退出范围清单](../../范围与总体设计/冻结与退出范围清单.md)中的旧接口及兼容投影不再进入 Agent 设计；Graph 只消费当前强类型确认、业务单和操作引用。
 
 ### 7.7 `escalate_to_human`
 
@@ -1079,6 +1085,13 @@ Prompt 正文、Few-shot 和版本记录只在[Prompt 调优指南](./Prompt调�
 `final_response.v2` 输出必须通过 `ResponseState` Schema 与确定性回复验证器：
 语言、单追问、主张—证据、承诺等级、动作卡版本和发送权任一不满足即拒绝外发。
 
+跨节点公共行为使用 `traceweave-agent-service-behavior@1.0.0`：
+模型调用按 Schema 映射到对应规则 profile，运行记录保存合同 ID、版本和 SHA；
+`respond` 在持久化前校验单追问、排障引用、人工等待和方案候选状态。SOP 步骤即使
+由结构化 SOP 直接命中，也必须把其已发布 `source_ids` 解析成买家可打开的引用，
+不能只在内部假设中保留来源。该合同只约束模型与回复边界，业务顺序和权限继续由
+Graph、Rule、Tool、Gate 与人工发送权决定。
+
 ## 12. 异常处理
 
 | 异常 | 状态写入 | 路径 |
@@ -1089,6 +1102,7 @@ Prompt 正文、Few-shot 和版本记录只在[Prompt 调优指南](./Prompt调�
 | 订单查询超时 | `order_lookup_status=error` | 人工，不进入经销商核验 |
 | 规则版本缺失 | `policy_unavailable` | 阻断动作并人工 |
 | 业务提交超时 | 保留原操作及幂等键，外部结果 unknown | 查询/对账或人工，不重复建单 |
+| 服务行为合同非法 | `RESPONSE_CONTRACT_INVALID` | 拒绝外发并保留运行失败证据；修复责任 Prompt、引用组装或状态映射 |
 | 接管冲突 | `controller_conflict` | 重新拉取服务端状态 |
 | 用户取消当前运行 | attempt=`cancelled`、递增取消版本 | 撤销草稿/未完成委派；迟到结果仅审计 |
 | 已受理消息运行失败 | 原消息保留、attempt=`failed` | 符合资格时对原消息创建新 attempt；不复制消息/副作用 |
@@ -1148,7 +1162,7 @@ Prompt 正文、Few-shot 和版本记录只在[Prompt 调优指南](./Prompt调�
 
 ## 15. 当前实现差距
 
-截至 2026-10-13，已实现
+截至 2026-10-16，已实现
 `backend/app/agent/{schemas,provider,runtime,graph,domain,views,tools,gating,audit}.py`。
 LangGraph 主图执行理解→分派→专业结果归约→规则→回复；订单/知识两路可并行，规则依赖
 归约后的领域事实。专业子图按输入装载、白名单工具计划、执行和验证处理，模型选择的
@@ -1191,3 +1205,15 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 本地 BM25 + 特征哈希向量、RRF、确定性重排与支持度门控已接入，不再列为未实现。
 新前端按消息绑定图片/视频；缺引用且开启视觉的请求仍有服务最新两项材料兼容回退，
 当前尚不能保证所有新消息绝不跨消息取图。视频使用均匀抽帧和候选证据，不是完整时序理解。
+
+主办方九模型已进入 `model_registry.py`，但没有一次性接入售后决策主链。现有结构化调用默认走
+`primary`，带图片时走 `vision`；角色未配置时均回退既有 `LLM_MODEL`，保持原行为。`review/classify/long_context`
+和显式模型调用只返回 `candidate_only` 候选，不能写入证据、规则结论、资格或业务单字段。
+每次模型调用把 `model/protocol/role/usage/latency_ms/candidate_only` 写入当前 Attempt 的
+`provider_usage`。FFmpeg 抽帧 + qwen-max 仍是视频默认；只有显式设置 `VIDEO_DIRECT_ENABLED=true`
+且配置 `LLM_VIDEO_MODEL` 时，才把同一上传视频以 base64 data URL 交给视频角色。当前 Nova 单段
+对比成功不构成默认切换依据。
+
+协议层统一复用 `httpx`：OpenAI 使用 `/chat/completions`，Anthropic 使用 `/messages` 和
+`anthropic-version: 2023-06-01`；图片和视频只发送 base64 data URL。Anthropic 已通过隔离协议测试，
+但当前密钥实网返回 403。真实状态见[模型网关验证报告](../../验证与运行/主办方模型网关接入验证报告-2026-10-16.md)。

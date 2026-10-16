@@ -4019,6 +4019,7 @@ select { border-radius: 4px; }
 .digital-human-voice i:nth-child(3) { animation-delay: -.48s; }
 .digital-human-voice i:nth-child(4) { animation-delay: -.12s; }
 .digital-human-voice i:nth-child(5) { animation-delay: -.36s; }
+.digital-human-voice.has-live-energy i { animation: none; transition: height 70ms linear; }
 .digital-human-caption {
   min-height: 92px;
   padding: 34px 12px 12px;
@@ -4289,3 +4290,26 @@ select { border-radius: 4px; }
   .legal-page > header,
   .legal-page > article { padding: 18px; }
 }
+.login-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, .46);
+  backdrop-filter: blur(4px);
+}
+
+.login-dialog {
+  width: min(420px, 100%);
+  padding: 28px;
+  border: 1px solid rgba(15, 23, 42, .1);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, .22);
+}
+
+.login-dialog h2 { margin: 0; color: var(--tw-text); font-size: 21px; }
+.login-dialog p { margin: 12px 0 24px; color: var(--tw-muted); line-height: 1.7; }
+.login-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; }

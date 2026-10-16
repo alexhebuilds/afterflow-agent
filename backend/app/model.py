@@ -6,6 +6,7 @@ from datetime import timedelta
 
 from sqlalchemy import or_, select
 
+from app.agent.behavior_contract import BehaviorContractError
 from app.agent.domain import (
     cancel_runs,
     confirmed_product,
@@ -21,6 +22,16 @@ from app.knowledge import retrieve
 from app.service import active_lease, event, message
 
 log = logging.getLogger(__name__)
+
+
+def graph_error_code(exc: Exception) -> str:
+    if isinstance(exc, ProviderError):
+        return "PROVIDER_ERROR"
+    if isinstance(exc, BehaviorContractError):
+        return "RESPONSE_CONTRACT_INVALID"
+    if isinstance(exc, BudgetExceeded):
+        return "BUDGET_EXCEEDED"
+    return f"UNHANDLED_{type(exc).__name__.upper()}"
 
 
 def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> None:
@@ -174,15 +185,9 @@ async def run_one() -> bool:
         return True
     except Exception as exc:
         failed = True
-        error_code = (
-            "PROVIDER_ERROR"
-            if isinstance(exc, ProviderError)
-            else "BUDGET_EXCEEDED"
-            if isinstance(exc, BudgetExceeded)
-            else f"UNHANDLED_{type(exc).__name__.upper()}"
-        )
+        error_code = graph_error_code(exc)
         runtime.fail(error_code)
-        if isinstance(exc, (ProviderError, BudgetExceeded)):
+        if isinstance(exc, (ProviderError, BehaviorContractError, BudgetExceeded)):
             log.warning("Graph attempt failed: %s (%s)", runtime.attempt_id, error_code)
         else:
             log.exception("Graph attempt failed: %s (%s)", runtime.attempt_id, error_code)

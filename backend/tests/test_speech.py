@@ -6,17 +6,18 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import httpx
 import pytest
 from sqlalchemy import select
+from test_api import identify
 
 from app.config import Settings, get_settings
 from app.db import Message, Service, SessionLocal
-from app.speech import SpeechError, _download_audio, _provider_audio, speech_segments
+from app.speech import (
+    SpeechError,
+    _download_audio,
+    _provider_audio,
+    _provider_payload,
+    speech_segments,
+)
 from app.voice_enrollment import EnrollmentError, enroll_voice
-
-
-def identify(client):
-    identity = client.get("/api/auth/me").json()
-    client.headers["X-CSRF-Token"] = identity["csrf"]
-    return identity
 
 
 def create_service(client, content="需要语音说明"):
@@ -55,6 +56,25 @@ def wav_fixture() -> bytes:
         + len(samples).to_bytes(4, "little")
         + samples
     )
+
+
+def test_emotion_style_changes_prosody_without_overriding_provider_configuration(monkeypatch):
+    settings = get_settings()
+    monkeypatch.setattr(settings, "tts_rate", 1.0)
+    monkeypatch.setattr(settings, "tts_pitch", 1.0)
+    monkeypatch.setattr(settings, "tts_volume", 1.0)
+    monkeypatch.setattr(settings, "tts_instruction", "自然")
+
+    standard = _provider_payload("您好", settings)["input"]
+    comfort = _provider_payload("您好", settings, "comfort_first")["input"]
+    escalation = _provider_payload("您好", settings, "escalation_alert")["input"]
+
+    assert standard["rate"] == standard["pitch"] == 1.0
+    assert comfort["rate"] == 0.92
+    assert comfort["pitch"] == 0.96
+    assert "共情" in comfort["instruction"]
+    assert escalation["rate"] == 0.9
+    assert "平静" in escalation["instruction"]
 
 
 def test_tts_render_is_authenticated_cached_and_fails_closed(client, tmp_path, monkeypatch):

@@ -29,8 +29,8 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select
 
 from app.agent.audit import append_decision_event
-from app.agent.domain import known_product, sha
 from app.agent.domain import facts as service_facts
+from app.agent.domain import known_product, sha
 from app.agent.domain import value as fact_value
 from app.agent.provider import ProviderError, structured
 from app.catalog import CatalogUnavailable, find_product
@@ -355,6 +355,7 @@ def _render_ticket(ticket: dict, service: dict) -> str:
         [item[1] for item in labels],
         ["product_category", "part_name", "fault_code", "problem_type",
          "symptom_summary", "environment"],
+        strict=True,
     ):
         if line := entry(zh_label if zh else en_label, ticket.get(key)):
             lines.append(line)

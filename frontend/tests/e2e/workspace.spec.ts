@@ -4,10 +4,23 @@ import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
+async function ensureBuyer(page: Page) {
+  await page.goto('/support/start')
+  await expect(page.locator('#new-question, .auth-form')).toBeVisible()
+  if (await page.locator('#new-question').isVisible()) return
+  await page.getByRole('button', { name: '注册', exact: true }).click()
+  await page.getByLabel('如何称呼你').fill('验收买家')
+  await page.getByLabel('邮箱', { exact: true }).fill(`buyer-${Date.now()}-${Math.random()}@e2e.test`)
+  await page.getByLabel('密码', { exact: true }).fill('e2e-buyer-password')
+  await page.getByLabel(/我已阅读并同意/).check()
+  await page.getByRole('button', { name: '创建账号', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/start$/)
+  await expect(page.locator('#new-question')).toBeVisible()
+}
+
 async function createService(page: Page, content: string, productId = '') {
-  await page.goto(productId
-    ? `/support/start?product_id=${encodeURIComponent(productId)}`
-    : '/support/start')
+  await ensureBuyer(page)
+  if (productId) await page.goto(`/support/start?product_id=${encodeURIComponent(productId)}`)
   await page.getByLabel('设备遇到了什么情况？').fill(content)
   await page.getByRole('button', { name: '开始处理', exact: true }).click()
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
@@ -196,11 +209,13 @@ async function mockCloudAudio(page: Page) {
 }
 
 test('voice transcription stays editable and only sends after confirmation', async ({ page }) => {
+  await ensureBuyer(page)
   await mockVoiceInput(page)
   const uploadedSizes: number[] = []
   let transcriptionCount = 0
   let createRequests = 0
   let messageRequests = 0
+  const voiceContexts: unknown[] = []
   await page.route('**/api/v1/transcriptions', async route => {
     uploadedSizes.push(route.request().postDataBuffer()?.byteLength ?? 0)
     transcriptionCount++
@@ -211,13 +226,24 @@ test('voice transcription stays editable and only sends after confirmation', asy
         draft_id: `draft-${transcriptionCount}`,
         text: transcriptionCount === 1 ? '首页语音草稿' : '服务详情语音草稿',
         status: 'ready',
+        voice_acoustic: {
+          schema_version: 'voice-acoustic.v1', quality: 'good',
+          source: 'server_audio_aggregate', duration_ms: 1200,
+          arousal_bps: 3200, decision_eligible: false,
+        },
       }),
     })
   })
   page.on('request', request => {
     if (request.method() !== 'POST') return
-    if (/\/api\/v1\/services$/.test(request.url())) createRequests++
-    if (/\/api\/v1\/services\/[^/]+\/messages$/.test(request.url())) messageRequests++
+    if (/\/api\/v1\/services$/.test(request.url())) {
+      createRequests++
+      voiceContexts.push(request.postDataJSON().voice_context)
+    }
+    if (/\/api\/v1\/services\/[^/]+\/messages$/.test(request.url())) {
+      messageRequests++
+      voiceContexts.push(request.postDataJSON().voice_context)
+    }
   })
 
   await page.goto('/support/start')
@@ -238,6 +264,9 @@ test('voice transcription stays editable and only sends after confirmation', asy
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
   await expect(page.locator('.message.buyer').last()).toContainText('首页语音草稿，已由用户确认')
   expect(createRequests).toBe(1)
+  expect(voiceContexts[0]).toMatchObject({
+    schema_version: 'voice-acoustic.v1', decision_eligible: false,
+  })
 
   await page.getByRole('button', { name: '语音输入', exact: true }).click()
   await page.waitForTimeout(120)
@@ -253,6 +282,9 @@ test('voice transcription stays editable and only sends after confirmation', asy
     '服务详情语音草稿，已由用户确认',
   )
   expect(messageRequests).toBeGreaterThanOrEqual(1)
+  expect(voiceContexts.at(-1)).toMatchObject({
+    schema_version: 'voice-acoustic.v1', decision_eligible: false,
+  })
 })
 
 test('continuous voice auto-sends and plays sentence-synchronized captions', async ({ page }) => {
@@ -274,6 +306,10 @@ test('continuous voice auto-sends and plays sentence-synchronized captions', asy
         draft_id: 'continuous-voice-draft',
         text: '连续语音自动发送的问题',
         status: 'ready',
+        voice_acoustic: {
+          schema_version: 'voice-acoustic.v1', quality: 'limited',
+          source: 'server_audio_aggregate', decision_eligible: false,
+        },
       }),
     })
   })
@@ -332,7 +368,7 @@ test('continuous voice auto-sends and plays sentence-synchronized captions', asy
   )
 })
 
-test('real guest services persist across reload, stay isolated, and attach real files', async ({ page, browser }) => {
+test('real buyer services persist across reload, stay isolated, and attach real files', async ({ page, browser }) => {
   await mockBrowserSpeech(page)
   const ref = await createService(
     page,
@@ -374,8 +410,8 @@ test('real guest services persist across reload, stay isolated, and attach real 
   const outsider = await browser.newContext()
   const hidden = await outsider.newPage()
   await hidden.goto(`/support/services/${ref}`)
-  await expect(hidden.getByText('服务不存在或当前账号无权访问')).toBeVisible()
-  expect((await hidden.request.get(download!)).status()).toBe(404)
+  await expect(hidden).toHaveURL(/\/login\?redirect=/)
+  expect((await hidden.request.get(download!)).status()).toBe(401)
   await outsider.close()
 })
 
@@ -573,19 +609,26 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await context.close()
 })
 
-test('register and bind guest services; orders use a protected flow without claiming verification', async ({ page }) => {
-  const ref = await createService(page, '验收：绑定访客服务到买家账号')
-  await page.goto('/login')
-  await page.getByRole('button', { name: '注册', exact: true }).click()
-  await page.getByLabel('如何称呼你').fill('验收买家')
-  await page.getByLabel('邮箱', { exact: true }).fill(`buyer-${Date.now()}@e2e.test`)
-  await page.getByLabel('密码', { exact: true }).fill('e2e-buyer-password')
-  await page.getByLabel(/我已阅读并同意/).check()
-  await page.getByRole('button', { name: '创建账号', exact: true }).click()
-  await expect(page.getByRole('button', { name: '绑定我的服务' })).toBeVisible()
-  await page.getByRole('button', { name: '绑定我的服务' }).click()
-  await page.goto(`/support/services/${ref}`)
-  await expect(page.locator('h1')).toHaveText('验收：绑定访客服务到买家账号')
+test('visitor must sign in before starting service; buyer orders stay protected', async ({ page }) => {
+  await page.goto('/support/services')
+  await expect(page).toHaveURL('/support/services')
+  await expect(page.getByRole('heading', { name: '我的服务' })).toBeVisible()
+  await page.getByRole('button', { name: '进行中', exact: true }).click()
+  const loginDialog = page.getByRole('dialog', { name: '您暂时还没有登录系统' })
+  await expect(loginDialog).toBeVisible()
+  await loginDialog.getByRole('button', { name: '取消' }).click()
+  await expect(loginDialog).toHaveCount(0)
+  await expect(page).toHaveURL('/support/services')
+  await page.getByRole('button', { name: '进行中', exact: true }).click()
+  await loginDialog.getByRole('button', { name: '去登录' }).click()
+  await expect(page).toHaveURL(/\/login\?redirect=(?:%2F|\/)support(?:%2F|\/)services$/)
+
+  await page.goto('/')
+  await page.getByLabel('设备遇到了什么情况？').fill('验收：访客不能直接建单')
+  await expect(page.getByRole('button', { name: '登录后开始处理' })).toBeVisible()
+  await page.getByRole('button', { name: '登录后开始处理' }).click()
+  await expect(page).toHaveURL(/\/login\?redirect=(?:%2F|\/)support(?:%2F|\/)start$/)
+  await ensureBuyer(page)
   await page.goto('/support/orders')
   await expect(page.getByRole('heading', { name: '在同一项服务中完成核验' })).toBeVisible()
   await expect(page.getByText('归属验证已通过')).toHaveCount(0)
@@ -600,7 +643,7 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   page.on('pageerror', e => errors.push(e.message))
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 950 })
-    for (const path of ['/', '/support/start', '/support/services', '/support/search', '/support/products', '/support/products/t2080', '/support/manuals', '/support/orders', '/support/contact', '/legal/privacy', '/legal/terms', '/login']) {
+    for (const path of ['/', '/support', '/support/start', '/support/services', '/support/search', '/support/products', '/support/products/t2080', '/support/manuals', '/support/orders', '/support/contact', '/legal/privacy', '/legal/terms', '/login']) {
       await page.goto(path)
       await expect(page.locator('.site-header')).toBeVisible()
       await expect(page.locator('#content h1')).toBeVisible()
@@ -619,7 +662,13 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   }
   await page.setViewportSize({ width: 1440, height: 950 })
   await page.goto('/')
+  await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: '让每一次售后求助，都有清晰的下一步。' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'eufy 产品支持中心' })).toHaveCount(0)
+  await page.getByRole('link', { name: '产品支持', exact: true }).first().click()
+  await expect(page).toHaveURL('/support')
+  await expect(page.getByRole('heading', { name: 'eufy 产品支持中心' })).toBeVisible()
+  await page.goto('/')
   await expect(page.locator('.issue-previews')).toHaveCount(0)
   await expect(page.locator('.issue-upload input[type=file]')).toHaveCount(1)
   const digitalHuman = page.locator('.digital-human-window:visible')

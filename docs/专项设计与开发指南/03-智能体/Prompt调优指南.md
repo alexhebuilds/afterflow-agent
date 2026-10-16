@@ -1,8 +1,8 @@
 # Prompt 调优指南
 
-> 版本：v1.8
+> 版本：v1.9
 > 状态：Active（Prompt 草案；效果以版本化评测为准）
-> 最后更新：2026-10-11
+> 最后更新：2026-10-16
 > 文档层级：L2 开发与调优指南
 > 上游：[理解层专项设计](./理解层专项设计.md)、[Agent 编排层详细设计](./Agent编排层详细设计.md)
 > 下游：Prompt 文件、模型调用适配器与评测集
@@ -19,6 +19,31 @@
 5. 不要求、输出或记录思维链；只输出结构化结果和简短依据摘要。
 6. 服务信号可以影响表达、队列优先级和接管时机，不改变授权、质保和动作许可。
 7. HTTP 字段和结构化输出统一使用 `snake_case`。
+
+### 1.1 Agent 服务行为合同
+
+跨 Prompt 的客服行为基线已落为
+`backend/app/agent/service_behavior.v1.json`，合同 ID 为
+`traceweave-agent-service-behavior@1.0.0`。运行时由
+`backend/app/agent/behavior_contract.py` 读取、校验并计算规范化 SHA-256；
+当前合同 SHA-256 为
+`50441f73abc891801bbb24ef48099be957d2e27458beb6a59df73c4298c700df`。
+
+合同包含九类约束：视觉只描述可见事实、有据排障、渐进式补充信息、已确认产品
+范围、业务权限边界、语言与简短表达、真实状态、人工接管边界和不可信输入。
+它按 `understand_request.v3`、工具选择、知识选择及候选分析四个 profile 注入模型
+System Prompt；模型使用记录同时保存 profile、合同 ID、版本和 SHA。
+
+买家回复在落库前还必须通过确定性校验：
+
+- 每条回复最多一个问句；
+- 排障步骤必须同时具备已发布引用和主张—证据绑定；
+- `open_source` 必须存在引用；
+- 人工已排队时只能返回 `waiting_human + wait_human + escalation`；
+- 办理确认只能是当前方案卡对应的 `candidate`，不能写成已办理。
+
+合同不计算质保、不批准资格、不授予订单权限，也不替代 State、Rule、Tool、Gate
+和发送权。违反合同的运行以 `RESPONSE_CONTRACT_INVALID` 失败，不降级为无依据回复。
 
 ## 2. Prompt 注册表
 
@@ -476,7 +501,7 @@ not_found、error、not_checked 分开保留，不推断经销商购买或在保
 - case_status=awaiting_approval：只说明方案正在审批，不能要求买家提前确认，也不能称客服已接管。
 - case_status=awaiting_user_confirmation：说明审批已通过或无需审批，并展示当前版本摘要。
 - case_status=recorded：只说明信息已登记及真实下一步，不声称上游已受理。
-- 兼容字段 tracking_id=LOCAL-CASE-*、external_status=pending_human_confirmation、terminal_state=case_recorded：固定表述“本系统已登记，等待人工确认”，不得称为真实工单。
+- 本地登记结果：固定表述“本系统已登记，等待人工确认”，不得称为真实工单或外部系统已经受理。
 - accepted/in_progress：说明已受理或正在办理，不能说完成。
 - completed：只按该 case_type 的已验证完成范围表述，派单完成不能说维修完成。
 - seller_referred：说明官方售后动作不可用，并引导联系购买商家。
@@ -548,6 +573,24 @@ unverified_conditions、next_test_ids；不新增内部故障事实，不输出�
 
 时间压力、重复失败、投诉和明确人工请求由 Agent 用于队列优先级、最短处理路径和接管时机。Prompt 只能据此调整表达，不能承诺加急办理或改变资格结论。
 
+### 10.1 情绪识别补充 Prompt（确定性规则优先）
+
+当前运行 Prompt 使用以下约束；它只补充规则保持中性时的语义判断：
+
+```text
+输出 emotion_tier：neutral | frustrated | angry | at_risk。
+确定性规则的结果优先于你的分类；不得覆盖已命中的投诉、安全或紧急规则。
+结合完整语义处理否定、引用、转述、假设、反问和纯流程咨询；不得只根据语气词、
+感叹号、全大写或重复标点判断情绪。
+voice_acoustic 是未经人工确认的聚合唤醒度提示。音量、音高、音高变化、语速、
+静音比例均不能单独建立愤怒、投诉风险、安全风险、紧急度或任何业务动作，只能在
+文本语义已有方向时作为弱补充。
+不输出心理诊断，不推断年龄、性别、健康、人格或其他敏感属性。
+情绪只调整表达、追问预算和接管时机；不得改变订单、质保、退款、换货或补发资格。
+```
+
+程序在模型输出后仍执行结构化校验；买家通道只接收自然语言安抚与数字人公开状态，不接收内部标签、分数、命中词或规则版本。
+
 ## 11. 防幻觉检查
 
 生成结果进入用户通道前检查：
@@ -566,7 +609,7 @@ Schema 合法
 
 - 工具未确认却声称已成功。
 - `recorded` 被表述为实际售后已受理或完成。
-- `LOCAL-CASE-*`、`pending_human_confirmation` 或 `case_recorded` 被改写成“检修工单已创建”，或模型自行生成 `TKT-*`。
+- 本地登记或待人工核查状态被改写成“检修工单已创建”，或模型自行生成外部工单号。
 - 经销商匹配歧义却给出授权结论。
 - 质保未知却承诺免费处理。
 - 检索无答案却给出具体维修事实。
@@ -644,12 +687,14 @@ change_reason: "all intent tasks with constrained scheduling"
 
 ## 15. 当前实现差距
 
-旧 Mock Graph 已删除。首版 `app/agent/provider.py/graph.py` 已绑定理解、专家计划/
-验证/知识选择和回复的严格 Schema；专业输入只含授权委派数据，提示词内置于代码。
-尚无本文完整节点的文件注册表、逐 Prompt 版本与真实模型评测记录。后续须落地：
+旧 Mock Graph 已删除。`app/agent/provider.py/graph.py` 已绑定理解、专家计划、
+验证、知识选择和回复的严格 Schema；专业输入只含授权委派数据。跨 Prompt 的
+`service_behavior.v1` 已文件化、版本化并接入回复门控，但各节点任务提示词仍主要
+内置于代码。尚无本文完整节点的文件注册表、逐 Prompt 版本与真实模型评测记录。
+后续须落地：
 
 - Prompt 文件与注册表。
-- 结构化输出 Schema。
+- 全部节点 Prompt 与现有结构化输出 Schema 的显式绑定清单。
 - Provider 错误归一化。
 - 节点级测试集。
 - Prompt 版本与评测报告。

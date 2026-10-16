@@ -10,6 +10,7 @@ import pytest
 from PIL import Image
 from pydantic import ValidationError
 from sqlalchemy import select
+from test_api import identify
 
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError
@@ -25,11 +26,6 @@ from app.product_identify import (
     _merged_candidates,
 )
 from app.visual_catalog import retrieve_visual_product_candidates
-
-
-def identify(client):
-    identity = client.get("/api/auth/me").json()
-    client.headers["X-CSRF-Token"] = identity["csrf"]
 
 
 def post(client, path, body):

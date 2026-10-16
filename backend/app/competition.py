@@ -18,6 +18,8 @@ from app.db import (
     Chunk,
     Document,
     ErrorCode,
+    QueryExample,
+    QueryExampleProduct,
     SandboxOrder,
     SandboxOrderLine,
 )
@@ -26,7 +28,27 @@ EXPECTED_FILES = {
     "tickets.jsonl",
     "orders.jsonl",
     "knowledge.jsonl",
+    "query_examples.jsonl",
     "dealers.jsonl",
+}
+QUERY_EXAMPLE_KEYS = {
+    "query_example_id",
+    "source_knowledge_id",
+    "source_sheet",
+    "source_row",
+    "query_text",
+    "domain",
+    "category_path",
+    "product_numbers",
+    "route_hint",
+    "hint_method",
+    "hint_version",
+    "visibility",
+    "source_sha256",
+    "dataset_sha256",
+    "query_index_version",
+    "usage_scope",
+    "active",
 }
 
 
@@ -65,7 +87,7 @@ def load_assets(folder: Path) -> tuple[dict[str, Any], dict[str, list[dict[str, 
     if not manifest_path.is_file():
         raise FileNotFoundError(manifest_path)
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("schema_version") != 1:
+    if manifest.get("schema_version") != 2:
         raise ValueError("Unsupported competition dataset schema")
     source_sha = manifest.get("source", {}).get("sha256", "")
     if not isinstance(source_sha, str) or len(source_sha) != 64:
@@ -167,6 +189,7 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
     source_sha = manifest["source"]["sha256"]
     orders = assets["orders.jsonl"]
     knowledge = assets["knowledge.jsonl"]
+    query_examples = assets["query_examples.jsonl"]
     dealers = assets["dealers.jsonl"]
     expected = manifest["counts"]
     order_line_count = sum(len(order.get("line_items", [])) for order in orders)
@@ -176,10 +199,70 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
         or order_line_count != expected.get("order_lines")
         or len(knowledge) != expected.get("knowledge")
         or len(runtime_knowledge) != expected.get("runtime_knowledge")
+        or len(query_examples) != expected.get("query_examples")
         or len(dealers) != expected.get("dealers")
     ):
         raise ValueError("Manifest domain counts do not match normalized assets")
 
+    runtime_by_id = {item["knowledge_id"]: item for item in runtime_knowledge}
+    query_index_versions = set()
+    hint_methods = set()
+    hint_versions = set()
+    source_ids = set()
+    for item in query_examples:
+        if set(item) != QUERY_EXAMPLE_KEYS:
+            raise ValueError("Query example contains unsupported or missing fields")
+        source = runtime_by_id.get(item["source_knowledge_id"])
+        if source is None:
+            raise ValueError("Query example source is not runtime-visible knowledge")
+        if item["source_knowledge_id"] in source_ids:
+            raise ValueError("Query example source is duplicated")
+        source_ids.add(item["source_knowledge_id"])
+        product_numbers = item["product_numbers"]
+        if (
+            item["query_text"] != source["title"]
+            or item["domain"] != source["domain"]
+            or item["source_sheet"] != source["source_sheet"]
+            or item["source_row"] != source["source_row"]
+            or item["category_path"] != source["category_path"]
+            or item["visibility"] != "public"
+            or item["usage_scope"] != "understanding_support"
+            or item["active"] is not True
+            or item["route_hint"] not in {"usage", "troubleshoot", "other"}
+            or item["source_sha256"] != source_sha
+            or item["dataset_sha256"] != source_sha
+            or not isinstance(product_numbers, list)
+            or not product_numbers
+            or len(product_numbers) != len(set(product_numbers))
+            or product_numbers != source["product_numbers"]
+        ):
+            raise ValueError("Query example does not match its visible source contract")
+        query_index_versions.add(item["query_index_version"])
+        hint_methods.add(item["hint_method"])
+        hint_versions.add(item["hint_version"])
+    if source_ids != set(runtime_by_id):
+        raise ValueError("Query examples do not cover all runtime-visible knowledge")
+    if (
+        len(query_index_versions) != 1
+        or len(hint_methods) != 1
+        or len(hint_versions) != 1
+    ):
+        raise ValueError("Query examples must share one method and version set")
+    understanding_support = manifest.get("understanding_support", {})
+    if (
+        understanding_support.get("hint_method") != next(iter(hint_methods))
+        or understanding_support.get("hint_version") != next(iter(hint_versions))
+        or understanding_support.get("query_index_version")
+        != next(iter(query_index_versions))
+        or understanding_support.get("usage_scope") != "understanding_support"
+        or understanding_support.get("source_records") != len(knowledge)
+        or understanding_support.get("visible_source_records") != len(runtime_knowledge)
+        or understanding_support.get("derived_records") != len(query_examples)
+    ):
+        raise ValueError("Manifest understanding-support contract does not match assets")
+
+    db.execute(delete(QueryExampleProduct))
+    db.execute(delete(QueryExample))
     competition_documents = select(Document.id).where(Document.kind == "competition_qa")
     db.execute(delete(Chunk).where(Chunk.document_id.in_(competition_documents)))
     db.execute(delete(Document).where(Document.kind == "competition_qa"))
@@ -282,6 +365,37 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
             entry["source_rows"].add(item["source_row"])
     db.flush()
     db.add_all(chunks)
+    db.flush()
+
+    query_example_products = []
+    for item in query_examples:
+        db.add(
+            QueryExample(
+                id=item["query_example_id"],
+                source_knowledge_id=item["source_knowledge_id"],
+                query_text=item["query_text"],
+                domain=item["domain"],
+                route_hint=item["route_hint"],
+                hint_method=item["hint_method"],
+                hint_version=item["hint_version"],
+                visibility=item["visibility"],
+                source_sha256=item["source_sha256"],
+                dataset_sha256=item["dataset_sha256"],
+                query_index_version=item["query_index_version"],
+                usage_scope=item["usage_scope"],
+                active=item["active"],
+                source_row=item["source_row"],
+            )
+        )
+        query_example_products.extend(
+            QueryExampleProduct(
+                query_example_id=item["query_example_id"],
+                product_number=product_number,
+            )
+            for product_number in item["product_numbers"]
+        )
+    db.flush()
+    db.add_all(query_example_products)
     for code, entry in error_codes.items():
         db.add(
             ErrorCode(
@@ -303,6 +417,8 @@ def import_dataset(db: Session, folder: Path) -> dict[str, Any]:
         "dealers": len(dealers),
         "knowledge_indexed": len(runtime_knowledge),
         "knowledge_excluded": len(knowledge) - len(runtime_knowledge),
+        "query_examples_indexed": len(query_examples),
+        "query_index_version": next(iter(query_index_versions)),
         "error_codes_indexed": len(error_codes),
         "tickets_imported": 0,
         "attachments_imported": 0,

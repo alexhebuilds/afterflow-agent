@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
   ArrowRight,
@@ -47,7 +47,11 @@ const pendingPreviewUrls = ref<string[]>([])
 const preparingFiles = ref(false)
 const submitStage = ref<'idle' | 'creating'>('idle')
 const composerFocused = ref(false)
+const loginPromptOpen = ref(false)
+const loginPromptCancel = ref<HTMLButtonElement>()
 const draftKey = 'traceweave:new-service-draft'
+const isBuyer = computed(() => portal.identity?.role === 'buyer')
+const isVisitor = computed(() => portal.identity?.role === 'visitor')
 const list = computed(() => route.path === '/support/services')
 const visible = computed(() => {
   const term = serviceQuery.value.trim().toLocaleLowerCase()
@@ -87,7 +91,7 @@ const submitLabel = computed(() => {
   if (preparingFiles.value) return '正在优化图片…'
   if (submitStage.value === 'creating') return '正在创建服务…'
   if (busy.value || voice.status === 'submitting') return '正在保存…'
-  return '开始处理'
+  return isVisitor.value ? '登录后开始处理' : '开始处理'
 })
 const traceSteps = computed(() => latest.value
   ? [
@@ -108,6 +112,10 @@ const serviceProgress = (status: string) => ({
   in_progress: '服务正在按已确认的信息继续处理',
 })[status] ?? '问题描述已登记，系统正在确认下一步处理方式'
 async function load() {
+  if (!isBuyer.value) {
+    loading.value = false
+    return
+  }
   loading.value = true; error.value = ''
   try { await portal.loadServices() } catch (e) { error.value = (e as Error).message }
   finally { loading.value = false }
@@ -127,6 +135,14 @@ watch(draft, value => {
 })
 watch([filter, serviceQuery, serviceSort], () => { servicePage.value = 1 })
 async function create(): Promise<boolean> {
+  if (isVisitor.value) {
+    await router.push({ path: '/login', query: { redirect: '/support/start' } })
+    return false
+  }
+  if (!isBuyer.value) {
+    portal.notify('请使用买家账号发起服务')
+    return false
+  }
   const described = draft.value.trim().length >= 2
   const files = [...pendingFiles.value]
   // 纯图片提交时补默认描述，满足后端 content 最少 2 字符；图片会经 use_images 交给 AI 分析
@@ -144,6 +160,7 @@ async function create(): Promise<boolean> {
       content,
       product_id: productId.value || null,
       defer_analysis: files.length > 0,
+      voice_context: voiceDraft ? voice.voiceAcoustic : null,
     })
     serviceRef = service.service_ref
     portal.rememberService(serviceRef)
@@ -187,6 +204,25 @@ function focusIssue() {
   const input = document.querySelector<HTMLTextAreaElement>('#new-question')
   input?.focus()
   input?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+}
+async function openLoginPrompt() {
+  loginPromptOpen.value = true
+  await nextTick()
+  loginPromptCancel.value?.focus()
+}
+function gateServicePage(event: Event) {
+  if (!isVisitor.value) return
+  event.preventDefault()
+  event.stopPropagation()
+  void openLoginPrompt()
+}
+function gateServicePageKey(event: KeyboardEvent) {
+  if (!isVisitor.value || !['Enter', ' '].includes(event.key)) return
+  gateServicePage(event)
+}
+async function goToLogin() {
+  loginPromptOpen.value = false
+  await router.push({ path: '/login', query: { redirect: route.fullPath } })
 }
 async function chooseFiles(event: Event) {
   const input = event.target as HTMLInputElement
@@ -273,12 +309,12 @@ onBeforeUnmount(() => voice.cancel())
             </figure>
           </div>
           <div class="issue-actions">
-            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || preparingFiles || portal.identity?.role === 'seller'" @change="chooseFiles"></label>
+            <label class="issue-upload"><ImagePlus :size="14" /> 添加图片<span v-if="pendingFiles.length"> · {{ pendingFiles.length }}</span><input type="file" accept="image/jpeg,image/png,image/webp" multiple :disabled="busy || preparingFiles || !isBuyer" @change="chooseFiles"></label>
             <button
               type="button"
               class="issue-muted"
               :class="{ active: voice.isRecording, transcribing: voice.isProcessing, reviewing: voice.status === 'reviewing' }"
-              :disabled="busy || voice.isProcessing || portal.identity?.role === 'seller' || !portal.capabilities?.asr"
+              :disabled="busy || voice.isProcessing || !isBuyer || !portal.capabilities?.asr"
               :title="voice.isRecording ? `点击停止；说话后静音 ${voice.silenceRemaining || 3} 秒会自动结束` : voice.status === 'reviewing' ? '重新录制' : '开始语音输入'"
               @click="toggleVoice"
             >
@@ -306,6 +342,7 @@ onBeforeUnmount(() => voice.cancel())
           <p v-else-if="voice.error" class="error" role="alert">{{ voice.error }}</p>
           <p v-if="error" class="error" role="alert">{{ error }}</p>
           <p v-if="portal.identity?.role === 'seller'" class="form-hint">你正在使用工作人员账号，请进入服务处理工作台。</p>
+          <p v-else-if="isVisitor" class="form-hint">浏览产品和帮助资料无需登录；发起处理、上传材料和查看服务记录需要登录买家账号。</p>
         </form>
         <DigitalHuman class="mobile-digital-human" :state="digitalHumanState" :suspend-media="busy || preparingFiles" @focus="focusIssue" />
         <div class="common-issues">
@@ -335,7 +372,7 @@ onBeforeUnmount(() => voice.cancel())
         </div>
       </aside>
     </section>
-    <section v-else class="services-section service-index-page">
+    <section v-else class="services-section service-index-page" @click.capture="gateServicePage" @keydown.capture="gateServicePageKey">
       <div class="section-heading">
         <div><h1>我的服务</h1><p>共 {{ portal.services.length }} 项服务<span v-if="needsAction">，其中 {{ needsAction }} 项需要你处理</span></p></div>
         <RouterLink to="/support/start" class="button primary small"><Plus :size="16" />发起新问题</RouterLink>
@@ -350,8 +387,8 @@ onBeforeUnmount(() => voice.cancel())
       <div v-if="error" class="error" role="alert">{{ error }} <button class="text-link" @click="load">重试读取</button></div>
       <p v-if="loading" class="empty" role="status">正在读取服务记录…</p>
       <div v-else-if="!visible.length && !error" class="empty bordered">
-        <PackageSearch :size="32" :stroke-width="1.3" /><h3>{{ portal.services.length ? '这里暂时没有服务' : '还没有服务记录' }}</h3>
-        <p>首次提交问题后，进度、回复和相关材料都会保存在这里。</p>
+        <PackageSearch :size="32" :stroke-width="1.3" /><h3>{{ isVisitor ? '登录后查看你的服务' : portal.services.length ? '这里暂时没有服务' : '还没有服务记录' }}</h3>
+        <p>{{ isVisitor ? '服务进度、回复、材料和下一步只向本人账号展示。' : '首次提交问题后，进度、回复和相关材料都会保存在这里。' }}</p>
         <RouterLink to="/support/start" class="text-link">描述一个新问题 <ArrowRight :size="15" /></RouterLink>
       </div>
       <div v-else class="service-list">
@@ -370,5 +407,17 @@ onBeforeUnmount(() => voice.cancel())
       </div>
       <nav v-if="servicePages > 1" class="service-pagination" aria-label="服务列表分页"><button class="icon-button" :disabled="servicePage === 1" aria-label="上一页服务" @click="servicePage--"><ChevronLeft :size="16" /></button><span>{{ servicePage }} / {{ servicePages }}</span><button class="icon-button" :disabled="servicePage === servicePages" aria-label="下一页服务" @click="servicePage++"><ChevronRight :size="16" /></button></nav>
     </section>
+    <Teleport to="body">
+      <div v-if="loginPromptOpen" class="login-dialog-backdrop" role="presentation" @click.self="loginPromptOpen = false" @keydown.esc="loginPromptOpen = false">
+        <section class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-dialog-title" aria-describedby="login-dialog-description">
+          <h2 id="login-dialog-title">您暂时还没有登录系统</h2>
+          <p id="login-dialog-description">请登录后查看你的服务记录、处理进度和下一步。</p>
+          <div class="login-dialog-actions">
+            <button ref="loginPromptCancel" type="button" class="button" @click="loginPromptOpen = false">取消</button>
+            <button type="button" class="button primary" @click="goToLogin">去登录</button>
+          </div>
+        </section>
+      </div>
+    </Teleport>
   </div>
 </template>

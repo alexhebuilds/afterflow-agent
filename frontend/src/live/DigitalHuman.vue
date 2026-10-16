@@ -44,6 +44,10 @@ const paused = computed(() =>
   || (props.variant === 'service' && speech.active && speech.status === 'paused'))
 const voiceActive = computed(() =>
   !paused.value && ['speaking', 'welcome'].includes(visualState.value))
+const voiceEnergy = computed(() =>
+  props.variant === 'service' && speech.energyAvailable
+    ? Math.max(0.08, speech.energy)
+    : 0.45)
 const statusLabel = computed(() => {
   if (localState.value === 'welcome') {
     return {
@@ -271,7 +275,14 @@ onBeforeUnmount(() => {
       </video>
     </div>
     <header><span><i />数字服务助手</span><small aria-live="polite">{{ statusLabel }}</small></header>
-    <div v-if="voiceActive" class="digital-human-voice" aria-hidden="true"><i /><i /><i /><i /><i /></div>
+    <div
+      v-if="voiceActive"
+      class="digital-human-voice"
+      :class="{ 'has-live-energy': speech.energyAvailable }"
+      aria-hidden="true"
+    >
+      <i v-for="factor in [0.65, 0.9, 1.2, 0.85, 0.6]" :key="factor" :style="{ height: `${4 + voiceEnergy * 18 * factor}px` }" />
+    </div>
     <div class="digital-human-caption">
       <span><strong>小序</strong><small>{{ caption }}</small></span>
       <div v-if="variant === 'home'" class="digital-human-actions">

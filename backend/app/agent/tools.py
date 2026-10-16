@@ -9,6 +9,7 @@ from urllib.parse import quote
 import httpx
 from sqlalchemy import func, select, text
 
+from app import vector_store
 from app.agent.audit import append_decision_event
 from app.agent.domain import evaluate, find_sops, grant_for, lookup_order, sha
 from app.agent.schemas import (
@@ -20,7 +21,6 @@ from app.agent.schemas import (
 )
 from app.config import get_settings
 from app.db import Service, ServiceCase, SessionLocal, Task, ToolRun, now
-from app import vector_store
 from app.knowledge import SUPPORT_THRESHOLD_BPS, retrieve_with_diagnostics
 
 
@@ -276,8 +276,10 @@ async def _execute(binding, tool_id: str):
                 db.get(Service, binding.session_id),
             )
             task = db.get(Task, binding.service_task_id)
+            found = bool(retrieval["found"] or sops)
             return KnowledgeResult(
-                status="supported" if sources or sops else "no_answer",
+                status="supported" if found else "no_answer",
+                found=found,
                 product=binding.task_input.product,
                 sources=sources,
                 sop_id=sops[0].id if sops else None,

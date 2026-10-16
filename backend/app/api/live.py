@@ -39,6 +39,7 @@ from app.auth import (
     identity,
     is_seller,
     issue_login,
+    require_buyer,
     seller,
 )
 from app.care import (
@@ -61,6 +62,8 @@ from app.competition import normalize_dealer_name
 from app.config import get_settings
 from app.contracts import (
     Action,
+    ContentImageInput,
+    ContentImageView,
     Credentials,
     KnowledgeAction,
     KnowledgeInput,
@@ -92,6 +95,11 @@ from app.db import (
     ToolRun,
     User,
     now,
+)
+from app.image_generation import (
+    ImageGenerationError,
+    generate_content_image,
+    generated_content,
 )
 from app.knowledge import checks, document_dto, retrieve
 from app.media import (
@@ -206,6 +214,8 @@ def health(db: DB):
             "digital_human_mode": "lightweight_speech",
             "asr": settings.asr_configured,
             "asr_mode": "api" if settings.asr_configured else "unavailable",
+            "content_image_generation": settings.image_generation_configured,
+            "content_image_classification": "non_evidence",
         },
     }
 
@@ -333,6 +343,7 @@ def delete_preference(key: str, db: DB, auth: Auth):
 
 @router.get("/services")
 def list_services(db: DB, auth: Auth):
+    require_buyer(auth, db)
     rows = db.scalars(
         select(Service)
         .where(Service.owner == auth.owner)
@@ -345,8 +356,7 @@ def list_services(db: DB, auth: Auth):
 
 @router.post("/services", status_code=201)
 def create_service(body: NewService, request: Request, db: DB, auth: Auth):
-    if is_seller(auth, db):
-        raise HTTPException(403, "请使用买家账号发起服务")
+    require_buyer(auth, db)
     key, fingerprint, previous = command(db, auth, request, body.model_dump())
     if previous:
         return detail_dto(db, get_service(db, previous.service_ref, auth), auth)
@@ -376,7 +386,17 @@ def create_service(body: NewService, request: Request, db: DB, auth: Auth):
     )
     db.add(service)
     db.flush()
-    msg = message(db, service, "buyer", body.content)
+    msg = message(
+        db,
+        service,
+        "buyer",
+        body.content,
+        input_context=(
+            {"voice_acoustic": body.voice_context.model_dump(exclude_none=True)}
+            if body.voice_context
+            else None
+        ),
+    )
     if product_context and product_context["pn"]:
         put_fact(
             db,
@@ -426,6 +446,11 @@ def send_message(ref: str, body: Send, request: Request, db: DB, auth: Auth):
         "human" if staff else "buyer",
         body.content,
         attachment_refs=attachment_refs,
+        input_context=(
+            {"voice_acoustic": body.voice_context.model_dump(exclude_none=True)}
+            if body.voice_context and not staff
+            else None
+        ),
     )
     service.status = "waiting_user" if staff else "in_progress"
     service.next_action = "查看工作人员回复并反馈" if staff else "等待处理，可继续补充材料"
@@ -570,6 +595,39 @@ def create_transcription(
     except TranscriptionError as exc:
         status = 503 if exc.code in {"ASR_PROVIDER_UNAVAILABLE", "ASR_NOT_CONFIGURED"} else 422
         raise HTTPException(status, {"code": exc.code, "message": exc.message}) from exc
+
+
+@router.post("/content-images/generations", response_model=ContentImageView)
+def create_content_image(body: ContentImageInput, db: DB, auth: Auth):
+    seller(auth, db)
+    try:
+        return generate_content_image(
+            body.prompt,
+            body.purpose,
+            body.size,
+            body.input_image,
+        )
+    except ImageGenerationError as exc:
+        status = 422 if exc.code == "IMAGE_INPUT_INVALID" else 503
+        raise HTTPException(status, {"code": exc.code, "message": exc.message}) from exc
+
+
+@router.get("/content-images/{content_id}", response_class=FileResponse)
+def read_content_image(content_id: str, db: DB, auth: Auth):
+    seller(auth, db)
+    generated = generated_content(content_id)
+    if not generated:
+        raise HTTPException(404, "生成内容不存在")
+    metadata, path = generated
+    return FileResponse(
+        path,
+        media_type=metadata["mime"],
+        headers={
+            "Cache-Control": "private, no-store",
+            "X-Content-Type-Options": "nosniff",
+            "X-TraceWeave-Content-Class": "non-evidence",
+        },
+    )
 
 
 @router.post("/services/{ref}/actions")

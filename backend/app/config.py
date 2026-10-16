@@ -35,9 +35,22 @@ class Settings(BaseSettings):
     event_poll_interval_seconds: float = Field(default=0.5, ge=0.1, le=10)
     cookie_secure: bool = False
     session_days: int = 14
-    llm_base_url: str = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    llm_base_url: str = "https://ai-router-cn-pub.anker-in.com"
     llm_api_key: str = ""
     llm_model: str = ""
+    llm_protocol: Literal["openai", "anthropic"] = "openai"
+    llm_primary_model: str = ""
+    llm_primary_protocol: Literal["openai", "anthropic"] | None = None
+    llm_review_model: str = ""
+    llm_review_protocol: Literal["openai", "anthropic"] | None = None
+    llm_classify_model: str = ""
+    llm_classify_protocol: Literal["openai", "anthropic"] | None = None
+    llm_long_context_model: str = ""
+    llm_long_context_protocol: Literal["openai", "anthropic"] | None = None
+    llm_vision_model: str = ""
+    llm_vision_protocol: Literal["openai", "anthropic"] | None = None
+    llm_video_model: str = ""
+    llm_video_protocol: Literal["openai", "anthropic"] | None = None
     llm_vision: bool = False
     llm_timeout: float = Field(default=45, gt=0, le=300)
     llm_max_attempts: int = Field(default=3, ge=1, le=5)
@@ -56,11 +69,12 @@ class Settings(BaseSettings):
     llm_identify_timeout: float = Field(default=12, gt=0, le=120)
     tts_enabled: bool = False
     tts_api_url: str = (
-        "https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer"
+        "https://ai-router-cn-pub.anker-in.com/"
+        "openai_passthrough/services/audio/tts/SpeechSynthesizer"
     )
     tts_api_key: str = ""
-    tts_model: str = "qwen-audio-3.0-tts-flash"
-    tts_provider: str = "dashscope"
+    tts_model: str = "hackathon/v_model/qwen-audio-3.0-tts-flash"
+    tts_provider: str = "dashscope_audio"
     tts_voice: str = ""
     tts_rate: float = Field(default=0.92, ge=0.5, le=2.0)
     tts_pitch: float = Field(default=1.0, ge=0.5, le=2.0)
@@ -79,6 +93,15 @@ class Settings(BaseSettings):
     asr_model: str = "hackathon/v_model/qwen-audio-3.0-asr-flash"
     asr_provider: str = "dashscope_audio"
     asr_timeout: float = Field(default=30, gt=0, le=120)
+    video_direct_enabled: bool = False
+    image_generation_enabled: bool = False
+    image_generation_api_url: str = (
+        "https://ai-router-cn-pub.anker-in.com/v1/images/generations"
+    )
+    image_generation_api_key: str = ""
+    image_generation_model: str = "hackathon/v_model/doubao-seedream-5-0-pro"
+    image_generation_timeout: float = Field(default=120, gt=0, le=300)
+    generated_content_dir: str = "var/generated-content"
     order_integration_mode: Literal["sandbox", "external", "disabled"] = "sandbox"
     order_api_base_url: str = ""
     order_api_token: str = ""
@@ -127,6 +150,10 @@ class Settings(BaseSettings):
         return self.asr_api_key or self.llm_api_key
 
     @property
+    def effective_image_generation_api_key(self) -> str:
+        return self.image_generation_api_key or self.llm_api_key
+
+    @property
     def tts_configured(self) -> bool:
         return bool(
             self.tts_enabled
@@ -145,6 +172,15 @@ class Settings(BaseSettings):
             and self.effective_asr_api_key
             and self.asr_model
             and self.asr_provider
+        )
+
+    @property
+    def image_generation_configured(self) -> bool:
+        return bool(
+            self.image_generation_enabled
+            and self.image_generation_api_url
+            and self.effective_image_generation_api_key
+            and self.image_generation_model
         )
 
 

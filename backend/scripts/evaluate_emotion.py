@@ -11,7 +11,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.agent.emotion import advance_emotion_state, assess_emotion  # noqa: E402
+from app.agent.emotion import (  # noqa: E402
+    CLASSIFIER_VERSION,
+    advance_emotion_state,
+    assess_emotion,
+)
 
 LEVEL_BY_SOURCE_LABEL = {
     "生气": "enraged",
@@ -155,7 +159,7 @@ def evaluate(input_path: Path):
     )
     return {
         "schema_version": "emotion-evaluation.v1",
-        "classifier_version": "emotion-rules.zh-en.v1",
+        "classifier_version": CLASSIFIER_VERSION,
         "input": {
             "path": str(input_path.relative_to(ROOT)),
             "sha256": hashlib.sha256(payload).hexdigest(),

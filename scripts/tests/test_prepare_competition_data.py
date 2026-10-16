@@ -20,6 +20,7 @@ from prepare_competition_data import (
     TICKET_HEADERS,
     normalized_seller,
     prepare,
+    query_route_hint,
 )
 
 
@@ -137,6 +138,20 @@ class CompetitionDataPreparationTest(unittest.TestCase):
                 "Baby PDT",
             ]
         )
+        breast_pump.append(
+            [
+                "Security",
+                "SoloCam",
+                "S340",
+                "Camera stays offline",
+                "Visible security answer",
+                "QA",
+                "Published",
+                "Visible",
+                "T8170",
+                "Edge Security",
+            ]
+        )
 
         dealers = workbook.create_sheet("经销商信息")
         dealers.append(DEALER_HEADERS)
@@ -163,9 +178,10 @@ class CompetitionDataPreparationTest(unittest.TestCase):
                     "ticket_attachments": 1,
                     "orders": 1,
                     "order_lines": 2,
-                    "knowledge": 2,
-                    "runtime_knowledge": 1,
+                    "knowledge": 3,
+                    "runtime_knowledge": 2,
                     "internal_only_knowledge": 1,
+                    "query_examples": 2,
                     "dealer_source_rows": 2,
                     "dealers": 1,
                     "dealer_countries": 1,
@@ -182,7 +198,9 @@ class CompetitionDataPreparationTest(unittest.TestCase):
 
             tickets = read_jsonl(output / "tickets.jsonl")
             self.assertIsNone(tickets[1]["order_ref"])
-            self.assertEqual(tickets[1]["order_reference_raw"], "Reseller(提供12个月质保)")
+            self.assertEqual(
+                tickets[1]["order_reference_raw"], "Reseller(提供12个月质保)"
+            )
             self.assertEqual(tickets[1]["case_group_id"], "ticket-r3")
             self.assertEqual(tickets[1]["redaction_status"], "provided_anonymized")
             self.assertEqual(tickets[1]["annotation_status"], "unlabeled")
@@ -214,11 +232,38 @@ class CompetitionDataPreparationTest(unittest.TestCase):
             knowledge = read_jsonl(output / "knowledge.jsonl")
             self.assertTrue(knowledge[0]["runtime_eligible"])
             self.assertFalse(knowledge[1]["runtime_eligible"])
+            self.assertEqual(knowledge[0]["domain"], "clean")
+            self.assertEqual(knowledge[1]["domain"], "mom_baby")
+            self.assertEqual(knowledge[2]["domain"], "security")
             self.assertEqual(knowledge[0]["source_links"][0]["resource_type"], "video")
+
+            query_examples = read_jsonl(output / "query_examples.jsonl")
+            self.assertEqual(len(query_examples), 2)
+            self.assertEqual(
+                {item["source_knowledge_id"] for item in query_examples},
+                {knowledge[0]["knowledge_id"], knowledge[2]["knowledge_id"]},
+            )
+            self.assertEqual(
+                {item["route_hint"] for item in query_examples},
+                {"other", "troubleshoot"},
+            )
+            self.assertTrue(all(item["active"] for item in query_examples))
+            self.assertTrue(
+                all(
+                    item["usage_scope"] == "understanding_support"
+                    for item in query_examples
+                )
+            )
+            self.assertEqual(
+                manifest["understanding_support"]["derived_records"],
+                manifest["counts"]["runtime_knowledge"],
+            )
 
             dealers = read_jsonl(output / "dealers.jsonl")
             self.assertEqual(dealers[0]["source_rows"], [2, 3])
-            self.assertEqual(dealers[0]["match_policy"], "country_exact_then_casefold_name")
+            self.assertEqual(
+                dealers[0]["match_policy"], "country_exact_then_casefold_name"
+            )
 
             manifest_text = (output / "manifest.json").read_text(encoding="utf-8")
             self.assertNotIn("Virtual customer message", manifest_text)
@@ -238,6 +283,16 @@ class CompetitionDataPreparationTest(unittest.TestCase):
                 normalized_seller("شركة حلول نون للتسويق الإلكتروني"),
                 "شركة حلول نون للتسويق الإلكتروني",
             )
+
+    def test_query_route_hint_is_deterministic_and_conservative(self) -> None:
+        self.assertEqual(query_route_hint("How do I set up my camera?"), "usage")
+        self.assertEqual(query_route_hint("Why is my camera offline?"), "troubleshoot")
+        self.assertEqual(query_route_hint("Why is the motor not charging?"), "troubleshoot")
+        self.assertEqual(query_route_hint("General product introduction"), "other")
+        self.assertEqual(
+            query_route_hint("Why is my camera offline?"),
+            query_route_hint("Why is my camera offline?"),
+        )
 
 
 if __name__ == "__main__":

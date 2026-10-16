@@ -24,13 +24,13 @@ make prepare-competition-data
 make import-competition-data
 ```
 
-第一条命令校验 Excel、还原订单合并单元格并生成带 SHA 的私有 JSONL；第二条命令迁移数据库后导入 872 条买家可见 Q&A、16 个虚拟订单和 329 个经销商。3 条 `Consumer Invisible` 知识、63 条历史客诉和 10 个附件不会进入运行库。字段与边界见[赛事数据接入与系统适配](../docs/专项设计与开发指南/05-知识与数据/赛事数据接入与系统适配.md)。
+第一条命令校验 Excel、还原订单合并单元格并生成带 SHA 的私有 JSONL；第二条命令迁移数据库后导入 872 条买家可见 Q&A、由同批标题派生的 872 条 `query_examples`、1,042 条 PN 桥、16 个虚拟订单和 329 个经销商。3 条 `Consumer Invisible` 知识、63 条历史客诉和 10 个附件不会进入运行库。问题理解辅助只在产品已解析后检索同 PN Top-K，不包含答案正文或业务 Action。字段与边界见[赛事数据接入与系统适配](../docs/专项设计与开发指南/05-知识与数据/赛事数据接入与系统适配.md)。
 
 API 文档：`http://127.0.0.1:8000/docs`；健康与能力配置：`/api/health`。`capabilities.ai=true` 仅表示模型已配置，实际请求失败仍显示系统错误，不代表已完成云端验证。
 
 ## 账号与权限
 
-访客首次访问获取 HttpOnly Cookie；注册仅能创建买家。访客记录在登录后需点击“绑定”才归入账户；Cookie 丢失或过期不能仅凭服务编号认领。登录有效期默认 14 天，尚未实现自动数据清理和找回密码。
+访客首次访问获取限权 HttpOnly Cookie，可浏览公开支持内容，但不能创建、查看或操作业务服务；注册仅能创建买家。历史版本的访客记录在登录后需点击“绑定”才归入账户；Cookie 丢失或过期不能仅凭服务编号认领。登录有效期默认 14 天，尚未实现自动数据清理和找回密码。
 
 工作人员通过交互式命令开通，没有内置密码：
 
@@ -47,16 +47,28 @@ API 文档：`http://127.0.0.1:8000/docs`；健康与能力配置：`/api/health
 在 `backend/.env` 配置后重启后端：
 
 ```dotenv
-LLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+LLM_BASE_URL=https://ai-router-cn-pub.anker-in.com
 LLM_API_KEY=
-LLM_MODEL=
-LLM_VISION=false
+LLM_MODEL=hackathon/v_model/qwen-max
+LLM_PROTOCOL=openai
+LLM_PRIMARY_MODEL=
+LLM_REVIEW_MODEL=hackathon/v_model/deepseek-v4-pro
+LLM_CLASSIFY_MODEL=hackathon/v_model/deepseek-v4.1-flash
+LLM_LONG_CONTEXT_MODEL=hackathon/v_model/kimi-k3
+LLM_VISION_MODEL=hackathon/v_model/qwen-max
+LLM_VIDEO_MODEL=hackathon/v_model/nova-pro
+LLM_VISION=true
+VIDEO_DIRECT_ENABLED=false
 LLM_MAX_ATTEMPTS=3
 LLM_RETRY_BASE_SECONDS=0.2
 LLM_UNDERSTAND_MODEL=hackathon/v_model/nova-pro
 LLM_UNDERSTAND_TIMEOUT=12
 LLM_UNDERSTAND_MAX_ATTEMPTS=1
 ```
+
+`LLM_MODEL` 仍是未配置角色时的默认模型，因此只配置旧变量的部署行为不变。角色模型只用于当前六类调用；`review/classify/long_context` 的输出是候选意见，不能决定退款、质保、责任或授权。接口同时支持 OpenAI `/chat/completions` 和 Anthropic `/messages`，后者携带固定版本 header；图片/视频只使用 base64 data URL。`VIDEO_DIRECT_ENABLED=false` 保留 FFmpeg 抽帧 + qwen-max 默认路径，Nova 直传只用于受控对比。
+
+九模型能力、上下文和输出上限由 `app/model_registry.py` 维护。运行 Attempt 记录模型、协议、角色、usage 和延迟，不记录密钥或思维链。实网结果见[模型网关验证报告](../docs/验证与运行/主办方模型网关接入验证报告-2026-10-16.md)。
 
 填入实际密钥和该账号可用的模型名。接口需支持 Chat Completions 的 JSON 输出；视觉模型另设 `LLM_VISION=true`。理解节点单独使用低延迟的 `LLM_UNDERSTAND_MODEL`，只调用一次；12 秒内超时或返回非法 Schema 时立即使用确定性意图、故障、情绪和安全规则继续本轮，不让 Provider 异常使整单失败。新前端图片和视频按 `Message.attachment_refs` 绑定本轮消息；缺引用且 `use_images=true` 的新请求，以及缺引用的旧视觉作业，仍可回退读取本服务最新两项视觉材料。首页使用“建单暂缓 -> 上传 -> 启动分析”，避免首轮先于附件执行。PDF 保存供人工查看。
 
@@ -95,11 +107,11 @@ Worker 在独立线程/事件循环执行，避免同步数据库行锁阻塞 HT
 
 ```dotenv
 TTS_ENABLED=true
-TTS_PROVIDER=dashscope
-TTS_API_URL=https://dashscope.aliyuncs.com/api/v1/services/audio/tts/SpeechSynthesizer
+TTS_PROVIDER=dashscope_audio
+TTS_API_URL=https://ai-router-cn-pub.anker-in.com/openai_passthrough/services/audio/tts/SpeechSynthesizer
 TTS_API_KEY=
-TTS_MODEL=qwen-audio-3.0-tts-flash
-TTS_VOICE=qwen-audio-3.0-tts-flash-xiaoxu-REPLACE_ME
+TTS_MODEL=hackathon/v_model/qwen-audio-3.0-tts-flash
+TTS_VOICE=REPLACE_WITH_GATEWAY_SUPPORTED_VOICE
 TTS_RATE=0.92
 TTS_PITCH=1.0
 TTS_VOLUME=75
@@ -109,10 +121,11 @@ TTS_SEGMENT_CHARACTERS=90
 TTS_ENROLLMENT_API_URL=https://dashscope.aliyuncs.com/api/v1/services/audio/tts/customization
 ```
 
-`TTS_PROVIDER=dashscope` 为推荐的百炼直连模式，必须提供独立 `TTS_API_KEY`，不会复用
-`LLM_API_KEY`。如业务空间已启用专属域名，应将合成和复刻地址一起替换为同一地域的
-`{WorkspaceId}.cn-beijing.maas.aliyuncs.com`。复刻音色的 `target_model` 必须与
-`TTS_MODEL` 完全相同。
+主办方网关模式固定发送 `x-model-provider: dashscope_audio`；`TTS_API_KEY` 为空时复用
+`LLM_API_KEY`。`TTS_VOICE` 必须填写网关实际支持的音色。百炼直连仍为兼容模式：将
+`TTS_PROVIDER` 改为 `dashscope` 并填写独立的百炼 URL、模型和 `TTS_API_KEY`，该模式不会
+复用 `LLM_API_KEY`。如业务空间使用专属域名，合成和复刻地址必须属于同一地域；复刻音色的
+`target_model` 必须与直连模式的 `TTS_MODEL` 完全相同。
 
 先将 `frontend/public/digital-human/xiaoxu-welcome.mp3` 放到临时、受控的公网 HTTPS
 地址，再执行一次性复刻命令：
@@ -127,11 +140,11 @@ export TTS_API_KEY='replace-with-dashscope-key'
 unset TTS_API_KEY
 ```
 
-命令成功时标准输出只有 `voice_id`；将它写入 `TTS_VOICE` 后重启后端。样本需为
-3–30 秒、低噪声且已获得声音使用授权，临时公网文件在复刻完成后应删除。旧内部网关仍兼容：
-把 `TTS_PROVIDER` 设为网关要求的 `dashscope_audio`，并恢复对应网关 URL 和带
-`hackathon/v_model/` 前缀的模型名；只有该兼容模式允许 `TTS_API_KEY` 为空时复用
-`LLM_API_KEY`。
+上述复刻命令仅适用于百炼直连模式。命令成功时标准输出只有 `voice_id`；将它写入
+`TTS_VOICE` 后重启后端。样本需为
+3–30 秒、低噪声且已获得声音使用授权，临时公网文件在复刻完成后应删除。若从百炼直连切回
+主办方网关，恢复 `dashscope_audio`、网关 URL 和带
+`hackathon/v_model/` 前缀的模型名即可。
 
 语音转写通过 `POST /api/v1/transcriptions` 请求，只接收不超过 10 MiB 的
 WebM/WAV/MP4/OGG/MPEG 音频。接口只返回草稿，不直接创建消息。普通模式由用户确认后
@@ -153,6 +166,15 @@ ASR_PROVIDER=dashscope_audio
 驱动数字人字幕和消息当前句高亮；回答结束后连续语音重新倾听。视频状态数字人覆盖待机、
 倾听、思考、说话、安抚、完成及固定欢迎语。固定欢迎语使用同源音轨实现素材级唇形同步，
 任意回复仅切换通用说话循环；当前不宣称 token 流式或音素级同步。
+
+ASR 不再把所有上传伪报为 WAV/16 kHz：WebM/WAV/MP4/OGG/MPEG 分别映射真实格式，
+WAV 从 RIFF 头读取采样率，压缩格式不发送猜测采样率。当前主办方密钥实网返回 ASR 403、
+TTS 400（缺 `dashscope_audio` Provider 配置）；代码启用不等于供应方验证成功。
+
+帮助文档、演示和宣传生图使用新增卖家接口 `/api/v1/content-images/generations`。
+配置 `IMAGE_GENERATION_ENABLED/IMAGE_GENERATION_API_URL/IMAGE_GENERATION_API_KEY/
+IMAGE_GENERATION_MODEL/GENERATED_CONTENT_DIR`；空生图密钥可复用 `LLM_API_KEY`。结果保存在独立目录，
+固定标记 `non_evidence`，不得转为附件、证据或任何售后资格输入。
 
 ## 真实流程与边界
 
@@ -200,9 +222,9 @@ make test
 
 `TEST_DATABASE_URL` 与 `E2E_DATABASE_URL` 可分别覆盖连接，数据库名必须以 `_test` / `_e2e` 结尾。测试会清空对应测试数据库，绝不能指向业务库。应用库不自动写入测试账号或服务。
 
-后端测试覆盖对象隔离、CSRF、幂等、接管/取消/租约、真实进程重启、事件续传，以及三类同名产品、规则热更新、口语故障、多需求拆分、渠道/地区路由、多轮上下文、SOP 反馈、规则边界、失效确认、来源变化、并发登记、退款人工和生成合同消费。可靠性专项还覆盖节点异常终态、安全恢复、ToolRun 重试/幂等、外部业务单完成证据、风险 Gate、规则包/SOP 双人审核和审计链防篡改。模型及外部 Provider 协议用本机 HTTP 服务器验证；未使用云端或供应方凭据，不计作真实质量与生产接入验收。
+后端测试覆盖对象隔离、CSRF、幂等、接管/取消/租约、真实进程重启、事件续传，以及三类同名产品、规则热更新、口语故障、多需求拆分、渠道/地区路由、多轮上下文、同 PN 问句隔离、弱路由降级、SOP 反馈、规则边界、失效确认、来源变化、并发登记、退款人工和生成合同消费。可靠性专项还覆盖节点异常终态、安全恢复、ToolRun 重试/幂等、外部业务单完成证据、风险 Gate、规则包/SOP 双人审核和审计链防篡改。模型及外部 Provider 协议用本机 HTTP 服务器验证；未使用云端或供应方凭据，不计作真实质量与生产接入验收。
 
-分项评测执行 `make evaluate-agent`，从私有 63 条工单生成分组清单、字段级双人标注模板、规则基线预测与报告，产物位于根目录 `var/evaluation/`，已设为 Git 忽略。模型模式支持 `--ticket-id` 做受控文本/视觉冒烟，图片会方向纠正、降采样并压缩；视觉区域和 RAG Runner 已连接。当前文本 `ticket-r12` 与视觉 `ticket-r31` 冒烟均返回 `ProviderError`。每个正式字段仍必须至少两名不同标注者且已仲裁；无合格金标时指标保持 `null/blocked`。C01-C10 工程矩阵执行 `make evaluate-competition-demo`，结果只证明冻结工程行为，不是生产准确率。完整证据见[比赛决胜闭环验收报告](../docs/验证与运行/比赛决胜闭环验收报告-2026-10-15.md)。
+分项评测执行 `make evaluate-agent`，从私有 63 条工单生成历史分组清单、兼容标注模板、规则基线预测与报告，产物位于根目录 `var/evaluation/`，已设为 Git 忽略。当前不要求把这 63 条全量做成金银标或训练集，只保留为长文本、多诉求、物流、隐私和不串品回放/回归；无独立人工真值时质量指标保持 `null/blocked`。旧 `ticket-r12/ticket-r31` 批次均返回 `ProviderError`；2026-10-16 新网关批次已经取得文本、视觉、视频和生图真实 200，但不改写旧批次，也不代表正式质量通过。C01-C10 工程矩阵只证明冻结工程行为。完整证据见[比赛决胜闭环验收报告](../docs/验证与运行/比赛决胜闭环验收报告-2026-10-15.md)和[模型网关验证报告](../docs/验证与运行/主办方模型网关接入验证报告-2026-10-16.md)。
 
 ## 容器运行
 

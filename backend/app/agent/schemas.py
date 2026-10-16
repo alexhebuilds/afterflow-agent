@@ -396,6 +396,7 @@ class DiagnosticHypothesis(Strict):
 class KnowledgeResult(Strict):
     agent_role: Literal["knowledge"] = "knowledge"
     status: Literal["supported", "no_answer", "error"]
+    found: bool = False
     product: str
     sources: list[dict] = Field(default_factory=list)
     sop_id: str | None = None
@@ -408,6 +409,24 @@ class KnowledgeResult(Strict):
     support_threshold_bps: ConfidenceBps = 0
     candidate_count: int = Field(default=0, ge=0)
     rejected_unsupported: int = Field(default=0, ge=0)
+
+    @model_validator(mode="before")
+    @classmethod
+    def populate_legacy_found(cls, data):
+        if isinstance(data, dict) and "found" not in data:
+            data = {
+                **data,
+                "found": bool(data.get("sources") or data.get("sop_id")),
+            }
+        return data
+
+    @model_validator(mode="after")
+    def validate_found_status(self):
+        if self.status == "supported" and not self.found:
+            raise ValueError("supported knowledge result must be found")
+        if self.status == "no_answer" and self.found:
+            raise ValueError("no_answer knowledge result cannot be found")
+        return self
 
 
 class RuleDecision(Strict):

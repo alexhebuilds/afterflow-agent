@@ -733,6 +733,7 @@ class KnowledgeResult(BaseModel):
     )
     agent_role: Literal['knowledge'] = Field('knowledge', title='Agent Role')
     status: Status5 = Field(..., title='Status')
+    found: bool | None = Field(False, title='Found')
     product: str = Field(..., title='Product')
     sources: List[Dict[str, Any]] | None = Field(None, title='Sources')
     sop_id: str | None = Field(None, title='Sop Id')
@@ -1408,6 +1409,11 @@ class StaffServiceSummaryView(BaseModel):
     emotion: EmotionView
 
 
+class DigitalHumanState(StrEnum):
+    idle = 'idle'
+    comforting = 'comforting'
+
+
 class ServiceView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
@@ -1430,6 +1436,9 @@ class ServiceView(BaseModel):
     run: RunView | None = None
     action_card: ActionCard | None = None
     emotion_tone: str | None = Field('neutral', title='Emotion Tone')
+    digital_human_state: DigitalHumanState | None = Field(
+        'idle', title='Digital Human State'
+    )
     cases: List[CaseView] = Field(..., title='Cases')
     case_status: str = Field(..., title='Case Status')
     approval_status: str = Field(..., title='Approval Status')

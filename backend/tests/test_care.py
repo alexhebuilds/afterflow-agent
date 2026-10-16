@@ -2,10 +2,10 @@ import asyncio
 from datetime import timedelta
 
 from sqlalchemy import select
+from test_api import create, identify
 
 from app.db import CustomerPreference, SessionLocal, Task, now
 from app.model import run_one
-from test_api import create, identify
 
 
 def test_preferences_buyer_lifecycle(client):

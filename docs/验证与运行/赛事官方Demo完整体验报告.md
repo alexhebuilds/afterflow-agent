@@ -97,6 +97,10 @@
 7. 工单审批不代表发货或故障解决；人工登记不代表接通坐席。
 
 这是一份清晰的行为规范。落到工程中，需要将关键要求同时落实到状态、工具参数校验、规则和评测，不能只依赖提示词。
+TraceWeave 已在 2026-10-16 将对应原则改写为
+`traceweave-agent-service-behavior@1.0.0`：按 Prompt profile 注入模型，并在回复
+落库前校验单追问、排障引用、人工等待和方案候选状态；业务资格仍由现有
+State、Rule、Tool、Gate 和发送权决定，不照搬 Demo 的模拟政策。
 
 ![岗位说明书七条行为规范](../assets/official-demo-review/job-instructions.jpg)
 

@@ -1,6 +1,6 @@
 # API、身份权限与持久化设计
 
-> 版本：v2.2
+> 版本：v2.3
 > 状态：Active（完整目标合同；已落地的原型范围见下方实现说明）
 > 最后更新：2026-10-16
 > 文档层级：L2 服务端详细设计
@@ -41,7 +41,7 @@
 |---|---|---|
 | Web 买家/卖家（工作人员） | OIDC Authorization Code + PKCE，由同域 BFF 完成交换 | OAuth 令牌保存在服务端；浏览器只持 `__Host-support_session` 的 Secure/HttpOnly/SameSite Cookie |
 | iOS/Android/macOS/Windows | 系统浏览器 OIDC Code + PKCE S256，精确注册回调 | 短期 Access Token；轮换 Refresh Token 存 Keychain/Keystore/OS 安全存储 |
-| 匿名访客 | 服务端创建 guest principal 与高熵随机会话凭据 | Web 用 Cookie，原生端用限权 guest token；只访问自己创建的会话 |
+| 匿名访客 | 服务端创建限权 visitor principal 与高熵随机凭据 | Web 用 Cookie，原生端用限权 visitor token；仅用于 CSRF、偏好和限流，不授予业务服务记录权限 |
 | Worker/集成服务 | 独立 workload identity 或受控 client credentials | audience/scope 限定到对应内部服务，无任意用户模拟权 |
 | 上游回调 | Adapter 签名/mTLS 和重放保护 | 不复用买家令牌；集成配置确定租户与提供方 |
 
@@ -75,7 +75,7 @@ Cookie 写请求校验 CSRF token 与 Origin；CORS 使用精确允许列表，�
 跨会话恢复按产品和主体区分：
 
 - 公开支持目录与资料浏览不创建 AI 会话身份；地区、语言、最近产品和搜索偏好只保存在当前浏览器。“我的服务”和服务详情须持有效主体凭据。
-- 匿名 AI Support 使用设备绑定的 guest 凭据，仅恢复 7 天 TTL 内属于该 guest 的会话。
+- 匿名访客不创建或恢复业务服务会话；历史 guest 会话只能在登录买家后经 `session_claim` 显式迁移。
 - 登录买家只有完成 `session_claim` 且明确授权后，才绑定历史会话和非敏感偏好；业务记录与偏好分别授权和删除。
 - 工作人员只能恢复当前租户、店铺、队列和分配范围内的业务记录，不创建面向客户的个人记忆。
 - 客户端草稿不进入身份绑定、服务端会话或审计；发送、删除、登出、接管释放或 24 小时到期时清理。
@@ -84,7 +84,7 @@ Cookie 写请求校验 CSRF token 与 Origin；CORS 使用精确允许列表，�
 
 用户提供订单号仅用于发起验证，不能获得订单详情或售后写权限。使用官方登录身份关联、平台签名上下文、官方验证挑战或人工凭证核验，生成有有效期和用途的 `order_access_grant`。
 
-匿名身份可咨询、提交证据和创建草稿；真实退款/换货等写操作要求已验证身份及该订单的访问授权，具体再验证强度由政策决定。赛事用脱敏身份与订单关联夹具测试同一逻辑。
+匿名身份只能浏览公开资料与在客户端保留未提交草稿；提交证据、创建服务、验证订单及任何售后写操作都要求买家登录，订单详情和业务执行再叠加订单访问授权。
 
 订单访问状态为 `verification_required/pending/granted/denied/expired`。在 `granted` 前，订单查询保持 `order_lookup_status=not_checked`，对不存在、属于他人、证明错误和已过期授权统一返回不泄漏存在性的验证响应；只有当前认证主体、订单引用、会话和用途均匹配的 `order_access_grant_id` 才能调用订单详情工具。
 
@@ -95,8 +95,9 @@ Cookie 写请求校验 CSRF token 与 Origin；CORS 使用精确允许列表，�
 | 操作 | 访客 `guest` | 买家 `buyer` | 卖家（工作人员）`staff` |
 |---|---|---|---|
 | 查询公开支持内容 | 允许 | 允许 | 允许 |
-| 会话消息/附件 | 本设备有效 guest 凭据所属记录 | 本人账户所属记录 | 授权店铺/队列的会话；审批证据按该任务的必要范围读取 |
-| 草稿/方案确认 | 自己的草稿，不能真实提交 | 本人方案且身份、订单权限有效 | 可协助准备，不能代替买家确认 |
+| 创建业务服务 | 禁止 | 允许 | 禁止，不得代买家建单 |
+| 会话消息/附件 | 禁止 | 本人账户所属记录 | 授权店铺/队列的会话；审批证据按该任务的必要范围读取 |
+| 草稿/方案确认 | 仅本地未提交草稿 | 本人方案且身份、订单权限有效 | 可协助准备，不能代替买家确认 |
 | 接管/人工发送 | 禁止 | 禁止 | 有会话处理权限；发送还需持该会话当前有效发送权 |
 | 业务审批、转派、复核 | 禁止 | 禁止 | 对应操作授权与对象范围；审批按业务类型/金额/区域和禁止自批规则执行 |
 | 外部业务执行 | 禁止 | 经命令服务间接发起 | 具备执行权限且审批/买家确认等前置条件有效，经命令服务间接发起 |
@@ -160,6 +161,8 @@ Worker 使用独立服务凭据，只能在指定任务范围内读取数据、�
 | `POST /sessions/{sid}/media/transcriptions` | 目标音频 `attachment_id/locale`；当前为 `/transcriptions` 音频上传 | 转写本身不建消息；普通模式草稿确认，显式连续模式由前端自动提交同一消息接口 |
 | `POST /messages/{message_id}/speech-renders?segment={index}` | 无客户端朗读正文；分句序号默认 0 | 当前同步返回 `200 media_id/url/status/source/text/segment_index/segment_count`；只渲染可见 `ai/human/system` 已落库分句，越界返回 422 |
 | `GET /speech-renders/{media_id}` | 无 | 每次校验媒体关联消息及服务归属，返回缓存 WAV；`private, no-store`，不暴露供应方临时 URL |
+| `POST /content-images/generations` | 卖家；`prompt/purpose/size/input_image?` | 只生成帮助文档、演示或宣传视觉；返回固定 `classification=non_evidence`，不接收服务、案件或证据 ID |
+| `GET /content-images/{content_id}` | 卖家 | 独立目录鉴权下载，响应带 `X-TraceWeave-Content-Class: non-evidence`；不是附件接口 |
 | `POST /messages/{message_id}/avatar-renders` | 已批准形象与语言配置 | `202 media_id`；不改变消息或业务状态 |
 | `POST /sessions/{sid}/order-verifications` | `order_reference/verification_proof/purpose` | `202 verification_id/order_access_status`；不能用订单号枚举详情 |
 | `GET /sessions/{sid}/order-verifications/{id}` | 无 | `order_access_status`；成功时返回限用途、限时的 `order_access_grant_id` |
@@ -184,6 +187,15 @@ sidecar 保存关联消息、服务、分句序号/总数与音频缓存及供�
 密钥。DashScope 直连使用独立 TTS 密钥。未配置返回 `SPEECH_NOT_CONFIGURED`，供应方或
 网络异常返回 `SPEECH_PROVIDER_UNAVAILABLE`；自动播报不得切换异音色，手动朗读可明确
 回退浏览器语音，但不能把回退标为云端 TTS。缓存清理与保留期任务仍须在数据生命周期阶段补齐。
+
+主办方音频透传统一携带 `x-model-provider: dashscope_audio`。ASR 的 `parameters.format` 从上传 MIME
+映射为 `webm/wav/mp4/ogg/mp3`；只有 WAV 从 RIFF 头读取真实采样率，压缩格式不伪报 16 kHz。
+转写接口只返回草稿，不创建消息。2026-10-16 实网中，TTS 返回 400 Provider 配置缺失、ASR 返回
+403，因此保持 `SPEECH_PROVIDER_UNAVAILABLE/ASR_PROVIDER_UNAVAILABLE`，不宣称成功。
+
+生图文件保存在 `GENERATED_CONTENT_DIR`，不进入 `UPLOAD_DIR`、`Attachment`、`Evidence`、
+`GateDecision` 或业务单。sidecar 同时固定 `evidence_eligible=false` 与 `decision_eligible=false`；
+篡改或缺失 sidecar 时下载失败。生图 Provider 没有订单、质保、退款或案件写权限。
 
 确认 token 只通过当前用户的 challenge 响应交付，不进入 SSE、审计、日志或 URL。买家页面临时保留到确认/过期，刷新后重新申请，不从只存摘要的数据库“找回”明文。审批未通过时签发或消费确认返回 `409 approval_required`。订单验证与最终确认的要求见[L3 设计](./L3业务闭环与外部系统集成设计.md)。
 
@@ -224,7 +236,7 @@ sidecar 保存关联消息、服务、分句序号/总数与音频缓存及供�
 
 `/operations/metrics` 是静态路由，必须在 `/operations/{oid}` 参数路由之前注册并分别授权，避免 FastAPI 路由匹配混淆。
 
-公开支持路径为 `GET /support/services|search|categories|products|products/{id}|resources|contacts`，读取版本化公开投影；订单、质保和服务进度复用受保护业务 API，不进入公开投影。客户端路径为 `POST /clients`、`POST /clients/{id}/push-subscriptions`、`DELETE /clients/{id}/push-subscriptions/{sub_id}`、`GET /clients/session-bootstrap`；注册与订阅绑定当前主体，bootstrap 只返回其可访问会话。Future 渠道只有通过价值与授权门禁后才注册原始消息路径；一旦启用，同样处于 `/api/v1`、验签和租户授权边界。
+公开支持路径为 `GET /support/services|search|categories|products|products/{id}|resources|contacts`，读取版本化公开投影；订单、质保和服务进度复用受保护业务 API，不进入公开投影。客户端路径为 `POST /clients`、`POST /clients/{id}/push-subscriptions`、`DELETE /clients/{id}/push-subscriptions/{sub_id}`、`GET /clients/session-bootstrap`；注册与订阅绑定当前主体，bootstrap 只返回其可访问会话。外部平台消息渠道不进入当前 API 合同，边界见[冻结与退出范围清单](../../范围与总体设计/冻结与退出范围清单.md)。
 
 ### 4.4 关键响应 Schema
 
@@ -252,17 +264,7 @@ started_at/updated_at/finished_at/cancellable/retryable/allowed_actions/failure_
 checking_policy/preparing_next_step/waiting_user/waiting_human/finished`；
 买家投影不含内部 Agent、节点、工具参数、模型和重试计数。
 
-旧 `/api/action/confirm` 当前已删除并返回 404。以下只保留未来确需旧客户端兼容时的约束，不能恢复 `TKT-*` 或 `ACTION_COMPLETED`：
-
-```json
-{
-  "tracking_id": "LOCAL-CASE-<opaque-id>",
-  "external_status": "pending_human_confirmation",
-  "terminal_state": "case_recorded"
-}
-```
-
-该响应是旧客户端兼容投影；新 API 的事实字段仍是 `case_status=recorded`、`integration_mode=sandbox|assisted` 和 `operation_id`。客户端必须显示“本地登记，等待人工确认”，不能显示“外部工单已创建”。
+[冻结与退出范围清单](../../范围与总体设计/冻结与退出范围清单.md)中的旧动作接口和假完成语义不提供兼容实现，也不作为未来客户端合同；当前客户端只消费新 API 的强类型业务单和操作投影。
 
 ### 4.5 错误 Schema
 
@@ -307,7 +309,7 @@ checking_policy/preparing_next_step/waiting_user/waiting_human/finished`；
 | `GET /sessions/{sid}/messages` | 可选 `before_cursor/limit` | `MessagePage`；按 `sequence_no` 向前分页，页内升序 |
 | `GET /agent/sessions/{sid}/messages` | 可选 `before_cursor/limit/query/around_message_id` | 授权消息页与匹配定位；搜索/定位与普通翻页互斥，结果不得越过当前会话/队列范围 |
 
-`/buyer/services` 是受保护业务 API，与公开 `GET /support/services` 的功能目录不同。前端路由 `/support/services` 不意味着数据可以匿名公开；guest 也必须持有效设备绑定身份。
+`/buyer/services` 是受保护业务 API，与公开支持内容不同。前端路由 `/support/services` 必须要求买家登录；visitor/guest 不获得列表或任何服务对象访问权。
 
 - `service_ref` 为后端独立生成的随机 UUID，与 `session_id` 不同，绑定 `(tenant_id, session_id)`，不可由客户端指定。不含订单、姓名或问题文本，也不是可用于授权的凭据或外部工单号。
 - 无权限、不存在或已过期的导航引用统一返回不泄漏存在性的 `404`；未登录/身份过期按认证规范返回 `401`。消息、附件和 SSE 仍逐对象授权，不能凭引用绕过检查。
@@ -482,7 +484,7 @@ LangGraph 的 Checkpointer 使用生产持久化实现；thread ID 由服务端�
 
 1. **扩展**：创建身份、所有者、四轴、业务单、操作账本和事件表；暂时保留旧 DTO 转换层。
 2. **回填**：旧内存会话没有可信所有者，不能开放任意认领；只允许隔离 Mock 数据迁移或由已验证映射导入。
-3. **双读校验**：按新模型生成兼容投影，比对消息数、序号、业务结果；旧 `ACTION_COMPLETED` 不映射为 `completed`，转为待核查的登记记录。
+3. **迁移校验**：按新模型比对消息数、序号和业务结果；无法确定真实办理结果的历史记录标记为待核查，不生成旧接口兼容投影。
 4. **切换**：新旧 Router 共用认证/授权依赖，受控发布 `/api/v1`；禁用匿名访问旧状态、动作、上传和 SSE。
 5. **收缩**：消费者迁移完成后删除旧终态/接管字段；删除前检查所有前端、渠道和回放消费者。
 
@@ -503,14 +505,12 @@ Task 更新不得覆盖人工排队或接管。应用回滚后未结新案件转
 | 数据 | 默认 TTL / 保留期 | 到期动作 |
 |---|---:|---|
 | 公开支持模块浏览器偏好 | 最后使用后 180 天 | 客户端删除 |
-| 匿名会话 | 最后活动后 7 天 | 删除会话、Checkpoint 和非业务摘要 |
-| 匿名附件 | 会话关闭后 72 小时，且总计不超过 7 天 | 删除对象、缩略图、OCR/VLM 缓存和索引引用 |
+| 历史 guest 会话与附件 | 不新增；只允许登录后显式迁移或按批准清理期限删除 | 迁移归属并撤销 guest 访问，或删除会话、附件与衍生缓存 |
 | 登录买家非敏感偏好 | 最后授权/使用后 180 天 | 删除偏好，不连带删除业务记录 |
 | 普通会话 | 关闭后 180 天 | 删除或不可逆去标识化；保留关联业务单最小引用 |
 | 业务单、确认、操作、回执与审计 | 业务单关闭后 730 天 | 删除或按获批政策归档；争议/法定冻结除外 |
 | 客服/买家未发送草稿 | 最后编辑后 24 小时 | 客户端或草稿服务删除 |
 | 幂等记录 | 至少覆盖最长提交、取消和对账窗口，默认 180 天 | 保留不可逆摘要用于防重复，不保留原请求敏感正文 |
-| Future 渠道非工单身份映射 | 会话关闭后 180 天 | 删除平台映射；业务引用按业务记录周期 |
 
 删除请求 24 小时内确认受理，在线主库、对象、缓存、候选和索引 7 天内清理；加密备份在 35 天轮换窗口内淘汰。法定/争议冻结必须保存依据、批准人和到期时间。未知外部结果对应的幂等、操作和回执不能在对账完成前过期。
 
@@ -519,7 +519,7 @@ Task 更新不得覆盖人工排队或接管。应用回滚后未结新案件转
 - 上传先流式限制字节数并写隔离对象，再校验扩展名、MIME、魔数、解压炸弹、恶意内容和隐私；全部通过后才可推理或预览。
 - TLS 1.2+ 保护传输；数据库、对象与备份使用托管密钥加密，敏感字段使用字段级加密/令牌化，密钥只来自 Secret Manager/KMS。
 - 外部文档、OCR 与网页内容均是不可信数据；提示注入不能扩大模型工具白名单、主体权限、网络目标或数据范围。
-- 限流基线为公开查询 120 次/分钟/IP、匿名消息 10 次/分钟且 100 次/天/主体、业务确认/提交 5 次/分钟/主体、客服读取 120 次/分钟/主体；返回 `429 + retry_after`，调整必须版本化。
+- 限流基线为公开查询 120 次/分钟/IP、登录/注册等匿名入口按 IP 和指纹单独限流、业务确认/提交 5 次/分钟/主体、客服读取 120 次/分钟/主体；不存在匿名消息配额。
 - 生产数据库目标 `RPO <= 15 分钟`、`RTO <= 4 小时`，对象存储目标 `RPO <= 24 小时`、`RTO <= 8 小时`；季度执行恢复演练。当前本地 PostgreSQL 和文件持久化尚未完成这些恢复指标的验收。
 - CI/CD 必须执行 Schema/类型/单元/契约/权限/迁移测试、依赖与密钥扫描、前端构建，并为制品记录 SHA 与 SBOM；数据库变更采用向前兼容迁移。
 

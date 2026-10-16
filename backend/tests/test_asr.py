@@ -4,6 +4,8 @@ import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+from test_api import identify
+
 from app.asr import transcribe
 from app.config import get_settings
 
@@ -53,7 +55,21 @@ class Provider(BaseHTTPRequestHandler):
 
 
 def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
-    server = ThreadingHTTPServer(("127.0.0.1", 0), Provider)
+    requests: list[dict] = []
+
+    class RecordingProvider(Provider):
+        def do_POST(self):
+            size = int(self.headers["Content-Length"])
+            requests.append(json.loads(self.rfile.read(size)))
+            payload = {"output": {"text": "扫地机器人充不上电"}}
+            encoded = json.dumps(payload).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(encoded)))
+            self.end_headers()
+            self.wfile.write(encoded)
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), RecordingProvider)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
 
@@ -70,6 +86,13 @@ def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
         assert result["status"] == "ready"
         assert result["text"] == "扫地机器人充不上电"
         assert len(result["draft_id"]) == 32
+        assert result["voice_acoustic"]["schema_version"] == "voice-acoustic.v1"
+        assert result["voice_acoustic"]["decision_eligible"] is False
+        assert requests[0]["parameters"] == {"format": "webm"}
+
+        wav = transcribe(wav_fixture(), "audio/wav")
+        assert wav["text"] == "扫地机器人充不上电"
+        assert requests[1]["parameters"] == {"format": "wav", "sample_rate": 16000}
 
         server.RequestHandlerClass = Provider
         from app.asr import TranscriptionError
@@ -79,6 +102,26 @@ def test_asr_transcribes_and_rejects_invalid(client, tmp_path, monkeypatch):
             raise AssertionError("should have raised")
         except TranscriptionError as exc:
             assert exc.code == "ASR_AUDIO_INVALID"
+
+        try:
+            transcribe(b"not-audio", "audio/aac")
+            raise AssertionError("should have raised")
+        except TranscriptionError as exc:
+            assert exc.code == "ASR_FORMAT_UNSUPPORTED"
+
+        identify(client)
+        unsupported = client.post(
+            "/api/v1/transcriptions",
+            files={"file": ("recording.aac", b"not-audio", "audio/aac")},
+        )
+        assert unsupported.status_code == 422
+        assert unsupported.json()["code"] == "ASR_FORMAT_UNSUPPORTED"
+        oversized = client.post(
+            "/api/v1/transcriptions",
+            files={"file": ("recording.webm", b"x" * (10 * 1024 * 1024 + 1), "audio/webm")},
+        )
+        assert oversized.status_code == 422
+        assert oversized.json()["code"] == "ASR_AUDIO_INVALID"
 
     finally:
         server.shutdown()

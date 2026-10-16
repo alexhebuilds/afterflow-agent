@@ -15,6 +15,22 @@ interface Transcription {
   draft_id: string
   text: string
   status: 'ready'
+  voice_acoustic: VoiceAcousticContext
+}
+
+export interface VoiceAcousticContext {
+  schema_version: 'voice-acoustic.v1'
+  quality: 'good' | 'limited' | 'unavailable'
+  source: 'server_audio_aggregate'
+  duration_ms?: number
+  mean_rms_bps?: number
+  peak_bps?: number
+  silence_ratio_bps?: number
+  speech_rate_cps_bps?: number
+  pitch_median_hz?: number
+  pitch_variation_bps?: number
+  arousal_bps?: number
+  decision_eligible: false
 }
 
 interface RecordingOptions {
@@ -30,6 +46,7 @@ export const useVoice = defineStore('voice', () => {
   const status = ref<VoiceStatus>('idle')
   const draftId = ref('')
   const draftText = ref('')
+  const voiceAcoustic = ref<VoiceAcousticContext>()
   const error = ref('')
   const energy = ref(0)
   const silenceRemaining = ref(0)
@@ -129,6 +146,7 @@ export const useVoice = defineStore('voice', () => {
     error.value = ''
     draftId.value = ''
     draftText.value = ''
+    voiceAcoustic.value = undefined
     status.value = 'recording'
     recordingSeconds.value = 0
     silenceRemaining.value = 0
@@ -242,6 +260,7 @@ export const useVoice = defineStore('voice', () => {
       if (current !== generation) return
       draftId.value = result.draft_id
       draftText.value = result.text
+      voiceAcoustic.value = result.voice_acoustic
       error.value = ''
       status.value = 'reviewing'
     } catch (caught) {
@@ -258,6 +277,7 @@ export const useVoice = defineStore('voice', () => {
     status.value = 'idle'
     draftId.value = ''
     draftText.value = ''
+    voiceAcoustic.value = undefined
     error.value = ''
     energy.value = 0
     silenceRemaining.value = 0
@@ -278,6 +298,7 @@ export const useVoice = defineStore('voice', () => {
     status,
     draftId,
     draftText,
+    voiceAcoustic,
     active,
     isRecording,
     isProcessing,

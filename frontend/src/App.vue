@@ -9,7 +9,7 @@ import {
   House,
   Languages,
   LogOut,
-  MessageSquarePlus,
+  Package,
   Search,
   Workflow,
 } from '@lucide/vue'
@@ -44,7 +44,7 @@ async function logout() {
       </template>
       <template v-else>
         <RouterLink to="/" exact-active-class="selected">服务首页</RouterLink>
-        <RouterLink to="/support/start">开始服务</RouterLink>
+        <RouterLink to="/support">产品支持</RouterLink>
         <RouterLink to="/support/services">我的服务</RouterLink>
         <RouterLink to="/support/search">帮助资料</RouterLink>
       </template>
@@ -71,7 +71,7 @@ async function logout() {
   <footer v-if="!workbench && !immersive" class="site-footer"><span>TraceWeave 迹序 · AI Support</span><RouterLink to="/legal/privacy">隐私说明</RouterLink><RouterLink to="/legal/terms">服务条款</RouterLink><RouterLink to="/support/contact#preferences">语言与地区</RouterLink></footer>
   <nav v-if="!workbench && !immersive" class="mobile-nav" aria-label="移动端主导航">
     <RouterLink to="/"><House :size="20" /><span>服务首页</span></RouterLink>
-    <RouterLink to="/support/start"><MessageSquarePlus :size="20" /><span>开始服务</span></RouterLink>
+    <RouterLink to="/support"><Package :size="20" /><span>产品支持</span></RouterLink>
     <RouterLink to="/support/services"><ClipboardList :size="20" /><span>我的服务</span></RouterLink>
     <RouterLink to="/support/search"><BookOpen :size="20" /><span>帮助资料</span></RouterLink>
   </nav>
