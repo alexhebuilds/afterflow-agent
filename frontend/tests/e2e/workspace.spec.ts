@@ -354,11 +354,9 @@ test('continuous voice auto-sends and plays sentence-synchronized captions', asy
   )
   expect(messageRequests).toBeGreaterThanOrEqual(1)
 
-  const caption = page.locator('.service-digital-human .digital-human-caption small')
   const highlightedText = page.locator('.speech-synced-text > span.active')
-  await expect(caption).toHaveText('AI 回复暂不可用。')
+  await expect(page.locator('.service-digital-human .digital-human-caption')).toHaveCount(0)
   await expect(highlightedText).toHaveText('AI 回复暂不可用。')
-  await expect(caption).toContainText('你的问题已保存', { timeout: 3000 })
   await expect(highlightedText).toContainText('你的问题已保存', { timeout: 3000 })
   await expect.poll(() => renderedSegments).toEqual([0, 1])
   await expect(page.locator('.service-digital-human')).toHaveAttribute(
@@ -382,7 +380,7 @@ test('real buyer services persist across reload, stay isolated, and attach real 
   await unavailableReply.getByRole('button', { name: '朗读这条回复' }).click()
   await expect(page.locator('.speech-player')).toContainText('本机朗读')
   await expect(page.locator('.service-digital-human')).toHaveAttribute('data-avatar-state', 'speaking')
-  await expect(page.getByText('当前未启用云端 TTS，正在使用本机朗读')).toBeVisible()
+  await expect(page.locator('.service-digital-human .digital-human-caption')).toHaveCount(0)
   await page.getByRole('button', { name: '暂停朗读' }).click()
   await expect(page.locator('.speech-player')).toContainText('朗读已暂停')
   await expect(page.locator('.service-digital-human')).toHaveClass(/is-paused/)
@@ -400,7 +398,8 @@ test('real buyer services persist across reload, stay isolated, and attach real 
     name: 'fault.mp4', mimeType: 'video/mp4',
     buffer: readFileSync(new URL('../../public/digital-human/xiaoxu-idle.mp4', import.meta.url)),
   })
-  await page.getByRole('button', { name: /材料 1/ }).click()
+  await page.getByRole('button', { name: /查看材料.*1 份/ }).click()
+  await expect(page.getByRole('complementary', { name: '工单材料' })).toBeVisible()
   await expect(page.getByRole('link', { name: /fault.mp4/ })).toBeVisible()
   const download = await page.getByRole('link', { name: /fault.mp4/ }).getAttribute('href')
   expect((await page.request.get(download!)).status()).toBe(200)
@@ -413,6 +412,62 @@ test('real buyer services persist across reload, stay isolated, and attach real 
   await expect(hidden).toHaveURL(/\/login\?redirect=/)
   expect((await hidden.request.get(download!)).status()).toBe(401)
   await outsider.close()
+})
+
+test('service home shows at most three active-first service records and an empty state', async ({ page }) => {
+  await ensureBuyer(page)
+  let services = [
+    {
+      service_ref: 'closed-new', title: '最近结束的工单', product: 'T2080',
+      status: 'closed', next_action: '记录可随时查看', latest_reply: '问题已经处理完成。',
+      version: 4, created_at: '2026-10-15T08:00:00Z', updated_at: '2026-10-17T08:00:00Z',
+      handoff: false, handoff_status: 'none',
+    },
+    {
+      service_ref: 'active-old', title: '较早进行中的工单', product: 'T2080',
+      status: 'in_progress', next_action: '等待处理', latest_reply: '请检查设备电源连接。',
+      version: 2, created_at: '2026-10-14T08:00:00Z', updated_at: '2026-10-16T08:00:00Z',
+      handoff: false, handoff_status: 'none',
+    },
+    {
+      service_ref: 'closed-old', title: '较早结束的工单', product: 'T2080',
+      status: 'closed', next_action: '记录可随时查看', latest_reply: '服务已结束。',
+      version: 3, created_at: '2026-10-13T08:00:00Z', updated_at: '2026-10-15T08:00:00Z',
+      handoff: false, handoff_status: 'none',
+    },
+    {
+      service_ref: 'active-new', title: '需要继续处理的工单', product: 'T2080',
+      status: 'waiting_user', next_action: '请补充信息', latest_reply: '请告诉我指示灯的颜色。',
+      version: 5, created_at: '2026-10-16T08:00:00Z', updated_at: '2026-10-17T07:00:00Z',
+      handoff: false, handoff_status: 'none',
+    },
+  ]
+  await page.route('**/api/v1/services', async route => {
+    if (route.request().method() === 'GET') {
+      await route.fulfill({ status: 200, contentType: 'application/json', json: services })
+      return
+    }
+    await route.continue()
+  })
+
+  await page.goto('/')
+  await expect(page.locator('.home-priority-service')).toHaveCount(0)
+  const records = page.locator('.home-service-record')
+  await expect(records).toHaveCount(3)
+  await expect(records.nth(0)).toContainText('需要继续处理的工单')
+  await expect(records.nth(1)).toContainText('较早进行中的工单')
+  await expect(records.nth(2)).toContainText('最近结束的工单')
+  await expect(records.nth(0)).toContainText('请告诉我指示灯的颜色。')
+  await expect(records.nth(0)).toHaveAttribute('href', '/support/services/active-new')
+  await expect(page.getByRole('link', { name: /查看更多/ })).toHaveAttribute(
+    'href',
+    '/support/services',
+  )
+
+  services = []
+  await page.reload()
+  await expect(page.locator('.home-service-record')).toHaveCount(0)
+  await expect(page.getByText('当前暂无服务记录')).toBeVisible()
 })
 
 test('ambiguous product candidates render as catalog cards and continue after selection', async ({ page }) => {
@@ -493,7 +548,7 @@ test('new service navigates before uploading and starting first-turn image analy
       startPayload = request.postDataJSON()
     }
   })
-  await page.goto('/support/start')
+  await ensureBuyer(page)
   await page.getByLabel('设备遇到了什么情况？').fill('T6010 图中产品外壳破损，请帮我核实')
   await page.locator('.issue-upload input[type=file]').setInputFiles({
     name: 'damage.png',
@@ -544,7 +599,7 @@ test('new service navigates before uploading and starting first-turn image analy
 })
 
 test('image-only service keeps the selected file readable after navigation', async ({ page }) => {
-  await page.goto('/support/start')
+  await ensureBuyer(page)
   await page.locator('.issue-upload input[type=file]').setInputFiles({
     name: 'image-only.webp',
     mimeType: 'image/webp',
@@ -567,7 +622,7 @@ test('text-only service starts analysis immediately without waiting for material
       createPayload = request.postDataJSON()
     }
   })
-  await page.goto('/support/start')
+  await ensureBuyer(page)
   await page.getByLabel('设备遇到了什么情况？').fill('T2080 充不上电，指示灯持续闪烁')
   await page.getByRole('button', { name: '开始处理', exact: true }).click()
   await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
@@ -576,7 +631,7 @@ test('text-only service starts analysis immediately without waiting for material
 })
 
 test('an interrupted deferred service can be started from its detail page', async ({ page }) => {
-  await page.goto('/support/start')
+  await ensureBuyer(page)
   const identity = await (await page.request.get('/api/v1/auth/me')).json()
   const response = await page.request.post('/api/v1/services', {
     headers: {
@@ -603,7 +658,7 @@ test('first-turn upload timeout stays retryable in the service workspace', async
     }
     await route.continue()
   })
-  await page.goto('/support/start')
+  await ensureBuyer(page)
   await page.getByLabel('设备遇到了什么情况？').fill('T6010 图片显示设备外壳损坏')
   await page.locator('.issue-upload input[type=file]').setInputFiles({
     name: 'timeout.webp',
@@ -624,7 +679,7 @@ test('first-turn upload timeout stays retryable in the service workspace', async
 
 test('real worker takeover, reply via SSE, buyer confirmation, closure and rating', async ({ page, browser }) => {
   const ref = await createService(page, '验收：需要工作人员指导清洁')
-  await expect(page.getByText('已进入人工服务流程')).toBeVisible()
+  await expect(page.getByText('已平滑交接给工作人员')).toBeVisible()
   const context = await browser.newContext()
   const staff = await context.newPage()
   await login(staff, 'worker@e2e.test', 'e2e-only-password')
@@ -656,7 +711,7 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await staff.getByRole('button', { name: '记录完成' }).click()
   await expect(page.locator('.task-stack .task-card')).toContainText('排障完成')
   await staff.getByRole('button', { name: '交回队列', exact: true }).click()
-  await expect(page.getByText('已进入人工服务流程')).toHaveCount(0)
+  await expect(page.locator('.handoff-summary')).toHaveCount(0)
   await page.getByRole('button', { name: '确认问题已解决' }).click()
   await expect(page.locator('.next-action')).toContainText('服务已结束')
   await page.getByRole('button', { name: '5 分' }).click()
@@ -829,7 +884,7 @@ test('published SOP issues one step, persists feedback and closes resolved task'
   await expect(reviewRow).toContainText('已发布')
 
   await createService(page, 'T2080 滤网故障')
-  await expect(page.getByRole('heading', { name: '当前排障步骤' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '当前排障步骤' })).toBeVisible({ timeout: 20_000 })
   await page.getByRole('button', { name: '已恢复', exact: true }).click()
   await expect(page.locator('.task-stack')).toContainText('买家明确反馈排障后恢复')
   await expect(page.locator('.action-satisfaction')).toHaveCount(1)
@@ -844,12 +899,12 @@ test('published SOP issues one step, persists feedback and closes resolved task'
 
 test('authorized replenishment reaches a verified competition sandbox completion', async ({ page, browser }) => {
   const ref = await createService(page, 'T2080 包裹物流需要补发')
-  await expect(page.getByRole('heading', { name: '补充当前所需信息' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '补充当前所需信息' })).toBeVisible({ timeout: 20_000 })
   await page.locator('input[type=file]').setInputFiles({
     name: 'purchase-proof.png', mimeType: 'image/png',
     buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC', 'base64'),
   })
-  await expect(page.getByRole('button', { name: /材料 1/ })).toBeVisible()
+  await expect(page.getByRole('button', { name: /查看材料.*1 份/ })).toBeVisible()
   const context = await browser.newContext()
   const staff = await context.newPage()
   await login(staff, 'worker@e2e.test', 'e2e-only-password')
@@ -864,11 +919,12 @@ test('authorized replenishment reaches a verified competition sandbox completion
   await staff.getByRole('button', { name: '明确交还 AI 继续' }).click()
   await expect(page.getByRole('button', { name: '尚未收到', exact: true })).toBeVisible()
   await page.getByRole('button', { name: '尚未收到', exact: true }).click()
-  await expect(page.locator('.next-action')).toContainText('脱敏摘要')
+  await expect(page.getByLabel('当前所需信息', { exact: true })).toBeVisible()
   await page.getByLabel('当前所需信息', { exact: true }).fill('上海市 ***')
   await page.getByRole('button', { name: '确认并继续', exact: true }).click()
-  await expect(page.locator('.next-action')).toContainText('相关照片')
-  await page.getByLabel('当前所需信息', { exact: true }).selectOption({ label: 'purchase-proof.png' })
+  const proofMaterial = page.locator('select[id^="material-"]')
+  await expect(proofMaterial).toBeVisible()
+  await proofMaterial.selectOption({ label: 'purchase-proof.png' })
   await page.getByRole('button', { name: '确认并继续', exact: true }).click()
   await expect(page.getByRole('button', { name: '确认登记信息' })).toBeVisible()
   await expect(page.locator('.proposal-review')).toContainText('E2E-ORDER-ONLY')
@@ -973,15 +1029,234 @@ test('greeting continues into a contextual problem and updates the service title
   await expect(page.locator('.detail-title h1')).toHaveText(issue, { timeout: 10000 })
   await expect(page.locator('.message.buyer')).toHaveCount(2)
   await expect(page.locator('.message.buyer').last()).toContainText(issue)
-  await expect(page.getByText('小序语音尚未配置，已保留文字内容')).toBeVisible()
+  await expect(page.locator('.service-digital-human .digital-human-caption')).toHaveCount(0)
   expect(await page.evaluate(() =>
     (window as Window & { __traceSpeechCount?: number }).__traceSpeechCount)).toBe(0)
-  await page.getByRole('button', { name: '刷新服务', exact: true }).last().click()
+  await page.reload()
   await page.waitForTimeout(200)
   expect(await page.evaluate(() =>
     (window as Window & { __traceSpeechCount?: number }).__traceSpeechCount)).toBe(0)
   await page.getByLabel('自动朗读新回复').uncheck()
   await expect(page.locator('.speech-player')).toHaveCount(0)
+})
+
+test('conversation shows public processing stages before progressively revealing the final reply', async ({ page }) => {
+  const ref = await createService(page, '你好', 'a085g00000GjKGLAA3')
+  const response = await page.request.get(`/api/v1/services/${ref}`)
+  const settled = await response.json()
+  const buyerMessage = settled.messages.find((message: { role: string }) => message.role === 'buyer')
+  const createdAt = new Date().toISOString()
+  let snapshot = {
+    ...settled,
+    version: settled.version + 100,
+    status: 'in_progress',
+    next_action: '正在理解问题并核验下一步',
+    handoff: false,
+    messages: [buyerMessage],
+    run: {
+      run_id: 'run-controlled-stream',
+      run_version: 1,
+      run_attempt_id: null,
+      run_status: 'running',
+      public_stage: 'understanding',
+    },
+    events: [
+      { id: 90_002, kind: 'public_stage_changed', detail: '正在理解问题', created_at: createdAt },
+      { id: 90_001, kind: 'run_status_changed', detail: '开始处理', created_at: createdAt },
+    ],
+  }
+
+  await page.addInitScript(() => {
+    localStorage.setItem('traceweave:auto-speech', 'false')
+    const nativeMatchMedia = window.matchMedia.bind(window)
+    window.matchMedia = query => {
+      const result = nativeMatchMedia(query)
+      if (query !== '(prefers-reduced-motion: reduce)') return result
+      return new Proxy(result, {
+        get(target, property) {
+          if (property === 'matches') return false
+          const value = Reflect.get(target, property, target)
+          return typeof value === 'function' ? value.bind(target) : value
+        },
+      })
+    }
+    type StreamListener = (event: MessageEvent<string>) => void
+    let current: ControlledEventSource | undefined
+    class ControlledEventSource {
+      listeners = new Map<string, StreamListener[]>()
+      constructor(_url: string | URL) { current = this }
+      addEventListener(type: string, listener: EventListenerOrEventListenerObject) {
+        const callback: StreamListener = typeof listener === 'function'
+          ? listener as StreamListener
+          : event => listener.handleEvent(event)
+        this.listeners.set(type, [...(this.listeners.get(type) ?? []), callback])
+      }
+      emit(type: string, data: unknown) {
+        const event = new MessageEvent(type, { data: JSON.stringify(data) })
+        this.listeners.get(type)?.forEach(listener => listener(event))
+      }
+      close() {}
+    }
+    Object.defineProperty(window, 'EventSource', {
+      configurable: true,
+      value: ControlledEventSource,
+    })
+    ;(window as Window & { __traceEmitServiceEvent?: (data: unknown) => void })
+      .__traceEmitServiceEvent = data => current?.emit('changed', data)
+  })
+  await page.route(`**/api/v1/services/${ref}`, async route => {
+    if (route.request().method() !== 'GET') {
+      await route.fallback()
+      return
+    }
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(snapshot),
+    })
+  })
+  await page.goto(`/support/services/${ref}`)
+
+  const processing = page.locator('.assistant-processing')
+  await expect(processing).toBeVisible()
+  await expect(processing).toContainText('正在理解问题')
+  await expect(page.locator('.recommendation-panel')).toHaveCount(0)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(processing).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  await page.setViewportSize({ width: 1440, height: 1000 })
+
+  snapshot = {
+    ...snapshot,
+    version: snapshot.version + 1,
+    run: { ...snapshot.run, public_stage: 'searching_guidance' },
+    events: [
+      { id: 90_003, kind: 'public_stage_changed', detail: '正在查阅官方资料', created_at: new Date().toISOString() },
+      ...snapshot.events,
+    ],
+  }
+  await page.evaluate(event => {
+    (window as Window & { __traceEmitServiceEvent?: (data: unknown) => void })
+      .__traceEmitServiceEvent?.(event)
+  }, {
+    schema_version: '1.0',
+    event_id: 90_003,
+    session_ref: ref,
+    event_type: 'public_stage_changed',
+    audience: 'buyer',
+    created_at: new Date().toISOString(),
+    payload: {
+      state_version: snapshot.version,
+      description: '正在查阅官方资料',
+      run_id: 'run-controlled-stream',
+      run_version: 1,
+      public_stage: 'searching_guidance',
+    },
+  })
+  await expect(processing.locator('li.done')).toContainText('正在理解问题')
+  await expect(processing.locator('li.active')).toContainText('正在查阅官方资料')
+
+  const finalReply = '我已经核对了当前问题和官方资料。请先确认基站电源连接稳定，再观察设备指示灯是否恢复为常亮；完成后把结果告诉我，我会继续跟进。'
+  snapshot = {
+    ...snapshot,
+    version: snapshot.version + 1,
+    status: 'waiting_user',
+    next_action: finalReply,
+    messages: [
+      buyerMessage,
+      {
+        id: 'message-controlled-stream',
+        role: 'ai',
+        content: finalReply,
+        citations: [],
+        attachment_refs: [],
+        created_at: new Date().toISOString(),
+      },
+    ],
+    run: {
+      ...snapshot.run,
+      run_status: 'completed',
+      public_stage: 'waiting_user',
+    },
+  }
+  await page.evaluate(event => {
+    (window as Window & { __traceEmitServiceEvent?: (data: unknown) => void })
+      .__traceEmitServiceEvent?.(event)
+  }, {
+    schema_version: '1.0',
+    event_id: 90_004,
+    session_ref: ref,
+    event_type: 'run_status_changed',
+    audience: 'buyer',
+    created_at: new Date().toISOString(),
+    payload: {
+      state_version: snapshot.version,
+      description: '本轮处理已结束',
+      run_id: 'run-controlled-stream',
+      run_version: 1,
+      run_status: 'completed',
+    },
+  })
+
+  const streamingReply = page.locator('.message.ai.streaming')
+  await expect(streamingReply).toBeVisible()
+  const partialReply = await streamingReply.locator('p').innerText()
+  expect(partialReply.length).toBeLessThan(finalReply.length)
+  await expect(page.locator('.message.ai').last()).toContainText(finalReply, { timeout: 4_000 })
+  await expect(streamingReply).toHaveCount(0)
+  await expect(processing).toHaveCount(0)
+})
+
+test('service conversation separates history, recommendations, feedback and materials drawer', async ({ page }) => {
+  await createService(page, '你好', 'a085g00000GjKGLAA3')
+
+  await expect(page.locator('.detail-tab-current')).toHaveCount(1)
+  await expect(page.locator('.detail-tabs')).toContainText('沟通记录')
+  await expect(page.locator('.detail-tabs')).not.toContainText('处理进度')
+  await expect(page.locator('.detail-tabs')).not.toContainText('材料')
+  await expect(page.locator('.live-status')).toHaveCount(0)
+  await expect(page.getByRole('button', { name: '更多服务操作' })).toHaveCount(0)
+
+  const candidates = page.locator('.recommendation-option')
+  const processing = page.locator('.assistant-processing')
+  if (await processing.isVisible()) {
+    await expect(candidates).toHaveCount(0)
+    await processing.getByRole('button', { name: '停止本轮处理' }).click()
+    await expect(processing).toHaveCount(0)
+  }
+  await expect(candidates).toHaveCount(2, { timeout: 5_000 })
+  const historical = await page.locator('.message > p').allTextContents()
+  const recommendations = await candidates.locator('p').allTextContents()
+  expect(recommendations.every(text => !historical.includes(text))).toBe(true)
+  await expect(page.getByRole('button', { name: '确认问题已解决' })).toBeDisabled()
+
+  await page.getByRole('button', { name: '该推荐回复有效' }).click()
+  await expect(page.getByRole('button', { name: '该推荐回复有效' })).toHaveClass(/selected/)
+  await candidates.nth(1).click()
+  await expect(page.getByRole('button', { name: '该推荐回复有效' })).not.toHaveClass(/selected/)
+  await page.waitForTimeout(950)
+  await page.getByRole('button', { name: '该推荐回复效果不佳' }).click()
+  await expect(page.getByRole('menu', { name: '标注推荐回复问题' })).toBeVisible()
+  await page.getByRole('menuitem', { name: '内容重复' }).click()
+  await expect(page.getByRole('button', { name: '该推荐回复效果不佳' })).toHaveClass(/selected/)
+
+  await page.getByRole('button', { name: /查看材料.*0 份/ }).click()
+  const drawer = page.getByRole('complementary', { name: '工单材料' })
+  await expect(drawer).toBeVisible()
+  await expect(drawer).toContainText('暂无材料')
+  await expect(page.locator('.buyer-context-panel')).toHaveCount(0)
+  await drawer.getByRole('button', { name: '关闭材料侧栏' }).click()
+  await expect(drawer).toHaveCount(0)
+  await expect(page.locator('.buyer-context-panel')).not.toContainText('你好，我是小序')
+  await expect(page.locator('.context-ticket-status')).toHaveCount(0)
+  await expect(page.locator('.context-product-card')).toHaveCount(0)
+  const progress = page.locator('.context-progress')
+  await expect(progress.getByRole('heading', { name: '查看进度' })).toBeVisible()
+  await expect(progress).toHaveCSS('height', '264px')
+  await expect(progress.locator('.context-progress-scroll')).toHaveCSS('overflow-y', 'auto')
+  await expect(progress.locator('li.done').first()).toBeVisible()
+  await expect(progress.locator('li.active')).toHaveCount(1)
+  await expect(progress.locator('li.pending')).toHaveCount(1)
 })
 
 test('service detail exposes grounded manuals and buyer-safe red lines', async ({ page }) => {

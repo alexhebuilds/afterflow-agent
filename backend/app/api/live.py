@@ -117,6 +117,7 @@ from app.service import (
     detail_dto,
     event,
     get_service,
+    latest_public_replies,
     message,
     owner_only,
     record_command,
@@ -351,14 +352,17 @@ def delete_preference(key: str, db: DB, auth: Auth):
 @router.get("/services")
 def list_services(db: DB, auth: Auth):
     require_buyer(auth, db)
-    rows = db.scalars(
-        select(Service)
-        .where(Service.owner == auth.owner)
-        .order_by(
-            Service.updated_at.desc(),
+    rows = list(
+        db.scalars(
+            select(Service)
+            .where(Service.owner == auth.owner)
+            .order_by(
+                Service.updated_at.desc(),
+            )
         )
     )
-    return [summary_dto(db, s) for s in rows]
+    replies = latest_public_replies(db, rows)
+    return [summary_dto(db, service, replies.get(service.id)) for service in rows]
 
 
 @router.post("/services", status_code=201)
@@ -1028,11 +1032,15 @@ async def stream(ref: str, request: Request, db: DB, auth: Auth):
 @router.get("/staff/services")
 def queue(db: DB, auth: Auth):
     seller(auth, db)
-    return [
-        staff_summary_dto(db, s)
-        for s in db.scalars(
+    services = list(
+        db.scalars(
             select(Service).order_by(Service.updated_at.desc()).limit(300),
         )
+    )
+    replies = latest_public_replies(db, services)
+    return [
+        staff_summary_dto(db, service, replies.get(service.id))
+        for service in services
     ]
 
 

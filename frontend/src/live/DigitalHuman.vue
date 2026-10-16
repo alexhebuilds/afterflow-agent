@@ -13,10 +13,12 @@ const props = withDefaults(defineProps<{
   state?: Exclude<DigitalHumanState, 'welcome'>
   variant?: 'home' | 'service'
   suspendMedia?: boolean
+  showCaption?: boolean
 }>(), {
   state: 'idle',
   variant: 'home',
   suspendMedia: false,
+  showCaption: true,
 })
 const emit = defineEmits<{ focus: [] }>()
 const portal = usePortal()
@@ -283,7 +285,7 @@ onBeforeUnmount(() => {
     >
       <i v-for="factor in [0.65, 0.9, 1.2, 0.85, 0.6]" :key="factor" :style="{ height: `${4 + voiceEnergy * 18 * factor}px` }" />
     </div>
-    <div class="digital-human-caption">
+    <div v-if="showCaption" class="digital-human-caption">
       <span><strong>小序</strong><small>{{ caption }}</small></span>
       <div v-if="variant === 'home'" class="digital-human-actions">
         <button type="button" class="icon-button" :aria-label="welcomeButtonLabel" :title="statusLabel" @click="toggleWelcome">

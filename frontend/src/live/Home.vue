@@ -25,7 +25,7 @@ import type { DigitalHumanState } from './digital-human'
 import { MAX_UPLOAD_BYTES, MAX_UPLOAD_MB, prepareImage } from './image-upload'
 import { useSpeech } from './speech'
 import { api, usePortal } from './store'
-import { date, label, type ServiceDetail } from './types'
+import { date, label, type ServiceDetail, type ServiceSummary } from './types'
 import { useVoice } from './voice'
 const portal = usePortal()
 const speech = useSpeech()
@@ -77,11 +77,11 @@ const pagedServices = computed(() => {
   return visible.value.slice(start, start + servicePageSize)
 })
 const needsAction = computed(() => portal.services.filter(s => s.status === 'waiting_user').length)
-const latest = computed(() => portal.services[0])
-const priorityService = computed(() =>
-  portal.services.find(service => service.status === 'waiting_user')
-  ?? portal.services.find(service => service.status !== 'closed')
-  ?? latest.value)
+const homeServiceRecords = computed(() => [...portal.services]
+  .sort((left, right) =>
+    Number(left.status === 'closed') - Number(right.status === 'closed')
+    || Date.parse(right.updated_at) - Date.parse(left.updated_at))
+  .slice(0, 3))
 const digitalHumanState = computed<Exclude<DigitalHumanState, 'welcome'>>(() => {
   if (voice.isRecording) return 'listening'
   if (voice.isProcessing || busy.value) return 'thinking'
@@ -94,17 +94,14 @@ const submitLabel = computed(() => {
   if (busy.value || voice.status === 'submitting') return '正在保存…'
   return isVisitor.value ? '登录后开始处理' : '开始处理'
 })
-const traceSteps = computed(() => latest.value
-  ? [
-      { title: '已记录', detail: date(latest.value.created_at), state: 'done' },
-      { title: latest.value.status === 'closed' ? '处理已完成' : label(latest.value.status), detail: latest.value.next_action, state: latest.value.status === 'closed' ? 'done' : 'active' },
-      { title: '服务已结束', detail: latest.value.status === 'closed' ? '记录可随时查询' : '尚未结束', state: latest.value.status === 'closed' ? 'done' : '' },
-    ]
-  : [
-      { title: '已记录', detail: '记录你的问题描述', state: 'done' },
-      { title: '处理中', detail: '等待下一步处理', state: 'active' },
-      { title: '服务已结束', detail: '完成后记录保持可查', state: '' },
-    ])
+function homeServiceStatus(service: ServiceSummary) {
+  if (service.status === 'closed') return '服务已结束'
+  return service.status === 'waiting_user' ? '需要你处理' : '进行中'
+}
+function homeServicePreview(service: ServiceSummary) {
+  return service.latest_reply?.trim()
+    || '暂无已发送回复，可进入服务查看当前进度。'
+}
 const serviceProgress = (status: string) => ({
   waiting_user: '上一处理步骤已完成，正在等待你补充信息或确认结果',
   waiting_human: '服务已进入工作人员队列，已有记录与材料会一并交接',
@@ -295,10 +292,6 @@ onBeforeUnmount(() => voice.cancel())
     </div>
     <section v-if="!list" class="pixso-home-grid">
       <div class="home-primary">
-        <RouterLink v-if="route.path === '/' && priorityService" :to="`/support/services/${priorityService.service_ref}`" class="home-priority-service">
-          <span><small>{{ priorityService.status === 'waiting_user' ? '需要你处理' : priorityService.status === 'closed' ? '最近完成' : '继续服务' }}</small><strong>{{ priorityService.title }}</strong><em>{{ priorityService.next_action }}</em></span>
-          <ArrowRight :size="18" />
-        </RouterLink>
         <div class="support-pill"><Sparkles :size="13" /> 迹序 AI Support · 智能售后支持</div>
         <h1>让每一次售后求助，都有清晰的下一步。</h1>
         <p class="home-intro">描述你遇到的问题，迹序会陪你一步步确认产品、排查故障、核验订单与质保，并在需要时转接人工客服。</p>
@@ -367,12 +360,29 @@ onBeforeUnmount(() => voice.cancel())
       <aside class="home-aside" aria-label="数字服务助手与服务轨迹">
         <DigitalHuman :state="digitalHumanState" :suspend-media="busy || preparingFiles" @focus="focusIssue" />
         <div class="trace-card">
-          <h2>服务有迹可循</h2>
-          <p>{{ latest ? `最近更新：${latest.title}` : '示例：一次售后服务的状态推进' }}</p>
-          <ol class="trace-steps">
-            <li v-for="item in traceSteps" :key="item.title" :class="item.state"><i /><span>{{ item.title }}<small>{{ item.detail }}</small></span></li>
-          </ol>
-          <RouterLink v-if="latest" :to="`/support/services/${latest.service_ref}`" class="text-link">继续这项服务 <ArrowRight :size="14" /></RouterLink>
+          <header>
+            <h2>服务有迹可循</h2>
+            <RouterLink to="/support/services">查看更多 <ArrowRight :size="13" /></RouterLink>
+          </header>
+          <p v-if="loading" class="trace-card-state" role="status">正在读取服务记录…</p>
+          <div v-else-if="homeServiceRecords.length" class="home-service-records">
+            <RouterLink
+              v-for="service in homeServiceRecords"
+              :key="service.service_ref"
+              :to="`/support/services/${service.service_ref}`"
+              class="home-service-record"
+              :class="{ ended: service.status === 'closed' }"
+            >
+              <i aria-hidden="true" />
+              <span class="home-service-record-copy">
+                <strong>{{ service.title }}</strong>
+                <small>{{ homeServiceStatus(service) }} · {{ date(service.updated_at) }}</small>
+                <span class="home-service-reply">{{ homeServicePreview(service) }}</span>
+                <span class="home-service-open">继续这项服务 <ArrowRight :size="13" /></span>
+              </span>
+            </RouterLink>
+          </div>
+          <p v-else class="trace-card-state">当前暂无服务记录</p>
         </div>
       </aside>
     </section>
