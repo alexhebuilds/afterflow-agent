@@ -517,7 +517,21 @@ def active_tasks(db, service):
     )
 
 
-def conversation_history(db, service, source_message_id, limit=12, max_chars=6000):
+def conversation_history(
+    db,
+    service,
+    source_message_id,
+    limit=12,
+    max_chars=6000,
+    tail_limit=20,
+    tail_max_chars=1200,
+):
+    """短期记忆窗口：预算内最近消息原文 + 更早消息的确定性摘要。
+
+    摘要覆盖"消息条数超出 limit 或字符预算超出 max_chars"而被窗口
+    挤出的消息，是对原文的截断压缩（不生成新内容，不新增期限与保
+    证），保证长会话头部的故障描述不会随窗口滚动而消失。
+    """
     source = db.get(Message, source_message_id)
     if not source or source.session_id != service.id:
         return []
@@ -529,19 +543,49 @@ def conversation_history(db, service, source_message_id, limit=12, max_chars=600
                 Message.created_at < source.created_at,
             )
             .order_by(Message.created_at.desc(), Message.id.desc())
-            .limit(limit)
+            .limit(limit + tail_limit)
         )
     )
-    newest_first = []
+    window_candidates = rows[:limit]
+    tail_candidates = rows[limit:]
+    window_budget = (
+        max_chars - tail_max_chars if tail_candidates else max_chars
+    )
+    window_rows = []
     used = 0
-    for item in rows:
+    for item in window_candidates:
         content = item.content.strip()[:1200]
         if not content:
             continue
-        remaining = max_chars - used
+        remaining = window_budget - used
         if remaining <= 0:
             break
         content = content[:remaining]
+        window_rows.append((item, content))
+        used += len(content)
+    # 预算截断后未进窗口的候选（较新）与窗口外的更早消息一起降级进摘要；
+    # 列表保持时间倒序，遍历时取反即为会话头部优先。
+    summary_sources = window_candidates[len(window_rows) :] + tail_candidates
+    tail_text = ""
+    if summary_sources:
+        # 条目越多每行配额越小，保证尽可能多的被挤出消息留下痕迹。
+        per_line = min(160, max(40, tail_max_chars // len(summary_sources)))
+        lines = []
+        used = 0
+        for item in reversed(summary_sources):  # 会话头部优先保留。
+            content = item.content.strip()[:per_line]
+            if not content:
+                continue
+            remaining = tail_max_chars - used
+            if remaining <= 0:
+                break
+            content = content[:remaining]
+            lines.append(f"{'用户' if item.role == 'buyer' else '客服'}：{content}")
+            used += len(lines[-1])
+        if lines:
+            tail_text = f"[更早对话摘要] {'；'.join(lines)}"[:tail_max_chars]
+    newest_first = []
+    for item, content in window_rows:
         newest_first.append(
             {
                 "role": "user" if item.role == "buyer" else "assistant",
@@ -549,8 +593,17 @@ def conversation_history(db, service, source_message_id, limit=12, max_chars=600
                 "content": content,
             }
         )
-        used += len(content)
-    return list(reversed(newest_first))
+    history = list(reversed(newest_first))
+    if tail_text:
+        history.insert(
+            0,
+            {
+                "role": "assistant",
+                "source_role": "summary",
+                "content": tail_text,
+            },
+        )
+    return history
 
 
 async def execute_graph(runtime, initial):

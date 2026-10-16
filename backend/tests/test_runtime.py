@@ -201,12 +201,45 @@ def test_conversation_history_budget_prefers_most_recent_messages():
             max_chars=1800,
         )
 
-    assert sum(len(item["content"]) for item in history) == 1800
-    assert history[0]["content"].startswith("12-")
+    # 更早的消息（00-13）被窗口挤出后以确定性摘要保留在头部。
+    assert history[0]["source_role"] == "summary"
+    assert "00-" in history[0]["content"]
+    assert "02-" in history[0]["content"]
+    assert "13-" in history[0]["content"], "预算截断挤出窗口的消息也进摘要"
+    assert history[1]["content"].startswith("14-")
     assert history[-1]["content"].startswith("14-")
     assert history[-1]["role"] == "user"
+    assert sum(len(item["content"]) for item in history) <= 1800
     assert all(item["content"] != "current" for item in history)
     assert all(item["content"] != "future" for item in history)
+
+
+def test_conversation_history_summary_keeps_head_and_drops_with_small_budget():
+    with SessionLocal.begin() as db:
+        service = Service(owner="history-owner-2", title="history")
+        db.add(service)
+        db.flush()
+        for index in range(30):
+            db.add(
+                Message(
+                    session_id=service.id,
+                    role="buyer",
+                    content=f"msg-{index:02d}-" + ("y" * 300),
+                )
+            )
+        source = Message(session_id=service.id, role="buyer", content="current")
+        db.add(source)
+        db.flush()
+        history = conversation_history(db, service, source.id, limit=12, max_chars=6000)
+
+    # 摘要只覆盖窗口外最近的 tail_limit 条，且会话头部（00 消息）优先保留。
+    assert history[0]["source_role"] == "summary"
+    assert "msg-00" in history[0]["content"]
+    assert "msg-05" in history[0]["content"]  # 窗口外第 6 条仍在 tail_limit 覆盖内
+    assert "msg-17" not in history[0]["content"]  # 窗口内消息不进摘要
+    assert len(history[0]["content"]) <= 1200
+    # 摘要 + 原文窗口总预算受控。
+    assert sum(len(item["content"]) for item in history) <= 6000
 
 
 @contextmanager
