@@ -422,6 +422,23 @@ test('new service navigates before uploading and starting first-turn image analy
   expect(startPayload.attachment_refs).toHaveLength(1)
 })
 
+test('image-only service keeps the selected file readable after navigation', async ({ page }) => {
+  await page.goto('/support/start')
+  await page.locator('.issue-upload input[type=file]').setInputFiles({
+    name: 'image-only.webp',
+    mimeType: 'image/webp',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC',
+      'base64',
+    ),
+  })
+  await page.getByRole('button', { name: '开始处理', exact: true }).click()
+  await expect(page).toHaveURL(/\/support\/services\/[\w-]+$/)
+  await expect(page.locator('.message.buyer')).toContainText('我上传了图片，请帮我分析设备的问题。')
+  await expect(page.locator('.message.buyer .message-attachments')).toContainText('image-only.webp')
+  await expect(page.getByText('材料已上传，分析已启动')).toBeVisible()
+})
+
 test('text-only service starts analysis immediately without waiting for materials', async ({ page }) => {
   let createPayload: { defer_analysis?: boolean } = {}
   page.on('request', request => {

@@ -207,6 +207,10 @@ async function chooseFiles(event: Event) {
   let prepared: File[]
   try {
     prepared = await Promise.all(selected.map(prepareImage))
+  } catch {
+    portal.notify('图片读取失败，请重新选择后再试')
+    input.value = ''
+    return
   } finally {
     preparingFiles.value = false
   }

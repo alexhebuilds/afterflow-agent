@@ -505,9 +505,15 @@ async function send() {
   }
 }
 async function uploadFiles(files: File[]) {
-  const prepared = await Promise.all(files.slice(0, 4).map(prepareImage))
+  let prepared: File[]
+  try {
+    prepared = await Promise.all(files.slice(0, 4).map(prepareImage))
+  } catch {
+    error.value = '材料读取失败，请重新选择后再试'
+    return
+  }
   for (const file of prepared) {
-    uploadStatus.value = `正在上传 ${file.name}`
+    uploadStatus.value = `正在上传 ${file.name}（${Math.max(1, Math.ceil(file.size / 1024))} KB）`
     const known = new Set(service.value?.attachments.map(item => item.id) ?? [])
     const form = new FormData(); form.set('file', file)
     if (!await run('attachments', form)) {

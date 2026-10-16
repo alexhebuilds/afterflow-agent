@@ -12,6 +12,14 @@ function rename(file: File, blob: Blob) {
   return new File([blob], `${base}.${extension}`, { type: blob.type, lastModified: file.lastModified })
 }
 
+async function snapshot(file: File): Promise<File> {
+  // Some Chromium/Windows combinations can stall when a File selected by an
+  // input is streamed after that input's page has unmounted. Materialize the
+  // bytes before navigation so the service workspace owns an independent blob.
+  const bytes = await file.arrayBuffer()
+  return new File([bytes], file.name, { type: file.type, lastModified: file.lastModified })
+}
+
 function toBlob(canvas: HTMLCanvasElement, type: string, quality: number) {
   return new Promise<Blob | null>(resolve => canvas.toBlob(resolve, type, quality))
 }
@@ -28,29 +36,29 @@ async function encode(canvas: HTMLCanvasElement, quality: number) {
  * 无法解码（如 HEIC）或压缩后仍超限时原样返回，由后续校验给出提示。
  */
 export async function prepareImage(file: File): Promise<File> {
-  if (!file.type.startsWith('image/')) return file
+  if (!file.type.startsWith('image/')) return snapshot(file)
   let bitmap: ImageBitmap
   try {
     bitmap = await createImageBitmap(file)
   } catch {
-    return file
+    return snapshot(file)
   }
   try {
     if (Math.max(bitmap.width, bitmap.height) <= MAX_EDGE && file.size <= TARGET_UPLOAD_BYTES) {
-      return file
+      return snapshot(file)
     }
     const scale = Math.min(1, MAX_EDGE / Math.max(bitmap.width, bitmap.height))
     const canvas = document.createElement('canvas')
     canvas.width = Math.max(1, Math.round(bitmap.width * scale))
     canvas.height = Math.max(1, Math.round(bitmap.height * scale))
     const context = canvas.getContext('2d')
-    if (!context) return file
+    if (!context) return snapshot(file)
     context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
     for (const quality of QUALITY_STEPS) {
       const blob = await encode(canvas, quality)
       if (blob && blob.size <= TARGET_UPLOAD_BYTES) return rename(file, blob)
     }
-    return file
+    return snapshot(file)
   } finally {
     bitmap.close()
   }
