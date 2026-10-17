@@ -9,7 +9,7 @@ from types import SimpleNamespace
 from pydantic import BaseModel
 from sqlalchemy import func, select
 
-from app.agent.provider import candidate_text, structured
+from app.agent.provider import _validate_structured_content, candidate_text, structured
 from app.config import Settings, get_settings
 from app.db import CaseOperation, Evidence, GateDecision, SessionLocal, Task
 from app.model_registry import MODELS, model_for_role
@@ -17,6 +17,14 @@ from app.model_registry import MODELS, model_for_role
 
 class Answer(BaseModel):
     summary: str
+
+
+def test_structured_boundary_accepts_json_code_fence_but_keeps_schema_validation():
+    parsed = _validate_structured_content(
+        Answer,
+        '```json\n{"summary":"purchase proof"}\n```',
+    )
+    assert parsed.summary == "purchase proof"
 
 
 def test_registry_has_nine_gateway_models_and_legacy_role_fallback():

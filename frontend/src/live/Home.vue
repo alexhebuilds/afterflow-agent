@@ -277,9 +277,6 @@ async function chooseFiles(event: Event) {
     input.value = ''
     return
   }
-  if (prepared.some((file, index) => file !== selected[index])) {
-    portal.notify('图片已自动优化后加入待上传列表')
-  }
   pendingPreviewUrls.value.forEach(url => URL.revokeObjectURL(url))
   pendingFiles.value = prepared
   pendingPreviewUrls.value = prepared.map(file => URL.createObjectURL(file))

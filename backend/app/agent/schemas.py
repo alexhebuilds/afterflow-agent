@@ -122,7 +122,7 @@ class ProductCategoryClassification(Strict):
 
 
 class MaterialAnalysis(Strict):
-    """Per-image routing result produced by the first and only vision pass."""
+    """Per-image routing result from primary understanding or compact OCR fallback."""
 
     attachment_index: int = Field(ge=0, le=7)
     material_type: Literal[
@@ -142,6 +142,15 @@ class MaterialAnalysis(Strict):
     )
     product_names: list[str] = Field(default_factory=list, max_length=8)
     visible_text: str | None = Field(default=None, max_length=2000)
+    order_ref: str | None = Field(default=None, max_length=64)
+    country: str | None = Field(default=None, max_length=20)
+    seller: str | None = Field(default=None, max_length=200)
+    purchase_date: str | None = Field(
+        default=None,
+        max_length=10,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
+    sn: str | None = Field(default=None, max_length=100)
 
 
 class ProductCandidate(Strict):
@@ -283,6 +292,26 @@ class VisualEvidence(VisualObservation):
     attachment_ref: str = Field(min_length=1, max_length=80)
     frame_index: int | None = Field(default=None, ge=0, le=7)
     media_timestamp_ms: int | None = Field(default=None, ge=0, le=60000)
+
+
+class MaterialIntake(Strict):
+    """Compact visual intake used when the full turn-understanding contract fails.
+
+    Values extracted here are candidates scoped to the current service. They do not
+    establish order ownership, seller authorization, warranty, or action eligibility.
+    """
+
+    material_analyses: list[MaterialAnalysis] = Field(min_length=1, max_length=8)
+    order_ref: str | None = Field(default=None, max_length=64)
+    country: str | None = Field(default=None, max_length=20)
+    seller: str | None = Field(default=None, max_length=200)
+    purchase_date: str | None = Field(
+        default=None,
+        max_length=10,
+        pattern=r"^\d{4}-\d{2}-\d{2}$",
+    )
+    sn: str | None = Field(default=None, max_length=100)
+    field_confidences_bps: dict[str, ConfidenceBps] = Field(default_factory=dict)
 
 
 class Understanding(Strict):

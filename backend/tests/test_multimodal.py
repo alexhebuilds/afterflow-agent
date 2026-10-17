@@ -17,8 +17,8 @@ from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError
 from app.agent.schemas import (
     MaterialAnalysis,
+    MaterialIntake,
     ProductCategoryCandidate,
-    Understanding,
     VisualEvidence,
     VisualProductCandidate,
     VisualRegion,
@@ -341,8 +341,8 @@ def test_image_only_uses_one_vision_pass_then_scoped_local_retrieval(client, mon
 
     async def staged_model(schema, _instruction, data, _runtime, images=(), **kwargs):
         model_calls.append((schema, data, list(images), kwargs))
-        return Understanding(
-            intents=[{"intent": "unknown"}],
+        assert schema is MaterialIntake
+        return MaterialIntake(
             material_analyses=[
                 MaterialAnalysis(
                     attachment_index=0,
@@ -356,28 +356,6 @@ def test_image_only_uses_one_vision_pass_then_scoped_local_retrieval(client, mon
                         )
                     ],
                 )
-            ],
-            visual_product_candidates=[
-                VisualProductCandidate(
-                    product_number="T2080",
-                    product_id="untrusted-model-value",
-                    product_name="untrusted model value",
-                    category="RoboVac",
-                    confidence_bps=9200,
-                    evidence_refs=["visual-attachment"],
-                    retrieval_version="untrusted-model-value",
-                    visual_cues=["station and circular body"],
-                ),
-                VisualProductCandidate(
-                    product_number="T8400",
-                    product_id="out-of-scope-camera",
-                    product_name="out-of-scope camera",
-                    category="Wired Cam",
-                    confidence_bps=9900,
-                    evidence_refs=["visual-attachment"],
-                    retrieval_version="untrusted-model-value",
-                    visual_cues=["unsupported guess"],
-                ),
             ],
         )
 
@@ -403,10 +381,9 @@ def test_image_only_uses_one_vision_pass_then_scoped_local_retrieval(client, mon
     assert started.status_code == 200, started.text
     assert asyncio.run(run_one())
 
-    assert [call[0] for call in model_calls] == [Understanding]
-    assert model_calls[0][3]["profile"] == "understanding"
-    assert model_calls[0][1]["product_scope"]["status"] == "needs_category"
-    assert model_calls[0][1]["product_scope"]["catalog"] == []
+    assert [call[0] for call in model_calls] == [MaterialIntake]
+    assert model_calls[0][3]["profile"] == "material"
+    assert "RoboVac" in model_calls[0][1]["allowed_categories"]
     assert retrieval_calls[0]["limit"] == 8
     assert retrieval_calls[0]["categories"] == ("RoboVac",)
     assert "T2080" in retrieval_calls[0]["product_numbers"]
@@ -424,10 +401,107 @@ def test_image_only_uses_one_vision_pass_then_scoped_local_retrieval(client, mon
         first_candidate = candidate_fact.value["value"]["candidates"][0]
         assert first_candidate["product_number"] == "T2080"
         assert first_candidate["product_id"] == "a085g00000GjKGLAA3"
-        assert first_candidate["retrieval_version"] == "scoped-vision-model.v1"
+        assert first_candidate["retrieval_version"] == "catalog-test.v1"
 
 
-def test_first_image_purchase_proof_skips_dino_and_prefills_product_candidate(
+def test_confirming_product_photo_candidate_asks_for_symptom_not_fault_closeup(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_understand_model", "vision-test-model")
+    monkeypatch.setattr(settings, "llm_vision", True)
+
+    async def product_photo_model(schema, _instruction, _data, _runtime, images=(), **_kwargs):
+        assert schema is MaterialIntake
+        assert images
+        return MaterialIntake(
+            material_analyses=[
+                MaterialAnalysis(
+                    attachment_index=0,
+                    material_type="product_photo",
+                    confidence_bps=9600,
+                    category_candidates=[
+                        ProductCategoryCandidate(
+                            category="RoboVac",
+                            confidence_bps=9400,
+                            visual_cues=["robot vacuum"],
+                        )
+                    ],
+                )
+            ],
+        )
+
+    monkeypatch.setattr("app.agent.graph.structured", product_photo_model)
+    monkeypatch.setattr(
+        "app.agent.graph.retrieve_visual_product_candidates",
+        lambda *_args, **_kwargs: [
+            VisualProductCandidate(
+                product_number="T2080",
+                product_id="a085g00000GjKGLAA3",
+                product_name="eufy S1 Pro",
+                category="RoboVac",
+                confidence_bps=7200,
+                evidence_refs=["visual-attachment"],
+                retrieval_version="catalog-test.v1",
+                visual_cues=["catalog_image_similarity"],
+            )
+        ],
+    )
+    created = post(
+        client,
+        "/api/services",
+        {"content": "我上传了图片，请帮我分析设备的问题。", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "device.png", png_bytes("red"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+    assert asyncio.run(run_one())
+    first = client.get(f"/api/services/{created['service_ref']}").json()
+    assert first["action_card"]["field"] == "product"
+
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    selected = post(
+        client,
+        f"/api/services/{created['service_ref']}/materials",
+        {
+            "expected_version": first["version"],
+            "field": "product",
+            "value": "T2080",
+        },
+    )
+    assert selected.status_code == 200, selected.text
+    assert asyncio.run(run_one())
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    reply = actual["messages"][-1]["content"]
+    assert "请描述设备现象" in reply
+    assert "无法形成可核验的区域证据" not in reply
+    assert "补拍故障部位" not in reply
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
+        clarification = db.scalar(
+            select(Evidence).where(
+                Evidence.session_id == stored.id,
+                Evidence.field == "visual_clarification",
+            )
+        )
+        assert clarification.value["value"]["blocking"] is False
+
+
+def test_first_image_purchase_proof_skips_dino_and_resolves_unique_product(
     client,
     monkeypatch,
 ):
@@ -444,9 +518,8 @@ def test_first_image_purchase_proof_skips_dino_and_prefills_product_candidate(
 
     async def invoice_model(schema, _instruction, data, _runtime, images=(), **kwargs):
         model_calls.append((schema, data, list(images), kwargs))
-        return Understanding(
-            intents=[{"intent": "unknown"}],
-            dialogue_act="issue",
+        assert schema is MaterialIntake
+        return MaterialIntake(
             order_ref="Anker012",
             seller="Anker Technology (UK) Ltd.",
             purchase_date="2024-10-09",
@@ -486,12 +559,12 @@ def test_first_image_purchase_proof_skips_dino_and_prefills_product_candidate(
     assert started.status_code == 200, started.text
     assert asyncio.run(run_one())
 
-    assert [call[0] for call in model_calls] == [Understanding]
-    assert model_calls[0][3]["profile"] == "understanding"
+    assert [call[0] for call in model_calls] == [MaterialIntake]
+    assert model_calls[0][3]["profile"] == "material"
     actual = client.get(f"/api/services/{created['service_ref']}").json()
-    assert actual["action_card"]["field"] == "product"
-    assert [item["value"] for item in actual["action_card"]["options"]] == ["T2351"]
-    assert "已识别为购买凭证" in actual["messages"][-1]["content"]
+    assert actual["action_card"] is None
+    assert actual["product"] == "eufy Clean X10 Pro Omni · T2351"
+    assert "请选择本次需要处理的产品" not in actual["messages"][-1]["content"]
 
     with SessionLocal() as db:
         service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
@@ -504,8 +577,232 @@ def test_first_image_purchase_proof_skips_dino_and_prefills_product_candidate(
         assert evidence["purchase_proof"].value["value"] == attachment_id
         assert evidence["order_ref"].status == "inferred"
         assert evidence["order_ref"].value["value"] == "Anker012"
+        assert evidence["product"].status == "confirmed"
+        assert evidence["product"].value["value"] == "T2351"
+        assert evidence["product"].sources[-1]["id"] == attachment_id
+        assert evidence["product"].sources[-1]["kind"] == "deterministic_match"
         assert service.agent_state["pending_product_category"] is None
         assert service.agent_state["material_context"]["purchase_proof_refs"] == [attachment_id]
+
+
+def test_purchase_proof_added_after_fault_uses_compact_intake_and_keeps_issue_context(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    seed_reviewed_competition_sops()
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "")
+    created = post(
+        client,
+        "/api/services",
+        {"content": "T2080 充不上电，指示灯闪烁"},
+    ).json()
+    assert asyncio.run(run_one())
+    service = client.get(f"/api/services/{created['service_ref']}").json()
+
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_understand_model", "vision-test-model")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    model_calls = []
+
+    def unexpected_retrieval(*_args, **_kwargs):
+        raise AssertionError("a later purchase proof must not enter the visual product index")
+
+    async def invoice_model(schema, _instruction, _data, _runtime, images=(), **kwargs):
+        model_calls.append((schema, list(images), kwargs))
+        assert schema is MaterialIntake
+        return MaterialIntake(
+            order_ref="Anker016",
+            purchase_date="2026-04-01",
+            material_analyses=[
+                MaterialAnalysis(
+                    attachment_index=0,
+                    material_type="purchase_proof",
+                    confidence_bps=9800,
+                    product_names=["eufy S1 Pro"],
+                    visible_text=(
+                        "Order Summary\nOrder placed April 1, 2026\n"
+                        "Order # Anker016\neufy S1 Pro"
+                    ),
+                )
+            ],
+        )
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", unexpected_retrieval)
+    monkeypatch.setattr("app.agent.graph.structured", invoice_model)
+    uploaded = upload(client, service, "order-summary.png", png_bytes("white"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    response = post(
+        client,
+        f"/api/services/{created['service_ref']}/messages",
+        {
+            "content": "我再补充一张图片",
+            "expected_version": uploaded["version"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert response.status_code == 200, response.text
+    assert asyncio.run(run_one())
+
+    assert [call[0] for call in model_calls] == [MaterialIntake]
+    assert model_calls[0][2]["profile"] == "material"
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    buyer_messages = [item["content"] for item in actual["messages"] if item["role"] == "buyer"]
+    assert buyer_messages == ["T2080 充不上电，指示灯闪烁", "我再补充一张图片"]
+    assert any("充不上电" in task["detail"] for task in actual["tasks"])
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
+        evidence = {
+            item.field: item
+            for item in db.scalars(select(Evidence).where(Evidence.session_id == stored.id))
+        }
+        assert evidence["purchase_proof"].value["value"] == attachment_id
+        assert evidence["order_ref"].value["value"] == "Anker016"
+        assert stored.agent_state["service_context"]["understanding_source"] == (
+            "material_model_and_deterministic"
+        )
+
+
+@pytest.mark.parametrize(
+    (
+        "order_ref",
+        "purchase_date",
+        "seller",
+        "product_name",
+        "visible_text",
+        "expected_resolved",
+    ),
+    [
+        (
+            "Anker016",
+            "2026-04-01",
+            None,
+            "eufy Security Heated Wearable Breast Pump S1 Pro",
+            "Order Summary\nOrder placed April 1, 2026 | Order # Anker016\n"
+            "eufy Security Heated Wearable Breast Pump S1 Pro\nGrand Total: $249.99",
+            True,
+        ),
+        (
+            "Anker013",
+            "2026-08-27",
+            "Anker EufyHome",
+            "eufy Security Heated Wearable Breast Pump",
+            "Order Summary\nOrder placed August 27, 2026\nOrder # Anker013\n"
+            "eufy Security Heated Wearable Breast Pump\n"
+            "Sold by: Anker EufyHome\nGrand Total: $349.98",
+            False,
+        ),
+    ],
+)
+def test_compact_material_fallback_routes_order_summary_without_dino(
+    client,
+    monkeypatch,
+    order_ref,
+    purchase_date,
+    seller,
+    product_name,
+    visible_text,
+    expected_resolved,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_understand_model", "vision-test-model")
+    monkeypatch.setattr(settings, "llm_vision", True)
+    model_calls = []
+
+    def unexpected_retrieval(*_args, **_kwargs):
+        raise AssertionError("order summary must not enter the visual product index")
+
+    async def staged_model(schema, _instruction, _data, _runtime, images=(), **kwargs):
+        model_calls.append((schema, list(images), kwargs))
+        assert schema is MaterialIntake
+        return MaterialIntake(
+            order_ref=order_ref,
+            purchase_date=purchase_date,
+            seller=seller,
+            field_confidences_bps={
+                "order_ref": 9800,
+                "purchase_date": 9600,
+                **({"seller": 9500} if seller else {}),
+            },
+            material_analyses=[
+                {
+                    "attachment_index": 0,
+                    "material_type": "order_or_logistics",
+                    "confidence_bps": 6500,
+                    "product_names": [product_name],
+                    "visible_text": visible_text,
+                }
+            ],
+        )
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", unexpected_retrieval)
+    monkeypatch.setattr("app.agent.graph.structured", staged_model)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "我要查保修，这是购买凭证。", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, f"{order_ref}.png", png_bytes("white"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+    assert asyncio.run(run_one())
+
+    assert [call[0] for call in model_calls] == [MaterialIntake]
+    assert all(call[1] for call in model_calls)
+    assert all(call[2]["profile"] == "material" for call in model_calls)
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    if expected_resolved:
+        assert actual["action_card"]["field"] == "order_ref"
+        assert actual["action_card"]["options"] == [
+            {"value": order_ref, "label": f"确认订单号 {order_ref}", "package": None}
+        ]
+        assert "已从购买凭证读取到订单号" in actual["messages"][-1]["content"]
+        assert actual["product"].endswith("T8D04")
+    else:
+        assert actual["action_card"]["field"] == "product"
+        assert [item["value"] for item in actual["action_card"]["options"]] == ["T8D04"]
+        assert actual["product"] == "待识别产品"
+
+    with SessionLocal() as db:
+        service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
+        assert service
+        evidence = {
+            item.field: item
+            for item in db.scalars(select(Evidence).where(Evidence.session_id == service.id))
+        }
+        assert evidence["purchase_proof"].value["value"] == attachment_id
+        assert evidence["order_ref"].value["value"] == order_ref
+        assert evidence["purchase_date"].value["value"] == purchase_date
+        if seller:
+            assert evidence["seller"].value["value"] == seller
+        if expected_resolved:
+            assert evidence["product"].status == "confirmed"
+            assert evidence["product"].value["value"] == "T8D04"
+        else:
+            assert "product" not in evidence
+        assert (
+            service.agent_state["service_context"]["understanding_source"]
+            == "material_model_and_deterministic"
+        )
+        assert service.agent_state["material_context"]["analyses"][0]["material_type"] == (
+            "purchase_proof"
+        )
 
 
 def test_invoice_ocr_overrides_wrong_product_label_and_recovers_fields(
@@ -530,11 +827,9 @@ def test_invoice_ocr_overrides_wrong_product_label_and_recovers_fields(
         images=(),
         **_kwargs,
     ):
-        assert schema is Understanding
+        assert schema is MaterialIntake
         assert images
-        return Understanding(
-            intents=[{"intent": "unknown"}],
-            dialogue_act="issue",
+        return MaterialIntake(
             material_analyses=[
                 MaterialAnalysis(
                     attachment_index=0,
@@ -580,9 +875,9 @@ def test_invoice_ocr_overrides_wrong_product_label_and_recovers_fields(
     assert asyncio.run(run_one())
 
     actual = client.get(f"/api/services/{created['service_ref']}").json()
-    assert actual["action_card"]["field"] == "product"
-    assert [item["value"] for item in actual["action_card"]["options"]] == ["T2351"]
-    assert "已识别为购买凭证" in actual["messages"][-1]["content"]
+    assert actual["action_card"] is None
+    assert actual["product"] == "eufy Clean X10 Pro Omni · T2351"
+    assert "请选择本次需要处理的产品" not in actual["messages"][-1]["content"]
 
     with SessionLocal() as db:
         service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
@@ -595,9 +890,90 @@ def test_invoice_ocr_overrides_wrong_product_label_and_recovers_fields(
         assert evidence["order_ref"].value["value"] == "Anker012"
         assert evidence["purchase_date"].value["value"] == "2024-10-09"
         assert evidence["seller"].value["value"] == "Anker Technology (UK) Ltd."
+        assert evidence["product"].status == "confirmed"
+        assert evidence["product"].value["value"] == "T2351"
         assert service.agent_state["pending_product_category"] is None
         analysis = service.agent_state["material_context"]["analyses"][0]
         assert analysis["material_type"] == "purchase_proof"
+
+
+def test_purchase_proof_with_two_high_confidence_products_keeps_confirmation_card(
+    client,
+    monkeypatch,
+):
+    identify(client)
+    settings = get_settings()
+    monkeypatch.setattr(settings, "llm_api_key", "configured-for-test")
+    monkeypatch.setattr(settings, "llm_model", "")
+    monkeypatch.setattr(settings, "llm_understand_model", "vision-test-model")
+    monkeypatch.setattr(settings, "llm_vision", True)
+
+    def unexpected_retrieval(*_args, **_kwargs):
+        raise AssertionError("purchase proof must not enter the visual product index")
+
+    async def multi_product_invoice_model(
+        schema,
+        _instruction,
+        _data,
+        _runtime,
+        images=(),
+        **_kwargs,
+    ):
+        assert schema is MaterialIntake
+        assert images
+        return MaterialIntake(
+            material_analyses=[
+                MaterialAnalysis(
+                    attachment_index=0,
+                    material_type="purchase_proof",
+                    confidence_bps=9800,
+                    product_names=["T2080", "T2351"],
+                    visible_text=(
+                        "Invoice\nInvoice No.: MULTI-01\nInvoice Date: 2024-10-09\n"
+                        "Issued By: Anker Technology (UK) Ltd.\n"
+                        "T2080 1 £999.00\nT2351 1 £699.00\nGrand Total £1698.00"
+                    ),
+                )
+            ],
+        )
+
+    monkeypatch.setattr("app.agent.graph.retrieve_visual_product_candidates", unexpected_retrieval)
+    monkeypatch.setattr("app.agent.graph.structured", multi_product_invoice_model)
+    created = post(
+        client,
+        "/api/services",
+        {"content": "我上传了图片，请帮我分析设备的问题。", "defer_analysis": True},
+    ).json()
+    uploaded = upload(client, created, "invoice.png", png_bytes("white"))
+    attachment_id = uploaded["attachments"][-1]["id"]
+    started = post(
+        client,
+        f"/api/services/{created['service_ref']}/start-analysis",
+        {
+            "expected_version": uploaded["version"],
+            "message_id": created["messages"][0]["id"],
+            "attachment_refs": [attachment_id],
+            "use_images": True,
+        },
+    )
+    assert started.status_code == 200, started.text
+    assert asyncio.run(run_one())
+
+    actual = client.get(f"/api/services/{created['service_ref']}").json()
+    assert actual["action_card"]["field"] == "product"
+    assert {item["value"] for item in actual["action_card"]["options"]} == {
+        "T2080",
+        "T2351",
+    }
+    with SessionLocal() as db:
+        service = db.scalar(select(Service).where(Service.service_ref == created["service_ref"]))
+        product = db.scalar(
+            select(Evidence).where(
+                Evidence.session_id == service.id,
+                Evidence.field == "product",
+            )
+        )
+        assert product is None
 
 
 def test_category_model_fallback_reuses_image_after_user_selects_category(

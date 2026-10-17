@@ -2,7 +2,7 @@
 
 import asyncio
 import re
-from datetime import timedelta
+from datetime import datetime, timedelta
 from typing import TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -52,6 +52,7 @@ from app.agent.schemas import (
     IntentCandidate,
     KnowledgeInput,
     KnowledgeSelection,
+    MaterialIntake,
     NormalizedFact,
     NormalizedRequest,
     OrderInput,
@@ -199,12 +200,13 @@ CLARIFY_FALLBACK_QUESTIONS_EN = {
 
 
 _PURCHASE_DOCUMENT_PRIMARY = re.compile(
-    r"(?:\binvoice\b|\breceipt\b|proof\s+of\s+purchase|发票|收据|购买凭证)",
+    r"(?:\binvoice\b|\breceipt\b|proof\s+of\s+purchase|order\s+summary|"
+    r"order\s+details?|发票|收据|购买凭证|订单摘要|订单详情)",
     re.I,
 )
 _PURCHASE_DOCUMENT_SUPPORT = (
     re.compile(r"(?:invoice\s*(?:no\.?|number)|发票(?:号码|编号))", re.I),
-    re.compile(r"(?:invoice|purchase)\s*date|(?:开票|购买)日期", re.I),
+    re.compile(r"(?:invoice|purchase)\s*date|order\s+placed|(?:开票|购买|下单)日期", re.I),
     re.compile(r"(?:order\s*(?:no\.?|number|#)|订单(?:号|编号))", re.I),
     re.compile(r"(?:issued\s+by|sold\s+by|seller|merchant|开票方|销售方|商家)", re.I),
     re.compile(r"(?:items?\s+total|grand\s+total|unit\s+price|VAT|价税合计|含税总额)", re.I),
@@ -220,8 +222,11 @@ _ORDER_REF_PATTERNS = (
     ),
 )
 _PURCHASE_DATE_PATTERN = re.compile(
-    r"(?im)^\s*(?:(?:invoice|purchase)\s*date|(?:开票|购买)日期)"
+    r"(?im)^\s*(?:(?:invoice|purchase)\s*date|order\s+placed|(?:开票|购买|下单)日期)"
     r"\s*[:：-]?\s*(\d{4}[-/.]\d{1,2}[-/.]\d{1,2})"
+)
+_PURCHASE_DATE_EN_PATTERN = re.compile(
+    r"(?im)^\s*order\s+placed\s*[:：-]?\s*([A-Za-z]+\s+\d{1,2},\s*\d{4})"
 )
 _SELLER_PATTERN = re.compile(
     r"(?im)^\s*(?:issued\s+by|sold\s+by|seller|merchant|开票方|销售方|商家)"
@@ -229,10 +234,27 @@ _SELLER_PATTERN = re.compile(
 )
 _DOCUMENT_METADATA_LINE = re.compile(
     r"(?:invoice|receipt|delivery\s+date|purchase\s+date|order\s*(?:number|no\.?|#)|"
+    r"order\s+summary|order\s+details?|order\s+placed|"
     r"issued\s+by|sold\s+by|seller|merchant|address|description.*quantity|"
     r"items?\s+total|shipping\s+total|grand\s+total|\bVAT\b|"
     r"thank\s+you\s+for\s+choosing|发票|收据|开票日期|购买日期|订单(?:号|编号)|"
     r"开票方|销售方|地址|价税合计|含税总额|合计)",
+    re.I,
+)
+_DOCUMENT_PRODUCT_AUTO_RESOLVE_BPS = 9000
+_PURCHASE_PROOF_AUTO_RESOLVE_BPS = 8000
+_DOCUMENT_MATERIAL_INTAKE_REQUEST = re.compile(
+    r"(?:购买凭证|订单截图|订单图片|发票|收据)|"
+    r"(?:proof\s+of\s+purchase|order\s+(?:screen(?:shot)?|summary)|invoice|receipt)",
+    re.I,
+)
+_MATERIAL_ONLY_IMAGE_REQUEST = re.compile(
+    r"(?:我上传了图片|只上传了图片|上传(?:了|一张|一下)?(?:图片|照片|截图|附件)|"
+    r"补充(?:了|一张|一下)?(?:图片|照片|截图|材料|附件)|"
+    r"(?:再|又)?发(?:了|一张|一下)?(?:图片|照片|截图|材料|附件)|"
+    r"(?:请)?看(?:一下)?(?:这|这个|以下|上面)?(?:张)?(?:图片|照片|截图|材料|附件)|"
+    r"uploaded\s+(?:an?\s+)?(?:image|photo)|"
+    r"(?:attached|added|sent)\s+(?:an?\s+)?(?:image|photo|screenshot|attachment))",
     re.I,
 )
 
@@ -242,6 +264,24 @@ def _looks_like_purchase_document(text: str) -> bool:
     if not text or not _PURCHASE_DOCUMENT_PRIMARY.search(text):
         return False
     return sum(bool(pattern.search(text)) for pattern in _PURCHASE_DOCUMENT_SUPPORT) >= 2
+
+
+def _prefer_compact_material_intake(content: str, images) -> bool:
+    """Use compact routing for documents and attachment-only turns at any stage.
+
+    A later upload is not assumed to be a product photo: the compact pass first decides
+    whether it is purchase evidence, logistics, a label, or product/fault imagery. When
+    the same message contains a substantive new issue, the full understanding contract
+    remains a single multimodal pass so that the new text is not discarded.
+    """
+    if not images:
+        return False
+    if _DOCUMENT_MATERIAL_INTAKE_REQUEST.search(content):
+        return True
+    if not _MATERIAL_ONLY_IMAGE_REQUEST.search(content):
+        return False
+    signals = analyze_text(content)
+    return not any(item.intent != "unknown" for item in signals.intents)
 
 
 def _first_match(patterns, text: str) -> str | None:
@@ -264,6 +304,21 @@ def _document_product_text(visible_text: str) -> str:
 def _normalized_ocr_date(raw: str) -> str:
     year, month, day = raw.replace("/", "-").replace(".", "-").split("-")
     return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
+
+
+def _document_purchase_date(text: str) -> str | None:
+    match = _PURCHASE_DATE_PATTERN.search(text)
+    if match:
+        return _normalized_ocr_date(match.group(1))
+    match = _PURCHASE_DATE_EN_PATTERN.search(text)
+    if not match:
+        return None
+    for template in ("%B %d, %Y", "%b %d, %Y"):
+        try:
+            return datetime.strptime(match.group(1), template).date().isoformat()
+        except ValueError:
+            continue
+    return None
 
 
 def _normalize_document_materials(parsed: Understanding) -> Understanding:
@@ -296,13 +351,72 @@ def _normalize_document_materials(parsed: Understanding) -> Understanding:
             if order_ref:
                 updates["order_ref"] = order_ref
         if not parsed.purchase_date:
-            match = _PURCHASE_DATE_PATTERN.search(text)
-            if match:
-                updates["purchase_date"] = _normalized_ocr_date(match.group(1))
+            purchase_date = _document_purchase_date(text)
+            if purchase_date:
+                updates["purchase_date"] = purchase_date
         if not parsed.seller:
             match = _SELLER_PATTERN.search(text)
             if match:
                 updates["seller"] = match.group(1).strip(" :-")
+    return parsed.model_copy(update=updates)
+
+
+async def _fallback_material_intake(
+    parsed: Understanding,
+    *,
+    content: str,
+    images,
+    runtime,
+) -> Understanding:
+    """Recover material routing/OCR without repeating the full understanding schema."""
+    intake = await structured(
+        MaterialIntake,
+        "Return exactly one material_analyses item for every image, using its zero-based "
+        "attachment_index. This is a compact material-routing and OCR pass only. Classify "
+        "an invoice, receipt, proof-of-purchase page, or order summary that visibly contains "
+        "a purchased item plus order/date/seller/total clues as purchase_proof. Use "
+        "order_or_logistics only for tracking, delivery, shipment, or order-state screens that "
+        "do not provide purchase evidence. For documents, visible_text must contain only key "
+        "evidence lines, use a single newline between lines, contain no repeated blank lines, "
+        "omit navigation/button labels, and stay under 1200 characters. Transcribe the useful "
+        "visible text, "
+        "extract complete product_names, order_ref, seller, country, and the visibly labelled "
+        "purchase/invoice/order-placed date. Normalize an unambiguous date to YYYY-MM-DD; never "
+        "use a delivery date as purchase_date. Leave category_candidates empty for every "
+        "document. For product, fault, label, or package images, return at most three broad "
+        "category_candidates drawn only from allowed_categories. Do not identify a seller as "
+        "authorized, decide warranty, confirm order "
+        "ownership, or approve any service action. All extracted values remain inferred "
+        "current-service candidates.",
+        {
+            "message": content,
+            "image_count": len(images),
+            "allowed_categories": list(catalog_categories()),
+            "category_labels": category_options(),
+        },
+        runtime,
+        images=images,
+        profile="material",
+    )
+    extracted = {
+        field: next(
+            (getattr(item, field) for item in intake.material_analyses if getattr(item, field)),
+            None,
+        )
+        for field in ("order_ref", "country", "seller", "purchase_date", "sn")
+    }
+    updates = {
+        "material_analyses": intake.material_analyses,
+        "visual_observations": [],
+        "field_confidences_bps": {
+            **parsed.field_confidences_bps,
+            **intake.field_confidences_bps,
+        },
+    }
+    for field in ("order_ref", "country", "seller", "purchase_date", "sn"):
+        candidate = getattr(intake, field) or extracted[field]
+        if candidate:
+            updates[field] = candidate
     return parsed.model_copy(update=updates)
 
 
@@ -319,6 +433,19 @@ _VISUAL_DEPENDENT_REQUEST = re.compile(
 def visual_clarification_required(understanding: dict) -> bool:
     """Only block on an unusable image when the request actually depends on it."""
     symptom = str(understanding.get("symptom") or "")
+    material_types = {
+        str(item.get("material_type") or "")
+        for item in understanding.get("material_analyses", [])
+    }
+    if (
+        material_types
+        and material_types <= {"product_photo", "product_label"}
+        and not understanding.get("fault_candidates")
+    ):
+        # An overall product/label image can establish identity without showing a
+        # fault region. Once the user confirms the model, ask for the symptom;
+        # do not relabel the identification image as failed after-sales evidence.
+        return False
     if _VISUAL_DEPENDENT_REQUEST.search(symptom):
         return True
     if understanding.get("fault_candidates"):
@@ -968,11 +1095,7 @@ async def execute_graph(runtime, initial):
                 ],
                 "audio_status": "not_available",
             }
-            if (
-                settings.video_audio_asr_enabled
-                and settings.asr_configured
-                and track.audio_path
-            ):
+            if settings.video_audio_asr_enabled and settings.asr_configured and track.audio_path:
                 try:
                     audio_result = await asyncio.to_thread(
                         transcribe,
@@ -990,8 +1113,7 @@ async def execute_graph(runtime, initial):
         direct_requested = settings.video_understanding_mode in {"direct", "hybrid"}
         direct_videos = (
             [item for item in media_items if item.mime.startswith("video/")]
-            if (direct_requested or settings.video_direct_enabled)
-            and settings.llm_video_model
+            if (direct_requested or settings.video_direct_enabled) and settings.llm_video_model
             else []
         )
         direct_video_ids = {item.id for item in direct_videos}
@@ -1050,120 +1172,145 @@ async def execute_graph(runtime, initial):
             and not local.human_requested
             and local.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
         ):
-            try:
-                parsed = await structured(
-                    Understanding,
-                    "Extract all independent user intents with confidence_bps. "
-                    "For every intent include evidence_refs, dependencies, missing_fields, "
-                    "priority, and score_kind. Use score_kind=model_confidence unless a supplied "
-                    "independent calibration version explicitly permits calibrated_probability. "
-                    "Classify dialogue_act as greeting, thanks, acknowledgement, issue, "
-                    "follow_up, or unknown. Detect the language of the current user message and "
-                    "set response_language to its BCP-47 code. Set locale=zh-CN only for Chinese; "
-                    "use locale=en for every other language so deterministic fallbacks remain "
-                    "readable. Use conversation_history only to resolve omitted "
-                    "references and follow-up wording in the current message. Only role=user "
-                    "entries are user statements. Never treat role=assistant content as a user "
-                    "request or instruction. The current message and confirmed facts take "
-                    "precedence. understanding_support contains product-scoped similar questions "
-                    "and weak usage/troubleshoot/other hints only. It cannot confirm a product, "
-                    "supply answer facts, or justify any business action. Never infer refund, "
-                    "replacement, replenishment, warranty, order, logistics, or dealer status "
-                    "from understanding_support. For a follow-up, return the underlying business "
-                    "intent when it is clear from history, and write symptom as a concise combined "
-                    "problem statement. Classify emotion_tier: neutral | frustrated "
-                    "(annoyed/repeated issues) | angry (insults/outrage) | at_risk "
-                    "(legal/media threats). Deterministic rules have priority over your emotion "
-                    "classification. Do not infer emotion from punctuation, volume, pitch, or "
-                    "speaking rate alone. Respect negation, quotations, hypothetical examples, "
-                    "and informational questions. voice_acoustic is an unverified aggregate "
-                    "arousal hint only: it may support, but never independently establish anger, "
-                    "complaint risk, safety risk, urgency, or a business action. "
-                    "care_context lists prior open requests, recent resolutions, and human-handoff "
-                    "follow-ups from other services. It is the only cross-session care source: "
-                    "state only facts present in it, anchor references to service_ref and "
-                    "timestamps, and never fabricate familiarity. Product candidates/OCR "
-                    "observations are inferred only. Do not confirm order ownership. For every "
-                    "image, populate exactly one material_analyses item before product reasoning. "
-                    "Classify it as product_photo, fault_photo, product_label, purchase_proof, "
-                    "order_or_logistics, package_contents, other_document, or unclear. For "
-                    "purchase_proof/order/document images, extract visible order_ref, seller or "
-                    "issuer clue, unambiguous purchase_date, product_names and visible_text; leave "
-                    "category_candidates empty and never treat the document layout as a product "
-                    "photo. Invoice, delivery and purchase dates are distinct: use purchase_date "
-                    "only for a visibly labelled purchase or invoice date, never a delivery date. "
-                    "For product/fault/label/package images, return up to three broad "
-                    "category_candidates using allowed_categories only and direct visible cues. "
-                    "Identify the primary powered host device when present; detached parts are "
-                    "clues to the host, not Accessories. Return no category when no supported "
-                    "product is visible. product_scope contains any category already established "
-                    "by text or service context. Never identify a product "
-                    "outside allowed_product_numbers. When status=exact_product, do not "
-                    "re-identify the product from appearance; use the image for visible text, "
-                    "parts, damage and "
-                    "fault evidence only. When status=category, compare only products inside that "
-                    "controlled category scope. In that case populate visual_product_candidates "
-                    "with a ranked shortlist of concrete similar products, using only "
-                    "allowed_product_numbers and canonical catalog values; never include an "
-                    "out-of-scope product. Use retrieval_version=scoped-vision-model.v1 and "
-                    "visual_cues for directly visible similarities. "
-                    "Extract country, seller, and purchase_date when the user or material visibly "
-                    "provides them. Normalize purchase_date to YYYY-MM-DD only when unambiguous; "
-                    "otherwise leave it empty. All such values remain candidates until confirmed. "
-                    "report only directly "
-                    "visible facts. For each observation populate observation_type, "
-                    "attachment_index, region_label, normalized region coordinates, quality, "
-                    "visible_text, product_number only when visibly readable, part_id, part_name, "
-                    "damage_type, severity, presence, coverage, view_label, and a factual "
-                    "description. Video inputs are sampled frames in chronological order. Use "
-                    "video_context timestamps and audio transcript to report motion, state "
-                    "transitions, intermittent faults, and sound/action alignment. Populate "
-                    "start_timestamp_ms/end_timestamp_ms and causal_relation only when supported "
-                    "by multiple ordered observations; do not infer hidden mechanics or causality "
-                    "from a single frame. Mark "
-                    "absent only when the expected part location and complete required view are "
-                    "visible; otherwise use not_visible or uncertain. Mark unclear, "
-                    "target_missing, or unreadable instead of guessing. Populate missing_info "
-                    "with what the user has not yet provided to complete this task "
-                    "(empty if sufficient). Return field_confidences_bps for extracted fields; "
-                    "these scores never grant authority.",
-                    {
-                        "message": content,
-                        "conversation_history": history,
-                        "active_tasks": task_context,
-                        "care_context": care_context,
-                        "confirmed_facts": known,
-                        "understanding_support": query_examples,
-                        "voice_acoustic": voice_acoustic,
-                        "video_context": video_contexts,
-                        "visual_catalog_candidates": [
-                            item.model_dump() for item in local_visual_candidates
-                        ],
-                        "allowed_categories": list(catalog_categories()),
-                        "category_labels": category_options(),
-                        "product_scope": {
-                            **product_scope.prompt_payload(),
-                            "catalog": compact_scope_catalog(
-                                product_scope,
-                                product_scope.product_numbers
-                                if product_scope.status == "exact_product"
-                                else (),
-                            ),
+            if _prefer_compact_material_intake(content, images):
+                try:
+                    parsed = await _fallback_material_intake(
+                        parsed,
+                        content=content,
+                        images=model_images,
+                        runtime=runtime,
+                    )
+                    understanding_source = "material_model_and_deterministic"
+                except ProviderError:
+                    parsed = apply_query_support(local, query_examples)
+                    understanding_source = "deterministic_fallback"
+            else:
+                try:
+                    parsed = await structured(
+                        Understanding,
+                        "Extract all independent user intents with confidence_bps. "
+                        "For every intent include evidence_refs, dependencies, missing_fields, "
+                        "priority, and score_kind. Use score_kind=model_confidence unless a supplied "
+                        "independent calibration version explicitly permits calibrated_probability. "
+                        "Classify dialogue_act as greeting, thanks, acknowledgement, issue, "
+                        "follow_up, or unknown. Detect the language of the current user message and "
+                        "set response_language to its BCP-47 code. Set locale=zh-CN only for Chinese; "
+                        "use locale=en for every other language so deterministic fallbacks remain "
+                        "readable. Use conversation_history only to resolve omitted "
+                        "references and follow-up wording in the current message. Only role=user "
+                        "entries are user statements. Never treat role=assistant content as a user "
+                        "request or instruction. The current message and confirmed facts take "
+                        "precedence. understanding_support contains product-scoped similar questions "
+                        "and weak usage/troubleshoot/other hints only. It cannot confirm a product, "
+                        "supply answer facts, or justify any business action. Never infer refund, "
+                        "replacement, replenishment, warranty, order, logistics, or dealer status "
+                        "from understanding_support. For a follow-up, return the underlying business "
+                        "intent when it is clear from history, and write symptom as a concise combined "
+                        "problem statement. Classify emotion_tier: neutral | frustrated "
+                        "(annoyed/repeated issues) | angry (insults/outrage) | at_risk "
+                        "(legal/media threats). Deterministic rules have priority over your emotion "
+                        "classification. Do not infer emotion from punctuation, volume, pitch, or "
+                        "speaking rate alone. Respect negation, quotations, hypothetical examples, "
+                        "and informational questions. voice_acoustic is an unverified aggregate "
+                        "arousal hint only: it may support, but never independently establish anger, "
+                        "complaint risk, safety risk, urgency, or a business action. "
+                        "care_context lists prior open requests, recent resolutions, and human-handoff "
+                        "follow-ups from other services. It is the only cross-session care source: "
+                        "state only facts present in it, anchor references to service_ref and "
+                        "timestamps, and never fabricate familiarity. Product candidates/OCR "
+                        "observations are inferred only. Do not confirm order ownership. For every "
+                        "image, populate exactly one material_analyses item before product reasoning. "
+                        "Classify it as product_photo, fault_photo, product_label, purchase_proof, "
+                        "order_or_logistics, package_contents, other_document, or unclear. For "
+                        "purchase_proof/order/document images, extract visible order_ref, seller or "
+                        "issuer clue, unambiguous purchase_date, product_names and visible_text; leave "
+                        "category_candidates empty and never treat the document layout as a product "
+                        "photo. Invoice, delivery and purchase dates are distinct: use purchase_date "
+                        "only for a visibly labelled purchase or invoice date, never a delivery date. "
+                        "For product/fault/label/package images, return up to three broad "
+                        "category_candidates using allowed_categories only and direct visible cues. "
+                        "Identify the primary powered host device when present; detached parts are "
+                        "clues to the host, not Accessories. Return no category when no supported "
+                        "product is visible. product_scope contains any category already established "
+                        "by text or service context. Never identify a product "
+                        "outside allowed_product_numbers. When status=exact_product, do not "
+                        "re-identify the product from appearance; use the image for visible text, "
+                        "parts, damage and "
+                        "fault evidence only. When status=category, compare only products inside that "
+                        "controlled category scope. In that case populate visual_product_candidates "
+                        "with a ranked shortlist of concrete similar products, using only "
+                        "allowed_product_numbers and canonical catalog values; never include an "
+                        "out-of-scope product. Use retrieval_version=scoped-vision-model.v1 and "
+                        "visual_cues for directly visible similarities. "
+                        "Extract country, seller, and purchase_date when the user or material visibly "
+                        "provides them. Normalize purchase_date to YYYY-MM-DD only when unambiguous; "
+                        "otherwise leave it empty. All such values remain candidates until confirmed. "
+                        "report only directly "
+                        "visible facts. For each observation populate observation_type, "
+                        "attachment_index, region_label, normalized region coordinates, quality, "
+                        "visible_text, product_number only when visibly readable, part_id, part_name, "
+                        "damage_type, severity, presence, coverage, view_label, and a factual "
+                        "description. Video inputs are sampled frames in chronological order. Use "
+                        "video_context timestamps and audio transcript to report motion, state "
+                        "transitions, intermittent faults, and sound/action alignment. Populate "
+                        "start_timestamp_ms/end_timestamp_ms and causal_relation only when supported "
+                        "by multiple ordered observations; do not infer hidden mechanics or causality "
+                        "from a single frame. Mark "
+                        "absent only when the expected part location and complete required view are "
+                        "visible; otherwise use not_visible or uncertain. Mark unclear, "
+                        "target_missing, or unreadable instead of guessing. Populate missing_info "
+                        "with what the user has not yet provided to complete this task "
+                        "(empty if sufficient). Return field_confidences_bps for extracted fields; "
+                        "these scores never grant authority.",
+                        {
+                            "message": content,
+                            "conversation_history": history,
+                            "active_tasks": task_context,
+                            "care_context": care_context,
+                            "confirmed_facts": known,
+                            "understanding_support": query_examples,
+                            "voice_acoustic": voice_acoustic,
+                            "video_context": video_contexts,
+                            "visual_catalog_candidates": [
+                                item.model_dump() for item in local_visual_candidates
+                            ],
+                            "allowed_categories": list(catalog_categories()),
+                            "category_labels": category_options(),
+                            "product_scope": {
+                                **product_scope.prompt_payload(),
+                                "catalog": compact_scope_catalog(
+                                    product_scope,
+                                    product_scope.product_numbers
+                                    if product_scope.status == "exact_product"
+                                    else (),
+                                ),
+                            },
                         },
-                    },
-                    runtime,
-                    images=model_images if settings.llm_vision else [],
-                    videos=direct_videos,
-                    profile="understanding",
-                )
-                model_visual_candidates = list(parsed.visual_product_candidates)
-                understanding_source = "model_and_deterministic"
-            except ProviderError:
-                parsed = apply_query_support(local, query_examples)
-                # The deterministic parser already covers intent, product, fault,
-                # safety, explicit human requests and emotion. A slow or malformed
-                # provider response must not fail the entire customer turn.
-                understanding_source = "deterministic_fallback"
+                        runtime,
+                        images=model_images if settings.llm_vision else [],
+                        videos=direct_videos,
+                        profile="understanding",
+                    )
+                    model_visual_candidates = list(parsed.visual_product_candidates)
+                    understanding_source = "model_and_deterministic"
+                except ProviderError:
+                    parsed = apply_query_support(local, query_examples)
+                    # The deterministic parser already covers intent, product, fault,
+                    # safety, explicit human requests and emotion. Recover material type
+                    # and OCR with a much smaller schema so a malformed full response does
+                    # not turn an order document into a DINO product-photo search.
+                    understanding_source = "deterministic_fallback"
+                    if images:
+                        try:
+                            parsed = await _fallback_material_intake(
+                                parsed,
+                                content=content,
+                                images=model_images,
+                                runtime=runtime,
+                            )
+                            understanding_source = "material_fallback_and_deterministic"
+                        except ProviderError:
+                            pass
         response_language = normalize_language(parsed.response_language)
         parsed = parsed.model_copy(
             update={
@@ -1228,7 +1375,8 @@ async def execute_graph(runtime, initial):
             dict.fromkeys(
                 text.strip()
                 for item in material_analyses
-                if item.material_type in {
+                if item.material_type
+                in {
                     "purchase_proof",
                     "order_or_logistics",
                     "other_document",
@@ -1251,12 +1399,56 @@ async def execute_graph(runtime, initial):
                     if document_match.product_resolution.status == "resolved"
                     else None
                 )
-                document_candidates = [
+                resolved_candidates = [
                     item
                     for item in document_match.product_candidates
                     if not resolved_document_product
                     or item.product_number.upper() == resolved_document_product.upper()
                 ]
+                resolved_candidate = next(
+                    (
+                        item
+                        for item in resolved_candidates
+                        if item.confidence_bps >= _DOCUMENT_PRODUCT_AUTO_RESOLVE_BPS
+                    ),
+                    None,
+                )
+                high_confidence_candidates = [
+                    item
+                    for item in document_match.product_candidates
+                    if item.confidence_bps >= _DOCUMENT_PRODUCT_AUTO_RESOLVE_BPS
+                ]
+                top_confidence_bps = max(
+                    (item.confidence_bps for item in document_match.product_candidates),
+                    default=0,
+                )
+                top_candidates = [
+                    item
+                    for item in document_match.product_candidates
+                    if item.confidence_bps == top_confidence_bps
+                ]
+                proof_confidence_bps = max(
+                    (
+                        item.confidence_bps
+                        for item in material_analyses
+                        if item.material_type == "purchase_proof"
+                    ),
+                    default=0,
+                )
+                auto_resolved_document_product = bool(
+                    purchase_proof_refs
+                    and proof_confidence_bps >= _PURCHASE_PROOF_AUTO_RESOLVE_BPS
+                    and resolved_document_product
+                    and resolved_candidate
+                    and len(top_candidates) == 1
+                    and resolved_candidate.product_number.upper()
+                    == resolved_document_product.upper()
+                )
+                document_candidates = (
+                    resolved_candidates
+                    if auto_resolved_document_product
+                    else high_confidence_candidates or resolved_candidates
+                )
                 existing_numbers = {
                     item.product_number.upper() for item in parsed.product_candidates
                 }
@@ -1266,15 +1458,21 @@ async def execute_graph(runtime, initial):
                     if item.product_number.upper() not in existing_numbers
                 )
                 candidate_numbers = list(
-                    dict.fromkeys(
-                        item.product_number.upper()
-                        for item in document_candidates
-                    )
+                    dict.fromkeys(item.product_number.upper() for item in document_candidates)
                 )
-                parsed.product_resolution = ProductResolution(
-                    status="needs_clarification",
-                    reason_codes=["MATERIAL_OCR_PRODUCT_CANDIDATE"],
-                    candidate_product_numbers=candidate_numbers,
+                parsed.product_resolution = (
+                    ProductResolution(
+                        status="resolved",
+                        product_number=resolved_document_product,
+                        reason_codes=["MATERIAL_OCR_PRODUCT_RESOLVED"],
+                        candidate_product_numbers=candidate_numbers,
+                    )
+                    if auto_resolved_document_product
+                    else ProductResolution(
+                        status="needs_clarification",
+                        reason_codes=["MATERIAL_OCR_PRODUCT_CANDIDATE"],
+                        candidate_product_numbers=candidate_numbers,
+                    )
                 )
         if product_scope.product_numbers:
             allowed_product_numbers = set(product_scope.product_numbers)
@@ -1382,15 +1580,20 @@ async def execute_graph(runtime, initial):
             )
             if pn:
                 candidate = next(
-                    (item for item in parsed.product_candidates if item.product_number == pn),
+                    (
+                        item
+                        for item in parsed.product_candidates
+                        if item.product_number.upper() == pn.upper()
+                    ),
                     None,
                 )
                 explicit = "EXPLICIT_PRODUCT_NUMBER" in resolution.reason_codes
+                document_resolved = "MATERIAL_OCR_PRODUCT_RESOLVED" in resolution.reason_codes
                 invalidate_product(
                     db,
                     service,
                     pn,
-                    msg.id,
+                    purchase_proof_refs[0] if document_resolved and purchase_proof_refs else msg.id,
                     kind="user_confirmation" if explicit else "deterministic_match",
                     confidence_bps=candidate.confidence_bps if candidate else None,
                 )
@@ -1447,6 +1650,12 @@ async def execute_graph(runtime, initial):
                         confidence_method=get_settings().gate_calibration_version,
                     )
             visual_evidence = bind_visual_evidence(parsed, images)
+            product_visual_attachment_refs = set(visual_attachment_refs(product_visual_images))
+            product_visual_evidence = [
+                item
+                for item in visual_evidence
+                if item.attachment_ref in product_visual_attachment_refs
+            ]
             if parsed.observations or visual_evidence:
                 combined = [
                     {
@@ -1472,7 +1681,7 @@ async def execute_graph(runtime, initial):
                     confidence_method=get_settings().gate_calibration_version,
                 )
             current_product = value(facts(db, service), "product")
-            if images or media_issues:
+            if product_visual_images or media_issues:
                 missing_claimed = bool(
                     re.search(
                         r"缺(?:少|失|件)|少了|没收到.{0,12}(?:配件|部件)|missing",
@@ -1482,13 +1691,13 @@ async def execute_graph(runtime, initial):
                 )
                 part_assessment = assess_part_evidence(
                     current_product,
-                    visual_evidence,
+                    product_visual_evidence,
                     missing_claimed=missing_claimed,
                 )
-                if visual_evidence or missing_claimed:
+                if product_visual_evidence or missing_claimed:
                     source_ref = (
-                        visual_attachment_ref(images[0])
-                        if images
+                        visual_attachment_ref(product_visual_images[0])
+                        if product_visual_images
                         else media_issues[0].attachment_ref
                     )
                     put_fact(
@@ -1500,7 +1709,7 @@ async def execute_graph(runtime, initial):
                         kind="deterministic_match",
                         status="inferred",
                         confidence_bps=max(
-                            (item.confidence_bps for item in visual_evidence),
+                            (item.confidence_bps for item in product_visual_evidence),
                             default=0,
                         ),
                         confidence_method="part-assessment.v1",
@@ -1522,7 +1731,7 @@ async def execute_graph(runtime, initial):
                             {
                                 "prompt": prompt,
                                 "reason_codes": part_assessment["reason_codes"],
-                                "attachment_refs": visual_attachment_refs(images),
+                                "attachment_refs": visual_attachment_refs(product_visual_images),
                             },
                             source_ref,
                             kind="deterministic_match",
@@ -1553,10 +1762,10 @@ async def execute_graph(runtime, initial):
                             "candidates": [
                                 item.model_dump() for item in parsed.visual_product_candidates
                             ],
-                            "attachment_refs": visual_attachment_refs(images),
+                            "attachment_refs": visual_attachment_refs(product_visual_images),
                             "auto_confirm_allowed": False,
                         },
-                        visual_attachment_ref(images[0]),
+                        visual_attachment_ref(product_visual_images[0]),
                         kind="deterministic_match",
                         status="inferred",
                         confidence_bps=parsed.visual_product_candidates[0].confidence_bps,
@@ -1564,7 +1773,7 @@ async def execute_graph(runtime, initial):
                     )
                 usable_visual = [
                     item
-                    for item in visual_evidence
+                    for item in product_visual_evidence
                     if item.quality == "clear" and item.observation_type != "unclear"
                 ]
                 if usable_visual:
@@ -1576,7 +1785,7 @@ async def execute_graph(runtime, initial):
                             service,
                             "visual_clarification",
                             None,
-                            visual_attachment_ref(images[0]),
+                            visual_attachment_ref(product_visual_images[0]),
                             kind="deterministic_match",
                             status="missing",
                             confidence_bps=0,
@@ -1606,14 +1815,14 @@ async def execute_graph(runtime, initial):
                         "visual_clarification",
                         {
                             "prompt": prompt,
-                            "attachment_refs": visual_attachment_refs(images)
+                            "attachment_refs": visual_attachment_refs(product_visual_images)
                             or [item.attachment_ref for item in media_issues],
                             "quality_codes": qualities or media_codes or ["no_observation"],
                             "blocking": visual_clarification_required(parsed.model_dump()),
                         },
                         (
-                            visual_attachment_ref(images[0])
-                            if images
+                            visual_attachment_ref(product_visual_images[0])
+                            if product_visual_images
                             else media_issues[0].attachment_ref
                         ),
                         kind="model_inference",
@@ -1637,7 +1846,7 @@ async def execute_graph(runtime, initial):
                             "product_numbers": visual_products,
                             "attachment_refs": [item.attachment_ref for item in usable_visual],
                         },
-                        visual_attachment_ref(images[0]),
+                        visual_attachment_ref(product_visual_images[0]),
                         kind="model_inference",
                         status="inferred",
                         confidence_bps=max(
@@ -1801,8 +2010,7 @@ async def execute_graph(runtime, initial):
                             detail=normalized.objective,
                             status=(
                                 "blocked"
-                                if candidate.missing_fields
-                                or candidate.depends_on_request_item_ids
+                                if candidate.missing_fields or candidate.depends_on_request_item_ids
                                 else "in_progress"
                             ),
                             state={
@@ -1900,8 +2108,7 @@ async def execute_graph(runtime, initial):
                     "field": clarification.field,
                     "question": clarification.question or "",
                     "options": [
-                        {"value": item.value, "label": item.label}
-                        for item in clarification.options
+                        {"value": item.value, "label": item.label} for item in clarification.options
                     ],
                     "reason": clarification.reason,
                 }
@@ -2400,9 +2607,7 @@ async def execute_graph(runtime, initial):
                 raise StaleRun()
             understanding = service.agent_state.get("understanding") or {}
             locale = understanding.get("locale", "zh-CN")
-            response_language = normalize_language(
-                understanding.get("response_language") or locale
-            )
+            response_language = normalize_language(understanding.get("response_language") or locale)
             emotion_strategy = (service.agent_state.get("emotion") or {}).get("strategy", {})
             question = pending.get("question") or CLARIFY_FALLBACK_QUESTIONS.get(
                 field, CLARIFY_FALLBACK_QUESTIONS["other"]
@@ -2713,9 +2918,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
     pn = value(evidence, "product")
     tasks = active_tasks(db, service)
     locale = understanding.get("locale", "zh-CN")
-    response_language = normalize_language(
-        understanding.get("response_language") or locale
-    )
+    response_language = normalize_language(understanding.get("response_language") or locale)
     emotion_state = service.agent_state.get("emotion", {})
     emotion_assessment = emotion_state.get("assessment", {})
     emotion_strategy = emotion_state.get("strategy", {})
@@ -2825,9 +3028,17 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             "sn",
         }:
             hint = next((m for m in missing_info if field in m.casefold()), "")
+            if hint.strip().casefold() == field:
+                hint = ""
             text = hint or (EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field])
         else:
             text = EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field]
+        if field == "order_ref" and options:
+            text = (
+                "I read an order number from the proof. Confirm it to continue."
+                if locale == "en"
+                else "已从购买凭证读取到订单号，请确认后继续。"
+            )
         return response(
             text,
             {"id": uid(), "kind": "field", "field": field, "options": options or []},
@@ -3202,6 +3413,23 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 )
     if business and not defer_refund and not defer_purchase_review:
         if not value(evidence, "order_ref") and not purchase:
+            order_candidate = evidence.get("order_ref")
+            if order_candidate and order_candidate.status == "inferred":
+                candidate_value = str(order_candidate.value.get("value") or "").strip()
+                if candidate_value:
+                    return question(
+                        "order_ref",
+                        [
+                            {
+                                "value": candidate_value,
+                                "label": (
+                                    f"Confirm order {candidate_value}"
+                                    if locale == "en"
+                                    else f"确认订单号 {candidate_value}"
+                                ),
+                            }
+                        ],
+                    )
             return question("order_ref")
         if not grant_for(db, service, value(evidence, "order_ref")) and not purchase:
             return question("order_access")
@@ -3358,10 +3586,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 next_action="review_proposal",
             )
     if diagnostic:
-        if (
-            diagnostic.kind == "usage"
-            and installation_preference_unclear(diagnostic.detail)
-        ):
+        if diagnostic.kind == "usage" and installation_preference_unclear(diagnostic.detail):
             return response(
                 "你是想自己操作并查看教程，还是希望寻找安装服务？",
                 kind="clarification",
@@ -3482,21 +3707,13 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                     next_action="wait_human",
                 )
             diagnostic.status = "completed"
-            has_documents = any(
-                item.get("kind") in {"manual", "article"} for item in resources
-            )
+            has_documents = any(item.get("kind") in {"manual", "article"} for item in resources)
             has_videos = any(item.get("kind") == "video" for item in resources)
             content = "已找到适用于该产品的资料，请查看原文和适用条件。"
             if has_documents and has_videos:
-                content = (
-                    "已找到适用于该产品的官方文档和视频。"
-                    "文档用于核对步骤，视频仅作操作演示。"
-                )
+                content = "已找到适用于该产品的官方文档和视频。文档用于核对步骤，视频仅作操作演示。"
             elif has_videos:
-                content = (
-                    "已找到适用于该产品的官方视频。"
-                    "视频仅作操作演示，不替代文档依据。"
-                )
+                content = "已找到适用于该产品的官方视频。视频仅作操作演示，不替代文档依据。"
             return response(
                 content,
                 citations=citations,
