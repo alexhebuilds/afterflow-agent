@@ -171,3 +171,61 @@ def refund_intake_directive(
         "refund_intake": {**intake, "status": "proceeding"},
     }
     return {"defer": False}
+
+
+def current_message_has_image(db, run_id: str | None) -> bool:
+    """Return whether the message that triggered this run contains an image."""
+    if not run_id:
+        return False
+    from sqlalchemy import select
+
+    from app.db import Attachment, Job, Message
+
+    job = db.get(Job, run_id)
+    message = db.get(Message, job.message_id) if job and job.message_id else None
+    refs = list(message.attachment_refs or []) if message else []
+    if not refs:
+        return False
+    return (
+        db.scalar(
+            select(Attachment.id)
+            .where(
+                Attachment.id.in_(refs),
+                Attachment.mime.like("image/%"),
+            )
+            .limit(1)
+        )
+        is not None
+    )
+
+
+def purchase_review_directive(
+    service,
+    *,
+    image_received: bool,
+    diagnostic,
+    locale: str,
+) -> dict | None:
+    """Keep AI in control while unverified purchase evidence awaits review."""
+    review = dict(service.agent_state.get("purchase_review") or {})
+    if not image_received and review.get("status") != "pending":
+        return None
+    service.agent_state = {
+        **service.agent_state,
+        "purchase_review": {
+            **review,
+            "status": "pending",
+            "conversation_controller": "ai",
+        },
+    }
+    if diagnostic and not diagnostic.state.get("sop_exhausted"):
+        return {"defer": True}
+    content = (
+        "The purchase proof has been received and is pending verification. "
+        "The AI assistant will continue this conversation; a staff member will only be "
+        "requested if the evidence cannot be verified or an authorized action is required."
+        if locale == "en"
+        else "购买凭证已收到并等待核验。当前仍由AI客服继续接待；"
+        "只有凭证无法核验、存在冲突或需要授权办理时，才会请求工作人员介入。"
+    )
+    return {"content": content, "kind": "clarification", "next_action": "reply"}

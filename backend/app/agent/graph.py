@@ -37,7 +37,11 @@ from app.agent.emotion import (
 from app.agent.gating import assess_gate
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError, structured
-from app.agent.return_policy import refund_intake_directive
+from app.agent.return_policy import (
+    current_message_has_image,
+    purchase_review_directive,
+    refund_intake_directive,
+)
 from app.agent.runtime import BudgetExceeded, StaleRun
 from app.agent.schemas import (
     AgentDelegation,
@@ -2941,7 +2945,30 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 kind=refund_directive["kind"],
                 next_action=refund_directive["next_action"],
             )
-    if business and not defer_refund:
+    defer_purchase_review = False
+    order_ref = value(evidence, "order_ref")
+    if (
+        business
+        and not defer_refund
+        and order_ref
+        and not purchase
+        and not grant_for(db, service, order_ref)
+    ):
+        review_directive = purchase_review_directive(
+            service,
+            image_received=current_message_has_image(db, run_id),
+            diagnostic=diagnostic,
+            locale=locale,
+        )
+        if review_directive:
+            defer_purchase_review = review_directive.get("defer", False)
+            if review_directive.get("content"):
+                return response(
+                    review_directive["content"],
+                    kind=review_directive["kind"],
+                    next_action=review_directive["next_action"],
+                )
+    if business and not defer_refund and not defer_purchase_review:
         if not value(evidence, "order_ref") and not purchase:
             return question("order_ref")
         if not grant_for(db, service, value(evidence, "order_ref")) and not purchase:

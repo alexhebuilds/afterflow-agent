@@ -1,6 +1,8 @@
 """Unit coverage for the pre-refund conversation policy."""
 
-from app.agent.return_policy import has_reason, next_refund_step
+from types import SimpleNamespace
+
+from app.agent.return_policy import has_reason, next_refund_step, purchase_review_directive
 
 
 def test_refund_starts_by_asking_reason_and_then_offers_optional_help():
@@ -52,3 +54,50 @@ def test_reason_detection_covers_common_fault_and_preference_reasons():
     assert has_reason("买错型号了")
     assert has_reason("The item is damaged and I want a refund")
     assert not has_reason("T2080 我要退款")
+
+
+def test_purchase_proof_stays_with_ai_while_pending_review():
+    service = SimpleNamespace(agent_state={})
+
+    directive = purchase_review_directive(
+        service,
+        image_received=True,
+        diagnostic=None,
+        locale="zh",
+    )
+
+    assert directive["kind"] == "clarification"
+    assert directive["next_action"] == "reply"
+    assert "等待核验" in directive["content"]
+    assert service.agent_state["purchase_review"] == {
+        "status": "pending",
+        "conversation_controller": "ai",
+    }
+
+
+def test_purchase_review_does_not_interrupt_active_troubleshooting():
+    service = SimpleNamespace(agent_state={})
+    diagnostic = SimpleNamespace(state={"sop_exhausted": False})
+
+    assert purchase_review_directive(
+        service,
+        image_received=True,
+        diagnostic=diagnostic,
+        locale="zh",
+    ) == {"defer": True}
+
+
+def test_pending_purchase_review_does_not_ask_for_another_upload():
+    service = SimpleNamespace(
+        agent_state={"purchase_review": {"status": "pending", "conversation_controller": "ai"}}
+    )
+
+    directive = purchase_review_directive(
+        service,
+        image_received=False,
+        diagnostic=None,
+        locale="en",
+    )
+
+    assert directive["next_action"] == "reply"
+    assert "pending verification" in directive["content"]
