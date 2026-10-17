@@ -15,6 +15,7 @@ from app.auth import hash_password
 from app.competition import import_dataset
 from app.config import get_settings
 from app.db import Chunk, Document, SessionLocal, User
+from app.knowledge_release import build_and_activate_manifest, rollback_manifest
 from app.official_knowledge import import_official_knowledge
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -149,6 +150,36 @@ def vector_sync() -> None:
     print(json.dumps({**report, **stats()}, ensure_ascii=False, indent=2))
 
 
+def release_knowledge(reason: str, actor: str, evaluation_report_id: str | None) -> None:
+    with SessionLocal.begin() as db:
+        manifest = build_and_activate_manifest(
+            db,
+            actor=actor,
+            reason=reason,
+            evaluation_report_id=evaluation_report_id,
+        )
+        report = {
+            "index_version": manifest.index_version,
+            "manifest_sha256": manifest.manifest_sha256,
+            "documents": len(manifest.document_ids),
+            "knowledge": len(manifest.knowledge_ids),
+            "sops": len(manifest.sop_ids),
+            "evaluation_report_id": manifest.evaluation_report_id,
+        }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+def rollback_knowledge(manifest_id: str, actor: str) -> None:
+    with SessionLocal.begin() as db:
+        manifest = rollback_manifest(db, manifest_id=manifest_id, actor=actor)
+        report = {
+            "index_version": manifest.index_version,
+            "manifest_sha256": manifest.manifest_sha256,
+            "rolled_back": True,
+        }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -162,6 +193,13 @@ def main() -> None:
     official.add_argument("--path")
     official.add_argument("--skip-vector-sync", action="store_true")
     sub.add_parser("vector-sync")
+    release = sub.add_parser("knowledge-release")
+    release.add_argument("--reason", required=True)
+    release.add_argument("--actor", required=True)
+    release.add_argument("--evaluation-report-id")
+    rollback = sub.add_parser("knowledge-rollback")
+    rollback.add_argument("--manifest-id", required=True)
+    rollback.add_argument("--actor", required=True)
     args = parser.parse_args()
     if args.command == "ingest":
         ingest(args.catalog_only)
@@ -174,6 +212,10 @@ def main() -> None:
         )
     elif args.command == "vector-sync":
         vector_sync()
+    elif args.command == "knowledge-release":
+        release_knowledge(args.reason, args.actor, args.evaluation_report_id)
+    elif args.command == "knowledge-rollback":
+        rollback_knowledge(args.manifest_id, args.actor)
     else:
         password = getpass.getpass("工作人员密码（至少 10 位）: ")
         if len(password) < 10 or password != getpass.getpass("再次输入密码: "):

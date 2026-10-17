@@ -75,6 +75,7 @@ from app.db import (
     ToolRun,
     now,
 )
+from app.knowledge_release import build_and_activate_manifest
 from app.model import enqueue
 from app.product_scope import category_options
 from app.service import (
@@ -1412,6 +1413,13 @@ def review_sop(sop_id: str, body: GovernanceReview, db: DB, auth: Auth):
     item.state = "published" if body.decision == "approve" else "rejected"
     item.published_at = now() if body.decision == "approve" else None
     item.version += 1
+    if body.decision == "approve":
+        db.flush()
+        build_and_activate_manifest(
+            db,
+            actor=auth.user_id,
+            reason=f"sop:publish:{item.id}:v{item.version}",
+        )
     db.commit()
     return {"id": item.id, "version": item.version, "state": item.state}
 

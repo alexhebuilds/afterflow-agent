@@ -35,8 +35,8 @@ from app.agent.domain import (
     request_handoff,
     task_phase,
 )
-from app.agent.views import StaffServiceSummaryView
 from app.agent.task_graph import refresh_task_schedule
+from app.agent.views import StaffServiceSummaryView
 from app.asr import TranscriptionError, transcribe
 from app.auth import (
     COOKIE,
@@ -112,6 +112,7 @@ from app.image_generation import (
     generated_content,
 )
 from app.knowledge import checks, document_dto, retrieve
+from app.knowledge_release import build_and_activate_manifest
 from app.media import (
     MediaPreparationError,
     validate_video_bytes,
@@ -209,9 +210,7 @@ def health(db: DB):
             "cases": bool(settings.case_api_base_url)
             or settings.case_integration_mode == "sandbox",
             "cases_mode": (
-                "external"
-                if settings.case_api_base_url
-                else settings.case_integration_mode
+                "external" if settings.case_api_base_url else settings.case_integration_mode
             ),
             "video": bool(
                 settings.llm_api_key
@@ -881,9 +880,7 @@ async def upload(
         Image.DecompressionBombError,
         MediaPreparationError,
     ) as exc:
-        raise HTTPException(
-            415, "支持有效的 JPG、PNG、WebP、MP4、WebM 或非加密 PDF"
-        ) from exc
+        raise HTTPException(415, "支持有效的 JPG、PNG、WebP、MP4、WebM 或非加密 PDF") from exc
     sha = hashlib.sha256(data).hexdigest()
     key, fingerprint, previous = command(db, auth, request, {"sha": sha, "name": file.filename})
     service = get_service(db, ref, auth, lock=True)
@@ -924,9 +921,7 @@ async def upload(
 
 
 @router.post("/services/{ref}/attachments/staged")
-def attach_staged(
-    ref: str, body: StagedAttachment, request: Request, db: DB, auth: Auth
-):
+def attach_staged(ref: str, body: StagedAttachment, request: Request, db: DB, auth: Auth):
     key, fingerprint, previous = command(db, auth, request, body.model_dump())
     service = get_service(db, ref, auth, lock=True)
     owner_only(service, auth)
@@ -1422,6 +1417,23 @@ def knowledge_change(item_id: str, body: KnowledgeAction, db: DB, auth: Auth):
             "version": item.version,
         },
     ]
+    if body.action in {"publish", "rollback"}:
+        db.flush()
+        manifest = build_and_activate_manifest(
+            db,
+            actor=auth.user_id,
+            reason=f"knowledge:{body.action}:{item.id}:v{item.version}",
+        )
+        item.history = [
+            *item.history,
+            {
+                "action": "index_release",
+                "index_version": manifest.index_version,
+                "manifest_sha256": manifest.manifest_sha256,
+                "actor": auth.user_id,
+                "at": now().isoformat(),
+            },
+        ]
     db.commit()
     return knowledge_dto(item)
 
@@ -1469,7 +1481,9 @@ def metrics(db: DB, auth: Auth, days: int = Query(default=30, ge=1, le=365)):
             select(func.count()).select_from(Message).where(Message.created_at >= cutoff)
         ),
         "knowledge_published": db.scalar(
-            select(func.count()).select_from(Knowledge).where(
+            select(func.count())
+            .select_from(Knowledge)
+            .where(
                 Knowledge.state == "published",
                 Knowledge.updated_at >= cutoff,
             ),

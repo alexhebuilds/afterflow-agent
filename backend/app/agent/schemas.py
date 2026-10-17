@@ -444,7 +444,8 @@ class DiagnosticHypothesis(Strict):
 
 class KnowledgeResult(Strict):
     agent_role: Literal["knowledge"] = "knowledge"
-    status: Literal["supported", "no_answer", "error"]
+    status: Literal["supported", "no_answer", "conflict", "error"]
+    retrieval_status: Literal["answerable", "no_answer", "conflict"] = "no_answer"
     found: bool = False
     product: str
     sources: list[dict] = Field(default_factory=list)
@@ -456,17 +457,30 @@ class KnowledgeResult(Strict):
     retrieval_mode: str = Field(default="", max_length=120)
     vector_kind: str = Field(default="", max_length=120)
     index_version: str = Field(default="", max_length=120)
+    manifest_sha256: str = Field(default="", max_length=64)
+    index_released: bool = False
     support_threshold_bps: ConfidenceBps = 0
     candidate_count: int = Field(default=0, ge=0)
     rejected_unsupported: int = Field(default=0, ge=0)
+    conflict_groups: list[dict] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="before")
     @classmethod
     def populate_legacy_found(cls, data):
-        if isinstance(data, dict) and "found" not in data:
+        if not isinstance(data, dict):
+            return data
+        if "found" not in data:
             data = {
                 **data,
                 "found": bool(data.get("sources") or data.get("resources") or data.get("sop_id")),
+            }
+        if "retrieval_status" not in data:
+            data = {
+                **data,
+                "retrieval_status": {
+                    "supported": "answerable",
+                    "conflict": "conflict",
+                }.get(data.get("status"), "no_answer"),
             }
         return data
 
@@ -476,6 +490,17 @@ class KnowledgeResult(Strict):
             raise ValueError("supported knowledge result must be found")
         if self.status == "no_answer" and self.found:
             raise ValueError("no_answer knowledge result cannot be found")
+        if self.retrieval_status == "answerable" and (self.status != "supported" or not self.found):
+            raise ValueError("answerable knowledge result must be supported and found")
+        if self.retrieval_status == "no_answer" and self.status not in {
+            "no_answer",
+            "error",
+        }:
+            raise ValueError("no_answer retrieval status requires no_answer or error")
+        if self.retrieval_status == "conflict" and (
+            self.status != "conflict" or not self.found or not self.conflict_groups
+        ):
+            raise ValueError("conflict knowledge result requires retained conflict sources")
         return self
 
 
@@ -547,6 +572,38 @@ class KnowledgeSelection(Strict):
 class ClarificationOption(Strict):
     value: str = Field(min_length=1, max_length=120)
     label: str = Field(min_length=1, max_length=200)
+
+
+class QuestionCandidate(Strict):
+    question_id: str = Field(min_length=8, max_length=80)
+    field: str = Field(min_length=1, max_length=80)
+    source_kind: Literal[
+        "task_dependency",
+        "product_resolution",
+        "diagnostic_hypothesis",
+        "sop_observation",
+        "evidence_conflict",
+        "visual_quality",
+        "model_gap",
+    ]
+    target_task_ids: list[str] = Field(default_factory=list, max_length=20)
+    target_hypothesis_ids: list[str] = Field(default_factory=list, max_length=20)
+    expected_effect: Literal[
+        "unblock_task",
+        "resolve_conflict",
+        "separate_hypotheses",
+        "select_sop_branch",
+        "improve_evidence",
+    ]
+    answerability: Literal["choice", "free_text", "upload", "tool_result"]
+    user_burden: int = Field(ge=0, le=5)
+    repeat_penalty: int = Field(default=0, ge=0)
+    is_required: bool = False
+    risk_level: Literal["normal", "high", "critical"] = "normal"
+    question: str | None = Field(default=None, min_length=2, max_length=300)
+    options: list[ClarificationOption] = Field(default_factory=list, max_length=8)
+    score: int = 0
+    score_breakdown: dict[str, int] = Field(default_factory=dict)
 
 
 class ClarificationRequest(Strict):

@@ -1,8 +1,8 @@
 # Agent 编排层详细设计
 
-> 版本：v3.6
+> 版本：v3.5
 > 状态：Active（完整目标；当前持久模型 Worker 的实际范围见第 15 节）
-> 最后更新：2026-10-17
+> 最后更新：2026-10-16
 > 文档层级：L2 模块详细设计
 > 上游：[系统总体设计](../../范围与总体设计/系统总体设计.md)
 > 下游：Agent 代码、Schema、规则服务、工具适配器与测试
@@ -149,7 +149,7 @@ flowchart TD
 
 以下节点必须写入 Checkpoint 后中断：
 
-- `clarify`：等待用户补充。（已实现：理解层 `missing_info` 与检索层 `no_answer` 双触发，前端选项卡片/填空卡，材料提交后从 `dispatch` 安全恢复；2026-10-17 起与确定性追问共用 `clarification_budget.v1`）
+- `clarify`：等待用户补充。（已实现：2026-10-16，`clarify.v1`；理解层 `missing_info` 与检索层 `no_answer` 双触发，前端选项卡片/填空卡，材料提交后从 `dispatch` 安全恢复）
 - `troubleshoot`：等待步骤反馈。
 - `collect_dealer_evidence`：官方订单明确 `not_found` 后显示复合信息卡，等待买家核对国家、卖家、购买日期和凭证；查询 `error` 不进入该节点。
 - `request_approval`：等待与当前 `proposal_hash` 绑定的审批结果。
@@ -722,7 +722,7 @@ class TaskPlan(TypedDict):
 | `classify_product_category`（`understand` 内部阶段） | 纯图片、受控大类枚举 | 最多 3 个大类候选及视觉线索；清晰胜出时形成品类范围 | 低置信、候选过近或 Provider 失败则显示大类卡 | `candidate_analysis.v1` |
 | `understand_request` | 当前输入、受限近期消息、当前任务摘要、确认事实、附件观察 | 对话行为、意图候选、候选事实、证据状态、服务信号 | `clarify` / `escalate` | `understand_request.v3` |
 | `register_service_tasks` | 请求项、意图候选、当前任务引用 | 持久 `service_task` 引用与版本 | 冲突则 hydrate 后重算 | 无 |
-| `clarify` | `missing_fields`、当前缺口预算 | 单个最小追问并持久记录字段/来源 | 同一缺口达策略上限后人工 | `clarify.v1`（节点 2026-10-16、统一预算 2026-10-17） |
+| `clarify` | `missing_fields` | 单个最小追问 | 达轮数后人工 | `clarify.v1`（已实现 2026-10-16） |
 | `service_boundary` | 产品、意图、风险 | 边界状态、原因码 | 人工或正确渠道 | 无 |
 
 规则：
@@ -1173,20 +1173,12 @@ Graph、Rule、Tool、Gate 与人工发送权决定。
 
 ## 15. 当前实现差距
 
-截至 2026-10-17，已实现
-`backend/app/agent/{schemas,provider,runtime,graph,domain,views,tools,gating,audit,task_graph}.py`。
+截至 2026-10-16，已实现
+`backend/app/agent/{schemas,provider,runtime,graph,domain,views,tools,gating,audit}.py`。
 LangGraph 主图执行理解→分派→专业结果归约→规则→回复；订单/知识两路可并行，规则依赖
 归约后的领域事实。专业子图按输入装载、白名单工具计划、执行和验证处理，模型选择的
 `tool_id` 必须通过角色白名单并驱动实际工具分发；所有结果回协调主图，不能自行修改共享
 状态或外发承诺。
-
-M1 领域任务 DAG 已从任务 JSON 提示升级为 PostgreSQL 真值：`service_tasks` 显式保存
-请求项、产品、订单行、来源消息、计划、互斥、结果、证据和失效字段，
-`task_dependencies` 保存唯一有向边
-与必需结果。纯验证器拒绝重复请求项、未知依赖、自依赖和环；调度器按依赖结果、缺字段、
-优先级、稳定创建顺序和互斥组计算 `blocked/in_progress`。任务终态、工作人员命令及运行
-完成后统一刷新；产品纠正和依赖结果不匹配传播到全部下游。终态重放不复制任务、不重建
-历史边；已完成外部售后结果只进入 `requires_reconciliation`，不被自动重做。
 
 2026-10-16 起，理解节点与通用规划/回复模型解耦，默认使用
 `hackathon/v_model/nova-pro`，单次最长 12 秒。结构化调用失败不会再使整轮进入
@@ -1227,11 +1219,8 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 模型驱动最小追问已实现：理解层缺 `missing_info`、检索层对 `no_answer` 排障结果判定可补问
 时，由 `ClarificationRequest` 结构化输出生成单轮最小追问（field 限定 `symptom/error_code/part/other`，
 轮数复用 `max_clarification_questions`），前端出选项卡片或填空卡，材料提交后从 `dispatch`
-恢复。模型追问与产品、视觉、订单、经销商卡、安装偏好等确定性分支现统一调用
-`clarification_budget.v1`：`by_field` 按同一缺口计数，不同必需字段互不挤占，`used/attempts`
-保留总审计和来源；回答不删除历史次数，耗尽后统一转人工。旧 `question_counts` 兼容续算。
-独立追问领域表和问题候选排序尚未实现。有限分支 SOP 尚未形成完整故障假设图，信息增益
-启发式仍待校准。外部订单/业务单 Adapter 尚未在授权
+恢复；确定性 `decide_response.question()` 固定字段路径保持不变。有限分支 SOP 尚未形成完整
+故障假设图，信息增益启发式仍待校准。外部订单/业务单 Adapter 尚未在授权
 供应方沙箱验证，回调 Inbox、补偿 Saga、独立业务审批、学习型 Embedding/重排、全面语言和正式模型/视觉
 对照仍待完成。机器合同已导出但完整 P03 未冻结，验证范围见
 [验收手册 §20](../../验证与运行/验收场景与运行手册.md#20-当前可执行范围)。

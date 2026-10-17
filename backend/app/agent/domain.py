@@ -85,9 +85,7 @@ def task_phase(task: Task) -> str | None:
 def product_options(product_numbers: list[str] | None = None) -> dict[str, str]:
     if product_numbers is not None:
         return {
-            item.upper(): product_title(item)
-            for item in product_numbers
-            if known_product(item)
+            item.upper(): product_title(item) for item in product_numbers if known_product(item)
         }
     try:
         return {
@@ -150,7 +148,15 @@ def put_fact(
     status="confirmed",
     confidence_bps=None,
     confidence_method=None,
+    source_locator=None,
+    task_ids=(),
+    hypothesis_ids=(),
+    score_kind="policy_score",
 ):
+    if status not in {"missing", "inferred", "confirmed", "conflict"}:
+        raise ValueError(f"unsupported evidence status: {status}")
+    if score_kind not in {"policy_score", "rank_score", "calibrated_probability"}:
+        raise ValueError(f"unsupported evidence score kind: {score_kind}")
     old = db.scalar(
         select(Evidence).where(Evidence.session_id == service.id, Evidence.field == field)
     )
@@ -179,6 +185,10 @@ def put_fact(
         "kind": kind,
         "at": now().isoformat(),
         "confidence_bps": confidence_bps,
+        "locator": source_locator or {},
+        "task_ids": sorted(set(task_ids)),
+        "hypothesis_ids": sorted(set(hypothesis_ids)),
+        "score_kind": score_kind,
     }
     if old and old.status == status and old.value == {"value": data} and kind != "authorized_tool":
         return old
@@ -202,9 +212,9 @@ def put_fact(
         db.add(old)
         db.flush()
     old.status = status
-    old.value = {"value": data} if status != "conflict" else {"value": None}
+    old.value = {"value": data} if status in {"inferred", "confirmed"} else {}
     old.sources = [*old.sources, binding][-20:]
-    old.confidence_bps = 0 if status == "conflict" else confidence_bps
+    old.confidence_bps = 0 if status in {"missing", "conflict"} else confidence_bps
     old.confidence_method = confidence_method
     old.version += 1
     service.evidence_version += 1
@@ -550,9 +560,7 @@ def evaluate(db, service, task) -> RuleDecision:
                 "status": item.status,
                 "version": item.version,
                 "value_sha256": sha(item.value),
-                "source_kinds": sorted(
-                    {source.get("kind", "unknown") for source in item.sources}
-                ),
+                "source_kinds": sorted({source.get("kind", "unknown") for source in item.sources}),
                 "confidence_bps": item.confidence_bps,
             }
             for field, item in sorted(evidence.items())
@@ -798,11 +806,7 @@ def create_proposal(db, service, task, *, decision: RuleDecision | None = None):
         )
     package = db.get(RulePackage, decision.rule_package_id) if decision.rule_package_id else None
     settings = get_settings()
-    integration_mode = (
-        "external"
-        if settings.case_api_base_url
-        else settings.case_integration_mode
-    )
+    integration_mode = "external" if settings.case_api_base_url else settings.case_integration_mode
     snapshot = {
         "action_type": decision.action,
         "product": value(evidence, "product"),
@@ -888,10 +892,9 @@ def commit_proposal(db, service, auth, body):
     current = evaluate(db, service, task)
     if current.status != "eligible" and current.reason_codes != ["REFUND_POLICY_MISSING"]:
         raise HTTPException(409, "最新规则核验未通过")
-    if (
-        current.policy_version != item.snapshot["rule"]["policy_version"]
-        or current.rule_package_id != item.snapshot["rule"].get("rule_package_id")
-    ):
+    if current.policy_version != item.snapshot["rule"][
+        "policy_version"
+    ] or current.rule_package_id != item.snapshot["rule"].get("rule_package_id"):
         raise HTTPException(409, "规则版本已变化，请重新核验")
     entitlement = sha(
         [
@@ -1031,9 +1034,7 @@ def request_handoff(
         ],
         "business_states": [
             {"case_ref": case.case_ref, "status": case.status}
-            for case in db.scalars(
-                select(ServiceCase).where(ServiceCase.session_id == service.id)
-            )
+            for case in db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id))
         ],
         "attachment_refs": list(
             dict.fromkeys(

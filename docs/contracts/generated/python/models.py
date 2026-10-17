@@ -794,7 +794,14 @@ class DiagnosticHypothesis(BaseModel):
 class Status5(StrEnum):
     supported = 'supported'
     no_answer = 'no_answer'
+    conflict = 'conflict'
     error = 'error'
+
+
+class RetrievalStatus(StrEnum):
+    answerable = 'answerable'
+    no_answer = 'no_answer'
+    conflict = 'conflict'
 
 
 class KnowledgeResult(BaseModel):
@@ -803,6 +810,9 @@ class KnowledgeResult(BaseModel):
     )
     agent_role: Literal['knowledge'] = Field('knowledge', title='Agent Role')
     status: Status5 = Field(..., title='Status')
+    retrieval_status: RetrievalStatus | None = Field(
+        'no_answer', title='Retrieval Status'
+    )
     found: bool | None = Field(False, title='Found')
     product: str = Field(..., title='Product')
     sources: List[Dict[str, Any]] | None = Field(None, title='Sources')
@@ -816,11 +826,16 @@ class KnowledgeResult(BaseModel):
     retrieval_mode: constr(max_length=120) | None = Field('', title='Retrieval Mode')
     vector_kind: constr(max_length=120) | None = Field('', title='Vector Kind')
     index_version: constr(max_length=120) | None = Field('', title='Index Version')
+    manifest_sha256: constr(max_length=64) | None = Field('', title='Manifest Sha256')
+    index_released: bool | None = Field(False, title='Index Released')
     support_threshold_bps: conint(ge=0, le=10000) | None = Field(
         0, title='Support Threshold Bps'
     )
     candidate_count: conint(ge=0) | None = Field(0, title='Candidate Count')
     rejected_unsupported: conint(ge=0) | None = Field(0, title='Rejected Unsupported')
+    conflict_groups: List[Dict[str, Any]] | None = Field(
+        None, max_length=20, title='Conflict Groups'
+    )
 
 
 class Status6(StrEnum):
@@ -950,6 +965,66 @@ class ClarificationOption(BaseModel):
     )
     value: constr(min_length=1, max_length=120) = Field(..., title='Value')
     label: constr(min_length=1, max_length=200) = Field(..., title='Label')
+
+
+class SourceKind(StrEnum):
+    task_dependency = 'task_dependency'
+    product_resolution = 'product_resolution'
+    diagnostic_hypothesis = 'diagnostic_hypothesis'
+    sop_observation = 'sop_observation'
+    evidence_conflict = 'evidence_conflict'
+    visual_quality = 'visual_quality'
+    model_gap = 'model_gap'
+
+
+class ExpectedEffect(StrEnum):
+    unblock_task = 'unblock_task'
+    resolve_conflict = 'resolve_conflict'
+    separate_hypotheses = 'separate_hypotheses'
+    select_sop_branch = 'select_sop_branch'
+    improve_evidence = 'improve_evidence'
+
+
+class Answerability(StrEnum):
+    choice = 'choice'
+    free_text = 'free_text'
+    upload = 'upload'
+    tool_result = 'tool_result'
+
+
+class RiskLevel(StrEnum):
+    normal = 'normal'
+    high = 'high'
+    critical = 'critical'
+
+
+class QuestionCandidate(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    question_id: constr(min_length=8, max_length=80) = Field(..., title='Question Id')
+    field: constr(min_length=1, max_length=80) = Field(..., title='Field')
+    source_kind: SourceKind = Field(..., title='Source Kind')
+    target_task_ids: List[str] | None = Field(
+        None, max_length=20, title='Target Task Ids'
+    )
+    target_hypothesis_ids: List[str] | None = Field(
+        None, max_length=20, title='Target Hypothesis Ids'
+    )
+    expected_effect: ExpectedEffect = Field(..., title='Expected Effect')
+    answerability: Answerability = Field(..., title='Answerability')
+    user_burden: conint(ge=0, le=5) = Field(..., title='User Burden')
+    repeat_penalty: conint(ge=0) | None = Field(0, title='Repeat Penalty')
+    is_required: bool | None = Field(False, title='Is Required')
+    risk_level: RiskLevel | None = Field('normal', title='Risk Level')
+    question: constr(min_length=2, max_length=300) | None = Field(
+        None, title='Question'
+    )
+    options: List[ClarificationOption] | None = Field(
+        None, max_length=8, title='Options'
+    )
+    score: int | None = Field(0, title='Score')
+    score_breakdown: Dict[str, int] | None = Field(None, title='Score Breakdown')
 
 
 class Field1(StrEnum):
