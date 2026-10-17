@@ -749,6 +749,26 @@ def conversation_history(
 QA_ACCEPTANCE_MIN_BPS = 6000
 
 
+def extractive_qa_fallback(sources: list[dict], response_language: str) -> str | None:
+    """Return a bounded source-grounded answer when the answer model is unavailable."""
+    for source in sources:
+        if source.get("support_status") not in {None, "supported"}:
+            continue
+        content = re.sub(r"\s+", " ", str(source.get("content") or "")).strip()
+        if not content:
+            continue
+        excerpt = content[:1800].rstrip()
+        if len(content) > len(excerpt):
+            excerpt += "..."
+        prefix = (
+            "According to the retrieved official source: "
+            if normalize_language(response_language).startswith("en")
+            else "根据检索到的官方资料："
+        )
+        return f"{prefix}{excerpt}"
+    return None
+
+
 async def evaluate_qa_acceptance(runtime, session_id):
     """排障意图无结构化 SOP 时的模型裁决：知识专家返回的 QA 内容（含检索
     置信度评分）是否直接回答了用户当前的问题。返回 None 表示不适用或
@@ -2427,31 +2447,36 @@ def expert_graph(runtime, binding, configured):
             and output.retrieval_status == "answerable"
             and output.sources
         ):
-            selection = await structured(
-                KnowledgeSelection,
-                "Select only sources which support this symptom; empty selection means no answer. "
-                "Choose a SOP only from provided published SOP IDs, never invent a step.",
-                {
-                    "query": binding.task_input.query,
-                    "product": binding.task_input.product,
-                    "sources": output.sources,
-                    "published_sop_ids": [s.id for s in sops],
-                },
-                runtime,
-            )
-            if any(s not in output.source_ids for s in selection.source_ids):
-                raise ProviderError("UNSUPPORTED_CITATION")
-            if selection.sop_id and selection.sop_id not in {s.id for s in sops}:
-                raise ProviderError("UNPUBLISHED_SOP")
-            output.sources = [s for s in output.sources if s["id"] in selection.source_ids]
-            output.source_ids = selection.source_ids
-            output.sop_id = selection.sop_id
-            output.status = "supported" if output.sources or output.sop_id else "no_answer"
-            # found must stay in sync with the final status: a selection that
-            # discards every retrieved source is a no_answer outcome, not a
-            # found one, otherwise the KnowledgeResult validator rejects it.
-            output.found = bool(output.sources or output.sop_id)
-            output.retrieval_status = "answerable" if output.found else "no_answer"
+            try:
+                selection = await structured(
+                    KnowledgeSelection,
+                    "Select only sources which support this symptom; empty selection "
+                    "means no answer. "
+                    "Choose a SOP only from provided published SOP IDs, never invent a step.",
+                    {
+                        "query": binding.task_input.query,
+                        "product": binding.task_input.product,
+                        "sources": output.sources,
+                        "published_sop_ids": [s.id for s in sops],
+                    },
+                    runtime,
+                )
+            except ProviderError:
+                selection = None
+            if selection is not None:
+                if any(s not in output.source_ids for s in selection.source_ids):
+                    raise ProviderError("UNSUPPORTED_CITATION")
+                if selection.sop_id and selection.sop_id not in {s.id for s in sops}:
+                    raise ProviderError("UNPUBLISHED_SOP")
+                output.sources = [s for s in output.sources if s["id"] in selection.source_ids]
+                output.source_ids = selection.source_ids
+                output.sop_id = selection.sop_id
+                output.status = "supported" if output.sources or output.sop_id else "no_answer"
+                # found must stay in sync with the final status: a selection that
+                # discards every retrieved source is a no_answer outcome, not a
+                # found one, otherwise the KnowledgeResult validator rejects it.
+                output.found = bool(output.sources or output.sop_id)
+                output.retrieval_status = "answerable" if output.found else "no_answer"
         if role == "knowledge":
             selected_sops = [sop for sop in sops if not output.sop_id or sop.id == output.sop_id]
             output.hypotheses = (
@@ -3390,7 +3415,12 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 and qa_acceptance.matches
                 and qa_acceptance.confidence_bps >= QA_ACCEPTANCE_MIN_BPS
             )
-            if accepted:
+            fallback_answer = (
+                extractive_qa_fallback(sources, response_language)
+                if sources and qa_acceptance is None
+                else None
+            )
+            if accepted or fallback_answer:
                 if not gate("guidance", ["product"], signals=[9000], task=diagnostic):
                     return response(
                         "当前资料适用性仍需核实，已请求工作人员协助。",
@@ -3398,9 +3428,15 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                         next_action="wait_human",
                     )
                 diagnostic.status = "completed"
-                diagnostic.state = {**diagnostic.state, "qa_answered": True}
+                diagnostic.state = {
+                    **diagnostic.state,
+                    "qa_answered": True,
+                    "qa_answer_mode": (
+                        "model" if accepted else "extractive_provider_fallback"
+                    ),
+                }
                 return response(
-                    qa_acceptance.answer,
+                    qa_acceptance.answer if accepted else fallback_answer,
                     citations=sources,
                     kind="text",
                     next_action="open_source",
