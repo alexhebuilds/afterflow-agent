@@ -1,6 +1,6 @@
 # API、身份权限与持久化设计
 
-> 版本：v2.4
+> 版本：v2.5
 > 状态：Active（完整目标合同；已落地的原型范围见下方实现说明）
 > 最后更新：2026-10-17
 > 文档层级：L2 服务端详细设计
@@ -24,6 +24,13 @@
 这是单组织实现：所有工作人员可查看队列/维护知识，回复和订单授权要求有效接管；未实现 OIDC、多租户/店铺/队列授权与独立审批。版本使用请求体 `expected_version`，冲突返回 409；详情读取全部消息。SSE 已提供 `schema_version/audience/payload` 的 `changed` 信封，仍驱动快照重取。运行时代码保留 `visitor/seller`，目标 `guest/staff` 的显式映射待冻结。
 
 `app/api/agent.py` 已提供 `/api/v1/services/{ref}` 下的材料、步骤反馈、授权/撤销、购买核验、确认 challenge、登记、取消/重试/交 AI、业务审核与运行归档，旧 `/api` 同等鉴权兼容。确认令牌仅在买家点击时签发，只存摘要；确认事务校验主体、版本、时效、快照 SHA、规则及权益，创建业务单、操作和人工队列。地址目前只接收带 `***` 的摘要，未实现加密地址资源；独立审批、完整履约回执、分页、生命周期和兼容门禁待完成。启动及验证见[后端说明](../../../backend/README.md)。
+
+M1 已扩展当前 `service_tasks`，以 `(session_id, request_item_id)` 唯一约束稳定请求身份，
+并新增 `task_dependencies` 物理边表、双向会话索引、自依赖 CHECK 和边唯一约束。迁移
+`4d8f2c7a91e0` 只回填旧 JSON 中已有且会话内唯一的请求项；重复项和 staff 任务保持
+`legacy_unresolved`。应用层在写边前校验同会话、未知引用和 DAG 无环，并在任务终态、
+工作人员命令及 Agent 运行提交边界刷新确定性调度。完整验证见
+[M1 验收报告](../../验证与运行/持久任务DAG验收报告-2026-10-17.md)。
 
 ## 1. 服务边界与通用合同
 
@@ -378,7 +385,7 @@ Inbox、幂等表、审计、订单访问授权、队列授权、知识版本与
 | `agent_delegations/delegation_dependencies` | parent_run、session、service_task、agent_role/version、task_kind、input_hash/证据版本、控制/父租约版本、状态、deadline、budget/checkpoint/result 引用；依赖结果及版本 | `(tenant_id,parent_run_id,service_task_id,agent_role,task_kind,input_hash)` 唯一；复合外键确保同会话任务/结果；依赖无环由服务校验；待领取/到期索引 |
 | `delegation_attempts/agent_results` | 委派、attempt_no、lease_epoch/expiry、Provider/Prompt/Schema 版本、结果引用/候选、用量、错误；唯一生效结果 | 尝试序号唯一、各次历史留存；每委派至多一个已接纳结果；只接受当前租约/输入/控制版本，迟到结果只留尝试审计 |
 | `run_budgets/tool_runs` | 主运行、预留/已耗额度、deadline；委派/attempt、工具、输入哈希、source_version、结果/错误引用、用量 | 总额度原子预留/结算；工具请求 ID 去重，失败用量不清零；无密钥、无敏感 payload 全文 |
-| `service_tasks/task_case_links` | session、request_item、intent、依赖、status、outcome、版本、解决证据；任务与业务单关联 | `(tenant_id,session_id,client_request_item_id)`；活动任务/SLA 索引；关联复合外键 |
+| `service_tasks/task_dependencies/task_case_links` | session、request_item、产品/订单行/来源消息、intent、plan/evidence version、mutex、status/outcome、invalidated 原因、解决证据；依赖边与业务单关联 | 当前 `(session_id,request_item_id)`、边唯一/自依赖 CHECK、会话正反向索引已实现；目标租户复合约束及 task_case_links 待补 |
 | `handoffs` | session、状态、队列、assignee、controller_version、lease_expires_at、first_response_due_at、resolution_due_at、escalation_level | 每会话至多一个活动交接，使用部分唯一索引；租约/SLA 到期索引 |
 | `order_access_grants` | principal、订单引用、验证方法、scope、expires_at | 主体/订单/用途索引，验证材料引用不可缺失 |
 | `addresses` | owner、加密字段、masked_summary、version、revoked_at | 所有者/状态索引；日志、事件和模型上下文禁止地址原文 |
@@ -499,6 +506,11 @@ LangGraph 的 Checkpointer 使用生产持久化实现；thread ID 由服务端�
 保存原消息/附件/归属。四轴是领域状态，旧 `status/handoff` 只由统一 reducer 投影，
 Task 更新不得覆盖人工排队或接管。应用回滚后未结新案件转人工，不交旧 FAQ Worker
 自动处理。分步迁移与代码落点见[升级实施方案](../01-方案与实施/售后智能体升级改造实施方案.md#9-数据库增量设计与迁移)。
+
+`4d8f2c7a91e0` 已按“扩展—保守回填—约束—切换”执行：唯一旧身份回填为 `resolved`，
+无法确定的记录不伪造；空库升级、`head -> c5e7a9b1d230 -> head` 往返、代表性旧数据
+升级及 `alembic check` 已在隔离 PostgreSQL 数据库通过。降级只撤销 M1 新表/列/约束，
+不把无法确定的请求身份写回 JSON。
 
 ### 8.1 保留与删除
 

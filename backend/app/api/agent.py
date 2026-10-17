@@ -44,6 +44,7 @@ from app.agent.schemas import (
     StepFeedback,
     TicketDepositInput,
 )
+from app.agent.task_graph import refresh_task_schedule
 from app.agent.ticket_deposit import (
     revoke_ticket_deposit,
     run_ticket_deposit,
@@ -104,6 +105,7 @@ def begin(ref, body, request, db, auth, buyer=True):
 
 
 def finish(db, service, auth, key, fingerprint, kind, detail):
+    refresh_task_schedule(db, service.id)
     event(db, service, auth.owner, kind, detail)
     record_command(db, key, fingerprint, service)
     db.commit()

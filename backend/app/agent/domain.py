@@ -269,12 +269,24 @@ def invalidate_product(
                 e.confidence_method = "product_context_invalidated.v1"
                 e.version += 1
                 invalidated.append(e.field)
-        for task in db.scalars(
-            select(Task).where(Task.session_id == service.id, Task.origin == "agent")
-        ):
-            if task.status not in TERMINAL:
-                task.state = {"action": task.state.get("action", "none"), "invalidated": True}
-                task.version += 1
+        affected_task_ids = list(
+            db.scalars(
+                select(Task.id).where(
+                    Task.session_id == service.id,
+                    Task.origin == "agent",
+                )
+            )
+        )
+        if affected_task_ids:
+            from app.agent.task_graph import invalidate_task_subgraph
+
+            invalidate_task_subgraph(
+                db,
+                service.id,
+                affected_task_ids,
+                reason="PRODUCT_CONTEXT_CHANGED",
+                evidence_version=service.evidence_version + 1,
+            )
         service.agent_state = {
             **service.agent_state,
             "response": None,
@@ -1004,7 +1016,8 @@ def request_handoff(
         "pending_tasks": [
             {
                 "id": task.id,
-                "request_item_id": task.state.get("request_item_id"),
+                "request_item_id": task.request_item_id
+                or task.state.get("request_item_id"),
                 "kind": task.kind,
                 "status": task.status,
                 "missing_fields": task.state.get("missing_fields", []),

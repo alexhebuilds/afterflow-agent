@@ -16,6 +16,7 @@ from app.agent.domain import (
 from app.agent.graph import execute_graph
 from app.agent.provider import ProviderError
 from app.agent.runtime import BudgetExceeded, Runtime, StaleRun, hydrate_graph_state
+from app.agent.task_graph import refresh_task_schedule
 from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
@@ -293,6 +294,7 @@ async def run_one() -> bool:
             service.status = "waiting_user"
             service.conversation_status = "waiting_user"
             job.public_stage = "finished" if failed else "waiting_user"
+        refresh_task_schedule(db, service.id)
         attempt.manifest = runtime.manifest(db, job.state)
         event(
             db,

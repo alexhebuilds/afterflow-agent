@@ -137,6 +137,17 @@ class Task(Base):
     __tablename__ = "service_tasks"
     __table_args__ = (
         status_check("status", TASK_STATUSES, "ck_service_tasks_status"),
+        UniqueConstraint(
+            "session_id",
+            "request_item_id",
+            name="uq_service_task_request_item",
+        ),
+        Index(
+            "ix_service_tasks_session_status_plan",
+            "session_id",
+            "status",
+            "plan_version",
+        ),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
@@ -148,6 +159,46 @@ class Task(Base):
     version: Mapped[int] = mapped_column(Integer, default=1)
     origin: Mapped[str] = mapped_column(String(20), default="staff")
     state: Mapped[dict] = mapped_column(JSON, default=dict)
+    request_item_id: Mapped[str | None] = mapped_column(String(64))
+    identity_status: Mapped[str] = mapped_column(String(30), default="legacy_unresolved")
+    product_id: Mapped[str | None] = mapped_column(String(160))
+    order_ref: Mapped[str | None] = mapped_column(String(120))
+    order_line_id: Mapped[str | None] = mapped_column(String(120))
+    source_message_id: Mapped[str | None] = mapped_column(ForeignKey("messages.id"))
+    plan_version: Mapped[int] = mapped_column(Integer, default=1)
+    mutex_group: Mapped[str | None] = mapped_column(String(80))
+    outcome_code: Mapped[str | None] = mapped_column(String(80))
+    evidence_version: Mapped[int] = mapped_column(Integer, default=0)
+    invalidated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    invalidated_reason: Mapped[str | None] = mapped_column(String(120))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class TaskDependency(Base):
+    __tablename__ = "task_dependencies"
+    __table_args__ = (
+        UniqueConstraint(
+            "task_id",
+            "depends_on_task_id",
+            name="uq_task_dependency_edge",
+        ),
+        CheckConstraint("task_id <> depends_on_task_id", name="ck_task_dependency_not_self"),
+        Index("ix_task_dependencies_session_task", "session_id", "task_id"),
+        Index(
+            "ix_task_dependencies_session_predecessor",
+            "session_id",
+            "depends_on_task_id",
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"))
+    task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id", ondelete="CASCADE"))
+    depends_on_task_id: Mapped[str] = mapped_column(
+        ForeignKey("service_tasks.id", ondelete="RESTRICT")
+    )
+    dependency_type: Mapped[str] = mapped_column(String(30), default="hard")
+    required_outcomes: Mapped[list] = mapped_column(JSON, default=lambda: ["completed"])
+    created_plan_version: Mapped[int] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
