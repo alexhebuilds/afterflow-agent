@@ -158,6 +158,7 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
         )
     ]
     merged: dict[str, dict] = {}
+    rejected_ids: set[str] = set()
     for rank, source in enumerate(lexical["sources"], start=1):
         merged[str(source["id"])] = {"_rrf": 1.0 / (RRF_K + rank), "source": source}
     for rank, source in enumerate(semantic, start=1):
@@ -181,6 +182,7 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
             continue
         support_bps = int(min(1.0, cosine) * 10000)
         if support_bps < SUPPORT_THRESHOLD_BPS:
+            rejected_ids.add(key)
             continue
         source["confidence"] = round(support_bps / 10000, 4)
         source["retrieval"] = {
@@ -193,9 +195,7 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
             "rerank_score": round(1.0 / (RRF_K + rank) + 0.15 * cosine, 8),
         }
         source["support_bps"] = support_bps
-        source["support_status"] = (
-            "supported" if support_bps >= SUPPORT_THRESHOLD_BPS else "insufficient"
-        )
+        source["support_status"] = "supported"
         merged[key] = {"_rrf": 1.0 / (RRF_K + rank), "source": source}
     ranked = sorted(
         merged.values(),
@@ -217,8 +217,10 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
         "manifest_sha256": projection.manifest_sha256,
         "index_released": projection.released,
         "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
-        "candidate_count": len(ranked),
-        "rejected_unsupported": lexical["rejected_unsupported"],
+        "candidate_count": (
+            len(ranked) + len(rejected_ids) + lexical["rejected_unsupported"]
+        ),
+        "rejected_unsupported": lexical["rejected_unsupported"] + len(rejected_ids),
         "conflict_groups": conflict_groups,
     }
 

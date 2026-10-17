@@ -4,6 +4,7 @@ import asyncio
 import json
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -17,6 +18,7 @@ from app.agent.domain import put_fact
 from app.agent.gating import assess_gate
 from app.agent.provider import structured
 from app.agent.schemas import ExpertPlan, KnowledgeResult
+from app.agent.tools import _hybrid_retrieve
 from app.config import get_settings
 from app.db import (
     DecisionEvent,
@@ -70,6 +72,38 @@ def test_empty_answer_retrieval_has_stable_diagnostics():
     assert result["sources"] == []
     assert result["candidate_count"] == 0
     assert result["rejected_unsupported"] == 0
+
+
+def test_hybrid_retrieval_rejects_low_support_semantic_candidate(monkeypatch):
+    monkeypatch.setattr(
+        "app.agent.tools.retrieve_with_diagnostics",
+        lambda *_args, **_kwargs: {
+            "found": False,
+            "retrieval_status": "no_answer",
+            "sources": [],
+            "rejected_unsupported": 0,
+        },
+    )
+    monkeypatch.setattr(
+        "app.agent.tools.active_projection",
+        lambda _db: SimpleNamespace(
+            allows=lambda *_args: True,
+            index_version="test-index",
+            manifest_sha256="a" * 64,
+            released=True,
+        ),
+    )
+    monkeypatch.setattr(
+        "app.agent.tools.vector_store.query",
+        lambda *_args, **_kwargs: [{"id": "weak", "score": 0.05}],
+    )
+
+    result = _hybrid_retrieve(None, "unrelated")
+
+    assert result["found"] is False
+    assert result["sources"] == []
+    assert result["candidate_count"] == 1
+    assert result["rejected_unsupported"] == 1
 
 
 def test_tool_gate_rule_node_and_hash_chain_are_persisted(client):
