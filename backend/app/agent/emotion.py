@@ -3,6 +3,7 @@
 import re
 import unicodedata
 
+from app.agent.response_variants import acknowledgement_for
 from app.agent.schemas import (
     EmotionAssessment,
     EmotionDimensions,
@@ -292,23 +293,7 @@ def apply_response_strategy(content: str, state: dict, locale: str) -> str:
     urgency = assessment.get("urgency", "normal")
     if strategy.get("code") == "escalation_alert":
         return content
-    if locale == "en":
-        prefix = {
-            "dissatisfied": "I understand that this experience has been disappointing.",
-            "enraged": (
-                "This has caused unacceptable frustration. "
-                "I will focus on the fastest next step."
-            ),
-        }.get(level)
-        if not prefix and urgency in {"high", "critical"}:
-            prefix = "I can see this is urgent. I will prioritize the next actionable step."
-    else:
-        prefix = {
-            "dissatisfied": "我理解这次体验让您不满意，我先接着当前记录处理。",
-            "enraged": "这次确实给您添麻烦了，我先直接处理当前最关键的一步。",
-        }.get(level)
-        if not prefix and urgency in {"high", "critical"}:
-            prefix = "我看到您比较着急，我先优先处理当前可执行的一步。"
+    prefix = acknowledgement_for(level, urgency, state, locale)
     if not prefix or content.startswith(prefix):
         return content
     return f"{prefix}{content}"

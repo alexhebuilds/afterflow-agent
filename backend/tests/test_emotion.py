@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from test_api import create, identify, post
 
 from app.agent.emotion import advance_emotion_state, assess_emotion
+from app.agent.response_variants import ACKNOWLEDGEMENT_VARIANTS
 from app.main import app
 from app.model import run_one
 
@@ -95,7 +96,7 @@ def test_multiturn_strategy_changes_in_the_same_turn(client):
     identify(client)
     service = process(client, create(client, "T2080 这次体验很差，处理太慢了"))
     assert service["messages"][-1]["content"].startswith(
-        "我理解这次体验让您不满意，我先接着当前记录处理。"
+        ACKNOWLEDGEMENT_VARIANTS["zh"]["dissatisfied"]
     )
     _, detail = staff_detail(service["service_ref"])
     assert detail["staff"]["emotion"] == {
@@ -112,7 +113,7 @@ def test_multiturn_strategy_changes_in_the_same_turn(client):
 
     service = send(client, service, "你们太垃圾了，马上给我处理")
     assert service["messages"][-1]["content"].startswith(
-        "这次确实给您添麻烦了，我先直接处理当前最关键的一步。"
+        ACKNOWLEDGEMENT_VARIANTS["zh"]["enraged"]
     )
     _, detail = staff_detail(service["service_ref"])
     emotion = detail["staff"]["emotion"]

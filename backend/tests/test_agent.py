@@ -187,7 +187,8 @@ def test_product_disambiguation_and_multi_intent_persistence(client):
     }
     service = process(client, material(client, service, "product", "T8D04"))
     assert service["product"].endswith("T8D04")
-    assert service["action_card"]["field"] == "order_ref"
+    assert service["action_card"] is None
+    assert "快速解决" in service["messages"][-1]["content"]
     assert len(service["tasks"]) == 3
     with SessionLocal() as db:
         s = db.scalar(select(Service))
@@ -919,8 +920,27 @@ def test_staff_verified_unauthorized_dealer_reaches_seller_referred(client):
     )["status"] == "rejected"
 
 
+def test_refund_asks_reason_once_and_allows_immediate_skip(client):
+    identify(client)
+    service = process(client, create(client, "T2080 我要退款"))
+    assert "主要退货原因" in service["messages"][-1]["content"]
+    assert service["action_card"] is None
+
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/messages",
+        {
+            "content": "不用排查，继续退货",
+            "expected_version": service["version"],
+            "use_images": False,
+        },
+    )
+    assert response.status_code == 200, response.text
+    service = process(client, response.json())
+    assert service["action_card"]["field"] == "order_ref"
+
 def test_refund_missing_policy_only_records_manual_request(client):
-    service, _staff, proof_id = authorized_service(client, "T2080 我想退款")
+    service, _staff, proof_id = authorized_service(client, "T2080 我想直接退款")
     for field, data in [
         ("address", "上海市 ***"),
         ("fault_evidence", proof_id),
