@@ -121,6 +121,29 @@ class ProductCategoryClassification(Strict):
     candidates: list[ProductCategoryCandidate] = Field(default_factory=list, max_length=3)
 
 
+class MaterialAnalysis(Strict):
+    """Per-image routing result produced by the first and only vision pass."""
+
+    attachment_index: int = Field(ge=0, le=7)
+    material_type: Literal[
+        "product_photo",
+        "fault_photo",
+        "product_label",
+        "purchase_proof",
+        "order_or_logistics",
+        "package_contents",
+        "other_document",
+        "unclear",
+    ]
+    confidence_bps: ConfidenceBps = 5000
+    category_candidates: list[ProductCategoryCandidate] = Field(
+        default_factory=list,
+        max_length=3,
+    )
+    product_names: list[str] = Field(default_factory=list, max_length=8)
+    visible_text: str | None = Field(default=None, max_length=2000)
+
+
 class ProductCandidate(Strict):
     product_number: str = Field(min_length=2, max_length=80)
     product_id: str | None = Field(default=None, max_length=160)
@@ -272,6 +295,7 @@ class Understanding(Strict):
         default_factory=list,
         max_length=20,
     )
+    material_analyses: list[MaterialAnalysis] = Field(default_factory=list, max_length=8)
     product_resolution: ProductResolution | None = None
     fault_candidates: list[FaultCandidate] = Field(default_factory=list, max_length=20)
     symptom: str = Field(default="", max_length=2000)

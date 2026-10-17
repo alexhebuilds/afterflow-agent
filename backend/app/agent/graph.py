@@ -55,7 +55,7 @@ from app.agent.schemas import (
     NormalizedFact,
     NormalizedRequest,
     OrderInput,
-    ProductCategoryClassification,
+    ProductResolution,
     QAAcceptance,
     ResponseState,
     RuleDecision,
@@ -196,6 +196,114 @@ CLARIFY_FALLBACK_QUESTIONS_EN = {
     "part": "Please specify which part or accessory is involved.",
     "other": "Please provide the missing information.",
 }
+
+
+_PURCHASE_DOCUMENT_PRIMARY = re.compile(
+    r"(?:\binvoice\b|\breceipt\b|proof\s+of\s+purchase|发票|收据|购买凭证)",
+    re.I,
+)
+_PURCHASE_DOCUMENT_SUPPORT = (
+    re.compile(r"(?:invoice\s*(?:no\.?|number)|发票(?:号码|编号))", re.I),
+    re.compile(r"(?:invoice|purchase)\s*date|(?:开票|购买)日期", re.I),
+    re.compile(r"(?:order\s*(?:no\.?|number|#)|订单(?:号|编号))", re.I),
+    re.compile(r"(?:issued\s+by|sold\s+by|seller|merchant|开票方|销售方|商家)", re.I),
+    re.compile(r"(?:items?\s+total|grand\s+total|unit\s+price|VAT|价税合计|含税总额)", re.I),
+)
+_ORDER_REF_PATTERNS = (
+    re.compile(
+        r"(?im)^\s*(?:order\s*(?:number|no\.?|#)|订单(?:编号|号))"
+        r"\s*[:：#-]?\s*([A-Z0-9][A-Z0-9._/-]{1,63})\s*$"
+    ),
+    re.compile(
+        r"(?im)^\s*(?:invoice\s*(?:number|no\.?)|发票(?:编号|号码))"
+        r"\s*[:：#-]?\s*([A-Z0-9][A-Z0-9._/-]{1,63})\s*$"
+    ),
+)
+_PURCHASE_DATE_PATTERN = re.compile(
+    r"(?im)^\s*(?:(?:invoice|purchase)\s*date|(?:开票|购买)日期)"
+    r"\s*[:：-]?\s*(\d{4}[-/.]\d{1,2}[-/.]\d{1,2})"
+)
+_SELLER_PATTERN = re.compile(
+    r"(?im)^\s*(?:issued\s+by|sold\s+by|seller|merchant|开票方|销售方|商家)"
+    r"\s*[:：-]?\s*(?:\n\s*)?([^\n]{2,120})\s*$"
+)
+_DOCUMENT_METADATA_LINE = re.compile(
+    r"(?:invoice|receipt|delivery\s+date|purchase\s+date|order\s*(?:number|no\.?|#)|"
+    r"issued\s+by|sold\s+by|seller|merchant|address|description.*quantity|"
+    r"items?\s+total|shipping\s+total|grand\s+total|\bVAT\b|"
+    r"thank\s+you\s+for\s+choosing|发票|收据|开票日期|购买日期|订单(?:号|编号)|"
+    r"开票方|销售方|地址|价税合计|含税总额|合计)",
+    re.I,
+)
+
+
+def _looks_like_purchase_document(text: str) -> bool:
+    """Correct obvious invoice/receipt routing mistakes from already-read OCR text."""
+    if not text or not _PURCHASE_DOCUMENT_PRIMARY.search(text):
+        return False
+    return sum(bool(pattern.search(text)) for pattern in _PURCHASE_DOCUMENT_SUPPORT) >= 2
+
+
+def _first_match(patterns, text: str) -> str | None:
+    for pattern in patterns:
+        match = pattern.search(text)
+        if match:
+            return match.group(1).strip()
+    return None
+
+
+def _document_product_text(visible_text: str) -> str:
+    """Remove invoice metadata that can resemble compact product numbers."""
+    return "\n".join(
+        line.strip()
+        for line in visible_text.splitlines()
+        if line.strip() and not _DOCUMENT_METADATA_LINE.search(line)
+    )
+
+
+def _normalized_ocr_date(raw: str) -> str:
+    year, month, day = raw.replace("/", "-").replace(".", "-").split("-")
+    return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
+
+
+def _normalize_document_materials(parsed: Understanding) -> Understanding:
+    """Use deterministic document markers as a guardrail around model classification.
+
+    OCR values remain inferred current-service evidence. This correction only picks the
+    safe intake path; it never verifies ownership, dealer authorization, or warranty.
+    """
+    normalized = []
+    document_texts = []
+    for item in parsed.material_analyses:
+        visible_text = (item.visible_text or "").strip()
+        if _looks_like_purchase_document(visible_text):
+            item = item.model_copy(
+                update={
+                    "material_type": "purchase_proof",
+                    "confidence_bps": max(item.confidence_bps, 8000),
+                    "category_candidates": [],
+                }
+            )
+        normalized.append(item)
+        if item.material_type == "purchase_proof" and visible_text:
+            document_texts.append(visible_text)
+
+    updates = {"material_analyses": normalized}
+    if document_texts:
+        text = "\n".join(document_texts)
+        if not parsed.order_ref:
+            order_ref = _first_match(_ORDER_REF_PATTERNS, text)
+            if order_ref:
+                updates["order_ref"] = order_ref
+        if not parsed.purchase_date:
+            match = _PURCHASE_DATE_PATTERN.search(text)
+            if match:
+                updates["purchase_date"] = _normalized_ocr_date(match.group(1))
+        if not parsed.seller:
+            match = _SELLER_PATTERN.search(text)
+            if match:
+                updates["seller"] = match.group(1).strip(" :-")
+    return parsed.model_copy(update=updates)
 
 
 _VISUAL_DEPENDENT_REQUEST = re.compile(
@@ -771,9 +879,6 @@ async def execute_graph(runtime, initial):
     understanding_configured = bool(
         settings.llm_api_key and (settings.llm_understand_model or settings.llm_model)
     )
-    category_model_configured = bool(
-        settings.llm_api_key and settings.llm_identify_model and settings.llm_vision
-    )
 
     async def understand(state):
         runtime.checkpoint(
@@ -910,52 +1015,10 @@ async def execute_graph(runtime, initial):
             context_categories=prior_product_scope.get("categories", []),
             candidate_categories=(item.category for item in local.product_candidates),
         )
-        if images and product_scope.status == "needs_category" and category_model_configured:
-            try:
-                category_classification = await structured(
-                    ProductCategoryClassification,
-                    "Classify only the broad product category visible in the supplied images. "
-                    "Identify the primary powered host device or system being serviced, even "
-                    "when a detached part is held in the foreground. Treat brushes, covers, "
-                    "filters, cables, trays and other detachable parts as clues to the host "
-                    "device, not as Accessories, whenever a host device or its base is visible. "
-                    "Choose Accessories only when no host device is visible and the accessory "
-                    "itself is clearly the support target. "
-                    "Return up to three ranked candidates and use category values only from "
-                    "allowed_categories. Do not identify a concrete model or infer a category "
-                    "from the user's generic request text. visual_cues must describe directly "
-                    "visible shape or component evidence. Return an empty list when no supported "
-                    "product category is visible.",
-                    {
-                        "message_context": content,
-                        "allowed_categories": list(catalog_categories()),
-                        "category_labels": category_options(),
-                    },
-                    runtime,
-                    images=images,
-                    profile="category",
-                )
-                product_scope = scope_from_visual_categories(
-                    (candidate.category, candidate.confidence_bps)
-                    for candidate in category_classification.candidates
-                )
-            except ProviderError:
-                # An unavailable or ambiguous first-stage classifier falls back
-                # to the category card; it must never open the full catalog.
-                pass
-        try:
-            local_visual_candidates = (
-                retrieve_visual_product_candidates(
-                    images,
-                    limit=8,
-                    categories=product_scope.categories,
-                    product_numbers=product_scope.product_numbers,
-                )
-                if images and product_scope.status == "category"
-                else []
-            )
-        except (CatalogUnavailable, OSError):
-            local_visual_candidates = []
+        # The first visual pass classifies material type and performs OCR together
+        # with normal turn understanding. Category-scoped DINO retrieval runs only
+        # afterwards and only for product imagery, avoiding a second serial VLM call.
+        local_visual_candidates = []
         support_product_number = (
             local.product_resolution.product_number
             if local.product_resolution and local.product_resolution.status == "resolved"
@@ -983,7 +1046,6 @@ async def execute_graph(runtime, initial):
         if (
             understanding_configured
             and not deterministic_product_clarification
-            and not (images and product_scope.status == "needs_category")
             and not local.safety
             and not local.human_requested
             and local.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
@@ -1021,8 +1083,21 @@ async def execute_graph(runtime, initial):
                     "follow-ups from other services. It is the only cross-session care source: "
                     "state only facts present in it, anchor references to service_ref and "
                     "timestamps, and never fabricate familiarity. Product candidates/OCR "
-                    "observations are inferred only. Do not confirm order ownership. For images: "
-                    "product_scope was resolved before this vision call. Never identify a product "
+                    "observations are inferred only. Do not confirm order ownership. For every "
+                    "image, populate exactly one material_analyses item before product reasoning. "
+                    "Classify it as product_photo, fault_photo, product_label, purchase_proof, "
+                    "order_or_logistics, package_contents, other_document, or unclear. For "
+                    "purchase_proof/order/document images, extract visible order_ref, seller or "
+                    "issuer clue, unambiguous purchase_date, product_names and visible_text; leave "
+                    "category_candidates empty and never treat the document layout as a product "
+                    "photo. Invoice, delivery and purchase dates are distinct: use purchase_date "
+                    "only for a visibly labelled purchase or invoice date, never a delivery date. "
+                    "For product/fault/label/package images, return up to three broad "
+                    "category_candidates using allowed_categories only and direct visible cues. "
+                    "Identify the primary powered host device when present; detached parts are "
+                    "clues to the host, not Accessories. Return no category when no supported "
+                    "product is visible. product_scope contains any category already established "
+                    "by text or service context. Never identify a product "
                     "outside allowed_product_numbers. When status=exact_product, do not "
                     "re-identify the product from appearance; use the image for visible text, "
                     "parts, damage and "
@@ -1064,13 +1139,15 @@ async def execute_graph(runtime, initial):
                         "visual_catalog_candidates": [
                             item.model_dump() for item in local_visual_candidates
                         ],
+                        "allowed_categories": list(catalog_categories()),
+                        "category_labels": category_options(),
                         "product_scope": {
                             **product_scope.prompt_payload(),
                             "catalog": compact_scope_catalog(
                                 product_scope,
-                                (item.product_number for item in local_visual_candidates)
-                                if product_scope.status == "category"
-                                else product_scope.product_numbers,
+                                product_scope.product_numbers
+                                if product_scope.status == "exact_product"
+                                else (),
                             ),
                         },
                     },
@@ -1094,8 +1171,111 @@ async def execute_graph(runtime, initial):
                 "locale": locale_for_language(response_language),
             }
         )
+        parsed = _normalize_document_materials(parsed)
+        material_analyses = list(parsed.material_analyses) if images else []
+        product_material_types = {
+            "product_photo",
+            "fault_photo",
+            "product_label",
+            "package_contents",
+        }
+        product_image_indexes = {
+            item.attachment_index
+            for item in material_analyses
+            if item.material_type in product_material_types
+        }
+        proof_image_indexes = {
+            item.attachment_index
+            for item in material_analyses
+            if item.material_type == "purchase_proof"
+        }
+        # Empty analyses means the provider was unavailable or returned no usable
+        # classification. Preserve the existing safe category-card fallback.
+        product_visual_images = (
+            [item for index, item in enumerate(images) if index in product_image_indexes]
+            if material_analyses
+            else list(images)
+        )
+        purchase_proof_refs = list(
+            dict.fromkeys(
+                images[index].source_attachment_id
+                for index in sorted(proof_image_indexes)
+                if index < len(images)
+            )
+        )
+        if product_scope.status == "needs_category" and product_visual_images:
+            product_scope = scope_from_visual_categories(
+                (
+                    candidate.category,
+                    candidate.confidence_bps,
+                )
+                for item in material_analyses
+                if item.attachment_index in product_image_indexes
+                for candidate in item.category_candidates
+            )
+        if product_visual_images and product_scope.status == "category":
+            try:
+                local_visual_candidates = retrieve_visual_product_candidates(
+                    product_visual_images,
+                    limit=8,
+                    categories=product_scope.categories,
+                    product_numbers=product_scope.product_numbers,
+                )
+            except (CatalogUnavailable, OSError):
+                local_visual_candidates = []
+
+        document_product_texts = list(
+            dict.fromkeys(
+                text.strip()
+                for item in material_analyses
+                if item.material_type in {
+                    "purchase_proof",
+                    "order_or_logistics",
+                    "other_document",
+                }
+                for text in [
+                    *item.product_names,
+                    _document_product_text(item.visible_text or ""),
+                ]
+                if text.strip()
+            )
+        )
         parsed = enrich_understanding(parsed, content)
         parsed = apply_query_support(parsed, query_examples)
+        if document_product_texts and not product_context.get("pn"):
+            document_match = analyze_text(" ".join(document_product_texts))
+            if document_match.product_candidates:
+                attachment_refs = purchase_proof_refs or visual_attachment_refs(images)
+                resolved_document_product = (
+                    document_match.product_resolution.product_number
+                    if document_match.product_resolution.status == "resolved"
+                    else None
+                )
+                document_candidates = [
+                    item
+                    for item in document_match.product_candidates
+                    if not resolved_document_product
+                    or item.product_number.upper() == resolved_document_product.upper()
+                ]
+                existing_numbers = {
+                    item.product_number.upper() for item in parsed.product_candidates
+                }
+                parsed.product_candidates.extend(
+                    item.model_copy(update={"evidence_refs": attachment_refs[:12]})
+                    for item in document_candidates
+                    if item.product_number.upper() not in existing_numbers
+                )
+                candidate_numbers = list(
+                    dict.fromkeys(
+                        item.product_number.upper()
+                        for item in document_candidates
+                    )
+                )
+                parsed.product_resolution = ProductResolution(
+                    status="needs_clarification",
+                    reason_codes=["MATERIAL_OCR_PRODUCT_CANDIDATE"],
+                    candidate_product_numbers=candidate_numbers,
+                )
         if product_scope.product_numbers:
             allowed_product_numbers = set(product_scope.product_numbers)
             parsed.visual_observations = [
@@ -1230,6 +1410,7 @@ async def execute_graph(runtime, initial):
                     confidence_bps=parsed.field_confidences_bps.get("product", 5000),
                     confidence_method=get_settings().gate_calibration_version,
                 )
+            material_source_ref = purchase_proof_refs[0] if purchase_proof_refs else msg.id
             for field in ("order_ref", "country", "seller", "purchase_date", "sn"):
                 candidate = getattr(parsed, field)
                 if candidate and not value(facts(db, service), field):
@@ -1238,10 +1419,31 @@ async def execute_graph(runtime, initial):
                         service,
                         field,
                         candidate,
-                        msg.id,
+                        material_source_ref,
                         kind="model_inference",
                         status="inferred",
                         confidence_bps=parsed.field_confidences_bps.get(field, 5000),
+                        confidence_method=get_settings().gate_calibration_version,
+                    )
+            if purchase_proof_refs:
+                proof_fact = facts(db, service).get("purchase_proof")
+                if not proof_fact or proof_fact.status != "confirmed":
+                    put_fact(
+                        db,
+                        service,
+                        "purchase_proof",
+                        purchase_proof_refs[0],
+                        purchase_proof_refs[0],
+                        kind="model_inference",
+                        status="inferred",
+                        confidence_bps=max(
+                            (
+                                item.confidence_bps
+                                for item in material_analyses
+                                if item.material_type == "purchase_proof"
+                            ),
+                            default=5000,
+                        ),
                         confidence_method=get_settings().gate_calibration_version,
                     )
             visual_evidence = bind_visual_evidence(parsed, images)
@@ -1629,12 +1831,17 @@ async def execute_graph(runtime, initial):
                 "task_refs": [t.id for t in active_tasks(db, service)],
                 "emotion": emotion_state.model_dump(),
                 "product_scope": product_scope.prompt_payload(),
+                "material_context": {
+                    "analyses": [item.model_dump() for item in material_analyses],
+                    "purchase_proof_refs": purchase_proof_refs,
+                    "product_visual_refs": visual_attachment_refs(product_visual_images),
+                },
                 "pending_product_category": (
                     {
-                        "attachment_refs": visual_attachment_refs(images),
+                        "attachment_refs": visual_attachment_refs(product_visual_images),
                         "source_message_id": msg.id,
                     }
-                    if images and product_scope.status == "needs_category"
+                    if product_visual_images and product_scope.status == "needs_category"
                     else None
                 ),
                 "service_context": {
@@ -2676,6 +2883,30 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         )
 
     product_scope = service.agent_state.get("product_scope") or {}
+    material_context = service.agent_state.get("material_context") or {}
+    purchase_proof_refs = material_context.get("purchase_proof_refs") or []
+    if not pn and purchase_proof_refs:
+        candidate_numbers = (understanding.get("product_resolution") or {}).get(
+            "candidate_product_numbers", []
+        )
+        options = product_options(candidate_numbers) if candidate_numbers else {}
+        return response(
+            (
+                "A purchase document was detected and its visible fields were saved as "
+                "unconfirmed candidates for this service. Select the product this request is for."
+                if locale == "en"
+                else "已识别为购买凭证，并将可见信息作为本服务内的待确认候选保存。"
+                "请选择本次需要处理的产品。"
+            ),
+            {
+                "id": uid(),
+                "kind": "field",
+                "field": "product",
+                "options": [{"value": key, "label": title} for key, title in options.items()],
+            },
+            kind="clarification",
+            tone=emotion_tier,
+        )
     pending_product_category = service.agent_state.get("pending_product_category") or {}
     if (
         not pn
@@ -2713,9 +2944,9 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 for item in visual_catalog.value.get("value", {}).get("candidates", [])
                 if item.get("product_number")
             ]
-        candidate_numbers = (understanding.get("product_resolution") or {}).get(
-            "candidate_product_numbers", []
-        ) or visual_candidate_numbers
+        candidate_numbers = visual_candidate_numbers or (
+            understanding.get("product_resolution") or {}
+        ).get("candidate_product_numbers", [])
         options = product_options(candidate_numbers) if candidate_numbers else {}
         if options:
             return response(
@@ -2855,10 +3086,9 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 for item in visual_catalog.value.get("value", {}).get("candidates", [])
                 if item.get("product_number")
             ]
-        candidate_numbers = (
-            (understanding.get("product_resolution") or {}).get("candidate_product_numbers", [])
-            or visual_candidate_numbers
-        )
+        candidate_numbers = visual_candidate_numbers or (
+            understanding.get("product_resolution") or {}
+        ).get("candidate_product_numbers", [])
         options = product_options(candidate_numbers) if candidate_numbers else {}
         return response(
             (
