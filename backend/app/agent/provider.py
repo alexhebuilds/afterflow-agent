@@ -39,6 +39,23 @@ class ProviderResult:
     candidate_only: bool
 
 
+def _validate_structured_content(schema, content: str):
+    """Accept a JSON object wrapped in a model-added Markdown fence.
+
+    Some gateway models ignore the native structured-output flag but otherwise
+    return a valid schema object inside a JSON code fence. The boundary remains
+    strict: prose-only or schema-invalid payloads still fail validation.
+    """
+    candidate = content.strip()
+    if candidate.startswith("```"):
+        first_newline = candidate.find("\n")
+        if first_newline >= 0:
+            candidate = candidate[first_newline + 1 :]
+        if candidate.rstrip().endswith("```"):
+            candidate = candidate.rstrip()[:-3].rstrip()
+    return schema.model_validate_json(candidate)
+
+
 def _item_path(item, settings: Settings) -> Path:
     return (
         Path(getattr(item, "path", ""))
@@ -279,6 +296,11 @@ async def structured(
         timeout = settings.llm_understand_timeout
         attempts = max(1, settings.llm_understand_max_attempts)
         max_tokens = settings.llm_understand_max_tokens
+    elif profile == "material":
+        explicit_model = settings.llm_material_model or settings.llm_understand_model or settings.llm_model
+        timeout = settings.llm_material_timeout
+        attempts = max(1, settings.llm_material_max_attempts)
+        max_tokens = min(settings.llm_understand_max_tokens, 1800)
     else:
         explicit_model = None
         timeout = settings.llm_timeout
@@ -310,7 +332,7 @@ async def structured(
                 explicit_model=explicit_model,
                 timeout=timeout,
             )
-            parsed = schema.model_validate_json(result.content)
+            parsed = _validate_structured_content(schema, result.content)
             _runtime_usage(runtime, result, prompt_profile=prompt_profile)
             runtime.guard()
             return parsed
