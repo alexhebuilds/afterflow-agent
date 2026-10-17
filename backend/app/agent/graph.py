@@ -37,6 +37,14 @@ from app.agent.emotion import (
 from app.agent.gating import assess_gate
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError, structured
+from app.agent.question_ranking import (
+    candidate as question_candidate,
+)
+from app.agent.question_ranking import (
+    collect_question_candidates,
+    question_ranking_audit,
+    rank_question_candidates,
+)
 from app.agent.runtime import BudgetExceeded, StaleRun
 from app.agent.schemas import (
     AgentDelegation,
@@ -52,6 +60,7 @@ from app.agent.schemas import (
     OrderInput,
     ProductCategoryClassification,
     QAAcceptance,
+    QuestionCandidate,
     ResponseState,
     RuleDecision,
     RuleInput,
@@ -77,6 +86,7 @@ from app.db import (
     now,
     uid,
 )
+from app.knowledge_release import active_projection, sop_hash
 from app.media import prepare_visual_inputs
 from app.product_scope import (
     catalog_categories,
@@ -612,6 +622,36 @@ def active_tasks(db, service):
     )
 
 
+def ranked_question(
+    db,
+    service,
+    understanding: dict,
+    preferred: QuestionCandidate,
+    *,
+    allowed_fields: set[str] | None = None,
+) -> tuple[QuestionCandidate | None, dict]:
+    candidates = collect_question_candidates(
+        tasks=active_tasks(db, service),
+        evidence=facts(db, service),
+        understanding=understanding,
+        preferred=preferred,
+    )
+    if allowed_fields is not None:
+        candidates = [item for item in candidates if item.field in allowed_fields]
+    question_limit = min(
+        2,
+        (service.agent_state.get("emotion") or {})
+        .get("strategy", {})
+        .get("max_clarification_questions", 2),
+    )
+    ranked = rank_question_candidates(
+        candidates,
+        question_counts=service.agent_state.get("question_counts", {}),
+        per_gap_limit=question_limit,
+    )
+    return (ranked[0] if ranked else None), question_ranking_audit(ranked)
+
+
 def conversation_history(
     db,
     service,
@@ -858,11 +898,7 @@ async def execute_graph(runtime, initial):
                 ],
                 "audio_status": "not_available",
             }
-            if (
-                settings.video_audio_asr_enabled
-                and settings.asr_configured
-                and track.audio_path
-            ):
+            if settings.video_audio_asr_enabled and settings.asr_configured and track.audio_path:
                 try:
                     audio_result = await asyncio.to_thread(
                         transcribe,
@@ -880,8 +916,7 @@ async def execute_graph(runtime, initial):
         direct_requested = settings.video_understanding_mode in {"direct", "hybrid"}
         direct_videos = (
             [item for item in media_items if item.mime.startswith("video/")]
-            if (direct_requested or settings.video_direct_enabled)
-            and settings.llm_video_model
+            if (direct_requested or settings.video_direct_enabled) and settings.llm_video_model
             else []
         )
         direct_video_ids = {item.id for item in direct_videos}
@@ -1594,8 +1629,7 @@ async def execute_graph(runtime, initial):
                             detail=normalized.objective,
                             status=(
                                 "blocked"
-                                if candidate.missing_fields
-                                or candidate.depends_on_request_item_ids
+                                if candidate.missing_fields or candidate.depends_on_request_item_ids
                                 else "in_progress"
                             ),
                             state={
@@ -1684,15 +1718,35 @@ async def execute_graph(runtime, initial):
             except ProviderError:
                 clarification = None
             if clarification and clarification.needs_clarification and clarification.field:
-                pending_clarification = {
-                    "field": clarification.field,
-                    "question": clarification.question or "",
-                    "options": [
-                        {"value": item.value, "label": item.label}
-                        for item in clarification.options
-                    ],
-                    "reason": clarification.reason,
-                }
+                with SessionLocal() as ranking_db:
+                    ranking_service = ranking_db.get(Service, service.id)
+                    selected, ranking_audit = ranked_question(
+                        ranking_db,
+                        ranking_service,
+                        parsed.model_dump(),
+                        question_candidate(
+                            clarification.field,
+                            "model_gap",
+                            task_ids=[
+                                item.id for item in active_tasks(ranking_db, ranking_service)
+                            ],
+                            question=clarification.question,
+                            options=[
+                                {"value": item.value, "label": item.label}
+                                for item in clarification.options
+                            ],
+                        ),
+                        allowed_fields=set(CLARIFIABLE_FIELDS),
+                    )
+                if selected:
+                    pending_clarification = {
+                        "field": selected.field,
+                        "question": selected.question or "",
+                        "options": [item.model_dump() for item in selected.options],
+                        "reason": clarification.reason,
+                        "question_id": selected.question_id,
+                        "ranking_audit": ranking_audit,
+                    }
         if pending_clarification:
             result = {
                 "understanding": parsed.model_dump(),
@@ -2075,7 +2129,7 @@ async def execute_graph(runtime, initial):
                 knowledge = (diagnostic.state.get("knowledge") or {}) if diagnostic else {}
                 no_answer = (
                     bool(knowledge)
-                    and knowledge.get("status") == "no_answer"
+                    and knowledge.get("retrieval_status") == "no_answer"
                     and not knowledge.get("sop_id")
                     and not (diagnostic.state.get("sop_exhausted") if diagnostic else False)
                 )
@@ -2107,15 +2161,39 @@ async def execute_graph(runtime, initial):
                 except ProviderError:
                     clarification = None
                 if clarification and clarification.needs_clarification and clarification.field:
-                    pending_clarification = {
-                        "field": clarification.field,
-                        "question": clarification.question or "",
-                        "options": [
-                            {"value": item.value, "label": item.label}
-                            for item in clarification.options
-                        ],
-                        "reason": clarification.reason,
-                    }
+                    with SessionLocal() as ranking_db:
+                        ranking_service = ranking_db.get(Service, state["session_id"])
+                        selected, ranking_audit = ranked_question(
+                            ranking_db,
+                            ranking_service,
+                            understanding,
+                            question_candidate(
+                                clarification.field,
+                                "model_gap",
+                                task_ids=[
+                                    item.id
+                                    for item in active_tasks(
+                                        ranking_db,
+                                        ranking_service,
+                                    )
+                                ],
+                                question=clarification.question,
+                                options=[
+                                    {"value": item.value, "label": item.label}
+                                    for item in clarification.options
+                                ],
+                            ),
+                            allowed_fields=set(CLARIFIABLE_FIELDS),
+                        )
+                    if selected:
+                        pending_clarification = {
+                            "field": selected.field,
+                            "question": selected.question or "",
+                            "options": [item.model_dump() for item in selected.options],
+                            "reason": clarification.reason,
+                            "question_id": selected.question_id,
+                            "ranking_audit": ranking_audit,
+                        }
         if pending_clarification:
             result = {
                 "result_refs": refs,
@@ -2188,9 +2266,7 @@ async def execute_graph(runtime, initial):
                 raise StaleRun()
             understanding = service.agent_state.get("understanding") or {}
             locale = understanding.get("locale", "zh-CN")
-            response_language = normalize_language(
-                understanding.get("response_language") or locale
-            )
+            response_language = normalize_language(understanding.get("response_language") or locale)
             emotion_strategy = (service.agent_state.get("emotion") or {}).get("strategy", {})
             question = pending.get("question") or CLARIFY_FALLBACK_QUESTIONS.get(
                 field, CLARIFY_FALLBACK_QUESTIONS["other"]
@@ -2225,6 +2301,7 @@ async def execute_graph(runtime, initial):
                 service.agent_state = {
                     **service.agent_state,
                     "question_counts": {**counts, field: attempts},
+                    "question_ranking": pending.get("ranking_audit", {}),
                     "response": response_state.model_dump(),
                     "action_card": None,
                     "result_refs": state.get("result_refs", []),
@@ -2251,7 +2328,7 @@ async def execute_graph(runtime, initial):
                 locale=locale,
                 response_language=response_language,
                 emotion_strategy=emotion_strategy.get("code", "standard"),
-                question_id=field,
+                question_id=pending.get("question_id") or field,
                 next_action="reply",
                 commitment_level="informational",
                 action_card_ref=card["id"],
@@ -2263,6 +2340,7 @@ async def execute_graph(runtime, initial):
             service.agent_state = {
                 **service.agent_state,
                 "question_counts": {**counts, field: attempts},
+                "question_ranking": pending.get("ranking_audit", {}),
                 "response": response_state.model_dump(),
                 "action_card": card,
                 "citations": [],
@@ -2383,15 +2461,22 @@ def expert_graph(runtime, binding, configured):
         knowledge_task_kind = ""
         if role == "knowledge":
             with SessionLocal() as db:
+                projection = active_projection(db)
                 sops = find_sops(
                     db,
                     binding.task_input.product,
                     binding.task_input.query,
                     db.get(Service, binding.session_id),
                 )
+                sops = [sop for sop in sops if projection.allows("sop", sop.id, sop_hash(sop))]
                 task = db.get(Task, binding.service_task_id)
                 knowledge_task_kind = task.kind if task else ""
-        if role == "knowledge" and configured and output.sources:
+        if (
+            role == "knowledge"
+            and configured
+            and output.retrieval_status == "answerable"
+            and output.sources
+        ):
             selection = await structured(
                 KnowledgeSelection,
                 "Select only sources which support this symptom; empty selection means no answer. "
@@ -2416,6 +2501,7 @@ def expert_graph(runtime, binding, configured):
             # discards every retrieved source is a no_answer outcome, not a
             # found one, otherwise the KnowledgeResult validator rejects it.
             output.found = bool(output.sources or output.sop_id)
+            output.retrieval_status = "answerable" if output.found else "no_answer"
         if role == "knowledge":
             selected_sops = [sop for sop in sops if not output.sop_id or sop.id == output.sop_id]
             output.hypotheses = (
@@ -2501,9 +2587,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
     pn = value(evidence, "product")
     tasks = active_tasks(db, service)
     locale = understanding.get("locale", "zh-CN")
-    response_language = normalize_language(
-        understanding.get("response_language") or locale
-    )
+    response_language = normalize_language(understanding.get("response_language") or locale)
     emotion_state = service.agent_state.get("emotion", {})
     emotion_assessment = emotion_state.get("assessment", {})
     emotion_strategy = emotion_state.get("strategy", {})
@@ -2547,7 +2631,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             response_language=response_language,
             emotion_tone=tone or emotion_tier,
             emotion_strategy=emotion_strategy.get("code", "standard"),
-            question_id=card.get("field") if card else None,
+            question_id=(card.get("question_id") or card.get("field") if card else None),
             next_action=next_action,
             commitment_level=(
                 "candidate"
@@ -2589,20 +2673,38 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
 
     def question(field, options=None):
         counts = service.agent_state.get("question_counts", {})
-        # Typed responses do not count as ineffective attempts; repeated unanswered prompts do.
-        attempts = counts.get(field, 0) + 1
-        service.agent_state = {
-            **service.agent_state,
-            "question_counts": {**counts, field: attempts},
-        }
-        question_limit = emotion_strategy.get("max_clarification_questions", 2)
-        if attempts > question_limit:
+        preferred = question_candidate(
+            field,
+            "task_dependency",
+            task_ids=[item.id for item in tasks],
+            answerability="choice" if options else "free_text",
+            user_burden=1,
+            is_required=True,
+            risk_level="high"
+            if any(item.kind in {"after_sales", "logistics", "policy"} for item in tasks)
+            else "normal",
+            options=options or [],
+        )
+        selected, ranking_audit = ranked_question(
+            db,
+            service,
+            understanding,
+            preferred,
+        )
+        if not selected:
             request_handoff(db, service, "当前信息仍无法核实，等待工作人员协助")
             return response(
                 "当前信息仍无法核实，已请求工作人员协助。",
                 kind="escalation",
                 next_action="wait_human",
             )
+        field = selected.field
+        attempts = counts.get(field, 0) + 1
+        service.agent_state = {
+            **service.agent_state,
+            "question_counts": {**counts, field: attempts},
+            "question_ranking": ranking_audit,
+        }
         # Prefer model-driven missing_info descriptions over default FIELD_QUESTIONS
         if missing_info and field in {
             "product",
@@ -2615,10 +2717,23 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             hint = next((m for m in missing_info if field in m.casefold()), "")
             text = hint or (EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field])
         else:
-            text = EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field]
+            questions = EN_FIELD_QUESTIONS if locale == "en" else FIELD_QUESTIONS
+            fallback = (
+                CLARIFY_FALLBACK_QUESTIONS_EN if locale == "en" else CLARIFY_FALLBACK_QUESTIONS
+            )
+            text = selected.question or questions.get(
+                field,
+                fallback.get(field, fallback["other"]),
+            )
         return response(
             text,
-            {"id": uid(), "kind": "field", "field": field, "options": options or []},
+            {
+                "id": uid(),
+                "kind": "field",
+                "field": field,
+                "question_id": selected.question_id,
+                "options": [item.model_dump() for item in selected.options],
+            },
         )
 
     if emotion_strategy.get("handoff_required"):
@@ -2850,10 +2965,9 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 for item in visual_catalog.value.get("value", {}).get("candidates", [])
                 if item.get("product_number")
             ]
-        candidate_numbers = (
-            (understanding.get("product_resolution") or {}).get("candidate_product_numbers", [])
-            or visual_candidate_numbers
-        )
+        candidate_numbers = (understanding.get("product_resolution") or {}).get(
+            "candidate_product_numbers", []
+        ) or visual_candidate_numbers
         options = product_options(candidate_numbers) if candidate_numbers else {}
         return response(
             (
@@ -3080,10 +3194,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 next_action="review_proposal",
             )
     if diagnostic:
-        if (
-            diagnostic.kind == "usage"
-            and installation_preference_unclear(diagnostic.detail)
-        ):
+        if diagnostic.kind == "usage" and installation_preference_unclear(diagnostic.detail):
             return response(
                 "你是想自己操作并查看教程，还是希望寻找安装服务？",
                 kind="clarification",
@@ -3196,6 +3307,20 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         citations = [*sources, *resources]
         if knowledge.get("status") == "error":
             raise ProviderError("KNOWLEDGE_EXPERT_FAILED")
+        if knowledge.get("retrieval_status") == "conflict":
+            request_handoff(
+                db,
+                service,
+                "已发布资料存在未解决冲突，等待工作人员核实",
+            )
+            return response(
+                "当前已发布资料存在相互冲突的依据，系统不会选择其中一项作答；"
+                "冲突来源已保留并转交工作人员核实。",
+                citations=citations,
+                kind="escalation",
+                next_action="wait_human",
+                evidence_bindings=hypothesis_bindings,
+            )
         if diagnostic.kind == "usage" and citations:
             if not gate("guidance", ["product"], signals=[9000], task=diagnostic):
                 return response(
@@ -3204,21 +3329,13 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                     next_action="wait_human",
                 )
             diagnostic.status = "completed"
-            has_documents = any(
-                item.get("kind") in {"manual", "article"} for item in resources
-            )
+            has_documents = any(item.get("kind") in {"manual", "article"} for item in resources)
             has_videos = any(item.get("kind") == "video" for item in resources)
             content = "已找到适用于该产品的资料，请查看原文和适用条件。"
             if has_documents and has_videos:
-                content = (
-                    "已找到适用于该产品的官方文档和视频。"
-                    "文档用于核对步骤，视频仅作操作演示。"
-                )
+                content = "已找到适用于该产品的官方文档和视频。文档用于核对步骤，视频仅作操作演示。"
             elif has_videos:
-                content = (
-                    "已找到适用于该产品的官方视频。"
-                    "视频仅作操作演示，不替代文档依据。"
-                )
+                content = "已找到适用于该产品的官方视频。视频仅作操作演示，不替代文档依据。"
             return response(
                 content,
                 citations=citations,

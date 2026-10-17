@@ -1603,6 +1603,15 @@
           "title": "Locale",
           "type": "string"
         },
+        "response_language": {
+          "default": "zh-CN",
+          "description": "BCP-47 language of the user's current message.",
+          "maxLength": 35,
+          "minLength": 2,
+          "pattern": "^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$",
+          "title": "Response Language",
+          "type": "string"
+        },
         "observations": {
           "items": {
             "type": "string"
@@ -1819,6 +1828,13 @@
           "title": "Locale",
           "type": "string"
         },
+        "response_language": {
+          "default": "zh-CN",
+          "maxLength": 35,
+          "minLength": 2,
+          "title": "Response Language",
+          "type": "string"
+        },
         "objective": {
           "maxLength": 2000,
           "minLength": 1,
@@ -2032,9 +2048,31 @@
           "title": "Product",
           "type": "string"
         },
+        "product_id": {
+          "anyOf": [
+            {
+              "maxLength": 160,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Product Id"
+        },
         "query": {
           "maxLength": 2000,
           "title": "Query",
+          "type": "string"
+        },
+        "locale": {
+          "default": "zh-CN",
+          "enum": [
+            "zh-CN",
+            "en"
+          ],
+          "title": "Locale",
           "type": "string"
         },
         "tried_step_ids": {
@@ -2496,9 +2534,20 @@
           "enum": [
             "supported",
             "no_answer",
+            "conflict",
             "error"
           ],
           "title": "Status",
+          "type": "string"
+        },
+        "retrieval_status": {
+          "default": "no_answer",
+          "enum": [
+            "answerable",
+            "no_answer",
+            "conflict"
+          ],
+          "title": "Retrieval Status",
           "type": "string"
         },
         "found": {
@@ -2516,6 +2565,14 @@
             "type": "object"
           },
           "title": "Sources",
+          "type": "array"
+        },
+        "resources": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "title": "Resources",
           "type": "array"
         },
         "sop_id": {
@@ -2575,6 +2632,17 @@
           "title": "Index Version",
           "type": "string"
         },
+        "manifest_sha256": {
+          "default": "",
+          "maxLength": 64,
+          "title": "Manifest Sha256",
+          "type": "string"
+        },
+        "index_released": {
+          "default": false,
+          "title": "Index Released",
+          "type": "boolean"
+        },
         "support_threshold_bps": {
           "default": 0,
           "maximum": 10000,
@@ -2593,6 +2661,15 @@
           "minimum": 0,
           "title": "Rejected Unsupported",
           "type": "integer"
+        },
+        "conflict_groups": {
+          "items": {
+            "additionalProperties": true,
+            "type": "object"
+          },
+          "maxItems": 20,
+          "title": "Conflict Groups",
+          "type": "array"
         }
       },
       "required": [
@@ -2997,6 +3074,144 @@
       "title": "ClarificationOption",
       "type": "object"
     },
+    "QuestionCandidate": {
+      "additionalProperties": false,
+      "properties": {
+        "question_id": {
+          "maxLength": 80,
+          "minLength": 8,
+          "title": "Question Id",
+          "type": "string"
+        },
+        "field": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "source_kind": {
+          "enum": [
+            "task_dependency",
+            "product_resolution",
+            "diagnostic_hypothesis",
+            "sop_observation",
+            "evidence_conflict",
+            "visual_quality",
+            "model_gap"
+          ],
+          "title": "Source Kind",
+          "type": "string"
+        },
+        "target_task_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Target Task Ids",
+          "type": "array"
+        },
+        "target_hypothesis_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Target Hypothesis Ids",
+          "type": "array"
+        },
+        "expected_effect": {
+          "enum": [
+            "unblock_task",
+            "resolve_conflict",
+            "separate_hypotheses",
+            "select_sop_branch",
+            "improve_evidence"
+          ],
+          "title": "Expected Effect",
+          "type": "string"
+        },
+        "answerability": {
+          "enum": [
+            "choice",
+            "free_text",
+            "upload",
+            "tool_result"
+          ],
+          "title": "Answerability",
+          "type": "string"
+        },
+        "user_burden": {
+          "maximum": 5,
+          "minimum": 0,
+          "title": "User Burden",
+          "type": "integer"
+        },
+        "repeat_penalty": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Repeat Penalty",
+          "type": "integer"
+        },
+        "is_required": {
+          "default": false,
+          "title": "Is Required",
+          "type": "boolean"
+        },
+        "risk_level": {
+          "default": "normal",
+          "enum": [
+            "normal",
+            "high",
+            "critical"
+          ],
+          "title": "Risk Level",
+          "type": "string"
+        },
+        "question": {
+          "anyOf": [
+            {
+              "maxLength": 300,
+              "minLength": 2,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Question"
+        },
+        "options": {
+          "items": {
+            "$ref": "#/$defs/ClarificationOption"
+          },
+          "maxItems": 8,
+          "title": "Options",
+          "type": "array"
+        },
+        "score": {
+          "default": 0,
+          "title": "Score",
+          "type": "integer"
+        },
+        "score_breakdown": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "title": "Score Breakdown",
+          "type": "object"
+        }
+      },
+      "required": [
+        "question_id",
+        "field",
+        "source_kind",
+        "expected_effect",
+        "answerability",
+        "user_burden"
+      ],
+      "title": "QuestionCandidate",
+      "type": "object"
+    },
     "ClarificationRequest": {
       "additionalProperties": false,
       "description": "Model-driven minimal clarification (clarify.v1): one question per turn.\n\nfield is intentionally limited to free-text completion fields only.\nProduct/order/dealer fields stay on the deterministic question() paths.",
@@ -3124,6 +3339,13 @@
             "en"
           ],
           "title": "Locale",
+          "type": "string"
+        },
+        "response_language": {
+          "default": "zh-CN",
+          "maxLength": 35,
+          "minLength": 2,
+          "title": "Response Language",
           "type": "string"
         },
         "emotion_tone": {

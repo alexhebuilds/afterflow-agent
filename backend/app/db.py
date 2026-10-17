@@ -250,6 +250,35 @@ class Knowledge(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class KnowledgeIndexManifest(Base):
+    __tablename__ = "knowledge_index_manifests"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    index_version: Mapped[str] = mapped_column(String(120), unique=True)
+    document_ids: Mapped[list] = mapped_column(JSON, default=list)
+    knowledge_ids: Mapped[list] = mapped_column(JSON, default=list)
+    sop_ids: Mapped[list] = mapped_column(JSON, default=list)
+    source_hashes: Mapped[dict] = mapped_column(JSON, default=dict)
+    build_config: Mapped[dict] = mapped_column(JSON, default=dict)
+    evaluation_report_id: Mapped[str | None] = mapped_column(String(120))
+    manifest_sha256: Mapped[str] = mapped_column(String(64), unique=True)
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class KnowledgeIndexPointer(Base):
+    __tablename__ = "knowledge_index_pointers"
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    manifest_id: Mapped[str] = mapped_column(
+        ForeignKey("knowledge_index_manifests.id"),
+    )
+    previous_manifest_id: Mapped[str | None] = mapped_column(
+        ForeignKey("knowledge_index_manifests.id"),
+    )
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    switched_by: Mapped[str] = mapped_column(String(80))
+    switched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 class SandboxOrder(Base):
     __tablename__ = "sandbox_orders"
     order_ref: Mapped[str] = mapped_column(String(64), primary_key=True)
@@ -343,6 +372,10 @@ class Evidence(Base):
         CheckConstraint(
             "confidence_bps >= 0 AND confidence_bps <= 10000",
             name="ck_service_evidence_confidence_bps",
+        ),
+        CheckConstraint(
+            "status IN ('missing', 'inferred', 'confirmed', 'conflict')",
+            name="ck_service_evidence_status",
         ),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)

@@ -517,6 +517,18 @@ class Understanding(BaseModel):
     human_requested: bool | None = Field(False, title='Human Requested')
     emotion_tier: EmotionTier | None = Field('neutral', title='Emotion Tier')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: (
+        constr(
+            pattern=r'^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$',
+            min_length=2,
+            max_length=35,
+        )
+        | None
+    ) = Field(
+        'zh-CN',
+        description="BCP-47 language of the user's current message.",
+        title='Response Language',
+    )
     observations: List[str] | None = Field(None, max_length=12, title='Observations')
     visual_observations: List[VisualObservation] | None = Field(
         None, max_length=12, title='Visual Observations'
@@ -597,6 +609,9 @@ class NormalizedRequest(BaseModel):
     )
     input_hash: constr(pattern=r'^[0-9a-f]{64}$') = Field(..., title='Input Hash')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: constr(min_length=2, max_length=35) | None = Field(
+        'zh-CN', title='Response Language'
+    )
     objective: constr(min_length=1, max_length=2000) = Field(..., title='Objective')
     dialogue_act: DialogueAct | None = Field('unknown', title='Dialogue Act')
     intents: List[IntentCandidate] = Field(
@@ -651,7 +666,9 @@ class KnowledgeInput(BaseModel):
     )
     agent_role: Literal['knowledge'] = Field('knowledge', title='Agent Role')
     product: str = Field(..., title='Product')
+    product_id: constr(max_length=160) | None = Field(None, title='Product Id')
     query: constr(max_length=2000) = Field(..., title='Query')
+    locale: Locale | None = Field('zh-CN', title='Locale')
     tried_step_ids: List[str] | None = Field(None, title='Tried Step Ids')
 
 
@@ -777,7 +794,14 @@ class DiagnosticHypothesis(BaseModel):
 class Status5(StrEnum):
     supported = 'supported'
     no_answer = 'no_answer'
+    conflict = 'conflict'
     error = 'error'
+
+
+class RetrievalStatus(StrEnum):
+    answerable = 'answerable'
+    no_answer = 'no_answer'
+    conflict = 'conflict'
 
 
 class KnowledgeResult(BaseModel):
@@ -786,9 +810,13 @@ class KnowledgeResult(BaseModel):
     )
     agent_role: Literal['knowledge'] = Field('knowledge', title='Agent Role')
     status: Status5 = Field(..., title='Status')
+    retrieval_status: RetrievalStatus | None = Field(
+        'no_answer', title='Retrieval Status'
+    )
     found: bool | None = Field(False, title='Found')
     product: str = Field(..., title='Product')
     sources: List[Dict[str, Any]] | None = Field(None, title='Sources')
+    resources: List[Dict[str, Any]] | None = Field(None, title='Resources')
     sop_id: str | None = Field(None, title='Sop Id')
     step_index: int | None = Field(None, title='Step Index')
     source_ids: List[str] | None = Field(None, title='Source Ids')
@@ -798,11 +826,16 @@ class KnowledgeResult(BaseModel):
     retrieval_mode: constr(max_length=120) | None = Field('', title='Retrieval Mode')
     vector_kind: constr(max_length=120) | None = Field('', title='Vector Kind')
     index_version: constr(max_length=120) | None = Field('', title='Index Version')
+    manifest_sha256: constr(max_length=64) | None = Field('', title='Manifest Sha256')
+    index_released: bool | None = Field(False, title='Index Released')
     support_threshold_bps: conint(ge=0, le=10000) | None = Field(
         0, title='Support Threshold Bps'
     )
     candidate_count: conint(ge=0) | None = Field(0, title='Candidate Count')
     rejected_unsupported: conint(ge=0) | None = Field(0, title='Rejected Unsupported')
+    conflict_groups: List[Dict[str, Any]] | None = Field(
+        None, max_length=20, title='Conflict Groups'
+    )
 
 
 class Status6(StrEnum):
@@ -934,6 +967,66 @@ class ClarificationOption(BaseModel):
     label: constr(min_length=1, max_length=200) = Field(..., title='Label')
 
 
+class SourceKind(StrEnum):
+    task_dependency = 'task_dependency'
+    product_resolution = 'product_resolution'
+    diagnostic_hypothesis = 'diagnostic_hypothesis'
+    sop_observation = 'sop_observation'
+    evidence_conflict = 'evidence_conflict'
+    visual_quality = 'visual_quality'
+    model_gap = 'model_gap'
+
+
+class ExpectedEffect(StrEnum):
+    unblock_task = 'unblock_task'
+    resolve_conflict = 'resolve_conflict'
+    separate_hypotheses = 'separate_hypotheses'
+    select_sop_branch = 'select_sop_branch'
+    improve_evidence = 'improve_evidence'
+
+
+class Answerability(StrEnum):
+    choice = 'choice'
+    free_text = 'free_text'
+    upload = 'upload'
+    tool_result = 'tool_result'
+
+
+class RiskLevel(StrEnum):
+    normal = 'normal'
+    high = 'high'
+    critical = 'critical'
+
+
+class QuestionCandidate(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    question_id: constr(min_length=8, max_length=80) = Field(..., title='Question Id')
+    field: constr(min_length=1, max_length=80) = Field(..., title='Field')
+    source_kind: SourceKind = Field(..., title='Source Kind')
+    target_task_ids: List[str] | None = Field(
+        None, max_length=20, title='Target Task Ids'
+    )
+    target_hypothesis_ids: List[str] | None = Field(
+        None, max_length=20, title='Target Hypothesis Ids'
+    )
+    expected_effect: ExpectedEffect = Field(..., title='Expected Effect')
+    answerability: Answerability = Field(..., title='Answerability')
+    user_burden: conint(ge=0, le=5) = Field(..., title='User Burden')
+    repeat_penalty: conint(ge=0) | None = Field(0, title='Repeat Penalty')
+    is_required: bool | None = Field(False, title='Is Required')
+    risk_level: RiskLevel | None = Field('normal', title='Risk Level')
+    question: constr(min_length=2, max_length=300) | None = Field(
+        None, title='Question'
+    )
+    options: List[ClarificationOption] | None = Field(
+        None, max_length=8, title='Options'
+    )
+    score: int | None = Field(0, title='Score')
+    score_breakdown: Dict[str, int] | None = Field(None, title='Score Breakdown')
+
+
 class Field1(StrEnum):
     symptom = 'symptom'
     error_code = 'error_code'
@@ -1026,6 +1119,9 @@ class ResponseState(BaseModel):
     content: constr(min_length=1, max_length=16000) = Field(..., title='Content')
     response_type: ResponseType = Field(..., title='Response Type')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: constr(min_length=2, max_length=35) | None = Field(
+        'zh-CN', title='Response Language'
+    )
     emotion_tone: EmotionTone | None = Field('neutral', title='Emotion Tone')
     emotion_strategy: EmotionStrategy1 | None = Field(
         'standard', title='Emotion Strategy'

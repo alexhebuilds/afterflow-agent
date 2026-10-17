@@ -22,7 +22,8 @@ from app.agent.schemas import (
 from app.catalog import CatalogUnavailable, enrich_resource_reference
 from app.config import get_settings
 from app.db import Service, ServiceCase, SessionLocal, Task, ToolRun, now
-from app.knowledge import SUPPORT_THRESHOLD_BPS, retrieve_with_diagnostics
+from app.knowledge import SUPPORT_THRESHOLD_BPS, detect_conflicts, retrieve_with_diagnostics
+from app.knowledge_release import active_projection, sop_hash
 from app.video_recommendation import (
     recommend_official_documents,
     recommend_official_videos,
@@ -136,10 +137,26 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
     向量库不可用时降级为纯 BM25，不影响知识检索主链路。
     """
     lexical = retrieve_with_diagnostics(db, query, limit=limit, product=product)
+    if lexical["retrieval_status"] == "conflict":
+        return {
+            **lexical,
+            "retrieval_mode": HYBRID_RETRIEVAL_MODE,
+            "vector_kind": HYBRID_VECTOR_KIND,
+        }
+    projection = active_projection(db)
     try:
         semantic = vector_store.query(query, limit=limit, product=product)
     except Exception:
         semantic = []
+    semantic = [
+        source
+        for source in semantic
+        if projection.allows(
+            "document",
+            str(source.get("document_id") or ""),
+            str(source.get("content_sha256") or source.get("sha256") or ""),
+        )
+    ]
     merged: dict[str, dict] = {}
     for rank, source in enumerate(lexical["sources"], start=1):
         merged[str(source["id"])] = {"_rrf": 1.0 / (RRF_K + rank), "source": source}
@@ -163,6 +180,8 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
             )
             continue
         support_bps = int(min(1.0, cosine) * 10000)
+        if support_bps < SUPPORT_THRESHOLD_BPS:
+            continue
         source["confidence"] = round(support_bps / 10000, 4)
         source["retrieval"] = {
             "mode": HYBRID_RETRIEVAL_MODE,
@@ -183,15 +202,24 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
         key=lambda item: (-item["_rrf"], str(item["source"]["id"])),
     )
     sources = [item["source"] for item in ranked[:limit]]
+    conflict_groups, conflicting_ids = detect_conflicts(sources)
+    if conflict_groups:
+        sources = [source for source in sources if str(source["id"]) in conflicting_ids]
     return {
         "found": bool(sources),
+        "retrieval_status": (
+            "conflict" if conflict_groups else "answerable" if sources else "no_answer"
+        ),
         "sources": sources,
         "retrieval_mode": HYBRID_RETRIEVAL_MODE,
         "vector_kind": HYBRID_VECTOR_KIND,
-        "index_version": HYBRID_INDEX_VERSION,
+        "index_version": projection.index_version,
+        "manifest_sha256": projection.manifest_sha256,
+        "index_released": projection.released,
         "support_threshold_bps": SUPPORT_THRESHOLD_BPS,
         "candidate_count": len(ranked),
-        "rejected_unsupported": 0,
+        "rejected_unsupported": lexical["rejected_unsupported"],
+        "conflict_groups": conflict_groups,
     }
 
 
@@ -272,6 +300,7 @@ async def _execute(binding, tool_id: str):
         if tool_id != "retrieve_knowledge":
             raise ToolExecutionError("TOOL_ROLE_MISMATCH")
         with SessionLocal() as db:
+            projection = active_projection(db)
             retrieval = _hybrid_retrieve(
                 db,
                 binding.task_input.query,
@@ -284,6 +313,7 @@ async def _execute(binding, tool_id: str):
                 binding.task_input.query,
                 db.get(Service, binding.session_id),
             )
+            sops = [sop for sop in sops if projection.allows("sop", sop.id, sop_hash(sop))]
             task = db.get(Task, binding.service_task_id)
             resources = []
             if binding.task_input.product_id:
@@ -311,9 +341,19 @@ async def _execute(binding, tool_id: str):
                 for resource in resources
                 if str(resource.get("id") or "") not in source_resource_ids
             ]
-            found = bool(retrieval["found"] or sops or resources)
+            retrieval_status = retrieval["retrieval_status"]
+            found = bool(retrieval["found"] or sops)
+            if retrieval_status != "conflict":
+                retrieval_status = "answerable" if found else "no_answer"
             return KnowledgeResult(
-                status="supported" if found else "no_answer",
+                status=(
+                    "conflict"
+                    if retrieval_status == "conflict"
+                    else "supported"
+                    if found
+                    else "no_answer"
+                ),
+                retrieval_status=retrieval_status,
                 found=found,
                 product=binding.task_input.product,
                 sources=sources,
@@ -331,9 +371,12 @@ async def _execute(binding, tool_id: str):
                 retrieval_mode=retrieval["retrieval_mode"],
                 vector_kind=retrieval["vector_kind"],
                 index_version=retrieval["index_version"],
+                manifest_sha256=retrieval["manifest_sha256"],
+                index_released=retrieval["index_released"],
                 support_threshold_bps=retrieval["support_threshold_bps"],
                 candidate_count=retrieval["candidate_count"],
                 rejected_unsupported=retrieval["rejected_unsupported"],
+                conflict_groups=retrieval["conflict_groups"],
             )
     if role == "rule":
         if tool_id not in {
@@ -521,9 +564,7 @@ async def execute_case_tool(
             "line_id": case.snapshot.get("line_id"),
             "address_ref": (case.snapshot.get("address") or {}).get("address_ref"),
             "address_version": (case.snapshot.get("address") or {}).get("version"),
-            "sn_suffix": (
-                f"***{case.snapshot['sn'][-4:]}" if case.snapshot.get("sn") else None
-            ),
+            "sn_suffix": (f"***{case.snapshot['sn'][-4:]}" if case.snapshot.get("sn") else None),
             "evidence_refs": case.snapshot.get("evidence_refs", []),
         }
         if tool_id == "sync_case":
@@ -538,9 +579,7 @@ async def execute_case_tool(
                 case.version if tool_id == "sync_case" else case.snapshot["rule"],
             ]
         )
-    deadline = now() + timedelta(
-        seconds=max(settings.tool_timeout, 1) * settings.tool_max_attempts
-    )
+    deadline = now() + timedelta(seconds=max(settings.tool_timeout, 1) * settings.tool_max_attempts)
     with SessionLocal.begin() as db:
         _lock_idempotency(db, idempotency_key)
         existing = db.scalar(
