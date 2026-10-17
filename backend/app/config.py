@@ -70,6 +70,13 @@ class Settings(BaseSettings):
     # burns the whole completion budget before emitting any content).
     llm_identify_model: str = "hackathon/v_model/nova-pro"
     llm_identify_timeout: float = Field(default=12, gt=0, le=120)
+    # Material/OCR intake (invoice, receipt, order documents) is a document-heavy
+    # vision task. nova-pro intermittently truncates tabular invoice transcripts
+    # mid-JSON on this router; kimi-k3 stays schema-valid at similar or better
+    # latency, so the material profile gets its own model and timeout budget.
+    llm_material_model: str = "hackathon/v_model/kimi-k3"
+    llm_material_timeout: float = Field(default=45, gt=0, le=120)
+    llm_material_max_attempts: int = Field(default=2, ge=1, le=3)
     # Non-Chinese/English replies use a small, bounded localization call only after
     # the grounded response has been selected.
     llm_translate_model: str = "hackathon/v_model/deepseek-v4.1-flash"

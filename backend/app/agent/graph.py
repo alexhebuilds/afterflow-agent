@@ -301,6 +301,28 @@ def _document_product_text(visible_text: str) -> str:
     )
 
 
+# Accessory line items usually name the host machine only as a compatibility
+# reference ("Compatible with eufy Clean X8 Pro", "for eufy X10"). Promoting
+# that host to a product candidate blocks document auto-resolve and forces
+# the buyer to pick between the purchased host and every machine an
+# accessory happens to mention.
+_ACCESSORY_ITEM_PATTERN = re.compile(
+    r"compatible\s+with|适配|适用于|fits\b|for\s+(?:eufy|anker)",
+    re.I,
+)
+_ACCESSORY_NOUN_PATTERN = re.compile(
+    r"\b(?:dust\s*bag|filter|brush|mop|roller|side\s*brush|bag|滤芯|尘袋|拖布|边刷|滚刷)\b",
+    re.I,
+)
+
+
+def _accessory_item_name(name: str) -> bool:
+    """True when a document line item is an accessory rather than a host device."""
+    if not name:
+        return False
+    return bool(_ACCESSORY_ITEM_PATTERN.search(name) or _ACCESSORY_NOUN_PATTERN.search(name))
+
+
 def _normalized_ocr_date(raw: str) -> str:
     year, month, day = raw.replace("/", "-").replace(".", "-").split("-")
     return f"{int(year):04d}-{int(month):02d}-{int(day):02d}"
@@ -378,7 +400,9 @@ async def _fallback_material_intake(
         "order_or_logistics only for tracking, delivery, shipment, or order-state screens that "
         "do not provide purchase evidence. For documents, visible_text must contain only key "
         "evidence lines, use a single newline between lines, contain no repeated blank lines, "
-        "omit navigation/button labels, and stay under 1200 characters. Transcribe the useful "
+        "omit navigation/button labels, and stay under 1200 characters. Never transcribe runs "
+        "of tabs or multiple spaces from table layouts: collapse them to a single space per "
+        "gap, or the JSON output will be truncated and rejected. Transcribe the useful "
         "visible text, "
         "extract complete product_names, order_ref, seller, country, and the visibly labelled "
         "purchase/invoice/order-placed date. Normalize an unambiguous date to YYYY-MM-DD; never "
@@ -1371,7 +1395,7 @@ async def execute_graph(runtime, initial):
             except (CatalogUnavailable, OSError):
                 local_visual_candidates = []
 
-        document_product_texts = list(
+        document_product_names = list(
             dict.fromkeys(
                 text.strip()
                 for item in material_analyses
@@ -1383,11 +1407,21 @@ async def execute_graph(runtime, initial):
                 }
                 for text in [
                     *item.product_names,
-                    _document_product_text(item.visible_text or ""),
+                    *_document_product_text(item.visible_text or "").splitlines(),
                 ]
                 if text.strip()
             )
         )
+        # Accessory line items name other host machines only as a compatibility
+        # reference; keep them out of host-product matching unless the document
+        # contains nothing but accessories (then the compat host is the only
+        # clue and stays as a candidate).
+        host_document_texts = [
+            text
+            for text in document_product_names
+            if not _accessory_item_name(text)
+        ]
+        document_product_texts = host_document_texts or document_product_names
         parsed = enrich_understanding(parsed, content)
         parsed = apply_query_support(parsed, query_examples)
         if document_product_texts and not product_context.get("pn"):
