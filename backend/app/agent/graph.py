@@ -9,6 +9,10 @@ from langgraph.graph import END, START, StateGraph
 from sqlalchemy import select
 
 from app.agent.behavior_contract import behavior_contract_ref, validate_response_behavior
+from app.agent.clarification import (
+    can_ask_clarification,
+    consume_clarification,
+)
 from app.agent.dealer_skill import DEALER_REQUIRED_FIELDS, build_dealer_intake_card
 from app.agent.domain import (
     TERMINAL,
@@ -179,11 +183,6 @@ CLARIFY_INSTRUCTION = (
     "options are optional suggested completions (max 8); leave empty to show a "
     "free-text input. reason is an internal short note, never shown to the user."
 )
-
-
-def clarify_rounds_used(service) -> int:
-    """Total previously asked clarification rounds across all fields."""
-    return sum((service.agent_state.get("question_counts") or {}).values())
 
 
 CLARIFY_FALLBACK_QUESTIONS = {
@@ -1673,7 +1672,7 @@ async def execute_graph(runtime, initial):
             and not parsed.safety
             and not parsed.human_requested
             and parsed.dialogue_act not in {"greeting", "thanks", "acknowledgement"}
-            and clarify_rounds_used(service) < emotion_state.strategy.max_clarification_questions
+            and can_ask_clarification(service, parsed.missing_info)
         ):
             try:
                 clarification = await structured(
@@ -1699,6 +1698,7 @@ async def execute_graph(runtime, initial):
                         for item in clarification.options
                     ],
                     "reason": clarification.reason,
+                    "source": "understanding",
                 }
         if pending_clarification:
             result = {
@@ -2091,13 +2091,11 @@ async def execute_graph(runtime, initial):
                     for key, item in facts(db, reduce_service).items()
                     if item.status == "confirmed"
                 }
-            if no_answer and (
-                clarify_rounds_used(reduce_service)
-                < (reduce_service.agent_state.get("emotion") or {})
-                .get("strategy", {})
-                .get("max_clarification_questions", 2)
-            ):
                 understanding = reduce_service.agent_state.get("understanding", {})
+            if no_answer and can_ask_clarification(
+                reduce_service,
+                understanding.get("missing_info", []),
+            ):
                 try:
                     clarification = await structured(
                         ClarificationRequest,
@@ -2122,6 +2120,7 @@ async def execute_graph(runtime, initial):
                             for item in clarification.options
                         ],
                         "reason": clarification.reason,
+                        "source": "retrieval",
                     }
         if pending_clarification:
             result = {
@@ -2206,10 +2205,11 @@ async def execute_graph(runtime, initial):
                 question = pending.get("question") or CLARIFY_FALLBACK_QUESTIONS_EN.get(
                     field, CLARIFY_FALLBACK_QUESTIONS_EN["other"]
                 )
-            counts = service.agent_state.get("question_counts", {})
-            attempts = counts.get(field, 0) + 1
-            question_limit = emotion_strategy.get("max_clarification_questions", 2)
-            if attempts > question_limit:
+            if not consume_clarification(
+                service,
+                field or "other",
+                pending.get("source") or "model",
+            ):
                 request_handoff(db, service, "当前信息仍无法核实，等待工作人员协助")
                 response_state = ResponseState(
                     content=(
@@ -2231,7 +2231,6 @@ async def execute_graph(runtime, initial):
                 )
                 service.agent_state = {
                     **service.agent_state,
-                    "question_counts": {**counts, field: attempts},
                     "response": response_state.model_dump(),
                     "action_card": None,
                     "result_refs": state.get("result_refs", []),
@@ -2269,7 +2268,6 @@ async def execute_graph(runtime, initial):
             )
             service.agent_state = {
                 **service.agent_state,
-                "question_counts": {**counts, field: attempts},
                 "response": response_state.model_dump(),
                 "action_card": card,
                 "citations": [],
@@ -2594,22 +2592,31 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         request_handoff(db, service, "当前证据置信度不足，等待工作人员核实")
         return False
 
-    def question(field, options=None):
-        counts = service.agent_state.get("question_counts", {})
-        # Typed responses do not count as ineffective attempts; repeated unanswered prompts do.
-        attempts = counts.get(field, 0) + 1
-        service.agent_state = {
-            **service.agent_state,
-            "question_counts": {**counts, field: attempts},
-        }
-        question_limit = emotion_strategy.get("max_clarification_questions", 2)
-        if attempts > question_limit:
+    def clarification(
+        field,
+        content,
+        card=None,
+        *,
+        next_action="reply",
+        tone=None,
+        source="deterministic",
+    ):
+        if not consume_clarification(service, field, source):
             request_handoff(db, service, "当前信息仍无法核实，等待工作人员协助")
             return response(
                 "当前信息仍无法核实，已请求工作人员协助。",
                 kind="escalation",
                 next_action="wait_human",
             )
+        return response(
+            content,
+            card,
+            kind="clarification",
+            next_action=next_action,
+            tone=tone,
+        )
+
+    def question(field, options=None):
         # Prefer model-driven missing_info descriptions over default FIELD_QUESTIONS
         if missing_info and field in {
             "product",
@@ -2623,7 +2630,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             text = hint or (EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field])
         else:
             text = EN_FIELD_QUESTIONS[field] if locale == "en" else FIELD_QUESTIONS[field]
-        return response(
+        return clarification(
+            field,
             text,
             {"id": uid(), "kind": "field", "field": field, "options": options or []},
         )
@@ -2662,7 +2670,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         candidate_payload = candidate_fact.value.get("value", {}) if candidate_fact else {}
         candidates = list(dict.fromkeys([pn, *candidate_payload.get("product_numbers", [])]))
         options = product_options([item for item in candidates if item])
-        return response(
+        return clarification(
+            "product",
             (
                 "The product visible in the image conflicts with the confirmed model. "
                 "Please select the actual product for this request."
@@ -2685,7 +2694,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         and pending_product_category.get("attachment_refs")
     ):
         options = category_options()
-        return response(
+        return clarification(
+            "product_category",
             (
                 "Select the product category first. The image will then be analyzed only "
                 "against products in that category."
@@ -2698,8 +2708,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 "field": "product_category",
                 "options": [{"value": key, "label": title} for key, title in options.items()],
             },
-            kind="clarification",
             tone=emotion_tier,
+            source="product_category",
         )
 
     # Product identity comes before fault-area evidence. An image-only turn may
@@ -2720,7 +2730,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         ) or visual_candidate_numbers
         options = product_options(candidate_numbers) if candidate_numbers else {}
         if options:
-            return response(
+            return clarification(
+                "product",
                 (
                     "The image search produced possible products, but it cannot confirm a "
                     "model. Select the actual product."
@@ -2737,14 +2748,15 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                     "field": "product",
                     "options": [{"value": key, "label": title} for key, title in options.items()],
                 },
-                kind="clarification",
                 tone=emotion_tier,
+                source="product_identity",
             )
 
     part_clarification = evidence.get("visual_part_clarification")
     if part_clarification and part_clarification.status == "inferred":
         payload = part_clarification.value.get("value", {})
-        return response(
+        return clarification(
+            "fault_evidence",
             payload.get("prompt", "当前影像不足以确认部件缺失，请补拍完整视角。"),
             {
                 "id": uid(),
@@ -2752,8 +2764,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 "field": "fault_evidence",
                 "options": [],
             },
-            kind="clarification",
             next_action="provide_evidence",
+            source="visual_part",
         )
 
     visual_clarification = evidence.get("visual_clarification")
@@ -2765,7 +2777,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             # the current turn so a later actionable text description can proceed.
             blocking = visual_clarification_required(understanding)
         if blocking:
-            return response(
+            return clarification(
+                "fault_evidence",
                 payload.get(
                     "prompt",
                     "当前图片无法形成可核验的区域证据，请补拍故障部位。",
@@ -2776,8 +2789,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                     "field": "fault_evidence",
                     "options": [],
                 },
-                kind="clarification",
                 next_action="provide_evidence",
+                source="visual_quality",
             )
 
     if dialogue_act in {"greeting", "thanks", "acknowledgement"} and tasks:
@@ -2862,7 +2875,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             or visual_candidate_numbers
         )
         options = product_options(candidate_numbers) if candidate_numbers else {}
-        return response(
+        return clarification(
+            "product",
             (
                 "The image search produced possible products, but it cannot confirm a model. "
                 "Select the actual product."
@@ -2883,8 +2897,8 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 "field": "product",
                 "options": [{"value": key, "label": title} for key, title in options.items()],
             },
-            kind="clarification",
             tone=emotion_tier,
+            source="product_identity",
         )
     order_result = value(evidence, "order_result", verified=True) or {}
     line = selected_line(evidence)
@@ -2995,13 +3009,14 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             and not all(value(evidence, field) for field in DEALER_REQUIRED_FIELDS)
         ):
             card = build_dealer_intake_card(db, service, evidence, card_id=uid())
-            return response(
+            return clarification(
+                "dealer_intake",
                 "官方订单暂未找到。已把本轮提取到的购买信息填入卡片，请核对并补充缺失内容。",
                 card,
-                kind="clarification",
                 next_action=(
                     "provide_evidence" if "purchase_proof" in card["missing_fields"] else "reply"
                 ),
+                source="dealer_intake",
             )
         rule_context = business.state.get("rule_context", {})
         cached_rule = business.state.get("rule")
@@ -3134,10 +3149,11 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             diagnostic.kind == "usage"
             and installation_preference_unclear(diagnostic.detail)
         ):
-            return response(
+            return clarification(
+                "installation_preference",
                 "你是想自己操作并查看教程，还是希望寻找安装服务？",
-                kind="clarification",
                 next_action="reply",
+                source="installation_preference",
             )
         knowledge = diagnostic.state.get("knowledge", {})
         resources = knowledge.get("resources", [])
