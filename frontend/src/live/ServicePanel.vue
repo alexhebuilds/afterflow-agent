@@ -19,6 +19,7 @@ const service = ref<ServiceDetail>()
 const standards = ref<ServiceStandards>()
 const draft = ref('')
 const sideTab = ref<'progress' | 'files'>('progress')
+const inspectorTab = ref<'progress' | 'proof' | 'files'>('progress')
 const busy = ref(false)
 const confirming = ref(false)
 const error = ref('')
@@ -1237,7 +1238,7 @@ async function propose() {
         <span class="badge" :class="service.status">{{ label(service.status) }}</span>
       </div>
       <header v-else class="conversation-heading">
-        <RouterLink to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
+        <RouterLink :to="staff ? '/agent' : '/support/services'" class="detail-back" :aria-label="staff ? '返回服务队列' : '返回我的服务'"><ArrowLeft :size="17" /></RouterLink>
         <div><span>eufy 服务助手</span><h1>你好</h1></div>
         <div class="conversation-heading-actions">
           <button
@@ -1436,7 +1437,7 @@ async function propose() {
         </div>
         <p class="form-hint">您的评价帮助我们改进服务质量。</p>
       </article>
-      <article v-for="item in staff ? service.cases : []" :key="item.id" class="task-card">
+      <article v-for="item in staff ? service.cases : []" :key="item.id" class="task-card staff-case-card">
         <div class="section-heading"><h3>{{ label(item.action_type) }}</h3><span class="badge">{{ label(item.status) }}</span></div>
         <p>{{ item.summary }}</p><p v-if="item.latest_note" class="resolution">工作人员办理反馈：{{ item.latest_note }}</p><p class="quiet">{{ item.case_ref }} · {{ label(item.status) }} · {{ label(item.integration_mode) }}</p>
         <div v-if="staff && !ended" class="button-row">
@@ -1681,7 +1682,15 @@ async function propose() {
       </section>
     </aside>
     <aside v-if="!materialsOpen && staff" class="staff-inspector">
-      <details v-if="service.staff?.handoff_package" open><summary>人工交接包与 SLA</summary>
+      <div class="staff-inspector-tabs" role="tablist" aria-label="服务详情">
+        <button type="button" role="tab" :aria-selected="inspectorTab === 'progress'" :class="{ active: inspectorTab === 'progress' }" @click="inspectorTab = 'progress'">处理情况</button>
+        <button type="button" role="tab" :aria-selected="inspectorTab === 'proof'" :class="{ active: inspectorTab === 'proof' }" @click="inspectorTab = 'proof'">凭证审核 <span v-if="pendingPurchaseReview" class="tab-alert" aria-label="有待审核凭证" /></button>
+        <button type="button" role="tab" :aria-selected="inspectorTab === 'files'" :class="{ active: inspectorTab === 'files' }" @click="inspectorTab = 'files'">文件 <span v-if="service.attachments.length">{{ service.attachments.length }}</span></button>
+      </div>
+      <section v-show="inspectorTab === 'progress'" class="staff-case-summary">
+        <span>{{ service.product }}</span><strong>{{ service.title }}</strong><small>{{ service.service_ref }} · {{ label(service.status) }}</small>
+      </section>
+      <details v-show="inspectorTab === 'progress'" v-if="service.staff?.handoff_package" open><summary>人工交接包与 SLA</summary>
         <p><strong>{{ service.staff.handoff_package.reason }}</strong></p>
         <p class="quiet">交接包 v{{ service.staff.handoff_package.version }} · 优先级 {{ service.staff.handoff_package.priority }} · 证据 v{{ service.staff.handoff_package.evidence_version }}</p>
         <p v-if="service.staff.handoff_sla" class="quiet">首响应截止 {{ date(service.staff.handoff_sla.first_response_due_at) }} · 解决截止 {{ date(service.staff.handoff_sla.resolution_due_at) }}<template v-if="service.staff.handoff_sla.first_responded_at"> · 已于 {{ date(service.staff.handoff_sla.first_responded_at) }} 首响</template></p>
@@ -1715,7 +1724,28 @@ async function propose() {
           <button class="button primary small full" :disabled="busy || !service.can_reply || resolution.summary.length < 5 || !resolution.evidenceRefs.length">提交结构化办结</button>
         </form>
       </details>
-      <details open><summary>证据与业务核验</summary>
+      <section v-show="inspectorTab === 'progress'" class="staff-progress-list" aria-label="处理进度">
+        <div class="staff-progress-heading"><strong>查看进度</strong><span>{{ service.cases.length + service.tasks.length }} 个节点</span></div>
+        <article v-for="item in service.cases" :key="item.id" class="staff-progress-row">
+          <span class="progress-dot" :class="item.status" />
+          <div><strong>{{ label(item.action_type) }}</strong><small>{{ item.summary }}</small><span>{{ label(item.status) }} · {{ item.case_ref }}</span>
+            <div v-if="!ended" class="staff-progress-actions">
+              <button v-if="(item.status === 'recorded' || item.integration_mode === 'sandbox' && item.status === 'accepted') && !item.reviewer_owned" class="text-link" :disabled="busy" @click="reviewCase(item.id, item.version, 'claim')">领取</button>
+              <button v-if="portal.capabilities?.cases && ['human_reviewing', 'manual_review'].includes(item.status)" class="text-link" :disabled="busy" @click="externalCase(item.id, item.version, 'submit')">提交办理</button>
+              <button v-if="item.integration_mode === 'sandbox' && item.reviewer_owned && item.status === 'accepted'" class="text-link" :disabled="busy" @click="sandboxCase(item.id, item.version, 'start_fulfillment')">开始履约</button>
+              <button v-if="item.integration_mode === 'sandbox' && item.reviewer_owned && item.status === 'in_progress'" class="text-link" :disabled="busy" @click="sandboxCase(item.id, item.version, 'complete')">确认完成</button>
+            </div>
+          </div>
+        </article>
+        <article v-for="task in service.tasks" :key="task.id" class="staff-progress-row">
+          <span class="progress-dot" :class="task.status" />
+          <div><strong>{{ task.title }}</strong><small>{{ task.detail }}</small><span>{{ label(task.status) }}</span>
+            <form v-if="service.can_reply && task.kind === 'troubleshoot' && task.status === 'in_progress'" class="staff-progress-resolve" @submit.prevent="action('resolve_task', { task_id: task.id, text: note })"><input v-model="note" aria-label="排障结果说明" placeholder="填写排障结果" required><button class="button small" :disabled="busy">完成</button></form>
+          </div>
+        </article>
+        <p v-if="!service.cases.length && !service.tasks.length" class="quiet">暂无处理节点</p>
+      </section>
+      <details v-show="inspectorTab === 'proof'" open><summary>证据与业务核验</summary>
         <div v-if="pendingPurchaseReview" class="purchase-review-card">
           <strong>凭证待审核 · AI 继续接待</strong>
           <p>审核操作不会接管会话。通过后系统自动恢复退换货流程；驳回或补充材料会直接通知买家。</p>
@@ -1729,19 +1759,19 @@ async function propose() {
         </div>
         <p class="form-hint">签发前须核实凭证与订单主体一致。后台审核无需接管会话，通过后 AI 会自动继续。</p>
       </details>
-      <details><summary>自动决策审计</summary>
+      <details v-show="inspectorTab === 'progress'"><summary>自动决策审计</summary>
         <p class="form-hint">哈希链事件 {{ service.staff?.audit.events ?? 0 }} 条；这里只展示脱敏摘要。</p>
         <p v-for="gate in service.staff?.gate_decisions" :key="gate.id" class="quiet">门控 {{ gate.risk }} · {{ gate.decision }} · {{ (gate.score_bps / 100).toFixed(0) }} / {{ (gate.threshold_bps / 100).toFixed(0) }}%</p>
         <p v-for="tool in service.staff?.tool_runs" :key="tool.id" class="quiet">工具 {{ tool.tool_id }} · {{ tool.status }} · {{ tool.duration_ms ?? 0 }} ms</p>
         <p v-for="rule in service.staff?.rule_runs" :key="rule.id" class="quiet">规则 {{ rule.policy_version }} · {{ rule.status }} · {{ rule.reason_codes.join('、') }}</p>
       </details>
-      <details v-if="standards" class="staff-standards"><summary>服务行为合同</summary>
+      <details v-show="inspectorTab === 'progress'" v-if="standards" class="staff-standards"><summary>服务行为合同</summary>
         <p class="form-hint">{{ standards.contract.contract_id }}@{{ standards.contract.version }}</p>
         <code>SHA-256 {{ standards.contract.sha256 }}</code>
         <p class="form-hint">每条对外回复最多 {{ standards.max_questions_per_response }} 个关键问题；排障步骤无已发布来源时必须失败关闭。</p>
         <p v-for="rule in standards.rules" :key="rule.id" class="quiet"><strong>{{ rule.id }} · {{ rule.title }}</strong><br>{{ rule.summary }}</p>
       </details>
-      <details><summary>渠道购买与保修核验</summary>
+      <details v-show="inspectorTab === 'proof'"><summary>渠道购买与保修核验</summary>
         <form class="stack" @submit.prevent="verifyPurchase">
           <label>购买凭证<select v-model="proofId" required><option value="" disabled>选择材料</option><option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option></select></label>
           <label>确认产品 PN<input v-model="purchase.product" required></label>
@@ -1755,25 +1785,29 @@ async function propose() {
           <button class="button small full" :disabled="busy || (!pendingPurchaseReview && !service.can_reply)">记录购买核验</button>
         </form>
       </details>
-      <div class="eyebrow">接手摘要</div><h2>处理上下文</h2>
-      <form @submit.prevent="saveSummary">
+      <section v-show="inspectorTab === 'files'" class="staff-file-list">
+        <div v-if="!service.attachments.length" class="empty"><FileUp :size="24" /><p>当前会话还没有文件</p></div>
+        <a v-for="file in service.attachments" :key="file.id" :href="file.url" target="_blank" rel="noopener noreferrer"><FileUp :size="16" /><span><strong>{{ file.name }}</strong><small>{{ file.mime }}</small></span><ArrowUpRight :size="14" /></a>
+      </section>
+      <div v-show="inspectorTab === 'progress'" class="staff-summary-heading"><div class="eyebrow">接手摘要</div><h2>处理上下文</h2></div>
+      <form v-show="inspectorTab === 'progress'" @submit.prevent="saveSummary">
         <label>已确认事实<textarea v-model="facts" rows="3" maxlength="4000" :disabled="!service.can_reply || ended" placeholder="记录来源明确的事实" @input="summaryDirty = true" /></label>
         <label>已经尝试的步骤<textarea v-model="tried" rows="3" maxlength="4000" :disabled="!service.can_reply || ended" placeholder="步骤及买家的反馈" @input="summaryDirty = true" /></label>
         <label>承诺与待办<textarea v-model="promises" rows="3" maxlength="4000" :disabled="!service.can_reply || ended" placeholder="下一步由谁完成什么" @input="summaryDirty = true" /></label>
         <button class="button small full" :disabled="busy || !service.can_reply || ended || !summaryDirty">保存处理摘要</button>
       </form>
-      <details v-if="!ended"><summary>内部备注与转交</summary>
+      <details v-show="inspectorTab === 'progress'" v-if="!ended"><summary>内部备注与转交</summary>
         <form @submit.prevent="saveNote"><label>内部备注<textarea v-model="note" rows="3" required :disabled="!service.can_reply" /></label><button class="button small" :disabled="busy || !service.can_reply">保存备注</button></form>
         <form class="stack" @submit.prevent="action('transfer', { target: transferTo, text: note })"><label>转交给<select v-model="transferTo" required><option value="" disabled>选择工作人员</option><option v-for="m in members.filter(m => m.id !== portal.identity?.user_id)" :key="m.id" :value="m.id">{{ m.name }}</option></select></label><p class="form-hint">请在上方备注框填写转交原因。</p><button class="button small" :disabled="busy || !service.can_reply || !note || !transferTo">转交服务</button></form>
       </details>
-      <details v-if="!ended"><summary>提出处理方案</summary><form @submit.prevent="propose"><label>方案类型<select v-model="proposal.kind"><option v-for="k in ['troubleshoot', 'repair', 'exchange', 'return', 'warranty', 'dealer']" :key="k" :value="k">{{ label(k) }}</option></select></label><label>方案名称<input v-model="proposal.title" required minlength="2" maxlength="120"></label><label>具体步骤与条件<textarea v-model="proposal.detail" required minlength="5" rows="5" maxlength="4000" /></label><p class="form-hint">买家确认后开始；外部业务保持待办理。</p><button class="button primary small full" :disabled="busy || !service.can_reply">发送方案给买家</button></form></details>
+      <details v-show="inspectorTab === 'progress'" v-if="!ended"><summary>提出处理方案</summary><form @submit.prevent="propose"><label>方案类型<select v-model="proposal.kind"><option v-for="k in ['troubleshoot', 'repair', 'exchange', 'return', 'warranty', 'dealer']" :key="k" :value="k">{{ label(k) }}</option></select></label><label>方案名称<input v-model="proposal.title" required minlength="2" maxlength="120"></label><label>具体步骤与条件<textarea v-model="proposal.detail" required minlength="5" rows="5" maxlength="4000" /></label><p class="form-hint">买家确认后开始；外部业务保持待办理。</p><button class="button primary small full" :disabled="busy || !service.can_reply">发送方案给买家</button></form></details>
     </aside>
   </section>
   <div v-else-if="error" class="empty"><h2>无法读取这项服务</h2><p role="alert">{{ error }}</p><button class="button" @click="refresh">重新读取</button></div>
   <section v-else class="service-loading-shell" aria-labelledby="service-loading-title" aria-busy="true">
     <div class="service-loading-main">
       <header class="service-loading-header">
-        <RouterLink to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
+        <RouterLink :to="staff ? '/agent' : '/support/services'" class="detail-back" :aria-label="staff ? '返回服务队列' : '返回我的服务'"><ArrowLeft :size="17" /></RouterLink>
         <div><span>迹序 AI Support</span><strong>服务工作区</strong></div>
         <span class="service-loading-status"><LoaderCircle class="spin" :size="14" /> 正在同步</span>
       </header>

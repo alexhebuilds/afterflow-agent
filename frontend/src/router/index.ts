@@ -10,7 +10,7 @@ export const router = createRouter({
       path: '/',
       name: 'service-home',
       component: ServiceHome,
-      meta: { title: '服务首页' },
+      meta: { buyerSurface: true, title: '服务首页' },
     },
     {
       path: '/buyer',
@@ -55,18 +55,18 @@ export const router = createRouter({
       path: '/support/start',
       name: 'service-start',
       component: ServiceHome,
-      meta: { buyer: true, title: '开始服务' },
+      meta: { buyer: true, buyerSurface: true, title: '开始服务' },
     },
     {
       path: '/support/services',
       name: 'service-list',
       component: ServiceHome,
-      meta: { title: '我的服务' },
+      meta: { buyerSurface: true, title: '我的服务' },
     },
     {
       path: '/support/services/:ref',
       component: () => import('../live/ServicePage.vue'),
-      meta: { buyer: true, title: '服务详情' },
+      meta: { buyer: true, buyerSurface: true, title: '服务详情' },
     },
     { path: '/support/service-status', redirect: '/support/services' },
     { path: '/support/search', redirect: to => ({ path: '/support/products', query: to.query }) },
@@ -74,29 +74,29 @@ export const router = createRouter({
     {
       path: '/support/products',
       component: () => import('../live/Resources.vue'),
-      meta: { title: '产品支持' },
+      meta: { buyerSurface: true, title: '产品支持' },
     },
     {
       path: '/support/products/:product_id',
       name: 'product',
       component: () => import('../live/Resources.vue'),
-      meta: { title: '产品支持' },
+      meta: { buyerSurface: true, title: '产品支持' },
     },
     {
       path: '/support/orders',
       component: () => import('../live/Resources.vue'),
-      meta: { title: '订单与质保' },
+      meta: { buyerSurface: true, title: '订单与质保' },
     },
     {
       path: '/support/contact',
       component: () => import('../live/Resources.vue'),
-      meta: { title: '联系支持' },
+      meta: { buyerSurface: true, title: '联系支持' },
     },
     {
       path: '/support',
       name: 'product-support-home',
       component: () => import('../live/SupportHome.vue'),
-      meta: { title: '产品支持中心' },
+      meta: { buyerSurface: true, title: '产品支持中心' },
     },
     {
       path: '/:pathMatch(.*)*',
@@ -108,6 +108,9 @@ export const router = createRouter({
 router.beforeEach(async to => {
   const portal = usePortal()
   await portal.boot()
+  if (to.meta.buyerSurface && portal.ready && portal.identity?.role === 'seller') {
+    return { path: '/agent' }
+  }
   if (to.meta.buyer && portal.ready && portal.identity?.role !== 'buyer') {
     if (portal.identity?.role === 'seller') return { path: '/agent' }
     return { path: '/login', query: { redirect: to.fullPath } }
