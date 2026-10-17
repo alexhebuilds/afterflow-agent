@@ -1356,6 +1356,332 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/internal-drafts:
+    post:
+      summary: Save Internal Draft
+      operationId: save_internal_draft_api_v1_services__ref__internal_drafts_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalDraftInput'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/internal-drafts/{draft_id}/send:
+    post:
+      summary: Send Internal Draft
+      operationId: send_internal_draft_api_v1_services__ref__internal_drafts__draft_id__send_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: draft_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Draft Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalDraftSend'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/work-item-actions:
+    post:
+      summary: Execute Work Item Action
+      operationId: execute_work_item_action_api_v1_services__ref__work_item_actions_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkItemAction'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/work-item-resolution:
+    post:
+      summary: Resolve Work Item
+      operationId: resolve_work_item_api_v1_services__ref__work_item_resolution_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkItemResolution'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/proposals:
     post:
       summary: Propose
@@ -5492,6 +5818,49 @@ components:
       - proof_id
       - verification_note
       title: GrantInput
+    InternalDraftInput:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        content:
+          type: string
+          maxLength: 8000
+          minLength: 2
+          title: Content
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - content
+      title: InternalDraftInput
+    InternalDraftSend:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        expected_draft_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Draft Version
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - expected_draft_version
+      title: InternalDraftSend
     KnowledgeAction:
       properties:
         action:
@@ -6864,6 +7233,74 @@ components:
       - quality
       - source
       title: VoiceAcousticContext
+    WorkItemAction:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        action_id:
+          type: string
+          maxLength: 120
+          minLength: 3
+          title: Action Id
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - action_id
+      title: WorkItemAction
+    WorkItemResolution:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        resolution_code:
+          type: string
+          enum:
+          - resolved_guidance
+          - resolved_business
+          - referred_external
+          - unable_to_resolve
+          - duplicate_request
+          title: Resolution Code
+        resolution_summary:
+          type: string
+          maxLength: 4000
+          minLength: 5
+          title: Resolution Summary
+        evidence_refs:
+          items:
+            type: string
+          type: array
+          maxItems: 40
+          minItems: 1
+          title: Evidence Refs
+        resolved_task_ids:
+          items:
+            type: string
+          type: array
+          maxItems: 50
+          title: Resolved Task Ids
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - resolution_code
+      - resolution_summary
+      - evidence_refs
+      title: WorkItemResolution
   securitySchemes:
     sessionCookie:
       type: apiKey

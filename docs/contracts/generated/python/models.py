@@ -517,6 +517,18 @@ class Understanding(BaseModel):
     human_requested: bool | None = Field(False, title='Human Requested')
     emotion_tier: EmotionTier | None = Field('neutral', title='Emotion Tier')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: (
+        constr(
+            pattern=r'^[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]{2,8})*$',
+            min_length=2,
+            max_length=35,
+        )
+        | None
+    ) = Field(
+        'zh-CN',
+        description="BCP-47 language of the user's current message.",
+        title='Response Language',
+    )
     observations: List[str] | None = Field(None, max_length=12, title='Observations')
     visual_observations: List[VisualObservation] | None = Field(
         None, max_length=12, title='Visual Observations'
@@ -597,6 +609,9 @@ class NormalizedRequest(BaseModel):
     )
     input_hash: constr(pattern=r'^[0-9a-f]{64}$') = Field(..., title='Input Hash')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: constr(min_length=2, max_length=35) | None = Field(
+        'zh-CN', title='Response Language'
+    )
     objective: constr(min_length=1, max_length=2000) = Field(..., title='Objective')
     dialogue_act: DialogueAct | None = Field('unknown', title='Dialogue Act')
     intents: List[IntentCandidate] = Field(
@@ -651,7 +666,9 @@ class KnowledgeInput(BaseModel):
     )
     agent_role: Literal['knowledge'] = Field('knowledge', title='Agent Role')
     product: str = Field(..., title='Product')
+    product_id: constr(max_length=160) | None = Field(None, title='Product Id')
     query: constr(max_length=2000) = Field(..., title='Query')
+    locale: Locale | None = Field('zh-CN', title='Locale')
     tried_step_ids: List[str] | None = Field(None, title='Tried Step Ids')
 
 
@@ -789,6 +806,7 @@ class KnowledgeResult(BaseModel):
     found: bool | None = Field(False, title='Found')
     product: str = Field(..., title='Product')
     sources: List[Dict[str, Any]] | None = Field(None, title='Sources')
+    resources: List[Dict[str, Any]] | None = Field(None, title='Resources')
     sop_id: str | None = Field(None, title='Sop Id')
     step_index: int | None = Field(None, title='Step Index')
     source_ids: List[str] | None = Field(None, title='Source Ids')
@@ -1026,6 +1044,9 @@ class ResponseState(BaseModel):
     content: constr(min_length=1, max_length=16000) = Field(..., title='Content')
     response_type: ResponseType = Field(..., title='Response Type')
     locale: Locale | None = Field('zh-CN', title='Locale')
+    response_language: constr(min_length=2, max_length=35) | None = Field(
+        'zh-CN', title='Response Language'
+    )
     emotion_tone: EmotionTone | None = Field('neutral', title='Emotion Tone')
     emotion_strategy: EmotionStrategy1 | None = Field(
         'standard', title='Emotion Strategy'

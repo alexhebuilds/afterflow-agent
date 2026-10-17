@@ -443,6 +443,14 @@ details summary { color: #466c81; font-size: 12px; padding: 12px 0; cursor: poin
 .action-card form { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
 .action-card form label { flex: 1; min-width: 180px; }
 .staff-inspector details form label { display: block; margin: 12px 0; }
+.work-options { display: grid; gap: 8px; margin-top: 12px; }
+.work-options article { border: 1px solid #dfe6e9; border-radius: 5px; padding: 10px; }
+.work-options strong,
+.work-options small { display: block; }
+.work-options small { margin-top: 4px; color: var(--tw-secondary); line-height: 1.5; }
+.staff-inspector fieldset { margin: 12px 0; padding: 10px; border: 1px solid #dfe6e9; }
+.staff-inspector .check-row { display: flex; align-items: center; gap: 8px; }
+.staff-inspector .check-row input { width: auto; }
 .task-card, .run-progress, .staff-inspector { overflow-wrap: anywhere; }
 .proposal-review { display: grid; grid-template-columns: minmax(70px, 110px) minmax(0, 1fr); gap: 10px 16px; padding: 18px 0; margin: 0; font-size: 13px; }
 .proposal-review dt { color: #536b78; }

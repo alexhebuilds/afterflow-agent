@@ -67,6 +67,8 @@ from app.contracts import (
     ContentImageInput,
     ContentImageView,
     Credentials,
+    InternalDraftInput,
+    InternalDraftSend,
     KnowledgeAction,
     KnowledgeInput,
     NewService,
@@ -77,6 +79,8 @@ from app.contracts import (
     StagedAttachment,
     StartAnalysis,
     TranscriptionView,
+    WorkItemAction,
+    WorkItemResolution,
 )
 from app.db import (
     Attachment,
@@ -85,6 +89,8 @@ from app.db import (
     Document,
     Event,
     GateDecision,
+    HandoffPackage,
+    InternalDraft,
     Job,
     Knowledge,
     Login,
@@ -92,11 +98,18 @@ from app.db import (
     SandboxOrder,
     SandboxOrderLine,
     Service,
+    ServiceCase,
     SessionLocal,
+    StaffWorkItem,
     Task,
     ToolRun,
     User,
     now,
+)
+from app.human_work import (
+    current_work_item,
+    valid_resolution_evidence,
+    validate_action,
 )
 from app.image_generation import (
     ImageGenerationError,
@@ -679,16 +692,37 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         if action in {"note", "resolve_task", "transfer"} and not body.text:
             raise HTTPException(422, "请填写处理说明")
         if action == "takeover":
-            takeover(service, auth)
+            if not current_work_item(db, service):
+                request_handoff(
+                    db,
+                    service,
+                    "工作人员主动接管服务",
+                    reason_code="staff_takeover",
+                )
+            takeover(db, service, auth)
             cancel_runs(db, service)
         elif action == "renew":
-            service.lease_until = now() + timedelta(minutes=10)
+            item = current_work_item(db, service, lock=True)
+            if not item or item.owner_id != auth.user_id or item.status != "active":
+                raise HTTPException(409, "人工工作项已更新，请刷新")
+            item.lease_until = now() + timedelta(minutes=10)
+            item.version += 1
+            item.updated_at = now()
+            service.lease_until = item.lease_until
         elif action in {"release", "transfer"}:
             target = db.get(User, body.target) if body.target else None
             if action == "transfer" and (not target or target.role != "seller"):
                 raise HTTPException(422, "请选择有效的工作人员")
+            item = current_work_item(db, service, lock=True)
+            if not item or item.owner_id != auth.user_id or item.status != "active":
+                raise HTTPException(409, "人工工作项已更新，请刷新")
+            item.owner_id = target.id if target else None
+            item.lease_until = now() + timedelta(minutes=10) if target else None
+            item.status = "active" if target else "queued"
+            item.version += 1
+            item.updated_at = now()
             service.assignee = target.id if target else None
-            service.lease_until = now() + timedelta(minutes=10) if target else None
+            service.lease_until = item.lease_until
             service.controller_epoch += 1
             service.handoff = True
             service.handoff_status = "queued"
@@ -712,6 +746,7 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
                 ):
                     service.handoff = False
                     service.handoff_status = "released"
+                    item.status = "resolved"
             service.status = "waiting_human"
             service.next_action = "等待工作人员处理，可继续补充信息"
         elif action == "summary":
@@ -725,6 +760,13 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         elif action == "cancel_handoff":
             if service.assignee:
                 raise HTTPException(409, "工作人员已接手，请在沟通记录中联系")
+            item = current_work_item(db, service, lock=True)
+            if item and item.status in {"queued", "active"}:
+                item.status = "cancelled"
+                item.owner_id = None
+                item.lease_until = None
+                item.version += 1
+                item.updated_at = now()
             service.handoff = False
             service.handoff_status = "cancelled"
             service.status = "open"
@@ -768,10 +810,7 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         else:
             if task.kind != "troubleshoot":
                 raise HTTPException(409, "外部业务尚未接入，不能确认维修、退换或质保办理完成")
-            if task.status != "in_progress":
-                raise HTTPException(409, "方案尚未开始或已经结束")
-            task.status = "completed"
-            task.resolution = body.text
+            raise HTTPException(422, "请使用结构化办结，提交结果码、证据引用和工作项版本")
         task.version += 1
     event(
         db,
@@ -780,6 +819,250 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         action,
         descriptions[action],
         private=action in {"note", "summary", "renew"},
+    )
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return detail_dto(db, service, auth)
+
+
+def _controlled_work_item(
+    db: DB,
+    service: Service,
+    auth: Auth,
+    expected_version: int,
+) -> StaffWorkItem:
+    require_controller(service, auth)
+    item = current_work_item(db, service, lock=True)
+    if (
+        not item
+        or item.version != expected_version
+        or item.status != "active"
+        or item.owner_id != auth.user_id
+    ):
+        raise HTTPException(409, "人工工作项已更新，请刷新后重试")
+    return item
+
+
+@router.post("/services/{ref}/internal-drafts", status_code=201)
+def save_internal_draft(
+    ref: str,
+    body: InternalDraftInput,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    seller(auth, db)
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if previous:
+        return detail_dto(db, service, auth)
+    check_version(service, body.expected_version)
+    item = _controlled_work_item(db, service, auth, body.expected_work_item_version)
+    for old in db.scalars(
+        select(InternalDraft).where(
+            InternalDraft.work_item_id == item.id,
+            InternalDraft.status == "draft",
+        )
+    ):
+        old.status = "superseded"
+        old.version += 1
+        old.updated_at = now()
+    draft = InternalDraft(
+        session_id=service.id,
+        work_item_id=item.id,
+        handoff_package_id=item.handoff_package_id,
+        evidence_version=service.evidence_version,
+        content=body.content,
+        created_by=auth.user_id or "staff",
+    )
+    db.add(draft)
+    event(db, service, auth.owner, "internal_draft_saved", "已保存工作人员内部草稿", private=True)
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return detail_dto(db, service, auth)
+
+
+@router.post("/services/{ref}/internal-drafts/{draft_id}/send")
+def send_internal_draft(
+    ref: str,
+    draft_id: str,
+    body: InternalDraftSend,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    seller(auth, db)
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if previous:
+        return detail_dto(db, service, auth)
+    check_version(service, body.expected_version)
+    item = _controlled_work_item(db, service, auth, body.expected_work_item_version)
+    draft = db.get(InternalDraft, draft_id)
+    if (
+        not draft
+        or draft.session_id != service.id
+        or draft.work_item_id != item.id
+        or draft.version != body.expected_draft_version
+        or draft.status != "draft"
+    ):
+        raise HTTPException(409, "内部草稿已更新，请重新生成或编辑")
+    if (
+        draft.handoff_package_id != item.handoff_package_id
+        or draft.evidence_version != service.evidence_version
+    ):
+        raise HTTPException(409, "交接包或证据已更新，旧草稿不能直接发送")
+    message(db, service, "human", draft.content)
+    draft.status = "sent"
+    draft.version += 1
+    draft.updated_at = now()
+    service.status = "waiting_user"
+    service.next_action = "查看工作人员回复并反馈"
+    event(
+        db,
+        service,
+        auth.owner,
+        "internal_draft_sent",
+        "工作人员已确认并发送回复",
+        payload={"draft_id": draft.id, "work_item_id": item.id},
+    )
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return detail_dto(db, service, auth)
+
+
+@router.post("/services/{ref}/work-item-actions")
+def execute_work_item_action(
+    ref: str,
+    body: WorkItemAction,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    seller(auth, db)
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if previous:
+        return detail_dto(db, service, auth)
+    check_version(service, body.expected_version)
+    item = _controlled_work_item(db, service, auth, body.expected_work_item_version)
+    package = db.get(HandoffPackage, item.handoff_package_id)
+    if not package:
+        raise HTTPException(409, "人工工作项缺少当前交接包")
+    option = validate_action(item, package, body.action_id)
+    if body.action_id.startswith("request_material:"):
+        service.status = "waiting_user"
+        service.next_action = "等待买家补充：" + "、".join(option["missing_materials"])
+    elif body.action_id.startswith("review_case:"):
+        service.next_action = "工作人员正在核验关联业务单及回执"
+    else:
+        service.next_action = "工作人员正在填写结构化办结结果"
+    event(
+        db,
+        service,
+        auth.owner,
+        "work_item_action_selected",
+        option["label"],
+        private=True,
+        payload={"work_item_id": item.id, "action_id": body.action_id},
+    )
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    return detail_dto(db, service, auth)
+
+
+@router.post("/services/{ref}/work-item-resolution")
+def resolve_work_item(
+    ref: str,
+    body: WorkItemResolution,
+    request: Request,
+    db: DB,
+    auth: Auth,
+):
+    seller(auth, db)
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if previous:
+        return detail_dto(db, service, auth)
+    check_version(service, body.expected_version)
+    item = _controlled_work_item(db, service, auth, body.expected_work_item_version)
+    if len(set(body.resolved_task_ids)) != len(body.resolved_task_ids):
+        raise HTTPException(422, "办结任务不能重复")
+    if not valid_resolution_evidence(db, service, body.evidence_refs):
+        raise HTTPException(422, "办结证据必须引用当前服务中可核验的材料或证据来源")
+    pending_tasks = list(
+        db.scalars(
+            select(Task).where(
+                Task.session_id == service.id,
+                Task.status.not_in(["completed", "rejected", "cancelled"]),
+            )
+        )
+    )
+    pending_ids = {task.id for task in pending_tasks}
+    if set(body.resolved_task_ids) != pending_ids:
+        raise HTTPException(409, "结构化办结必须覆盖当前全部未决任务")
+    pending_cases = list(
+        db.scalars(
+            select(ServiceCase).where(
+                ServiceCase.session_id == service.id,
+                ServiceCase.status.not_in(["completed", "rejected", "cancelled"]),
+            )
+        )
+    )
+    if pending_cases:
+        raise HTTPException(409, "仍有关联业务单未终结，不能办结人工工作项")
+    for task in pending_tasks:
+        if task.state.get("missing_fields"):
+            raise HTTPException(409, f"任务 {task.id} 仍缺少必需材料")
+        task.status = {
+            "duplicate_request": "cancelled",
+            "unable_to_resolve": "rejected",
+        }.get(body.resolution_code, "completed")
+        task.resolution = body.resolution_summary
+        task.state = {
+            **task.state,
+            "resolution_code": body.resolution_code,
+            "resolution_evidence_refs": body.evidence_refs,
+            "resolved_by": auth.user_id,
+        }
+        task.version += 1
+    item.status = "resolved"
+    item.owner_id = None
+    item.lease_until = None
+    item.resolution_code = body.resolution_code
+    item.resolution_summary = body.resolution_summary
+    item.resolution_evidence_refs = body.evidence_refs
+    item.version += 1
+    item.updated_at = now()
+    for draft in db.scalars(
+        select(InternalDraft).where(
+            InternalDraft.work_item_id == item.id,
+            InternalDraft.status == "draft",
+        )
+    ):
+        draft.status = "superseded"
+        draft.version += 1
+        draft.updated_at = now()
+    service.assignee = None
+    service.lease_until = None
+    service.handoff = False
+    service.handoff_status = "completed"
+    service.controller_epoch += 1
+    service.status = "waiting_user"
+    service.conversation_status = "waiting_user"
+    service.next_action = "人工处理已办结，请确认问题是否解决"
+    event(
+        db,
+        service,
+        auth.owner,
+        "work_item_resolved",
+        body.resolution_summary,
+        payload={
+            "work_item_id": item.id,
+            "resolution_code": body.resolution_code,
+            "evidence_refs": body.evidence_refs,
+            "resolved_task_ids": body.resolved_task_ids,
+        },
     )
     record_command(db, key, fingerprint, service)
     db.commit()
@@ -1039,7 +1322,7 @@ def queue(db: DB, auth: Auth):
     )
     replies = latest_public_replies(db, services)
     return [
-        staff_summary_dto(db, service, replies.get(service.id))
+        staff_summary_dto(db, service, auth, replies.get(service.id))
         for service in services
     ]
 

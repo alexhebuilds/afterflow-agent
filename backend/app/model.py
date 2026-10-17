@@ -19,6 +19,7 @@ from app.agent.runtime import BudgetExceeded, Runtime, StaleRun, hydrate_graph_s
 from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
+from app.human_work import current_work_item, scan_human_work_sla
 from app.knowledge import retrieve
 from app.response_language import localize_response
 from app.service import active_lease, event, message
@@ -335,6 +336,7 @@ async def worker() -> None:
 
 def expire_human_leases():
     with SessionLocal.begin() as db:
+        scan_human_work_sla(db)
         rows = db.scalars(
             select(Service)
             .where(
@@ -345,6 +347,13 @@ def expire_human_leases():
             .with_for_update(skip_locked=True)
         )
         for service in rows:
+            item = current_work_item(db, service, lock=True)
+            if item and item.status == "active":
+                item.owner_id = None
+                item.lease_until = None
+                item.status = "queued"
+                item.version += 1
+                item.updated_at = now()
             service.assignee = None
             service.lease_until = None
             service.handoff = True

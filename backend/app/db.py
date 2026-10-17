@@ -15,6 +15,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     create_engine,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -117,6 +118,98 @@ class Task(Base):
     origin: Mapped[str] = mapped_column(String(20), default="staff")
     state: Mapped[dict] = mapped_column(JSON, default=dict)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class HandoffPackage(Base):
+    __tablename__ = "handoff_packages"
+    __table_args__ = (
+        UniqueConstraint("session_id", "version", name="uq_handoff_package_session_version"),
+        CheckConstraint("version > 0", name="ck_handoff_package_version_positive"),
+        CheckConstraint("priority >= 0", name="ck_handoff_package_priority_nonnegative"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    reason_code: Mapped[str] = mapped_column(String(60))
+    reason: Mapped[str] = mapped_column(Text)
+    priority: Mapped[int] = mapped_column(Integer, default=20)
+    facts_confirmed: Mapped[list] = mapped_column(JSON, default=list)
+    facts_inferred: Mapped[list] = mapped_column(JSON, default=list)
+    facts_missing: Mapped[list] = mapped_column(JSON, default=list)
+    facts_conflicting: Mapped[list] = mapped_column(JSON, default=list)
+    attachment_refs: Mapped[list] = mapped_column(JSON, default=list)
+    completed_steps: Mapped[list] = mapped_column(JSON, default=list)
+    diagnostic_hypotheses: Mapped[list] = mapped_column(JSON, default=list)
+    pending_tasks: Mapped[list] = mapped_column(JSON, default=list)
+    business_states: Mapped[list] = mapped_column(JSON, default=list)
+    failed_delegations: Mapped[list] = mapped_column(JSON, default=list)
+    recommended_next_actions: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_version: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class StaffWorkItem(Base):
+    __tablename__ = "staff_work_items"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('queued', 'active', 'resolved', 'cancelled')",
+            name="ck_staff_work_item_status",
+        ),
+        CheckConstraint("priority >= 0", name="ck_staff_work_item_priority_nonnegative"),
+        CheckConstraint("escalation_level >= 0", name="ck_staff_work_item_escalation_nonnegative"),
+        CheckConstraint("version > 0", name="ck_staff_work_item_version_positive"),
+        Index("ix_staff_work_items_queue_status_priority", "queue_id", "status", "priority"),
+        Index("ix_staff_work_items_lease_due", "status", "lease_until"),
+        Index("ix_staff_work_items_first_response_due", "status", "first_response_due_at"),
+        Index("ix_staff_work_items_resolution_due", "status", "resolution_due_at"),
+        Index(
+            "uq_staff_work_items_active_session",
+            "session_id",
+            unique=True,
+            postgresql_where=text("status IN ('queued', 'active')"),
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    queue_id: Mapped[str] = mapped_column(String(60), default="support")
+    owner_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    status: Mapped[str] = mapped_column(String(20), default="queued")
+    priority: Mapped[int] = mapped_column(Integer, default=20)
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    first_response_due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    resolution_due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    first_responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    escalation_level: Mapped[int] = mapped_column(Integer, default=0)
+    handoff_package_id: Mapped[str] = mapped_column(ForeignKey("handoff_packages.id"))
+    resolution_code: Mapped[str | None] = mapped_column(String(60))
+    resolution_summary: Mapped[str] = mapped_column(Text, default="")
+    resolution_evidence_refs: Mapped[list] = mapped_column(JSON, default=list)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class InternalDraft(Base):
+    __tablename__ = "internal_drafts"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('draft', 'sent', 'superseded')",
+            name="ck_internal_draft_status",
+        ),
+        CheckConstraint("version > 0", name="ck_internal_draft_version_positive"),
+        Index("ix_internal_drafts_work_item_status", "work_item_id", "status"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    work_item_id: Mapped[str] = mapped_column(ForeignKey("staff_work_items.id"))
+    handoff_package_id: Mapped[str] = mapped_column(ForeignKey("handoff_packages.id"))
+    evidence_version: Mapped[int] = mapped_column(Integer)
+    content: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), default="draft")
+    created_by: Mapped[str] = mapped_column(String(60))
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class Attachment(Base):

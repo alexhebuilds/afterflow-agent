@@ -20,6 +20,9 @@ export interface ServiceSummary {
   next_action: string; latest_reply: string | null
   version: number; created_at: string; updated_at: string; handoff: boolean
   handoff_status: string
+  queue_status?: string; owned_by_me?: boolean; lease_active?: boolean
+  queue_priority?: number; escalation_level?: number
+  first_response_due_at?: string | null; resolution_due_at?: string | null
   emotion?: {
     level: 'neutral' | 'dissatisfied' | 'enraged' | 'complaint_risk'
     labels: ('dissatisfaction' | 'rage' | 'complaint_risk')[]
@@ -96,11 +99,29 @@ export interface ServiceDetail extends ServiceSummary {
         missing_fields: string[] }[]
       business_states: { case_ref: string; status: string }[]
       attachment_refs: string[]
+      recommended_next_actions: {
+        action_id: string; label: string; target_task_ids: string[]
+        preconditions: string[]; missing_materials: string[]; allowed_role: string
+        risk_level: string; next_steps: string[]; disabled_reason: string | null
+      }[]
     } | null
     handoff_sla?: {
       first_response_due_at: string; resolution_due_at: string
       first_responded_at: string | null; escalation_level: number
     } | null
+    work_item?: {
+      id: string; queue_id: string; owner_id: string | null
+      status: string; priority: number; lease_until: string | null
+      first_response_due_at: string; resolution_due_at: string
+      first_responded_at: string | null; escalation_level: number
+      handoff_package_id: string; resolution_code: string | null
+      resolution_summary: string; resolution_evidence_refs: string[]; version: number
+    } | null
+    internal_drafts: {
+      id: string; content: string; status: string; version: number
+      work_item_id: string; handoff_package_id: string; evidence_version: number
+      created_at: string; updated_at: string
+    }[]
     assignee: string | null; assignee_id: string | null; lease_until: string | null; lease_active: boolean
     evidence: { field: string; status: string; version: number; confidence_bps: number;
       confidence_method: string; source_refs: string[] }[]
