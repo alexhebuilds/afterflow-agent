@@ -29,6 +29,7 @@ from sqlalchemy.exc import IntegrityError
 
 from app.agent.behavior_contract import PublicServiceStandards, public_service_standards
 from app.agent.domain import cancel_runs, closure_allowed, put_fact, request_handoff
+from app.agent.task_graph import refresh_task_schedule
 from app.asr import TranscriptionError, transcribe
 from app.auth import (
     COOKIE,
@@ -773,6 +774,7 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
             task.status = "completed"
             task.resolution = body.text
         task.version += 1
+        refresh_task_schedule(db, service.id)
     event(
         db,
         service,

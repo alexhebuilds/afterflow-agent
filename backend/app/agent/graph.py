@@ -59,6 +59,7 @@ from app.agent.schemas import (
     VisualEvidence,
     VisualProductCandidate,
 )
+from app.agent.task_graph import TaskPlanError, persist_task_plan
 from app.agent.tools import build_diagnostic_hypotheses, execute_agent_tool
 from app.agent.understanding import analyze_text, enrich_understanding, resolve_routes
 from app.asr import TranscriptionError, transcribe
@@ -1529,93 +1530,36 @@ async def execute_graph(runtime, initial):
                 },
             )
             routes_by_request = {item.request_item_id: item for item in normalized.route_decisions}
-            for candidate in normalized.intents:
-                if candidate.intent in {"human_request", "complaint", "unknown"}:
-                    continue
-                existing = next(
-                    (
-                        t
-                        for t in active_tasks(db, service)
-                        if t.state.get("request_item_id") == candidate.request_item_id
+            task_candidates = [
+                candidate
+                for candidate in normalized.intents
+                if candidate.intent not in {"human_request", "complaint", "unknown"}
+            ]
+            try:
+                persist_task_plan(
+                    db,
+                    service,
+                    candidates=task_candidates,
+                    routes_by_request=routes_by_request,
+                    objective=normalized.objective,
+                    content=content,
+                    dialogue_act=parsed.dialogue_act,
+                    normalized_hash=normalized.input_hash,
+                    source_message_id=msg.id,
+                    product_id=(
+                        normalized.product_context.product_id
+                        if normalized.product_context
+                        else value(current_evidence, "product")
                     ),
-                    None,
+                    order_ref=value(current_evidence, "order_ref"),
                 )
-                route = routes_by_request.get(candidate.request_item_id)
-                if existing and parsed.dialogue_act in {"issue", "follow_up"}:
-                    addition = content.strip()
-                    if addition and addition not in existing.detail:
-                        existing.detail = f"{existing.detail}\n补充：{addition}"[:4000]
-                    existing.state = {
-                        **existing.state,
-                        "intent_evidence_refs": list(
-                            dict.fromkeys(
-                                [
-                                    *existing.state.get("intent_evidence_refs", []),
-                                    *candidate.evidence_refs,
-                                ]
-                            )
-                        )[-20:],
-                        "dependencies": candidate.dependencies,
-                        "depends_on_request_item_ids": candidate.depends_on_request_item_ids,
-                        "mutex_group": candidate.mutex_group,
-                        "missing_fields": candidate.missing_fields,
-                        "score_kind": candidate.score_kind,
-                        "route_key": candidate.route_key,
-                        "route_decision": route.model_dump() if route else None,
-                    }
-                    existing.version += 1
-                    dependency_tasks = {
-                        item.state.get("request_item_id"): item
-                        for item in active_tasks(db, service)
-                    }
-                    dependencies_complete = all(
-                        dependency_tasks.get(request_id)
-                        and dependency_tasks[request_id].status == "completed"
-                        for request_id in candidate.depends_on_request_item_ids
-                    )
-                    existing.status = (
-                        "in_progress"
-                        if not candidate.missing_fields and dependencies_complete
-                        else "blocked"
-                    )
-                elif not existing:
-                    db.add(
-                        Task(
-                            session_id=service.id,
-                            origin="agent",
-                            kind=candidate.intent,
-                            title={
-                                "troubleshoot": "故障排查",
-                                "usage": "使用咨询",
-                                "logistics": "物流查询",
-                                "after_sales": "售后办理",
-                                "policy": "政策核验",
-                            }[candidate.intent],
-                            detail=normalized.objective,
-                            status=(
-                                "blocked"
-                                if candidate.missing_fields
-                                or candidate.depends_on_request_item_ids
-                                else "in_progress"
-                            ),
-                            state={
-                                "action": candidate.action,
-                                "request_item_id": candidate.request_item_id,
-                                "intent_evidence_refs": candidate.evidence_refs,
-                                "dependencies": candidate.dependencies,
-                                "depends_on_request_item_ids": (
-                                    candidate.depends_on_request_item_ids
-                                ),
-                                "mutex_group": candidate.mutex_group,
-                                "missing_fields": candidate.missing_fields,
-                                "score_kind": candidate.score_kind,
-                                "route_key": candidate.route_key,
-                                "route_decision": route.model_dump() if route else None,
-                                "normalized_request_hash": normalized.input_hash,
-                            },
-                        )
-                    )
-            db.flush()
+            except TaskPlanError as exc:
+                request_handoff(
+                    db,
+                    service,
+                    f"任务计划校验失败（{exc.code}），等待工作人员核实",
+                    preserve_job_id=job.id,
+                )
             runtime.input_version = service.evidence_version
             service.agent_state = {
                 **service.agent_state,

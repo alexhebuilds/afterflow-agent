@@ -194,7 +194,7 @@ def test_product_disambiguation_and_multi_intent_persistence(client):
         assert facts(db, s)["product"].value == {"value": "T8D04"}
         assert all(
             task.state["route_decision"]["request_item_id"]
-            == task.state["request_item_id"]
+            == task.request_item_id
             for task in db.scalars(select(Task).where(Task.origin == "agent"))
         )
 
@@ -258,7 +258,9 @@ def test_controlled_product_context_compiles_normalized_request(client):
         assert intent["dependencies"] == ["product", "symptom"]
         assert intent["missing_fields"] == []
         task = db.scalar(select(Task).where(Task.kind == "troubleshoot"))
-        assert task.state["request_item_id"]
+        assert task.request_item_id
+        assert task.identity_status == "resolved"
+        assert task.product_id == "a085g00000GjKGLAA3"
         assert task.state["normalized_request_hash"] == normalized["input_hash"]
 
 
