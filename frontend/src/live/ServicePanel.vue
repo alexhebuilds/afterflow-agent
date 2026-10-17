@@ -1184,7 +1184,7 @@ async function propose() {
         <span class="badge" :class="service.status">{{ label(service.status) }}</span>
       </div>
       <header v-else class="conversation-heading">
-        <RouterLink to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
+        <RouterLink :to="staff ? '/agent' : '/support/services'" class="detail-back" :aria-label="staff ? '返回服务队列' : '返回我的服务'"><ArrowLeft :size="17" /></RouterLink>
         <div><span>eufy 服务助手</span><h1>你好</h1></div>
         <div class="conversation-heading-actions">
           <button
@@ -1726,7 +1726,7 @@ async function propose() {
   <section v-else class="service-loading-shell" aria-labelledby="service-loading-title" aria-busy="true">
     <div class="service-loading-main">
       <header class="service-loading-header">
-        <RouterLink to="/support/services" class="detail-back" aria-label="返回我的服务"><ArrowLeft :size="17" /></RouterLink>
+        <RouterLink :to="staff ? '/agent' : '/support/services'" class="detail-back" :aria-label="staff ? '返回服务队列' : '返回我的服务'"><ArrowLeft :size="17" /></RouterLink>
         <div><span>迹序 AI Support</span><strong>服务工作区</strong></div>
         <span class="service-loading-status"><LoaderCircle class="spin" :size="14" /> 正在同步</span>
       </header>
