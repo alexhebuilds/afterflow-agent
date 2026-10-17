@@ -175,7 +175,11 @@ class StaffServiceSummaryView(ServiceSummaryView):
     purchase_review: dict | None = None
     owned_by_me: bool
     lease_active: bool
-    queue_status: Literal["waiting", "owned_by_me", "owned_by_other", "inactive"]
+    queue_status: Literal["none", "queued", "active", "resolved", "cancelled"]
+    queue_priority: int = Field(ge=0, le=100)
+    escalation_level: int = Field(ge=0)
+    first_response_due_at: datetime | None = None
+    resolution_due_at: datetime | None = None
 
 
 class CareItemView(BaseModel):

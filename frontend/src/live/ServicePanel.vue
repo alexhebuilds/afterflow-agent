@@ -62,6 +62,12 @@ const processingStages = ref<ProcessingStage[]>([])
 const streamingReplyMessageId = ref('')
 const streamingReplyText = ref('')
 const note = ref('')
+const internalDraft = ref('')
+const resolution = ref({
+  code: 'resolved_guidance',
+  summary: '',
+  evidenceRefs: [] as string[],
+})
 const facts = ref('')
 const tried = ref('')
 const promises = ref('')
@@ -655,6 +661,9 @@ function acceptService(value: ServiceDetail, current: number) {
   service.value = value
   const reviewProofId = value.staff?.purchase_review?.proof_id
   if (reviewProofId && !proofId.value) proofId.value = reviewProofId
+  if (props.staff && !internalDraft.value) {
+    internalDraft.value = value.staff?.internal_drafts?.[0]?.content ?? ''
+  }
   syncProcessingStages(value)
   if (value.product) {
     void requestServiceProduct(value.product).then(product => {
@@ -903,6 +912,48 @@ async function run(
 }
 async function action(action: string, values: Record<string, unknown> = {}) {
   return run('actions', { action, expected_version: service.value!.version, ...values })
+}
+async function saveInternalDraft() {
+  const item = service.value?.staff?.work_item
+  if (!item || !internalDraft.value.trim()) return
+  await run('internal-drafts', {
+    expected_version: service.value!.version,
+    expected_work_item_version: item.version,
+    content: internalDraft.value.trim(),
+  })
+}
+async function sendInternalDraft() {
+  const item = service.value?.staff?.work_item
+  const saved = service.value?.staff?.internal_drafts?.[0]
+  if (!item || !saved) return
+  if (await run(`internal-drafts/${saved.id}/send`, {
+    expected_version: service.value!.version,
+    expected_work_item_version: item.version,
+    expected_draft_version: saved.version,
+  })) internalDraft.value = ''
+}
+async function executeWorkOption(actionId: string) {
+  const item = service.value?.staff?.work_item
+  if (!item) return
+  await run('work-item-actions', {
+    expected_version: service.value!.version,
+    expected_work_item_version: item.version,
+    action_id: actionId,
+  })
+}
+async function resolveWorkItem() {
+  const item = service.value?.staff?.work_item
+  if (!item) return
+  await run('work-item-resolution', {
+    expected_version: service.value!.version,
+    expected_work_item_version: item.version,
+    resolution_code: resolution.value.code,
+    resolution_summary: resolution.value.summary,
+    evidence_refs: resolution.value.evidenceRefs,
+    resolved_task_ids: service.value!.tasks
+      .filter(task => !terminalStates.has(task.status))
+      .map(task => task.id),
+  })
 }
 const languageNames: Record<string, string> = {
   'zh-cn': '中文', en: 'English', es: 'Español', ar: 'العربية', ja: '日本語',
@@ -1409,7 +1460,7 @@ async function propose() {
             <button v-if="task.status === 'pending' && task.phase === 'awaiting_confirmation'" class="button primary small" :disabled="busy" @click="action('confirm', { task_id: task.id })">确认此方案</button>
             <button v-if="!['completed', 'cancelled'].includes(task.status)" class="text-link" :disabled="busy" @click="action('cancel_task', { task_id: task.id })">取消方案</button>
           </div>
-          <form v-if="staff && service.can_reply && task.kind === 'troubleshoot' && task.status === 'in_progress'" class="inline-form" @submit.prevent="action('resolve_task', { task_id: task.id, text: note })"><input v-model="note" aria-label="排障结果说明" placeholder="填写已核实的排障结果" required><button class="button small" :disabled="busy">记录完成</button></form>
+          <p v-if="staff && service.can_reply && task.kind === 'troubleshoot' && task.status === 'in_progress'" class="form-hint">请在右侧“结构化办结”中提交结果码、证据和当前工作项版本。</p>
         </article>
       </div>
       <details v-if="!staff && standards" class="task-card service-standards service-standards-mobile">
@@ -1636,6 +1687,33 @@ async function propose() {
         <p v-if="service.staff.handoff_sla" class="quiet">首响应截止 {{ date(service.staff.handoff_sla.first_response_due_at) }} · 解决截止 {{ date(service.staff.handoff_sla.resolution_due_at) }}<template v-if="service.staff.handoff_sla.first_responded_at"> · 已于 {{ date(service.staff.handoff_sla.first_responded_at) }} 首响</template></p>
         <p v-for="item in service.staff.handoff_package.pending_tasks" :key="item.id" class="quiet">待办 {{ label(item.kind) }} · {{ label(item.status) }}<template v-if="item.missing_fields.length"> · 缺 {{ item.missing_fields.join('、') }}</template></p>
         <p v-if="!service.staff.handoff_package.pending_tasks.length" class="quiet">没有未决 Agent 任务</p>
+        <div v-if="service.staff.handoff_package.recommended_next_actions?.length" class="work-options">
+          <article v-for="option in service.staff.handoff_package.recommended_next_actions" :key="option.action_id">
+            <strong>{{ option.label }}</strong>
+            <small>{{ option.next_steps.join(' → ') }}</small>
+            <p v-if="option.disabled_reason" class="form-hint">{{ option.disabled_reason }}</p>
+            <button v-else class="button small" :disabled="busy || !service.can_reply" @click="executeWorkOption(option.action_id)">选择此动作</button>
+          </article>
+        </div>
+      </details>
+      <details v-if="service.staff?.work_item" open><summary>Copilot 内部草稿</summary>
+        <form @submit.prevent="saveInternalDraft">
+          <label>仅工作人员可见<textarea v-model="internalDraft" rows="5" required minlength="2" maxlength="8000" :disabled="!service.can_reply" /></label>
+          <p class="form-hint">保存不会发送给买家；交接包或证据更新后，旧草稿不能直接发送。</p>
+          <div class="button-row">
+            <button class="button small" :disabled="busy || !service.can_reply || !internalDraft.trim()">保存内部草稿</button>
+            <button type="button" class="button primary small" :disabled="busy || !service.can_reply || !service.staff.internal_drafts?.length" @click="sendInternalDraft">确认并发送已保存草稿</button>
+          </div>
+        </form>
+      </details>
+      <details v-if="service.staff?.work_item?.status === 'active'" open><summary>结构化办结</summary>
+        <form @submit.prevent="resolveWorkItem">
+          <label>结果码<select v-model="resolution.code"><option value="resolved_guidance">排障指导已解决</option><option value="resolved_business">业务办理已完成</option><option value="referred_external">已明确转外部处理</option><option value="unable_to_resolve">当前无法解决</option><option value="duplicate_request">重复诉求</option></select></label>
+          <label>办结摘要<textarea v-model="resolution.summary" rows="4" required minlength="5" maxlength="4000" /></label>
+          <fieldset><legend>完成证据</legend><label v-for="attachment in service.attachments" :key="attachment.id" class="check-row"><input v-model="resolution.evidenceRefs" type="checkbox" :value="attachment.id">{{ attachment.name }}</label><p v-if="!service.attachments.length" class="form-hint">当前没有可选附件，需先补充可核验材料。</p></fieldset>
+          <p class="form-hint">命令会重新核验全部未决任务、业务单、材料和工作项版本。</p>
+          <button class="button primary small full" :disabled="busy || !service.can_reply || resolution.summary.length < 5 || !resolution.evidenceRefs.length">提交结构化办结</button>
+        </form>
       </details>
       <details open><summary>证据与业务核验</summary>
         <div v-if="pendingPurchaseReview" class="purchase-review-card">

@@ -37,6 +37,9 @@ export interface ServiceSummary {
   handoff_status: 'none' | 'requested' | 'queued' | 'accepted' | 'released' | 'cancelled'
   conversation_status: 'open' | 'waiting_user' | 'waiting_human' | 'waiting_external' | 'closed'
   purchase_review?: PurchaseReview | null
+  queue_status?: string; owned_by_me?: boolean; lease_active?: boolean
+  queue_priority?: number; escalation_level?: number
+  first_response_due_at?: string | null; resolution_due_at?: string | null
   emotion?: {
     level: 'neutral' | 'dissatisfied' | 'enraged' | 'complaint_risk'
     labels: ('dissatisfaction' | 'rage' | 'complaint_risk')[]
@@ -125,11 +128,29 @@ export interface ServiceDetail extends ServiceSummary {
         missing_fields: string[] }[]
       business_states: { case_ref: string; status: string }[]
       attachment_refs: string[]
+      recommended_next_actions: {
+        action_id: string; label: string; target_task_ids: string[]
+        preconditions: string[]; missing_materials: string[]; allowed_role: string
+        risk_level: string; next_steps: string[]; disabled_reason: string | null
+      }[]
     } | null
     handoff_sla?: {
       first_response_due_at: string; resolution_due_at: string
       first_responded_at: string | null; escalation_level: number
     } | null
+    work_item?: {
+      id: string; queue_id: string; owner_id: string | null
+      status: string; priority: number; lease_until: string | null
+      first_response_due_at: string; resolution_due_at: string
+      first_responded_at: string | null; escalation_level: number
+      handoff_package_id: string; resolution_code: string | null
+      resolution_summary: string; resolution_evidence_refs: string[]; version: number
+    } | null
+    internal_drafts: {
+      id: string; content: string; status: string; version: number
+      work_item_id: string; handoff_package_id: string; evidence_version: number
+      created_at: string; updated_at: string
+    }[]
     assignee: string | null; assignee_id: string | null; lease_until: string | null; lease_active: boolean
     evidence: { field: string; status: string; version: number; confidence_bps: number;
       confidence_method: string; source_refs: string[] }[]
@@ -166,6 +187,10 @@ export interface ProductList {
 export interface Knowledge {
   id: string; title: string; answer: string; conditions: string; source_ids: string[]
   state: string; version: number; checks: Record<string, unknown>
+  permission_class: string; rights: Record<string, unknown>; redaction: Record<string, unknown>
+  evaluation: Record<string, unknown>; publication_version: number | null
+  created_by: string | null; submitted_by: string | null; reviewed_by: string | null
+  evaluated_by: string | null; published_by: string | null
   history: { action: string; reason?: string; at: string }[]; updated_at: string
 }
 export interface Metrics {
@@ -177,7 +202,8 @@ export interface Metrics {
 export const labels: Record<string, string> = {
   open: '待继续', in_progress: '处理中', waiting_user: '需要你处理', waiting_human: '等待工作人员',
   waiting_external: '等待外部办理', closed: '已结束', awaiting_confirmation: '待确认',
-  completed: '已完成', cancelled: '已取消', draft: '草稿', review: '待检查', checked: '检查通过',
+  completed: '已完成', cancelled: '已取消', draft: '草稿', submitted: '待独立审核',
+  review: '待评测', checked: '评测通过',
   published: '已发布', rejected: '已驳回', rolled_back: '已撤回',
   troubleshoot: '排障指导', repair: '寄修申请', exchange: '换货申请', return: '退货申请',
   warranty: '质保核实', dealer: '经销商协助',

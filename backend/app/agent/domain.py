@@ -39,6 +39,7 @@ from app.db import (
     now,
     uid,
 )
+from app.human_work import create_handoff_records, package_dto, work_item_dto
 
 POLICY = "competition-after-sales.v1"
 POLICY_SHA = "08fe9dd3121cfdcec7f560c9e59c0e5bd7d867fce8fc7929484262dd6b94303c"
@@ -988,75 +989,39 @@ def request_handoff(
     service,
     reason,
     *,
+    reason_code="manual_handoff",
     preserve_job_id=None,
     clear_response=True,
 ):
-    settings = get_settings()
     timestamp = now()
     evidence = facts(db, service)
-    packages = list(service.agent_state.get("handoff_packages") or [])[-19:]
-    package = {
-        "id": f"handoff-{uid()}",
-        "version": len(packages) + 1,
-        "reason": reason,
-        "priority": (
-            ((service.agent_state.get("emotion") or {}).get("strategy") or {}).get(
-                "queue_priority", 20
-            )
+    priority = (
+        ((service.agent_state.get("emotion") or {}).get("strategy") or {}).get(
+            "queue_priority", 20
+        )
+    )
+    package, work_item = create_handoff_records(
+        db,
+        service,
+        reason=reason,
+        reason_code=reason_code,
+        priority=priority,
+        evidence=evidence,
+        timestamp=timestamp,
+    )
+    package_view = package_dto(package)
+    work_item_view = work_item_dto(work_item)
+    sla = {
+        "first_response_due_at": work_item_view["first_response_due_at"].isoformat(),
+        "resolution_due_at": work_item_view["resolution_due_at"].isoformat(),
+        "first_responded_at": (
+            work_item_view["first_responded_at"].isoformat()
+            if work_item_view["first_responded_at"]
+            else None
         ),
-        "facts": {
-            status: [
-                {
-                    "field": item.field,
-                    "value": item.value,
-                    "source_refs": [source.get("id") for source in item.sources],
-                }
-                for item in evidence.values()
-                if item.status == status
-            ]
-            for status in ("confirmed", "inferred", "conflict", "missing")
-        },
-        "pending_tasks": [
-            {
-                "id": task.id,
-                "request_item_id": task.request_item_id
-                or task.state.get("request_item_id"),
-                "kind": task.kind,
-                "status": task.status,
-                "missing_fields": task.state.get("missing_fields", []),
-            }
-            for task in db.scalars(
-                select(Task).where(
-                    Task.session_id == service.id,
-                    Task.status.not_in(TERMINAL),
-                )
-            )
-        ],
-        "business_states": [
-            {"case_ref": case.case_ref, "status": case.status}
-            for case in db.scalars(select(ServiceCase).where(ServiceCase.session_id == service.id))
-        ],
-        "attachment_refs": list(
-            dict.fromkeys(
-                source.get("id")
-                for item in evidence.values()
-                for source in item.sources
-                if source.get("id")
-            )
-        )[:40],
-        "evidence_version": service.evidence_version,
-        "created_at": timestamp.isoformat(),
+        "escalation_level": work_item_view["escalation_level"],
     }
-    sla = service.agent_state.get("handoff_sla") or {
-        "first_response_due_at": (
-            timestamp + timedelta(minutes=settings.handoff_first_response_minutes)
-        ).isoformat(),
-        "resolution_due_at": (
-            timestamp + timedelta(minutes=settings.handoff_resolution_minutes)
-        ).isoformat(),
-        "first_responded_at": None,
-        "escalation_level": 0,
-    }
+    packages = list(service.agent_state.get("handoff_packages") or [])[-19:]
     service.handoff = True
     service.handoff_status = "queued"
     service.controller_epoch += 1
@@ -1068,8 +1033,8 @@ def request_handoff(
         **service.agent_state,
         "response": None if clear_response else service.agent_state.get("response"),
         "handoff_reason": reason,
-        "handoff_packages": [*packages, package],
-        "active_handoff_package": package,
+        "handoff_packages": [*packages, package_view],
+        "active_handoff_package": package_view,
         "handoff_sla": sla,
     }
     cancel_runs(db, service, exclude_job_id=preserve_job_id)

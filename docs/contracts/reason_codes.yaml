@@ -43,6 +43,9 @@ codes:
 - code: CASE_HTTP_
   audience: staff
   deprecated: false
+- code: CASE_HTTP_5
+  audience: staff
+  deprecated: false
 - code: CASE_INTEGRATION_NOT_CONFIGURED
   audience: staff
   deprecated: false
@@ -140,6 +143,9 @@ codes:
   audience: staff
   deprecated: false
 - code: INVALID_INPUT
+  audience: staff
+  deprecated: false
+- code: INVALID_PROVIDER_STATE
   audience: staff
   deprecated: false
 - code: INVALID_REQUEST

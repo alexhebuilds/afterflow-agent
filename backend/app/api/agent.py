@@ -1,10 +1,11 @@
 """Typed buyer commands and staff operations for the bounded service graph."""
 
 import hashlib
+import json
 import secrets
 from datetime import date, timedelta
 
-from fastapi import APIRouter, HTTPException, Request, Response
+from fastapi import APIRouter, Header, HTTPException, Request, Response
 from sqlalchemy import select
 
 from app.agent.audit import append_decision_event, verify_chain
@@ -50,7 +51,6 @@ from app.agent.ticket_deposit import (
     run_ticket_deposit,
     ticket_deposit_status,
 )
-from app.agent.tools import ToolExecutionError, execute_case_tool
 from app.agent.views import ChallengeView, TicketDepositView
 from app.auth import DB, Auth, seller
 from app.care import upsert_preference
@@ -78,6 +78,13 @@ from app.db import (
 from app.knowledge_release import build_and_activate_manifest
 from app.model import enqueue
 from app.product_scope import category_options
+from app.reliable_delivery import (
+    accept_inbox,
+    deliver_outbox_event,
+    enqueue_case_event,
+    process_inbox,
+    valid_signature,
+)
 from app.service import (
     check_version,
     command,
@@ -773,6 +780,8 @@ async def ticket_deposit_revoke(ref: str, request: Request, db: DB, auth: Auth):
     if previous:
         return _deposit_replay(service)
     payload = await revoke_ticket_deposit(service.id, auth.user_id)
+    if not payload:
+        raise HTTPException(409, "候选知识尚未发布，无需回滚")
     record_command(db, key, fingerprint, service)
     db.commit()
     return {**payload, "status": "revoked", "service_ref": service.service_ref}
@@ -1226,7 +1235,10 @@ async def execute_external_case(
     tool_id,
 ):
     seller(auth, db)
-    service = get_service(db, ref, auth)
+    key, fingerprint, previous = command(db, auth, request, body.model_dump())
+    service = get_service(db, ref, auth, lock=True)
+    if previous:
+        return detail_dto(db, service, auth)
     check_version(service, body.expected_version)
     case = db.get(ServiceCase, case_id)
     if (
@@ -1247,75 +1259,21 @@ async def execute_external_case(
         case.integration_mode != "external" or case.status not in {"accepted", "in_progress"}
     ):
         raise HTTPException(409, "当前登记单没有可同步的外部办理状态")
-    try:
-        payload, tool_run_id = await execute_case_tool(
-            service.id,
-            case.id,
-            tool_id,
-            actor=auth.user_id,
-        )
-    except ToolExecutionError as exc:
-        raise HTTPException(
-            503,
-            {"code": exc.code, "message": "外部办理系统暂不可用，登记单未标记为已受理"},
-        ) from exc
-
-    db.rollback()
-    key, fingerprint, previous = command(db, auth, request, body.model_dump())
-    service = get_service(db, ref, auth, lock=True)
-    if previous:
-        return detail_dto(db, service, auth)
-    check_version(service, body.expected_version)
-    case = db.get(ServiceCase, case_id)
-    if not case or case.version != body.case_version or case.reviewer != auth.user_id:
-        raise HTTPException(409, "登记单状态已变化，请重新同步")
-    external_status = payload["status"]
-    case.integration_mode = "external"
-    case.status = external_status
-    case.result = {
-        **case.result,
-        "external_case_ref": payload["external_case_ref"],
-        "provider_status": external_status,
-        "provider_event_id": payload.get("provider_event_id"),
-        "verified_at": payload.get("verified_at"),
-        "tool_run_id": tool_run_id,
-        "at": now().isoformat(),
-    }
-    case.version += 1
-    operation = db.scalar(select(CaseOperation).where(CaseOperation.case_id == case.id))
-    if operation:
-        operation.status = "succeeded"
-        operation.confirmation = {
-            **operation.confirmation,
-            "external_case_ref": payload["external_case_ref"],
-            "provider_event_id": payload.get("provider_event_id"),
-            "verified_at": payload.get("verified_at"),
-        }
-    task = db.get(Task, case.task_id)
-    if external_status == "completed":
-        task.status = "completed"
-        task.state = {**task.state, "phase": "completed"}
-        task.resolution = "外部系统完成事件已核验"
-        task.version += 1
-        service.automation_outcome = "case_submitted"
-    elif external_status == "rejected":
-        task.status = "rejected"
-        task.state = {**task.state, "phase": "rejected"}
-        task.resolution = "外部系统已拒绝办理"
-        task.version += 1
-    else:
-        task.status = "in_progress"
-        task.state = {**task.state, "phase": "waiting_external"}
-        service.automation_outcome = "case_submitted"
-    return finish(
+    outbox = enqueue_case_event(db, service, case, tool_id, auth.user_id)
+    event(
         db,
         service,
-        auth,
-        key,
-        fingerprint,
-        f"external_case_{tool_id}",
-        "外部办理状态已核验",
+        auth.owner,
+        f"external_case_{tool_id}_queued",
+        "外部办理请求已可靠登记",
+        payload={"case_id": case.id, "outbox_event_id": outbox.id},
     )
+    record_command(db, key, fingerprint, service)
+    db.commit()
+    await deliver_outbox_event(outbox.id)
+    db.expire_all()
+    service = get_service(db, ref, auth)
+    return detail_dto(db, service, auth)
 
 
 @router.post("/services/{ref}/cases/{case_id}/submit")
@@ -1356,6 +1314,61 @@ async def sync_external_case(
         auth,
         "sync_case",
     )
+
+
+@router.post("/integrations/cases/webhook")
+async def external_case_webhook(
+    request: Request,
+    db: DB,
+    x_webhook_timestamp: str = Header(alias="X-Webhook-Timestamp"),
+    x_webhook_signature: str = Header(alias="X-Webhook-Signature"),
+    x_webhook_event_id: str = Header(default="", alias="X-Webhook-Event-ID"),
+):
+    settings = get_settings()
+    raw = await request.body()
+    timestamp = x_webhook_timestamp
+    signature = x_webhook_signature
+    event_id = x_webhook_event_id
+    try:
+        observed_at = int(timestamp)
+    except ValueError:
+        observed_at = 0
+    if (
+        not valid_signature(settings.case_webhook_secret, timestamp, raw, signature)
+        or abs(int(now().timestamp()) - observed_at) > settings.case_webhook_tolerance_seconds
+    ):
+        raise HTTPException(401, "外部办理回调验签失败")
+    try:
+        payload = json.loads(raw)
+    except (TypeError, ValueError) as exc:
+        raise HTTPException(422, "外部办理回调不是有效 JSON") from exc
+    payload_event_id = str(payload.get("provider_event_id") or "")
+    if event_id and payload_event_id and event_id != payload_event_id:
+        raise HTTPException(422, "外部办理回调事件编号不一致")
+    event_id = event_id or payload_event_id
+    if not event_id:
+        raise HTTPException(422, "外部办理回调缺少事件编号")
+    try:
+        receipt, created = accept_inbox(
+            db,
+            provider="case_api",
+            event_id=event_id,
+            raw=raw,
+            payload=payload,
+        )
+    except ValueError as exc:
+        raise HTTPException(409, str(exc)) from exc
+    if created:
+        try:
+            process_inbox(db, receipt)
+        except ValueError as exc:
+            receipt.status = "rejected"
+            receipt.error = "INVALID_PROVIDER_STATE"
+            receipt.processed_at = now()
+            db.commit()
+            raise HTTPException(422, "外部办理回调状态无效") from exc
+        db.commit()
+    return {"event_id": event_id, "status": receipt.status, "duplicate": not created}
 
 
 @router.post("/staff/sops")

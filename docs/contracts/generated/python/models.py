@@ -1676,6 +1676,7 @@ class Status12(StrEnum):
     rejected = 'rejected'
     cancelled = 'cancelled'
     manual_review = 'manual_review'
+    unknown = 'unknown'
 
 
 class CaseView(BaseModel):
@@ -1704,6 +1705,9 @@ class AutomationOutcome(StrEnum):
     case_submitted = 'case_submitted'
     seller_referred = 'seller_referred'
     escalated = 'escalated'
+    externally_verified = 'externally_verified'
+    externally_rejected = 'externally_rejected'
+    externally_accepted = 'externally_accepted'
 
 
 class HandoffStatus(StrEnum):
@@ -1713,6 +1717,7 @@ class HandoffStatus(StrEnum):
     accepted = 'accepted'
     released = 'released'
     cancelled = 'cancelled'
+    completed = 'completed'
 
 
 class ConversationStatus(StrEnum):
@@ -1768,10 +1773,11 @@ class EmotionView(BaseModel):
 
 
 class QueueStatus(StrEnum):
-    waiting = 'waiting'
-    owned_by_me = 'owned_by_me'
-    owned_by_other = 'owned_by_other'
-    inactive = 'inactive'
+    none = 'none'
+    queued = 'queued'
+    active = 'active'
+    resolved = 'resolved'
+    cancelled = 'cancelled'
 
 
 class StaffServiceSummaryView(BaseModel):
@@ -1795,6 +1801,12 @@ class StaffServiceSummaryView(BaseModel):
     owned_by_me: bool = Field(..., title='Owned By Me')
     lease_active: bool = Field(..., title='Lease Active')
     queue_status: QueueStatus = Field(..., title='Queue Status')
+    queue_priority: conint(ge=0, le=100) = Field(..., title='Queue Priority')
+    escalation_level: conint(ge=0) = Field(..., title='Escalation Level')
+    first_response_due_at: AwareDatetime | None = Field(
+        None, title='First Response Due At'
+    )
+    resolution_due_at: AwareDatetime | None = Field(None, title='Resolution Due At')
 
 
 class Status16(StrEnum):
@@ -1851,6 +1863,7 @@ class CaseStatus(StrEnum):
     rejected = 'rejected'
     cancelled = 'cancelled'
     manual_review = 'manual_review'
+    unknown = 'unknown'
 
 
 class ApprovalStatus(StrEnum):

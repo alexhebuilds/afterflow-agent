@@ -66,6 +66,9 @@ def generate():
         for method, operation in operations.items():
             if method not in {"get", "post", "delete", "put", "patch"}:
                 continue
+            if path == "/api/v1/integrations/cases/webhook":
+                operation["security"] = []
+                continue
             operation["security"] = [{"sessionCookie": []}]
             if method != "get":
                 operation.setdefault("parameters", []).append(

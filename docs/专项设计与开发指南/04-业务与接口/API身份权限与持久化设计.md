@@ -230,6 +230,9 @@ sidecar 保存关联消息、服务、分句序号/总数与音频缓存及供�
 | `POST /agent/sessions/{sid}/takeovers` | `expected_controller_version` | 原子取得发送权或 `409` |
 | `POST /agent/sessions/{sid}/releases` | `expected_controller_version/reason` | 校验未决项后释放；不能隐式完成工单 |
 | `POST /agent/sessions/{sid}/messages` | `client_message_id/content/expected_controller_version` | 同一消息序列，发送时再次检查 |
+| `POST /services/{ref}/internal-drafts`、`POST /services/{ref}/internal-drafts/{id}/send` | 内容、服务/工作项/草稿版本 | 当前实现的工作人员私有草稿保存与确认发送；交接包或证据变化后拒绝旧草稿 |
+| `POST /services/{ref}/work-item-actions` | `action_id/expected_version/expected_work_item_version` | 当前实现按交接包选项执行，禁用原因在服务端再次校验 |
+| `POST /services/{ref}/work-item-resolution` | `resolution_code/resolution_summary/evidence_refs/resolved_task_ids` 及服务/工作项版本 | 当前实现的结构化办结；未决任务、业务单、缺失材料或证据不满足时拒绝 |
 | `POST /agent/sessions/{sid}/fact-corrections` | 字段、值、证据、原因、版本 | 新证据版本，依赖方案失效；禁止无来源改资格 |
 | `POST /agent/cases/{cid}/claims` | 当前版本 | `human_reviewing`，仅用于 assisted 代办或异常复核，不自动接管对话 |
 | `POST /approvals/{approval_id}/decisions` | `proposal_hash/decision/reason/expected_version` | 写 `approved/rejected`，校验审批 scope、限额、租约与禁止自批 |
@@ -387,6 +390,9 @@ Inbox、幂等表、审计、订单访问授权、队列授权、知识版本与
 | `run_budgets/tool_runs` | 主运行、预留/已耗额度、deadline；委派/attempt、工具、输入哈希、source_version、结果/错误引用、用量 | 总额度原子预留/结算；工具请求 ID 去重，失败用量不清零；无密钥、无敏感 payload 全文 |
 | `service_tasks/task_dependencies/task_case_links` | session、request_item、产品/订单行/来源消息、intent、plan/evidence version、mutex、status/outcome、invalidated 原因、解决证据；依赖边与业务单关联 | 当前 `(session_id,request_item_id)`、边唯一/自依赖 CHECK、会话正反向索引已实现；目标租户复合约束及 task_case_links 待补 |
 | `handoffs` | session、状态、队列、assignee、controller_version、lease_expires_at、first_response_due_at、resolution_due_at、escalation_level | 每会话至多一个活动交接，使用部分唯一索引；租约/SLA 到期索引 |
+| `handoff_packages` | 当前实现的不可变交接快照：四态事实、附件引用、步骤、诊断、未决任务、业务状态、失败委派、可执行选项与证据版本 | `(session_id,version)` 唯一；按 session 查询 |
+| `staff_work_items` | 当前实现的队列、owner、状态、租约、首响/解决期限、升级级别、交接包、结构化办结与版本 | 每会话至多一个 `queued/active` 工作项的部分唯一索引；租约、首响和解决到期索引 |
+| `internal_drafts` | 当前实现的工作人员私有草稿、工作项/交接包/证据版本、状态与版本 | 工作项、session 及状态索引；不进入买家详情、消息或 SSE |
 | `order_access_grants` | principal、订单引用、验证方法、scope、expires_at | 主体/订单/用途索引，验证材料引用不可缺失 |
 | `addresses` | owner、加密字段、masked_summary、version、revoked_at | 所有者/状态索引；日志、事件和模型上下文禁止地址原文 |
 | `cases` | session、intent、类型、状态、approval_status、parent_case_id、版本、接入模式、完成政策版本 | session/状态索引；不强制一个会话只有一单 |

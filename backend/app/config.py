@@ -116,6 +116,9 @@ class Settings(BaseSettings):
     order_api_token: str = ""
     case_api_base_url: str = ""
     case_api_token: str = ""
+    case_webhook_secret: str = ""
+    case_webhook_tolerance_seconds: int = Field(default=300, ge=30, le=3600)
+    case_reconcile_max_attempts: int = Field(default=5, ge=1, le=20)
     case_integration_mode: Literal["assisted", "sandbox"] = "sandbox"
     case_sandbox_manifest_version: str = "competition-case-sandbox.v1"
     tool_timeout: float = Field(default=10, gt=0, le=300)

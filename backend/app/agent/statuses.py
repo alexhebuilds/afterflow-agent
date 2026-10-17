@@ -33,12 +33,18 @@ AutomationOutcome = Literal[
     "case_submitted",
     "seller_referred",
     "escalated",
+    "externally_verified",
+    "externally_rejected",
+    "externally_accepted",
 ]
 AUTOMATION_OUTCOMES = (
     "resolved",
     "case_submitted",
     "seller_referred",
     "escalated",
+    "externally_verified",
+    "externally_rejected",
+    "externally_accepted",
 )
 
 HandoffStatus = Literal[
@@ -48,6 +54,7 @@ HandoffStatus = Literal[
     "accepted",
     "released",
     "cancelled",
+    "completed",
 ]
 HANDOFF_STATUSES = (
     "none",
@@ -56,8 +63,9 @@ HANDOFF_STATUSES = (
     "accepted",
     "released",
     "cancelled",
+    "completed",
 )
-HANDOFF_TERMINAL = frozenset({"none", "released", "cancelled"})
+HANDOFF_TERMINAL = frozenset({"none", "released", "cancelled", "completed"})
 
 ConversationStatus = Literal[
     "open",
@@ -105,6 +113,7 @@ CaseStatus = Literal[
     "rejected",
     "cancelled",
     "manual_review",
+    "unknown",
 ]
 CASE_STATUSES = (
     "draft",
@@ -119,6 +128,7 @@ CASE_STATUSES = (
     "rejected",
     "cancelled",
     "manual_review",
+    "unknown",
 )
 CASE_TERMINAL = frozenset({"completed", "rejected", "cancelled"})
 
@@ -138,7 +148,14 @@ APPROVAL_STATUSES = (
 )
 
 OperationStatus = Literal[
+    "recorded",
     "pending",
+    "processing",
+    "accepted",
+    "in_progress",
+    "completed",
+    "rejected",
+    "cancelled",
     "running",
     "succeeded",
     "failed",
@@ -148,7 +165,14 @@ OperationStatus = Literal[
     "manual_review",
 ]
 OPERATION_STATUSES = (
+    "recorded",
     "pending",
+    "processing",
+    "accepted",
+    "in_progress",
+    "completed",
+    "rejected",
+    "cancelled",
     "running",
     "succeeded",
     "failed",
@@ -157,4 +181,6 @@ OPERATION_STATUSES = (
     "compensated",
     "manual_review",
 )
-OPERATION_UNRESOLVED = frozenset({"pending", "running", "unknown", "compensating"})
+OPERATION_UNRESOLVED = frozenset(
+    {"pending", "processing", "running", "unknown", "compensating"}
+)

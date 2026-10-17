@@ -681,6 +681,24 @@ test('first-turn upload timeout stays retryable in the service workspace', async
 test('real worker takeover, reply via SSE, buyer confirmation, closure and rating', async ({ page, browser }) => {
   const ref = await createService(page, '验收：需要工作人员指导清洁')
   await expect(page.getByText('已平滑交接给工作人员')).toBeVisible()
+  const buyerIdentity = await (await page.request.get('/api/v1/auth/me')).json()
+  const proof = await page.request.post(`/api/v1/services/${ref}/attachments`, {
+    headers: {
+      'X-CSRF-Token': buyerIdentity.csrf,
+      'Idempotency-Key': `e2e-resolution-proof-${Date.now()}`,
+    },
+    multipart: {
+      file: {
+        name: 'resolution-proof.png',
+        mimeType: 'image/png',
+        buffer: Buffer.from(
+          'iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAIAAABLbSncAAAAFUlEQVR4nGP8//8/AzbAhFV00EoAAFbUAw037MyjAAAAAElFTkSuQmCC',
+          'base64',
+        ),
+      },
+    },
+  })
+  expect(proof.status()).toBe(200)
   const context = await browser.newContext()
   const staff = await context.newPage()
   await login(staff, 'worker@e2e.test', 'e2e-only-password')
@@ -697,8 +715,10 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await expect(staff.getByLabel('回复买家', { exact: true })).toBeEnabled()
   await staff.getByLabel('已确认事实').fill('买家报告清洁异常，尚未确认故障原因')
   await staff.getByRole('button', { name: '保存处理摘要' }).click()
-  await staff.getByLabel('回复买家', { exact: true }).fill('请先停止运行，确认滤网已完全干燥。')
-  await staff.getByRole('button', { name: '发送', exact: true }).click()
+  await staff.getByLabel('仅工作人员可见').fill('请先停止运行，确认滤网已完全干燥。')
+  await staff.getByRole('button', { name: '保存内部草稿' }).click()
+  expect(await page.locator('body').textContent()).not.toContain('请先停止运行，确认滤网已完全干燥。')
+  await staff.getByRole('button', { name: '确认并发送已保存草稿' }).click()
   await expect(page.locator('.messages')).toContainText('请先停止运行，确认滤网已完全干燥。')
   expect(await page.locator('body').textContent()).not.toContain('买家报告清洁异常，尚未确认故障原因')
   await staff.getByText('提出处理方案', { exact: true }).click()
@@ -707,11 +727,11 @@ test('real worker takeover, reply via SSE, buyer confirmation, closure and ratin
   await staff.getByRole('button', { name: '发送方案给买家' }).click()
   await expect(page.getByRole('button', { name: '确认此方案' })).toBeVisible()
   await page.getByRole('button', { name: '确认此方案' }).click()
-  await expect(staff.getByLabel('排障结果说明')).toBeVisible()
-  await staff.getByLabel('排障结果说明').fill('买家确认重新安装后运行恢复，排障完成')
-  await staff.getByRole('button', { name: '记录完成' }).click()
+  await expect(staff.getByLabel('办结摘要')).toBeVisible()
+  await staff.getByLabel('办结摘要').fill('买家确认重新安装后运行恢复，排障完成')
+  await staff.getByRole('checkbox', { name: 'resolution-proof.png', exact: true }).check()
+  await staff.getByRole('button', { name: '提交结构化办结' }).click()
   await expect(page.locator('.buyer-context-panel .context-task')).toContainText('排障完成')
-  await staff.getByRole('button', { name: '交回队列', exact: true }).click()
   await expect(page.locator('.handoff-summary')).toHaveCount(0)
   await page.getByRole('button', { name: '确认问题已解决' }).click()
   await expect(page.locator('.next-action')).toContainText('服务已结束')

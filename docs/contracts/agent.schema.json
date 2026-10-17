@@ -5171,7 +5171,8 @@
             "completed",
             "rejected",
             "cancelled",
-            "manual_review"
+            "manual_review",
+            "unknown"
           ],
           "title": "Status",
           "type": "string"
@@ -5294,7 +5295,10 @@
                 "resolved",
                 "case_submitted",
                 "seller_referred",
-                "escalated"
+                "escalated",
+                "externally_verified",
+                "externally_rejected",
+                "externally_accepted"
               ],
               "type": "string"
             },
@@ -5311,7 +5315,8 @@
             "queued",
             "accepted",
             "released",
-            "cancelled"
+            "cancelled",
+            "completed"
           ],
           "title": "Handoff Status",
           "type": "string"
@@ -5502,7 +5507,10 @@
                 "resolved",
                 "case_submitted",
                 "seller_referred",
-                "escalated"
+                "escalated",
+                "externally_verified",
+                "externally_rejected",
+                "externally_accepted"
               ],
               "type": "string"
             },
@@ -5519,7 +5527,8 @@
             "queued",
             "accepted",
             "released",
-            "cancelled"
+            "cancelled",
+            "completed"
           ],
           "title": "Handoff Status",
           "type": "string"
@@ -5561,13 +5570,51 @@
         },
         "queue_status": {
           "enum": [
-            "waiting",
-            "owned_by_me",
-            "owned_by_other",
-            "inactive"
+            "none",
+            "queued",
+            "active",
+            "resolved",
+            "cancelled"
           ],
           "title": "Queue Status",
           "type": "string"
+        },
+        "queue_priority": {
+          "maximum": 100,
+          "minimum": 0,
+          "title": "Queue Priority",
+          "type": "integer"
+        },
+        "escalation_level": {
+          "minimum": 0,
+          "title": "Escalation Level",
+          "type": "integer"
+        },
+        "first_response_due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "First Response Due At"
+        },
+        "resolution_due_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Resolution Due At"
         }
       },
       "required": [
@@ -5586,7 +5633,9 @@
         "emotion",
         "owned_by_me",
         "lease_active",
-        "queue_status"
+        "queue_status",
+        "queue_priority",
+        "escalation_level"
       ],
       "title": "StaffServiceSummaryView",
       "type": "object"
@@ -5653,7 +5702,8 @@
                 "queued",
                 "accepted",
                 "released",
-                "cancelled"
+                "cancelled",
+                "completed"
               ],
               "type": "string"
             },
@@ -5791,7 +5841,10 @@
                 "resolved",
                 "case_submitted",
                 "seller_referred",
-                "escalated"
+                "escalated",
+                "externally_verified",
+                "externally_rejected",
+                "externally_accepted"
               ],
               "type": "string"
             },
@@ -5808,7 +5861,8 @@
             "queued",
             "accepted",
             "released",
-            "cancelled"
+            "cancelled",
+            "completed"
           ],
           "title": "Handoff Status",
           "type": "string"
@@ -5934,7 +5988,8 @@
                 "completed",
                 "rejected",
                 "cancelled",
-                "manual_review"
+                "manual_review",
+                "unknown"
               ],
               "type": "string"
             },
