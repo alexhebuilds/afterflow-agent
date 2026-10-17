@@ -209,13 +209,11 @@ watch(
         <section class="panel order-verification">
           <div class="order-icon"><PackageCheck :size="25" /></div>
           <h2>在同一项服务中完成核验</h2>
-          <p>订单详情不会在授权前展示。发起服务后上传脱敏购买凭证，工作人员核实归属，再由系统继续判断下一步。</p>
           <ol>
             <li><span>1</span><div><strong>建立服务</strong><small>保留问题描述和产品型号</small></div></li>
             <li><span>2</span><div><strong>提交脱敏凭证</strong><small>订单号、邮箱或购买截图均可</small></div></li>
             <li><span>3</span><div><strong>核验后继续办理</strong><small>结果和授权范围会写入服务轨迹</small></div></li>
           </ol>
-          <p v-if="portal.capabilities?.orders_mode === 'sandbox'" class="inline-note">当前连接隔离订单数据，仅用于验证查询、授权和状态流转；不代表品牌生产订单系统。</p>
           <RouterLink :to="{ path: '/support/start', query: { issue: '请帮我核验订单归属、购买渠道和质保状态' } }" class="button primary">开始验证归属 <ArrowRight :size="16" /></RouterLink>
         </section>
         <aside class="order-side">
@@ -223,6 +221,40 @@ watch(
           <section class="panel"><h2>建议准备</h2><ul><li>订单号或购买邮箱</li><li>购买凭证截图（可选）</li><li>设备型号（可在产品目录中查找）</li></ul></section>
         </aside>
       </div>
+      <section class="panel order-flow" aria-labelledby="order-flow-title">
+        <h2 id="order-flow-title">核验流程与 AI 分工</h2>
+        <p class="order-flow-intro">核验按固定流水线执行：AI 负责理解问题、提取订单信息并逐项追问；订单归属、经销商授权与质保结论由独立的规则工具判定，AI 不直接决定资格。</p>
+        <ol class="flow-spine">
+          <li><span class="flow-tag user">用户</span><div><strong>发起核验服务</strong><small>问题描述、订单号或购买邮箱</small></div></li>
+          <li><span class="flow-tag ai">AI</span><div><strong>理解与提取</strong><small>识别订单号、购买国家、商家与产品型号，缺失信息逐项追问</small></div></li>
+          <li><span class="flow-tag tool">工具</span><div><strong>订单归属查询</strong><small>授权后查询订单数据，未授权不展示订单详情</small></div></li>
+        </ol>
+        <div class="flow-branches">
+          <div class="flow-branch">
+            <h3>订单命中</h3>
+            <ol>
+              <li><span class="flow-tag rule">规则</span><div><strong>渠道与经销商核验</strong><small>国家精确匹配 + 商家名称匹配，输出授权或非授权</small></div></li>
+              <li><span class="flow-tag rule">规则</span><div><strong>质保判定</strong><small>比对质保结束日期；渠道授权与质保独立判断</small></div></li>
+              <li><span class="flow-tag system">分流</span><div><strong>可办理路径</strong><small>授权且在保：排障、补发、换货；非授权：基础排障并引导联系购买渠道</small></div></li>
+            </ol>
+          </div>
+          <div class="flow-branch">
+            <h3>订单未命中</h3>
+            <ol>
+              <li><span class="flow-tag user">用户</span><div><strong>上传脱敏购买凭证</strong><small>订单号、邮箱或购买截图均可</small></div></li>
+              <li><span class="flow-tag staff">人工</span><div><strong>工作人员核实归属</strong><small>核实结果写入服务轨迹，再继续渠道与质保核验</small></div></li>
+            </ol>
+            <p class="flow-note">退款诉求一律登记人工审核，不由 AI 自动通过。</p>
+          </div>
+        </div>
+        <footer class="flow-legend" aria-label="角色说明">
+          <span><em class="flow-tag user">用户</em>提供材料并确认方案</span>
+          <span><em class="flow-tag ai">AI</em>理解、提取与追问</span>
+          <span><em class="flow-tag tool">工具</em>结构化数据查询</span>
+          <span><em class="flow-tag rule">规则</em>确定性资格判定</span>
+          <span><em class="flow-tag staff">人工</em>凭证核实与审核</span>
+        </footer>
+      </section>
       <section class="order-service-list" aria-labelledby="order-service-title">
         <header><div><h2 id="order-service-title">继续已有核验</h2><p>订单、质保和办理结果只在对应服务内展示。</p></div><RouterLink to="/support/services" class="text-link">全部服务 <ArrowRight :size="15" /></RouterLink></header>
         <div v-if="orderServices.length" class="order-service-rows">
