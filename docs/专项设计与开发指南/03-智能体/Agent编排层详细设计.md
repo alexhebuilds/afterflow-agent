@@ -1,8 +1,8 @@
 # Agent 编排层详细设计
 
-> 版本：v3.5
+> 版本：v3.6
 > 状态：Active（完整目标；当前持久模型 Worker 的实际范围见第 15 节）
-> 最后更新：2026-10-16
+> 最后更新：2026-10-17
 > 文档层级：L2 模块详细设计
 > 上游：[系统总体设计](../../范围与总体设计/系统总体设计.md)
 > 下游：Agent 代码、Schema、规则服务、工具适配器与测试
@@ -1173,12 +1173,20 @@ Graph、Rule、Tool、Gate 与人工发送权决定。
 
 ## 15. 当前实现差距
 
-截至 2026-10-16，已实现
-`backend/app/agent/{schemas,provider,runtime,graph,domain,views,tools,gating,audit}.py`。
+截至 2026-10-17，已实现
+`backend/app/agent/{schemas,provider,runtime,graph,domain,views,tools,gating,audit,task_graph}.py`。
 LangGraph 主图执行理解→分派→专业结果归约→规则→回复；订单/知识两路可并行，规则依赖
 归约后的领域事实。专业子图按输入装载、白名单工具计划、执行和验证处理，模型选择的
 `tool_id` 必须通过角色白名单并驱动实际工具分发；所有结果回协调主图，不能自行修改共享
 状态或外发承诺。
+
+M1 领域任务 DAG 已从任务 JSON 提示升级为 PostgreSQL 真值：`service_tasks` 显式保存
+请求项、产品、订单行、来源消息、计划、互斥、结果、证据和失效字段，
+`task_dependencies` 保存唯一有向边
+与必需结果。纯验证器拒绝重复请求项、未知依赖、自依赖和环；调度器按依赖结果、缺字段、
+优先级、稳定创建顺序和互斥组计算 `blocked/in_progress`。任务终态、工作人员命令及运行
+完成后统一刷新；产品纠正和依赖结果不匹配传播到全部下游。终态重放不复制任务、不重建
+历史边；已完成外部售后结果只进入 `requires_reconciliation`，不被自动重做。
 
 2026-10-16 起，理解节点与通用规划/回复模型解耦，默认使用
 `hackathon/v_model/nova-pro`，单次最长 12 秒。结构化调用失败不会再使整轮进入
