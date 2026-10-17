@@ -214,7 +214,8 @@ export const labels: Record<string, string> = {
   recorded: '已登记待办理', human_reviewing: '工作人员审核中', manual_review: '需要人工复核',
   external: '外部系统', sandbox: '赛事沙箱', assisted: '人工辅助',
   none: '未转人工', requested: '已请求人工', queued: '排队中', active: '工作人员处理中',
-  released: '已交回队列',
+  released: '已交回队列', waiting: '待接管', owned_by_me: '我处理中',
+  owned_by_other: '他人处理中', inactive: '未进入队列',
   logistics: '物流查询', usage: '使用咨询', after_sales: '售后办理', policy: '政策咨询',
   replenishment: '补发申请', replacement: '换货申请', refund: '退款诉求待审核',
 }

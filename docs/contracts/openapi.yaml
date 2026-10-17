@@ -7414,6 +7414,10 @@ components:
           - active
           - resolved
           - cancelled
+          - waiting
+          - owned_by_me
+          - owned_by_other
+          - inactive
           title: Queue Status
         queue_priority:
           type: integer

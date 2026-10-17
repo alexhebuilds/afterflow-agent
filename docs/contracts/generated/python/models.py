@@ -1778,6 +1778,10 @@ class QueueStatus(StrEnum):
     active = 'active'
     resolved = 'resolved'
     cancelled = 'cancelled'
+    waiting = 'waiting'
+    owned_by_me = 'owned_by_me'
+    owned_by_other = 'owned_by_other'
+    inactive = 'inactive'
 
 
 class StaffServiceSummaryView(BaseModel):

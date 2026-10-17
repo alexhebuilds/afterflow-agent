@@ -239,17 +239,65 @@ def staff_summary_dto(
     latest_reply: str | None = None,
 ) -> dict:
     item = current_work_item(db, service)
+    lease_active = (
+        bool(item.lease_until and item.lease_until > now())
+        if item
+        else active_lease(service)
+    )
+    owned_by_me = (
+        bool(
+            lease_active
+            and item.owner_id == auth.user_id
+            and item.status == "active"
+        )
+        if item
+        else bool(lease_active and service.assignee == auth.user_id)
+    )
+    if item and item.status == "active":
+        if owned_by_me:
+            queue_status = "owned_by_me"
+        elif lease_active:
+            queue_status = "owned_by_other"
+        else:
+            queue_status = "waiting"
+    elif item:
+        queue_status = item.status
+    elif owned_by_me:
+        queue_status = "owned_by_me"
+    elif lease_active:
+        queue_status = "owned_by_other"
+    elif service.status != "closed" and service.handoff_status in {
+        "requested",
+        "queued",
+        "accepted",
+    }:
+        queue_status = "waiting"
+    else:
+        queue_status = "inactive"
+    legacy_sla = service.agent_state.get("handoff_sla") or {}
     return {
         **summary_dto(db, service, latest_reply=latest_reply),
         "emotion": emotion_dto(service),
         "purchase_review": service.agent_state.get("purchase_review"),
-        "queue_status": item.status if item else "none",
-        "owned_by_me": bool(item and item.owner_id == auth.user_id and item.status == "active"),
-        "lease_active": bool(item and item.lease_until and item.lease_until > now()),
-        "queue_priority": item.priority if item else 0,
-        "escalation_level": item.escalation_level if item else 0,
-        "first_response_due_at": item.first_response_due_at if item else None,
-        "resolution_due_at": item.resolution_due_at if item else None,
+        "queue_status": queue_status,
+        "owned_by_me": owned_by_me,
+        "lease_active": lease_active,
+        "queue_priority": (
+            item.priority if item else emotion_dto(service)["queue_priority"]
+        ),
+        "escalation_level": (
+            item.escalation_level if item else legacy_sla.get("escalation_level", 0)
+        ),
+        "first_response_due_at": (
+            item.first_response_due_at
+            if item
+            else legacy_sla.get("first_response_due_at")
+        ),
+        "resolution_due_at": (
+            item.resolution_due_at
+            if item
+            else legacy_sla.get("resolution_due_at")
+        ),
     }
 
 

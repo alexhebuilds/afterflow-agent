@@ -13,7 +13,17 @@ from sqlalchemy import select
 from app.agent.domain import ensure_satisfaction_invitation, facts
 from app.auth import hash_password
 from app.config import get_settings
-from app.db import Chunk, Document, Job, Service, SessionLocal, Task, User, now
+from app.db import (
+    Chunk,
+    Document,
+    Job,
+    Service,
+    SessionLocal,
+    StaffWorkItem,
+    Task,
+    User,
+    now,
+)
 from app.knowledge import tokens
 from app.main import app
 from app.media import ffmpeg_executable
@@ -244,6 +254,10 @@ def test_staff_queue_projects_current_user_ownership_and_expired_lease(client):
     with SessionLocal.begin() as db:
         row = db.scalar(select(Service).where(Service.service_ref == ref))
         row.lease_until = now() - timedelta(seconds=1)
+        work_item = db.scalar(
+            select(StaffWorkItem).where(StaffWorkItem.session_id == row.id)
+        )
+        work_item.lease_until = row.lease_until
     expired = staff_a.get("/api/staff/services").json()[0]
     assert expired["queue_status"] == "waiting"
     assert expired["owned_by_me"] is False

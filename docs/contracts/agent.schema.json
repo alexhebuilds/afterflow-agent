@@ -5574,7 +5574,11 @@
             "queued",
             "active",
             "resolved",
-            "cancelled"
+            "cancelled",
+            "waiting",
+            "owned_by_me",
+            "owned_by_other",
+            "inactive"
           ],
           "title": "Queue Status",
           "type": "string"
