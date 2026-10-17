@@ -1217,10 +1217,12 @@ DecisionEvent 和业务单存 PostgreSQL；共享 24 次转换/8 次模型/8 次
 
 当前仍不支持从任意 LangGraph 内部节点直接 hydrate；恢复点限定在已验证的安全边界。
 模型驱动最小追问已实现：理解层缺 `missing_info`、检索层对 `no_answer` 排障结果判定可补问
-时，由 `ClarificationRequest` 结构化输出生成单轮最小追问（field 限定 `symptom/error_code/part/other`，
-轮数复用 `max_clarification_questions`），前端出选项卡片或填空卡，材料提交后从 `dispatch`
-恢复；确定性 `decide_response.question()` 固定字段路径保持不变。有限分支 SOP 尚未形成完整
-故障假设图，信息增益启发式仍待校准。外部订单/业务单 Adapter 尚未在授权
+时，由 `ClarificationRequest` 结构化输出候选；任务硬依赖、产品消歧、诊断条件、图文冲突和
+视觉质量候选统一进入确定性效用排序，记录目标任务/假设、风险收益、用户负担、重复惩罚和
+选择审计。同一缺口最多两轮并受情绪策略上限约束，前端出选项卡片或填空卡，材料提交后从
+`dispatch` 恢复。检索结果已统一为 `answerable/no_answer/conflict`；冲突保留来源并转人工，
+不可变发布清单按对象 ID 与 SHA 限制 Document/Knowledge/SOP，指针支持原子发布和回滚。
+有限分支 SOP 尚未形成完整故障假设图，问题效用与根因概率仍待正式样本校准。外部订单/业务单 Adapter 尚未在授权
 供应方沙箱验证，回调 Inbox、补偿 Saga、独立业务审批、学习型 Embedding/重排、全面语言和正式模型/视觉
 对照仍待完成。机器合同已导出但完整 P03 未冻结，验证范围见
 [验收手册 §20](../../验证与运行/验收场景与运行手册.md#20-当前可执行范围)。
