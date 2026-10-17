@@ -20,6 +20,7 @@
   vector-sync 全量重建补齐。
 """
 
+import asyncio
 import re
 from typing import Literal, TypedDict
 
@@ -1022,3 +1023,33 @@ async def revoke_ticket_deposit(session_id: str, operator_id: str) -> dict | Non
         "visibility": "candidate",
         "vector_moved": moved,
     }
+
+
+KNOWLEDGE_GAP_STATE_KEY = "knowledge_gap"
+
+
+async def maybe_deposit_on_close(session_id: str, operator_id: str = "auto-close") -> dict | None:
+    """服务结束时的自动沉淀入口。
+
+    仅当主图曾在知识检索失败点转入人工（agent_state 记录 knowledge_gap 信号）
+    才执行沉淀——即「agent 检索知识失败 → 转人工 → 人工解决 → 结束服务」的
+    对话才会沉淀。人工回复是否充分由沉淀子图 screen 节点自行判断（无人工
+    回复时返回 NO_HUMAN_ANSWER 跳过），本入口不做额外前置。
+    """
+    with SessionLocal() as db:
+        service = db.get(Service, session_id)
+        if not service or not service.agent_state.get(KNOWLEDGE_GAP_STATE_KEY):
+            return None
+    return await run_ticket_deposit(session_id, operator_id)
+
+
+def trigger_deposit_after_close(session_id: str, operator_id: str = "auto-close") -> dict | None:
+    """同步包装：供服务结束命令（satisfaction/close）在事务提交后调用。
+
+    沉淀子图使用独立 SessionLocal 事务，必须在 API 事务 commit 之后调用；
+    任何异常（向量库不可用、抽取降级失败等）都不阻塞服务结束响应。
+    """
+    try:
+        return asyncio.run(maybe_deposit_on_close(session_id, operator_id))
+    except Exception:
+        return None

@@ -330,3 +330,93 @@ def test_deposit_requires_staff_and_replays_idempotent_commands(client):
     # 同一 Key 不能承载不同内容
     conflict = post(staff, deposit_path(ref, "run"), {"supplements": {"product_pn": "T2080"}}, key)
     assert conflict.status_code == 409
+
+
+def seed_knowledge_gap(ref, product="T2080"):
+    """模拟主图在知识检索失败点转人工时持久化的 knowledge_gap 信号。"""
+    with SessionLocal.begin() as db:
+        service = db.scalar(select(Service).where(Service.service_ref == ref))
+        service.agent_state = {
+            **service.agent_state,
+            "knowledge_gap": {
+                "task_id": "task-fixture",
+                "product": product,
+                "status": "no_answer",
+                "at": "2026-10-16T00:00:00+00:00",
+            },
+        }
+
+
+def satisfaction(client, service, score=5):
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        {"expected_version": service["version"], "score": score, "nps_score": "promoter"},
+    )
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_satisfaction_after_knowledge_gap_auto_deposits(client):
+    """检索失败→转人工→人工解决→评分结束：自动沉淀且下次可检索。"""
+    identify(client)
+    service = create(client, "T2080 扫地机器人清洁后仍有异响")
+    ref = service["service_ref"]
+    seed_knowledge_gap(ref)
+    seed_human_reply(ref, "请先清洁边刷与传感器，再长按复位键10秒，异响即可消除。")
+    satisfaction(client, service)
+    document, chunk = ticket_doc(ref, 1)
+    assert document.visibility == "public"
+    assert "长按复位键10秒" in chunk.content
+    assert agent_ticket_count(ref) == 1
+    assert retrieval("清洁后异响", product="T2080")["found"] is True
+
+
+def test_satisfaction_without_knowledge_gap_skips_auto_deposit(client):
+    """检索未失败（无信号）的服务结束：不触发自动沉淀。"""
+    identify(client)
+    service = create(client, "T2080 扫地机器人清洁后仍有异响")
+    seed_human_reply(service["service_ref"], "请先清洁边刷与传感器，再长按复位键10秒。")
+    satisfaction(client, service)
+    assert agent_ticket_count(service["service_ref"]) == 0
+
+
+def test_close_action_after_knowledge_gap_auto_deposits(client):
+    """买家主动 close 结束服务：检索失败信号存在时同样自动沉淀。"""
+    from app.db import Job
+
+    identify(client)
+    service = create(client, "T2080 扫地机器人清洁后仍有异响")
+    ref = service["service_ref"]
+    seed_knowledge_gap(ref)
+    seed_human_reply(ref, "请先清洁边刷与传感器，再长按复位键10秒。")
+    # 测试环境 worker 禁用，create 残留的 pending Job 会让 close 拒绝：清掉
+    with SessionLocal.begin() as db:
+        row = db.scalar(select(Service).where(Service.service_ref == ref))
+        for job in db.scalars(
+            select(Job).where(Job.session_id == row.id, Job.state.in_(["pending", "running"]))
+        ):
+            job.state = "superseded"
+    response = post(
+        client,
+        f"/api/services/{ref}/actions",
+        {"action": "close", "expected_version": service["version"]},
+    )
+    assert response.status_code == 200, response.text
+    document, _ = ticket_doc(ref, 1)
+    assert document.visibility == "public"
+    assert agent_ticket_count(ref) == 1
+
+
+def test_auto_deposit_without_human_answer_skipped(client):
+    """检索失败但人工从未回复：结束后自动沉淀跳过（NO_HUMAN_ANSWER），不落库。"""
+    identify(client)
+    service = create(client, "T2080 扫地机器人清洁后仍有异响")
+    ref = service["service_ref"]
+    seed_knowledge_gap(ref)
+    satisfaction(client, service)
+    assert agent_ticket_count(ref) == 0
+    # screen 早退不落快照：与手动 run 的 NO_HUMAN_ANSWER 行为一致
+    staff = staff_client()
+    view = staff.get(deposit_path(ref)).json()
+    assert view["status"] == "none"

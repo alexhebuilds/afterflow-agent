@@ -3407,6 +3407,17 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                     evidence_bindings=hypothesis_bindings,
                 )
             request_handoff(db, service, "尚无足够依据或已发布排障步骤，等待工作人员协助")
+            # 检索知识失败是本次转入人工的起因：持久化信号，供服务结束点
+            # （satisfaction/close）自动触发工单沉淀，让人工解决方案回流知识库。
+            service.agent_state = {
+                **service.agent_state,
+                "knowledge_gap": {
+                    "task_id": diagnostic.id,
+                    "product": knowledge.get("product"),
+                    "status": knowledge.get("status") or "no_answer",
+                    "at": now().isoformat(),
+                },
+            }
             return response(
                 "当前缺少适用的官方排障依据，已保留问题并请求工作人员协助。",
                 citations=citations,
