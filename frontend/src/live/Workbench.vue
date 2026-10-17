@@ -64,10 +64,18 @@ onBeforeUnmount(() => clearInterval(timer))
       <div class="queue-header"><div><h1>服务队列</h1><small>待接管 {{ handoffCount }} · 凭证待审 {{ purchaseReviewCount }} · 我处理中 {{ ownedCount }}</small></div><button class="icon-button" aria-label="刷新队列" @click="load"><RefreshCw :size="16" /></button></div>
       <label class="search-input"><Search :size="16" /><input v-model="query" aria-label="搜索服务队列" placeholder="搜索服务号 / 关键词"></label>
       <div class="queue-controls"><div class="tabs"><button v-for="f in [{ id: 'active', title: `待接管 ${handoffCount}` }, { id: 'purchase', title: `凭证审核 ${purchaseReviewCount}` }, { id: 'owned', title: `我处理中 ${ownedCount}` }, { id: 'all', title: `全部 ${services.length}` }]" :key="f.id" :class="{ active: filter === f.id }" @click="filter = f.id">{{ f.title }}</button></div><label><span class="sr-only">队列排序</span><select v-model="sort"><option value="priority">风险与等待优先</option><option value="newest">最近更新</option></select></label></div>
-      <p v-if="error" class="error" role="alert">{{ error }}</p>
-      <p v-if="loading" class="empty">正在读取队列…</p>
-      <div v-else-if="!visible.length" class="empty"><Inbox :size="28" /><p>当前没有待显示的服务</p></div>
-      <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })"><span class="queue-time">{{ elapsed(s.updated_at) }}</span><h3>{{ s.title }}</h3><small>{{ s.product }} · {{ s.service_ref }}</small><p>{{ s.next_action }}</p><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.emotion && s.emotion.level !== 'neutral'" class="badge emotion" :class="{ frustrated: s.emotion.level === 'dissatisfied', angry: s.emotion.level === 'enraged', at_risk: s.emotion.level === 'complaint_risk' }">{{ emotionLabel[s.emotion.level] }}</span><span v-if="s.emotion && urgencyLabel[s.emotion.urgency]" class="badge urgency">{{ urgencyLabel[s.emotion.urgency] }}</span><span v-if="s.purchase_review?.status === 'pending'" class="queue-handoff">凭证待审核</span><span v-else-if="s.handoff_status !== 'none'" class="queue-handoff">{{ label(s.handoff_status) }}</span></button>
+      <div class="queue-list">
+        <p v-if="error" class="error" role="alert">{{ error }}</p>
+        <p v-if="loading" class="empty">正在读取队列…</p>
+        <div v-else-if="!visible.length" class="empty"><Inbox :size="28" /><p>当前没有待显示的服务</p></div>
+        <button v-for="s in visible" :key="s.service_ref" class="queue-item" :class="{ selected: selected === s.service_ref }" @click="router.replace({ query: { service: s.service_ref } })">
+          <span class="queue-time">{{ elapsed(s.updated_at) }}</span>
+          <small class="queue-product">{{ s.product }}</small>
+          <h3>{{ s.title }}</h3>
+          <p>{{ s.next_action }}</p>
+          <span class="queue-item-footer"><span class="badge" :class="s.status">{{ label(s.status) }}</span><span v-if="s.emotion && s.emotion.level !== 'neutral'" class="badge emotion" :class="{ frustrated: s.emotion.level === 'dissatisfied', angry: s.emotion.level === 'enraged', at_risk: s.emotion.level === 'complaint_risk' }">{{ emotionLabel[s.emotion.level] }}</span><span v-if="s.emotion && urgencyLabel[s.emotion.urgency]" class="badge urgency">{{ urgencyLabel[s.emotion.urgency] }}</span><span v-if="s.purchase_review?.status === 'pending'" class="queue-handoff">凭证待审核</span><span v-else-if="s.handoff_status !== 'none'" class="queue-handoff">{{ label(s.handoff_status) }}</span></span>
+        </button>
+      </div>
     </aside>
     <div v-if="selected" class="mobile-service-back"><button class="text-link" @click="router.replace({ query: {} })"><ChevronLeft :size="15" />返回服务队列</button></div>
     <ServicePanel v-if="selected" :service-ref="selected" staff @changed="load" />
