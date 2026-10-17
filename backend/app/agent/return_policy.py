@@ -173,10 +173,10 @@ def refund_intake_directive(
     return {"defer": False}
 
 
-def current_message_has_image(db, run_id: str | None) -> bool:
-    """Return whether the message that triggered this run contains an image."""
+def current_message_image_id(db, run_id: str | None) -> str | None:
+    """Return the first image attached to the message that triggered this run."""
     if not run_id:
-        return False
+        return None
     from sqlalchemy import select
 
     from app.db import Attachment, Job, Message
@@ -185,24 +185,26 @@ def current_message_has_image(db, run_id: str | None) -> bool:
     message = db.get(Message, job.message_id) if job and job.message_id else None
     refs = list(message.attachment_refs or []) if message else []
     if not refs:
-        return False
-    return (
-        db.scalar(
-            select(Attachment.id)
-            .where(
-                Attachment.id.in_(refs),
-                Attachment.mime.like("image/%"),
-            )
-            .limit(1)
+        return None
+    return db.scalar(
+        select(Attachment.id)
+        .where(
+            Attachment.id.in_(refs),
+            Attachment.mime.like("image/%"),
         )
-        is not None
+        .limit(1)
     )
+
+
+def current_message_has_image(db, run_id: str | None) -> bool:
+    return current_message_image_id(db, run_id) is not None
 
 
 def purchase_review_directive(
     service,
     *,
     image_received: bool,
+    proof_id: str | None = None,
     diagnostic,
     locale: str,
 ) -> dict | None:
@@ -210,13 +212,16 @@ def purchase_review_directive(
     review = dict(service.agent_state.get("purchase_review") or {})
     if not image_received and review.get("status") != "pending":
         return None
+    pending = {
+        **review,
+        "status": "pending",
+        "conversation_controller": "ai",
+    }
+    if proof_id:
+        pending["proof_id"] = proof_id
     service.agent_state = {
         **service.agent_state,
-        "purchase_review": {
-            **review,
-            "status": "pending",
-            "conversation_controller": "ai",
-        },
+        "purchase_review": pending,
     }
     if diagnostic and not diagnostic.state.get("sop_exhausted"):
         return {"defer": True}

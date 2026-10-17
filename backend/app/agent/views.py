@@ -161,6 +161,7 @@ class EmotionView(BaseModel):
 
 class StaffServiceSummaryView(ServiceSummaryView):
     emotion: EmotionView
+    purchase_review: dict | None = None
 
 
 class CareItemView(BaseModel):

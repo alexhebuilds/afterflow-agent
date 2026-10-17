@@ -194,15 +194,12 @@ def test_product_disambiguation_and_multi_intent_persistence(client):
         s = db.scalar(select(Service))
         assert facts(db, s)["product"].value == {"value": "T8D04"}
         assert all(
-            task.state["route_decision"]["request_item_id"]
-            == task.state["request_item_id"]
+            task.state["route_decision"]["request_item_id"] == task.state["request_item_id"]
             for task in db.scalars(select(Task).where(Task.origin == "agent"))
         )
 
 
-def test_product_disambiguation_fast_path_skips_models_and_specialists(
-    client, monkeypatch
-):
+def test_product_disambiguation_fast_path_skips_models_and_specialists(client, monkeypatch):
     identify(client, "buyer")
     settings = get_settings()
     monkeypatch.setattr(settings, "llm_api_key", "configured-test-key")
@@ -293,9 +290,7 @@ def test_controlled_usage_keeps_rag_evidence_separate_from_video_resources(
         stored = db.scalar(select(Service))
         bindings = stored.agent_state["response"]["claim_evidence_bindings"]
     evidence_refs = {
-        evidence_ref
-        for binding in bindings
-        for evidence_ref in binding.get("evidence_refs", [])
+        evidence_ref for binding in bindings for evidence_ref in binding.get("evidence_refs", [])
     }
     assert manual["id"] in evidence_refs
     assert video["id"] not in evidence_refs
@@ -591,9 +586,7 @@ def test_cancel_retry_preserves_message_and_attempt_archive(client):
             .order_by(RunAttempt.version.desc())
         )
         assert attempt.checkpoint["schema_version"] == "graph-checkpoint.v1"
-        assert attempt.checkpoint["graph_state_sha256"] == sha(
-            attempt.checkpoint["graph_state"]
-        )
+        assert attempt.checkpoint["graph_state_sha256"] == sha(attempt.checkpoint["graph_state"])
     manifest = archive["attempts"][0]
     expected_sha = manifest.pop("sha256")
     assert sha(manifest) == expected_sha
@@ -631,9 +624,7 @@ def test_policy_warranty_result_is_structured_and_reused(client):
     assert "仍在保修期内" in service["next_action"]
     with SessionLocal() as db:
         stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
-        task = db.scalar(
-            select(Task).where(Task.session_id == stored.id, Task.kind == "policy")
-        )
+        task = db.scalar(select(Task).where(Task.session_id == stored.id, Task.kind == "policy"))
         assert task.state["rule"]["warranty"]["status"] == "valid"
         assert task.state["rule"]["warranty"]["reason_codes"] == ["WARRANTY_VALID"]
         # One rule run before order access and one after verified lookup. The response
@@ -768,25 +759,19 @@ def test_replacement_requires_completed_current_published_sop(client, invalidate
 
         with SessionLocal.begin() as db:
             db.get(Document, "official-manual").sha256 = "b" * 64
-    response = post(
-        client, f"/api/services/{service['service_ref']}/confirm-case", body
-    )
+    response = post(client, f"/api/services/{service['service_ref']}/confirm-case", body)
     assert response.status_code == (409 if invalidate else 200), response.text
     if not invalidate:
         assert response.json()["cases"][0]["action_type"] == "replacement"
         assert response.json()["case_status"] == "recorded"
 
 
-def test_replacement_competition_sandbox_reaches_verified_completion(
-    client, monkeypatch
-):
+def test_replacement_competition_sandbox_reaches_verified_completion(client, monkeypatch):
     monkeypatch.setattr(get_settings(), "case_integration_mode", "sandbox")
     staff = TestClient(app)
     identify(staff, "seller")
     publish_fixture_sop(staff)
-    service, staff, proof_id = authorized_service(
-        client, "T2080 滤网故障仍未恢复，申请换货"
-    )
+    service, staff, proof_id = authorized_service(client, "T2080 滤网故障仍未恢复，申请换货")
     card = service["action_card"]
     service = process(
         client,
@@ -865,9 +850,10 @@ def test_replacement_competition_sandbox_reaches_verified_completion(
     ).json()
     assert completed["case_status"] == "completed"
     assert completed["automation_outcome"] == "sandbox_fulfilled"
-    assert next(
-        task for task in completed["tasks"] if task["kind"] == "after_sales"
-    )["status"] == "completed"
+    assert (
+        next(task for task in completed["tasks"] if task["kind"] == "after_sales")["status"]
+        == "completed"
+    )
     with SessionLocal() as db:
         operation = db.scalar(select(CaseOperation))
         stored_case = db.scalar(select(ServiceCase))
@@ -915,9 +901,10 @@ def test_staff_verified_unauthorized_dealer_reaches_seller_referred(client):
     assert result["automation_outcome"] == "seller_referred"
     assert "原销售商" in result["next_action"]
     assert result["case_status"] == "none"
-    assert next(
-        task for task in result["tasks"] if task["kind"] == "after_sales"
-    )["status"] == "rejected"
+    assert (
+        next(task for task in result["tasks"] if task["kind"] == "after_sales")["status"]
+        == "rejected"
+    )
 
 
 def test_refund_asks_reason_once_and_allows_immediate_skip(client):
@@ -938,6 +925,7 @@ def test_refund_asks_reason_once_and_allows_immediate_skip(client):
     assert response.status_code == 200, response.text
     service = process(client, response.json())
     assert service["action_card"]["field"] == "order_ref"
+
 
 def test_refund_missing_policy_only_records_manual_request(client):
     service, _staff, proof_id = authorized_service(client, "T2080 我想直接退款")
@@ -1170,3 +1158,70 @@ def test_dealer_card_prefills_service_evidence_and_only_remembers_allowed_prefer
             "region": {"country": "US"},
             "recent_product": {"product_number": "T2080"},
         }
+
+
+def pending_purchase_review_service(client):
+    order_fixture()
+    identify(client)
+    service = create(client, "T2080 我要换货")
+    service = material(client, service, "order_ref", "fixture-order")
+    service = upload_image(client, service)
+    proof_id = service["attachments"][0]["id"]
+    service = material(client, service, "purchase_proof", proof_id)
+    return service, proof_id
+
+
+def test_staff_can_approve_purchase_proof_without_taking_over_conversation(client):
+    service, proof_id = pending_purchase_review_service(client)
+    staff = TestClient(app)
+    identify(staff, "seller")
+
+    queued = staff.get("/api/staff/services").json()
+    summary = next(item for item in queued if item["service_ref"] == service["service_ref"])
+    assert summary["purchase_review"]["status"] == "pending"
+    assert summary["handoff"] is False
+
+    approved = post(
+        staff,
+        f"/api/services/{service['service_ref']}/order-grants",
+        {
+            "expected_version": service["version"],
+            "order_ref": "fixture-order",
+            "proof_id": proof_id,
+            "verification_note": "后台已核对凭证与订单主体一致",
+        },
+    )
+    assert approved.status_code == 200, approved.text
+    detail = approved.json()
+    assert detail["handoff"] is False
+    assert detail["can_reply"] is False
+    assert detail["staff"]["purchase_review"]["status"] == "approved"
+    assert detail["run"]["run_status"] == "pending"
+    assert any("后台核验已通过" in item["content"] for item in detail["messages"])
+
+
+def test_staff_can_request_more_purchase_material_without_taking_over(client):
+    service, proof_id = pending_purchase_review_service(client)
+    staff = TestClient(app)
+    identify(staff, "seller")
+
+    reviewed = post(
+        staff,
+        f"/api/services/{service['service_ref']}/purchase-review",
+        {
+            "expected_version": service["version"],
+            "proof_id": proof_id,
+            "action": "request_material",
+            "note": "请补充包含订单号和购买日期的完整截图",
+        },
+    )
+    assert reviewed.status_code == 200, reviewed.text
+    detail = reviewed.json()
+    assert detail["handoff"] is False
+    assert detail["status"] == "waiting_user"
+    assert detail["staff"]["purchase_review"]["status"] == "needs_more"
+    assert detail["action_card"]["field"] == "purchase_proof"
+    assert "订单号和购买日期" in detail["messages"][-1]["content"]
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        assert facts(db, stored)["purchase_proof"].status == "missing"

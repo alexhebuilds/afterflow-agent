@@ -5687,3 +5687,17 @@ select:not([multiple]) {
   padding-right: 28px;
   background-position: right 8px center;
 }
+
+.purchase-review-card {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #b9d7e6;
+  border-radius: 10px;
+  background: #f2f9fc;
+}
+.purchase-review-card p { margin: 0; color: var(--tw-muted); font-size: 12px; line-height: 1.6; }
+.purchase-review-card a { color: var(--tw-brand); font-size: 12px; }
+.purchase-review-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.purchase-review-actions .button { margin-top: 0; }

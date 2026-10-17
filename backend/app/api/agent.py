@@ -33,6 +33,7 @@ from app.agent.schemas import (
     GovernanceReview,
     GrantInput,
     MaterialInput,
+    PurchaseReviewDecision,
     PurchaseVerification,
     RulePackageCreate,
     RunControl,
@@ -106,6 +107,64 @@ def finish(db, service, auth, key, fingerprint, kind, detail):
     record_command(db, key, fingerprint, service)
     db.commit()
     return detail_dto(db, service, auth)
+
+
+def mark_purchase_review_pending(service, proof_id: str) -> None:
+    previous = dict(service.agent_state.get("purchase_review") or {})
+    submitted_at = (
+        previous.get("submitted_at")
+        if previous.get("proof_id") == proof_id and previous.get("status") == "pending"
+        else now().isoformat()
+    )
+    service.agent_state = {
+        **service.agent_state,
+        "purchase_review": {
+            "status": "pending",
+            "proof_id": proof_id,
+            "submitted_at": submitted_at,
+            "updated_at": now().isoformat(),
+            "conversation_controller": "ai",
+        },
+    }
+
+
+def complete_purchase_review(
+    db,
+    service,
+    auth,
+    *,
+    proof_id: str,
+    status: str,
+    note: str,
+) -> None:
+    previous = dict(service.agent_state.get("purchase_review") or {})
+    service.agent_state = {
+        **service.agent_state,
+        "purchase_review": {
+            **previous,
+            "status": status,
+            "proof_id": proof_id,
+            "updated_at": now().isoformat(),
+            "reviewed_by": auth.user_id,
+            "note": note,
+            "conversation_controller": "ai" if not service.handoff else "staff",
+        },
+    }
+    append_decision_event(
+        db,
+        service.id,
+        "purchase_proof_reviewed",
+        {"status": status, "proof_id": proof_id, "note": note},
+        actor=auth.user_id or auth.owner,
+    )
+    if status == "approved" and not service.handoff:
+        resume = message(
+            db,
+            service,
+            "system",
+            "购买凭证后台核验已通过，正在继续处理当前退换货请求。",
+        )
+        enqueue(db, service, resume)
 
 
 @router.post("/services/{ref}/materials")
@@ -189,6 +248,8 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
         if body.field == "fault_evidence" and not item.mime.startswith("image/"):
             raise HTTPException(422, "请选择相关图片作为举证材料")
         put_fact(db, service, body.field, item.id, item.id)
+        if body.field == "purchase_proof":
+            mark_purchase_review_pending(service, item.id)
     elif body.field == "line_id":
         order_ref = value(facts(db, service), "order_ref")
         grant = grant_for(db, service, order_ref)
@@ -266,6 +327,7 @@ def dealer_intake(
     put_fact(db, service, "seller", body.seller_name.strip(), source_id)
     put_fact(db, service, "purchase_date", body.purchase_date, source_id)
     put_fact(db, service, "purchase_proof", proof.id, proof.id)
+    mark_purchase_review_pending(service, proof.id)
 
     product = current_product(facts(db, service))
     if body.remember_region:
@@ -371,25 +433,19 @@ def feedback(ref: str, body: StepFeedback, request: Request, db: DB, auth: Auth)
             )[-20:]
             item["status"] = "needs_expert" if state.get("sop_exhausted") else "open"
             if not state.get("sop_exhausted") and state.get("step_index", 0) < len(sop.steps):
-                next_tests.append(
-                    f"{sop.id}:{sop.version}:{state['step_index']}"
-                )
+                next_tests.append(f"{sop.id}:{sop.version}:{state['step_index']}")
         elif body.result == "unsafe":
             item["status"] = "needs_expert"
         else:
             item["unverified_conditions"] = list(
-                dict.fromkeys(
-                    [*item.get("unverified_conditions", []), "当前步骤尚未执行"]
-                )
+                dict.fromkeys([*item.get("unverified_conditions", []), "当前步骤尚未执行"])
             )[-20:]
         item["next_test_ids"] = list(dict.fromkeys(next_tests))[:10]
         updated_hypotheses.append(item)
     state["diagnostic_hypotheses"] = updated_hypotheses
     task.state = state
     task.version += 1
-    put_fact(
-        db, service, "diagnosis", {"task_id": task.id, "feedback": body.result}, feedback_ref
-    )
+    put_fact(db, service, "diagnosis", {"task_id": task.id, "feedback": body.result}, feedback_ref)
     msg = message(
         db,
         service,
@@ -410,7 +466,6 @@ def grant(ref: str, body: GrantInput, request: Request, db: DB, auth: Auth):
     service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
     if previous:
         return detail_dto(db, service, auth)
-    require_controller(service, auth)
     proof = db.get(Attachment, body.proof_id)
     if not proof or proof.session_id != service.id:
         raise HTTPException(404, "用于归属核验的凭证不存在")
@@ -429,6 +484,9 @@ def grant(ref: str, body: GrantInput, request: Request, db: DB, auth: Auth):
     )
     put_fact(db, service, "order_ref", body.order_ref, proof.id, kind="staff_verified")
     put_fact(db, service, "purchase_proof", proof.id, proof.id, kind="staff_verified")
+    complete_purchase_review(
+        db, service, auth, proof_id=proof.id, status="approved", note=body.verification_note
+    )
     return finish(
         db, service, auth, key, fingerprint, "order_access_granted", "工作人员已核验订单用途授权"
     )
@@ -467,7 +525,6 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
     service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
     if previous:
         return detail_dto(db, service, auth)
-    require_controller(service, auth)
     proof = db.get(Attachment, body.proof_id)
     if not proof or proof.session_id != service.id or not known_product(body.product):
         raise HTTPException(422, "凭证或产品无效")
@@ -488,9 +545,7 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
         raise HTTPException(422, "保修截止日期必须绑定核验过的产品政策来源")
     directory_status = dealer_status(db, body.country, body.seller_name)
     channel_status = (
-        directory_status
-        if body.dealer_authorization == "directory"
-        else body.dealer_authorization
+        directory_status if body.dealer_authorization == "directory" else body.dealer_authorization
     )
     payload = {
         "product": body.product,
@@ -499,9 +554,7 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
         "dealer_status": channel_status,
         "directory_status": directory_status,
         "authorization_source": (
-            "dealer_directory"
-            if body.dealer_authorization == "directory"
-            else "staff_verified"
+            "dealer_directory" if body.dealer_authorization == "directory" else "staff_verified"
         ),
         "purchase_date": body.purchase_date,
         "warranty_end_date": body.warranty_end_date,
@@ -518,15 +571,84 @@ def verify_purchase(ref: str, body: PurchaseVerification, request: Request, db: 
     }
     put_fact(db, service, "purchase_proof", proof.id, proof.id, kind="staff_verified")
     put_fact(db, service, "verified_purchase", payload, proof.id, kind="staff_verified")
+    complete_purchase_review(
+        db, service, auth, proof_id=proof.id, status="approved", note=body.verification_note
+    )
     return finish(
         db, service, auth, key, fingerprint, "purchase_verified", "已分别核验渠道与购买日期"
     )
 
 
-@router.post("/services/{ref}/confirmation-challenge", response_model=ChallengeView)
-def challenge(
-    ref: str, body: ConfirmationChallenge, response: Response, db: DB, auth: Auth
+@router.post("/services/{ref}/purchase-review")
+def review_purchase_proof(
+    ref: str,
+    body: PurchaseReviewDecision,
+    request: Request,
+    db: DB,
+    auth: Auth,
 ):
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
+    if previous:
+        return detail_dto(db, service, auth)
+    review = dict(service.agent_state.get("purchase_review") or {})
+    if review.get("status") != "pending":
+        raise HTTPException(409, "该凭证当前不在待审核队列")
+    if review.get("proof_id") and review["proof_id"] != body.proof_id:
+        raise HTTPException(409, "待审核凭证已变化，请刷新后重试")
+    proof = db.get(Attachment, body.proof_id)
+    if not proof or proof.session_id != service.id:
+        raise HTTPException(404, "待审核凭证不存在")
+    status = "rejected" if body.action == "reject" else "needs_more"
+    put_fact(
+        db,
+        service,
+        "purchase_proof",
+        None,
+        proof.id,
+        kind="staff_verified",
+        status="conflict" if body.action == "reject" else "missing",
+        confidence_bps=0,
+        confidence_method=f"staff_purchase_review_{status}.v1",
+    )
+    complete_purchase_review(
+        db,
+        service,
+        auth,
+        proof_id=proof.id,
+        status=status,
+        note=body.note,
+    )
+    prompt = (
+        f"购买凭证未通过核验：{body.note}。请重新上传清晰、完整且与订单信息一致的凭证。"
+        if body.action == "reject"
+        else f"购买凭证还需要补充：{body.note}。请上传所需材料后继续。"
+    )
+    message(db, service, "system", prompt)
+    service.status = "waiting_user"
+    service.next_action = "重新上传或补充购买凭证"
+    service.agent_state = {
+        **service.agent_state,
+        "action_card": {
+            "id": secrets.token_hex(8),
+            "kind": "field",
+            "field": "purchase_proof",
+            "question": prompt,
+            "options": [],
+        },
+    }
+    return finish(
+        db,
+        service,
+        auth,
+        key,
+        fingerprint,
+        "purchase_review_material_requested",
+        "已完成后台凭证审核并请求买家补充材料",
+    )
+
+
+@router.post("/services/{ref}/confirmation-challenge", response_model=ChallengeView)
+def challenge(ref: str, body: ConfirmationChallenge, response: Response, db: DB, auth: Auth):
     service = get_service(db, ref, auth, lock=True)
     owner_only(service, auth)
     check_version(service, body.expected_version)
@@ -574,7 +696,11 @@ def satisfaction(ref: str, body: SatisfactionInput, request: Request, db: DB, au
     service.next_action = "服务已结束，记录可随时查询"
     service.agent_state = {**service.agent_state, "action_card": None, "response": None}
     return finish(
-        db, service, auth, key, fingerprint,
+        db,
+        service,
+        auth,
+        key,
+        fingerprint,
         "satisfaction_recorded",
         f"感谢您的评分！您的 {'好评' if body.score >= 4 else '反馈'} 帮助我们持续改进。",
     )
@@ -598,9 +724,7 @@ def _deposit_guard(db, auth, ref):
     return service
 
 
-@router.post(
-    "/services/{ref}/ticket-deposit/run", response_model=TicketDepositView
-)
+@router.post("/services/{ref}/ticket-deposit/run", response_model=TicketDepositView)
 async def ticket_deposit_run(
     ref: str,
     request: Request,
@@ -613,20 +737,14 @@ async def ticket_deposit_run(
     key, fingerprint, previous = command(db, auth, request, {"supplements": supplements})
     if previous:
         return _deposit_replay(service)
-    payload = await run_ticket_deposit(
-        service.id, auth.user_id, supplements=supplements
-    )
+    payload = await run_ticket_deposit(service.id, auth.user_id, supplements=supplements)
     record_command(db, key, fingerprint, service)
     db.commit()
     return payload
 
 
-@router.post(
-    "/services/{ref}/ticket-deposit/revoke", response_model=TicketDepositView
-)
-async def ticket_deposit_revoke(
-    ref: str, request: Request, db: DB, auth: Auth
-):
+@router.post("/services/{ref}/ticket-deposit/revoke", response_model=TicketDepositView)
+async def ticket_deposit_revoke(ref: str, request: Request, db: DB, auth: Auth):
     service = _deposit_guard(db, auth, ref)
     snapshot = ticket_deposit_status(service.id)
     if not snapshot:
@@ -758,9 +876,7 @@ def replay_state_ref(value):
             "next_action": response.get("next_action"),
             "public_stage": response.get("public_stage"),
             "evidence_count": len(response.get("evidence_refs", [])),
-            "content_sha256": sha(response.get("content", ""))
-            if response.get("content")
-            else None,
+            "content_sha256": sha(response.get("content", "")) if response.get("content") else None,
         },
     }
 
@@ -798,9 +914,7 @@ def archive(ref: str, run_id: str, db: DB, auth: Auth):
     )
     rules = list(
         db.scalars(
-            select(RuleRun)
-            .where(RuleRun.session_id == service.id)
-            .order_by(RuleRun.created_at)
+            select(RuleRun).where(RuleRun.session_id == service.id).order_by(RuleRun.created_at)
         )
     )
     gates = list(
@@ -962,9 +1076,7 @@ def transition_sandbox_case(
     db: DB,
     auth: Auth,
 ):
-    service, key, fingerprint, previous = begin(
-        ref, body, request, db, auth, buyer=False
-    )
+    service, key, fingerprint, previous = begin(ref, body, request, db, auth, buyer=False)
     if previous:
         return detail_dto(db, service, auth)
     case = db.get(ServiceCase, case_id)
@@ -989,19 +1101,20 @@ def transition_sandbox_case(
     if not target:
         raise HTTPException(409, "赛事沙箱状态转换不合法")
     timestamp = now()
-    event_id = "sandbox-event-" + sha(
-        [
-            case.id,
-            case.version,
-            case.status,
-            target,
-            body.note,
-            get_settings().case_sandbox_manifest_version,
-        ]
-    )[:24]
-    operation = db.scalar(
-        select(CaseOperation).where(CaseOperation.case_id == case.id)
+    event_id = (
+        "sandbox-event-"
+        + sha(
+            [
+                case.id,
+                case.version,
+                case.status,
+                target,
+                body.note,
+                get_settings().case_sandbox_manifest_version,
+            ]
+        )[:24]
     )
+    operation = db.scalar(select(CaseOperation).where(CaseOperation.case_id == case.id))
     if not operation:
         raise HTTPException(409, "赛事沙箱缺少持久化操作记录")
     transition_event = {

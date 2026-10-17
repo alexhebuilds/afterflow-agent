@@ -15,11 +15,21 @@ export interface Capabilities {
   digital_human?: boolean; digital_human_mode?: 'lightweight_speech'
   asr?: boolean; asr_mode?: 'api' | 'unavailable'
 }
+export interface PurchaseReview {
+  status: 'pending' | 'approved' | 'rejected' | 'needs_more'
+  proof_id?: string
+  submitted_at?: string
+  updated_at?: string
+  reviewed_by?: string | null
+  note?: string
+  conversation_controller: 'ai' | 'staff'
+}
 export interface ServiceSummary {
   service_ref: string; title: string; product: string; status: string
   next_action: string; latest_reply: string | null
   version: number; created_at: string; updated_at: string; handoff: boolean
   handoff_status: string
+  purchase_review?: PurchaseReview | null
   emotion?: {
     level: 'neutral' | 'dissatisfied' | 'enraged' | 'complaint_risk'
     labels: ('dissatisfaction' | 'rage' | 'complaint_risk')[]
@@ -88,6 +98,7 @@ export interface ServiceDetail extends ServiceSummary {
   staff?: {
     summary: { facts?: string; tried?: string; promises?: string }
     emotion: NonNullable<ServiceSummary['emotion']>
+    purchase_review?: PurchaseReview | null
     handoff_package?: {
       id: string; version: number; reason: string; priority: number; created_at: string
       evidence_version: number

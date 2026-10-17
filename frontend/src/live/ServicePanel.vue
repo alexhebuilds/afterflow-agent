@@ -94,6 +94,8 @@ const copiedMessageId = ref('')
 const messageReactions = ref<Record<string, 'up' | 'down'>>({})
 const otherMaterialOpen = ref(false)
 const ended = computed(() => service.value?.status === 'closed')
+const purchaseReview = computed(() => service.value?.staff?.purchase_review)
+const pendingPurchaseReview = computed(() => purchaseReview.value?.status === 'pending')
 const serviceProduct = ref<ProductSummary | null>(null)
 const serviceProductRequests = new Map<string, Promise<ProductSummary | null>>()
 // service.product 形如「eufy S1 Pro 扫地机器人 · T2080」，取最后一个 · 之后的 PN
@@ -651,6 +653,8 @@ function acceptService(value: ServiceDetail, current: number) {
   value.messages.forEach(message => knownMessageIds.add(message.id))
   messageBaselineReady = true
   service.value = value
+  const reviewProofId = value.staff?.purchase_review?.proof_id
+  if (reviewProofId && !proofId.value) proofId.value = reviewProofId
   syncProcessingStages(value)
   if (value.product) {
     void requestServiceProduct(value.product).then(product => {
@@ -708,7 +712,7 @@ watch(() => props.serviceRef, async () => {
   speech.stop()
   voice.cancel()
   generation++; stream?.close(); service.value = undefined; error.value = ''; draft.value = ''
-  summaryDirty.value = false; note.value = ''; messageLimit.value = 30; messageQuery.value = ''
+  summaryDirty.value = false; note.value = ''; proofId.value = ''; reviewNote.value = ''; orderRef.value = ''; messageLimit.value = 30; messageQuery.value = ''
   pendingAttachmentRefs.value = []; useImages.value = false; uploadStatus.value = ''
   productChoices.value = {}; failedProductImages.value = []; failedCitationImages.value = []
   firstTurnFailed.value = false
@@ -1035,6 +1039,13 @@ async function verifyPurchase() {
     ...purchase.value, proof_id: proofId.value, verification_note: reviewNote.value,
     warranty_end_date: purchase.value.warranty_end_date || null,
     policy_source_id: purchase.value.policy_source_id || null })
+}
+async function decidePurchaseReview(action: 'reject' | 'request_material') {
+  if (!proofId.value || reviewNote.value.trim().length < 5) return
+  await run('purchase-review', {
+    expected_version: service.value!.version, proof_id: proofId.value,
+    action, note: reviewNote.value.trim(),
+  })
 }
 async function correctMaterial() {
   if (await run('materials', { expected_version: service.value!.version,
@@ -1624,9 +1635,18 @@ async function propose() {
         <p v-if="!service.staff.handoff_package.pending_tasks.length" class="quiet">没有未决 Agent 任务</p>
       </details>
       <details open><summary>证据与业务核验</summary>
+        <div v-if="pendingPurchaseReview" class="purchase-review-card">
+          <strong>凭证待审核 · AI 继续接待</strong>
+          <p>审核操作不会接管会话。通过后系统自动恢复退换货流程；驳回或补充材料会直接通知买家。</p>
+          <a v-if="service.attachments.find(item => item.id === purchaseReview?.proof_id)" :href="service.attachments.find(item => item.id === purchaseReview?.proof_id)?.url" target="_blank" rel="noopener noreferrer">查看待审核凭证 <ArrowUpRight :size="13" /></a>
+        </div>
         <p v-for="item in service.staff?.evidence" :key="item.field" class="quiet">{{ item.field }} · {{ item.status }} · {{ (item.confidence_bps / 100).toFixed(0) }}% · v{{ item.version }}</p>
-        <form @submit.prevent="grantOrder"><label>核验订单编号<input v-model="orderRef" required maxlength="64"></label><label>归属核验凭证<select v-model="proofId" required><option value="" disabled>选择材料</option><option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option></select></label><label>核验与办理说明<textarea v-model="reviewNote" required minlength="5" rows="3" /></label><p class="form-hint">办理反馈会显示给买家。</p><button class="button small full" :disabled="busy || !service.can_reply">确认归属并签发查询授权</button></form>
-        <p class="form-hint">签发前须核实凭证与订单主体一致。完成后明确交还 AI 继续。</p>
+        <form @submit.prevent="grantOrder"><label>核验订单编号<input v-model="orderRef" required maxlength="64"></label><label>归属核验凭证<select v-model="proofId" required><option value="" disabled>选择材料</option><option v-for="a in service.attachments" :key="a.id" :value="a.id">{{ a.name }}</option></select></label><label>核验与办理说明<textarea v-model="reviewNote" required minlength="5" rows="3" /></label><p class="form-hint">办理反馈会显示给买家。</p><button class="button small full" :disabled="busy || (!pendingPurchaseReview && !service.can_reply)">确认归属并签发查询授权</button></form>
+        <div v-if="pendingPurchaseReview" class="purchase-review-actions">
+          <button type="button" class="button small" :disabled="busy || !proofId || reviewNote.trim().length < 5" @click="decidePurchaseReview('request_material')">要求补充材料</button>
+          <button type="button" class="text-link danger" :disabled="busy || !proofId || reviewNote.trim().length < 5" @click="decidePurchaseReview('reject')">驳回此凭证</button>
+        </div>
+        <p class="form-hint">签发前须核实凭证与订单主体一致。后台审核无需接管会话，通过后 AI 会自动继续。</p>
       </details>
       <details><summary>自动决策审计</summary>
         <p class="form-hint">哈希链事件 {{ service.staff?.audit.events ?? 0 }} 条；这里只展示脱敏摘要。</p>
@@ -1651,7 +1671,7 @@ async function propose() {
           <label>对应产品政策来源 ID<input v-model="purchase.policy_source_id"></label>
           <label>核验说明<textarea v-model="reviewNote" rows="3" required minlength="5" /></label>
           <p class="form-hint">渠道和保修分别核验；缺少日期或政策来源时继续人工复核。</p>
-          <button class="button small full" :disabled="busy || !service.can_reply">记录购买核验</button>
+          <button class="button small full" :disabled="busy || (!pendingPurchaseReview && !service.can_reply)">记录购买核验</button>
         </form>
       </details>
       <div class="eyebrow">接手摘要</div><h2>处理上下文</h2>

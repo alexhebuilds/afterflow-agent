@@ -38,7 +38,7 @@ from app.agent.gating import assess_gate
 from app.agent.parts import assess_part_evidence
 from app.agent.provider import ProviderError, structured
 from app.agent.return_policy import (
-    current_message_has_image,
+    current_message_image_id,
     purchase_review_directive,
     refund_intake_directive,
 )
@@ -2954,9 +2954,11 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
         and not purchase
         and not grant_for(db, service, order_ref)
     ):
+        proof_image_id = current_message_image_id(db, run_id)
         review_directive = purchase_review_directive(
             service,
-            image_received=current_message_has_image(db, run_id),
+            image_received=proof_image_id is not None,
+            proof_id=proof_image_id,
             diagnostic=diagnostic,
             locale=locale,
         )

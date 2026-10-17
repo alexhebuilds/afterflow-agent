@@ -466,11 +466,7 @@ class KnowledgeResult(Strict):
         if isinstance(data, dict) and "found" not in data:
             data = {
                 **data,
-                "found": bool(
-                    data.get("sources")
-                    or data.get("resources")
-                    or data.get("sop_id")
-                ),
+                "found": bool(data.get("sources") or data.get("resources") or data.get("sop_id")),
             }
         return data
 
@@ -799,6 +795,13 @@ class PurchaseVerification(Strict):
     policy_source_id: str | None = None
     dealer_authorization: Literal["directory", "authorized", "unauthorized"] = "directory"
     verification_note: str = Field(min_length=5, max_length=1000)
+
+
+class PurchaseReviewDecision(Strict):
+    expected_version: int = Field(ge=1)
+    proof_id: str
+    action: Literal["reject", "request_material"]
+    note: str = Field(min_length=5, max_length=1000)
 
 
 class SatisfactionInput(Strict):

@@ -235,6 +235,7 @@ def staff_summary_dto(
     return {
         **summary_dto(db, service, latest_reply=latest_reply),
         "emotion": emotion_dto(service),
+        "purchase_review": service.agent_state.get("purchase_review"),
     }
 
 
@@ -375,6 +376,7 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
         result["staff"] = {
             "summary": {k: v for k, v in service.summary.items() if k != "rating"},
             "emotion": emotion_dto(service),
+            "purchase_review": service.agent_state.get("purchase_review"),
             "service_context": service.agent_state.get("service_context", {}),
             "handoff_package": service.agent_state.get("active_handoff_package"),
             "handoff_sla": service.agent_state.get("handoff_sla"),
