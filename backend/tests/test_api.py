@@ -10,10 +10,10 @@ from fastapi.testclient import TestClient
 from PIL import Image
 from sqlalchemy import select
 
-from app.agent.domain import facts
+from app.agent.domain import ensure_satisfaction_invitation, facts
 from app.auth import hash_password
 from app.config import get_settings
-from app.db import Chunk, Document, Job, Service, SessionLocal, User, now
+from app.db import Chunk, Document, Job, Service, SessionLocal, Task, User, now
 from app.knowledge import tokens
 from app.main import app
 from app.media import ffmpeg_executable
@@ -228,7 +228,8 @@ def test_proposal_confirmation_cannot_fabricate_external_completion(client):
     assert act(client, service, "close").status_code == 409
     task = service["tasks"][0]
     service = act(client, service, "confirm", task_id=task["id"]).json()
-    assert service["tasks"][0]["status"] == "waiting_external"
+    assert service["tasks"][0]["status"] == "in_progress"
+    assert service["tasks"][0]["phase"] == "waiting_external"
     assert "TKT-" not in str(service)
     assert (
         act(staff, service, "resolve_task", task_id=task["id"], text="随便填个回执").status_code
@@ -251,6 +252,85 @@ def test_proposal_confirmation_cannot_fabricate_external_completion(client):
         == 409
     )
     assert act(client, service, "rate", rating=5).json()["rating"] == 5
+
+
+def test_satisfaction_invitation_cannot_bypass_pending_task(client):
+    identify(client)
+    service = create(client)
+    with SessionLocal.begin() as db:
+        stored = db.scalar(
+            select(Service).where(Service.service_ref == service["service_ref"])
+        )
+        job = db.scalar(select(Job).where(Job.session_id == stored.id))
+        job.state = "completed"
+        stored.automation_outcome = "resolved"
+        invitation = ensure_satisfaction_invitation(stored)
+        db.add(
+            Task(
+                session_id=stored.id,
+                kind="after_sales",
+                title="等待外部办理",
+                detail="已登记，尚未履约",
+                status="in_progress",
+                state={"phase": "waiting_external"},
+            )
+        )
+
+    body = {
+        "expected_version": service["version"],
+        "invitation_id": invitation["id"],
+        "score": 5,
+        "nps_score": "promoter",
+    }
+    assert act(client, service, "close").status_code == 409
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        body,
+    )
+    assert response.status_code == 409
+    current = client.get(f"/api/services/{service['service_ref']}").json()
+    assert current["status"] != "closed"
+    assert current["rating"] is None
+
+    with SessionLocal.begin() as db:
+        task = db.scalar(select(Task))
+        task.status = "completed"
+        task.state = {**task.state, "phase": "completed"}
+        task.resolution = "外部完成结果已核验"
+    completed = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        body,
+    ).json()
+    assert completed["status"] == "closed"
+    assert completed["conversation_status"] == "closed"
+    assert completed["rating"] == 5
+    assert (
+        post(
+            client,
+            f"/api/services/{service['service_ref']}/satisfaction",
+            {**body, "expected_version": completed["version"]},
+        ).status_code
+        == 409
+    )
+
+
+def test_satisfaction_requires_issued_invitation(client):
+    identify(client)
+    service = create(client)
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        {
+            "expected_version": service["version"],
+            "invitation_id": "not-issued",
+            "score": 4,
+            "nps_score": "promoter",
+        },
+    )
+    assert response.status_code == 409
+    assert client.get(f"/api/services/{service['service_ref']}").json()["status"] != "closed"
 
 
 def test_real_upload_content_validation_and_download_authorization(client):

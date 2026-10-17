@@ -1027,7 +1027,10 @@ async function confirmCase() {
 }
 async function submitSatisfaction(score: number) {
   if (busy.value) return
-  await run('satisfaction', { expected_version: service.value!.version, score,
+  await run('satisfaction', {
+    expected_version: service.value!.version,
+    invitation_id: service.value!.action_card!.id,
+    score,
     nps_score: score >= 4 ? 'promoter' : score <= 2 ? 'detractor' : 'passive' })
 }
 async function grantOrder() {
@@ -1403,7 +1406,7 @@ async function propose() {
           <p class="preserve">{{ task.detail }}</p><p v-if="task.resolution" class="resolution">处理结果：{{ task.resolution }}</p>
           <p v-if="!portal.capabilities?.cases && !['troubleshoot', 'usage', 'logistics', 'policy', 'complaint', 'human_request'].includes(task.kind)" class="form-hint">确认仅记录本站申请。外部售后系统未接入，尚无外部受理结果。</p>
           <div v-if="!staff && !ended && task.origin !== 'agent'" class="button-row">
-            <button v-if="task.status === 'awaiting_confirmation'" class="button primary small" :disabled="busy" @click="action('confirm', { task_id: task.id })">确认此方案</button>
+            <button v-if="task.status === 'pending' && task.phase === 'awaiting_confirmation'" class="button primary small" :disabled="busy" @click="action('confirm', { task_id: task.id })">确认此方案</button>
             <button v-if="!['completed', 'cancelled'].includes(task.status)" class="text-link" :disabled="busy" @click="action('cancel_task', { task_id: task.id })">取消方案</button>
           </div>
           <form v-if="staff && service.can_reply && task.kind === 'troubleshoot' && task.status === 'in_progress'" class="inline-form" @submit.prevent="action('resolve_task', { task_id: task.id, text: note })"><input v-model="note" aria-label="排障结果说明" placeholder="填写已核实的排障结果" required><button class="button small" :disabled="busy">记录完成</button></form>
@@ -1547,7 +1550,7 @@ async function propose() {
               <p>{{ task.detail }}</p>
               <p v-if="task.resolution" class="resolution">处理结果：{{ task.resolution }}</p>
               <div v-if="!ended && task.origin !== 'agent'" class="context-task-actions">
-                <button v-if="task.status === 'awaiting_confirmation'" class="button primary small" :disabled="busy" @click="action('confirm', { task_id: task.id })">确认此方案</button>
+                <button v-if="task.status === 'pending' && task.phase === 'awaiting_confirmation'" class="button primary small" :disabled="busy" @click="action('confirm', { task_id: task.id })">确认此方案</button>
                 <button v-if="!['completed', 'cancelled'].includes(task.status)" class="text-link" :disabled="busy" @click="action('cancel_task', { task_id: task.id })">取消方案</button>
               </div>
             </article>

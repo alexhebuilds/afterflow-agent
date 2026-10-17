@@ -28,7 +28,13 @@ from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
 from app.agent.behavior_contract import PublicServiceStandards, public_service_standards
-from app.agent.domain import cancel_runs, closure_allowed, put_fact, request_handoff
+from app.agent.domain import (
+    cancel_runs,
+    closure_allowed,
+    put_fact,
+    request_handoff,
+    task_phase,
+)
 from app.asr import TranscriptionError, transcribe
 from app.auth import (
     COOKIE,
@@ -651,6 +657,10 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         owner_only(service, auth)
         if service.status != "closed" or body.rating is None:
             raise HTTPException(409, "服务结束后可评价")
+        if not closure_allowed(db, service):
+            raise HTTPException(409, "仍有未完成任务、业务单或人工处理，暂不能评价")
+        if service.summary.get("rating") is not None:
+            raise HTTPException(409, "本次服务已评价")
         if service.version != body.expected_version:
             raise HTTPException(409, "服务已更新，请刷新")
         service.summary = {**service.summary, "rating": body.rating}
@@ -741,6 +751,7 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
             if pending or not closure_allowed(db, service):
                 raise HTTPException(409, "仍有未完成方案，请先完成或取消")
             service.status = "closed"
+            service.conversation_status = "closed"
             service.controller_epoch += 1
             service.next_action = "服务已结束，记录可随时查阅"
     elif action not in {"rate"}:
@@ -752,9 +763,17 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
         if task.origin == "agent" and action in {"confirm", "cancel_task"}:
             raise HTTPException(409, "请通过当前动作卡确认或停止处理")
         if action == "confirm":
-            if task.status != "awaiting_confirmation":
+            if task.status != "pending" or task_phase(task) != "awaiting_confirmation":
                 raise HTTPException(409, "方案状态已变化")
-            task.status = "in_progress" if task.kind == "troubleshoot" else "waiting_external"
+            task.status = "in_progress"
+            task.state = {
+                **task.state,
+                "phase": (
+                    "troubleshooting"
+                    if task.kind == "troubleshoot"
+                    else "waiting_external"
+                ),
+            }
             service.status = "in_progress" if task.kind == "troubleshoot" else "waiting_external"
             service.next_action = (
                 "按方案操作后反馈结果"
@@ -765,6 +784,7 @@ def service_action(ref: str, body: Action, request: Request, db: DB, auth: Auth)
             if task.status in {"completed", "cancelled"}:
                 raise HTTPException(409, "该方案已结束")
             task.status = "cancelled"
+            task.state = {**task.state, "phase": "cancelled"}
         else:
             if task.kind != "troubleshoot":
                 raise HTTPException(409, "外部业务尚未接入，不能确认维修、退换或质保办理完成")
@@ -801,6 +821,8 @@ def propose(ref: str, body: Proposal, request: Request, db: DB, auth: Auth):
             kind=body.kind,
             title=body.title,
             detail=body.detail,
+            status="pending",
+            state={"phase": "awaiting_confirmation"},
         )
     )
     service.status = "waiting_user"

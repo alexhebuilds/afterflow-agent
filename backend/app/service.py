@@ -6,6 +6,7 @@ from fastapi import HTTPException, Request
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
+from app.agent.statuses import TASK_TERMINAL
 from app.auth import is_seller
 from app.db import (
     Attachment,
@@ -80,16 +81,17 @@ def event(
                 Task.origin == "staff",
             )
         ).all()
-        pending = [t for t in tasks if t.status not in {"completed", "rejected", "cancelled"}]
-        if any(t.status == "awaiting_confirmation" for t in pending):
+        pending = [task for task in tasks if task.status not in TASK_TERMINAL]
+        if any(task.state.get("phase") == "awaiting_confirmation" for task in pending):
             service.status = "waiting_user"
             service.next_action = "查看并确认工作人员提出的处理方案"
         elif any(t.status == "in_progress" for t in pending):
-            service.status = "in_progress"
-            service.next_action = "按方案操作，并在沟通记录中反馈结果"
-        elif any(t.status == "waiting_external" for t in pending):
-            service.status = "waiting_external"
-            service.next_action = "本站申请已保存；外部尚未受理，等待工作人员办理"
+            if any(t.state.get("phase") == "waiting_external" for t in pending):
+                service.status = "waiting_external"
+                service.next_action = "本站申请已保存；外部尚未受理，等待工作人员办理"
+            else:
+                service.status = "in_progress"
+                service.next_action = "按方案操作，并在沟通记录中反馈结果"
         elif kind in {"cancel_task", "resolve_task"}:
             service.status = "waiting_user"
             service.next_action = "确认问题是否解决，或继续补充情况"
@@ -279,6 +281,7 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
                 "title": t.title,
                 "detail": t.detail,
                 "status": t.status,
+                "phase": t.state.get("phase"),
                 "resolution": (
                     t.resolution
                     if staff or not t.resolution.isupper()

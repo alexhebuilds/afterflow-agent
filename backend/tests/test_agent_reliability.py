@@ -298,7 +298,7 @@ def test_external_case_submit_and_verified_completion(client, monkeypatch):
         assert completed.status_code == 200, completed.text
         service = completed.json()
         assert service["cases"][0]["status"] == "completed"
-        assert service["automation_outcome"] == "externally_verified"
+        assert service["automation_outcome"] == "case_submitted"
         assert requests[0]["address_ref"].startswith("command:")
         assert requests[0]["sn_suffix"] is None
     finally:

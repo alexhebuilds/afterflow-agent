@@ -4998,11 +4998,33 @@ components:
         status:
           anyOf:
           - type: string
+            enum:
+            - open
+            - waiting_user
+            - waiting_human
+            - waiting_external
+            - in_progress
+            - closed
+          - type: string
+            enum:
+            - pending
+            - blocked
+            - in_progress
+            - completed
+            - rejected
+            - cancelled
           - type: 'null'
           title: Status
         handoff_status:
           anyOf:
           - type: string
+            enum:
+            - none
+            - requested
+            - queued
+            - accepted
+            - released
+            - cancelled
           - type: 'null'
           title: Handoff Status
         created_at:
@@ -5095,6 +5117,19 @@ components:
           title: Case Ref
         status:
           type: string
+          enum:
+          - draft
+          - awaiting_approval
+          - awaiting_user_confirmation
+          - recorded
+          - human_reviewing
+          - submitting
+          - accepted
+          - in_progress
+          - completed
+          - rejected
+          - cancelled
+          - manual_review
           title: Status
         version:
           type: integer
@@ -6254,6 +6289,11 @@ components:
           type: integer
           minimum: 1.0
           title: Expected Version
+        invitation_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Invitation Id
         score:
           type: integer
           maximum: 5.0
@@ -6271,6 +6311,7 @@ components:
       type: object
       required:
       - expected_version
+      - invitation_id
       - score
       title: SatisfactionInput
     Send:
@@ -6317,6 +6358,13 @@ components:
           title: Product
         status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - in_progress
+          - closed
           title: Status
         next_action:
           type: string
@@ -6343,13 +6391,31 @@ components:
         automation_outcome:
           anyOf:
           - type: string
+            enum:
+            - resolved
+            - case_submitted
+            - seller_referred
+            - escalated
           - type: 'null'
           title: Automation Outcome
         handoff_status:
           type: string
+          enum:
+          - none
+          - requested
+          - queued
+          - accepted
+          - released
+          - cancelled
           title: Handoff Status
         conversation_status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - closed
           title: Conversation Status
       type: object
       required:
@@ -6379,6 +6445,13 @@ components:
           title: Product
         status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - in_progress
+          - closed
           title: Status
         next_action:
           type: string
@@ -6405,13 +6478,31 @@ components:
         automation_outcome:
           anyOf:
           - type: string
+            enum:
+            - resolved
+            - case_submitted
+            - seller_referred
+            - escalated
           - type: 'null'
           title: Automation Outcome
         handoff_status:
           type: string
+          enum:
+          - none
+          - requested
+          - queued
+          - accepted
+          - released
+          - cancelled
           title: Handoff Status
         conversation_status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - closed
           title: Conversation Status
         messages:
           items:
@@ -6470,10 +6561,32 @@ components:
           type: array
           title: Cases
         case_status:
-          type: string
+          anyOf:
+          - type: string
+            enum:
+            - draft
+            - awaiting_approval
+            - awaiting_user_confirmation
+            - recorded
+            - human_reviewing
+            - submitting
+            - accepted
+            - in_progress
+            - completed
+            - rejected
+            - cancelled
+            - manual_review
+          - type: string
+            const: none
           title: Case Status
         approval_status:
           type: string
+          enum:
+          - not_required
+          - pending
+          - approved
+          - rejected
+          - expired
           title: Approval Status
         staff:
           anyOf:
@@ -6640,7 +6753,26 @@ components:
           title: Detail
         status:
           type: string
+          enum:
+          - pending
+          - blocked
+          - in_progress
+          - completed
+          - rejected
+          - cancelled
           title: Status
+        phase:
+          anyOf:
+          - type: string
+            enum:
+            - awaiting_confirmation
+            - troubleshooting
+            - waiting_external
+            - completed
+            - rejected
+            - cancelled
+          - type: 'null'
+          title: Phase
         resolution:
           type: string
           title: Resolution

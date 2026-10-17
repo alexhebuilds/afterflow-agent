@@ -6,6 +6,16 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 from app.agent.schemas import PublicStage
+from app.agent.statuses import (
+    ApprovalStatus,
+    AutomationOutcome,
+    CaseStatus,
+    ConversationStatus,
+    HandoffStatus,
+    ServiceStatus,
+    TaskPhase,
+    TaskStatus,
+)
 
 
 class RunView(BaseModel):
@@ -21,7 +31,8 @@ class TaskView(BaseModel):
     kind: str
     title: str
     detail: str
-    status: str
+    status: TaskStatus
+    phase: TaskPhase | None = None
     resolution: str
     version: int
     origin: str
@@ -117,7 +128,7 @@ class ActionCard(BaseModel):
 class CaseView(BaseModel):
     id: str
     case_ref: str
-    status: str
+    status: CaseStatus
     version: int
     integration_mode: Literal["assisted", "sandbox", "external"]
     action_type: str
@@ -130,16 +141,16 @@ class ServiceSummaryView(BaseModel):
     service_ref: str
     title: str
     product: str
-    status: str
+    status: ServiceStatus
     next_action: str
     latest_reply: str | None = None
     version: int
     created_at: datetime
     updated_at: datetime
     handoff: bool
-    automation_outcome: str | None
-    handoff_status: str
-    conversation_status: str
+    automation_outcome: AutomationOutcome | None
+    handoff_status: HandoffStatus
+    conversation_status: ConversationStatus
 
 
 class EmotionView(BaseModel):
@@ -168,8 +179,8 @@ class CareItemView(BaseModel):
     service_ref: str
     title: str
     kind: str | None = None
-    status: str | None = None
-    handoff_status: str | None = None
+    status: ServiceStatus | TaskStatus | None = None
+    handoff_status: HandoffStatus | None = None
     created_at: str | None = None
     updated_at: str | None = None
 
@@ -195,8 +206,8 @@ class ServiceView(ServiceSummaryView):
     digital_human_state: Literal["idle", "comforting"] = "idle"
     care_card: CareCardView | None = None
     cases: list[CaseView]
-    case_status: str
-    approval_status: str
+    case_status: CaseStatus | Literal["none"]
+    approval_status: ApprovalStatus
     staff: dict | None = None
 
 
