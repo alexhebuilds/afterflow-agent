@@ -299,6 +299,7 @@ class GraphState(TypedDict, total=False):
     response: dict
     stop: bool
     awaiting_product_confirmation: bool
+    product_confirmed_this_turn: bool
     pending_clarification: dict
     go_clarify: bool
     resume_from: str
@@ -855,6 +856,10 @@ async def execute_graph(runtime, initial):
                 for k, e in facts(db, service).items()
                 if e.status == "confirmed"
             }
+            # 本轮开始时产品是否缺失：用于识别「确认型号」轮（本轮把产品从
+            # 无到有确认），该轮 dialogue_act 常被模型归为 acknowledgement，
+            # 路由须放行进 dispatch 完成知识检索，不能按应答语短路。
+            product_was_missing = "product" not in known
             history = conversation_history(db, service, msg.id)
             product_context = service.agent_state.get("product_context") or {}
             task_context = [
@@ -1538,6 +1543,9 @@ async def execute_graph(runtime, initial):
                 )
             current_evidence = facts(db, service)
             awaiting_product_confirmation = not bool(value(current_evidence, "product"))
+            product_confirmed_this_turn = product_was_missing and bool(
+                value(current_evidence, "product")
+            )
             emotion_state = advance_emotion_state(
                 service.agent_state.get("emotion"),
                 emotion,
@@ -1751,6 +1759,7 @@ async def execute_graph(runtime, initial):
             "understanding_source": understanding_source,
             "stop": False,
             "awaiting_product_confirmation": awaiting_product_confirmation,
+            "product_confirmed_this_turn": product_confirmed_this_turn,
         }
         runtime.complete(
             "understand",
@@ -2206,6 +2215,7 @@ async def execute_graph(runtime, initial):
                 state["understanding"],
                 run_id=state["run_id"],
                 qa_acceptance=qa_acceptance,
+                product_confirmed_this_turn=state.get("product_confirmed_this_turn", False),
             )
             service.agent_state = {
                 **service.agent_state,
@@ -2347,8 +2357,14 @@ async def execute_graph(runtime, initial):
             else "respond"
             if (
                 state.get("awaiting_product_confirmation")
-                or state["understanding"].get("dialogue_act")
-                in {"greeting", "thanks", "acknowledgement"}
+                or (
+                    state["understanding"].get("dialogue_act")
+                    in {"greeting", "thanks", "acknowledgement"}
+                    # 「确认型号 T2280」常被归为 acknowledgement，但该轮刚把
+                    # 产品从无到有确认，排障/咨询任务首次具备检索条件，
+                    # 必须进 dispatch 检索官方资料，不能按应答语短路。
+                    and not state.get("product_confirmed_this_turn")
+                )
             )
             else "dispatch"
         ),
@@ -2394,6 +2410,8 @@ def expert_graph(runtime, binding, configured):
         )
         default = TOOL_ALLOWLIST[role][0]
         if configured and role != "rule":
+            # 工具选择是轻量分类任务：用 classify 角色（可配快速非思考模型），
+            # 避免思考模型长推理拖慢专家链路（曾出现 45s+）。
             choice = await structured(
                 ExpertPlan,
                 "Select one tool from allowed_tool_ids for this registered task. "
@@ -2404,6 +2422,7 @@ def expert_graph(runtime, binding, configured):
                     "allowed_tool_ids": binding.allowed_tool_ids,
                 },
                 runtime,
+                role="classify",
             )
             if choice.tool_id not in binding.allowed_tool_ids:
                 raise ProviderError("TOOL_NOT_ALLOWED")
@@ -2460,6 +2479,7 @@ def expert_graph(runtime, binding, configured):
                         "published_sop_ids": [s.id for s in sops],
                     },
                     runtime,
+                    role="classify",
                 )
             except ProviderError:
                 selection = None
@@ -2557,7 +2577,15 @@ def expert_graph(runtime, binding, configured):
     return graph.compile()
 
 
-def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=None):
+def decide_response(
+    db,
+    service,
+    understanding,
+    *,
+    run_id=None,
+    qa_acceptance=None,
+    product_confirmed_this_turn=False,
+):
     evidence = facts(db, service)
     pn = value(evidence, "product")
     tasks = active_tasks(db, service)
@@ -2891,7 +2919,13 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
                 source="visual_quality",
             )
 
-    if dialogue_act in {"greeting", "thanks", "acknowledgement"} and tasks:
+    if (
+        dialogue_act in {"greeting", "thanks", "acknowledgement"}
+        and tasks
+        # 「确认型号」轮：本轮刚确认产品、排障任务首次具备检索与作答条件，
+        # 不按应答语短路，继续走到 QA 裁决/排障步骤输出。
+        and not product_confirmed_this_turn
+    ):
         card = service.agent_state.get("action_card")
         previous_next_action = service.agent_state.get("response", {}).get("next_action", "reply")
         if previous_next_action not in {
@@ -2952,7 +2986,7 @@ def decide_response(db, service, understanding, *, run_id=None, qa_acceptance=No
             if locale == "en"
             else "不客气。如果还有新的现象或问题，直接在这里告诉我就可以。"
         )
-    if dialogue_act == "acknowledgement":
+    if dialogue_act == "acknowledgement" and not product_confirmed_this_turn:
         return response(
             "Okay. Continue by describing the symptom or the result of the last step."
             if locale == "en"
