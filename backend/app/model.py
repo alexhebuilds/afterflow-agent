@@ -21,6 +21,7 @@ from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
 from app.human_work import current_work_item, scan_human_work_sla
 from app.knowledge import retrieve
+from app.reliable_delivery import process_delivery_once
 from app.response_language import localize_response
 from app.service import active_lease, event, message
 from app.video_recommendation import (
@@ -79,11 +80,7 @@ def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> Non
             and product_context.get("product_id")
             and not installation_preference_unclear(msg.content)
         ):
-            locale = (
-                "zh-CN"
-                if any("\u4e00" <= char <= "\u9fff" for char in msg.content)
-                else "en"
-            )
+            locale = "zh-CN" if any("\u4e00" <= char <= "\u9fff" for char in msg.content) else "en"
             try:
                 resources = [
                     *recommend_official_documents(
@@ -104,9 +101,7 @@ def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> Non
                 for source in sources
             }
             sources.extend(
-                resource
-                for resource in resources
-                if str(resource.get("id") or "") not in known_ids
+                resource for resource in resources if str(resource.get("id") or "") not in known_ids
             )
         message(
             db,
@@ -324,7 +319,9 @@ async def worker() -> None:
     while True:
         try:
             expire_human_leases()
-            worked = await run_one()
+            worked = await process_delivery_once()
+            if not worked:
+                worked = await run_one()
         except asyncio.CancelledError:
             raise
         except Exception:

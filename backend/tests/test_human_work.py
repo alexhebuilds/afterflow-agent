@@ -6,8 +6,10 @@ from sqlalchemy import select
 
 from app.auth import hash_password
 from app.db import (
+    Document,
     Event,
     Evidence,
+    Knowledge,
     Service,
     SessionLocal,
     StaffWorkItem,
@@ -103,9 +105,7 @@ def test_internal_draft_is_private_and_requires_current_context(client):
     assert "Copilot 草稿" not in buyer_view
 
     with SessionLocal.begin() as db:
-        stored = db.scalar(
-            select(Service).where(Service.service_ref == service["service_ref"])
-        )
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
         stored.evidence_version += 1
     stale = post(
         staff,
@@ -123,12 +123,8 @@ def test_sla_scan_requeues_and_escalates_without_returning_to_ai(client):
     identify(client)
     service = act(client, create(client), "handoff").json()
     with SessionLocal.begin() as db:
-        stored = db.scalar(
-            select(Service).where(Service.service_ref == service["service_ref"])
-        )
-        item = db.scalar(
-            select(StaffWorkItem).where(StaffWorkItem.session_id == stored.id)
-        )
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        item = db.scalar(select(StaffWorkItem).where(StaffWorkItem.session_id == stored.id))
         item.status = "active"
         item.owner_id = db.scalar(select(User.id).where(User.role == "buyer"))
         item.lease_until = now() - timedelta(minutes=1)
@@ -139,21 +135,15 @@ def test_sla_scan_requeues_and_escalates_without_returning_to_ai(client):
         assert scan_human_work_sla(db) == 3
 
     with SessionLocal() as db:
-        stored = db.scalar(
-            select(Service).where(Service.service_ref == service["service_ref"])
-        )
-        item = db.scalar(
-            select(StaffWorkItem).where(StaffWorkItem.session_id == stored.id)
-        )
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
+        item = db.scalar(select(StaffWorkItem).where(StaffWorkItem.session_id == stored.id))
         assert item.status == "queued"
         assert item.queue_id == "support-duty"
         assert item.escalation_level == 2
         assert item.owner_id is None
         assert stored.handoff is True
         assert stored.status == "waiting_human"
-        kinds = set(
-            db.scalars(select(Event.kind).where(Event.session_id == stored.id))
-        )
+        kinds = set(db.scalars(select(Event.kind).where(Event.session_id == stored.id)))
         assert {
             "handoff_lease_expired",
             "handoff_first_response_overdue",
@@ -165,9 +155,7 @@ def test_disabled_option_and_structured_resolution_are_server_enforced(client):
     identify(client)
     service = create(client)
     with SessionLocal.begin() as db:
-        stored = db.scalar(
-            select(Service).where(Service.service_ref == service["service_ref"])
-        )
+        stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
         task = Task(
             session_id=stored.id,
             kind="troubleshoot",
@@ -241,3 +229,9 @@ def test_disabled_option_and_structured_resolution_are_server_enforced(client):
     assert result["handoff_status"] == "completed"
     assert result["tasks"][0]["status"] == "completed"
     assert result["staff"]["work_item"]["resolution_code"] == "resolved_guidance"
+    with SessionLocal() as db:
+        suggestion = db.scalar(select(Knowledge))
+        assert suggestion.state == "draft"
+        assert suggestion.source_work_item_id == item["id"]
+        assert suggestion.rights["status"] == "pending"
+        assert db.get(Document, suggestion.source_ids[0]).visibility == "candidate"

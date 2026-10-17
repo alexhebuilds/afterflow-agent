@@ -117,6 +117,18 @@ from app.image_generation import (
     generated_content,
 )
 from app.knowledge import checks, document_dto, retrieve
+from app.knowledge_governance import (
+    evaluate as evaluate_knowledge,
+)
+from app.knowledge_governance import (
+    publish as publish_knowledge,
+)
+from app.knowledge_governance import (
+    rollback as rollback_knowledge,
+)
+from app.knowledge_governance import (
+    suggest_from_resolution,
+)
 from app.media import (
     MediaPreparationError,
     validate_video_bytes,
@@ -214,9 +226,7 @@ def health(db: DB):
             "cases": bool(settings.case_api_base_url)
             or settings.case_integration_mode == "sandbox",
             "cases_mode": (
-                "external"
-                if settings.case_api_base_url
-                else settings.case_integration_mode
+                "external" if settings.case_api_base_url else settings.case_integration_mode
             ),
             "video": bool(
                 settings.llm_api_key
@@ -1034,6 +1044,7 @@ def resolve_work_item(
     item.resolution_evidence_refs = body.evidence_refs
     item.version += 1
     item.updated_at = now()
+    suggestion = suggest_from_resolution(db, service, item, auth.user_id)
     for draft in db.scalars(
         select(InternalDraft).where(
             InternalDraft.work_item_id == item.id,
@@ -1059,6 +1070,7 @@ def resolve_work_item(
         body.resolution_summary,
         payload={
             "work_item_id": item.id,
+            "knowledge_suggestion_id": suggestion.id,
             "resolution_code": body.resolution_code,
             "evidence_refs": body.evidence_refs,
             "resolved_task_ids": body.resolved_task_ids,
@@ -1139,9 +1151,7 @@ async def upload(
         Image.DecompressionBombError,
         MediaPreparationError,
     ) as exc:
-        raise HTTPException(
-            415, "支持有效的 JPG、PNG、WebP、MP4、WebM 或非加密 PDF"
-        ) from exc
+        raise HTTPException(415, "支持有效的 JPG、PNG、WebP、MP4、WebM 或非加密 PDF") from exc
     sha = hashlib.sha256(data).hexdigest()
     key, fingerprint, previous = command(db, auth, request, {"sha": sha, "name": file.filename})
     service = get_service(db, ref, auth, lock=True)
@@ -1182,9 +1192,7 @@ async def upload(
 
 
 @router.post("/services/{ref}/attachments/staged")
-def attach_staged(
-    ref: str, body: StagedAttachment, request: Request, db: DB, auth: Auth
-):
+def attach_staged(ref: str, body: StagedAttachment, request: Request, db: DB, auth: Auth):
     key, fingerprint, previous = command(db, auth, request, body.model_dump())
     service = get_service(db, ref, auth, lock=True)
     owner_only(service, auth)
@@ -1321,10 +1329,7 @@ def queue(db: DB, auth: Auth):
         )
     )
     replies = latest_public_replies(db, services)
-    return [
-        staff_summary_dto(db, service, auth, replies.get(service.id))
-        for service in services
-    ]
+    return [staff_summary_dto(db, service, auth, replies.get(service.id)) for service in services]
 
 
 @router.get("/staff/members")
@@ -1604,6 +1609,18 @@ def knowledge_dto(k: Knowledge) -> dict:
         "state": k.state,
         "version": k.version,
         "checks": k.checks,
+        "permission_class": k.permission_class,
+        "rights": k.rights,
+        "redaction": k.redaction,
+        "evaluation": k.evaluation,
+        "created_by": k.created_by,
+        "submitted_by": k.submitted_by,
+        "reviewed_by": k.reviewed_by,
+        "evaluated_by": k.evaluated_by,
+        "published_by": k.published_by,
+        "publication_version": k.publication_version,
+        "source_session_id": k.source_session_id,
+        "source_work_item_id": k.source_work_item_id,
         "history": k.history,
         "updated_at": k.updated_at,
     }
@@ -1629,6 +1646,9 @@ def knowledge_create(body: KnowledgeInput, db: DB, auth: Auth):
         raise HTTPException(422, "来源不存在")
     item = Knowledge(
         **body.model_dump(),
+        created_by=auth.user_id,
+        permission_class="internal_candidate",
+        rights={"status": "pending", "basis": "manual_candidate"},
         history=[
             {"action": "create", "actor": auth.user_id, "at": now().isoformat()},
         ],
@@ -1646,34 +1666,67 @@ def knowledge_change(item_id: str, body: KnowledgeAction, db: DB, auth: Auth):
         raise HTTPException(404)
     if item.version != body.expected_version:
         raise HTTPException(409, "条目已更新")
-    transitions = {
-        "review": ("draft", "review"),
-        "check": ("review", "checked"),
-        "publish": ("checked", "published"),
-        "rollback": ("published", "rolled_back"),
-    }
+    action = "evaluate" if body.action == "check" else body.action
     if body.action == "reject":
         if item.state in {"published", "rolled_back", "rejected"}:
             raise HTTPException(409, "当前状态不能驳回")
         item.state = "rejected"
     else:
-        before, after = transitions[body.action]
+        transitions = {
+            "submit": ("draft", "submitted"),
+            "review": ("submitted", "review"),
+            "evaluate": ("review", "checked"),
+            "publish": ("checked", "published"),
+            "rollback": ("published", "rolled_back"),
+        }
+        before, after = transitions[action]
         if item.state != before:
-            raise HTTPException(409, "请按审核、检查、发布顺序处理")
-        if body.action in {"check", "publish"}:
+            raise HTTPException(409, "请按提交、审核、评测、发布顺序处理")
+        actor = auth.user_id
+        if action == "submit":
+            if not body.rights_confirmed or not body.redaction_confirmed:
+                raise HTTPException(409, "提交前必须确认使用许可与脱敏结果")
+            item.permission_class = "publishable"
+            item.rights = {
+                **item.rights,
+                "status": "approved",
+                "confirmed_by": actor,
+                "confirmed_at": now().isoformat(),
+            }
+            item.submitted_by = actor
+            item.submitted_at = now()
+        elif action == "review":
+            if actor in {item.created_by, item.submitted_by}:
+                raise HTTPException(409, "审核人必须独立于候选创建与提交人")
+            item.reviewed_by = actor
+            item.reviewed_at = now()
+        elif action == "evaluate":
             item.checks = checks(db, item)
-            if not item.checks["passed"]:
-                # Keep actual failed check results for review.
+            item.evaluation = evaluate_knowledge(item, db)
+            item.evaluated_by = actor
+            item.evaluated_at = now()
+            if not item.evaluation["passed"]:
                 item.version += 1
                 db.commit()
-                raise HTTPException(409, "来源或隐私检查未通过，请查看检查结果并重新整理")
+                raise HTTPException(409, "来源、隐私、许可或离线评测未通过")
+        elif action == "publish":
+            if actor in {item.created_by, item.submitted_by, item.reviewed_by}:
+                raise HTTPException(409, "发布人必须独立于创建、提交与审核人")
+            if not item.evaluation.get("passed"):
+                raise HTTPException(409, "知识候选尚未通过离线评测")
+            publish_knowledge(db, item, actor)
+            item.published_by = actor
+            item.published_at = now()
+        elif action == "rollback":
+            if not rollback_knowledge(db, item, actor):
+                raise HTTPException(409, "没有可回滚的活动发布清单")
         item.state = after
     item.version += 1
     item.updated_at = now()
     item.history = [
         *item.history,
         {
-            "action": body.action,
+            "action": action,
             "reason": body.reason,
             "actor": auth.user_id,
             "at": now().isoformat(),
@@ -1727,7 +1780,9 @@ def metrics(db: DB, auth: Auth, days: int = Query(default=30, ge=1, le=365)):
             select(func.count()).select_from(Message).where(Message.created_at >= cutoff)
         ),
         "knowledge_published": db.scalar(
-            select(func.count()).select_from(Knowledge).where(
+            select(func.count())
+            .select_from(Knowledge)
+            .where(
                 Knowledge.state == "published",
                 Knowledge.updated_at >= cutoff,
             ),

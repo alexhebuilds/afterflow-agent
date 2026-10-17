@@ -183,9 +183,11 @@ class KnowledgeInput(Input):
 
 
 class KnowledgeAction(Input):
-    action: Literal["review", "check", "publish", "reject", "rollback"]
+    action: Literal["submit", "review", "evaluate", "check", "publish", "reject", "rollback"]
     expected_version: int
     reason: str = Field(min_length=2, max_length=2000)
+    rights_confirmed: bool = False
+    redaction_confirmed: bool = False
 
 
 class PreferenceInput(Input):

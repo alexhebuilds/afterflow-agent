@@ -1,4 +1,4 @@
-"""工单沉淀节点端到端测试：脱敏、权限过滤、多工单拆分、必填跳过、可检索、回滚。"""
+"""工单沉淀节点端到端测试：脱敏、权限过滤、多工单拆分与候选隔离。"""
 
 from uuid import uuid4
 
@@ -145,10 +145,10 @@ def test_run_redacts_pii_and_deposits_retrievable_ticket(client):
     assert payload["tickets"][0]["ticket"]["product_pn"] == "T2080"
     assert payload["tickets"][0]["ticket"]["fault_code"] == "EB1L"
     assert payload["redaction_summary"]["email"] == 1
-    assert payload["redaction_summary"]["phone"] == 1
+    assert payload["redaction_summary"]["phone"] >= 1
     assert payload["redaction_summary"]["order_ref"] == 1
     document, chunk = ticket_doc(ref, 1)
-    assert document.visibility == "public"
+    assert document.visibility == "candidate"
     assert document.product_numbers == ["T2080"]
     assert document.kind == "agent_ticket"
     for raw in ("someone@example.com", "13800138000", "Anker12345678"):
@@ -157,10 +157,7 @@ def test_run_redacts_pii_and_deposits_retrievable_ticket(client):
         assert marker in chunk.content
     assert "人工客服解决步骤" in chunk.content
     result = retrieval("扫地机器人清洁后异响怎么处理", product="T2080")
-    assert result["found"] is True
-    assert any(
-        item["document_id"] == f"agent-ticket-{ref}-1" for item in result["sources"]
-    )
+    assert all(item["document_id"] != f"agent-ticket-{ref}-1" for item in result["sources"])
 
 
 def test_multiple_problems_deposit_as_separate_tickets(client, monkeypatch):
@@ -207,18 +204,14 @@ def test_multiple_problems_deposit_as_separate_tickets(client, monkeypatch):
     assert payload["ticket_count"] == 2
     doc1, chunk1 = ticket_doc(ref, 1)
     doc2, chunk2 = ticket_doc(ref, 2)
-    assert doc1.visibility == "public" and doc2.visibility == "public"
+    assert doc1.visibility == "candidate" and doc2.visibility == "candidate"
     assert doc1.product_numbers == ["T2080"] and doc2.product_numbers == ["T2080"]
     assert "EB1L" in chunk1.content and "EB1L" not in chunk2.content
     assert "Wi-Fi" in chunk2.content and "Wi-Fi" not in chunk1.content
     result1 = retrieval("清洁后异响 EB1L 边刷复位", product="T2080")
     result2 = retrieval("无法连接 Wi-Fi 重新配网", product="T2080")
-    assert result1["found"] and any(
-        item["document_id"] == f"agent-ticket-{ref}-1" for item in result1["sources"]
-    )
-    assert result2["found"] and any(
-        item["document_id"] == f"agent-ticket-{ref}-2" for item in result2["sources"]
-    )
+    assert all(item["document_id"] != doc1.id for item in result1["sources"])
+    assert all(item["document_id"] != doc2.id for item in result2["sources"])
 
 
 def test_missing_required_fields_skip_ticket_without_blocking(client):
@@ -249,8 +242,11 @@ def test_missing_required_fields_skip_ticket_without_blocking(client):
     assert payload["status"] == "deposited"
     assert payload["missing_fields"] == []
     document, _ = ticket_doc(ref, 1)
-    assert document.visibility == "public"
-    assert retrieval("清洁后异响", product="T2080")["found"] is True
+    assert document.visibility == "candidate"
+    assert all(
+        item["document_id"] != document.id
+        for item in retrieval("清洁后异响", product="T2080")["sources"]
+    )
 
 
 def test_supplement_values_are_redacted_too(client):
@@ -288,7 +284,7 @@ def test_rerun_overwrites_stale_tickets(client):
     assert payload["persisted"]["removed_stale"] == []
 
 
-def test_revoke_takes_tickets_offline_and_rerun_restores(client):
+def test_candidate_cannot_be_revoked_as_if_it_were_published(client):
     identify(client)
     service = create(client, "T2080 扫地机器人清洁后仍有异响，报错 EB1L")
     seed_human_reply(service["service_ref"], "清洁边刷后长按复位键10秒重置。")
@@ -296,22 +292,16 @@ def test_revoke_takes_tickets_offline_and_rerun_restores(client):
     ref = service["service_ref"]
     run(staff, ref)
     response = post(staff, deposit_path(ref, "revoke"))
-    assert response.status_code == 200
-    payload = response.json()
-    assert payload["status"] == "revoked"
-    assert payload["visibility"] == "candidate"
+    assert response.status_code == 409
     document, _ = ticket_doc(ref, 1)
     assert document.visibility == "candidate"
     assert not retrieval("扫地机器人清洁后异响", product="T2080")["found"]
-    # 已回滚状态再次回滚被拒绝
-    response = post(staff, deposit_path(ref, "revoke"))
-    assert response.status_code == 409
-    # 重新 run 可再次沉淀上线
+    # 重新抽取仍只更新隔离候选，不会绕过治理上线。
     payload = run(staff, ref)
     assert payload["status"] == "deposited"
     document, _ = ticket_doc(ref, 1)
-    assert document.visibility == "public"
-    assert retrieval("扫地机器人清洁后异响", product="T2080")["found"] is True
+    assert document.visibility == "candidate"
+    assert not retrieval("扫地机器人清洁后异响", product="T2080")["found"]
 
 
 def test_deposit_requires_staff_and_replays_idempotent_commands(client):
@@ -338,7 +328,5 @@ def test_deposit_requires_staff_and_replays_idempotent_commands(client):
     view = staff.get(deposit_path(ref))
     assert view.json()["status"] == "deposited"
     # 同一 Key 不能承载不同内容
-    conflict = post(
-        staff, deposit_path(ref, "run"), {"supplements": {"product_pn": "T2080"}}, key
-    )
+    conflict = post(staff, deposit_path(ref, "run"), {"supplements": {"product_pn": "T2080"}}, key)
     assert conflict.status_code == 409

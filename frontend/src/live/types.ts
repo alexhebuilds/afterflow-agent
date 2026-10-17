@@ -158,6 +158,10 @@ export interface ProductList {
 export interface Knowledge {
   id: string; title: string; answer: string; conditions: string; source_ids: string[]
   state: string; version: number; checks: Record<string, unknown>
+  permission_class: string; rights: Record<string, unknown>; redaction: Record<string, unknown>
+  evaluation: Record<string, unknown>; publication_version: number | null
+  created_by: string | null; submitted_by: string | null; reviewed_by: string | null
+  evaluated_by: string | null; published_by: string | null
   history: { action: string; reason?: string; at: string }[]; updated_at: string
 }
 export interface Metrics {
@@ -169,7 +173,8 @@ export interface Metrics {
 export const labels: Record<string, string> = {
   open: '待继续', in_progress: '处理中', waiting_user: '需要你处理', waiting_human: '等待工作人员',
   waiting_external: '等待外部办理', closed: '已结束', awaiting_confirmation: '待确认',
-  completed: '已完成', cancelled: '已取消', draft: '草稿', review: '待检查', checked: '检查通过',
+  completed: '已完成', cancelled: '已取消', draft: '草稿', submitted: '待独立审核',
+  review: '待评测', checked: '评测通过',
   published: '已发布', rejected: '已驳回', rolled_back: '已撤回',
   troubleshoot: '排障指导', repair: '寄修申请', exchange: '换货申请', return: '退货申请',
   warranty: '质保核实', dealer: '经销商协助',

@@ -2,7 +2,7 @@
 
 独立 LangGraph 子图（collect → screen → redact → extract → review → persist），
 不接入主图 understand/dispatch/reduce/respond 流程；由其他节点在人工办结后
-程序化调用（是否发起沉淀、何时沉淀由调用方决定，本节点不做人工审批），
+程序化调用（是否发起沉淀、何时沉淀由调用方决定），
 向上只暴露 run_ticket_deposit / ticket_deposit_status / revoke_ticket_deposit。
 
 治理边界（对齐《三项核心能力-具体处理方案》§3.3 与向量库三集合架构）：
@@ -14,9 +14,8 @@
   supplements（如已确认的产品 PN）重试补齐。
 - 抽取前对对话记录做确定性 PII 脱敏；调用方传入的 supplements 同样过
   脱敏与兜底扫描；只有脱敏后的文本才进入模型。
-- 沉淀结果直接以 public 文档 + published 向量写入，供下次 Agent 检索学习
-  人工客服的解决内容；revoke 随时可回滚下线。重复调用按序幂等覆盖，
-  上一次多出的陈旧文档会被清理。
+- 沉淀结果只写 candidate 文档与 draft 知识建议；显式提交、异人审核、离线
+  评测与发布完成前不会进入线上检索。重复调用按序幂等覆盖。
 - PG Document/Chunk 是唯一事实来源；向量库不可用时沉淀不失败，可由
   vector-sync 全量重建补齐。
 """
@@ -36,7 +35,7 @@ from app.agent.provider import ProviderError, structured
 from app.catalog import CatalogUnavailable, find_product
 from app.competition import category_from_path
 from app.config import get_settings
-from app.db import Chunk, Document, Event, Message, Service, SessionLocal, Task, now
+from app.db import Chunk, Document, Event, Knowledge, Message, Service, SessionLocal, Task, now
 
 TICKET_SCHEMA_VERSION = "agent-ticket.v1"
 KNOWLEDGE_SCOPES = {"troubleshoot", "usage"}
@@ -234,9 +233,7 @@ def _rule_extraction(state) -> TicketExtractionBatch:
     with SessionLocal() as db:
         task_states = {
             (task.kind, task.status)
-            for task in db.scalars(
-                select(Task).where(Task.session_id == state["session_id"])
-            )
+            for task in db.scalars(select(Task).where(Task.session_id == state["session_id"]))
         }
     pn = _pn_from_messages(state)
     first_buyer = next((item for item in buyer_messages if item.strip()), "")
@@ -325,9 +322,7 @@ async def _model_extraction(state, runtime) -> TicketExtractionBatch:
         "unknown fields, empty list for no steps. Only role=human entries are the "
         "staff agent's answers; role=buyer entries are the customer's words."
     )
-    return await structured(
-        TicketExtractionBatch, instruction, payload, runtime, profile="default"
-    )
+    return await structured(TicketExtractionBatch, instruction, payload, runtime, profile="default")
 
 
 def _render_ticket(ticket: dict, service: dict) -> str:
@@ -342,19 +337,35 @@ def _render_ticket(ticket: dict, service: dict) -> str:
 
     lines = [f"【人工处理工单】{header_name}" + (f" ({pn})" if pn else "")]
     labels = (
-        [("产品类别", "Product category"), ("涉及部件", "Part"),
-         ("错误码", "Error code"), ("问题类型", "Problem type"),
-         ("故障现象", "Symptom"), ("使用环境", "Context")]
-        if zh else
-        [("Product category", "Product category"), ("Part", "Part"),
-         ("Error code", "Error code"), ("Problem type", "Problem type"),
-         ("Symptom", "Symptom"), ("Context", "Context")]
+        [
+            ("产品类别", "Product category"),
+            ("涉及部件", "Part"),
+            ("错误码", "Error code"),
+            ("问题类型", "Problem type"),
+            ("故障现象", "Symptom"),
+            ("使用环境", "Context"),
+        ]
+        if zh
+        else [
+            ("Product category", "Product category"),
+            ("Part", "Part"),
+            ("Error code", "Error code"),
+            ("Problem type", "Problem type"),
+            ("Symptom", "Symptom"),
+            ("Context", "Context"),
+        ]
     )
     for zh_label, en_label, key in zip(
         [item[0] for item in labels],
         [item[1] for item in labels],
-        ["product_category", "part_name", "fault_code", "problem_type",
-         "symptom_summary", "environment"],
+        [
+            "product_category",
+            "part_name",
+            "fault_code",
+            "problem_type",
+            "symptom_summary",
+            "environment",
+        ],
         strict=True,
     ):
         if line := entry(zh_label if zh else en_label, ticket.get(key)):
@@ -441,17 +452,14 @@ def _build_ticket(state, item: TicketExtractionItem, supplements: dict, index: i
         _merge_redaction(summary, counts)
         ticket[key] = text
     if not ticket.get("product_pn"):
-        hint = (
-            state.get("task_scopes", {}).get("product_hint")
-            or state.get("service", {}).get("confirmed_product")
+        hint = state.get("task_scopes", {}).get("product_hint") or state.get("service", {}).get(
+            "confirmed_product"
         )
         if hint and known_product(str(hint).upper()):
             ticket["product_pn"] = str(hint).strip().upper()
     ticket["product_category"] = _category_for(ticket.get("product_pn"))
     ticket["schema_version"] = TICKET_SCHEMA_VERSION
-    ticket["ticket_id"] = "ticket-" + sha(
-        {"session_id": state["session_id"], "index": index}
-    )[:24]
+    ticket["ticket_id"] = "ticket-" + sha({"session_id": state["session_id"], "index": index})[:24]
     ticket["excluded_scopes"] = list(
         dict.fromkeys(
             [
@@ -514,9 +522,7 @@ MISSING_FIELD_PROMPTS = {
 def _deposit_screen(state) -> dict:
     """权限类过滤：无可学习的人工回答、或整体属权限类业务时拒绝沉淀。"""
     conversation = state.get("conversation", [])
-    has_human = any(
-        item["role"] == "human" and item["content"].strip() for item in conversation
-    )
+    has_human = any(item["role"] == "human" and item["content"].strip() for item in conversation)
     if not has_human:
         return {"depositable": False, "reason": "NO_HUMAN_ANSWER", "excluded_scopes": []}
     scopes = state.get("task_scopes", {})
@@ -530,8 +536,7 @@ def _deposit_screen(state) -> dict:
         }
     joined = "\n".join(item["content"] for item in conversation)
     permission_topics = [
-        topic for topic, pattern in PERMISSION_TOPIC_PATTERNS.items()
-        if pattern.search(joined)
+        topic for topic, pattern in PERMISSION_TOPIC_PATTERNS.items() if pattern.search(joined)
     ]
     if not knowledge_tasks and not permission_tasks and not KNOWLEDGE_SIGNAL.search(joined):
         return {
@@ -547,7 +552,7 @@ def _deposit_screen(state) -> dict:
 
 
 def _persist_document(db, state, ticket: dict, rendered: str, index: int) -> dict:
-    """PG 事实来源写入：Document+Chunk 幂等覆盖，直接以 public 可见。"""
+    """PG 事实来源写入：Document+Chunk+Knowledge 幂等写入隔离候选区。"""
     service = state.get("service", {})
     document_id = f"agent-ticket-{service['service_ref']}-{index}"
     document = db.get(Document, document_id)
@@ -556,8 +561,11 @@ def _persist_document(db, state, ticket: dict, rendered: str, index: int) -> dic
         db.add(document)
     document.title = (
         "人工处理工单 · "
-        + str(ticket.get("product_name") or ticket.get("product_pn")
-              or (service.get("title") or "")[:30])
+        + str(
+            ticket.get("product_name")
+            or ticket.get("product_pn")
+            or (service.get("title") or "")[:30]
+        )
     )[:160]
     document.url = f"/api/v1/services/{service['service_ref']}"
     document.language = ticket.get("locale") or "zh-CN"
@@ -568,36 +576,55 @@ def _persist_document(db, state, ticket: dict, rendered: str, index: int) -> dic
         else []
     )
     document.product_category = ticket.get("product_category")
-    document.visibility = "public"
-    document.dataset_sha256 = sha(
-        {"schema": TICKET_SCHEMA_VERSION, "session": state["session_id"]}
-    )
+    document.visibility = "candidate"
+    document.dataset_sha256 = sha({"schema": TICKET_SCHEMA_VERSION, "session": state["session_id"]})
     chunk_id = f"{document_id}-1"
     chunk = db.get(Chunk, chunk_id)
     if not chunk:
         db.add(Chunk(id=chunk_id, document_id=document_id, page=1, content=rendered))
     else:
         chunk.content = rendered
+    knowledge = db.get(Knowledge, document.source_record_id) if document.source_record_id else None
+    if not knowledge:
+        knowledge = Knowledge(
+            title=document.title,
+            answer=rendered,
+            source_ids=[document_id],
+            conditions=f"产品型号：{ticket.get('product_pn') or '待确认'}",
+            state="draft",
+            source_session_id=state["session_id"],
+            resolution_code=ticket.get("resolution_outcome"),
+            permission_class="internal_candidate",
+            rights={"status": "pending", "basis": "human_resolution"},
+            redaction=state.get("redaction_summary", {}),
+            created_by=state.get("operator_id"),
+            history=[
+                {
+                    "action": "suggest",
+                    "actor": state.get("operator_id"),
+                    "at": now().isoformat(),
+                }
+            ],
+        )
+        db.add(knowledge)
+        db.flush()
+        document.source_record_id = knowledge.id
+    elif knowledge.state == "draft":
+        knowledge.title = document.title
+        knowledge.answer = rendered
+        knowledge.conditions = f"产品型号：{ticket.get('product_pn') or '待确认'}"
+        knowledge.redaction = state.get("redaction_summary", {})
+        knowledge.version += 1
+        knowledge.updated_at = now()
     return {
         "document_id": document_id,
+        "knowledge_id": knowledge.id,
         "title": document.title,
         "url": document.url,
         "visibility": document.visibility,
         "chunk_id": chunk_id,
         "chunk_sha256": document.sha256,
     }
-
-
-def _index_document(document_id: str) -> bool:
-    """向量索引：直接写入 published 集合；失败不阻断，可由 vector-sync 重建。"""
-    from app import vector_store
-
-    try:
-        with SessionLocal() as db:
-            vector_store.upsert_document(db, document_id, role="published")
-        return True
-    except Exception:
-        return False
 
 
 async def _node_collect(state):
@@ -646,8 +673,7 @@ async def _node_collect(state):
                 {task.kind for task in tasks if task.kind in PERMISSION_SCOPES}
             ),
             "tasks": [
-                {"kind": task.kind, "status": task.status, "title": task.title}
-                for task in tasks
+                {"kind": task.kind, "status": task.status, "title": task.title} for task in tasks
             ],
             "product_hint": confirmed_product,
         },
@@ -751,11 +777,13 @@ async def _node_persist(state):
             keep = {fields["document_id"] for fields in persisted}
             stale = sorted(existing - keep)
             for document_id in stale:
-                for chunk in db.scalars(
-                    select(Chunk).where(Chunk.document_id == document_id)
-                ):
-                    db.delete(chunk)
                 document = db.get(Document, document_id)
+                if document and document.source_record_id:
+                    knowledge = db.get(Knowledge, document.source_record_id)
+                    if knowledge and knowledge.state == "draft":
+                        db.delete(knowledge)
+                for chunk in db.scalars(select(Chunk).where(Chunk.document_id == document_id)):
+                    db.delete(chunk)
                 if document:
                     db.delete(document)
         db.add(
@@ -767,6 +795,7 @@ async def _node_persist(state):
                 private=True,
                 payload={
                     "document_ids": [fields["document_id"] for fields in persisted],
+                    "knowledge_ids": [fields["knowledge_id"] for fields in persisted],
                     "ticket_count": len(persisted),
                     "status": status,
                 },
@@ -778,6 +807,7 @@ async def _node_persist(state):
             "ticket_deposit",
             {
                 "document_ids": [fields["document_id"] for fields in persisted],
+                "knowledge_ids": [fields["knowledge_id"] for fields in persisted],
                 "ticket_count": len(persisted),
                 "status": status,
                 "extraction_source": state.get("extraction_source"),
@@ -801,6 +831,7 @@ async def _node_persist(state):
                 "ticket_deposit": {
                     "status": status,
                     "document_ids": [fields["document_id"] for fields in persisted],
+                    "knowledge_ids": [fields["knowledge_id"] for fields in persisted],
                     "tickets": [
                         {
                             key: value
@@ -822,16 +853,12 @@ async def _node_persist(state):
                     "updated_at": now().isoformat(),
                 },
             }
-    indexed = {
-        fields["document_id"]: _index_document(fields["document_id"])
-        for fields in persisted
-    }
     return {
         "persisted": {
             "documents": [
                 {
                     **fields,
-                    "vector_indexed": indexed.get(fields["document_id"], False),
+                    "vector_indexed": False,
                 }
                 for fields in persisted
             ],
@@ -958,11 +985,7 @@ async def revoke_ticket_deposit(session_id: str, operator_id: str) -> dict | Non
         revoked: list[str] = []
         for document_id in snapshot.get("document_ids", []):
             document = db.get(Document, document_id)
-            if (
-                document
-                and document.kind == "agent_ticket"
-                and document.visibility == "public"
-            ):
+            if document and document.kind == "agent_ticket" and document.visibility == "public":
                 document.visibility = "candidate"
                 revoked.append(document_id)
         if not revoked:

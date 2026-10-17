@@ -4613,6 +4613,79 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/integrations/cases/webhook:
+    post:
+      summary: External Case Webhook
+      operationId: external_case_webhook_api_v1_integrations_cases_webhook_post
+      parameters:
+      - name: X-Webhook-Timestamp
+        in: header
+        required: true
+        schema:
+          type: string
+          title: X-Webhook-Timestamp
+      - name: X-Webhook-Signature
+        in: header
+        required: true
+        schema:
+          type: string
+          title: X-Webhook-Signature
+      - name: X-Webhook-Event-ID
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: X-Webhook-Event-Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
   /api/v1/staff/sops:
     get:
       summary: List Sops
@@ -5866,7 +5939,9 @@ components:
         action:
           type: string
           enum:
+          - submit
           - review
+          - evaluate
           - check
           - publish
           - reject
@@ -5880,6 +5955,14 @@ components:
           maxLength: 2000
           minLength: 2
           title: Reason
+        rights_confirmed:
+          type: boolean
+          title: Rights Confirmed
+          default: false
+        redaction_confirmed:
+          type: boolean
+          title: Redaction Confirmed
+          default: false
       additionalProperties: false
       type: object
       required:

@@ -660,7 +660,11 @@ def test_real_s1_pro_detail_exposes_competition_product_resources(client):
 
 def test_knowledge_gates_real_metrics_and_rollback(client):
     source()
-    identify(client, "seller")
+    identify(client, "seller", email="knowledge-creator@example.test")
+    reviewer = TestClient(app)
+    identify(reviewer, "seller", email="knowledge-reviewer@example.test")
+    publisher = TestClient(app)
+    identify(publisher, "seller", email="knowledge-publisher@example.test")
     body = {
         "title": "滤网清洁",
         "answer": "清洁滤网之后，请等待完全干燥再重新安装。",
@@ -681,9 +685,22 @@ def test_knowledge_gates_real_metrics_and_rollback(client):
         ).status_code
         == 409
     )
-    for action in ["review", "check", "publish"]:
+    response = post(
+        client,
+        path,
+        {
+            "action": "submit",
+            "expected_version": item["version"],
+            "reason": "确认许可与脱敏结果",
+            "rights_confirmed": True,
+            "redaction_confirmed": True,
+        },
+    )
+    assert response.status_code == 200, response.text
+    item = response.json()
+    for actor, action in [(reviewer, "review"), (reviewer, "check"), (publisher, "publish")]:
         response = post(
-            client,
+            actor,
             path,
             {
                 "action": action,
@@ -693,12 +710,13 @@ def test_knowledge_gates_real_metrics_and_rollback(client):
         )
         assert response.status_code == 200, response.text
         item = response.json()
-    assert client.get("/api/staff/metrics").json()["knowledge_published"] == 1
+    assert publisher.get("/api/staff/metrics").json()["knowledge_published"] == 1
     assert any(
-        p["id"] == item["id"] for p in client.get("/api/resources?q=滤网").json()["passages"]
+        p["id"] == item["id"]
+        for p in publisher.get("/api/resources?q=滤网").json()["passages"]
     )
     post(
-        client,
+        publisher,
         path,
         {
             "action": "rollback",
@@ -706,15 +724,18 @@ def test_knowledge_gates_real_metrics_and_rollback(client):
             "reason": "修订适用条件",
         },
     )
-    assert client.get("/api/staff/metrics").json()["knowledge_published"] == 0
+    assert publisher.get("/api/staff/metrics").json()["knowledge_published"] == 0
     assert all(
-        p["id"] != item["id"] for p in client.get("/api/resources?q=滤网").json()["passages"]
+        p["id"] != item["id"]
+        for p in publisher.get("/api/resources?q=滤网").json()["passages"]
     )
 
 
 def test_knowledge_privacy_pattern_blocks_publication(client):
     source()
-    identify(client, "seller")
+    identify(client, "seller", email="privacy-creator@example.test")
+    reviewer = TestClient(app)
+    identify(reviewer, "seller", email="privacy-reviewer@example.test")
     item = post(
         client,
         "/api/staff/knowledge",
@@ -730,6 +751,17 @@ def test_knowledge_privacy_pattern_blocks_publication(client):
         client,
         path,
         {
+            "action": "submit",
+            "expected_version": item["version"],
+            "reason": "确认使用许可与脱敏结果",
+            "rights_confirmed": True,
+            "redaction_confirmed": True,
+        },
+    ).json()
+    item = post(
+        reviewer,
+        path,
+        {
             "action": "review",
             "expected_version": item["version"],
             "reason": "检查隐私门禁",
@@ -737,7 +769,7 @@ def test_knowledge_privacy_pattern_blocks_publication(client):
     ).json()
     assert (
         post(
-            client,
+            reviewer,
             path,
             {
                 "action": "check",
@@ -747,7 +779,7 @@ def test_knowledge_privacy_pattern_blocks_publication(client):
         ).status_code
         == 409
     )
-    item = client.get("/api/staff/knowledge").json()[0]
+    item = reviewer.get("/api/staff/knowledge").json()[0]
     assert item["checks"]["privacy_pattern_check"] is False
     assert item["state"] == "review"
 
