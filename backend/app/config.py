@@ -65,6 +65,13 @@ class Settings(BaseSettings):
     llm_understand_timeout: float = Field(default=12, gt=0, le=120)
     llm_understand_max_attempts: int = Field(default=1, ge=1, le=2)
     llm_understand_max_tokens: int = Field(default=1800, ge=256, le=4096)
+    # Material/OCR intake (invoice, receipt, order documents) is a document-heavy
+    # vision task. nova-pro intermittently truncates tabular invoice transcripts
+    # mid-JSON on this router; kimi-k3 stays schema-valid at similar or better
+    # latency, so the material profile gets its own model and timeout budget.
+    llm_material_model: str = "hackathon/v_model/kimi-k3"
+    llm_material_timeout: float = Field(default=45, gt=0, le=120)
+    llm_material_max_attempts: int = Field(default=2, ge=1, le=3)
     # Product identification uses a separate non-thinking vision model so the
     # interactive picker stays fast (qwen-max on this router always reasons and
     # burns the whole completion budget before emitting any content).
