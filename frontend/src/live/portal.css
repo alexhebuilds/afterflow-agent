@@ -2697,10 +2697,11 @@ main.immersive,
   align-items: start;
 }
 .order-verification { padding: 28px; }
+.order-verification-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .order-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 8px; background: var(--tw-brand-soft); color: var(--tw-brand); }
 .order-verification h2 { margin-top: 18px; font-size: 20px; }
 .order-verification > p { max-width: 720px; margin-top: 8px; }
-.order-verification ol { margin: 24px 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; }
+.order-verification ol { margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; }
 .order-verification li { min-height: 88px; padding: 13px; display: flex; gap: 10px; border: 1px solid var(--tw-border); border-radius: 7px; }
 .order-verification li > span { width: 22px; height: 22px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 50%; background: var(--tw-subtle); color: var(--tw-brand); font-size: 11px; }
 .order-verification li strong,
@@ -5380,7 +5381,7 @@ select { border-radius: 4px; }
   font-weight: 600;
   letter-spacing: 0;
 }
-.conversation-heading-actions { display: flex; align-items: center; }
+.conversation-heading-actions { display: flex; align-items: center; gap: 8px; }
 
 .service-panel:not(.staff-panel) .conversation { display: contents; }
 .service-panel:not(.staff-panel) .message-tools { order: 3; }

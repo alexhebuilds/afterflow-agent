@@ -207,14 +207,16 @@ watch(
       <div class="order-page-heading"><div><h1>订单与质保核验</h1><p>先验证订单归属，再查看购买渠道、质保状态与可办理路径。</p></div><span class="badge"><Circle :size="10" /> 按服务单独核验</span></div>
       <div class="order-page-grid">
         <section class="panel order-verification">
-          <div class="order-icon"><PackageCheck :size="25" /></div>
+          <header class="order-verification-head">
+            <div class="order-icon"><PackageCheck :size="25" /></div>
+            <RouterLink :to="{ path: '/support/start', query: { issue: '请帮我核验订单归属、购买渠道和质保状态' } }" class="button primary">开始验证归属 <ArrowRight :size="16" /></RouterLink>
+          </header>
           <h2>在同一项服务中完成核验</h2>
           <ol>
             <li><span>1</span><div><strong>建立服务</strong><small>保留问题描述和产品型号</small></div></li>
             <li><span>2</span><div><strong>提交脱敏凭证</strong><small>订单号、邮箱或购买截图均可</small></div></li>
             <li><span>3</span><div><strong>核验后继续办理</strong><small>结果和授权范围会写入服务轨迹</small></div></li>
           </ol>
-          <RouterLink :to="{ path: '/support/start', query: { issue: '请帮我核验订单归属、购买渠道和质保状态' } }" class="button primary">开始验证归属 <ArrowRight :size="16" /></RouterLink>
         </section>
         <aside class="order-side">
           <section class="panel"><ShieldCheck :size="22" /><h2>隐私与授权</h2><p>仅在当前服务内保存脱敏材料。查询授权可撤回，工作人员内部备注不会显示给买家。</p></section>
