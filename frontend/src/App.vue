@@ -18,6 +18,7 @@ const route = useRoute()
 const router = useRouter()
 const workbench = computed(() => route.path.startsWith('/agent') || route.path.startsWith('/operations'))
 const homeRoute = computed(() => portal.identity?.role === 'seller' ? '/agent' : '/')
+const operationsSection = computed(() => route.query.view === 'analytics' ? 'analytics' : route.query.view === 'products' ? 'products' : 'knowledge')
 const immersive = computed(() => /^\/support\/services\/[^/]+$/.test(route.path))
 watch(() => route.fullPath, () => speech.stop())
 async function logout() {
@@ -36,9 +37,9 @@ async function logout() {
     <nav aria-label="主导航">
       <template v-if="workbench && portal.identity?.role === 'seller'">
         <RouterLink to="/agent">服务处理</RouterLink>
-        <RouterLink to="/operations">知识管理</RouterLink>
-        <RouterLink to="/operations?view=analytics">数据分析</RouterLink>
-        <RouterLink to="/operations?view=products">产品档案</RouterLink>
+        <RouterLink to="/operations" active-class="" exact-active-class="" :class="{ 'router-link-exact-active': route.path === '/operations' && operationsSection === 'knowledge' }">知识管理</RouterLink>
+        <RouterLink to="/operations?view=analytics" active-class="" exact-active-class="" :class="{ 'router-link-exact-active': route.path === '/operations' && operationsSection === 'analytics' }">数据分析</RouterLink>
+        <RouterLink to="/operations?view=products" active-class="" exact-active-class="" :class="{ 'router-link-exact-active': route.path === '/operations' && operationsSection === 'products' }">产品档案</RouterLink>
       </template>
       <template v-else>
         <RouterLink to="/" exact-active-class="selected">服务首页</RouterLink>
