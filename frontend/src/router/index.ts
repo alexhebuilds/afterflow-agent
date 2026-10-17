@@ -69,16 +69,8 @@ export const router = createRouter({
       meta: { buyer: true, title: '服务详情' },
     },
     { path: '/support/service-status', redirect: '/support/services' },
-    {
-      path: '/support/search',
-      component: () => import('../live/Resources.vue'),
-      meta: { title: '资料搜索' },
-    },
-    {
-      path: '/support/manuals',
-      component: () => import('../live/Resources.vue'),
-      meta: { title: '说明书' },
-    },
+    { path: '/support/search', redirect: to => ({ path: '/support/products', query: to.query }) },
+    { path: '/support/manuals', redirect: to => ({ path: '/support/products', query: to.query }) },
     {
       path: '/support/products',
       component: () => import('../live/Resources.vue'),

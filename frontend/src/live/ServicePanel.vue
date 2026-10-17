@@ -1622,7 +1622,7 @@ async function propose() {
             </article>
           </section>
           <div v-if="!currentFileCount" class="context-files-empty"><FileUp :size="22" /><strong>当前会话还没有文件</strong><span>上传附件或收到官方资料引用后会显示在这里。</span></div>
-          <RouterLink :to="{ path: '/support/search', query: { q: service.product } }" class="context-all-resources" @click="portal.rememberService(serviceRef)">查看全部产品资料 <ArrowUpRight :size="14" /></RouterLink>
+          <RouterLink :to="{ path: '/support/products', query: { q: service.product } }" class="context-all-resources" @click="portal.rememberService(serviceRef)">查看全部产品资料 <ArrowUpRight :size="14" /></RouterLink>
         </div>
       </section>
     </aside>

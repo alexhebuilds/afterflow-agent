@@ -756,17 +756,11 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   page.on('pageerror', e => errors.push(e.message))
   for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 950 })
-    for (const path of ['/', '/support', '/support/start', '/support/services', '/support/search', '/support/products', '/support/products/t2080', '/support/manuals', '/support/orders', '/support/contact', '/legal/privacy', '/legal/terms', '/login']) {
+    for (const path of ['/', '/support', '/support/start', '/support/services', '/support/products', '/support/products/t2080', '/support/orders', '/support/contact', '/legal/privacy', '/legal/terms', '/login']) {
       await page.goto(path)
       await expect(page.locator('.site-header')).toBeVisible()
       await expect(page.locator('#content h1')).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
-      if (path === '/support/search') {
-        await expect(page.locator('.help-results-layout')).toBeVisible()
-        const searchPanel = await page.locator('.help-search-panel').boundingBox()
-        const searchResults = await page.locator('.help-results-layout').boundingBox()
-        expect(searchPanel!.y).toBeLessThan(searchResults!.y)
-      }
     }
     await page.goto('/')
     const audit = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()
@@ -811,11 +805,11 @@ test('public routes, worker knowledge, mobile layout, accessibility and runtime 
   await expect(digitalHuman).toHaveAttribute('data-avatar-state', 'listening')
   await page.reload()
   await expect(page.getByLabel('设备遇到了什么情况？')).toHaveValue('保留这段未提交草稿')
-  await page.goto('/support/search')
-  await page.getByLabel('搜索产品资料').fill('S1 Pro 充不上电')
+  await page.goto('/support/products')
+  await page.getByLabel('搜索产品').fill('S1 Pro')
   await page.getByRole('button', { name: '搜索', exact: true }).click()
-  await expect(page).toHaveURL(/\/support\/search\?q=/)
-  await expect(page.getByLabel('搜索产品资料')).toHaveValue('S1 Pro 充不上电')
+  await expect(page).toHaveURL(/\/support\/products\?q=/)
+  await expect(page.getByLabel('搜索产品')).toHaveValue('S1 Pro')
   await page.goto('/prototype')
   await expect(page).toHaveURL('/')
   await expect(page.getByRole('heading', { name: '让每一次售后求助，都有清晰的下一步。' })).toBeVisible()

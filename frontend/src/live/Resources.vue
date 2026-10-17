@@ -6,11 +6,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  ChevronLeft,
-  ChevronRight,
   Circle,
   Download,
-  FileText,
   Headphones,
   ImageOff,
   MessageSquarePlus,
@@ -25,7 +22,6 @@ import { api, usePortal } from './store'
 import { label } from './types'
 import type {
   Document,
-  Passage,
   ProductDetail,
   ProductList,
   ProductSummary,
@@ -36,7 +32,6 @@ const router = useRouter()
 const portal = usePortal()
 const query = ref('')
 const documents = ref<Document[]>([])
-const passages = ref<Passage[]>([])
 const products = ref<ProductSummary[]>([])
 const product = ref<ProductDetail>()
 const productTotal = ref(0)
@@ -45,40 +40,23 @@ const failedImages = ref<string[]>([])
 const failedResourceImages = ref<string[]>([])
 const busy = ref(false)
 const error = ref('')
-const language = ref('all')
-const kind = ref('')
-const resourcePage = ref(1)
 const contactRegion = ref<'cn' | 'global'>('cn')
 const contactLanguage = ref<'zh-CN' | 'en'>('zh-CN')
-const recentSearches = ref<string[]>(JSON.parse(localStorage.getItem('traceweave:recent-searches') || '[]'))
-const resourcePageSize = 10
-const section = computed(() => route.path.split('/')[2] ?? 'search')
+const section = computed(() => route.path.split('/')[2] ?? 'products')
 const productIdentifier = computed(() =>
   typeof route.params.product_id === 'string' ? route.params.product_id : '',
 )
-const visibleDocuments = computed(() => documents.value.filter(document =>
-  language.value === 'all' || document.language.startsWith(language.value)))
+const visibleDocuments = computed(() => documents.value)
 const manuals = computed(() => visibleDocuments.value.filter(document => document.kind === 'manual'))
 const articles = computed(() => visibleDocuments.value.filter(document => document.kind === 'article'))
 const videos = computed(() => visibleDocuments.value.filter(document => document.kind === 'video'))
-const resourcePages = computed(() => Math.max(1, Math.ceil(visibleDocuments.value.length / resourcePageSize)))
 const displayDocuments = computed(() => {
-  if (productIdentifier.value) {
-    return [
-      ...manuals.value.slice(0, 6),
-      ...articles.value.slice(0, 6),
-      ...videos.value.slice(0, 8),
-    ]
-  }
-  const start = (resourcePage.value - 1) * resourcePageSize
-  return visibleDocuments.value.slice(start, start + resourcePageSize)
-})
-const suggestions = computed(() => {
-  const term = query.value.trim().toLocaleLowerCase()
-  if (term.length < 2) return []
-  return [...products.value.map(item => item.product_name), ...documents.value.map(item => item.title)]
-    .filter((value, index, values) => value.toLocaleLowerCase().includes(term) && values.indexOf(value) === index)
-    .slice(0, 6)
+  if (!productIdentifier.value) return []
+  return [
+    ...manuals.value.slice(0, 6),
+    ...articles.value.slice(0, 6),
+    ...videos.value.slice(0, 8),
+  ]
 })
 const orderServices = computed(() => portal.services.filter(service =>
   /订单|质保|物流|补发|换货|退款/.test(`${service.title} ${service.next_action}`)).slice(0, 5))
@@ -120,8 +98,8 @@ async function search() {
       await portal.loadServices()
       return
     }
-    if (!['search', 'manuals', 'products'].includes(section.value)) return
-    if (section.value === 'products' && productIdentifier.value) {
+    if (section.value !== 'products') return
+    if (productIdentifier.value) {
       const data = await api<ProductDetail>(
         `/products/${encodeURIComponent(productIdentifier.value)}`,
       )
@@ -129,27 +107,16 @@ async function search() {
       product.value = data
       products.value = [data]
       documents.value = data.resources
-      passages.value = []
       return
     }
-
-    const productRequest = section.value === 'manuals'
-      ? Promise.resolve<ProductList>({ products: [], total: 0, offset: 0, limit: 0 })
-      : api<ProductList>(
-          `/products?q=${encodeURIComponent(query.value)}&offset=${section.value === 'products' ? productOffset.value : 0}&limit=${section.value === 'products' ? 24 : 6}`,
-        )
-    const resourceRequest = section.value === 'products'
-      ? Promise.resolve<{ resources: Document[]; passages: Passage[] }>({ resources: [], passages: [] })
-      : api<{ resources: Document[]; passages: Passage[] }>(
-          `/resources?q=${encodeURIComponent(query.value)}&kind=${encodeURIComponent(kind.value)}`,
-        )
-    const [productData, resourceData] = await Promise.all([productRequest, resourceRequest])
+    const productData = await api<ProductList>(
+      `/products?q=${encodeURIComponent(query.value)}&offset=${productOffset.value}&limit=24`,
+    )
     if (current !== generation) return
     product.value = undefined
     products.value = productData.products
     productTotal.value = productData.total
-    documents.value = resourceData.resources
-    passages.value = resourceData.passages
+    documents.value = []
   } catch (e) {
     error.value = (e as Error).message
   } finally {
@@ -159,17 +126,8 @@ async function search() {
 
 async function submitSearch() {
   productOffset.value = 0
-  resourcePage.value = 1
   const value = query.value.trim()
-  if (value) {
-    recentSearches.value = [value, ...recentSearches.value.filter(item => item !== value)].slice(0, 5)
-    localStorage.setItem('traceweave:recent-searches', JSON.stringify(recentSearches.value))
-  }
-  const nextQuery = {
-    ...(value ? { q: value } : {}),
-    ...(kind.value && section.value !== 'manuals' ? { kind: kind.value } : {}),
-    ...(language.value !== 'all' ? { lang: language.value } : {}),
-  }
+  const nextQuery = value ? { q: value } : {}
   const current = JSON.stringify(route.query)
   if (current === JSON.stringify(nextQuery)) await search()
   else await router.replace({ path: route.path, query: nextQuery })
@@ -184,15 +142,10 @@ async function changeCatalogPage(direction: -1 | 1) {
 }
 
 watch(
-  () => [route.path, route.params.product_id, route.query.q, route.query.kind, route.query.lang],
+  () => [route.path, route.params.product_id, route.query.q],
   () => {
     query.value = typeof route.query.q === 'string' ? route.query.q.slice(0, 500) : ''
-    kind.value = section.value === 'manuals'
-      ? 'manual'
-      : typeof route.query.kind === 'string' ? route.query.kind : ''
-    language.value = typeof route.query.lang === 'string' ? route.query.lang : 'all'
     productOffset.value = 0
-    resourcePage.value = 1
     void search()
   },
   { immediate: true },
@@ -289,7 +242,7 @@ watch(
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <p v-else-if="busy" class="empty" role="status">正在读取产品档案…</p>
       <template v-else-if="product">
-        <div class="resource-breadcrumb"><RouterLink to="/support/search">帮助资料</RouterLink><span>/</span><RouterLink to="/support/products">产品目录</RouterLink><span>/</span><span>{{ product.product_name }}</span></div>
+        <div class="resource-breadcrumb"><RouterLink to="/support/products">产品目录</RouterLink><span>/</span><span>{{ product.product_name }}</span></div>
         <section class="product-record">
           <div class="product-record-media">
             <img v-if="imageAvailable(product)" :src="product.image_url!" :alt="`${product.product_name}${product.model_number ? ` ${product.model_number}` : ''} 产品图`" @error="markImageUnavailable(product)">
@@ -303,7 +256,6 @@ watch(
             <div class="button-row"><RouterLink :to="{ path: '/support/start', query: { issue: productIssue, product_id: product.product_id } }" class="button primary"><MessageSquarePlus :size="16" />问问这个产品</RouterLink><a v-if="product.source_product_url" :href="product.source_product_url" target="_blank" rel="noopener noreferrer" class="button"><BookOpen :size="16" />官方产品页</a></div>
           </div>
         </section>
-        <nav class="product-tabs" aria-label="产品资料分类"><span class="active">概览</span><RouterLink :to="{ path: '/support/manuals', query: { q: product.model_number || product.product_name } }">说明书</RouterLink><RouterLink :to="{ path: '/support/search', query: { q: product.model_number || product.product_name } }">支持文章</RouterLink></nav>
         <div class="product-detail-grid">
           <section class="product-documents">
             <header><h2>说明书、支持文章与官方视频</h2><span>按语言与版本分别标注</span></header>
@@ -350,53 +302,6 @@ watch(
         <div v-else class="empty bordered"><Package :size="30" /><h2>没有找到匹配产品</h2><p>请尝试输入完整型号或更短的产品名称。</p></div>
         <nav v-if="catalogPages > 1" class="catalog-pagination" aria-label="产品目录分页"><button class="button" :disabled="productOffset === 0" @click="changeCatalogPage(-1)">上一页</button><span>{{ catalogPage }} / {{ catalogPages }}</span><button class="button" :disabled="productOffset + 24 >= productTotal" @click="changeCatalogPage(1)">下一页</button></nav>
       </template>
-    </template>
-
-    <template v-else>
-      <section class="help-search-panel">
-        <h1>{{ section === 'manuals' ? '说明书与使用指南' : '帮助资料' }}</h1>
-        <p>搜索产品、说明书、支持文章与官方视频；结果会标注版本与语言，资料原文语言与界面语言相互独立。</p>
-        <form class="resource-search" @submit.prevent="submitSearch"><Search :size="20" /><label class="sr-only" for="resource-query">搜索产品资料</label><input id="resource-query" v-model="query" list="resource-suggestions" placeholder="输入现象或关键词，例如：S1 Pro 充不上电" maxlength="500"><datalist id="resource-suggestions"><option v-for="item in suggestions" :key="item" :value="item" /></datalist><button class="button primary" :disabled="busy">搜索</button></form>
-        <div v-if="recentSearches.length" class="recent-searches"><span>最近搜索</span><button v-for="item in recentSearches" :key="item" type="button" @click="query = item; submitSearch()">{{ item }}</button></div>
-        <div class="filters"><span>筛选</span><label>类型<select v-model="kind" @change="submitSearch"><option value="">全部</option><option value="manual">说明书</option><option value="article">支持文章</option><option value="video">官方视频</option></select></label><label>语言<select v-model="language" @change="submitSearch"><option value="all">全部语言</option><option value="zh">简体中文</option><option value="en">English</option></select></label></div>
-      </section>
-      <p v-if="error" class="error" role="alert">{{ error }}</p>
-      <p v-if="busy" class="empty" role="status">正在检索资料…</p>
-      <div v-else class="help-results-layout">
-        <main class="help-results">
-          <section v-if="section !== 'manuals'" class="product-results">
-            <h2>产品（{{ productTotal }}）</h2>
-            <div v-if="products.length" class="help-product-list">
-              <RouterLink v-for="item in products" :key="item.product_id" :to="`/support/products/${item.product_id}`" class="help-product-row"><img v-if="imageAvailable(item)" :src="item.image_url!" :alt="`${item.product_name} 产品图`" loading="lazy" @error="markImageUnavailable(item)"><div v-else class="product-image-placeholder"><Package :size="24" /><span>暂无产品图</span></div><div><h3>{{ item.product_name }}</h3><p>品类：{{ categoryLabel(item) }} · 型号 {{ item.model_number || '未公开' }}</p><span>设备遇到问题　查阅资料</span></div><ArrowRight :size="17" /></RouterLink>
-            </div>
-          </section>
-          <section v-if="passages.length" class="passages"><h2>说明书中的相关内容（{{ passages.length }}）</h2><article v-for="passage in passages" :key="passage.id" class="passage"><div class="eyebrow">原文摘录{{ passage.page ? ` · 第 ${passage.page} 页` : '' }}</div><p>{{ passage.content }}</p><a v-if="passage.url" :href="passage.url" target="_blank" rel="noopener noreferrer" class="text-link">{{ passage.title }} <ArrowUpRight :size="15" /></a></article></section>
-          <section class="resource-results">
-            <h2>{{ section === 'manuals' ? '说明书' : '官方资料与视频' }}（{{ visibleDocuments.length }}）</h2>
-            <div v-if="!visibleDocuments.length && !passages.length && !error" class="empty bordered"><BookOpen :size="30" /><h3>没有找到匹配资料</h3><p>试试更短的关键词，或直接描述设备问题。</p></div>
-            <div class="document-list">
-              <article v-for="document in displayDocuments" :key="document.id" class="document-row resource-document-card" :class="{ video: document.kind === 'video' }">
-                <div v-if="document.kind === 'video'" class="resource-thumbnail">
-                  <img v-if="resourceImageAvailable(document)" :src="document.thumbnail_url!" :alt="`${document.title} 视频缩略图`" loading="lazy" @error="markResourceImageUnavailable(document)">
-                  <div v-else><Video :size="20" /><span>官方视频</span></div>
-                </div>
-                <span class="document-kind">{{ typeLabel(document.kind) }}</span>
-                <div class="resource-document-copy"><h3>{{ document.title }}</h3><p v-if="document.indexed">可检索官方原文，打开后核对适用版本与操作条件。</p><small>{{ document.language || '原文语言' }}{{ document.indexed ? ' · 支持正文检索' : ' · 官方外部资源' }}</small></div>
-                <div class="resource-document-actions">
-                  <a v-if="resourcePageUrl(document)" :href="resourcePageUrl(document) || undefined" target="_blank" rel="noopener noreferrer">{{ document.kind === 'video' ? '查看官方页面' : document.kind === 'manual' ? '查看官方文档' : '查看支持文章' }} <ArrowUpRight :size="14" /></a>
-                  <a v-if="document.download_url" :href="document.download_url" target="_blank" rel="noopener noreferrer"><Download :size="14" />下载原文</a>
-                  <a v-if="document.video_url" :href="document.video_url" target="_blank" rel="noopener noreferrer"><Play :size="14" />播放官方视频</a>
-                </div>
-              </article>
-            </div>
-            <nav v-if="resourcePages > 1" class="resource-pagination" aria-label="资料结果分页"><button class="icon-button" :disabled="resourcePage === 1" aria-label="上一页资料" @click="resourcePage--"><ChevronLeft :size="16" /></button><span>{{ resourcePage }} / {{ resourcePages }}</span><button class="icon-button" :disabled="resourcePage === resourcePages" aria-label="下一页资料" @click="resourcePage++"><ChevronRight :size="16" /></button></nav>
-          </section>
-        </main>
-        <aside class="help-side">
-          <section><h2>没找到答案？</h2><p>可以用当前搜索内容直接发起服务，不必重新描述问题。</p><RouterLink :to="{ path: '/support/start', query: { issue: query || '我没有在帮助资料中找到答案' } }" class="button primary"><MessageSquarePlus :size="15" />携带当前搜索发起服务</RouterLink><RouterLink to="/support/contact" class="button">联系支持</RouterLink></section>
-          <section><h2>热门资料</h2><RouterLink :to="{ path: '/support/search', query: { q: '日常保养' } }"><FileText :size="15" />扫地机器人日常保养清单</RouterLink><RouterLink to="/support/orders"><FileText :size="15" />订单质保核验需要准备什么</RouterLink><RouterLink :to="{ path: '/support/search', query: { q: '耗材更换' } }"><FileText :size="15" />配件更换与耗材说明</RouterLink></section>
-        </aside>
-      </div>
     </template>
   </div>
 </template>

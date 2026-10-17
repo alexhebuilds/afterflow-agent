@@ -3,7 +3,6 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ChevronDown,
   ChevronLeft,
@@ -373,7 +372,6 @@ onBeforeUnmount(() => voice.cancel())
         </div>
         <div class="home-shortcuts" aria-label="自助服务">
           <RouterLink to="/support/products"><Package :size="21" /><h2>产品目录</h2><p>按品类查找型号与资料</p></RouterLink>
-          <RouterLink to="/support/search"><BookOpen :size="21" /><h2>说明书与支持文章</h2><p>官方资料、标注版本与语言</p></RouterLink>
           <RouterLink to="/support/orders"><ReceiptText :size="21" /><h2>订单与质保</h2><p>验证归属后查看质保状态</p></RouterLink>
           <RouterLink to="/support/contact"><Headphones :size="21" /><h2>联系支持</h2><p>需要人工时随时转接</p></RouterLink>
         </div>

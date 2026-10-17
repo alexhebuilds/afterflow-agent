@@ -5,11 +5,8 @@ import {
   ArrowRight,
   Baby,
   BookOpen,
-  Box,
   Broom,
   Cctv,
-  CirclePlay,
-  FileText,
   Headphones,
   Leaf,
   LockKeyhole,
@@ -35,13 +32,6 @@ const popularSearches = [
   { title: 'App 连接', query: 'App 连接' },
 ]
 
-const supportSections = [
-  { title: '产品', to: '/support/products', icon: Box },
-  { title: '支持文章', to: '/support/search', icon: FileText },
-  { title: '说明书', to: '/support/manuals', icon: BookOpen },
-  { title: '视频', to: { path: '/support/search', query: { q: '视频' } }, icon: CirclePlay },
-]
-
 const categories = [
   { key: 'robovac', title: '扫地机器人', query: 'RoboVac', category: 'RoboVac', icon: RobotVacuum },
   { key: 'homevac', title: '手持吸尘器', query: 'HomeVac', category: 'HomeVac', icon: Broom },
@@ -60,7 +50,7 @@ const featuredProductIds = [
 
 function search() {
   const value = query.value.trim()
-  void router.push({ path: '/support/search', query: value ? { q: value } : {} })
+  void router.push({ path: '/support/products', query: value ? { q: value } : {} })
 }
 
 function imageAvailable(product?: ProductSummary) {
@@ -124,19 +114,12 @@ onMounted(async () => {
         </form>
         <div class="support-popular-searches">
           <span>热门搜索：</span>
-          <RouterLink v-for="item in popularSearches" :key="item.title" :to="{ path: '/support/search', query: { q: item.query } }">{{ item.title }}</RouterLink>
+          <RouterLink v-for="item in popularSearches" :key="item.title" :to="{ path: '/support/products', query: { q: item.query } }">{{ item.title }}</RouterLink>
         </div>
       </div>
     </section>
 
     <section class="support-discovery-panel">
-      <nav class="support-center-sections" aria-label="支持中心分类">
-        <RouterLink v-for="item in supportSections" :key="item.title" :to="item.to">
-          <component :is="item.icon" :size="22" />
-          <strong>{{ item.title }}</strong>
-        </RouterLink>
-      </nav>
-
       <section class="home-product-finder" aria-labelledby="find-product-title">
         <header>
           <div><h2 id="find-product-title">查找你的产品</h2><p>选择产品品类开始查找。</p></div>

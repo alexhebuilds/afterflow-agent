@@ -3,13 +3,11 @@ import { computed, watch } from 'vue'
 import { RouterLink, RouterView, useRoute, useRouter } from 'vue-router'
 import {
   ArrowUpRight,
-  BookOpen,
   CircleUserRound,
   ClipboardList,
   House,
   LogOut,
   Package,
-  Search,
   Workflow,
 } from '@lucide/vue'
 import { useSpeech } from './live/speech'
@@ -45,7 +43,6 @@ async function logout() {
         <RouterLink to="/" exact-active-class="selected">服务首页</RouterLink>
         <RouterLink to="/support">产品支持</RouterLink>
         <RouterLink to="/support/services">我的服务</RouterLink>
-        <RouterLink to="/support/search">帮助资料</RouterLink>
       </template>
     </nav>
     <div class="identity">
@@ -71,8 +68,6 @@ async function logout() {
     <RouterLink to="/"><House :size="20" /><span>服务首页</span></RouterLink>
     <RouterLink to="/support"><Package :size="20" /><span>产品支持</span></RouterLink>
     <RouterLink to="/support/services"><ClipboardList :size="20" /><span>我的服务</span></RouterLink>
-    <RouterLink to="/support/search"><BookOpen :size="20" /><span>帮助资料</span></RouterLink>
   </nav>
-  <RouterLink v-if="!workbench && !immersive" to="/support/search" class="mobile-search" aria-label="搜索帮助资料"><Search :size="18" /></RouterLink>
   <div v-if="portal.notice" class="toast" role="status">{{ portal.notice }}<button aria-label="关闭提示" @click="portal.notice = ''">×</button></div>
 </template>
