@@ -17,6 +17,8 @@ const speech = useSpeech()
 const route = useRoute()
 const router = useRouter()
 const workbench = computed(() => route.path.startsWith('/agent') || route.path.startsWith('/operations'))
+const homeRoute = computed(() => portal.identity?.role === 'seller' ? '/agent' : '/')
+const operationsSection = computed(() => route.query.view === 'analytics' ? 'analytics' : route.query.view === 'products' ? 'products' : 'knowledge')
 const immersive = computed(() => /^\/support\/services\/[^/]+$/.test(route.path))
 watch(() => route.fullPath, () => speech.stop())
 async function logout() {
@@ -28,16 +30,16 @@ async function logout() {
 <template>
   <a class="skip" href="#content">跳到主要内容</a>
   <header v-if="!immersive" class="site-header" :class="{ 'staff-header': workbench }">
-    <RouterLink to="/" class="brand" aria-label="TraceWeave 首页">
+    <RouterLink :to="homeRoute" class="brand" :aria-label="workbench ? '返回工作人员服务队列' : 'TraceWeave 首页'">
       <span class="brand-mark"><Workflow :size="22" :stroke-width="1.9" /></span>
       <span class="brand-copy">TraceWeave<span class="brand-cn"> 迹序</span><small>{{ workbench ? '工作人员端' : '迹序 · AI Support' }}</small></span>
     </RouterLink>
     <nav aria-label="主导航">
       <template v-if="workbench && portal.identity?.role === 'seller'">
         <RouterLink to="/agent">服务处理</RouterLink>
-        <RouterLink to="/operations">知识管理</RouterLink>
-        <RouterLink to="/operations?view=analytics">数据分析</RouterLink>
-        <RouterLink to="/support/products/t2080">产品档案</RouterLink>
+        <RouterLink to="/operations" active-class="" exact-active-class="" :class="{ 'router-link-exact-active': route.path === '/operations' && operationsSection === 'knowledge' }">知识管理</RouterLink>
+        <RouterLink to="/operations?view=analytics" active-class="" exact-active-class="" :class="{ 'router-link-exact-active': route.path === '/operations' && operationsSection === 'analytics' }">数据分析</RouterLink>
+        <RouterLink to="/operations?view=products" active-class="" exact-active-class="" :class="{ 'router-link-exact-active': route.path === '/operations' && operationsSection === 'products' }">产品档案</RouterLink>
       </template>
       <template v-else>
         <RouterLink to="/" exact-active-class="selected">服务首页</RouterLink>

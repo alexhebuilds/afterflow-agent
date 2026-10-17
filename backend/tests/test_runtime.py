@@ -147,6 +147,7 @@ def test_model_http_protocol_and_late_response_guards(client, monkeypatch, mode)
             True,
         ),
         ({"matches": False, "confidence_bps": 2000, "answer": "资料与问题不符。"}, False),
+        (None, True),
     ],
 )
 def test_troubleshoot_qa_acceptance_decides_handoff(
@@ -224,6 +225,9 @@ def test_troubleshoot_qa_acceptance_decides_handoff(
                 )
                 assert diagnostic.status == "completed"
                 assert diagnostic.state["qa_answered"] is True
+                assert diagnostic.state["qa_answer_mode"] == (
+                    "extractive_provider_fallback" if acceptance is None else "model"
+                )
         else:
             assert actual["handoff"] is True
             assert actual["handoff_status"] == "queued"

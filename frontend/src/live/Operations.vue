@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowDown, ArrowUp, BookOpen, ChevronLeft, ChevronRight, Download, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue'
+import { ArrowDown, ArrowUp, BookOpen, ChevronLeft, ChevronRight, Download, Package, Plus, RefreshCw, Search, Trash2 } from '@lucide/vue'
 import { api, usePortal } from './store'
 import { date, label, type Document, type Knowledge, type Metrics, type ProductSummary } from './types'
 const route = useRoute()
@@ -16,15 +16,19 @@ const busy = ref(false)
 const metricRange = ref(30)
 const tab = ref(route.query.view === 'analytics'
   ? 'metrics'
-  : route.query.view === 'sops' ? 'sops' : 'knowledge')
+  : route.query.view === 'sops' ? 'sops'
+    : route.query.view === 'products' ? 'products' : 'knowledge')
 const knowledgeFilter = ref('all')
 const knowledgeProduct = ref('all')
 const knowledgeQuery = ref('')
+const productQuery = ref('')
 const knowledgePage = ref(1)
 const knowledgePageSize = 20
 const selected = ref<Knowledge>()
 const sourceById = (id: string) => sources.value.find(source => source.id === id)
 const reason = ref('')
+const rightsConfirmed = ref(false)
+const redactionConfirmed = ref(false)
 const creating = ref(false)
 const form = ref({ title: '', answer: '', conditions: '', source_ids: [] as string[] })
 const sops = ref<{ id: string; product: string; title: string; version: number; state: string;
@@ -43,7 +47,10 @@ const ruleForm = ref({ name: '', version: '', product: 'T2080', action: 'repleni
 const filteredItems = computed(() => {
   const term = knowledgeQuery.value.trim().toLocaleLowerCase()
   return items.value.filter(item =>
-    (knowledgeFilter.value === 'all' || item.state === knowledgeFilter.value)
+    (knowledgeFilter.value === 'all'
+      || (knowledgeFilter.value === 'review'
+        ? ['submitted', 'review', 'checked'].includes(item.state)
+        : item.state === knowledgeFilter.value))
     && (knowledgeProduct.value === 'all'
       || knowledgeProducts(item).includes(knowledgeProduct.value))
     && (!term || `${item.title} ${item.conditions}`.toLocaleLowerCase().includes(term)))
@@ -63,24 +70,29 @@ const knowledgeProductOptions = computed(() => {
 const productOptions = computed(() => products.value
   .filter(item => item.model_number)
   .map(item => ({ pn: item.model_number!, title: `${item.model_number} · ${item.product_name}` })))
+const filteredProducts = computed(() => {
+  const term = productQuery.value.trim().toLocaleLowerCase()
+  return products.value.filter(item => !term || `${item.product_name} ${item.model_number ?? ''} ${item.category_path.join(' ')}`.toLocaleLowerCase().includes(term))
+})
 const knowledgePages = computed(() => Math.max(1, Math.ceil(filteredItems.value.length / knowledgePageSize)))
 const pagedItems = computed(() => {
   const start = (knowledgePage.value - 1) * knowledgePageSize
   return filteredItems.value.slice(start, start + knowledgePageSize)
 })
 const draftCount = computed(() => items.value.filter(item => item.state === 'draft').length)
-const reviewCount = computed(() => items.value.filter(item => ['review', 'checked'].includes(item.state)).length)
+const reviewCount = computed(() =>
+  items.value.filter(item => ['submitted', 'review', 'checked'].includes(item.state)).length)
 const publishedCount = computed(() => items.value.filter(item => item.state === 'published').length)
 const withdrawnCount = computed(() => items.value.filter(item => ['rejected', 'rolled_back'].includes(item.state)).length)
 const metricRows = computed(() => Object.entries(metrics.value?.by_status ?? {}))
 const maxMetric = computed(() => Math.max(1, ...metricRows.value.map(([, count]) => count)))
 function setTab(value: string) {
   tab.value = value
-  const query = value === 'metrics' ? { view: 'analytics' } : value === 'sops' ? { view: 'sops' } : {}
+  const query = value === 'metrics' ? { view: 'analytics' } : value === 'sops' ? { view: 'sops' } : value === 'products' ? { view: 'products' } : {}
   void router.replace({ path: '/operations', query })
 }
 watch(() => route.query.view, value => {
-  tab.value = value === 'analytics' ? 'metrics' : value === 'sops' ? 'sops' : 'knowledge'
+  tab.value = value === 'analytics' ? 'metrics' : value === 'sops' ? 'sops' : value === 'products' ? 'products' : 'knowledge'
 })
 async function load() {
   error.value = ''
@@ -144,8 +156,12 @@ async function action(action: string) {
   try {
     selected.value = await api<Knowledge>(`/staff/knowledge/${selected.value.id}`, 'POST', {
       action, expected_version: selected.value.version, reason: reason.value,
+      rights_confirmed: action === 'submit' && rightsConfirmed.value,
+      redaction_confirmed: action === 'submit' && redactionConfirmed.value,
     })
     reason.value = ''
+    rightsConfirmed.value = false
+    redactionConfirmed.value = false
     await load()
   } catch (e) {
     const text = (e as Error).message
@@ -246,7 +262,7 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
 <template>
   <div class="page operations-page" :class="`operations-${tab}`">
     <header class="operations-heading">
-      <div><h1>{{ tab === 'metrics' ? '服务分析' : tab === 'sops' ? '排障流程管理' : '知识管理与数据分析' }}</h1><p>{{ tab === 'metrics' && metrics ? `${metrics.scope} · 数据来自已登记服务，缺失数据不参与计算。` : tab === 'sops' ? '只有经过来源核验和人工审核的流程，才会发给买家执行。' : '知识候选流程：草稿 → 人工审核 → 来源与隐私检查 → 发布；未通过检查不会入库。' }}</p></div>
+      <div><h1>{{ tab === 'metrics' ? '服务分析' : tab === 'sops' ? '排障流程管理' : tab === 'products' ? '产品档案' : '知识管理与数据分析' }}</h1><p>{{ tab === 'metrics' && metrics ? `${metrics.scope} · 数据来自已登记服务，缺失数据不参与计算。` : tab === 'sops' ? '只有经过来源核验和人工审核的流程，才会发给买家执行。' : tab === 'products' ? '工作人员只读产品档案；不会跳转到买家支持页面。' : '知识候选流程：显式提交 → 独立审核 → 离线评测 → 独立发布；未发布候选与线上索引隔离。' }}</p></div>
       <div class="operations-actions">
         <button v-if="tab === 'metrics'" class="button small" @click="exportMetrics"><Download :size="14" /> 导出</button>
         <button v-else-if="tab === 'knowledge'" class="button primary small" aria-label="新建" @click="creating = true; selected = undefined"><Plus :size="15" /> 新建知识候选</button>
@@ -257,10 +273,24 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
       <button :class="{ active: tab === 'knowledge' }" @click="setTab('knowledge')">知识维护</button>
       <button :class="{ active: tab === 'sops' }" @click="setTab('sops')">排障流程</button>
       <button :class="{ active: tab === 'metrics' }" @click="setTab('metrics')">服务分析</button>
+      <button :class="{ active: tab === 'products' }" @click="setTab('products')">产品档案</button>
     </nav>
     <p v-if="error" class="error" role="alert">{{ error }}</p>
 
-    <template v-if="tab === 'metrics' && metrics">
+    <template v-if="tab === 'products'">
+      <section class="staff-product-archive">
+        <header><div><h2>产品目录</h2><p>共 {{ products.length }} 个产品，仅展示工作人员核对所需的目录元数据。</p></div><label class="knowledge-search"><Search :size="14" /><span class="sr-only">搜索产品档案</span><input v-model="productQuery" placeholder="搜索型号、名称或分类"></label></header>
+        <div class="staff-product-grid">
+          <article v-for="product in filteredProducts" :key="product.product_id" class="staff-product-card">
+            <div class="staff-product-image"><img v-if="product.image_url" :src="product.image_url" :alt="`${product.product_name} 产品图`" loading="lazy"><Package v-else :size="28" /></div>
+            <div><span>{{ product.model_number || '暂无型号' }}</span><h3>{{ product.product_name }}</h3><p>{{ product.category_path.join(' / ') || '未分类' }}</p><small>文档 {{ product.support_counts.downloads ?? 0 }} · 文章 {{ product.support_counts.articles ?? 0 }} · 视频 {{ product.support_counts.videos ?? 0 }}</small></div>
+          </article>
+        </div>
+        <div v-if="!filteredProducts.length" class="empty"><Package :size="28" /><p>没有匹配的产品档案。</p></div>
+      </section>
+    </template>
+
+    <template v-else-if="tab === 'metrics' && metrics">
       <div class="analytics-controls"><div class="analytics-range"><button :class="{ active: metricRange === 7 }" @click="setMetricRange(7)">近 7 天</button><button :class="{ active: metricRange === 30 }" @click="setMetricRange(30)">近 30 天</button></div><span>{{ date(metrics.measured_at) }} 更新</span></div>
       <div class="metric-grid">
         <article><span>累计服务</span><strong>{{ metrics.services }}</strong><small>当前统计范围内的真实服务记录</small></article>
@@ -373,15 +403,17 @@ async function reviewRulePackage(item: typeof rulePackages.value[number],
         <h2>{{ selected.title }}</h2><h3>适用条件</h3><p class="preserve">{{ selected.conditions }}</p><h3>解答</h3><p class="preserve">{{ selected.answer }}</p>
         <h3>引用来源</h3><template v-for="id in selected.source_ids" :key="id"><a v-if="sourceById(id)?.url" :href="sourceById(id)?.url || undefined" target="_blank" rel="noopener" class="source-link">{{ sourceById(id)?.title ?? id }}</a><span v-else class="source-link">{{ sourceById(id)?.title ?? id }} · 暂无外部链接</span></template>
         <div v-if="Object.keys(selected.checks).length" class="check-results"><h3>实际检查结果</h3><p>来源校验：{{ selected.checks.sources_verified ? '通过' : '未通过' }}</p><p>常见个人信息格式检查：{{ selected.checks.privacy_pattern_check ? '通过' : '未通过' }}</p><small>{{ selected.checks.method }}</small></div>
+        <div v-if="selected.state === 'draft'" class="check-results"><label><input v-model="rightsConfirmed" type="checkbox"> 已确认内容使用许可与来源权利</label><label><input v-model="redactionConfirmed" type="checkbox"> 已复核脱敏结果</label></div>
         <form @submit.prevent><label>处理依据<textarea v-model="reason" rows="2" placeholder="记录人工核验结论或撤回原因" /></label><div class="button-row">
-          <button v-if="selected.state === 'draft'" class="button primary small" :disabled="busy" @click="action('review')">确认人工审核</button>
-          <button v-if="selected.state === 'review'" class="button primary small" :disabled="busy" @click="action('check')">执行来源与隐私检查</button>
-          <button v-if="selected.state === 'checked'" class="button primary small" :disabled="busy" @click="action('publish')">发布到知识库</button>
+          <button v-if="selected.state === 'draft'" class="button primary small" :disabled="busy || !rightsConfirmed || !redactionConfirmed" @click="action('submit')">提交治理审核</button>
+          <button v-if="selected.state === 'submitted' && selected.submitted_by !== portal.identity?.user_id" class="button primary small" :disabled="busy" @click="action('review')">独立审核</button>
+          <button v-if="selected.state === 'review'" class="button primary small" :disabled="busy" @click="action('evaluate')">执行离线评测</button>
+          <button v-if="selected.state === 'checked' && ![selected.created_by, selected.submitted_by, selected.reviewed_by].includes(portal.identity?.user_id ?? null)" class="button primary small" :disabled="busy" @click="action('publish')">发布到知识库</button>
           <button v-if="selected.state === 'published'" class="button small" :disabled="busy" @click="action('rollback')">撤回发布</button>
-          <button v-if="['draft', 'review', 'checked'].includes(selected.state)" class="button small" :disabled="busy" @click="action('reject')">驳回</button>
+          <button v-if="['draft', 'submitted', 'review', 'checked'].includes(selected.state)" class="button small" :disabled="busy" @click="action('reject')">驳回</button>
         </div></form>
         <details><summary>变更记录</summary><ol class="timeline"><li v-for="(history, index) in selected.history" :key="index"><time>{{ date(history.at) }}</time><p>{{ history.action }} · {{ history.reason }}</p></li></ol></details>
-        <div class="knowledge-workflow"><div><i /><span>草稿 · {{ selected.state === 'draft' ? '当前' : '已完成' }}</span></div><div><i /><span>人工审核</span></div><div><i /><span>来源与隐私检查</span></div><div><i /><span>发布</span></div></div>
+        <div class="knowledge-workflow"><div><i /><span>草稿</span></div><div><i /><span>显式提交</span></div><div><i /><span>独立审核</span></div><div><i /><span>离线评测</span></div><div><i /><span>版本发布</span></div></div>
       </article>
     </template>
   </div>

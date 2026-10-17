@@ -114,6 +114,7 @@ def _to_metadata(document: Document, chunk: Chunk) -> dict:
         "url": document.url,
         "kind": document.kind,
         "source_layer": document.source_layer,
+        "source_record_id": document.source_record_id or "",
         "knowledge_type": document.knowledge_type or "",
         "dataset_sha256": document.dataset_sha256 or "",
         "language": document.language or "",
@@ -231,8 +232,7 @@ def sync_all() -> dict:
     return {
         "documents": len(document_ids),
         "chunks_indexed": len(rows),
-        "write_batches": (len(rows) + VECTOR_SYNC_WRITE_BATCH - 1)
-        // VECTOR_SYNC_WRITE_BATCH,
+        "write_batches": (len(rows) + VECTOR_SYNC_WRITE_BATCH - 1) // VECTOR_SYNC_WRITE_BATCH,
         "stale_removed": stale_removed,
     }
 
@@ -298,6 +298,7 @@ def query(text: str, limit: int = 5, product: str = "", category: str = "") -> l
                 "title": metadata.get("title", ""),
                 "kind": metadata.get("kind", ""),
                 "source_layer": metadata.get("source_layer", ""),
+                "source_record_id": metadata.get("source_record_id", ""),
                 "knowledge_type": metadata.get("knowledge_type", ""),
                 "dataset_sha256": metadata.get("dataset_sha256", ""),
                 "url": _row_url(metadata),
@@ -307,9 +308,7 @@ def query(text: str, limit: int = 5, product: str = "", category: str = "") -> l
                 "content_sha256": metadata.get("content_sha256", ""),
                 "product_category": metadata.get("product_category", ""),
                 "product_ids": [
-                    value
-                    for value in metadata.get("product_ids", "").split(",")
-                    if value
+                    value for value in metadata.get("product_ids", "").split(",") if value
                 ],
                 "product_numbers": sorted(stored_products),
                 "score": round(1.0 - distance, 4),
@@ -323,9 +322,7 @@ def query(text: str, limit: int = 5, product: str = "", category: str = "") -> l
 # ---------------- 集合间流转（治理操作） ----------------
 
 
-def move_document(
-    document_id: str, from_role: CollectionRole, to_role: CollectionRole
-) -> int:
+def move_document(document_id: str, from_role: CollectionRole, to_role: CollectionRole) -> int:
     """把文档向量从一个集合移动到另一个（候选发布、失效入档），不重新编码。"""
     source = get_collection(from_role)
     stored = source.get(
@@ -364,9 +361,7 @@ def stats() -> dict:
 
     settings = get_settings()
     return {
-        "collections": {
-            role: get_collection(role).count() for role in COLLECTION_NAMES
-        },
+        "collections": {role: get_collection(role).count() for role in COLLECTION_NAMES},
         "embedding_model": str(_resolve(settings.embedding_model_path)),
         "embedding_dim": EMBEDDING_DIM,
         "embedding_device": _get_embedder_device(),

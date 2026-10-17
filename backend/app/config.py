@@ -65,6 +65,13 @@ class Settings(BaseSettings):
     llm_understand_timeout: float = Field(default=12, gt=0, le=120)
     llm_understand_max_attempts: int = Field(default=1, ge=1, le=2)
     llm_understand_max_tokens: int = Field(default=1800, ge=256, le=4096)
+    # Material/OCR intake (invoice, receipt, order documents) is a document-heavy
+    # vision task. nova-pro intermittently truncates tabular invoice transcripts
+    # mid-JSON on this router; kimi-k3 stays schema-valid at similar or better
+    # latency, so the material profile gets its own model and timeout budget.
+    llm_material_model: str = "hackathon/v_model/kimi-k3"
+    llm_material_timeout: float = Field(default=45, gt=0, le=120)
+    llm_material_max_attempts: int = Field(default=2, ge=1, le=3)
     # Product identification uses a separate non-thinking vision model so the
     # interactive picker stays fast (qwen-max on this router always reasons and
     # burns the whole completion budget before emitting any content).
@@ -123,6 +130,9 @@ class Settings(BaseSettings):
     order_api_token: str = ""
     case_api_base_url: str = ""
     case_api_token: str = ""
+    case_webhook_secret: str = ""
+    case_webhook_tolerance_seconds: int = Field(default=300, ge=30, le=3600)
+    case_reconcile_max_attempts: int = Field(default=5, ge=1, le=20)
     case_integration_mode: Literal["assisted", "sandbox"] = "sandbox"
     case_sandbox_manifest_version: str = "competition-case-sandbox.v1"
     tool_timeout: float = Field(default=10, gt=0, le=300)

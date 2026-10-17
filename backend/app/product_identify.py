@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import base64
 import json
+import logging
 import re
 from pathlib import Path
 from typing import Any
@@ -31,6 +32,8 @@ from app.product_scope import (
     scope_from_visual_categories,
 )
 from app.visual_catalog import retrieve_visual_product_candidates
+
+log = logging.getLogger(__name__)
 
 AUTO_CONFIRM_BPS = 8500
 # Auto-confirm additionally requires a clear lead over the runner-up: without
@@ -67,12 +70,15 @@ _CATEGORY_PROMPT = (
     "and other detachable parts as clues to the host device, not as Accessories, whenever a "
     "host device or its base is visible anywhere in the image. Choose Accessories only when "
     "no host device is visible and the accessory itself is clearly the support target. "
+    "If the image is an invoice, receipt, or order document, classify the category of the "
+    "eufy product named on it (document text is valid evidence) instead of returning empty. "
     "Return ONLY compact JSON: "
     '{"ranking": [{"category": string, "confidence_bps": 0-10000, '
     '"visual_cues": [string]}]}. '
     "Return at most three ranked entries and use category values ONLY from the allowed "
     "category list. Do not identify a concrete model. visual_cues must be directly visible "
-    "shape or component evidence. Return an empty ranking when no supported product is visible."
+    "shape or component evidence. Return an empty ranking only when the image contains no "
+    "eufy product and no eufy product name either."
 )
 
 
@@ -403,6 +409,10 @@ async def identify_products(
         try:
             category_result = await _vlm_category(inputs)
             allowed = set(catalog_categories())
+            if not category_result.ranking:
+                log.info(
+                    "vlm_category returned empty ranking; falling back to category card"
+                )
             scope = scope_from_visual_categories(
                 (
                     str(item.get("category") or ""),
@@ -411,8 +421,8 @@ async def identify_products(
                 for item in category_result.ranking
                 if str(item.get("category") or "") in allowed
             )
-        except (httpx.HTTPError, ValueError, KeyError, TypeError):
-            pass
+        except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+            log.info("vlm_category failed (%s); falling back to category card", exc)
     if scope.status == "needs_category":
         for item in inputs:
             if item.path.name.endswith("-small.jpg"):

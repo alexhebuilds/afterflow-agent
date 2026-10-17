@@ -16,10 +16,13 @@ from app.agent.domain import (
 from app.agent.graph import execute_graph
 from app.agent.provider import ProviderError
 from app.agent.runtime import BudgetExceeded, Runtime, StaleRun, hydrate_graph_state
+from app.agent.task_graph import refresh_task_schedule
 from app.catalog import CatalogUnavailable
 from app.config import get_settings
 from app.db import Job, Message, RunAttempt, Service, SessionLocal, now, uid
+from app.human_work import current_work_item, scan_human_work_sla
 from app.knowledge import retrieve
+from app.reliable_delivery import process_delivery_once
 from app.response_language import localize_response
 from app.service import active_lease, event, message
 from app.video_recommendation import (
@@ -78,11 +81,7 @@ def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> Non
             and product_context.get("product_id")
             and not installation_preference_unclear(msg.content)
         ):
-            locale = (
-                "zh-CN"
-                if any("\u4e00" <= char <= "\u9fff" for char in msg.content)
-                else "en"
-            )
+            locale = "zh-CN" if any("\u4e00" <= char <= "\u9fff" for char in msg.content) else "en"
             try:
                 resources = [
                     *recommend_official_documents(
@@ -103,9 +102,7 @@ def enqueue(db, service: Service, msg: Message, use_images: bool = False) -> Non
                 for source in sources
             }
             sources.extend(
-                resource
-                for resource in resources
-                if str(resource.get("id") or "") not in known_ids
+                resource for resource in resources if str(resource.get("id") or "") not in known_ids
             )
         message(
             db,
@@ -293,6 +290,7 @@ async def run_one() -> bool:
             service.status = "waiting_user"
             service.conversation_status = "waiting_user"
             job.public_stage = "finished" if failed else "waiting_user"
+        refresh_task_schedule(db, service.id)
         attempt.manifest = runtime.manifest(db, job.state)
         event(
             db,
@@ -323,7 +321,9 @@ async def worker() -> None:
     while True:
         try:
             expire_human_leases()
-            worked = await run_one()
+            worked = await process_delivery_once()
+            if not worked:
+                worked = await run_one()
         except asyncio.CancelledError:
             raise
         except Exception:
@@ -335,6 +335,7 @@ async def worker() -> None:
 
 def expire_human_leases():
     with SessionLocal.begin() as db:
+        scan_human_work_sla(db)
         rows = db.scalars(
             select(Service)
             .where(
@@ -345,6 +346,13 @@ def expire_human_leases():
             .with_for_update(skip_locked=True)
         )
         for service in rows:
+            item = current_work_item(db, service, lock=True)
+            if item and item.status == "active":
+                item.owner_id = None
+                item.lease_until = None
+                item.status = "queued"
+                item.version += 1
+                item.updated_at = now()
             service.assignee = None
             service.lease_until = None
             service.handoff = True

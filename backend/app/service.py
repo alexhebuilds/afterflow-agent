@@ -6,6 +6,7 @@ from fastapi import HTTPException, Request
 from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
+from app.agent.statuses import TASK_TERMINAL
 from app.auth import is_seller
 from app.db import (
     Attachment,
@@ -13,6 +14,8 @@ from app.db import (
     DecisionEvent,
     Event,
     GateDecision,
+    HandoffPackage,
+    InternalDraft,
     Job,
     Login,
     Message,
@@ -25,6 +28,7 @@ from app.db import (
     User,
     now,
 )
+from app.human_work import current_work_item, draft_dto, package_dto, work_item_dto
 
 
 def get_service(db: Session, ref: str, auth: Login, lock: bool = False) -> Service:
@@ -80,16 +84,17 @@ def event(
                 Task.origin == "staff",
             )
         ).all()
-        pending = [t for t in tasks if t.status not in {"completed", "rejected", "cancelled"}]
-        if any(t.status == "awaiting_confirmation" for t in pending):
+        pending = [task for task in tasks if task.status not in TASK_TERMINAL]
+        if any(task.state.get("phase") == "awaiting_confirmation" for task in pending):
             service.status = "waiting_user"
             service.next_action = "查看并确认工作人员提出的处理方案"
         elif any(t.status == "in_progress" for t in pending):
-            service.status = "in_progress"
-            service.next_action = "按方案操作，并在沟通记录中反馈结果"
-        elif any(t.status == "waiting_external" for t in pending):
-            service.status = "waiting_external"
-            service.next_action = "本站申请已保存；外部尚未受理，等待工作人员办理"
+            if any(t.state.get("phase") == "waiting_external" for t in pending):
+                service.status = "waiting_external"
+                service.next_action = "本站申请已保存；外部尚未受理，等待工作人员办理"
+            else:
+                service.status = "in_progress"
+                service.next_action = "按方案操作，并在沟通记录中反馈结果"
         elif kind in {"cancel_task", "resolve_task"}:
             service.status = "waiting_user"
             service.next_action = "确认问题是否解决，或继续补充情况"
@@ -230,12 +235,69 @@ def emotion_dto(service: Service) -> dict:
 def staff_summary_dto(
     db: Session,
     service: Service,
+    auth: Login,
     latest_reply: str | None = None,
 ) -> dict:
+    item = current_work_item(db, service)
+    lease_active = (
+        bool(item.lease_until and item.lease_until > now())
+        if item
+        else active_lease(service)
+    )
+    owned_by_me = (
+        bool(
+            lease_active
+            and item.owner_id == auth.user_id
+            and item.status == "active"
+        )
+        if item
+        else bool(lease_active and service.assignee == auth.user_id)
+    )
+    if item and item.status == "active":
+        if owned_by_me:
+            queue_status = "owned_by_me"
+        elif lease_active:
+            queue_status = "owned_by_other"
+        else:
+            queue_status = "waiting"
+    elif item:
+        queue_status = item.status
+    elif owned_by_me:
+        queue_status = "owned_by_me"
+    elif lease_active:
+        queue_status = "owned_by_other"
+    elif service.status != "closed" and service.handoff_status in {
+        "requested",
+        "queued",
+        "accepted",
+    }:
+        queue_status = "waiting"
+    else:
+        queue_status = "inactive"
+    legacy_sla = service.agent_state.get("handoff_sla") or {}
     return {
         **summary_dto(db, service, latest_reply=latest_reply),
         "emotion": emotion_dto(service),
         "purchase_review": service.agent_state.get("purchase_review"),
+        "queue_status": queue_status,
+        "owned_by_me": owned_by_me,
+        "lease_active": lease_active,
+        "queue_priority": (
+            item.priority if item else emotion_dto(service)["queue_priority"]
+        ),
+        "escalation_level": (
+            item.escalation_level if item else legacy_sla.get("escalation_level", 0)
+        ),
+        "first_response_due_at": (
+            item.first_response_due_at
+            if item
+            else legacy_sla.get("first_response_due_at")
+        ),
+        "resolution_due_at": (
+            item.resolution_due_at
+            if item
+            else legacy_sla.get("resolution_due_at")
+        ),
     }
 
 
@@ -279,6 +341,7 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
                 "title": t.title,
                 "detail": t.detail,
                 "status": t.status,
+                "phase": t.state.get("phase"),
                 "resolution": (
                     t.resolution
                     if staff or not t.resolution.isupper()
@@ -372,18 +435,57 @@ def detail_dto(db: Session, service: Service, auth: Login) -> dict:
     if staff:
         from app.agent.domain import facts
 
-        assignee = db.get(User, service.assignee) if service.assignee else None
+        work_item = current_work_item(db, service)
+        package = (
+            db.get(HandoffPackage, work_item.handoff_package_id)
+            if work_item
+            else None
+        )
+        assignee = db.get(User, work_item.owner_id) if work_item and work_item.owner_id else None
+        drafts = (
+            list(
+                db.scalars(
+                    select(InternalDraft)
+                    .where(
+                        InternalDraft.session_id == service.id,
+                        InternalDraft.status == "draft",
+                    )
+                    .order_by(InternalDraft.updated_at.desc())
+                )
+            )
+            if work_item
+            else []
+        )
         result["staff"] = {
             "summary": {k: v for k, v in service.summary.items() if k != "rating"},
             "emotion": emotion_dto(service),
             "purchase_review": service.agent_state.get("purchase_review"),
             "service_context": service.agent_state.get("service_context", {}),
-            "handoff_package": service.agent_state.get("active_handoff_package"),
-            "handoff_sla": service.agent_state.get("handoff_sla"),
+            "handoff_package": package_dto(package)
+            or service.agent_state.get("active_handoff_package"),
+            "handoff_sla": (
+                {
+                    "first_response_due_at": work_item.first_response_due_at,
+                    "resolution_due_at": work_item.resolution_due_at,
+                    "first_responded_at": work_item.first_responded_at,
+                    "escalation_level": work_item.escalation_level,
+                }
+                if work_item
+                else service.agent_state.get("handoff_sla")
+            ),
+            "work_item": work_item_dto(work_item),
+            "internal_drafts": [draft_dto(item) for item in drafts],
             "assignee": assignee.name if assignee else None,
-            "assignee_id": service.assignee,
-            "lease_until": service.lease_until,
-            "lease_active": active_lease(service),
+            "assignee_id": work_item.owner_id if work_item else service.assignee,
+            "lease_until": work_item.lease_until if work_item else service.lease_until,
+            "lease_active": bool(
+                work_item
+                and work_item.owner_id
+                and work_item.lease_until
+                and work_item.lease_until > now()
+            )
+            if work_item
+            else active_lease(service),
             "evidence": [
                 {
                     "field": e.field,
@@ -487,17 +589,33 @@ PUBLIC_STAGE_LABELS = {
 }
 
 
-def takeover(service: Service, auth: Login) -> None:
-    if active_lease(service) and service.assignee != auth.user_id:
+def takeover(db: Session, service: Service, auth: Login) -> None:
+    item = current_work_item(db, service, lock=True)
+    if not item or item.status not in {"queued", "active"}:
+        raise HTTPException(409, "当前没有可领取的人工工作项")
+    if item.lease_until and item.lease_until > now() and item.owner_id != auth.user_id:
         raise HTTPException(409, "另一位工作人员正在处理此服务")
+    timestamp = now()
+    item.owner_id = auth.user_id
+    item.lease_until = timestamp + timedelta(minutes=10)
+    item.status = "active"
+    item.version += 1
+    item.updated_at = timestamp
+    if not item.first_responded_at:
+        item.first_responded_at = timestamp
     service.assignee = auth.user_id
-    service.lease_until = now() + timedelta(minutes=10)
+    service.lease_until = item.lease_until
     service.handoff = True
     service.handoff_status = "accepted"
     service.controller_epoch += 1
     service.status = "in_progress"
     service.next_action = "工作人员正在处理，可以继续补充信息"
-    sla = dict(service.agent_state.get("handoff_sla") or {})
-    if sla and not sla.get("first_responded_at"):
-        sla["first_responded_at"] = now().isoformat()
-        service.agent_state = {**service.agent_state, "handoff_sla": sla}
+    service.agent_state = {
+        **service.agent_state,
+        "handoff_sla": {
+            "first_response_due_at": item.first_response_due_at.isoformat(),
+            "resolution_due_at": item.resolution_due_at.isoformat(),
+            "first_responded_at": item.first_responded_at.isoformat(),
+            "escalation_level": item.escalation_level,
+        },
+    }

@@ -1,6 +1,6 @@
 # RAG 检索模块接口文档
 
-> 版本：v1.0
+> 版本：v1.1
 > 状态：Active
 > 文档层级：模块接口契约（给上游意图/编排节点与下游决策节点）
 > 上游：理解层（产品实体产出）→ Agent 编排层（`retrieve_knowledge` 工具委派）
@@ -69,7 +69,9 @@ vector_store.query(text, limit=5, product="", category="")  # -> list[dict]
 
 | 字段 | 类型 | 意义 |
 |---|---|---|
-| `status` | `supported` / `no_answer` / `error` | 检索是否有有效结果 |
+| `status` | `supported` / `no_answer` / `conflict` / `error` | 知识领域结果 |
+| `retrieval_status` | `answerable` / `no_answer` / `conflict` | 与工具调用错误分离的检索三态 |
+| `found` | bool | 是否有可作为回答证据的来源或 SOP；推荐资源不参与该判定 |
 | `product` | str | 本次检索的产品 PN |
 | `sources` | `list[dict]` | 检索到的内容（字段见 3.3） |
 | `sop_id` | str \| null | 命中的已发布 SOP id |
@@ -78,27 +80,33 @@ vector_store.query(text, limit=5, product="", category="")  # -> list[dict]
 | `retrieval_mode` | str | 检索模式标识 |
 | `vector_kind` | str | 向量类型标识 |
 | `index_version` | str | 索引版本 |
+| `manifest_sha256` | str | 当前不可变发布清单摘要 |
+| `index_released` | bool | 是否来自已激活发布指针 |
 | `support_threshold_bps` | int | 支撑分阈值（1200） |
 | `candidate_count` | int | 融合后候选总数 |
 | `rejected_unsupported` | int | 低于阈值被拒的候选数 |
+| `conflict_groups` | list[dict] | 同权威、同来源标识但内容不同的冲突组 |
 
-> `status` 由 `sources` 或 `sops` 是否非空决定：有则 `supported`，无则 `no_answer`。
+> `status/retrieval_status` 只由当前发布清单内且 SHA 一致的 `sources` 或 SOP 决定。官方文档/视频推荐保留为非证据 `resources`，不得单独把结果提升为 `answerable`。
 
 ### 3.2 检索模块顶层（`_hybrid_retrieve` / `retrieve_with_diagnostics` 的 dict）
 
 | 字段 | 类型 | 意义 |
 |---|---|---|
 | `found` | bool | **是否检索到内容**（`sources` 非空）。检索不到时置 False（**本次新增**） |
+| `retrieval_status` | str | `answerable` / `no_answer` / `conflict` |
 | `sources` | list[dict] | 检索结果（见 3.3） |
 | `retrieval_mode` | str | `bm25+bge-m3+rrf`（混合）/ `bm25+local_feature_hashing+...`（词汇路） |
 | `vector_kind` | str | `bge-m3-chroma` / `local_feature_hashing_not_learned_embedding` |
 | `index_version` | str | `published-content.bm25.bge-m3.hybrid.v1` 等 |
+| `manifest_sha256` | str | 当前发布清单摘要 |
+| `index_released` | bool | 当前投影是否由发布指针激活 |
 | `support_threshold_bps` | int | 支撑分阈值，固定 1200 |
 | `candidate_count` | int | 融合后候选总数（未裁剪） |
 | `rejected_unsupported` | int | 低于阈值被拒的候选数 |
+| `conflict_groups` | list[dict] | 未被权威层优先级消解的冲突来源 |
 
-> `found` 严格发生在「知识库无该产品 / 被 `product` 过滤后为空」时置 False；
-> 「产品存在但问题无关」时向量路仍会返回最近邻，`found` 为 True（见 §5 口径说明）。
+线上词汇路和向量路都先按激活清单的对象 ID 与内容 SHA 过滤。低于支持阈值的最近邻不进入 `sources`；同一 `source_record_id` 的同权威不同内容返回 `conflict` 并保留冲突来源，不由模型自行挑选。
 
 ### 3.3 每条 `sources[i]` 的字段
 

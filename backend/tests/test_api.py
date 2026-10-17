@@ -10,10 +10,20 @@ from fastapi.testclient import TestClient
 from PIL import Image
 from sqlalchemy import select
 
-from app.agent.domain import facts
+from app.agent.domain import ensure_satisfaction_invitation, facts
 from app.auth import hash_password
 from app.config import get_settings
-from app.db import Chunk, Document, Job, Service, SessionLocal, User, now
+from app.db import (
+    Chunk,
+    Document,
+    Job,
+    Service,
+    SessionLocal,
+    StaffWorkItem,
+    Task,
+    User,
+    now,
+)
 from app.knowledge import tokens
 from app.main import app
 from app.media import ffmpeg_executable
@@ -208,6 +218,52 @@ def test_takeover_versions_private_notes_and_lease_expiry(client):
     )
 
 
+def test_staff_queue_projects_current_user_ownership_and_expired_lease(client):
+    identify(client)
+    service = create(client)
+    ref = service["service_ref"]
+    with SessionLocal.begin() as db:
+        row = db.scalar(select(Service).where(Service.service_ref == ref))
+        row.handoff = True
+        row.handoff_status = "queued"
+        row.status = "waiting_human"
+        row.assignee = None
+        row.lease_until = None
+
+    staff_a = TestClient(app)
+    identify(staff_a, "seller", "staff-a@example.test")
+    staff_b = TestClient(app)
+    identify(staff_b, "seller", "staff-b@example.test")
+
+    waiting = staff_a.get("/api/staff/services").json()[0]
+    assert waiting["queue_status"] == "waiting"
+    assert waiting["owned_by_me"] is False
+    assert waiting["lease_active"] is False
+
+    response = act(staff_a, service, "takeover")
+    assert response.status_code == 200
+    owned_by_a = staff_a.get("/api/staff/services").json()[0]
+    seen_by_b = staff_b.get("/api/staff/services").json()[0]
+    assert owned_by_a["queue_status"] == "owned_by_me"
+    assert owned_by_a["owned_by_me"] is True
+    assert owned_by_a["lease_active"] is True
+    assert seen_by_b["queue_status"] == "owned_by_other"
+    assert seen_by_b["owned_by_me"] is False
+    assert seen_by_b["lease_active"] is True
+
+    with SessionLocal.begin() as db:
+        row = db.scalar(select(Service).where(Service.service_ref == ref))
+        row.lease_until = now() - timedelta(seconds=1)
+        work_item = db.scalar(
+            select(StaffWorkItem).where(StaffWorkItem.session_id == row.id)
+        )
+        work_item.lease_until = row.lease_until
+    expired = staff_a.get("/api/staff/services").json()[0]
+    assert expired["queue_status"] == "waiting"
+    assert expired["owned_by_me"] is False
+    assert expired["lease_active"] is False
+
+
 def test_proposal_confirmation_cannot_fabricate_external_completion(client):
     identify(client)
     service = create(client)
@@ -228,7 +284,8 @@ def test_proposal_confirmation_cannot_fabricate_external_completion(client):
     assert act(client, service, "close").status_code == 409
     task = service["tasks"][0]
     service = act(client, service, "confirm", task_id=task["id"]).json()
-    assert service["tasks"][0]["status"] == "waiting_external"
+    assert service["tasks"][0]["status"] == "in_progress"
+    assert service["tasks"][0]["phase"] == "waiting_external"
     assert "TKT-" not in str(service)
     assert (
         act(staff, service, "resolve_task", task_id=task["id"], text="随便填个回执").status_code
@@ -251,6 +308,85 @@ def test_proposal_confirmation_cannot_fabricate_external_completion(client):
         == 409
     )
     assert act(client, service, "rate", rating=5).json()["rating"] == 5
+
+
+def test_satisfaction_invitation_cannot_bypass_pending_task(client):
+    identify(client)
+    service = create(client)
+    with SessionLocal.begin() as db:
+        stored = db.scalar(
+            select(Service).where(Service.service_ref == service["service_ref"])
+        )
+        job = db.scalar(select(Job).where(Job.session_id == stored.id))
+        job.state = "completed"
+        stored.automation_outcome = "resolved"
+        invitation = ensure_satisfaction_invitation(stored)
+        db.add(
+            Task(
+                session_id=stored.id,
+                kind="after_sales",
+                title="等待外部办理",
+                detail="已登记，尚未履约",
+                status="in_progress",
+                state={"phase": "waiting_external"},
+            )
+        )
+
+    body = {
+        "expected_version": service["version"],
+        "invitation_id": invitation["id"],
+        "score": 5,
+        "nps_score": "promoter",
+    }
+    assert act(client, service, "close").status_code == 409
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        body,
+    )
+    assert response.status_code == 409
+    current = client.get(f"/api/services/{service['service_ref']}").json()
+    assert current["status"] != "closed"
+    assert current["rating"] is None
+
+    with SessionLocal.begin() as db:
+        task = db.scalar(select(Task))
+        task.status = "completed"
+        task.state = {**task.state, "phase": "completed"}
+        task.resolution = "外部完成结果已核验"
+    completed = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        body,
+    ).json()
+    assert completed["status"] == "closed"
+    assert completed["conversation_status"] == "closed"
+    assert completed["rating"] == 5
+    assert (
+        post(
+            client,
+            f"/api/services/{service['service_ref']}/satisfaction",
+            {**body, "expected_version": completed["version"]},
+        ).status_code
+        == 409
+    )
+
+
+def test_satisfaction_requires_issued_invitation(client):
+    identify(client)
+    service = create(client)
+    response = post(
+        client,
+        f"/api/services/{service['service_ref']}/satisfaction",
+        {
+            "expected_version": service["version"],
+            "invitation_id": "not-issued",
+            "score": 4,
+            "nps_score": "promoter",
+        },
+    )
+    assert response.status_code == 409
+    assert client.get(f"/api/services/{service['service_ref']}").json()["status"] != "closed"
 
 
 def test_real_upload_content_validation_and_download_authorization(client):
@@ -660,7 +796,11 @@ def test_real_s1_pro_detail_exposes_competition_product_resources(client):
 
 def test_knowledge_gates_real_metrics_and_rollback(client):
     source()
-    identify(client, "seller")
+    identify(client, "seller", email="knowledge-creator@example.test")
+    reviewer = TestClient(app)
+    identify(reviewer, "seller", email="knowledge-reviewer@example.test")
+    publisher = TestClient(app)
+    identify(publisher, "seller", email="knowledge-publisher@example.test")
     body = {
         "title": "滤网清洁",
         "answer": "清洁滤网之后，请等待完全干燥再重新安装。",
@@ -681,9 +821,22 @@ def test_knowledge_gates_real_metrics_and_rollback(client):
         ).status_code
         == 409
     )
-    for action in ["review", "check", "publish"]:
+    response = post(
+        client,
+        path,
+        {
+            "action": "submit",
+            "expected_version": item["version"],
+            "reason": "确认许可与脱敏结果",
+            "rights_confirmed": True,
+            "redaction_confirmed": True,
+        },
+    )
+    assert response.status_code == 200, response.text
+    item = response.json()
+    for actor, action in [(reviewer, "review"), (reviewer, "check"), (publisher, "publish")]:
         response = post(
-            client,
+            actor,
             path,
             {
                 "action": action,
@@ -693,12 +846,13 @@ def test_knowledge_gates_real_metrics_and_rollback(client):
         )
         assert response.status_code == 200, response.text
         item = response.json()
-    assert client.get("/api/staff/metrics").json()["knowledge_published"] == 1
+    assert publisher.get("/api/staff/metrics").json()["knowledge_published"] == 1
     assert any(
-        p["id"] == item["id"] for p in client.get("/api/resources?q=滤网").json()["passages"]
+        p["id"] == item["id"]
+        for p in publisher.get("/api/resources?q=滤网").json()["passages"]
     )
     post(
-        client,
+        publisher,
         path,
         {
             "action": "rollback",
@@ -706,15 +860,18 @@ def test_knowledge_gates_real_metrics_and_rollback(client):
             "reason": "修订适用条件",
         },
     )
-    assert client.get("/api/staff/metrics").json()["knowledge_published"] == 0
+    assert publisher.get("/api/staff/metrics").json()["knowledge_published"] == 0
     assert all(
-        p["id"] != item["id"] for p in client.get("/api/resources?q=滤网").json()["passages"]
+        p["id"] != item["id"]
+        for p in publisher.get("/api/resources?q=滤网").json()["passages"]
     )
 
 
 def test_knowledge_privacy_pattern_blocks_publication(client):
     source()
-    identify(client, "seller")
+    identify(client, "seller", email="privacy-creator@example.test")
+    reviewer = TestClient(app)
+    identify(reviewer, "seller", email="privacy-reviewer@example.test")
     item = post(
         client,
         "/api/staff/knowledge",
@@ -730,6 +887,17 @@ def test_knowledge_privacy_pattern_blocks_publication(client):
         client,
         path,
         {
+            "action": "submit",
+            "expected_version": item["version"],
+            "reason": "确认使用许可与脱敏结果",
+            "rights_confirmed": True,
+            "redaction_confirmed": True,
+        },
+    ).json()
+    item = post(
+        reviewer,
+        path,
+        {
             "action": "review",
             "expected_version": item["version"],
             "reason": "检查隐私门禁",
@@ -737,7 +905,7 @@ def test_knowledge_privacy_pattern_blocks_publication(client):
     ).json()
     assert (
         post(
-            client,
+            reviewer,
             path,
             {
                 "action": "check",
@@ -747,7 +915,7 @@ def test_knowledge_privacy_pattern_blocks_publication(client):
         ).status_code
         == 409
     )
-    item = client.get("/api/staff/knowledge").json()[0]
+    item = reviewer.get("/api/staff/knowledge").json()[0]
     assert item["checks"]["privacy_pattern_check"] is False
     assert item["state"] == "review"
 

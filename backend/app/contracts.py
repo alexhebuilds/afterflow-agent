@@ -135,6 +135,39 @@ class Action(Input):
     summary: dict[Literal["facts", "tried", "promises"], str] | None = None
 
 
+class InternalDraftInput(Input):
+    expected_version: int = Field(ge=1)
+    expected_work_item_version: int = Field(ge=1)
+    content: str = Field(min_length=2, max_length=8000)
+
+
+class InternalDraftSend(Input):
+    expected_version: int = Field(ge=1)
+    expected_work_item_version: int = Field(ge=1)
+    expected_draft_version: int = Field(ge=1)
+
+
+class WorkItemAction(Input):
+    expected_version: int = Field(ge=1)
+    expected_work_item_version: int = Field(ge=1)
+    action_id: str = Field(min_length=3, max_length=120)
+
+
+class WorkItemResolution(Input):
+    expected_version: int = Field(ge=1)
+    expected_work_item_version: int = Field(ge=1)
+    resolution_code: Literal[
+        "resolved_guidance",
+        "resolved_business",
+        "referred_external",
+        "unable_to_resolve",
+        "duplicate_request",
+    ]
+    resolution_summary: str = Field(min_length=5, max_length=4000)
+    evidence_refs: list[str] = Field(min_length=1, max_length=40)
+    resolved_task_ids: list[str] = Field(default_factory=list, max_length=50)
+
+
 class Proposal(Input):
     expected_version: int = Field(ge=1)
     kind: Literal["troubleshoot", "repair", "exchange", "return", "warranty", "dealer"]
@@ -150,9 +183,11 @@ class KnowledgeInput(Input):
 
 
 class KnowledgeAction(Input):
-    action: Literal["review", "check", "publish", "reject", "rollback"]
+    action: Literal["submit", "review", "evaluate", "check", "publish", "reject", "rollback"]
     expected_version: int
     reason: str = Field(min_length=2, max_length=2000)
+    rights_confirmed: bool = False
+    redaction_confirmed: bool = False
 
 
 class PreferenceInput(Input):

@@ -88,11 +88,21 @@ def build_fake(missing_fields, *, clarify=True, clarify_field="error_code"):
         if name == "ClarificationRequest":
             if not fake.clarify:
                 return ClarificationRequest(needs_clarification=False)
+            field = fake.clarify_field
             return ClarificationRequest(
                 needs_clarification=True,
-                field=clarify_field,
-                question="请提供设备上显示的故障代码。",
-                options=[ClarificationOption(value="E23", label="E23")],
+                field=field,
+                question={
+                    "error_code": "请提供设备上显示的故障代码。",
+                    "part": "请说明这次问题涉及哪个部件或配件。",
+                    "symptom": "请补充描述设备出现的问题现象。",
+                    "other": "请补充说明所需的信息。",
+                }[field],
+                options=(
+                    [ClarificationOption(value="E23", label="E23")]
+                    if field == "error_code"
+                    else []
+                ),
             )
         if name == "ExpertPlan":
             return ExpertPlan(tool_id="retrieve_knowledge")
@@ -103,6 +113,7 @@ def build_fake(missing_fields, *, clarify=True, clarify_field="error_code"):
         raise AssertionError(f"unexpected model schema {name}")
 
     fake.clarify = clarify
+    fake.clarify_field = clarify_field
     fake.calls = calls
     return fake
 
@@ -182,7 +193,8 @@ def test_free_text_material_submission_resumes_into_dispatch(client, monkeypatch
     with SessionLocal() as db:
         stored = db.scalar(select(Service).where(Service.service_ref == service["service_ref"]))
         assert facts(db, stored)["error_code"].value == {"value": "E23"}
-        assert "error_code" not in stored.agent_state.get("question_counts", {})
+        assert stored.agent_state["question_counts"]["error_code"] == 1
+        assert stored.agent_state["clarification_budget"]["used"] == 1
     assert delegation_count() >= 1  # entered dispatch after the gap was filled
     assert not service["action_card"] or service["action_card"].get("field") != "error_code"
 
@@ -204,6 +216,61 @@ def test_clarification_rounds_limit_prevents_repeated_asking(client, monkeypatch
     assert "ClarificationRequest" not in fake.calls
     assert service["handoff"] is True
     assert service["action_card"] is None
+
+
+def test_same_gap_shares_budget_across_turns_and_unrelated_answers_do_not_refund(
+    client,
+    monkeypatch,
+):
+    configured_model(monkeypatch)
+    fake = build_fake(["error_code"])
+    monkeypatch.setattr("app.agent.graph.structured", fake)
+    identify(client)
+
+    service = process(client, create_service(client))
+    assert service["action_card"]["field"] == "error_code"
+
+    service = process(client, material(client, service, "part", "滚刷"))
+    assert service["action_card"]["field"] == "error_code"
+
+    clarification_calls = fake.calls.count("ClarificationRequest")
+    service = process(client, material(client, service, "symptom", "仍然闪烁"))
+    assert fake.calls.count("ClarificationRequest") == clarification_calls
+    assert service["handoff"] is True
+    assert service["action_card"] is None
+
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service))
+        budget = stored.agent_state["clarification_budget"]
+        assert budget["used"] == budget["limit"] == 2
+        assert budget["by_field"] == {"error_code": 2}
+        assert [item["source"] for item in budget["attempts"]] == [
+            "understanding",
+            "understanding",
+        ]
+
+
+def test_product_card_obeys_legacy_budget_for_the_same_gap(client, monkeypatch):
+    configured_model(monkeypatch)
+    fake = build_fake([], clarify=False)
+    monkeypatch.setattr("app.agent.graph.structured", fake)
+    identify(client)
+    response = post(client, "/api/services", {"content": "设备有问题，但我不知道型号"})
+    assert response.status_code == 201
+    service = response.json()
+    with SessionLocal.begin() as db:
+        stored = db.scalar(select(Service))
+        stored.agent_state = {
+            **stored.agent_state,
+            "question_counts": {"product": 2},
+        }
+
+    service = process(client, service)
+    assert service["handoff"] is True
+    assert service["action_card"] is None
+    with SessionLocal() as db:
+        stored = db.scalar(select(Service))
+        assert stored.agent_state["question_counts"] == {"product": 2}
 
 
 def test_greeting_never_triggers_model_clarification(client, monkeypatch):

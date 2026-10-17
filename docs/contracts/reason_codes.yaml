@@ -43,6 +43,9 @@ codes:
 - code: CASE_HTTP_
   audience: staff
   deprecated: false
+- code: CASE_HTTP_5
+  audience: staff
+  deprecated: false
 - code: CASE_INTEGRATION_NOT_CONFIGURED
   audience: staff
   deprecated: false
@@ -76,6 +79,9 @@ codes:
 - code: CP-SHIP-01
   audience: staff
   deprecated: false
+- code: CYCLIC_TASK_DEPENDENCY
+  audience: staff
+  deprecated: false
 - code: DEALER_EVIDENCE_REQUIRED
   audience: staff
   deprecated: false
@@ -85,7 +91,16 @@ codes:
 - code: DELIVERED_NO_REPLENISHMENT
   audience: staff
   deprecated: false
+- code: DEPENDENCY_NOT_READY
+  audience: staff
+  deprecated: false
+- code: DEPENDENCY_OUTCOME_MISMATCH
+  audience: staff
+  deprecated: false
 - code: DEPOSIT_MODEL_BUDGET_EXCEEDED
+  audience: staff
+  deprecated: false
+- code: DUPLICATE_REQUEST_ITEM_ID
   audience: staff
   deprecated: false
 - code: EXPERT_FAILED
@@ -130,6 +145,9 @@ codes:
 - code: INVALID_INPUT
   audience: staff
   deprecated: false
+- code: INVALID_PROVIDER_STATE
+  audience: staff
+  deprecated: false
 - code: INVALID_REQUEST
   audience: staff
   deprecated: false
@@ -154,7 +172,13 @@ codes:
 - code: MISSING_PRODUCT_PN
   audience: staff
   deprecated: false
+- code: MISSING_REQUEST_ITEM_ID
+  audience: staff
+  deprecated: false
 - code: MISSING_REQUIRED_FIELDS
+  audience: staff
+  deprecated: false
+- code: MISSING_REQUIRED_INPUT
   audience: staff
   deprecated: false
 - code: MISSING_RESOLUTION_STEPS
@@ -170,6 +194,9 @@ codes:
   audience: staff
   deprecated: false
 - code: 'MODEL_ROLE_UNCONFIGURED:'
+  audience: staff
+  deprecated: false
+- code: MUTEX_GROUP_BUSY
   audience: staff
   deprecated: false
 - code: NOT_FOUND
@@ -215,6 +242,9 @@ codes:
   audience: staff
   deprecated: false
 - code: PRODUCT_CANDIDATES_AMBIGUOUS
+  audience: staff
+  deprecated: false
+- code: PRODUCT_CONTEXT_CHANGED
   audience: staff
   deprecated: false
 - code: PRODUCT_NOT_MENTIONED
@@ -274,6 +304,9 @@ codes:
 - code: SCHEMA_INVALID
   audience: staff
   deprecated: false
+- code: SELF_TASK_DEPENDENCY
+  audience: staff
+  deprecated: false
 - code: SPEECH_AUDIO_TOO_LARGE
   audience: staff
   deprecated: false
@@ -296,6 +329,9 @@ codes:
   audience: staff
   deprecated: false
 - code: STATE_CONFLICT
+  audience: staff
+  deprecated: false
+- code: TASK_INVALIDATED
   audience: staff
   deprecated: false
 - code: TOOL_CIRCUIT_OPEN
@@ -323,6 +359,9 @@ codes:
   audience: staff
   deprecated: false
 - code: UNKNOWN_AGENT_ROLE
+  audience: staff
+  deprecated: false
+- code: UNKNOWN_TASK_DEPENDENCY
   audience: staff
   deprecated: false
 - code: UNPUBLISHED_SOP

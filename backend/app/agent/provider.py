@@ -297,7 +297,11 @@ async def structured(
         attempts = max(1, settings.llm_understand_max_attempts)
         max_tokens = settings.llm_understand_max_tokens
     elif profile == "material":
-        explicit_model = settings.llm_material_model or settings.llm_understand_model or settings.llm_model
+        explicit_model = (
+            settings.llm_material_model
+            or settings.llm_understand_model
+            or settings.llm_model
+        )
         timeout = settings.llm_material_timeout
         attempts = max(1, settings.llm_material_max_attempts)
         max_tokens = min(settings.llm_understand_max_tokens, 1800)

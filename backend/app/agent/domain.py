@@ -12,6 +12,12 @@ from fastapi import HTTPException
 from sqlalchemy import select
 
 from app.agent.schemas import RuleDecision, WarrantyDecision
+from app.agent.statuses import (
+    CASE_TERMINAL,
+    HANDOFF_TERMINAL,
+    OPERATION_UNRESOLVED,
+    TASK_TERMINAL,
+)
 from app.catalog import CatalogUnavailable, find_product, product_profiles
 from app.competition import normalize_dealer_name
 from app.config import get_settings
@@ -33,10 +39,11 @@ from app.db import (
     now,
     uid,
 )
+from app.human_work import create_handoff_records, package_dto, work_item_dto
 
 POLICY = "competition-after-sales.v1"
 POLICY_SHA = "08fe9dd3121cfdcec7f560c9e59c0e5bd7d867fce8fc7929484262dd6b94303c"
-TERMINAL = {"completed", "cancelled", "rejected"}
+TERMINAL = TASK_TERMINAL
 PRODUCTS = {
     "T2080": "eufy S1 Pro 扫地机器人 · T2080",
     "T8D04": "eufy S1 Pro Breast Pump · T8D04",
@@ -70,12 +77,16 @@ def product_title(value: str) -> str:
     return PRODUCTS.get(product_number, product_number)
 
 
+def task_phase(task: Task) -> str | None:
+    """Return the wait reason without overloading the task lifecycle status."""
+    phase = task.state.get("phase")
+    return phase if isinstance(phase, str) else None
+
+
 def product_options(product_numbers: list[str] | None = None) -> dict[str, str]:
     if product_numbers is not None:
         return {
-            item.upper(): product_title(item)
-            for item in product_numbers
-            if known_product(item)
+            item.upper(): product_title(item) for item in product_numbers if known_product(item)
         }
     try:
         return {
@@ -138,7 +149,15 @@ def put_fact(
     status="confirmed",
     confidence_bps=None,
     confidence_method=None,
+    source_locator=None,
+    task_ids=(),
+    hypothesis_ids=(),
+    score_kind="policy_score",
 ):
+    if status not in {"missing", "inferred", "confirmed", "conflict"}:
+        raise ValueError(f"unsupported evidence status: {status}")
+    if score_kind not in {"policy_score", "rank_score", "calibrated_probability"}:
+        raise ValueError(f"unsupported evidence score kind: {score_kind}")
     old = db.scalar(
         select(Evidence).where(Evidence.session_id == service.id, Evidence.field == field)
     )
@@ -167,6 +186,10 @@ def put_fact(
         "kind": kind,
         "at": now().isoformat(),
         "confidence_bps": confidence_bps,
+        "locator": source_locator or {},
+        "task_ids": sorted(set(task_ids)),
+        "hypothesis_ids": sorted(set(hypothesis_ids)),
+        "score_kind": score_kind,
     }
     if old and old.status == status and old.value == {"value": data} and kind != "authorized_tool":
         return old
@@ -190,9 +213,9 @@ def put_fact(
         db.add(old)
         db.flush()
     old.status = status
-    old.value = {"value": data} if status != "conflict" else {"value": None}
+    old.value = {"value": data} if status in {"inferred", "confirmed"} else {}
     old.sources = [*old.sources, binding][-20:]
-    old.confidence_bps = 0 if status == "conflict" else confidence_bps
+    old.confidence_bps = 0 if status in {"missing", "conflict"} else confidence_bps
     old.confidence_method = confidence_method
     old.version += 1
     service.evidence_version += 1
@@ -257,12 +280,24 @@ def invalidate_product(
                 e.confidence_method = "product_context_invalidated.v1"
                 e.version += 1
                 invalidated.append(e.field)
-        for task in db.scalars(
-            select(Task).where(Task.session_id == service.id, Task.origin == "agent")
-        ):
-            if task.status not in TERMINAL:
-                task.state = {"action": task.state.get("action", "none"), "invalidated": True}
-                task.version += 1
+        affected_task_ids = list(
+            db.scalars(
+                select(Task.id).where(
+                    Task.session_id == service.id,
+                    Task.origin == "agent",
+                )
+            )
+        )
+        if affected_task_ids:
+            from app.agent.task_graph import invalidate_task_subgraph
+
+            invalidate_task_subgraph(
+                db,
+                service.id,
+                affected_task_ids,
+                reason="PRODUCT_CONTEXT_CHANGED",
+                evidence_version=service.evidence_version + 1,
+            )
         service.agent_state = {
             **service.agent_state,
             "response": None,
@@ -526,9 +561,7 @@ def evaluate(db, service, task) -> RuleDecision:
                 "status": item.status,
                 "version": item.version,
                 "value_sha256": sha(item.value),
-                "source_kinds": sorted(
-                    {source.get("kind", "unknown") for source in item.sources}
-                ),
+                "source_kinds": sorted({source.get("kind", "unknown") for source in item.sources}),
                 "confidence_bps": item.confidence_bps,
             }
             for field, item in sorted(evidence.items())
@@ -774,11 +807,7 @@ def create_proposal(db, service, task, *, decision: RuleDecision | None = None):
         )
     package = db.get(RulePackage, decision.rule_package_id) if decision.rule_package_id else None
     settings = get_settings()
-    integration_mode = (
-        "external"
-        if settings.case_api_base_url
-        else settings.case_integration_mode
-    )
+    integration_mode = "external" if settings.case_api_base_url else settings.case_integration_mode
     snapshot = {
         "action_type": decision.action,
         "product": value(evidence, "product"),
@@ -812,7 +841,8 @@ def create_proposal(db, service, task, *, decision: RuleDecision | None = None):
     )
     db.add(item)
     db.flush()
-    task.status = "awaiting_confirmation"
+    task.status = "pending"
+    task.state = {**task.state, "phase": "awaiting_confirmation"}
     task.version += 1
     from app.db import Attachment
 
@@ -863,10 +893,9 @@ def commit_proposal(db, service, auth, body):
     current = evaluate(db, service, task)
     if current.status != "eligible" and current.reason_codes != ["REFUND_POLICY_MISSING"]:
         raise HTTPException(409, "最新规则核验未通过")
-    if (
-        current.policy_version != item.snapshot["rule"]["policy_version"]
-        or current.rule_package_id != item.snapshot["rule"].get("rule_package_id")
-    ):
+    if current.policy_version != item.snapshot["rule"][
+        "policy_version"
+    ] or current.rule_package_id != item.snapshot["rule"].get("rule_package_id"):
         raise HTTPException(409, "规则版本已变化，请重新核验")
     entitlement = sha(
         [
@@ -908,7 +937,7 @@ def commit_proposal(db, service, auth, body):
     db.add(
         CaseOperation(
             case_id=case.id,
-            status=initial_status,
+            status="succeeded",
             confirmation={
                 "owner": auth.owner,
                 "proposal_hash": item.sha256,
@@ -925,14 +954,14 @@ def commit_proposal(db, service, auth, body):
             },
         )
     )
-    task.status = "waiting_external"
-    task.state = {**task.state, "case_id": case.id}
+    task.status = "in_progress"
+    task.state = {**task.state, "case_id": case.id, "phase": "waiting_external"}
     task.version += 1
     if integration_mode == "sandbox":
         service.status = "waiting_external"
         service.conversation_status = "waiting_external"
         service.next_action = "赛事沙箱已受理，等待履约状态更新"
-        service.automation_outcome = "sandbox_accepted"
+        service.automation_outcome = "case_submitted"
     else:
         request_handoff(db, service, "信息已登记，等待工作人员审核办理")
         service.automation_outcome = "case_submitted"
@@ -960,76 +989,39 @@ def request_handoff(
     service,
     reason,
     *,
+    reason_code="manual_handoff",
     preserve_job_id=None,
     clear_response=True,
 ):
-    settings = get_settings()
     timestamp = now()
     evidence = facts(db, service)
-    packages = list(service.agent_state.get("handoff_packages") or [])[-19:]
-    package = {
-        "id": f"handoff-{uid()}",
-        "version": len(packages) + 1,
-        "reason": reason,
-        "priority": (
-            ((service.agent_state.get("emotion") or {}).get("strategy") or {}).get(
-                "queue_priority", 20
-            )
+    priority = (
+        ((service.agent_state.get("emotion") or {}).get("strategy") or {}).get(
+            "queue_priority", 20
+        )
+    )
+    package, work_item = create_handoff_records(
+        db,
+        service,
+        reason=reason,
+        reason_code=reason_code,
+        priority=priority,
+        evidence=evidence,
+        timestamp=timestamp,
+    )
+    package_view = package_dto(package)
+    work_item_view = work_item_dto(work_item)
+    sla = {
+        "first_response_due_at": work_item_view["first_response_due_at"].isoformat(),
+        "resolution_due_at": work_item_view["resolution_due_at"].isoformat(),
+        "first_responded_at": (
+            work_item_view["first_responded_at"].isoformat()
+            if work_item_view["first_responded_at"]
+            else None
         ),
-        "facts": {
-            status: [
-                {
-                    "field": item.field,
-                    "value": item.value,
-                    "source_refs": [source.get("id") for source in item.sources],
-                }
-                for item in evidence.values()
-                if item.status == status
-            ]
-            for status in ("confirmed", "inferred", "conflict", "missing")
-        },
-        "pending_tasks": [
-            {
-                "id": task.id,
-                "request_item_id": task.state.get("request_item_id"),
-                "kind": task.kind,
-                "status": task.status,
-                "missing_fields": task.state.get("missing_fields", []),
-            }
-            for task in db.scalars(
-                select(Task).where(
-                    Task.session_id == service.id,
-                    Task.status.not_in(TERMINAL),
-                )
-            )
-        ],
-        "business_states": [
-            {"case_ref": case.case_ref, "status": case.status}
-            for case in db.scalars(
-                select(ServiceCase).where(ServiceCase.session_id == service.id)
-            )
-        ],
-        "attachment_refs": list(
-            dict.fromkeys(
-                source.get("id")
-                for item in evidence.values()
-                for source in item.sources
-                if source.get("id")
-            )
-        )[:40],
-        "evidence_version": service.evidence_version,
-        "created_at": timestamp.isoformat(),
+        "escalation_level": work_item_view["escalation_level"],
     }
-    sla = service.agent_state.get("handoff_sla") or {
-        "first_response_due_at": (
-            timestamp + timedelta(minutes=settings.handoff_first_response_minutes)
-        ).isoformat(),
-        "resolution_due_at": (
-            timestamp + timedelta(minutes=settings.handoff_resolution_minutes)
-        ).isoformat(),
-        "first_responded_at": None,
-        "escalation_level": 0,
-    }
+    packages = list(service.agent_state.get("handoff_packages") or [])[-19:]
     service.handoff = True
     service.handoff_status = "queued"
     service.controller_epoch += 1
@@ -1041,20 +1033,28 @@ def request_handoff(
         **service.agent_state,
         "response": None if clear_response else service.agent_state.get("response"),
         "handoff_reason": reason,
-        "handoff_packages": [*packages, package],
-        "active_handoff_package": package,
+        "handoff_packages": [*packages, package_view],
+        "active_handoff_package": package_view,
         "handoff_sla": sla,
     }
     cancel_runs(db, service, exclude_job_id=preserve_job_id)
 
 
-def closure_allowed(db, service):
+def closure_allowed(db, service, *, exclude_job_id=None):
     pending_task = db.scalar(
         select(Task.id).where(Task.session_id == service.id, Task.status.not_in(TERMINAL))
     )
     pending_case = db.scalar(
         select(ServiceCase.id).where(
-            ServiceCase.session_id == service.id, ServiceCase.status.not_in(TERMINAL)
+            ServiceCase.session_id == service.id,
+            ServiceCase.status.not_in(CASE_TERMINAL),
+        )
+    )
+    pending_approval = db.scalar(
+        select(CaseProposal.id).where(
+            CaseProposal.session_id == service.id,
+            CaseProposal.approval_status == "pending",
+            CaseProposal.invalidated.is_(False),
         )
     )
     unknown_op = db.scalar(
@@ -1062,13 +1062,41 @@ def closure_allowed(db, service):
         .join(ServiceCase)
         .where(
             ServiceCase.session_id == service.id,
-            CaseOperation.status.in_(["unknown", "running", "compensating"]),
+            CaseOperation.status.in_(OPERATION_UNRESOLVED),
         )
     )
-    running = db.scalar(
-        select(Job.id).where(Job.session_id == service.id, Job.state.in_(["pending", "running"]))
+    running_query = select(Job.id).where(
+        Job.session_id == service.id,
+        Job.state.in_(["pending", "running"]),
     )
-    return not (pending_task or pending_case or unknown_op or running or service.handoff)
+    if exclude_job_id:
+        running_query = running_query.where(Job.id != exclude_job_id)
+    running = db.scalar(running_query)
+    handoff_open = service.handoff or service.handoff_status not in HANDOFF_TERMINAL
+    return not (
+        pending_task
+        or pending_case
+        or pending_approval
+        or unknown_op
+        or running
+        or handoff_open
+    )
+
+
+def ensure_satisfaction_invitation(service):
+    invitation = service.agent_state.get("satisfaction_invitation")
+    if isinstance(invitation, dict):
+        return invitation if invitation.get("status") == "pending" else None
+    invitation = {
+        "id": uid(),
+        "status": "pending",
+        "created_at": now().isoformat(),
+    }
+    service.agent_state = {
+        **service.agent_state,
+        "satisfaction_invitation": invitation,
+    }
+    return invitation
 
 
 def sop_valid(db, sop, service=None):

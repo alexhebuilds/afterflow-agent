@@ -1356,6 +1356,332 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/internal-drafts:
+    post:
+      summary: Save Internal Draft
+      operationId: save_internal_draft_api_v1_services__ref__internal_drafts_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalDraftInput'
+      responses:
+        '201':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/internal-drafts/{draft_id}/send:
+    post:
+      summary: Send Internal Draft
+      operationId: send_internal_draft_api_v1_services__ref__internal_drafts__draft_id__send_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: draft_id
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Draft Id
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InternalDraftSend'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/work-item-actions:
+    post:
+      summary: Execute Work Item Action
+      operationId: execute_work_item_action_api_v1_services__ref__work_item_actions_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkItemAction'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/work-item-resolution:
+    post:
+      summary: Resolve Work Item
+      operationId: resolve_work_item_api_v1_services__ref__work_item_resolution_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WorkItemResolution'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/proposals:
     post:
       summary: Propose
@@ -1733,7 +2059,11 @@ paths:
           description: Successful Response
           content:
             application/json:
-              schema: {}
+              schema:
+                items:
+                  $ref: '#/components/schemas/StaffServiceSummaryView'
+                type: array
+                title: Response Queue Api V1 Staff Services Get
         '400':
           description: Versioned problem response
           content:
@@ -3130,6 +3460,86 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/services/{ref}/purchase-review:
+    post:
+      summary: Review Purchase Proof
+      operationId: review_purchase_proof_api_v1_services__ref__purchase_review_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseReviewDecision'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
   /api/v1/services/{ref}/confirmation-challenge:
     post:
       summary: Challenge
@@ -4287,6 +4697,79 @@ paths:
                 $ref: '#/components/schemas/Problem'
       security:
       - sessionCookie: []
+  /api/v1/integrations/cases/webhook:
+    post:
+      summary: External Case Webhook
+      operationId: external_case_webhook_api_v1_integrations_cases_webhook_post
+      parameters:
+      - name: X-Webhook-Timestamp
+        in: header
+        required: true
+        schema:
+          type: string
+          title: X-Webhook-Timestamp
+      - name: X-Webhook-Signature
+        in: header
+        required: true
+        schema:
+          type: string
+          title: X-Webhook-Signature
+      - name: X-Webhook-Event-ID
+        in: header
+        required: false
+        schema:
+          type: string
+          default: ''
+          title: X-Webhook-Event-Id
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema: {}
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security: []
   /api/v1/staff/sops:
     get:
       summary: List Sops
@@ -4998,11 +5481,34 @@ components:
         status:
           anyOf:
           - type: string
+            enum:
+            - open
+            - waiting_user
+            - waiting_human
+            - waiting_external
+            - in_progress
+            - closed
+          - type: string
+            enum:
+            - pending
+            - blocked
+            - in_progress
+            - completed
+            - rejected
+            - cancelled
           - type: 'null'
           title: Status
         handoff_status:
           anyOf:
           - type: string
+            enum:
+            - none
+            - requested
+            - queued
+            - accepted
+            - released
+            - cancelled
+            - completed
           - type: 'null'
           title: Handoff Status
         created_at:
@@ -5095,6 +5601,20 @@ components:
           title: Case Ref
         status:
           type: string
+          enum:
+          - draft
+          - awaiting_approval
+          - awaiting_user_confirmation
+          - recorded
+          - human_reviewing
+          - submitting
+          - accepted
+          - in_progress
+          - completed
+          - rejected
+          - cancelled
+          - manual_review
+          - unknown
           title: Status
         version:
           type: integer
@@ -5379,6 +5899,78 @@ components:
       - purchase_date
       - proof_id
       title: DealerIntakeInput
+    EmotionView:
+      properties:
+        level:
+          type: string
+          enum:
+          - neutral
+          - dissatisfied
+          - enraged
+          - complaint_risk
+          title: Level
+        labels:
+          items:
+            type: string
+            enum:
+            - dissatisfaction
+            - rage
+            - complaint_risk
+          type: array
+          title: Labels
+        urgency:
+          type: string
+          enum:
+          - normal
+          - medium
+          - high
+          - critical
+          title: Urgency
+        transition:
+          type: string
+          enum:
+          - initial
+          - steady
+          - escalated
+          - deescalated
+          title: Transition
+        strategy:
+          type: string
+          enum:
+          - standard
+          - comfort_first
+          - rapid_resolution
+          - escalation_alert
+          title: Strategy
+        queue_priority:
+          type: integer
+          maximum: 100.0
+          minimum: 0.0
+          title: Queue Priority
+        turn:
+          type: integer
+          minimum: 0.0
+          title: Turn
+        effective_turn:
+          type: integer
+          minimum: 0.0
+          title: Effective Turn
+        adjustment_lag_turns:
+          type: integer
+          const: 0
+          title: Adjustment Lag Turns
+          default: 0
+      type: object
+      required:
+      - level
+      - labels
+      - urgency
+      - transition
+      - strategy
+      - queue_priority
+      - turn
+      - effective_turn
+      title: EmotionView
     EventView:
       properties:
         id:
@@ -5492,12 +6084,57 @@ components:
       - proof_id
       - verification_note
       title: GrantInput
+    InternalDraftInput:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        content:
+          type: string
+          maxLength: 8000
+          minLength: 2
+          title: Content
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - content
+      title: InternalDraftInput
+    InternalDraftSend:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        expected_draft_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Draft Version
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - expected_draft_version
+      title: InternalDraftSend
     KnowledgeAction:
       properties:
         action:
           type: string
           enum:
+          - submit
           - review
+          - evaluate
           - check
           - publish
           - reject
@@ -5511,6 +6148,14 @@ components:
           maxLength: 2000
           minLength: 2
           title: Reason
+        rights_confirmed:
+          type: boolean
+          title: Rights Confirmed
+          default: false
+        redaction_confirmed:
+          type: boolean
+          title: Redaction Confirmed
+          default: false
       additionalProperties: false
       type: object
       required:
@@ -5854,6 +6499,34 @@ components:
       - manual_policy
       - rules
       title: PublicServiceStandards
+    PurchaseReviewDecision:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        proof_id:
+          type: string
+          title: Proof Id
+        action:
+          type: string
+          enum:
+          - reject
+          - request_material
+          title: Action
+        note:
+          type: string
+          maxLength: 1000
+          minLength: 5
+          title: Note
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - proof_id
+      - action
+      - note
+      title: PurchaseReviewDecision
     PurchaseVerification:
       properties:
         expected_version:
@@ -6254,6 +6927,11 @@ components:
           type: integer
           minimum: 1.0
           title: Expected Version
+        invitation_id:
+          type: string
+          maxLength: 36
+          minLength: 1
+          title: Invitation Id
         score:
           type: integer
           maximum: 5.0
@@ -6271,6 +6949,7 @@ components:
       type: object
       required:
       - expected_version
+      - invitation_id
       - score
       title: SatisfactionInput
     Send:
@@ -6317,6 +6996,13 @@ components:
           title: Product
         status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - in_progress
+          - closed
           title: Status
         next_action:
           type: string
@@ -6343,13 +7029,35 @@ components:
         automation_outcome:
           anyOf:
           - type: string
+            enum:
+            - resolved
+            - case_submitted
+            - seller_referred
+            - escalated
+            - externally_verified
+            - externally_rejected
+            - externally_accepted
           - type: 'null'
           title: Automation Outcome
         handoff_status:
           type: string
+          enum:
+          - none
+          - requested
+          - queued
+          - accepted
+          - released
+          - cancelled
+          - completed
           title: Handoff Status
         conversation_status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - closed
           title: Conversation Status
       type: object
       required:
@@ -6379,6 +7087,13 @@ components:
           title: Product
         status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - in_progress
+          - closed
           title: Status
         next_action:
           type: string
@@ -6405,13 +7120,35 @@ components:
         automation_outcome:
           anyOf:
           - type: string
+            enum:
+            - resolved
+            - case_submitted
+            - seller_referred
+            - escalated
+            - externally_verified
+            - externally_rejected
+            - externally_accepted
           - type: 'null'
           title: Automation Outcome
         handoff_status:
           type: string
+          enum:
+          - none
+          - requested
+          - queued
+          - accepted
+          - released
+          - cancelled
+          - completed
           title: Handoff Status
         conversation_status:
           type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - closed
           title: Conversation Status
         messages:
           items:
@@ -6470,10 +7207,33 @@ components:
           type: array
           title: Cases
         case_status:
-          type: string
+          anyOf:
+          - type: string
+            enum:
+            - draft
+            - awaiting_approval
+            - awaiting_user_confirmation
+            - recorded
+            - human_reviewing
+            - submitting
+            - accepted
+            - in_progress
+            - completed
+            - rejected
+            - cancelled
+            - manual_review
+            - unknown
+          - type: string
+            const: none
           title: Case Status
         approval_status:
           type: string
+          enum:
+          - not_required
+          - pending
+          - approved
+          - rejected
+          - expired
           title: Approval Status
         staff:
           anyOf:
@@ -6556,6 +7316,151 @@ components:
       - segment_index
       - segment_count
       title: SpeechRenderView
+    StaffServiceSummaryView:
+      properties:
+        service_ref:
+          type: string
+          title: Service Ref
+        title:
+          type: string
+          title: Title
+        product:
+          type: string
+          title: Product
+        status:
+          type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - in_progress
+          - closed
+          title: Status
+        next_action:
+          type: string
+          title: Next Action
+        latest_reply:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Latest Reply
+        version:
+          type: integer
+          title: Version
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        handoff:
+          type: boolean
+          title: Handoff
+        automation_outcome:
+          anyOf:
+          - type: string
+            enum:
+            - resolved
+            - case_submitted
+            - seller_referred
+            - escalated
+            - externally_verified
+            - externally_rejected
+            - externally_accepted
+          - type: 'null'
+          title: Automation Outcome
+        handoff_status:
+          type: string
+          enum:
+          - none
+          - requested
+          - queued
+          - accepted
+          - released
+          - cancelled
+          - completed
+          title: Handoff Status
+        conversation_status:
+          type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - closed
+          title: Conversation Status
+        emotion:
+          $ref: '#/components/schemas/EmotionView'
+        purchase_review:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Purchase Review
+        owned_by_me:
+          type: boolean
+          title: Owned By Me
+        lease_active:
+          type: boolean
+          title: Lease Active
+        queue_status:
+          type: string
+          enum:
+          - none
+          - queued
+          - active
+          - resolved
+          - cancelled
+          - waiting
+          - owned_by_me
+          - owned_by_other
+          - inactive
+          title: Queue Status
+        queue_priority:
+          type: integer
+          maximum: 100.0
+          minimum: 0.0
+          title: Queue Priority
+        escalation_level:
+          type: integer
+          minimum: 0.0
+          title: Escalation Level
+        first_response_due_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: First Response Due At
+        resolution_due_at:
+          anyOf:
+          - type: string
+            format: date-time
+          - type: 'null'
+          title: Resolution Due At
+      type: object
+      required:
+      - service_ref
+      - title
+      - product
+      - status
+      - next_action
+      - version
+      - created_at
+      - updated_at
+      - handoff
+      - automation_outcome
+      - handoff_status
+      - conversation_status
+      - emotion
+      - owned_by_me
+      - lease_active
+      - queue_status
+      - queue_priority
+      - escalation_level
+      title: StaffServiceSummaryView
     StagedAttachment:
       properties:
         token:
@@ -6640,7 +7545,26 @@ components:
           title: Detail
         status:
           type: string
+          enum:
+          - pending
+          - blocked
+          - in_progress
+          - completed
+          - rejected
+          - cancelled
           title: Status
+        phase:
+          anyOf:
+          - type: string
+            enum:
+            - awaiting_confirmation
+            - troubleshooting
+            - waiting_external
+            - completed
+            - rejected
+            - cancelled
+          - type: 'null'
+          title: Phase
         resolution:
           type: string
           title: Resolution
@@ -6864,6 +7788,74 @@ components:
       - quality
       - source
       title: VoiceAcousticContext
+    WorkItemAction:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        action_id:
+          type: string
+          maxLength: 120
+          minLength: 3
+          title: Action Id
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - action_id
+      title: WorkItemAction
+    WorkItemResolution:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        expected_work_item_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Work Item Version
+        resolution_code:
+          type: string
+          enum:
+          - resolved_guidance
+          - resolved_business
+          - referred_external
+          - unable_to_resolve
+          - duplicate_request
+          title: Resolution Code
+        resolution_summary:
+          type: string
+          maxLength: 4000
+          minLength: 5
+          title: Resolution Summary
+        evidence_refs:
+          items:
+            type: string
+          type: array
+          maxItems: 40
+          minItems: 1
+          title: Evidence Refs
+        resolved_task_ids:
+          items:
+            type: string
+          type: array
+          maxItems: 50
+          title: Resolved Task Ids
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - expected_work_item_version
+      - resolution_code
+      - resolution_summary
+      - evidence_refs
+      title: WorkItemResolution
   securitySchemes:
     sessionCookie:
       type: apiKey

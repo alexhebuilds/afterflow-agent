@@ -15,9 +15,20 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     create_engine,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
+from app.agent.statuses import (
+    APPROVAL_STATUSES,
+    AUTOMATION_OUTCOMES,
+    CASE_STATUSES,
+    CONVERSATION_STATUSES,
+    HANDOFF_STATUSES,
+    OPERATION_STATUSES,
+    SERVICE_STATUSES,
+    TASK_STATUSES,
+)
 from app.config import get_settings
 
 
@@ -31,6 +42,11 @@ def uid() -> str:
 
 class Base(DeclarativeBase):
     pass
+
+
+def status_check(column: str, values: tuple[str, ...], name: str) -> CheckConstraint:
+    allowed = ", ".join(f"'{value}'" for value in values)
+    return CheckConstraint(f"{column} IN ({allowed})", name=name)
 
 
 class User(Base):
@@ -54,6 +70,20 @@ class Login(Base):
 
 class Service(Base):
     __tablename__ = "sessions"
+    __table_args__ = (
+        status_check("status", SERVICE_STATUSES, "ck_sessions_status"),
+        CheckConstraint(
+            "automation_outcome IS NULL OR automation_outcome IN "
+            f"({', '.join(repr(value) for value in AUTOMATION_OUTCOMES)})",
+            name="ck_sessions_automation_outcome",
+        ),
+        status_check("handoff_status", HANDOFF_STATUSES, "ck_sessions_handoff_status"),
+        status_check(
+            "conversation_status",
+            CONVERSATION_STATUSES,
+            "ck_sessions_conversation_status",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     service_ref: Mapped[str] = mapped_column(String(36), unique=True, default=uid)
     owner: Mapped[str] = mapped_column(String(36), index=True)
@@ -106,17 +136,163 @@ class Job(Base):
 
 class Task(Base):
     __tablename__ = "service_tasks"
+    __table_args__ = (
+        status_check("status", TASK_STATUSES, "ck_service_tasks_status"),
+        UniqueConstraint(
+            "session_id",
+            "request_item_id",
+            name="uq_service_task_request_item",
+        ),
+        Index(
+            "ix_service_tasks_session_status_plan",
+            "session_id",
+            "status",
+            "plan_version",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     kind: Mapped[str] = mapped_column(String(30))
     title: Mapped[str] = mapped_column(String(120))
     detail: Mapped[str] = mapped_column(Text)
-    status: Mapped[str] = mapped_column(String(30), default="awaiting_confirmation")
+    status: Mapped[str] = mapped_column(String(30), default="pending")
     resolution: Mapped[str] = mapped_column(Text, default="")
     version: Mapped[int] = mapped_column(Integer, default=1)
     origin: Mapped[str] = mapped_column(String(20), default="staff")
     state: Mapped[dict] = mapped_column(JSON, default=dict)
+    request_item_id: Mapped[str | None] = mapped_column(String(64))
+    identity_status: Mapped[str] = mapped_column(String(30), default="legacy_unresolved")
+    product_id: Mapped[str | None] = mapped_column(String(160))
+    order_ref: Mapped[str | None] = mapped_column(String(120))
+    order_line_id: Mapped[str | None] = mapped_column(String(120))
+    source_message_id: Mapped[str | None] = mapped_column(ForeignKey("messages.id"))
+    plan_version: Mapped[int] = mapped_column(Integer, default=1)
+    mutex_group: Mapped[str | None] = mapped_column(String(80))
+    outcome_code: Mapped[str | None] = mapped_column(String(80))
+    evidence_version: Mapped[int] = mapped_column(Integer, default=0)
+    invalidated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    invalidated_reason: Mapped[str | None] = mapped_column(String(120))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class TaskDependency(Base):
+    __tablename__ = "task_dependencies"
+    __table_args__ = (
+        UniqueConstraint(
+            "task_id",
+            "depends_on_task_id",
+            name="uq_task_dependency_edge",
+        ),
+        CheckConstraint("task_id <> depends_on_task_id", name="ck_task_dependency_not_self"),
+        Index("ix_task_dependencies_session_task", "session_id", "task_id"),
+        Index(
+            "ix_task_dependencies_session_predecessor",
+            "session_id",
+            "depends_on_task_id",
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"))
+    task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id", ondelete="CASCADE"))
+    depends_on_task_id: Mapped[str] = mapped_column(
+        ForeignKey("service_tasks.id", ondelete="RESTRICT")
+    )
+    dependency_type: Mapped[str] = mapped_column(String(30), default="hard")
+    required_outcomes: Mapped[list] = mapped_column(JSON, default=lambda: ["completed"])
+    created_plan_version: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class HandoffPackage(Base):
+    __tablename__ = "handoff_packages"
+    __table_args__ = (
+        UniqueConstraint("session_id", "version", name="uq_handoff_package_session_version"),
+        CheckConstraint("version > 0", name="ck_handoff_package_version_positive"),
+        CheckConstraint("priority >= 0", name="ck_handoff_package_priority_nonnegative"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    reason_code: Mapped[str] = mapped_column(String(60))
+    reason: Mapped[str] = mapped_column(Text)
+    priority: Mapped[int] = mapped_column(Integer, default=20)
+    facts_confirmed: Mapped[list] = mapped_column(JSON, default=list)
+    facts_inferred: Mapped[list] = mapped_column(JSON, default=list)
+    facts_missing: Mapped[list] = mapped_column(JSON, default=list)
+    facts_conflicting: Mapped[list] = mapped_column(JSON, default=list)
+    attachment_refs: Mapped[list] = mapped_column(JSON, default=list)
+    completed_steps: Mapped[list] = mapped_column(JSON, default=list)
+    diagnostic_hypotheses: Mapped[list] = mapped_column(JSON, default=list)
+    pending_tasks: Mapped[list] = mapped_column(JSON, default=list)
+    business_states: Mapped[list] = mapped_column(JSON, default=list)
+    failed_delegations: Mapped[list] = mapped_column(JSON, default=list)
+    recommended_next_actions: Mapped[list] = mapped_column(JSON, default=list)
+    evidence_version: Mapped[int] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class StaffWorkItem(Base):
+    __tablename__ = "staff_work_items"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('queued', 'active', 'resolved', 'cancelled')",
+            name="ck_staff_work_item_status",
+        ),
+        CheckConstraint("priority >= 0", name="ck_staff_work_item_priority_nonnegative"),
+        CheckConstraint("escalation_level >= 0", name="ck_staff_work_item_escalation_nonnegative"),
+        CheckConstraint("version > 0", name="ck_staff_work_item_version_positive"),
+        Index("ix_staff_work_items_queue_status_priority", "queue_id", "status", "priority"),
+        Index("ix_staff_work_items_lease_due", "status", "lease_until"),
+        Index("ix_staff_work_items_first_response_due", "status", "first_response_due_at"),
+        Index("ix_staff_work_items_resolution_due", "status", "resolution_due_at"),
+        Index(
+            "uq_staff_work_items_active_session",
+            "session_id",
+            unique=True,
+            postgresql_where=text("status IN ('queued', 'active')"),
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    queue_id: Mapped[str] = mapped_column(String(60), default="support")
+    owner_id: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    status: Mapped[str] = mapped_column(String(20), default="queued")
+    priority: Mapped[int] = mapped_column(Integer, default=20)
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    first_response_due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    resolution_due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    first_responded_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    escalation_level: Mapped[int] = mapped_column(Integer, default=0)
+    handoff_package_id: Mapped[str] = mapped_column(ForeignKey("handoff_packages.id"))
+    resolution_code: Mapped[str | None] = mapped_column(String(60))
+    resolution_summary: Mapped[str] = mapped_column(Text, default="")
+    resolution_evidence_refs: Mapped[list] = mapped_column(JSON, default=list)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class InternalDraft(Base):
+    __tablename__ = "internal_drafts"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('draft', 'sent', 'superseded')",
+            name="ck_internal_draft_status",
+        ),
+        CheckConstraint("version > 0", name="ck_internal_draft_version_positive"),
+        Index("ix_internal_drafts_work_item_status", "work_item_id", "status"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    work_item_id: Mapped[str] = mapped_column(ForeignKey("staff_work_items.id"))
+    handoff_package_id: Mapped[str] = mapped_column(ForeignKey("handoff_packages.id"))
+    evidence_version: Mapped[int] = mapped_column(Integer)
+    content: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), default="draft")
+    created_by: Mapped[str] = mapped_column(String(60))
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 class Attachment(Base):
@@ -238,6 +414,13 @@ class QueryExampleProduct(Base):
 
 class Knowledge(Base):
     __tablename__ = "knowledge"
+    __table_args__ = (
+        CheckConstraint(
+            "state IN ('draft', 'submitted', 'review', 'checked', 'published', "
+            "'rejected', 'rolled_back')",
+            name="ck_knowledge_state",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     title: Mapped[str] = mapped_column(String(160))
     answer: Mapped[str] = mapped_column(Text)
@@ -247,7 +430,75 @@ class Knowledge(Base):
     version: Mapped[int] = mapped_column(Integer, default=1)
     checks: Mapped[dict] = mapped_column(JSON, default=dict)
     history: Mapped[list] = mapped_column(JSON, default=list)
+    source_session_id: Mapped[str | None] = mapped_column(ForeignKey("sessions.id"), index=True)
+    source_work_item_id: Mapped[str | None] = mapped_column(
+        ForeignKey("staff_work_items.id"), index=True
+    )
+    resolution_code: Mapped[str | None] = mapped_column(String(60))
+    permission_class: Mapped[str] = mapped_column(String(30), default="internal_candidate")
+    rights: Mapped[dict] = mapped_column(JSON, default=dict)
+    redaction: Mapped[dict] = mapped_column(JSON, default=dict)
+    evaluation: Mapped[dict] = mapped_column(JSON, default=dict)
+    created_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    submitted_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    reviewed_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    evaluated_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    published_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    submitted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    evaluated_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    publication_version: Mapped[int | None] = mapped_column(Integer)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class KnowledgeIndexManifest(Base):
+    __tablename__ = "knowledge_index_manifests"
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    index_version: Mapped[str] = mapped_column(String(120), unique=True)
+    document_ids: Mapped[list] = mapped_column(JSON, default=list)
+    knowledge_ids: Mapped[list] = mapped_column(JSON, default=list)
+    sop_ids: Mapped[list] = mapped_column(JSON, default=list)
+    source_hashes: Mapped[dict] = mapped_column(JSON, default=dict)
+    build_config: Mapped[dict] = mapped_column(JSON, default=dict)
+    evaluation_report_id: Mapped[str | None] = mapped_column(String(120))
+    manifest_sha256: Mapped[str] = mapped_column(String(64), unique=True)
+    created_by: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class KnowledgeIndexPointer(Base):
+    __tablename__ = "knowledge_index_pointers"
+    key: Mapped[str] = mapped_column(String(40), primary_key=True)
+    manifest_id: Mapped[str] = mapped_column(
+        ForeignKey("knowledge_index_manifests.id"),
+    )
+    previous_manifest_id: Mapped[str | None] = mapped_column(
+        ForeignKey("knowledge_index_manifests.id"),
+    )
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    switched_by: Mapped[str] = mapped_column(String(80))
+    switched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class KnowledgePublication(Base):
+    __tablename__ = "knowledge_publications"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('active', 'rolled_back')",
+            name="ck_knowledge_publication_status",
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    version: Mapped[int] = mapped_column(Integer, unique=True)
+    manifest_sha256: Mapped[str] = mapped_column(String(64), unique=True)
+    knowledge_ids: Mapped[list] = mapped_column(JSON)
+    document_ids: Mapped[list] = mapped_column(JSON)
+    status: Mapped[str] = mapped_column(String(20), default="active")
+    created_by: Mapped[str] = mapped_column(ForeignKey("users.id"))
+    rolled_back_by: Mapped[str | None] = mapped_column(ForeignKey("users.id"))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    rolled_back_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class SandboxOrder(Base):
@@ -343,6 +594,10 @@ class Evidence(Base):
         CheckConstraint(
             "confidence_bps >= 0 AND confidence_bps <= 10000",
             name="ck_service_evidence_confidence_bps",
+        ),
+        CheckConstraint(
+            "status IN ('missing', 'inferred', 'confirmed', 'conflict')",
+            name="ck_service_evidence_status",
         ),
     )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
@@ -538,6 +793,13 @@ class RulePackage(Base):
 
 class CaseProposal(Base):
     __tablename__ = "case_proposals"
+    __table_args__ = (
+        status_check(
+            "approval_status",
+            APPROVAL_STATUSES,
+            "ck_case_proposals_approval_status",
+        ),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     task_id: Mapped[str] = mapped_column(ForeignKey("service_tasks.id"))
@@ -554,6 +816,9 @@ class CaseProposal(Base):
 
 class ServiceCase(Base):
     __tablename__ = "service_cases"
+    __table_args__ = (
+        status_check("status", CASE_STATUSES, "ck_service_cases_status"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
     proposal_id: Mapped[str] = mapped_column(ForeignKey("case_proposals.id"), unique=True)
@@ -571,11 +836,67 @@ class ServiceCase(Base):
 
 class CaseOperation(Base):
     __tablename__ = "case_operations"
+    __table_args__ = (
+        status_check("status", OPERATION_STATUSES, "ck_case_operations_status"),
+    )
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
     case_id: Mapped[str] = mapped_column(ForeignKey("service_cases.id"), unique=True)
-    status: Mapped[str] = mapped_column(String(30), default="recorded")
+    status: Mapped[str] = mapped_column(String(30), default="pending")
     confirmation: Mapped[dict] = mapped_column(JSON)
+    version: Mapped[int] = mapped_column(Integer, default=1)
+    idempotency_key: Mapped[str | None] = mapped_column(String(160), unique=True)
+    external_ref: Mapped[str | None] = mapped_column(String(120), index=True)
+    attempt_count: Mapped[int] = mapped_column(Integer, default=0)
+    next_reconcile_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+    last_error: Mapped[str | None] = mapped_column(String(100))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class OutboxEvent(Base):
+    __tablename__ = "outbox_events"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('pending', 'processing', 'delivered', 'unknown', 'failed', 'cancelled')",
+            name="ck_outbox_event_status",
+        ),
+        Index("ix_outbox_events_dispatch", "status", "next_attempt_at"),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    session_id: Mapped[str] = mapped_column(ForeignKey("sessions.id"), index=True)
+    case_id: Mapped[str | None] = mapped_column(ForeignKey("service_cases.id"), index=True)
+    operation_id: Mapped[str | None] = mapped_column(ForeignKey("case_operations.id"), index=True)
+    event_type: Mapped[str] = mapped_column(String(60))
+    payload: Mapped[dict] = mapped_column(JSON)
+    dedupe_key: Mapped[str] = mapped_column(String(160), unique=True)
+    status: Mapped[str] = mapped_column(String(20), default="pending")
+    attempts: Mapped[int] = mapped_column(Integer, default=0)
+    next_attempt_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    lease_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    last_error: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class InboxReceipt(Base):
+    __tablename__ = "inbox_receipts"
+    __table_args__ = (
+        UniqueConstraint("provider", "event_id", name="uq_inbox_receipt_provider_event"),
+        CheckConstraint(
+            "status IN ('received', 'processed', 'ignored', 'rejected')",
+            name="ck_inbox_receipt_status",
+        ),
+    )
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uid)
+    provider: Mapped[str] = mapped_column(String(60))
+    event_id: Mapped[str] = mapped_column(String(120))
+    body_sha256: Mapped[str] = mapped_column(String(64))
+    payload: Mapped[dict] = mapped_column(JSON)
+    signature_valid: Mapped[bool] = mapped_column(Boolean)
+    status: Mapped[str] = mapped_column(String(20), default="received")
+    error: Mapped[str | None] = mapped_column(String(100))
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    processed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 engine = create_engine(
