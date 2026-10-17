@@ -388,7 +388,8 @@ def test_small_talk_preserves_current_action_without_reasking(client):
     assert "当前处理步骤已保留" in service["messages"][-1]["content"]
     with SessionLocal() as db:
         stored = db.scalar(select(Service))
-        assert stored.agent_state.get("question_counts", {}) == {}
+        assert stored.agent_state["question_counts"] == {"product": 1}
+        assert stored.agent_state["clarification_budget"]["used"] == 1
 
 
 def test_order_number_is_not_authorization_and_foreign_material_is_denied(client):

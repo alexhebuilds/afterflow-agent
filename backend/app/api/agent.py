@@ -204,11 +204,8 @@ def material(ref: str, body: MaterialInput, request: Request, db: DB, auth: Auth
         put_fact(
             db, service, body.field, data.upper() if body.field == "country" else data, source_id
         )
-    counts = service.agent_state.get("question_counts", {})
-    counts.pop(body.field, None)
     service.agent_state = {
         **service.agent_state,
-        "question_counts": counts,
         "action_card": None,
         "pending_product_category": (
             None
@@ -287,10 +284,7 @@ def dealer_intake(
             body.card_id,
         )
 
-    counts = service.agent_state.get("question_counts", {})
-    for field in ("country", "seller", "purchase_date", "purchase_proof"):
-        counts.pop(field, None)
-    service.agent_state = {**service.agent_state, "question_counts": counts, "action_card": None}
+    service.agent_state = {**service.agent_state, "action_card": None}
     msg = message(db, service, "buyer", "已提交经销商购买信息")
     enqueue(db, service, msg)
     return finish(
