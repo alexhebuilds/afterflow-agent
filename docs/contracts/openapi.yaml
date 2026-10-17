@@ -1733,7 +1733,11 @@ paths:
           description: Successful Response
           content:
             application/json:
-              schema: {}
+              schema:
+                items:
+                  $ref: '#/components/schemas/StaffServiceSummaryView'
+                type: array
+                title: Response Queue Api V1 Staff Services Get
         '400':
           description: Versioned problem response
           content:
@@ -3079,6 +3083,86 @@ paths:
           application/json:
             schema:
               $ref: '#/components/schemas/PurchaseVerification'
+      responses:
+        '200':
+          description: Successful Response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceView'
+        '400':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '401':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '403':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '404':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '409':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '422':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+        '503':
+          description: Versioned problem response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+      security:
+      - sessionCookie: []
+  /api/v1/services/{ref}/purchase-review:
+    post:
+      summary: Review Purchase Proof
+      operationId: review_purchase_proof_api_v1_services__ref__purchase_review_post
+      parameters:
+      - name: ref
+        in: path
+        required: true
+        schema:
+          type: string
+          title: Ref
+      - name: X-CSRF-Token
+        in: header
+        required: true
+        schema:
+          type: string
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 8
+          maxLength: 100
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PurchaseReviewDecision'
       responses:
         '200':
           description: Successful Response
@@ -5414,6 +5498,78 @@ components:
       - purchase_date
       - proof_id
       title: DealerIntakeInput
+    EmotionView:
+      properties:
+        level:
+          type: string
+          enum:
+          - neutral
+          - dissatisfied
+          - enraged
+          - complaint_risk
+          title: Level
+        labels:
+          items:
+            type: string
+            enum:
+            - dissatisfaction
+            - rage
+            - complaint_risk
+          type: array
+          title: Labels
+        urgency:
+          type: string
+          enum:
+          - normal
+          - medium
+          - high
+          - critical
+          title: Urgency
+        transition:
+          type: string
+          enum:
+          - initial
+          - steady
+          - escalated
+          - deescalated
+          title: Transition
+        strategy:
+          type: string
+          enum:
+          - standard
+          - comfort_first
+          - rapid_resolution
+          - escalation_alert
+          title: Strategy
+        queue_priority:
+          type: integer
+          maximum: 100.0
+          minimum: 0.0
+          title: Queue Priority
+        turn:
+          type: integer
+          minimum: 0.0
+          title: Turn
+        effective_turn:
+          type: integer
+          minimum: 0.0
+          title: Effective Turn
+        adjustment_lag_turns:
+          type: integer
+          const: 0
+          title: Adjustment Lag Turns
+          default: 0
+      type: object
+      required:
+      - level
+      - labels
+      - urgency
+      - transition
+      - strategy
+      - queue_priority
+      - turn
+      - effective_turn
+      title: EmotionView
     EventView:
       properties:
         id:
@@ -5889,6 +6045,34 @@ components:
       - manual_policy
       - rules
       title: PublicServiceStandards
+    PurchaseReviewDecision:
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1.0
+          title: Expected Version
+        proof_id:
+          type: string
+          title: Proof Id
+        action:
+          type: string
+          enum:
+          - reject
+          - request_material
+          title: Action
+        note:
+          type: string
+          maxLength: 1000
+          minLength: 5
+          title: Note
+      additionalProperties: false
+      type: object
+      required:
+      - expected_version
+      - proof_id
+      - action
+      - note
+      title: PurchaseReviewDecision
     PurchaseVerification:
       properties:
         expected_version:
@@ -6669,6 +6853,119 @@ components:
       - segment_index
       - segment_count
       title: SpeechRenderView
+    StaffServiceSummaryView:
+      properties:
+        service_ref:
+          type: string
+          title: Service Ref
+        title:
+          type: string
+          title: Title
+        product:
+          type: string
+          title: Product
+        status:
+          type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - in_progress
+          - closed
+          title: Status
+        next_action:
+          type: string
+          title: Next Action
+        latest_reply:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Latest Reply
+        version:
+          type: integer
+          title: Version
+        created_at:
+          type: string
+          format: date-time
+          title: Created At
+        updated_at:
+          type: string
+          format: date-time
+          title: Updated At
+        handoff:
+          type: boolean
+          title: Handoff
+        automation_outcome:
+          anyOf:
+          - type: string
+            enum:
+            - resolved
+            - case_submitted
+            - seller_referred
+            - escalated
+          - type: 'null'
+          title: Automation Outcome
+        handoff_status:
+          type: string
+          enum:
+          - none
+          - requested
+          - queued
+          - accepted
+          - released
+          - cancelled
+          title: Handoff Status
+        conversation_status:
+          type: string
+          enum:
+          - open
+          - waiting_user
+          - waiting_human
+          - waiting_external
+          - closed
+          title: Conversation Status
+        emotion:
+          $ref: '#/components/schemas/EmotionView'
+        purchase_review:
+          anyOf:
+          - additionalProperties: true
+            type: object
+          - type: 'null'
+          title: Purchase Review
+        owned_by_me:
+          type: boolean
+          title: Owned By Me
+        lease_active:
+          type: boolean
+          title: Lease Active
+        queue_status:
+          type: string
+          enum:
+          - waiting
+          - owned_by_me
+          - owned_by_other
+          - inactive
+          title: Queue Status
+      type: object
+      required:
+      - service_ref
+      - title
+      - product
+      - status
+      - next_action
+      - version
+      - created_at
+      - updated_at
+      - handoff
+      - automation_outcome
+      - handoff_status
+      - conversation_status
+      - emotion
+      - owned_by_me
+      - lease_active
+      - queue_status
+      title: StaffServiceSummaryView
     StagedAttachment:
       properties:
         token:

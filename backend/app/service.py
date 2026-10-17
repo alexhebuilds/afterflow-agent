@@ -232,12 +232,30 @@ def emotion_dto(service: Service) -> dict:
 def staff_summary_dto(
     db: Session,
     service: Service,
+    auth: Login,
     latest_reply: str | None = None,
 ) -> dict:
+    lease_active = active_lease(service)
+    owned_by_me = bool(lease_active and service.assignee == auth.user_id)
+    if owned_by_me:
+        queue_status = "owned_by_me"
+    elif lease_active:
+        queue_status = "owned_by_other"
+    elif service.status != "closed" and service.handoff_status in {
+        "requested",
+        "queued",
+        "accepted",
+    }:
+        queue_status = "waiting"
+    else:
+        queue_status = "inactive"
     return {
         **summary_dto(db, service, latest_reply=latest_reply),
         "emotion": emotion_dto(service),
         "purchase_review": service.agent_state.get("purchase_review"),
+        "owned_by_me": owned_by_me,
+        "lease_active": lease_active,
+        "queue_status": queue_status,
     }
 
 

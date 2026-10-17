@@ -173,6 +173,9 @@ class EmotionView(BaseModel):
 class StaffServiceSummaryView(ServiceSummaryView):
     emotion: EmotionView
     purchase_review: dict | None = None
+    owned_by_me: bool
+    lease_active: bool
+    queue_status: Literal["waiting", "owned_by_me", "owned_by_other", "inactive"]
 
 
 class CareItemView(BaseModel):

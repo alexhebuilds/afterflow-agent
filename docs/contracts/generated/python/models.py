@@ -1370,6 +1370,21 @@ class PurchaseVerification(BaseModel):
     )
 
 
+class Action4(StrEnum):
+    reject = 'reject'
+    request_material = 'request_material'
+
+
+class PurchaseReviewDecision(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    expected_version: conint(ge=1) = Field(..., title='Expected Version')
+    proof_id: str = Field(..., title='Proof Id')
+    action: Action4 = Field(..., title='Action')
+    note: constr(min_length=5, max_length=1000) = Field(..., title='Note')
+
+
 class NpsScore(StrEnum):
     promoter = 'promoter'
     passive = 'passive'
@@ -1677,6 +1692,13 @@ class EmotionView(BaseModel):
     adjustment_lag_turns: Literal[0] = Field(0, title='Adjustment Lag Turns')
 
 
+class QueueStatus(StrEnum):
+    waiting = 'waiting'
+    owned_by_me = 'owned_by_me'
+    owned_by_other = 'owned_by_other'
+    inactive = 'inactive'
+
+
 class StaffServiceSummaryView(BaseModel):
     service_ref: str = Field(..., title='Service Ref')
     title: str = Field(..., title='Title')
@@ -1694,6 +1716,10 @@ class StaffServiceSummaryView(BaseModel):
     handoff_status: HandoffStatus = Field(..., title='Handoff Status')
     conversation_status: ConversationStatus = Field(..., title='Conversation Status')
     emotion: EmotionView
+    purchase_review: Dict[str, Any] | None = Field(None, title='Purchase Review')
+    owned_by_me: bool = Field(..., title='Owned By Me')
+    lease_active: bool = Field(..., title='Lease Active')
+    queue_status: QueueStatus = Field(..., title='Queue Status')
 
 
 class Status16(StrEnum):

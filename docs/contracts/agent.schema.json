@@ -4208,6 +4208,42 @@
       "title": "PurchaseVerification",
       "type": "object"
     },
+    "PurchaseReviewDecision": {
+      "additionalProperties": false,
+      "properties": {
+        "expected_version": {
+          "minimum": 1,
+          "title": "Expected Version",
+          "type": "integer"
+        },
+        "proof_id": {
+          "title": "Proof Id",
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "reject",
+            "request_material"
+          ],
+          "title": "Action",
+          "type": "string"
+        },
+        "note": {
+          "maxLength": 1000,
+          "minLength": 5,
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "expected_version",
+        "proof_id",
+        "action",
+        "note"
+      ],
+      "title": "PurchaseReviewDecision",
+      "type": "object"
+    },
     "SatisfactionInput": {
       "additionalProperties": false,
       "properties": {
@@ -5332,6 +5368,37 @@
         },
         "emotion": {
           "$ref": "#/$defs/EmotionView"
+        },
+        "purchase_review": {
+          "anyOf": [
+            {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Purchase Review"
+        },
+        "owned_by_me": {
+          "title": "Owned By Me",
+          "type": "boolean"
+        },
+        "lease_active": {
+          "title": "Lease Active",
+          "type": "boolean"
+        },
+        "queue_status": {
+          "enum": [
+            "waiting",
+            "owned_by_me",
+            "owned_by_other",
+            "inactive"
+          ],
+          "title": "Queue Status",
+          "type": "string"
         }
       },
       "required": [
@@ -5347,7 +5414,10 @@
         "automation_outcome",
         "handoff_status",
         "conversation_status",
-        "emotion"
+        "emotion",
+        "owned_by_me",
+        "lease_active",
+        "queue_status"
       ],
       "title": "StaffServiceSummaryView",
       "type": "object"

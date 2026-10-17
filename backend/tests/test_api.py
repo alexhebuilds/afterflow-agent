@@ -208,6 +208,48 @@ def test_takeover_versions_private_notes_and_lease_expiry(client):
     )
 
 
+def test_staff_queue_projects_current_user_ownership_and_expired_lease(client):
+    identify(client)
+    service = create(client)
+    ref = service["service_ref"]
+    with SessionLocal.begin() as db:
+        row = db.scalar(select(Service).where(Service.service_ref == ref))
+        row.handoff = True
+        row.handoff_status = "queued"
+        row.status = "waiting_human"
+        row.assignee = None
+        row.lease_until = None
+
+    staff_a = TestClient(app)
+    identify(staff_a, "seller", "staff-a@example.test")
+    staff_b = TestClient(app)
+    identify(staff_b, "seller", "staff-b@example.test")
+
+    waiting = staff_a.get("/api/staff/services").json()[0]
+    assert waiting["queue_status"] == "waiting"
+    assert waiting["owned_by_me"] is False
+    assert waiting["lease_active"] is False
+
+    response = act(staff_a, service, "takeover")
+    assert response.status_code == 200
+    owned_by_a = staff_a.get("/api/staff/services").json()[0]
+    seen_by_b = staff_b.get("/api/staff/services").json()[0]
+    assert owned_by_a["queue_status"] == "owned_by_me"
+    assert owned_by_a["owned_by_me"] is True
+    assert owned_by_a["lease_active"] is True
+    assert seen_by_b["queue_status"] == "owned_by_other"
+    assert seen_by_b["owned_by_me"] is False
+    assert seen_by_b["lease_active"] is True
+
+    with SessionLocal.begin() as db:
+        row = db.scalar(select(Service).where(Service.service_ref == ref))
+        row.lease_until = now() - timedelta(seconds=1)
+    expired = staff_a.get("/api/staff/services").json()[0]
+    assert expired["queue_status"] == "waiting"
+    assert expired["owned_by_me"] is False
+    assert expired["lease_active"] is False
+
+
 def test_proposal_confirmation_cannot_fabricate_external_completion(client):
     identify(client)
     service = create(client)
