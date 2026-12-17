@@ -92,7 +92,22 @@ LLM_UNDERSTAND_MAX_ATTEMPTS=1
 
 视频由 `imageio-ffmpeg` 自带的 FFmpeg 校验，单段最长 60 秒，在 20 秒预算内按场景变化选择最多 6 帧，无明显变化时回退均匀抽帧；帧证据保留源附件、选择原因、帧序号和毫秒时间戳。开启 `VIDEO_AUDIO_ASR_ENABLED` 后提取 16 kHz 单声道音轨并送入已配置 ASR；`VIDEO_UNDERSTANDING_MODE=frames/direct/hybrid` 控制抽帧、Nova 直传或双路候选。模型可输出有时间范围的运动、状态变化、间歇故障和声画对应观察，但单帧不得推断隐藏机械原因。`config/part_manifests.json` 当前仍只是部件识别词表，不是官方 BOM。
 
-`app/agent/graph.py` 实现 LangGraph 协调主图和订单、知识、规则专业子图。理解、专家计划/验证和回复采用严格 JSON Schema；独立订单/知识查询最多两路并行，共享 24 次转换、8 次模型和 8 次工具预算。理解节点只读取同一服务、当前源消息之前最近 12 条公开消息（总计最多 6000 字且最新优先）、最多 5 个当前任务摘要和已确认事实，用于问候/致谢识别、指代消解及省略式补充续接。纯寒暄直接进入回复节点并保留当前动作卡，不重复调用专家；首个有效问题会替换“你好”等无意义服务标题。历史文本不能升级为订单、质保或资格事实。专业节点只收到授权的委派输入。
+### Agent 代码入口
+
+从 [graph.py](app/agent/graph.py) 的 `execute_graph` 开始阅读。节点和条件边定义在 [workflow.py](app/agent/workflow.py)。
+
+| 处理阶段 | 主要文件 |
+| --- | --- |
+| 加载历史消息、证据和附件 | [turn_context.py](app/agent/turn_context.py) |
+| 理解用户输入、识别材料、规范化诉求 | [intake.py](app/agent/turn/intake.py)、[materials.py](app/agent/turn/materials.py)、[request.py](app/agent/turn/request.py) |
+| 保存证据、校验任务依赖 | [persistence.py](app/agent/turn/persistence.py)、[task_graph.py](app/agent/task_graph.py) |
+| 选择专家、更新黑板、判断是否继续 | [orchestration.py](app/agent/orchestration.py)、[planning.py](app/agent/planning.py) |
+| 分发任务、执行专家子图、合并结果 | [execution.py](app/agent/execution.py)、[experts.py](app/agent/turn/experts.py) |
+| 选择追问、生成回复 | [questions.py](app/agent/turn/questions.py)、[response.py](app/agent/turn/response.py) |
+
+订单和知识专家可以并行执行，规则专家在结果汇总后按需执行。每轮最多追加一次独立的只读知识检索。所有节点共享 24 次执行检查点、8 次模型调用和 8 次工具调用的预算。
+
+理解节点只读取同一服务、当前源消息之前最近 12 条公开消息（总计最多 6000 字且最新优先）、最多 5 个当前任务摘要和已确认事实，用于问候/致谢识别、指代消解及省略式补充续接。纯寒暄直接进入回复节点并保留当前动作卡，不重复调用专家；首个有效问题会替换“你好”等无意义服务标题。历史文本不能升级为订单、质保或资格事实。专业节点只收到授权的委派输入。
 
 Worker 在独立线程/事件循环执行，避免同步数据库行锁阻塞 HTTP。作业、attempt、委派、证据、任务和逐节点完整图快照持久化；普通异常即时写入失败终态。重试复用原消息，并在会话、消息、Evidence/Graph 版本和状态 SHA 一致时，从理解后的安全边界 hydrate 图状态，同时清除旧 Attempt 的委派/结果临时引用；已完成工具结果按持久幂等键复用。取消、新消息、接管或租约变化都会阻止迟到结果外发。工作人员运行归档提供脱敏节点 recorded replay，但不会重新调用模型、工具或业务接口；更多中后段业务节点继续执行仍待补齐。
 

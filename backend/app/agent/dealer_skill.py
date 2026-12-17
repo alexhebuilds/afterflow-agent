@@ -129,13 +129,6 @@ def build_dealer_intake_card(db: Session, service, evidence: dict, *, card_id: s
     }
 
 
-def dealer_card_value(card: dict, field: str) -> str | None:
-    """Return a prefilled card value without treating it as confirmed evidence."""
-
-    item = next((item for item in card.get("fields", []) if item.get("name") == field), None)
-    return str(item["value"]) if item and item.get("value") else None
-
-
 def current_product(evidence: dict) -> str | None:
     """Return only a confirmed product for optional preference persistence."""
 

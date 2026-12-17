@@ -196,10 +196,6 @@ def current_message_image_id(db, run_id: str | None) -> str | None:
     )
 
 
-def current_message_has_image(db, run_id: str | None) -> bool:
-    return current_message_image_id(db, run_id) is not None
-
-
 def purchase_review_directive(
     service,
     *,

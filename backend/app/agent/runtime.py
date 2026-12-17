@@ -49,7 +49,11 @@ def hydrate_graph_state(attempt, service, job):
     ):
         return None
     restored = json.loads(json.dumps(graph_state, ensure_ascii=False))
-    for field in ("attempt_id", "delegation_refs", "result_refs", "response"):
+    # A new attempt must plan against current facts, never replay a stale second round.
+    for field in (
+        "attempt_id", "delegation_refs", "result_refs", "response", "blackboard",
+        "previous_board", "round_no", "evaluation", "go_clarify", "risk",
+    ):
         restored.pop(field, None)
     restored["resume_from"] = "dispatch"
     restored["stop"] = False

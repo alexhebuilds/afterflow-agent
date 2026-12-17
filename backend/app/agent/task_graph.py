@@ -2,11 +2,12 @@
 
 from collections import defaultdict
 from collections.abc import Iterable
+from graphlib import TopologicalSorter
 from typing import Any
 
 from sqlalchemy import delete, select
 
-from app.db import Task, TaskDependency, now
+from app.db import Evidence, Task, TaskDependency, now
 
 TERMINAL_TASK_STATUSES = {"completed", "cancelled", "rejected"}
 SCHEDULABLE_TASK_STATUSES = {"pending", "blocked", "in_progress"}
@@ -255,7 +256,9 @@ def _set_status(task: Task, status: str, blocked_reason: str | None = None) -> N
         task.version += 1
 
 
-def refresh_task_schedule(db, session_id: str) -> list[Task]:
+def refresh_task_schedule(
+    db, session_id: str, *, confirmed: set[str] | None = None
+) -> list[Task]:
     tasks = list(
         db.scalars(
             select(Task)
@@ -274,8 +277,22 @@ def refresh_task_schedule(db, session_id: str) -> list[Task]:
         if predecessor:
             predecessors[edge.task_id].append((predecessor, edge))
 
+    if confirmed is None:
+        confirmed = {
+            item.field
+            for item in db.scalars(select(Evidence).where(
+                Evidence.session_id == session_id, Evidence.status == "confirmed"
+            ))
+            if item.value.get("value")
+        }
+    # Multiple tasks may be created in one flush. UUID order need not be DAG order.
+    dependencies = {
+        task.id: [parent.id for parent, _ in predecessors.get(task.id, [])]
+        for task in tasks
+    }
     eligible: list[Task] = []
-    for task in tasks:
+    for task_id in TopologicalSorter(dependencies).static_order():
+        task = task_by_id[task_id]
         if task.status in TERMINAL_TASK_STATUSES or task.status not in SCHEDULABLE_TASK_STATUSES:
             continue
         if task.invalidated_at:
@@ -298,12 +315,12 @@ def refresh_task_schedule(db, session_id: str) -> list[Task]:
                 dependency_block = "DEPENDENCY_OUTCOME_MISMATCH"
                 break
             dependency_block = "DEPENDENCY_NOT_READY"
-            break
         if dependency_block:
             if task.status not in TERMINAL_TASK_STATUSES:
                 _set_status(task, "blocked", dependency_block)
             continue
-        if task.state.get("missing_fields"):
+        # A later turn can supply missing evidence without restating the intent.
+        if set(task.state.get("missing_fields") or ()) - confirmed:
             _set_status(task, "blocked", "MISSING_REQUIRED_INPUT")
             continue
         eligible.append(task)

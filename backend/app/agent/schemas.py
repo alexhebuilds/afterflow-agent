@@ -115,12 +115,6 @@ class ProductCategoryCandidate(Strict):
     visual_cues: list[str] = Field(default_factory=list, max_length=8)
 
 
-class ProductCategoryClassification(Strict):
-    """Vision-only broad category ranking; never confirms a concrete product."""
-
-    candidates: list[ProductCategoryCandidate] = Field(default_factory=list, max_length=3)
-
-
 class MaterialAnalysis(Strict):
     """Per-image routing result from primary understanding or compact OCR fallback."""
 
