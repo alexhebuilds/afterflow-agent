@@ -157,3 +157,10 @@ def test_skill_instructions_are_part_of_expert_input_contract():
 
     item = KnowledgeInput(product="T2080", query="充不上电", skill_instructions=["检查电源和触点"])
     assert item.skill_instructions == ["检查电源和触点"]
+
+
+def test_skill_refs_are_versioned_in_expert_input():
+    from app.agent.schemas import KnowledgeInput
+
+    item = KnowledgeInput(product="T2080", query="充不上电", skill_refs=["charging-failure@1.0.0"])
+    assert item.skill_refs == ["charging-failure@1.0.0"]

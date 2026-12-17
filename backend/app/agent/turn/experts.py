@@ -35,7 +35,10 @@ def expert_graph(runtime, binding, configured, *, structured):
                 "knowledge": "searching_guidance",
                 "rule": "checking_policy",
             }[binding.task_input.agent_role],
-            {"delegation_id": binding.delegation_id},
+            {
+                "delegation_id": binding.delegation_id,
+                "skill_refs": getattr(binding.task_input, "skill_refs", []),
+            },
         )
         runtime.complete(
             f"{binding.task_input.agent_role}.load",
@@ -52,7 +55,10 @@ def expert_graph(runtime, binding, configured, *, structured):
                 "knowledge": "searching_guidance",
                 "rule": "checking_policy",
             }[role],
-            {"delegation_id": binding.delegation_id},
+            {
+                "delegation_id": binding.delegation_id,
+                "skill_refs": getattr(binding.task_input, "skill_refs", []),
+            },
         )
         default = TOOL_ALLOWLIST[role][0]
         if configured and role != "rule":

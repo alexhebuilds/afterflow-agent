@@ -76,6 +76,10 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                             skill_instructions=[
                                 item["instructions"] for item in skill_map.get(knowledge_task.id, [])
                             ],
+                            skill_refs=[
+                                f"{item['name']}@{item['version']}"
+                                for item in skill_map.get(knowledge_task.id, [])
+                            ],
                         ),
                     )
                 )
@@ -89,6 +93,10 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                             line_id=value(evidence, "line_id"),
                             skill_instructions=[
                                 item["instructions"] for item in skill_map.get(order_task.id, [])
+                            ],
+                            skill_refs=[
+                                f"{item['name']}@{item['version']}"
+                                for item in skill_map.get(order_task.id, [])
                             ],
                         ),
                     )
