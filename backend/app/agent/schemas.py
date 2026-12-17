@@ -412,6 +412,7 @@ class OrderInput(Strict):
     grant_id: str
     order_ref: str
     line_id: str | None = None
+    skill_instructions: list[str] = Field(default_factory=list, max_length=4)
 
 
 class KnowledgeInput(Strict):
@@ -421,12 +422,14 @@ class KnowledgeInput(Strict):
     query: str = Field(max_length=2000)
     locale: Literal["zh-CN", "en"] = "zh-CN"
     tried_step_ids: list[str] = Field(default_factory=list)
+    skill_instructions: list[str] = Field(default_factory=list, max_length=4)
 
 
 class RuleInput(Strict):
     agent_role: Literal["rule"] = "rule"
     action: Literal["none", "repair", "replenishment", "replacement", "refund"]
     task_id: str
+    skill_instructions: list[str] = Field(default_factory=list, max_length=4)
 
 
 TaskInput = Annotated[OrderInput | KnowledgeInput | RuleInput, Field(discriminator="agent_role")]

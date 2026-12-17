@@ -62,6 +62,7 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                     raise StaleRun()
             knowledge_task = by_id.get(steps.get("knowledge", {}).get("task_id"))
             order_task = by_id.get(steps.get("order", {}).get("task_id"))
+            skill_map = board.get("skills", {})
             if pn and knowledge_task:
                 inputs.append(
                     (
@@ -72,6 +73,9 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                             query=knowledge_task.detail[:2000],
                             locale=state["understanding"].get("locale", "zh-CN"),
                             tried_step_ids=knowledge_task.state.get("tried_step_ids", []),
+                            skill_instructions=[
+                                item["instructions"] for item in skill_map.get(knowledge_task.id, [])
+                            ],
                         ),
                     )
                 )
@@ -83,6 +87,9 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                             grant_id=grant.id,
                             order_ref=order_ref,
                             line_id=value(evidence, "line_id"),
+                            skill_instructions=[
+                                item["instructions"] for item in skill_map.get(order_task.id, [])
+                            ],
                         ),
                     )
                 )

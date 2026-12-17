@@ -150,3 +150,10 @@ def test_skill_loader_matches_task_keywords():
     assert {skill.name for skill in skills} == {"charging-failure", "warranty-check"}
     assert match_skills("skills", "troubleshoot", "设备充不上电")[0].name == "charging-failure"
     assert match_skills("skills", "policy", "查保修")[0].name == "warranty-check"
+
+
+def test_skill_instructions_are_part_of_expert_input_contract():
+    from app.agent.schemas import KnowledgeInput
+
+    item = KnowledgeInput(product="T2080", query="充不上电", skill_instructions=["检查电源和触点"])
+    assert item.skill_instructions == ["检查电源和触点"]
