@@ -122,3 +122,12 @@ def test_policy_preflight_never_grants_order_access():
     assert policy.status == "blocked"
     policy.state["blocked_reason"] = "DEPENDENCY_NOT_READY"
     assert not execution_board([policy], facts, **options)["steps"]
+
+
+def test_tool_registry_keeps_role_permissions_explicit():
+    from app.agent.tool_registry import get_tool, is_allowed, tools_for_role
+
+    assert tools_for_role("order") == ("lookup_order", "lookup_logistics")
+    assert is_allowed("knowledge", "retrieve_knowledge")
+    assert not is_allowed("knowledge", "lookup_order")
+    assert get_tool("evaluate_case_eligibility").risk == "decision"

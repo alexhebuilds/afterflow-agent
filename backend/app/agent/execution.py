@@ -17,6 +17,7 @@ from app.agent.schemas import (
     RuleInput,
 )
 from app.agent.turn.experts import TOOL_ALLOWLIST
+from app.agent.tool_registry import tools_for_role
 from app.agent.turn.questions import CLARIFY_INSTRUCTION, select_clarification
 from app.agent.turn_context import active_tasks
 from app.db import Delegation, Job, Service, SessionLocal, Task, now, uid
@@ -99,7 +100,7 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                     controller_version=service.controller_epoch,
                     parent_lease_epoch=runtime.lease.isoformat(),
                     task_input=task_input,
-                    allowed_tool_ids=TOOL_ALLOWLIST[task_input.agent_role],
+                    allowed_tool_ids=list(tools_for_role(task_input.agent_role)),
                     budget_ref=runtime.attempt_id,
                     deadline_at=(now() + timedelta(seconds=90)).isoformat(),
                 )
@@ -318,7 +319,7 @@ def execution_nodes(runtime, configured, *, expert_graph, structured):
                     controller_version=service.controller_epoch,
                     parent_lease_epoch=runtime.lease.isoformat(),
                     task_input=task_input,
-                    allowed_tool_ids=TOOL_ALLOWLIST["rule"],
+                    allowed_tool_ids=list(tools_for_role("rule")),
                     budget_ref=runtime.attempt_id,
                     deadline_at=(now() + timedelta(seconds=60)).isoformat(),
                     dependency_result_refs=refs,

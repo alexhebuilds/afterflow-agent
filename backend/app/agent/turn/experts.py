@@ -13,13 +13,10 @@ from app.agent.tools import build_diagnostic_hypotheses, execute_agent_tool
 from app.db import Delegation, Job, Service, SessionLocal, Task, uid
 from app.knowledge_release import active_projection, sop_hash
 
-TOOL_ALLOWLIST = {
-    "order": ["lookup_order", "lookup_logistics"],
-    "knowledge": ["retrieve_knowledge"],
-    # Eligibility is a deterministic pipeline which records dealer and warranty axes.
-    # Do not spend a model call choosing aliases for the same rule computation.
-    "rule": ["evaluate_case_eligibility"],
-}
+from app.agent.tool_registry import tools_for_role
+
+
+TOOL_ALLOWLIST = {role: list(tools_for_role(role)) for role in ("order", "knowledge", "rule")}
 
 
 class ExpertState(TypedDict, total=False):
