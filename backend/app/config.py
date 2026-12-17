@@ -47,6 +47,7 @@ class Settings(BaseSettings):
     llm_review_model: str = ""
     llm_review_protocol: Literal["openai", "anthropic"] | None = None
     llm_classify_model: str = ""
+    mcp_server_url: str = ""
     llm_classify_protocol: Literal["openai", "anthropic"] | None = None
     llm_long_context_model: str = ""
     llm_long_context_protocol: Literal["openai", "anthropic"] | None = None

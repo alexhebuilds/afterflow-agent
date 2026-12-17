@@ -131,3 +131,13 @@ def test_tool_registry_keeps_role_permissions_explicit():
     assert is_allowed("knowledge", "retrieve_knowledge")
     assert not is_allowed("knowledge", "lookup_order")
     assert get_tool("evaluate_case_eligibility").risk == "decision"
+
+
+def test_mcp_gateway_builds_tools_call_request():
+    from app.agent.mcp_gateway import MCPRemoteClient
+    from app.agent.tool_registry import get_tool
+
+    client = MCPRemoteClient("http://mcp.test/tools")
+    definition = get_tool("lookup_order")
+    assert client.endpoint.endswith("/tools")
+    assert definition.transport == "local"

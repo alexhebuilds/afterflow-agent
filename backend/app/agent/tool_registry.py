@@ -13,6 +13,7 @@ class ToolDefinition:
     risk: RiskLevel
     roles: tuple[str, ...]
     timeout_seconds: int = 10
+    transport: Literal["local", "mcp"] = "local"
 
 
 TOOL_REGISTRY: dict[str, ToolDefinition] = {

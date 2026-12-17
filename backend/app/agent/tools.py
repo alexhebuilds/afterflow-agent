@@ -11,6 +11,8 @@ from sqlalchemy import func, select, text
 
 from app import vector_store
 from app.agent.audit import append_decision_event
+from app.agent.mcp_gateway import MCPRemoteClient
+from app.agent.tool_registry import get_tool
 from app.agent.domain import evaluate, find_sops, grant_for, lookup_order, sha
 from app.agent.schemas import (
     DiagnosticHypothesis,
@@ -274,6 +276,12 @@ async def _external_order(binding) -> OrderResult:
 
 
 async def _execute(binding, tool_id: str):
+    definition = get_tool(tool_id)
+    if definition.transport == "mcp":
+        from app.config import get_settings
+
+        client = MCPRemoteClient(get_settings().mcp_server_url, timeout=definition.timeout_seconds)
+        return _parse_result(role, await client.call(definition, binding.task_input.model_dump()))
     role = binding.task_input.agent_role
     settings = get_settings()
     if role == "order":
