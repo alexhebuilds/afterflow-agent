@@ -141,3 +141,12 @@ def test_mcp_gateway_builds_tools_call_request():
     definition = get_tool("lookup_order")
     assert client.endpoint.endswith("/tools")
     assert definition.transport == "local"
+
+
+def test_skill_loader_matches_task_keywords():
+    from app.agent.skill_loader import discover_skills, match_skills
+
+    skills = discover_skills("skills")
+    assert {skill.name for skill in skills} == {"charging-failure", "warranty-check"}
+    assert match_skills("skills", "troubleshoot", "设备充不上电")[0].name == "charging-failure"
+    assert match_skills("skills", "policy", "查保修")[0].name == "warranty-check"

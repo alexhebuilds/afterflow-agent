@@ -3,7 +3,9 @@
 from app.agent.domain import TERMINAL, facts, grant_for, value
 from app.agent.orchestration import execution_board
 from app.agent.runtime import StaleRun
+from app.agent.skill_loader import match_skills
 from app.agent.task_graph import refresh_task_schedule
+from app.config import get_settings
 from app.db import RunAttempt, SessionLocal, now
 
 
@@ -32,6 +34,13 @@ def planner(runtime, state):
         )
         if followup and "knowledge" not in board["steps"]:
             raise StaleRun()
+        board["skills"] = {
+            task.id: [
+                {"name": skill.name, "version": skill.version, "instructions": skill.instructions}
+                for skill in match_skills(get_settings().skills_dir, task.kind, task.detail)
+            ]
+            for task in tasks
+        }
     result = {"blackboard": board, "round_no": state.get("round_no", 0) + 1}
     if followup:
         result["previous_board"] = state["blackboard"]
