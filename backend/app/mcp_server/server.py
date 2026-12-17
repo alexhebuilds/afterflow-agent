@@ -1,9 +1,11 @@
 """Local MCP demo server for development and gateway integration tests."""
 
 from datetime import UTC, datetime
+import os
 
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
+from fastapi import Header
 from pydantic import BaseModel, ConfigDict
 
 
@@ -36,7 +38,10 @@ def health() -> dict[str, str]:
 
 
 @app.post("/mcp")
-def call(request: JsonRpcRequest):
+def call(request: JsonRpcRequest, authorization: str | None = Header(default=None)):
+    expected_token = os.getenv("MCP_SERVER_TOKEN", "")
+    if expected_token and authorization != f"Bearer {expected_token}":
+        return JSONResponse(status_code=401, content={"detail": "MCP_UNAUTHORIZED"})
     if request.jsonrpc != "2.0":
         return JSONResponse(
             status_code=400,

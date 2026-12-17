@@ -283,6 +283,7 @@ docker compose exec backend python -m app.manage create-staff --email YOUR_EMAIL
 ```powershell
 docker compose --profile mcp up -d --build mcp-server
 $env:MCP_SERVER_URL = "http://127.0.0.1:9100/mcp"
+$env:MCP_SERVER_TOKEN = "local-dev-token"
 $env:MCP_TOOL_IDS = "lookup_order"
 ```
 
@@ -298,4 +299,4 @@ ToolDefinition(
 )
 ```
 
-本地开发服务返回演示订单数据，不代表真实订单系统。Docker Compose 中后端容器应使用 `http://mcp-server:9100/mcp`，宿主机本地运行后端才使用 `http://127.0.0.1:9100/mcp`。接入真实服务时，只需要替换 `MCP_SERVER_URL`，并保持 `tools/call` 的 JSON-RPC 响应结构。
+本地开发服务支持可选的 Bearer Token。设置 `MCP_SERVER_TOKEN` 后，网关和 MCP Server 必须使用同一个 Token。本地开发服务返回演示订单数据，不代表真实订单系统。Docker Compose 中后端容器应使用 `http://mcp-server:9100/mcp`，宿主机本地运行后端才使用 `http://127.0.0.1:9100/mcp`。接入真实服务时，只需要替换 `MCP_SERVER_URL`，并保持 `tools/call` 的 JSON-RPC 响应结构。

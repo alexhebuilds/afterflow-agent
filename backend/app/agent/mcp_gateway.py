@@ -19,17 +19,20 @@ class MCPRemoteClient:
         endpoint: str,
         *,
         timeout: float = 10,
+        token: str = "",
         transport: httpx.AsyncBaseTransport | None = None,
     ):
         self.endpoint = endpoint
         self.timeout = timeout
+        self.token = token
         self.transport = transport
 
     async def _request(self, payload: dict[str, Any]) -> dict[str, Any]:
+        headers = {"Authorization": f"Bearer {self.token}"} if self.token else {}
         async with httpx.AsyncClient(
             timeout=self.timeout, transport=self.transport, trust_env=False
         ) as client:
-            response = await client.post(self.endpoint, json=payload)
+            response = await client.post(self.endpoint, json=payload, headers=headers)
         if response.status_code >= HTTP_ERROR_STATUS:
             raise MCPGatewayError(f"MCP_HTTP_{response.status_code}")
         body = response.json()

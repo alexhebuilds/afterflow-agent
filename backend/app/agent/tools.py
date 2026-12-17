@@ -281,7 +281,7 @@ async def _execute(binding, tool_id: str):
     if definition.transport == "mcp":
         from app.config import get_settings
 
-        client = MCPRemoteClient(get_settings().mcp_server_url, timeout=definition.timeout_seconds)
+        client = MCPRemoteClient(get_settings().mcp_server_url, timeout=definition.timeout_seconds, token=get_settings().mcp_server_token)
         return _parse_result(role, await client.call(definition, binding.task_input.model_dump()))
     settings = get_settings()
     if role == "order":

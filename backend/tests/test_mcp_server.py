@@ -39,3 +39,9 @@ async def test_gateway_discovers_and_calls_local_mcp_server():
     assert await client.list_tools() == {"lookup_order", "lookup_logistics"}
     result = await client.call(get_tool("lookup_order"), {"order_ref": "DEMO-2"})
     assert result["order_ref"] == "DEMO-2"
+
+
+def test_local_mcp_rejects_invalid_token(monkeypatch):
+    monkeypatch.setenv("MCP_SERVER_TOKEN", "secret")
+    response = TestClient(app).post("/mcp", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}})
+    assert response.status_code == 401
