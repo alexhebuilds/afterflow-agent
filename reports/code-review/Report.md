@@ -1,28 +1,26 @@
-# Local MCP Server 代码审查报告
+# MCP 工具发现与调用审查报告
 
 ## 审查范围
 
-- `backend/app/mcp_server/server.py`
-- `backend/app/mcp_server/__main__.py`
 - `backend/app/agent/mcp_gateway.py`
-- `backend/app/agent/tool_registry.py`
+- `backend/app/mcp_server/server.py`
 - `backend/tests/test_mcp_server.py`
 
 ## 审查结果
 
-- 本地 MCP 服务支持 JSON-RPC `tools/list` 和 `tools/call`。
-- 工具名称和结果结构与 Tool Registry 和现有结果模型保持一致。
-- 远程网关继续使用超时、错误检查和结果模型校验。
-- 本地服务只返回演示订单数据，真实订单系统仍需要后续接入。
-- 未发现高风险安全问题或高复杂度代码。
+- 网关调用 `tools/list` 获取远程工具目录。
+- 远程工具必须同时满足本地注册和远程目录存在，才允许调用。
+- `tools/call` 返回结果继续经过现有结果模型校验。
+- 测试使用 ASGI Transport 验证网关到本地 MCP Server 的完整链路。
+- 代码质量检查为 A，质量分 99。OCP 提示来自 JSON-RPC 响应的通用字典解析，当前规模下保留简单实现。
 
 ## 验证结果
 
-- 本地 MCP Server smoke check：通过
+- 动态 MCP discovery smoke check：通过
 - Python 编译检查：通过
-- `server.py` 代码质量检查：A，质量分 97
 - Git 空白字符检查：通过
 
 ## 未解决问题
 
-当前环境没有独立 `code-reviewer` 和 `ubuntu-vm` 代理，因此使用仓库内 Skill 脚本和本机检查完成验证。
+- 当前本地 MCP Server 仍返回演示订单数据。
+- 当前环境没有独立 `code-reviewer` 和 `ubuntu-vm` 代理。
