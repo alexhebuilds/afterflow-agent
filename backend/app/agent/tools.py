@@ -276,13 +276,13 @@ async def _external_order(binding) -> OrderResult:
 
 
 async def _execute(binding, tool_id: str):
+    role = binding.task_input.agent_role
     definition = get_tool(tool_id)
     if definition.transport == "mcp":
         from app.config import get_settings
 
         client = MCPRemoteClient(get_settings().mcp_server_url, timeout=definition.timeout_seconds)
         return _parse_result(role, await client.call(definition, binding.task_input.model_dump()))
-    role = binding.task_input.agent_role
     settings = get_settings()
     if role == "order":
         if tool_id not in {"lookup_order", "lookup_logistics"}:
