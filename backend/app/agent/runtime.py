@@ -6,6 +6,7 @@ from sqlalchemy import func, select
 
 from app.agent.audit import append_decision_event
 from app.agent.domain import POLICY, POLICY_SHA, sha
+from app.agent.observability import emit_observation
 from app.db import Event, Job, NodeExecution, RunAttempt, Service, SessionLocal, now
 
 
@@ -192,6 +193,12 @@ class Runtime:
                 run_id=job.id,
                 attempt_id=self.attempt_id,
             )
+        emit_observation(
+            name=f"node.{node}.started",
+            as_type="event",
+            input_data={"node": node, "stage": stage},
+            metadata={"run_id": self.job_id, "attempt_id": self.attempt_id},
+        )
 
     def complete(self, node, state=None, *, recovery=None, graph_state=None):
         state = state or {}
@@ -242,6 +249,12 @@ class Runtime:
                 run_id=job.id,
                 attempt_id=self.attempt_id,
             )
+        emit_observation(
+            name=f"node.{node}.completed",
+            as_type="event",
+            output={"status": "completed", "has_recovery": bool(recovery)},
+            metadata={"run_id": self.job_id, "attempt_id": self.attempt_id},
+        )
 
     def fail(self, error_code):
         with SessionLocal.begin() as db:

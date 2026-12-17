@@ -19,6 +19,7 @@ from app.agent.behavior_contract import (
     compile_structured_prompt,
     prompt_profile_for_schema,
 )
+from app.agent.observability import emit_observation
 from app.config import Settings, get_settings
 from app.model_registry import ModelRole, ModelSpec, Protocol, model_for_role, model_spec
 

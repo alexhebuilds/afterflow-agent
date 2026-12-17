@@ -1,6 +1,7 @@
 """Plan ready tasks and permit one more independent knowledge lookup per turn."""
 
 from app.agent.domain import TERMINAL, facts, grant_for, value
+from app.agent.observability import emit_observation
 from app.agent.orchestration import execution_board
 from app.agent.runtime import StaleRun
 from app.agent.skill_loader import match_skills
@@ -83,6 +84,18 @@ def evaluator(runtime, state, configured):
         decision = evaluate_plan(
             state, attempt.counters, (runtime.lease - now()).total_seconds(), configured
         )
+    emit_observation(
+        name="agent.evaluator",
+        as_type="evaluator",
+        input_data={"round_no": state.get("round_no", 0)},
+        output=decision,
+        metadata={
+            "run_id": runtime.job_id,
+            "attempt_id": runtime.attempt_id,
+            "reason": decision.get("reason"),
+            "replanned": decision["next"] == "planner",
+        },
+    )
     return {"evaluation": decision}
 
 
