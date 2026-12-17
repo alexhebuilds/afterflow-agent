@@ -227,6 +227,19 @@ def _hybrid_retrieve(db, query: str, product: str = "", limit: int = 5) -> dict:
     }
 
 
+def parse_external_order_payload(payload: dict, *, grant_id: str, observed_at: str) -> OrderResult:
+    if not isinstance(payload, dict):
+        raise ToolExecutionError("ORDER_SCHEMA_INVALID")
+    normalized = dict(payload)
+    normalized.setdefault("status", "found")
+    normalized.setdefault("grant_id", grant_id)
+    normalized.setdefault("observed_at", observed_at)
+    try:
+        return OrderResult.model_validate(normalized)
+    except (TypeError, ValueError) as exc:
+        raise ToolExecutionError("ORDER_SCHEMA_INVALID") from exc
+
+
 async def _external_order(binding) -> OrderResult:
     settings = get_settings()
     with SessionLocal() as db:
@@ -266,12 +279,12 @@ async def _external_order(binding) -> OrderResult:
     if response.status_code >= 400:
         raise ToolExecutionError(f"ORDER_HTTP_{response.status_code}")
     try:
-        payload = response.json()
-        payload.setdefault("status", "found")
-        payload.setdefault("grant_id", binding.task_input.grant_id)
-        payload.setdefault("observed_at", now().isoformat())
-        return OrderResult.model_validate(payload)
-    except (ValueError, TypeError) as exc:
+        return parse_external_order_payload(
+            response.json(),
+            grant_id=binding.task_input.grant_id,
+            observed_at=now().isoformat(),
+        )
+    except ValueError as exc:
         raise ToolExecutionError("ORDER_SCHEMA_INVALID") from exc
 
 
