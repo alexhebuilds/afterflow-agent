@@ -281,10 +281,9 @@ docker compose exec backend python -m app.manage create-staff --email YOUR_EMAIL
 启动本地 MCP 示例服务：
 
 ```powershell
-Set-Location backend
+docker compose --profile mcp up -d --build mcp-server
 $env:MCP_SERVER_URL = "http://127.0.0.1:9100/mcp"
 $env:MCP_TOOL_IDS = "lookup_order"
-python -m app.mcp_server
 ```
 
 服务提供 `tools/list` 和 `tools/call`，当前包含 `lookup_order` 与 `lookup_logistics` 两个开发工具。需要让某个注册工具走 MCP 时，在环境变量中设置 `MCP_TOOL_IDS`，多个工具用逗号分隔。这样不需要修改代码。
@@ -299,4 +298,4 @@ ToolDefinition(
 )
 ```
 
-本地开发服务返回演示订单数据，不代表真实订单系统。接入真实服务时，只需要替换 `MCP_SERVER_URL`，并保持 `tools/call` 的 JSON-RPC 响应结构。
+本地开发服务返回演示订单数据，不代表真实订单系统。Docker Compose 中后端容器应使用 `http://mcp-server:9100/mcp`，宿主机本地运行后端才使用 `http://127.0.0.1:9100/mcp`。接入真实服务时，只需要替换 `MCP_SERVER_URL`，并保持 `tools/call` 的 JSON-RPC 响应结构。

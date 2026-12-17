@@ -62,6 +62,17 @@ services:
       timeout: 5s
       retries: 10
 
+  mcp-server:
+    profiles: ["mcp"]
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    command: ["python", "-m", "app.mcp_server"]
+    environment:
+      APP_ENV: development
+    ports:
+      - "127.0.0.1:9100:9100"
+
   frontend:
     build:
       context: ./frontend
