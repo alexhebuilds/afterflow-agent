@@ -31,6 +31,57 @@ def test_product_disambiguation_and_fault_mapping(text, product_number, fault_ty
     assert fault_type in {item.fault_type for item in result.fault_candidates}
 
 
+def _module3_regression_cases():
+    fixture = Path(__file__).parent / "fixtures" / "module3_regression.jsonl"
+    return [json.loads(line) for line in fixture.read_text(encoding="utf8").splitlines() if line.strip()]
+
+
+@pytest.mark.parametrize("case", _module3_regression_cases(), ids=lambda case: case["id"])
+def test_module3_regression_case(case):
+    result = analyze_text(case["text"])
+    expected_intents = set(case.get("expected_intents", []))
+    actual_intents = {f"{item.intent}:{item.action}" for item in result.intents}
+    assert actual_intents == expected_intents
+
+    expected_status = case.get("expected_product_status")
+    if expected_status:
+        assert result.product_resolution.status == expected_status
+    expected_product = case.get("expected_product_number")
+    if expected_product:
+        assert result.product_resolution.product_number == expected_product
+    expected_candidates = case.get("expected_candidates")
+    if expected_candidates:
+        assert set(result.product_resolution.candidate_product_numbers) == set(expected_candidates)
+    expected_faults = case.get("expected_faults")
+    if expected_faults:
+        actual_faults = {item.fault_type for item in result.fault_candidates}
+        assert set(expected_faults) <= actual_faults
+
+    route_context = case.get("route_context")
+    expected_routes = case.get("expected_routes")
+    if route_context and expected_routes:
+        normalized = normalize_request(
+            result,
+            source_message_id=case["id"],
+            content=case["text"],
+            known={"country": route_context.get("country")},
+            routing_context={
+                "order_lookup_status": route_context.get("order_lookup_status", "not_checked"),
+                "dealer_authorization": route_context.get("dealer_authorization", "not_checked"),
+                "available_fields": set(route_context.get("available_fields", [])),
+            },
+        )
+        actual_routes = {
+            f"{route.intent}:{route.action}": {
+                "route_id": route.route_id,
+                "status": route.status,
+                "region_id": route.region_id,
+            }
+            for route in normalized.route_decisions
+        }
+        assert actual_routes == expected_routes
+
+
 def test_same_alias_requires_clarification_with_all_catalog_candidates():
     result = analyze_text("S1 Pro 坏了")
     assert result.product_resolution.status == "needs_clarification"
