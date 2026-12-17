@@ -1,6 +1,6 @@
 """Registered tools and role permissions for Agent execution."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 RiskLevel = Literal["read", "decision", "side_effect"]
@@ -32,9 +32,17 @@ def tools_for_role(role: str) -> tuple[str, ...]:
 
 def get_tool(tool_id: str) -> ToolDefinition:
     try:
-        return TOOL_REGISTRY[tool_id]
+        definition = TOOL_REGISTRY[tool_id]
     except KeyError as exc:
         raise ValueError(f"UNKNOWN_TOOL:{tool_id}") from exc
+    from app.config import get_settings
+
+    remote_tools = {
+        item.strip() for item in get_settings().mcp_tool_ids.split(",") if item.strip()
+    }
+    if tool_id in remote_tools:
+        return replace(definition, transport="mcp")
+    return definition
 
 
 def is_allowed(role: str, tool_id: str) -> bool:

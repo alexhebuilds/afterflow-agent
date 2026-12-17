@@ -1,26 +1,28 @@
-# Skill 使用审计代码审查报告
+# 配置驱动 MCP 选择审查报告
 
 ## 审查范围
 
-- `backend/app/agent/schemas.py`
-- `backend/app/agent/execution.py`
-- `backend/app/agent/turn/experts.py`
+- `backend/app/agent/tool_registry.py`
+- `backend/app/config.py`
+- `backend/.env.example`
+- `docker-compose.yml`
 - `backend/tests/test_orchestration.py`
 
 ## 审查结果
 
-- 专家输入新增可选 `skill_refs` 字段，兼容旧委派数据。
-- Skill 名称和版本会写入专家 load 和 plan 节点检查点。
-- 审计信息不会参与业务资格判断，也不会改变工具权限。
-- 未发现新增安全问题、重复逻辑或高风险耦合。
+- `MCP_TOOL_IDS` 可以按逗号分隔的工具 ID 选择远程工具。
+- 未列出的工具继续使用本地执行器。
+- 角色权限校验仍然由 Tool Registry 负责。
+- 配置切换不会绕过工具审计、幂等和结果模型校验。
 
 ## 验证结果
 
-- Skill audit smoke check：通过
+- 配置驱动 MCP 选择 smoke check：通过
 - Python 编译检查：通过
+- Tool Registry 代码质量：A，质量分 100
 - Git 空白字符检查：通过
 
 ## 未解决问题
 
-- 当前只记录 Skill 被加载的版本，还没有记录模型最终采用了哪一条 Skill 指令。
+- 当前配置只控制传输方式，真实订单数据仍需要真实 MCP Server 或真实订单 REST API。
 - 当前环境没有独立 `code-reviewer` 和 `ubuntu-vm` 代理。

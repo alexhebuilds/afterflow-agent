@@ -283,10 +283,11 @@ docker compose exec backend python -m app.manage create-staff --email YOUR_EMAIL
 ```powershell
 Set-Location backend
 $env:MCP_SERVER_URL = "http://127.0.0.1:9100/mcp"
+$env:MCP_TOOL_IDS = "lookup_order"
 python -m app.mcp_server
 ```
 
-服务提供 `tools/list` 和 `tools/call`，当前包含 `lookup_order` 与 `lookup_logistics` 两个开发工具。需要让某个注册工具走 MCP 时，在 `app/agent/tool_registry.py` 中把对应定义改为 `transport="mcp"`。
+服务提供 `tools/list` 和 `tools/call`，当前包含 `lookup_order` 与 `lookup_logistics` 两个开发工具。需要让某个注册工具走 MCP 时，在环境变量中设置 `MCP_TOOL_IDS`，多个工具用逗号分隔。这样不需要修改代码。
 
 ```python
 ToolDefinition(

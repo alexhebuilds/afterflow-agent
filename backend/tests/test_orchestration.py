@@ -164,3 +164,12 @@ def test_skill_refs_are_versioned_in_expert_input():
 
     item = KnowledgeInput(product="T2080", query="充不上电", skill_refs=["charging-failure@1.0.0"])
     assert item.skill_refs == ["charging-failure@1.0.0"]
+
+
+def test_mcp_tool_selection_can_be_configured(monkeypatch):
+    from app.agent.tool_registry import get_tool
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "mcp_tool_ids", "lookup_order")
+    assert get_tool("lookup_order").transport == "mcp"
+    assert get_tool("lookup_logistics").transport == "local"
