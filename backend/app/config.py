@@ -51,6 +51,10 @@ class Settings(BaseSettings):
     mcp_server_url: str = ""
     mcp_server_token: str = ""
     mcp_tool_ids: str = ""
+    langfuse_enabled: bool = False
+    langfuse_public_key: str = ""
+    langfuse_secret_key: str = ""
+    langfuse_host: str = "https://cloud.langfuse.com"
     llm_classify_protocol: Literal["openai", "anthropic"] | None = None
     llm_long_context_model: str = ""
     llm_long_context_protocol: Literal["openai", "anthropic"] | None = None

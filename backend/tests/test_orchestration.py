@@ -173,3 +173,10 @@ def test_mcp_tool_selection_can_be_configured(monkeypatch):
     monkeypatch.setattr(get_settings(), "mcp_tool_ids", "lookup_order")
     assert get_tool("lookup_order").transport == "mcp"
     assert get_tool("lookup_logistics").transport == "local"
+
+
+def test_observability_redacts_sensitive_fields():
+    from app.agent.observability import redact
+
+    value = redact({"order_ref": "ORDER-123", "role": "order", "nested": {"token": "secret"}})
+    assert value == {"order_ref": "[REDACTED]", "role": "order", "nested": {"token": "[REDACTED]"}}

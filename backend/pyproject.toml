@@ -32,6 +32,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+observability = ["langfuse>=4,<5"]
 dev = [
   "httpx>=0.28,<1.0",
   "pytest>=8.3,<9.0",

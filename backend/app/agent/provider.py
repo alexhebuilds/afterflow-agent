@@ -255,6 +255,13 @@ async def _call(
 
 
 def _runtime_usage(runtime, result: ProviderResult, *, prompt_profile: str) -> None:
+    emit_observation(
+        name="llm.generation",
+        as_type="generation",
+        input_data={"role": result.role, "prompt_profile": prompt_profile},
+        output={"status_code": result.status_code},
+        metadata={"model": result.model, "protocol": result.protocol, "latency_ms": result.latency_ms, **result.usage},
+    )
     runtime.provider_usage(
         {
             **result.usage,

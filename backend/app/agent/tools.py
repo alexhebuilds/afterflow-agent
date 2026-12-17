@@ -12,6 +12,7 @@ from sqlalchemy import func, select, text
 from app import vector_store
 from app.agent.audit import append_decision_event
 from app.agent.mcp_gateway import MCPRemoteClient
+from app.agent.observability import emit_observation
 from app.agent.tool_registry import get_tool
 from app.agent.domain import evaluate, find_sops, grant_for, lookup_order, sha
 from app.agent.schemas import (
