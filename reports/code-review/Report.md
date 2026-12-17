@@ -1,28 +1,28 @@
-# MCP Tool Gateway 配置审查报告
+# Local MCP Server 代码审查报告
 
 ## 审查范围
 
+- `backend/app/mcp_server/server.py`
+- `backend/app/mcp_server/__main__.py`
 - `backend/app/agent/mcp_gateway.py`
-- `backend/app/agent/tools.py`
-- `backend/app/config.py`
-- `backend/.env.example`
-- `docker-compose.yml`
+- `backend/app/agent/tool_registry.py`
+- `backend/tests/test_mcp_server.py`
 
 ## 审查结果
 
-- MCP 网关使用 JSON-RPC `tools/call`。
-- 远程调用使用 `trust_env=False`，避免继承错误的系统代理配置。
-- 远程结果进入现有结果模型和工具审计流程。
-- MCP 地址已加入本地环境示例和 Docker Compose 后端环境。
-- 未发现新的高风险问题。
+- 本地 MCP 服务支持 JSON-RPC `tools/list` 和 `tools/call`。
+- 工具名称和结果结构与 Tool Registry 和现有结果模型保持一致。
+- 远程网关继续使用超时、错误检查和结果模型校验。
+- 本地服务只返回演示订单数据，真实订单系统仍需要后续接入。
+- 未发现高风险安全问题或高复杂度代码。
 
 ## 验证结果
 
-- MCP 配置 smoke check：通过
+- 本地 MCP Server smoke check：通过
 - Python 编译检查：通过
-- `mcp_gateway.py` 质量脚本：A，质量分 100
+- `server.py` 代码质量检查：A，质量分 97
 - Git 空白字符检查：通过
 
-## 使用边界
+## 未解决问题
 
-当前注册工具默认 `transport="local"`。只有将指定工具改为 `transport="mcp"` 后，才会通过 `MCP_SERVER_URL` 调用远程服务。
+当前环境没有独立 `code-reviewer` 和 `ubuntu-vm` 代理，因此使用仓库内 Skill 脚本和本机检查完成验证。

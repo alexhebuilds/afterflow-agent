@@ -276,3 +276,26 @@ docker compose exec backend python -m app.manage create-staff --email YOUR_EMAIL
 启动自动迁移数据库并导入官方目录；PDF 正文用第二条命令导入。入口 `http://127.0.0.1:5173`，数据库不暴露宿主端口。服务仅绑定本机。容器声明了 PostgreSQL 和附件/知识缓存持久卷；不要使用 `docker compose down -v` 保留数据。本次没有运行 Docker daemon，配置静态校验不等于镜像构建和容器验收。
 
 本地备份需同时保留 PostgreSQL dump 与 `var/uploads`；仅备份数据库不能恢复附件。已有备份恢复、删除期限和生产 RPO/RTO 尚未验收。HTTPS 部署需设置 `COOKIE_SECURE=true` 并使用实际站点的 CORS 配置。
+## 本地 MCP Server
+
+启动本地 MCP 示例服务：
+
+```powershell
+Set-Location backend
+$env:MCP_SERVER_URL = "http://127.0.0.1:9100/mcp"
+python -m app.mcp_server
+```
+
+服务提供 `tools/list` 和 `tools/call`，当前包含 `lookup_order` 与 `lookup_logistics` 两个开发工具。需要让某个注册工具走 MCP 时，在 `app/agent/tool_registry.py` 中把对应定义改为 `transport="mcp"`。
+
+```python
+ToolDefinition(
+    "lookup_order",
+    "Query order and line information",
+    "read",
+    ("order",),
+    transport="mcp",
+)
+```
+
+本地开发服务返回演示订单数据，不代表真实订单系统。接入真实服务时，只需要替换 `MCP_SERVER_URL`，并保持 `tools/call` 的 JSON-RPC 响应结构。
